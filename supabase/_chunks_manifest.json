@@ -1,0 +1,260 @@
+[
+  {
+    "block": 1,
+    "chunk": 1,
+    "file": "b1_c1.sql",
+    "len": 3067
+  },
+  {
+    "block": 1,
+    "chunk": 2,
+    "file": "b1_c2.sql",
+    "len": 2891
+  },
+  {
+    "block": 1,
+    "chunk": 3,
+    "file": "b1_c3.sql",
+    "len": 3010
+  },
+  {
+    "block": 1,
+    "chunk": 4,
+    "file": "b1_c4.sql",
+    "len": 2919
+  },
+  {
+    "block": 1,
+    "chunk": 5,
+    "file": "b1_c5.sql",
+    "len": 2899
+  },
+  {
+    "block": 1,
+    "chunk": 6,
+    "file": "b1_c6.sql",
+    "len": 3972
+  },
+  {
+    "block": 2,
+    "chunk": 1,
+    "file": "b2_c1.sql",
+    "len": 2986
+  },
+  {
+    "block": 2,
+    "chunk": 2,
+    "file": "b2_c2.sql",
+    "len": 3100
+  },
+  {
+    "block": 2,
+    "chunk": 3,
+    "file": "b2_c3.sql",
+    "len": 2736
+  },
+  {
+    "block": 2,
+    "chunk": 4,
+    "file": "b2_c4.sql",
+    "len": 2912
+  },
+  {
+    "block": 2,
+    "chunk": 5,
+    "file": "b2_c5.sql",
+    "len": 3114
+  },
+  {
+    "block": 2,
+    "chunk": 6,
+    "file": "b2_c6.sql",
+    "len": 2701
+  },
+  {
+    "block": 2,
+    "chunk": 7,
+    "file": "b2_c7.sql",
+    "len": 3026
+  },
+  {
+    "block": 2,
+    "chunk": 8,
+    "file": "b2_c8.sql",
+    "len": 3762
+  },
+  {
+    "block": 3,
+    "chunk": 1,
+    "file": "b3_c1.sql",
+    "len": 3193
+  },
+  {
+    "block": 3,
+    "chunk": 2,
+    "file": "b3_c2.sql",
+    "len": 3185
+  },
+  {
+    "block": 3,
+    "chunk": 3,
+    "file": "b3_c3.sql",
+    "len": 3092
+  },
+  {
+    "block": 3,
+    "chunk": 4,
+    "file": "b3_c4.sql",
+    "len": 3186
+  },
+  {
+    "block": 3,
+    "chunk": 5,
+    "file": "b3_c5.sql",
+    "len": 3096
+  },
+  {
+    "block": 3,
+    "chunk": 6,
+    "file": "b3_c6.sql",
+    "len": 4146
+  },
+  {
+    "block": 4,
+    "chunk": 1,
+    "file": "b4_c1.sql",
+    "len": 3022
+  },
+  {
+    "block": 4,
+    "chunk": 2,
+    "file": "b4_c2.sql",
+    "len": 2824
+  },
+  {
+    "block": 4,
+    "chunk": 3,
+    "file": "b4_c3.sql",
+    "len": 2914
+  },
+  {
+    "block": 4,
+    "chunk": 4,
+    "file": "b4_c4.sql",
+    "len": 2926
+  },
+  {
+    "block": 4,
+    "chunk": 5,
+    "file": "b4_c5.sql",
+    "len": 2934
+  },
+  {
+    "block": 4,
+    "chunk": 6,
+    "file": "b4_c6.sql",
+    "len": 3012
+  },
+  {
+    "block": 4,
+    "chunk": 7,
+    "file": "b4_c7.sql",
+    "len": 3885
+  },
+  {
+    "block": 5,
+    "chunk": 1,
+    "file": "b5_c1.sql",
+    "len": 3017
+  },
+  {
+    "block": 5,
+    "chunk": 2,
+    "file": "b5_c2.sql",
+    "len": 2860
+  },
+  {
+    "block": 5,
+    "chunk": 3,
+    "file": "b5_c3.sql",
+    "len": 2916
+  },
+  {
+    "block": 5,
+    "chunk": 4,
+    "file": "b5_c4.sql",
+    "len": 2956
+  },
+  {
+    "block": 5,
+    "chunk": 5,
+    "file": "b5_c5.sql",
+    "len": 3019
+  },
+  {
+    "block": 5,
+    "chunk": 6,
+    "file": "b5_c6.sql",
+    "len": 3068
+  },
+  {
+    "block": 5,
+    "chunk": 7,
+    "file": "b5_c7.sql",
+    "len": 3873
+  },
+  {
+    "block": 6,
+    "chunk": 1,
+    "file": "b6_c1.sql",
+    "len": 3009
+  },
+  {
+    "block": 6,
+    "chunk": 2,
+    "file": "b6_c2.sql",
+    "len": 2909
+  },
+  {
+    "block": 6,
+    "chunk": 3,
+    "file": "b6_c3.sql",
+    "len": 2962
+  },
+  {
+    "block": 6,
+    "chunk": 4,
+    "file": "b6_c4.sql",
+    "len": 3132
+  },
+  {
+    "block": 6,
+    "chunk": 5,
+    "file": "b6_c5.sql",
+    "len": 3842
+  },
+  {
+    "block": 7,
+    "chunk": 1,
+    "file": "b7_c1.sql",
+    "len": 3100
+  },
+  {
+    "block": 7,
+    "chunk": 2,
+    "file": "b7_c2.sql",
+    "len": 3119
+  },
+  {
+    "block": 7,
+    "chunk": 3,
+    "file": "b7_c3.sql",
+    "len": 2989
+  },
+  {
+    "block": 7,
+    "chunk": 4,
+    "file": "b7_c4.sql",
+    "len": 4079
+  }
+]

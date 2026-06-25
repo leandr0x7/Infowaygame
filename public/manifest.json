@@ -1,0 +1,21 @@
+{
+  "name": "Infoway Duolingo",
+  "short_name": "Infoway",
+  "description": "Aprenda informática jogando com a turma do Prof. Leandro!",
+  "start_url": "/aprender",
+  "display": "standalone",
+  "background_color": "#121214",
+  "theme_color": "#58cc02",
+  "icons": [
+    {
+      "src": "/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

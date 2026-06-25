@@ -1,0 +1,49 @@
+import { z } from "zod";
+
+export const loginSchema = z.object({
+  email: z.string().email("E-mail inválido"),
+  password: z.string().min(6, "Mínimo 6 caracteres"),
+});
+
+export const cadastroSchema = z.object({
+  email: z.string().email("E-mail inválido"),
+  password: z.string().min(6, "Mínimo 6 caracteres"),
+  displayName: z.string().min(2, "Nome muito curto").max(50),
+  username: z
+    .string()
+    .min(3, "Mínimo 3 caracteres")
+    .max(20)
+    .regex(/^[a-z0-9_]+$/, "Use apenas letras minúsculas, números e _"),
+  inviteCode: z.string().min(4, "Código inválido"),
+  turmaId: z.string().uuid("Selecione sua turma"),
+});
+
+export const teacherCadastroSchema = z.object({
+  email: z.string().email("E-mail inválido"),
+  password: z.string().min(6, "Mínimo 6 caracteres"),
+  displayName: z.string().min(2, "Nome muito curto").max(50),
+  username: z
+    .string()
+    .min(3, "Mínimo 3 caracteres")
+    .max(20)
+    .regex(/^[a-z0-9_]+$/, "Use apenas letras minúsculas, números e _"),
+});
+
+export const questaoSchema = z.object({
+  enunciado: z.string().min(5),
+  tipo: z.enum(["multipla_escolha", "verdadeiro_falso"]),
+  explicacao: z.string().optional(),
+  quiz_id: z.string().uuid(),
+  alternativas: z
+    .array(
+      z.object({
+        texto: z.string().min(1),
+        correta: z.boolean(),
+      })
+    )
+    .min(2),
+});
+
+export type LoginInput = z.infer<typeof loginSchema>;
+export type CadastroInput = z.infer<typeof cadastroSchema>;
+export type QuestaoInput = z.infer<typeof questaoSchema>;

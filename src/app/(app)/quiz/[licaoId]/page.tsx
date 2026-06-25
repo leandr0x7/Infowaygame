@@ -1,0 +1,272 @@
+"use client";
+
+import { useParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { createClient } from "@/lib/supabase/client";
+import { useQuizSession } from "@/hooks/useQuizSession";
+import { QuestionCard } from "@/components/quiz/QuestionCard";
+import { FeedbackCard } from "@/components/quiz/FeedbackCard";
+import { WindowsSimulator } from "@/components/quiz/windows/WindowsSimulator";
+import { RewardScreen } from "@/components/rewards/RewardScreen";
+import { Button } from "@/components/ui/Button";
+import { slideInOut } from "@/lib/motion/presets";
+import { parsePracticeConfig } from "@/lib/simulator/parse-config";
+import { sortQuestoesPorDificuldade } from "@/lib/quiz/dificuldade";
+import { fetchRevisoesPendentes } from "@/lib/data/revisao";
+import type { Questao } from "@/types/database";
+
+const MILESTONES = [25, 50, 75, 100];
+
+export default function QuizPage() {
+  const params = useParams();
+  const licaoId = params.licaoId as string;
+  const [questoes, setQuestoes] = useState<Questao[]>([]);
+  const [quizId, setQuizId] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [direction, setDirection] = useState(1);
+  const [flashProgress, setFlashProgress] = useState(false);
+  const [streak, setStreak] = useState(0);
+  const crossedMilestones = useRef<Set<number>>(new Set());
+  const supabase = createClient();
+
+  useEffect(() => {
+    async function load() {
+      const [{ data: quiz }, { data: streakRow }] = await Promise.all([
+        supabase.from("quizzes").select("id").eq("licao_id", licaoId).single(),
+        supabase.auth.getUser().then(async ({ data: { user } }) => {
+          if (!user) return { data: null };
+          return supabase
+            .from("streaks")
+            .select("semanas_consecutivas")
+            .eq("profile_id", user.id)
+            .maybeSingle();
+        }),
+      ]);
+
+      if (streakRow?.semanas_consecutivas) {
+        setStreak(streakRow.semanas_consecutivas);
+      }
+
+      if (!quiz) {
+        setLoading(false);
+        return;
+      }
+      setQuizId(quiz.id);
+
+      const [{ data: qs }, revisoes] = await Promise.all([
+        supabase
+          .from("questoes")
+          .select("*, alternativas(*)")
+          .eq("quiz_id", quiz.id)
+          .order("ordem"),
+        fetchRevisoesPendentes(supabase, 2),
+      ]);
+
+      const lessonQuestions: Questao[] = (qs ?? []).map((q) => ({
+        ...q,
+        alternativas: (q.alternativas as Questao["alternativas"])?.sort(
+          (a, b) => a!.ordem - b!.ordem
+        ),
+      })) as Questao[];
+
+      const reviewQuestions: Questao[] = revisoes.map((r, i) => ({
+        id: r.variante_id ?? r.questao_origem_id,
+        quiz_id: quiz.id,
+        enunciado: r.enunciado,
+        tipo: r.formato,
+        ordem: -10 + i,
+        explicacao: r.explicacao,
+        dificuldade: r.dificuldade,
+        alternativas: r.alternativas,
+        revisao_id: r.revisao_id,
+        questao_origem_id: r.questao_origem_id,
+      }));
+
+      const merged = sortQuestoesPorDificuldade([
+        ...reviewQuestions,
+        ...lessonQuestions,
+      ]);
+
+      setQuestoes(merged);
+      setLoading(false);
+    }
+    load();
+  }, [licaoId]);
+
+  const session = useQuizSession(quizId, questoes, licaoId);
+
+  const progress =
+    session.total > 0
+      ? ((session.currentIndex + 1) / session.total) * 100
+      : 0;
+
+  useEffect(() => {
+    for (const m of MILESTONES) {
+      if (progress >= m && !crossedMilestones.current.has(m)) {
+        crossedMilestones.current.add(m);
+        setFlashProgress(true);
+        const t = setTimeout(() => setFlashProgress(false), 400);
+        return () => clearTimeout(t);
+      }
+    }
+  }, [progress]);
+
+  useEffect(() => {
+    if (!session.finished) return;
+    async function refreshStreak() {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      if (!user) return;
+      const { data } = await supabase
+        .from("streaks")
+        .select("semanas_consecutivas")
+        .eq("profile_id", user.id)
+        .maybeSingle();
+      if (data?.semanas_consecutivas != null) {
+        setStreak(data.semanas_consecutivas);
+      }
+    }
+    void refreshStreak();
+  }, [session.finished]);
+
+  if (loading) {
+    return (
+      <div className="space-y-4 py-12 animate-pulse">
+        <div className="h-2 bg-surface-elevated rounded-full" />
+        <div className="h-32 bg-surface-elevated rounded-2xl" />
+        <div className="h-12 bg-surface-elevated rounded-xl" />
+      </div>
+    );
+  }
+
+  if (questoes.length === 0) {
+    return (
+      <p className="text-center text-muted py-12">
+        Nenhuma pergunta nesta lição ainda.
+      </p>
+    );
+  }
+
+  if (session.finished && session.quizResult) {
+    return (
+      <RewardScreen
+        acertos={session.quizResult.acertos}
+        total={session.quizResult.total}
+        xpGanho={session.quizResult.xp_ganho}
+        streak={streak}
+        onContinue={session.handleContinue}
+      />
+    );
+  }
+
+  const questao = session.questaoAtual;
+  const isPractice = questao?.tipo === "pratica_windows";
+  const practiceConfig = isPractice
+    ? parsePracticeConfig(questao.configuracao_pratica)
+    : null;
+  const isReview = !!questao?.revisao_id;
+
+  const selectedAlt = questao?.alternativas?.find(
+    (a) => a.id === session.selectedId
+  );
+  const isCorrect = isPractice
+    ? session.showResult
+    : (selectedAlt?.correta ?? false);
+
+  return (
+    <div className="space-y-6 pb-4">
+      <div className="flex items-center justify-between">
+        <span className="text-sm text-muted">
+          {session.currentIndex + 1} / {session.total}
+          {isReview ? " · revisão" : ""}
+        </span>
+        <div className="h-2.5 flex-1 mx-4 rounded-full bg-surface-border overflow-hidden">
+          <motion.div
+            className={`h-full rounded-full ${
+              flashProgress ? "bg-white animate-progress-flash" : "bg-accent"
+            }`}
+            initial={{ width: 0 }}
+            animate={{ width: `${progress}%` }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+          />
+        </div>
+      </div>
+
+      {isPractice && practiceConfig ? (
+        <div className="-mx-2 min-h-[70vh]">
+          {!session.showResult && (
+            <WindowsSimulator
+              key={questao.id}
+              config={practiceConfig}
+              onSuccess={() => session.handlePracticeAnswer(true)}
+            />
+          )}
+        </div>
+      ) : (
+        <AnimatePresence mode="wait" custom={direction}>
+          {questao && (
+            <motion.div
+              key={session.currentIndex}
+              custom={direction}
+              variants={slideInOut}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.25, ease: "easeInOut" }}
+            >
+              <QuestionCard
+                questao={questao}
+                selectedId={session.selectedId}
+                onSelect={session.handleSelect}
+                showResult={session.showResult}
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
+      )}
+
+      {isPractice && !practiceConfig && questao && (
+        <p className="text-center text-sm text-red-400">
+          Configuração da prática inválida. Contate o professor.
+        </p>
+      )}
+
+      <AnimatePresence>
+        {session.showResult && questao && (
+          <motion.div
+            key="feedback"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="space-y-3 -mx-4"
+          >
+            <FeedbackCard
+              isCorrect={isCorrect}
+              explicacao={questao.explicacao}
+            />
+            <div className="px-4">
+              <Button
+                variant="duolingo"
+                fullWidth
+                size="lg"
+                onClick={() => {
+                  setDirection(1);
+                  session.handleNext();
+                }}
+                disabled={session.loading}
+              >
+                {session.loading
+                  ? "Finalizando..."
+                  : session.isLast
+                    ? "Ver resultado"
+                    : "Continuar"}
+              </Button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}

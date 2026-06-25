@@ -1,0 +1,250 @@
+export type UserRole = "student" | "teacher" | "admin";
+export type LicaoStatus = "locked" | "available" | "completed";
+export type LicaoTipo = "lesson" | "review" | "boss";
+export type QuestaoTipo =
+  | "multipla_escolha"
+  | "verdadeiro_falso"
+  | "pratica_windows";
+export type Dificuldade = "basico" | "intermediario" | "avancado";
+export type TipoNotificacao =
+  | "streak_risco"
+  | "inatividade"
+  | "ultrapassagem"
+  | "subiu_ranking"
+  | "conquista"
+  | "generica";
+
+export interface Profile {
+  id: string;
+  username: string;
+  display_name: string;
+  avatar_url: string | null;
+  bio: string | null;
+  role: UserRole;
+  turma_id: string | null;
+  dia_semana?: string | null;
+  turno?: string | null;
+  professor_nome?: string | null;
+  curso?: string | null;
+  xp_total: number;
+  codigo_aluno?: string | null;
+  liga_arena_id?: string | null;
+  created_at: string;
+}
+
+export interface Streak {
+  profile_id: string;
+  semanas_consecutivas: number;
+  ultima_semana_ativa: string | null;
+  recorde: number;
+}
+
+export interface Trilha {
+  id: string;
+  slug: string;
+  nome: string;
+  descricao: string | null;
+  icone: string;
+  ordem: number;
+  ilustracao?: string | null;
+  ativo?: boolean;
+}
+
+export interface Modulo {
+  id: string;
+  trilha_id: string;
+  titulo: string;
+  subtitulo: string | null;
+  ordem: number;
+  ilustracao?: string | null;
+}
+
+export interface Licao {
+  id: string;
+  modulo_id: string;
+  titulo: string;
+  tipo: LicaoTipo;
+  ordem: number;
+  ilustracao?: string | null;
+}
+
+export interface Quiz {
+  id: string;
+  licao_id: string;
+  xp_base: number;
+  tempo_estimado_min: number;
+}
+
+export interface Questao {
+  id: string;
+  quiz_id: string;
+  enunciado: string;
+  tipo: QuestaoTipo;
+  ordem: number;
+  explicacao: string | null;
+  ilustracao?: string | null;
+  dificuldade?: Dificuldade;
+  configuracao_pratica?: Record<string, unknown> | null;
+  alternativas?: Alternativa[];
+  /** Revisão espaçada vinculada (quando surfacing via RPC) */
+  revisao_id?: string;
+  questao_origem_id?: string;
+}
+
+/** Questão retornada pela RPC arena_questoes (alternativas embutidas) */
+export interface ArenaQuestao {
+  id: string;
+  enunciado: string;
+  tipo: QuestaoTipo;
+  explicacao: string | null;
+  ilustracao: string | null;
+  dificuldade: Dificuldade;
+  alternativas: Alternativa[];
+}
+
+export interface Alternativa {
+  id: string;
+  questao_id: string;
+  texto: string;
+  correta: boolean;
+  ordem: number;
+}
+
+export interface ProgressoLicao {
+  id: string;
+  profile_id: string;
+  licao_id: string;
+  status: LicaoStatus;
+  melhor_nota: number | null;
+  tentativas: number;
+}
+
+export interface LeaderboardEntry {
+  profile_id: string;
+  username: string;
+  display_name: string;
+  avatar_url: string | null;
+  xp_total: number;
+  xp_semana: number;
+  posicao: number;
+  turma_id?: string | null;
+}
+
+export interface ProgressoTrilha {
+  profile_id: string;
+  trilha_id: string;
+  trilha_nome: string;
+  slug: string;
+  total_licoes: number;
+  licoes_concluidas: number;
+  percentual: number;
+}
+
+export interface Turma {
+  id: string;
+  nome: string;
+  ano_letivo: string;
+  professor_id: string | null;
+  curso?: string | null;
+  turno?: string | null;
+  dia_semana?: string | null;
+  professor_nome?: string | null;
+}
+
+export interface Notificacao {
+  id: string;
+  profile_id: string;
+  tipo: TipoNotificacao;
+  titulo: string;
+  mensagem: string;
+  icone: string | null;
+  data: Record<string, unknown>;
+  lida: boolean;
+  created_at: string;
+}
+
+export interface ArenaResult {
+  xp_ganho: number;
+  acertos: number;
+  total: number;
+}
+
+export interface ArenaCompetitiveResult {
+  pontos_rodada: number;
+  acertos: number;
+  total: number;
+  tempo_total_ms?: number;
+  contou_ranking?: boolean;
+  pontos_temporada: number;
+  posicao_cohort?: number;
+  liga_id?: string;
+  already_finished?: boolean;
+}
+
+export interface InviteCode {
+  id: string;
+  turma_id: string | null;
+  code: string;
+  max_uses: number;
+  uses_count: number;
+  expires_at: string | null;
+  ativo: boolean;
+  universal?: boolean;
+}
+
+export interface AtividadeQuestao {
+  id: string;
+  atividade_id: string;
+  ordem: number;
+  enunciado: string;
+}
+
+export interface Atividade {
+  id: string;
+  titulo: string;
+  modulo_id: string | null;
+  licao_id: string | null;
+  aula_numero: number | null;
+  ordem_global: number;
+  ordem: number;
+  ativo: boolean;
+  created_at: string;
+  questoes?: AtividadeQuestao[];
+  modulo?: {
+    id: string;
+    titulo: string;
+    trilha?: { id: string; nome: string; ordem: number };
+  };
+}
+
+export interface AtividadeResposta {
+  id: string;
+  profile_id: string;
+  atividade_id: string;
+  respostas_json: Record<string, string>;
+  concluida_em: string;
+}
+
+export interface AtividadeComStatus extends Atividade {
+  concluida: boolean;
+  disponivel?: boolean;
+  resposta_id?: string;
+  total_questoes?: number;
+}
+
+export interface LicaoComProgresso extends Licao {
+  status: LicaoStatus;
+  quiz_id?: string;
+}
+
+export interface ModuloComLicoes extends Modulo {
+  licoes: LicaoComProgresso[];
+}
+
+export interface QuizResult {
+  xp_ganho: number;
+  acertos: number;
+  total: number;
+  nota: number;
+  already_finished?: boolean;
+}

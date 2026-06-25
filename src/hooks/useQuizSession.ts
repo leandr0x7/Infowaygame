@@ -1,0 +1,167 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { createClient } from "@/lib/supabase/client";
+import { clearLearnCache } from "@/lib/data/learn-cache";
+import { concluirRevisao } from "@/lib/data/revisao";
+import type { Questao, QuizResult } from "@/types/database";
+
+export function useQuizSession(
+  quizId: string,
+  questoes: Questao[],
+  licaoId: string
+) {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [showResult, setShowResult] = useState(false);
+  const [finished, setFinished] = useState(false);
+  const [quizResult, setQuizResult] = useState<QuizResult | null>(null);
+  const [tentativaId, setTentativaId] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const router = useRouter();
+  const supabase = createClient();
+
+  const questaoAtual = questoes[currentIndex];
+  const isLast = currentIndex === questoes.length - 1;
+  const isPractice = questaoAtual?.tipo === "pratica_windows";
+
+  async function startTentativa() {
+    if (tentativaId) return tentativaId;
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) return undefined;
+
+    const { data } = await supabase
+      .from("tentativas_quiz")
+      .insert({ quiz_id: quizId, profile_id: user.id })
+      .select("id")
+      .single();
+    if (data) setTentativaId(data.id);
+    return data?.id;
+  }
+
+  async function handleSelect(alternativaId: string) {
+    if (showResult || loading) return;
+    setSelectedId(alternativaId);
+    setShowResult(true);
+
+    const tid = await startTentativa();
+    if (!tid || !questaoAtual) return;
+
+    const alt = questaoAtual.alternativas?.find((a) => a.id === alternativaId);
+    const correta = alt?.correta ?? false;
+    await supabase.from("respostas_aluno").upsert(
+      {
+        tentativa_id: tid,
+        questao_id: questaoAtual.questao_origem_id ?? questaoAtual.id,
+        alternativa_id: alternativaId,
+        correta,
+      },
+      { onConflict: "tentativa_id,questao_id" }
+    );
+
+    if (questaoAtual.revisao_id) {
+      try {
+        await concluirRevisao(supabase, questaoAtual.revisao_id, correta);
+      } catch (e) {
+        console.error("[concluir_revisao]", e);
+      }
+    }
+
+    setAnswers((prev) => ({ ...prev, [questaoAtual.id]: alternativaId }));
+  }
+
+  async function handlePracticeAnswer(correta: boolean) {
+    if (showResult || loading || !correta || !questaoAtual) return;
+
+    const tid = await startTentativa();
+    if (!tid) return;
+
+    await supabase.from("respostas_aluno").upsert(
+      {
+        tentativa_id: tid,
+        questao_id: questaoAtual.id,
+        alternativa_id: null,
+        correta: true,
+      },
+      { onConflict: "tentativa_id,questao_id" }
+    );
+
+    setAnswers((prev) => ({ ...prev, [questaoAtual.id]: "practice_ok" }));
+    setSelectedId("practice_ok");
+    setShowResult(true);
+  }
+
+  async function handleNext() {
+    if (isLast) {
+      setLoading(true);
+      try {
+        const tid = await startTentativa();
+        if (!tid) return;
+
+        const { data, error } = await supabase.rpc("finalizar_quiz", {
+          p_tentativa_id: tid,
+        });
+
+        if (error) {
+          console.error("[finalizar_quiz]", error.message);
+          return;
+        }
+
+        if (data) {
+          let result = data as QuizResult;
+          if (result.already_finished && result.total == null) {
+            const { data: tentativa } = await supabase
+              .from("tentativas_quiz")
+              .select("acertos, total, xp_ganho")
+              .eq("id", tid)
+              .single();
+            if (tentativa) {
+              result = {
+                ...result,
+                acertos: tentativa.acertos ?? 0,
+                total: tentativa.total ?? questoes.length,
+                xp_ganho: tentativa.xp_ganho ?? result.xp_ganho,
+              };
+            }
+          }
+          setQuizResult(result);
+          setFinished(true);
+          window.dispatchEvent(new CustomEvent("profile-stats-changed"));
+        }
+      } finally {
+        setLoading(false);
+      }
+    } else {
+      setCurrentIndex((i) => i + 1);
+      const nextId = questoes[currentIndex + 1]?.id;
+      setSelectedId(nextId ? (answers[nextId] ?? null) : null);
+      setShowResult(nextId ? !!answers[nextId] : false);
+    }
+  }
+
+  function handleContinue() {
+    clearLearnCache();
+    router.push("/aprender");
+  }
+
+  return {
+    currentIndex,
+    questaoAtual,
+    selectedId,
+    showResult,
+    finished,
+    quizResult,
+    loading,
+    isLast,
+    isPractice,
+    total: questoes.length,
+    handleSelect,
+    handlePracticeAnswer,
+    handleNext,
+    handleContinue,
+  };
+}

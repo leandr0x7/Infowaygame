@@ -1,0 +1,3 @@
+-- seed_atividades.sql (legado)
+-- Substituído por seed_atividades_apostila.sql com questões reais extraídas dos PDFs.
+-- Execute: supabase/seed_atividades_apostila.sql

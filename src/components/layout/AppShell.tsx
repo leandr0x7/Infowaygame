@@ -1,0 +1,206 @@
+"use client";
+
+
+
+import { useCallback, useEffect, useState } from "react";
+
+import { usePathname } from "next/navigation";
+
+import { createClient } from "@/lib/supabase/client";
+
+import { isStreakAtRisk } from "@/lib/gamification/streak";
+
+import { TopStatsBar } from "./TopStatsBar";
+
+import { BottomNav } from "./BottomNav";
+
+import { StreakAlertToast } from "@/components/notifications/StreakAlertToast";
+
+
+
+interface AppShellProps {
+
+  children: React.ReactNode;
+
+  showStats?: boolean;
+
+}
+
+
+
+export function AppShell({ children, showStats = true }: AppShellProps) {
+
+  const pathname = usePathname();
+
+  const [xp, setXp] = useState(0);
+
+  const [streak, setStreak] = useState(0);
+
+  const [ultimaSemanaAtiva, setUltimaSemanaAtiva] = useState<string | null>(
+
+    null
+
+  );
+
+  const [toastDismissed, setToastDismissed] = useState(false);
+
+
+
+  const loadStats = useCallback(async () => {
+
+    const supabase = createClient();
+
+    const {
+
+      data: { user },
+
+    } = await supabase.auth.getUser();
+
+    if (!user) {
+
+      setXp(0);
+
+      setStreak(0);
+
+      setUltimaSemanaAtiva(null);
+
+      return;
+
+    }
+
+
+
+    const [{ data: profile }, { data: streakRow }] = await Promise.all([
+
+      supabase
+
+        .from("profiles")
+
+        .select("xp_total")
+
+        .eq("id", user.id)
+
+        .single(),
+
+      supabase
+
+        .from("streaks")
+
+        .select("semanas_consecutivas, ultima_semana_ativa")
+
+        .eq("profile_id", user.id)
+
+        .single(),
+
+    ]);
+
+
+
+    setXp(profile?.xp_total ?? 0);
+
+    setStreak(streakRow?.semanas_consecutivas ?? 0);
+
+    setUltimaSemanaAtiva(streakRow?.ultima_semana_ativa ?? null);
+
+  }, []);
+
+
+
+  useEffect(() => {
+
+    const supabase = createClient();
+
+
+
+    loadStats();
+
+
+
+    const onStatsChange = () => {
+
+      void loadStats();
+
+    };
+
+    window.addEventListener("profile-stats-changed", onStatsChange);
+
+
+
+    const {
+
+      data: { subscription },
+
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+
+      if (session?.user) {
+
+        void loadStats();
+
+      } else {
+
+        setXp(0);
+
+        setStreak(0);
+
+        setUltimaSemanaAtiva(null);
+
+      }
+
+    });
+
+
+
+    return () => {
+
+      window.removeEventListener("profile-stats-changed", onStatsChange);
+
+      subscription.unsubscribe();
+
+    };
+
+  }, [loadStats]);
+
+
+
+  useEffect(() => {
+
+    void loadStats();
+
+  }, [pathname, loadStats]);
+
+
+
+  const streakAtRisk =
+
+    !toastDismissed &&
+
+    isStreakAtRisk(streak, ultimaSemanaAtiva);
+
+
+
+  return (
+
+    <div className="flex min-h-screen flex-col bg-background">
+
+      <StreakAlertToast
+
+        visible={streakAtRisk}
+
+        streak={streak}
+
+        onDismiss={() => setToastDismissed(true)}
+
+      />
+
+      {showStats && <TopStatsBar xp={xp} streak={streak} />}
+
+      <main className="flex-1 pb-24 px-4 max-w-lg mx-auto w-full">{children}</main>
+
+      <BottomNav />
+
+    </div>
+
+  );
+
+}
+
