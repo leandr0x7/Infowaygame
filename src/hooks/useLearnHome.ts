@@ -78,6 +78,19 @@ export function useLearnHome(trilhaSlug?: string) {
       }
     }
 
+    void supabase.auth.getUser().then(({ data: { user } }) => {
+      if (!user) {
+        if (!cancelled) {
+          setTrilhas([]);
+          setAtiva(null);
+          setError("Faça login para continuar.");
+          setBootstrapping(false);
+        }
+        return;
+      }
+      void loadTrilhas(user.id);
+    });
+
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {

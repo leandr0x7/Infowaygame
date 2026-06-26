@@ -4,6 +4,81 @@ import { cookies } from "next/headers";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
+const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY ?? "";
+
+async function callRedeemRpc(
+  accessToken: string,
+  body: Record<string, unknown>
+): Promise<{ ok: boolean; data?: Record<string, unknown>; error?: string }> {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/resgatar_codigo_convite`, {
+    method: "POST",
+    headers: {
+      apikey: SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${accessToken}`,
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify(body),
+  });
+
+  const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+
+  if (!res.ok) {
+    const msg =
+      (data.message as string) ??
+      (data.error as string) ??
+      `Erro ao vincular turma (${res.status})`;
+    return { ok: false, error: msg };
+  }
+
+  if (data.success === false) {
+    return { ok: false, error: String(data.error ?? "Erro ao vincular turma") };
+  }
+
+  return { ok: true, data };
+}
+
+async function redeemWithoutSession(
+  userId: string,
+  body: Record<string, unknown>
+): Promise<{ ok: boolean; data?: Record<string, unknown>; error?: string }> {
+  if (!SUPABASE_SERVICE_ROLE_KEY) {
+    return {
+      ok: false,
+      error:
+        "Conta criada, mas confirme seu e-mail e faça login para concluir o cadastro. (Ou desative confirmação de e-mail no Supabase.)",
+    };
+  }
+
+  const res = await fetch(
+    `${SUPABASE_URL}/rest/v1/rpc/resgatar_codigo_convite_para_usuario`,
+    {
+      method: "POST",
+      headers: {
+        apikey: SUPABASE_SERVICE_ROLE_KEY,
+        Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({ p_user_id: userId, ...body }),
+    }
+  );
+
+  const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+
+  if (!res.ok) {
+    return {
+      ok: false,
+      error: String(data.message ?? data.error ?? "Erro ao vincular turma"),
+    };
+  }
+
+  if (data.success === false) {
+    return { ok: false, error: String(data.error ?? "Erro ao vincular turma") };
+  }
+
+  return { ok: true, data };
+}
 
 export async function POST(request: Request) {
   if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
@@ -59,7 +134,10 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: msg }, { status: 400 });
     }
 
-    return NextResponse.json({ success: true });
+    return NextResponse.json({
+      success: true,
+      needsEmailConfirmation: !signData.access_token,
+    });
   }
 
   const codeRes = await fetch(
@@ -85,7 +163,7 @@ export async function POST(request: Request) {
 
   if (!turmaId && (!professor || !dia || !turno)) {
     return NextResponse.json(
-      { error: "Selecione sua turma" },
+      { error: "Selecione professor, dia e horário da turma" },
       { status: 400 }
     );
   }
@@ -122,36 +200,56 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: msg }, { status: 400 });
   }
 
-  const cookieStore = await cookies();
-  const supabase = createServerClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-    cookies: {
-      getAll() {
-        return cookieStore.getAll();
-      },
-      setAll(cookiesToSet) {
-        cookiesToSet.forEach(({ name, value, options }) =>
-          cookieStore.set(name, value, options)
-        );
-      },
-    },
-  });
+  const redeemPayload = {
+    p_code: String(inviteCode).trim(),
+    p_turma_id: turmaId ?? null,
+    p_professor_nome: professor ?? null,
+    p_dia_semana: dia ?? null,
+    p_turno: turno ?? null,
+  };
+
+  let redeemResult: { ok: boolean; data?: Record<string, unknown>; error?: string };
 
   if (signData.access_token) {
+    const cookieStore = await cookies();
+    const supabase = createServerClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      cookies: {
+        getAll() {
+          return cookieStore.getAll();
+        },
+        setAll(cookiesToSet) {
+          cookiesToSet.forEach(({ name, value, options }) =>
+            cookieStore.set(name, value, options)
+          );
+        },
+      },
+    });
+
     await supabase.auth.setSession({
       access_token: signData.access_token,
       refresh_token: signData.refresh_token,
     });
+
+    redeemResult = await callRedeemRpc(signData.access_token, redeemPayload);
+  } else if (signData.user?.id) {
+    redeemResult = await redeemWithoutSession(signData.user.id, redeemPayload);
+  } else {
+    return NextResponse.json(
+      { error: "Conta não criada. Tente novamente." },
+      { status: 400 }
+    );
   }
 
-  if (signData.user?.id) {
-    await supabase.rpc("resgatar_codigo_convite", {
-      p_code: String(inviteCode).trim(),
-      p_turma_id: turmaId ?? null,
-      p_professor_nome: professor ?? null,
-      p_dia_semana: dia ?? null,
-      p_turno: turno ?? null,
-    });
+  if (!redeemResult.ok) {
+    return NextResponse.json(
+      { error: redeemResult.error ?? "Erro ao vincular turma" },
+      { status: 400 }
+    );
   }
 
-  return NextResponse.json({ success: true });
+  return NextResponse.json({
+    success: true,
+    needsEmailConfirmation: !signData.access_token,
+    turmaNome: redeemResult.data?.turma_nome,
+  });
 }

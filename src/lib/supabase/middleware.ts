@@ -11,7 +11,10 @@ export async function updateSession(request: NextRequest) {
   const path = request.nextUrl.pathname;
   const hasAuth = hasAuthCookie(request);
 
-  const isAuthRoute = path.startsWith("/login") || path.startsWith("/cadastro");
+  const isAuthRoute =
+    path.startsWith("/login") ||
+    path.startsWith("/cadastro") ||
+    path.startsWith("/completar-cadastro");
   const isPublicRoute =
     isAuthRoute || path === "/" || path.startsWith("/api/");
 
@@ -21,11 +24,8 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  if (hasAuth && isAuthRoute) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/aprender";
-    return NextResponse.redirect(url);
-  }
+  // Não redireciona login/cadastro → app só por cookie: cookie pode estar
+  // expirado e causava loop (login ↔ aprender) com sessão vazia.
 
   return NextResponse.next();
 }

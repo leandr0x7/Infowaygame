@@ -35,6 +35,7 @@ import {
 
 import type { Turma } from "@/types/database";
 import type { AuthRole } from "@/components/auth/RolePicker";
+import { redirectAfterLogin } from "@/lib/auth/redirect-after-login";
 
 
 
@@ -140,29 +141,6 @@ function SelectField({
 
 
 
-async function redirectAfterLogin(
-  supabase: ReturnType<typeof createClient>,
-  router: ReturnType<typeof useRouter>,
-  expectedRole: AuthRole
-) {
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("role")
-    .single();
-
-  const isTeacher =
-    profile?.role === "teacher" || profile?.role === "admin";
-
-  if (expectedRole === "teacher" && !isTeacher) {
-    router.push("/aprender");
-  } else if (isTeacher) {
-    router.push("/professor");
-  } else {
-    router.push("/aprender");
-  }
-  router.refresh();
-}
-
 export function LoginForm({
   supabaseUrl,
   supabaseAnonKey,
@@ -209,54 +187,31 @@ export function LoginForm({
 
     setLoading(true);
 
-
-
-    let authError: { message: string; status?: number; name?: string } | null =
-
-      null;
-
-
-
     try {
-
-      const result = await supabase.auth.signInWithPassword({
-
-        email,
-
-        password,
-
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
       });
 
-      authError = result.error;
+      const data = await res.json().catch(() => ({}));
 
+      if (!res.ok) {
+        setError(
+          typeof data.error === "string"
+            ? data.error
+            : "E-mail ou senha incorretos"
+        );
+        setLoading(false);
+        return;
+      }
+
+      await redirectAfterLogin(supabase, router, role);
     } catch {
-
-      setLoading(false);
-
-      setError("Falha de conexão com Supabase no navegador");
-
-      return;
-
+      setError("Falha de conexão. Tente novamente.");
     }
-
-
 
     setLoading(false);
-
-
-
-    if (authError) {
-
-      setError(authError.message);
-
-      return;
-
-    }
-
-
-
-    await redirectAfterLogin(supabase, router, role);
-
   }
 
 
@@ -893,91 +848,43 @@ function StudentCadastroForm({ supabaseUrl, supabaseAnonKey }: SupabaseConfig) {
 
 
 
-    const { data: signUpData, error: signUpError } =
-
-      await supabase.auth.signUp({
-
+    const signupRes = await fetch("/api/auth/signup", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
         email: form.email,
-
         password: form.password,
+        username: form.username,
+        displayName: form.displayName,
+        inviteCode: form.inviteCode.trim(),
+        turmaId: turmaId || null,
+        professor: form.professor,
+        dia: form.dia,
+        turno: form.horario,
+        role: "student",
+      }),
+    });
 
-        options: {
+    const signupData = await signupRes.json().catch(() => ({}));
 
-          data: {
-
-            username: form.username,
-
-            display_name: form.displayName,
-
-          },
-
-        },
-
-      });
-
-
-
-    if (signUpError) {
-
-      setError(signUpError.message);
-
-      setLoading(false);
-
-      return;
-
-    }
-
-
-
-    if (signUpData.user) {
-
-      const { data: redeem, error: redeemError } = await supabase.rpc(
-
-        "resgatar_codigo_convite",
-
-        {
-
-          p_code: form.inviteCode.trim(),
-
-          p_turma_id: turmaId || null,
-
-          p_professor_nome: form.professor,
-
-          p_dia_semana: form.dia,
-
-          p_turno: form.horario,
-
-        }
-
+    if (!signupRes.ok) {
+      setError(
+        typeof signupData.error === "string"
+          ? signupData.error
+          : "Erro ao criar conta"
       );
-
-
-
-      if (redeemError) {
-
-        setError(`Erro ao vincular turma: ${redeemError.message}`);
-
-        setLoading(false);
-
-        return;
-
-      }
-
-
-
-      if (redeem && !redeem.success) {
-
-        setError(redeem.error ?? "Erro ao vincular turma");
-
-        setLoading(false);
-
-        return;
-
-      }
-
+      setLoading(false);
+      return;
     }
 
-
+    if (signupData.needsEmailConfirmation) {
+      setError(
+        "Conta criada! Confirme seu e-mail (link enviado) e depois faça login."
+      );
+      setLoading(false);
+      router.push("/login?role=student");
+      return;
+    }
 
     setLoading(false);
 

@@ -1,0 +1,147 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { createClient } from "@/lib/supabase/client";
+import { Card } from "@/components/ui/Card";
+import { Button } from "@/components/ui/Button";
+import type { Profile } from "@/types/database";
+import { hasTurmaIdentity } from "@/lib/data/turma-match";
+
+type GuardState = "loading" | "ready" | "blocked";
+
+interface AuthGuardProps {
+  children: React.ReactNode;
+}
+
+/** Sessão real + perfil mínimo antes de liberar o app. */
+export function AuthGuard({ children }: AuthGuardProps) {
+  const router = useRouter();
+  const [state, setState] = useState<GuardState>("loading");
+  const [profile, setProfile] = useState<Profile | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    const supabase = createClient();
+
+    async function verify() {
+      const {
+        data: { user },
+        error: userError,
+      } = await supabase.auth.getUser();
+
+      if (cancelled) return;
+
+      if (userError || !user) {
+        await supabase.auth.signOut();
+        router.replace("/login");
+        return;
+      }
+
+      const { data: p, error: profileError } = await supabase
+        .from("profiles")
+        .select("*")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      if (cancelled) return;
+
+      if (profileError || !p) {
+        setProfile(null);
+        setState("blocked");
+        return;
+      }
+
+      const typed = p as Profile;
+      const isTeacher =
+        typed.role === "teacher" || typed.role === "admin";
+
+      if (!isTeacher) {
+        let turmaRow = null;
+        if (typed.turma_id) {
+          const { data: t } = await supabase
+            .from("turmas")
+            .select("dia_semana, turno, professor_nome")
+            .eq("id", typed.turma_id)
+            .maybeSingle();
+          turmaRow = t;
+        }
+
+        if (!hasTurmaIdentity(typed, turmaRow)) {
+          setProfile(typed);
+          setState("blocked");
+          return;
+        }
+      }
+
+      setProfile(typed);
+      setState("ready");
+    }
+
+    void verify();
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!session?.user) {
+        router.replace("/login");
+      }
+    });
+
+    return () => {
+      cancelled = true;
+      subscription.unsubscribe();
+    };
+  }, [router]);
+
+  if (state === "loading") {
+    return (
+      <div className="flex flex-1 items-center justify-center py-24">
+        <p className="text-sm text-muted animate-pulse">Verificando sessão…</p>
+      </div>
+    );
+  }
+
+  if (state === "blocked") {
+    return (
+      <Card className="my-8 space-y-4 p-6 text-center">
+        <h1 className="text-lg font-bold">Cadastro incompleto</h1>
+        <p className="text-sm text-muted">
+          {profile
+            ? "Sua conta existe, mas falta vincular a turma (código INFO + professor, dia e horário)."
+            : "Você entrou com uma sessão inválida ou sem perfil no sistema. Crie uma conta ou entre com outro e-mail."}
+        </p>
+        <div className="flex flex-col gap-2">
+          {profile ? (
+            <Link href="/completar-cadastro">
+              <Button type="button" variant="duolingo" fullWidth>
+                Completar cadastro
+              </Button>
+            </Link>
+          ) : (
+            <Link href="/cadastro?role=student">
+              <Button type="button" variant="duolingo" fullWidth>
+                Criar conta
+              </Button>
+            </Link>
+          )}
+          <Button
+            type="button"
+            variant="ghost"
+            fullWidth
+            onClick={async () => {
+              const supabase = createClient();
+              await supabase.auth.signOut();
+              router.replace("/login");
+            }}
+          >
+            Sair e tentar outro login
+          </Button>
+        </div>
+      </Card>
+    );
+  }
+
+  return <>{children}</>;
+}
