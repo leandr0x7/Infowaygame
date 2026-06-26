@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { Card } from "@/components/ui/Card";
@@ -9,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import type { Profile } from "@/types/database";
 import { hasTurmaIdentity } from "@/lib/data/turma-match";
 
-type GuardState = "loading" | "ready" | "blocked";
+type GuardState = "loading" | "ready" | "blocked" | "unauthenticated";
 
 interface AuthGuardProps {
   children: React.ReactNode;
@@ -17,7 +16,6 @@ interface AuthGuardProps {
 
 /** Sessão real + perfil mínimo antes de liberar o app. */
 export function AuthGuard({ children }: AuthGuardProps) {
-  const router = useRouter();
   const [state, setState] = useState<GuardState>("loading");
   const [profile, setProfile] = useState<Profile | null>(null);
 
@@ -34,8 +32,7 @@ export function AuthGuard({ children }: AuthGuardProps) {
       if (cancelled) return;
 
       if (userError || !user) {
-        await supabase.auth.signOut();
-        router.replace("/login");
+        setState("unauthenticated");
         return;
       }
 
@@ -84,8 +81,8 @@ export function AuthGuard({ children }: AuthGuardProps) {
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (!session?.user) {
-        router.replace("/login");
+      if (!session?.user && !cancelled) {
+        setState("unauthenticated");
       }
     });
 
@@ -93,13 +90,29 @@ export function AuthGuard({ children }: AuthGuardProps) {
       cancelled = true;
       subscription.unsubscribe();
     };
-  }, [router]);
+  }, []);
 
   if (state === "loading") {
     return (
-      <div className="flex flex-1 items-center justify-center py-24">
+      <div className="flex flex-1 flex-col items-center justify-center gap-3 py-24">
         <p className="text-sm text-muted animate-pulse">Verificando sessão…</p>
       </div>
+    );
+  }
+
+  if (state === "unauthenticated") {
+    return (
+      <Card className="my-8 space-y-4 p-6 text-center">
+        <h1 className="text-lg font-bold">Sessão expirada</h1>
+        <p className="text-sm text-muted">
+          Faça login para continuar usando o Infoway.
+        </p>
+        <a href="/auth/signout" className="block w-full">
+          <Button type="button" variant="duolingo" fullWidth>
+            Ir para o login
+          </Button>
+        </a>
+      </Card>
     );
   }
 
@@ -126,18 +139,11 @@ export function AuthGuard({ children }: AuthGuardProps) {
               </Button>
             </Link>
           )}
-          <Button
-            type="button"
-            variant="ghost"
-            fullWidth
-            onClick={async () => {
-              const supabase = createClient();
-              await supabase.auth.signOut();
-              router.replace("/login");
-            }}
-          >
-            Sair e tentar outro login
-          </Button>
+          <a href="/auth/signout" className="block w-full">
+            <Button type="button" variant="ghost" fullWidth>
+              Fazer login com outra conta
+            </Button>
+          </a>
         </div>
       </Card>
     );

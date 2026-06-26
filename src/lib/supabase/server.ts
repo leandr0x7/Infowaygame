@@ -23,11 +23,13 @@ export async function createClient() {
   });
 }
 
-/** Lê usuário dos cookies sem chamada de rede (evita falha SSL no Windows) */
+/** Valida sessão com o Supabase (não só lê cookie em cache). */
 export async function getSessionUser() {
   const supabase = await createClient();
   const {
-    data: { session },
-  } = await supabase.auth.getSession();
-  return session?.user ?? null;
+    data: { user },
+    error,
+  } = await supabase.auth.getUser();
+  if (error || !user) return null;
+  return user;
 }

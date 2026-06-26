@@ -86,7 +86,7 @@ export default function RankingPage() {
 
         .eq("id", user.id)
 
-        .single();
+        .maybeSingle();
 
 
 
@@ -102,7 +102,7 @@ export default function RankingPage() {
 
           .eq("id", profile.turma_id)
 
-          .single();
+          .maybeSingle();
 
         turma = (t as Turma | null) ?? null;
 

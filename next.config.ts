@@ -8,7 +8,9 @@ loadEnvConfig(projectDir);
 
 const withPWA = withPWAInit({
   dest: "public",
-  disable: process.env.NODE_ENV === "development",
+  disable:
+    process.env.NODE_ENV === "development" ||
+    process.env.VERCEL_ENV === "preview",
   register: true,
   workboxOptions: {
     skipWaiting: true,

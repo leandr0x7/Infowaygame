@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Settings, LogOut, LifeBuoy } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { signOutAndGoLogin } from "@/lib/auth/sign-out-client";
 import { Button } from "@/components/ui/Button";
 import { feedbackSpring } from "@/lib/motion/presets";
 import {
@@ -35,10 +36,8 @@ export default function PerfilPage() {
 
   const handleLogout = useCallback(async () => {
     setLoggingOut(true);
-    const supabase = createClient();
-    await supabase.auth.signOut();
-    router.replace("/login");
-  }, [router]);
+    await signOutAndGoLogin();
+  }, []);
 
   const handleAvatarChange = useCallback((url: string) => {
     setProfile((p) => (p ? { ...p, avatar_url: url } : p));

@@ -14,7 +14,8 @@ export async function updateSession(request: NextRequest) {
   const isAuthRoute =
     path.startsWith("/login") ||
     path.startsWith("/cadastro") ||
-    path.startsWith("/completar-cadastro");
+    path.startsWith("/completar-cadastro") ||
+    path.startsWith("/auth/");
   const isPublicRoute =
     isAuthRoute || path === "/" || path.startsWith("/api/");
 

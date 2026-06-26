@@ -32,7 +32,7 @@ function AprenderContent() {
         .from("streaks")
         .select("*")
         .eq("profile_id", user.id)
-        .single()
+        .maybeSingle()
         .then(({ data }) => setStreak(data as Streak | null));
     });
   }, []);
@@ -58,8 +58,14 @@ function AprenderContent() {
 
   if (error && !home) {
     return (
-      <Card className="text-center py-8">
+      <Card className="space-y-4 text-center py-8">
         <p className="text-muted">{error}</p>
+        <a
+          href="/auth/signout"
+          className="inline-flex rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-white"
+        >
+          Fazer login
+        </a>
       </Card>
     );
   }

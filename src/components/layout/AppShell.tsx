@@ -80,7 +80,7 @@ export function AppShell({ children, showStats = true }: AppShellProps) {
 
         .eq("id", user.id)
 
-        .single(),
+        .maybeSingle(),
 
       supabase
 
@@ -90,7 +90,7 @@ export function AppShell({ children, showStats = true }: AppShellProps) {
 
         .eq("profile_id", user.id)
 
-        .single(),
+        .maybeSingle(),
 
     ]);
 
