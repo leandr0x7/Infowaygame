@@ -1,15 +1,12 @@
 "use client";
 
-
-
+import { useEffect, useMemo, useRef } from "react";
+import { useSounds } from "@/contexts/SoundsContext";
 import { motion } from "framer-motion";
-
 import { Card } from "@/components/ui/Card";
-
 import { shakeError } from "@/lib/motion/presets";
-
+import { shuffleAlternativas } from "@/lib/quiz/shuffle-alternativas";
 import type { Questao, Alternativa } from "@/types/database";
-
 
 
 interface QuestionCardProps {
@@ -21,6 +18,9 @@ interface QuestionCardProps {
   onSelect: (alternativaId: string) => void;
 
   showResult?: boolean;
+
+  /** Quando o servidor valida (Arena comp/duelo), informa se a escolha foi correta. */
+  resultCorrect?: boolean;
 
   disabled?: boolean;
 
@@ -44,27 +44,45 @@ export function QuestionCard({
 
   showResult,
 
+  resultCorrect,
+
   disabled,
 
 }: QuestionCardProps) {
+  const { playCorrect, playIncorrect, playTap } = useSounds();
+  const resultPlayedRef = useRef(false);
 
-  const hasWrong =
+  const alternativas = useMemo(
+    () => shuffleAlternativas(questao.alternativas ?? []),
+    [questao.id, questao.alternativas]
+  );
 
-    showResult &&
+  const selectedAlt = alternativas.find((a) => a.id === selectedId);
+  const selectionIsCorrect =
 
-    selectedId &&
+    resultCorrect !== undefined
 
-    !questao.alternativas?.find((a) => a.id === selectedId)?.correta;
+      ? resultCorrect
 
-  const hasCorrect =
+      : (selectedAlt?.correta ?? false);
 
-    showResult &&
+  const hasWrong = showResult && selectedId && !selectionIsCorrect;
 
-    selectedId &&
+  const hasCorrect = showResult && selectedId && selectionIsCorrect;
 
-    questao.alternativas?.find((a) => a.id === selectedId)?.correta;
-
-
+  useEffect(() => {
+    if (!showResult || !selectedId) {
+      resultPlayedRef.current = false;
+      return;
+    }
+    if (resultPlayedRef.current) return;
+    resultPlayedRef.current = true;
+    if (selectionIsCorrect) {
+      playCorrect();
+    } else {
+      playIncorrect();
+    }
+  }, [showResult, selectedId, selectionIsCorrect, playCorrect, playIncorrect]);
 
   return (
 
@@ -110,8 +128,7 @@ export function QuestionCard({
 
         <div className="flex flex-col gap-2">
 
-          {questao.alternativas?.map((alt: Alternativa, i: number) => {
-
+          {alternativas.map((alt: Alternativa, i: number) => {
             const isSelected = selectedId === alt.id;
 
             let style =
@@ -124,7 +141,11 @@ export function QuestionCard({
 
                 style = "border-[#58cc02] border-b-[#46a302] bg-[#58cc02]/10";
 
-              else if (isSelected && !alt.correta)
+              else if (isSelected && selectionIsCorrect)
+
+                style = "border-[#58cc02] border-b-[#46a302] bg-[#58cc02]/10";
+
+              else if (isSelected && !selectionIsCorrect)
 
                 style = "border-red-500 border-b-red-700 bg-red-500/10";
 
@@ -146,7 +167,10 @@ export function QuestionCard({
 
                 disabled={disabled || showResult}
 
-                onClick={() => onSelect(alt.id)}
+                onClick={() => {
+                  playTap();
+                  onSelect(alt.id);
+                }}
 
                 initial={{ opacity: 0, x: -12 }}
 

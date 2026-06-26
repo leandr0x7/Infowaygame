@@ -2,11 +2,15 @@
 
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { createClient } from "@/lib/supabase/client";
 import { useLearnHome } from "@/hooks/useLearnHome";
 import { TrilhaList } from "@/components/learn/TrilhaList";
 import { TrilhaPathView } from "@/components/learn/TrilhaPathView";
+import { AprenderStreakCard } from "@/components/learn/AprenderStreakCard";
 import { LearnSkeleton, LearnPathSkeleton } from "@/components/learn/LearnSkeleton";
 import { Card } from "@/components/ui/Card";
+import { diasStreakAtivos, estudouHoje } from "@/lib/gamification/streak";
+import type { Streak } from "@/types/database";
 
 function AprenderContent() {
   const router = useRouter();
@@ -14,10 +18,24 @@ function AprenderContent() {
   const slugFromUrl = searchParams.get("trilha") ?? undefined;
 
   const [activeSlug, setActiveSlug] = useState<string | undefined>(slugFromUrl);
+  const [streak, setStreak] = useState<Streak | null>(null);
 
   useEffect(() => {
     setActiveSlug(slugFromUrl);
   }, [slugFromUrl]);
+
+  useEffect(() => {
+    const supabase = createClient();
+    supabase.auth.getUser().then(({ data: { user } }) => {
+      if (!user) return;
+      supabase
+        .from("streaks")
+        .select("*")
+        .eq("profile_id", user.id)
+        .single()
+        .then(({ data }) => setStreak(data as Streak | null));
+    });
+  }, []);
 
   const { home, loading, pathLoading, error } = useLearnHome(activeSlug);
 
@@ -57,12 +75,24 @@ function AprenderContent() {
   const { trilhas, ativa } = home;
 
   if (!activeSlug) {
-    return <TrilhaList trilhas={trilhas} onSelect={selectTrilha} />;
+    return (
+      <div className="space-y-4">
+        <AprenderStreakCard
+          diasConsecutivos={diasStreakAtivos(streak)}
+          estudouHoje={estudouHoje(streak?.ultimo_dia_ativo)}
+        />
+        <TrilhaList trilhas={trilhas} onSelect={selectTrilha} />
+      </div>
+    );
   }
 
   if (pathLoading) {
     return (
       <div className="space-y-4">
+        <AprenderStreakCard
+          diasConsecutivos={diasStreakAtivos(streak)}
+          estudouHoje={estudouHoje(streak?.ultimo_dia_ativo)}
+        />
         <button
           type="button"
           onClick={exitTrilha}
@@ -94,7 +124,15 @@ function AprenderContent() {
     );
   }
 
-  return <TrilhaPathView data={ativa} onExit={exitTrilha} />;
+  return (
+    <div className="space-y-4">
+      <AprenderStreakCard
+        diasConsecutivos={diasStreakAtivos(streak)}
+        estudouHoje={estudouHoje(streak?.ultimo_dia_ativo)}
+      />
+      <TrilhaPathView data={ativa} onExit={exitTrilha} />
+    </div>
+  );
 }
 
 export default function AprenderPage() {

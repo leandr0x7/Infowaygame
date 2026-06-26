@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Swords, Trophy } from "lucide-react";
@@ -111,7 +112,10 @@ export function AmigosGrid({
           key={amigo.id}
           className={`flex flex-col gap-3 border ${patente.borderClass} ${patente.cardClass}`}
         >
-          <div className="flex items-center gap-3">
+          <Link
+            href={`/perfil/${amigo.username}`}
+            className="flex items-center gap-3 rounded-lg -m-1 p-1 hover:bg-surface-elevated/80 transition-colors"
+          >
             {amigo.avatar_url ? (
               <div className="relative h-11 w-11 rounded-full overflow-hidden border border-surface-border shrink-0">
                 <Image
@@ -131,7 +135,7 @@ export function AmigosGrid({
               <p className="font-semibold truncate">{amigo.display_name}</p>
               <p className="text-xs text-muted">@{amigo.username}</p>
             </div>
-          </div>
+          </Link>
           <div className="flex items-center gap-2 text-xs text-muted">
             <Trophy size={12} className={patente.iconClass} />
             <span className={patente.textClass}>Patente {patente.nome}</span>

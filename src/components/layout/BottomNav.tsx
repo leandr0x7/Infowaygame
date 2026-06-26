@@ -10,6 +10,7 @@ import {
   User,
 } from "lucide-react";
 import { useAtividadesBadge } from "@/hooks/useAtividadesBadge";
+import { useSounds } from "@/contexts/SoundsContext";
 
 
 
@@ -21,7 +22,7 @@ const navItems = [
 
   { href: "/pratica", label: "Arena", icon: Swords },
 
-  { href: "/ranking", label: "Rank. XP", icon: Trophy },
+  { href: "/ranking", label: "Ranking", icon: Trophy },
 
   { href: "/perfil", label: "Perfil", icon: User },
 
@@ -33,6 +34,7 @@ export function BottomNav() {
 
   const pathname = usePathname();
   const atividadesConcluidas = useAtividadesBadge();
+  const { playTap } = useSounds();
 
 
 
@@ -57,6 +59,8 @@ export function BottomNav() {
               key={href}
 
               href={href}
+
+              onClick={() => playTap()}
 
               className={`relative flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl transition-colors min-w-[60px] ${
 

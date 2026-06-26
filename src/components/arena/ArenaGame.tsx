@@ -15,7 +15,8 @@ import { FeedbackCard } from "@/components/quiz/FeedbackCard";
 import { ArenaTreinoResult } from "@/components/arena/ArenaTreinoResult";
 import { ArenaTimer } from "@/components/arena/ArenaTimer";
 import { ArenaLeagueHeader } from "@/components/arena/ArenaLeagueHeader";
-import { ArenaCohortLeaderboard } from "@/components/arena/ArenaCohortLeaderboard";
+import Link from "next/link";
+import Image from "next/image";
 import {
   ArenaCompetitiveResult,
   type ArenaCompetitiveResultData,
@@ -165,9 +166,19 @@ export function ArenaGame() {
     setLoading(false);
 
     if (error) {
-      const msg = error.message?.includes("Limite diário")
-        ? "Você já jogou 5 rodadas hoje. Volte amanhã!"
-        : "Não foi possível iniciar a competição. Tente novamente.";
+      const raw = error.message ?? "";
+      let msg = "Não foi possível iniciar a competição. Tente novamente.";
+      if (raw.includes("Limite diário")) {
+        msg = "Você já jogou 5 rodadas hoje. Volte amanhã!";
+      } else if (raw.includes("Nenhuma temporada ativa")) {
+        msg = "Não há temporada ativa da Arena no momento.";
+      } else if (raw.includes("partida em andamento")) {
+        msg = "Você tem uma partida em andamento. Finalize ou aguarde.";
+      } else if (raw.includes("Não autenticado")) {
+        msg = "Faça login novamente para competir.";
+      } else if (process.env.NODE_ENV === "development") {
+        msg = raw;
+      }
       setErro(msg);
       return;
     }
@@ -479,7 +490,7 @@ export function ArenaGame() {
         )}
         <ArenaCompetitiveResult
           result={resultadoComp}
-          isTop3Global={ranking?.is_top3_global}
+          isTop3Global={(ranking?.posicao ?? 99) <= 3}
           onContinue={voltarMenu}
         />
       </div>
@@ -551,6 +562,7 @@ export function ArenaGame() {
                 selectedId={selectedId}
                 onSelect={isDuelo ? selecionarDuelo : selecionarCompeticao}
                 showResult={showResult}
+                resultCorrect={showResult ? feedbackCorreta : undefined}
               />
             </motion.div>
           </AnimatePresence>
@@ -703,10 +715,68 @@ export function ArenaGame() {
             </span>
           </Card>
 
-          <ArenaCohortLeaderboard
-            entries={ranking?.leaderboard ?? []}
-            loading={rankingLoading}
-          />
+          <Link href="/ranking">
+            <Card className="p-3 hover:border-accent/40 transition-colors">
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <p className="text-xs font-semibold uppercase tracking-wide text-muted">
+                  Ranking da temporada
+                </p>
+                <span className="text-xs text-accent font-semibold">
+                  Ver completo →
+                </span>
+              </div>
+              {rankingLoading ? (
+                <p className="text-center text-muted py-3 text-sm">
+                  Carregando...
+                </p>
+              ) : (ranking?.leaderboard?.length ?? 0) === 0 ? (
+                <p className="text-center text-sm text-muted py-3">
+                  Seja o primeiro a pontuar nesta temporada!
+                </p>
+              ) : (
+                <ul className="space-y-2">
+                  {(ranking?.leaderboard ?? []).slice(0, 5).map((e) => {
+                    const initial = (e.display_name || e.username)
+                      .charAt(0)
+                      .toUpperCase();
+                    return (
+                      <li
+                        key={e.profile_id}
+                        className={`flex items-center gap-2 text-sm ${
+                          e.eu ? "text-accent" : ""
+                        }`}
+                      >
+                        <span className="w-6 text-center font-bold text-muted text-xs">
+                          #{e.posicao}
+                        </span>
+                        {e.avatar_url ? (
+                          <div className="relative h-6 w-6 shrink-0 rounded-full overflow-hidden">
+                            <Image
+                              src={e.avatar_url}
+                              alt=""
+                              fill
+                              className="object-cover"
+                              unoptimized={e.avatar_url.includes("dicebear.com")}
+                            />
+                          </div>
+                        ) : (
+                          <div className="h-6 w-6 shrink-0 rounded-full bg-accent/30 flex items-center justify-center text-[10px] font-bold">
+                            {initial}
+                          </div>
+                        )}
+                        <span className="flex-1 truncate font-medium">
+                          {e.display_name || e.username}
+                        </span>
+                        <span className="font-bold tabular-nums">
+                          {e.pontos_temporada} PA
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </Card>
+          </Link>
 
           <Card className="bg-surface-elevated">
             <p className="text-xs text-muted">

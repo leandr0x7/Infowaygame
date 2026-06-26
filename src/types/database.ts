@@ -12,7 +12,8 @@ export type TipoNotificacao =
   | "ultrapassagem"
   | "subiu_ranking"
   | "conquista"
-  | "generica";
+  | "generica"
+  | "pedido_amizade";
 
 export interface Profile {
   id: string;
@@ -37,6 +38,9 @@ export interface Streak {
   semanas_consecutivas: number;
   ultima_semana_ativa: string | null;
   recorde: number;
+  dias_consecutivos?: number;
+  ultimo_dia_ativo?: string | null;
+  recorde_dias?: number;
 }
 
 export interface Trilha {

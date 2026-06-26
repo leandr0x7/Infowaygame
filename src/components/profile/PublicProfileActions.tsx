@@ -1,0 +1,185 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { UserPlus, UserCheck, Clock, Swords } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
+import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
+
+interface PublicProfileActionsProps {
+  profileId: string;
+  username: string;
+  displayName: string;
+  codigoAluno?: string | null;
+}
+
+type FriendState = "none" | "pending_sent" | "pending_received" | "friends" | "self";
+
+export function PublicProfileActions({
+  profileId,
+  username,
+  displayName,
+  codigoAluno,
+}: PublicProfileActionsProps) {
+  const supabase = createClient();
+  const [state, setState] = useState<FriendState>("none");
+  const [amizadeId, setAmizadeId] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [actionLoading, setActionLoading] = useState(false);
+  const [msg, setMsg] = useState("");
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function load() {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      if (!user) {
+        if (!cancelled) setLoading(false);
+        return;
+      }
+      if (user.id === profileId) {
+        if (!cancelled) {
+          setState("self");
+          setLoading(false);
+        }
+        return;
+      }
+
+      const { data: rows } = await supabase
+        .from("amizades")
+        .select("id, status, usuario_envio_id, usuario_recebe_id")
+        .or(
+          `and(usuario_envio_id.eq.${user.id},usuario_recebe_id.eq.${profileId}),and(usuario_envio_id.eq.${profileId},usuario_recebe_id.eq.${user.id})`
+        )
+        .limit(1);
+
+      const row = rows?.[0];
+      if (!cancelled) {
+        if (!row) setState("none");
+        else if (row.status === "aceito") setState("friends");
+        else if (row.usuario_envio_id === user.id) setState("pending_sent");
+        else setState("pending_received");
+        setAmizadeId(row?.id ?? null);
+        setLoading(false);
+      }
+    }
+
+    void load();
+    return () => {
+      cancelled = true;
+    };
+  }, [profileId, supabase]);
+
+  async function handleAddFriend() {
+    if (!codigoAluno) {
+      setMsg("Este aluno ainda não tem código INFO.");
+      return;
+    }
+    setActionLoading(true);
+    setMsg("");
+    const { data, error } = await supabase.rpc("solicitar_amizade", {
+      p_codigo: codigoAluno,
+    });
+    setActionLoading(false);
+    if (error) {
+      setMsg("Não foi possível enviar o pedido.");
+      return;
+    }
+    const payload = data as { success: boolean; error?: string; status?: string; amizade_id?: string };
+    if (!payload.success) {
+      setMsg(payload.error ?? "Não foi possível adicionar.");
+      return;
+    }
+    if (payload.status === "aceito") setState("friends");
+    else setState("pending_sent");
+    if (payload.amizade_id) setAmizadeId(payload.amizade_id);
+    setMsg("Pedido enviado! O aluno será notificado.");
+  }
+
+  async function handleRespond(aceitar: boolean) {
+    if (!amizadeId) return;
+    setActionLoading(true);
+    const { data } = await supabase.rpc("responder_amizade", {
+      p_amizade_id: amizadeId,
+      p_aceitar: aceitar,
+    });
+    setActionLoading(false);
+    const payload = data as { success: boolean };
+    if (payload.success) {
+      setState(aceitar ? "friends" : "none");
+      setAmizadeId(null);
+      setMsg(aceitar ? `Você e ${displayName} agora são amigos!` : "Pedido recusado.");
+    }
+  }
+
+  if (loading || state === "self") return null;
+
+  return (
+    <Card className="mb-4 space-y-3 p-4">
+      {state === "none" && (
+        <Button
+          type="button"
+          variant="secondary"
+          className="w-full gap-2"
+          disabled={actionLoading}
+          onClick={handleAddFriend}
+        >
+          <UserPlus size={18} />
+          Adicionar amigo
+        </Button>
+      )}
+      {state === "pending_sent" && (
+        <div className="flex items-center justify-center gap-2 text-sm text-muted py-1">
+          <Clock size={16} />
+          Pedido de amizade enviado
+        </div>
+      )}
+      {state === "pending_received" && (
+        <div className="space-y-2">
+          <p className="text-sm text-center">
+            <span className="font-semibold">{displayName}</span> quer ser seu amigo
+          </p>
+          <div className="flex gap-2">
+            <Button
+              type="button"
+              variant="ghost"
+              className="flex-1"
+              disabled={actionLoading}
+              onClick={() => handleRespond(false)}
+            >
+              Recusar
+            </Button>
+            <Button
+              type="button"
+              className="flex-1 gap-1"
+              disabled={actionLoading}
+              onClick={() => handleRespond(true)}
+            >
+              <UserCheck size={16} />
+              Aceitar
+            </Button>
+          </div>
+        </div>
+      )}
+      {state === "friends" && (
+        <div className="space-y-2">
+          <div className="flex items-center justify-center gap-2 text-sm text-accent font-semibold">
+            <UserCheck size={16} />
+            Vocês são amigos
+          </div>
+          <Link
+            href="/pratica"
+            className="flex items-center justify-center gap-2 rounded-xl border border-accent/30 bg-accent/10 py-2.5 text-sm font-semibold text-accent hover:bg-accent/15"
+          >
+            <Swords size={16} />
+            Desafiar na Arena
+          </Link>
+        </div>
+      )}
+      {msg && <p className="text-xs text-center text-muted">{msg}</p>}
+    </Card>
+  );
+}

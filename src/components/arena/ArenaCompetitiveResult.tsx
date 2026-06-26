@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Trophy, Zap, Target, Hash } from "lucide-react";
 import { Button } from "@/components/ui/Button";
@@ -7,6 +8,7 @@ import { Confetti } from "@/components/rewards/Confetti";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 import { PatenteBadge } from "@/components/gamification/PatenteBadge";
 import { getPatente } from "@/lib/gamification/patentes";
+import { useSounds } from "@/contexts/SoundsContext";
 
 export interface ArenaCompetitiveResultData {
   pontos_rodada: number;
@@ -28,12 +30,20 @@ export function ArenaCompetitiveResult({
   isTop3Global = false,
   onContinue,
 }: ArenaCompetitiveResultProps) {
+  const { playComplete, playStreak } = useSounds();
   const percent =
     result.total > 0
       ? Math.round((result.acertos / result.total) * 100)
       : 0;
 
   const patente = getPatente(result.pontos_temporada, isTop3Global);
+
+  useEffect(() => {
+    playComplete(percent === 100);
+    if (isTop3Global || percent === 100) {
+      playStreak();
+    }
+  }, [playComplete, playStreak, percent, isTop3Global]);
 
   return (
     <div className="relative flex flex-col items-center gap-6 py-8 text-center">

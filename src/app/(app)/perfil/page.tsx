@@ -3,7 +3,7 @@
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Settings, LogOut } from "lucide-react";
+import { Settings, LogOut, LifeBuoy } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import {
   ProfileHeader,
@@ -25,6 +25,10 @@ export default function PerfilPage() {
   const [trilhas, setTrilhas] = useState<ProgressoTrilha[]>([]);
   const [turmaData, setTurmaData] = useState<Turma | null>(null);
   const [loading, setLoading] = useState(true);
+
+  const handleAvatarChange = useCallback((url: string) => {
+    setProfile((p) => (p ? { ...p, avatar_url: url } : p));
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -143,15 +147,18 @@ export default function PerfilPage() {
 
   const turmaInfo = buildTurmaDisplayInfo(profile, turmaData);
 
-  const handleAvatarChange = useCallback((url: string) => {
-    setProfile((p) => (p ? { ...p, avatar_url: url } : p));
-  }, []);
-
   return (
     <div>
       <div className="flex items-center justify-between mb-2">
         <h1 className="text-xl font-bold">Perfil</h1>
         <div className="flex gap-2">
+          <Link
+            href="/suporte"
+            className="p-2 rounded-xl hover:bg-surface-elevated"
+            title="Suporte"
+          >
+            <LifeBuoy size={20} className="text-muted" />
+          </Link>
           {isTeacher && (
             <Link
               href="/professor"
@@ -187,8 +194,14 @@ export default function PerfilPage() {
         streak={streak}
         xpTotal={profile.xp_total ?? 0}
         pontosArena={arenaRanking?.pontos_temporada ?? 0}
-        isTop3Global={arenaRanking?.is_top3_global}
+        isTop3Global={(arenaRanking?.posicao ?? 99) <= 3}
       />
+      <Link
+        href={`/perfil/${encodeURIComponent(profile.username)}`}
+        className="mb-4 inline-flex text-sm text-accent font-medium hover:underline"
+      >
+        Ver meu perfil público →
+      </Link>
       <CertList trilhas={trilhas} />
     </div>
   );

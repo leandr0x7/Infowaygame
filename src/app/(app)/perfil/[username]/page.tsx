@@ -1,57 +1,164 @@
-import { notFound } from "next/navigation";
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useParams, useRouter } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { createClient } from "@/lib/supabase/server";
+import { createClient } from "@/lib/supabase/client";
 import {
   ProfileHeader,
   StatsGrid,
   CertList,
   ProfileTurmaInfo,
 } from "@/components/profile/ProfileSections";
+import { PublicProfileActions } from "@/components/profile/PublicProfileActions";
+import { Card } from "@/components/ui/Card";
 import type { Profile, Streak, ProgressoTrilha, Turma } from "@/types/database";
 import { buildTurmaDisplayInfo } from "@/lib/data/turma";
 
-interface Props {
-  params: Promise<{ username: string }>;
-}
+export default function PerfilPublicoPage() {
+  const params = useParams();
+  const router = useRouter();
+  const username = decodeURIComponent(String(params.username ?? "")).trim();
 
-export default async function PerfilPublicoPage({ params }: Props) {
-  const { username } = await params;
-  const supabase = await createClient();
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [streak, setStreak] = useState<Streak | null>(null);
+  const [trilhas, setTrilhas] = useState<ProgressoTrilha[]>([]);
+  const [turma, setTurma] = useState<Turma | null>(null);
+  const [pontosArena, setPontosArena] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [notFound, setNotFound] = useState(false);
 
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("*")
-    .eq("username", username)
-    .single();
+  useEffect(() => {
+    if (!username) {
+      setNotFound(true);
+      setLoading(false);
+      return;
+    }
 
-  if (!profile) notFound();
+    let cancelled = false;
+    const supabase = createClient();
 
-  const { data: streak } = await supabase
-    .from("streaks")
-    .select("*")
-    .eq("profile_id", profile.id)
-    .single();
+    async function load() {
+      setLoading(true);
+      setNotFound(false);
 
-  const { data: trilhas } = await supabase
-    .from("progresso_trilhas")
-    .select("*")
-    .eq("profile_id", profile.id);
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      if (!user) {
+        router.replace("/login");
+        return;
+      }
 
-  let turma: Turma | null = null;
-  if (profile.turma_id) {
-    const { data: turmaRow } = await supabase
-      .from("turmas")
-      .select("*")
-      .eq("id", profile.turma_id)
-      .single();
-    turma = (turmaRow as Turma | null) ?? null;
+      const { data: p, error } = await supabase
+        .from("profiles")
+        .select("*")
+        .ilike("username", username)
+        .maybeSingle();
+
+      if (cancelled) return;
+
+      if (error || !p) {
+        setNotFound(true);
+        setProfile(null);
+        setLoading(false);
+        return;
+      }
+
+      const typed = p as Profile;
+      setProfile(typed);
+
+      const [{ data: s }, { data: trilhasRpc }, { data: tempAtiva }] =
+        await Promise.all([
+          supabase
+            .from("streaks")
+            .select("*")
+            .eq("profile_id", typed.id)
+            .maybeSingle(),
+          supabase.rpc("get_progresso_trilhas_aluno", {
+            p_profile_id: typed.id,
+          }),
+          supabase
+            .from("arena_temporadas")
+            .select("id")
+            .eq("ativa", true)
+            .maybeSingle(),
+        ]);
+
+      if (cancelled) return;
+
+      let pa = 0;
+      if (tempAtiva?.id) {
+        const { data: ar } = await supabase
+          .from("arena_ranking")
+          .select("pontos_temporada")
+          .eq("profile_id", typed.id)
+          .eq("temporada_id", tempAtiva.id)
+          .maybeSingle();
+        pa = ar?.pontos_temporada ?? 0;
+      }
+
+      let turmaRow: Turma | null = null;
+      if (typed.turma_id) {
+        const { data: t } = await supabase
+          .from("turmas")
+          .select("*")
+          .eq("id", typed.turma_id)
+          .maybeSingle();
+        turmaRow = (t as Turma | null) ?? null;
+      }
+
+      if (cancelled) return;
+
+      setStreak(s as Streak | null);
+      setTrilhas(
+        ((trilhasRpc as ProgressoTrilha[] | null) ?? []).map((t) => ({
+          ...t,
+          profile_id: typed.id,
+        }))
+      );
+      setTurma(turmaRow);
+      setPontosArena(pa);
+      setLoading(false);
+    }
+
+    void load();
+    return () => {
+      cancelled = true;
+    };
+  }, [username, router]);
+
+  if (loading) {
+    return (
+      <Card className="text-center py-12">
+        <p className="text-muted">Carregando perfil...</p>
+      </Card>
+    );
   }
 
-  const typedProfile = profile as Profile;
-  const isTeacher =
-    typedProfile.role === "teacher" || typedProfile.role === "admin";
-  const turmaInfo = buildTurmaDisplayInfo(typedProfile, turma);
+  if (notFound || !profile) {
+    return (
+      <div className="space-y-4">
+        <Link
+          href="/ranking"
+          className="inline-flex items-center gap-1 text-sm text-muted hover:text-foreground"
+        >
+          <ArrowLeft size={16} />
+          Voltar ao ranking
+        </Link>
+        <Card className="text-center py-12">
+          <p className="font-semibold mb-1">Perfil não encontrado</p>
+          <p className="text-sm text-muted">
+            O usuário @{username} não existe ou foi removido.
+          </p>
+        </Card>
+      </div>
+    );
+  }
+
+  const isTeacher = profile.role === "teacher" || profile.role === "admin";
+  const turmaInfo = buildTurmaDisplayInfo(profile, turma);
 
   return (
     <div>
@@ -62,17 +169,24 @@ export default async function PerfilPublicoPage({ params }: Props) {
         <ArrowLeft size={16} />
         Voltar ao ranking
       </Link>
-      <ProfileHeader profile={typedProfile} turmaLabel={turmaInfo.turmaLabel} />
+      <ProfileHeader profile={profile} turmaLabel={turmaInfo.turmaLabel} />
+      <PublicProfileActions
+        profileId={profile.id}
+        username={profile.username}
+        displayName={profile.display_name}
+        codigoAluno={profile.codigo_aluno}
+      />
       <ProfileTurmaInfo
-        profile={typedProfile}
+        profile={profile}
         turmaInfo={turmaInfo}
         isTeacher={isTeacher}
       />
       <StatsGrid
-        streak={streak as Streak | null}
+        streak={streak}
         xpTotal={profile.xp_total}
+        pontosArena={pontosArena}
       />
-      <CertList trilhas={(trilhas as ProgressoTrilha[]) ?? []} />
+      <CertList trilhas={trilhas} />
     </div>
   );
 }

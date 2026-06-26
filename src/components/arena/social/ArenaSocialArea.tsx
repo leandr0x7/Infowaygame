@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Card } from "@/components/ui/Card";
 import { AmigoBuscaInput } from "./AmigoBuscaInput";
 import { AmigosGrid } from "./AmigosGrid";
@@ -70,7 +71,12 @@ export function ArenaSocialArea({ matchmaking }: ArenaSocialAreaProps) {
 
       {pendentes.length > 0 && (
         <div className="space-y-2">
-          <h3 className="text-sm font-bold">Pedidos de amizade</h3>
+          <div className="flex items-center justify-between">
+            <h3 className="text-sm font-bold">Pedidos de amizade</h3>
+            <Link href="/notificacoes" className="text-xs text-accent font-medium">
+              Ver notificações
+            </Link>
+          </div>
           {pendentes.map((p) => (
             <Card key={p.id} className="flex items-center justify-between gap-2 py-3">
               <span className="text-sm font-medium">{p.display_name}</span>

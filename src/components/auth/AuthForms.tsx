@@ -26,6 +26,12 @@ import {
   uniqueProfessores,
 } from "@/lib/data/turma";
 import { normalizeTurmaField } from "@/lib/data/normalizeTurma";
+import {
+  DIAS_CADASTRO,
+  TURNOS_CADASTRO,
+  PROFESSORES_CADASTRO,
+  labelHorarioCadastro,
+} from "@/lib/data/signup-turma";
 
 import type { Turma } from "@/types/database";
 import type { AuthRole } from "@/components/auth/RolePicker";
@@ -568,72 +574,27 @@ function StudentCadastroForm({ supabaseUrl, supabaseAnonKey }: SupabaseConfig) {
 
 
 
-  const professores = useMemo(() => uniqueProfessores(turmas), [turmas]);
-
-
+  const professores = useMemo(() => {
+    const fromDb = uniqueProfessores(turmas);
+    const merged = new Set<string>();
+    for (const p of PROFESSORES_CADASTRO) merged.add(p);
+    for (const p of fromDb) merged.add(p);
+    return [...merged].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  }, [turmas]);
 
   const dias = useMemo(() => {
-
     if (!form.professor) return [];
-
-    const np = normalizeTurmaField(form.professor);
-
-    return [
-
-      ...new Set(
-
-        turmas
-
-          .filter(
-
-            (t) => normalizeTurmaField(t.professor_nome ?? "") === np
-
-          )
-
-          .map((t) => t.dia_semana)
-
-          .filter(Boolean)
-
-      ),
-
-    ] as string[];
-
-  }, [turmas, form.professor]);
-
-
+    return [...DIAS_CADASTRO];
+  }, [form.professor]);
 
   const horarios = useMemo(() => {
-
     if (!form.professor || !form.dia) return [];
-
-    const np = normalizeTurmaField(form.professor);
-
-    const nd = normalizeTurmaField(form.dia);
-
-    return turmas
-
-      .filter(
-
-        (t) =>
-
-          normalizeTurmaField(t.professor_nome ?? "") === np &&
-
-          normalizeTurmaField(t.dia_semana ?? "") === nd
-
-      )
-
-      .map((t) => ({
-
-        value: t.turno ?? "",
-
-        label: TURNO_LABEL[t.turno ?? ""] ?? t.turno ?? "",
-
-        turmaId: t.id,
-
-      }))
-
-      .filter((h) => h.value);
-
+    return TURNOS_CADASTRO.map((turno) => ({
+      value: turno,
+      label: labelHorarioCadastro(turno, form.dia),
+      turmaId:
+        findTurmaByFields(turmas, form.professor, form.dia, turno)?.id ?? "",
+    }));
   }, [turmas, form.professor, form.dia]);
 
 
@@ -878,6 +839,12 @@ function StudentCadastroForm({ supabaseUrl, supabaseAnonKey }: SupabaseConfig) {
 
 
 
+    if (!form.professor || !form.dia || !form.horario) {
+      setError("Selecione professor, dia e horário da turma");
+      setLoading(false);
+      return;
+    }
+
     const parsed = cadastroSchema.safeParse({
 
       email: form.email,
@@ -972,7 +939,7 @@ function StudentCadastroForm({ supabaseUrl, supabaseAnonKey }: SupabaseConfig) {
 
           p_code: form.inviteCode.trim(),
 
-          p_turma_id: turmaId,
+          p_turma_id: turmaId || null,
 
           p_professor_nome: form.professor,
 

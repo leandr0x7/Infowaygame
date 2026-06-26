@@ -34,6 +34,17 @@ export function useLearnHome(trilhaSlug?: string) {
     const supabase = createClient();
 
     async function loadTrilhas(userId: string) {
+      const { count } = await supabase
+        .from("progresso_licao")
+        .select("*", { count: "exact", head: true })
+        .eq("profile_id", userId);
+
+      if ((count ?? 0) === 0) {
+        await supabase.rpc("inicializar_progresso_aluno", {
+          p_profile_id: userId,
+        });
+      }
+
       const cached = getCachedTrilhas(userId);
       if (cached?.length && !cancelled) {
         setTrilhas(cached);

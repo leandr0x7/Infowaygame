@@ -8,7 +8,7 @@ import { usePathname } from "next/navigation";
 
 import { createClient } from "@/lib/supabase/client";
 
-import { isStreakAtRisk } from "@/lib/gamification/streak";
+import { isStreakAtRisk, diasStreakAtivos } from "@/lib/gamification/streak";
 
 import { TopStatsBar } from "./TopStatsBar";
 
@@ -86,7 +86,7 @@ export function AppShell({ children, showStats = true }: AppShellProps) {
 
         .from("streaks")
 
-        .select("semanas_consecutivas, ultima_semana_ativa")
+        .select("semanas_consecutivas, ultima_semana_ativa, dias_consecutivos, ultimo_dia_ativo")
 
         .eq("profile_id", user.id)
 
@@ -98,7 +98,14 @@ export function AppShell({ children, showStats = true }: AppShellProps) {
 
     setXp(profile?.xp_total ?? 0);
 
-    setStreak(streakRow?.semanas_consecutivas ?? 0);
+    setStreak(
+      diasStreakAtivos(
+        streakRow as {
+          dias_consecutivos?: number;
+          semanas_consecutivas?: number;
+        } | null
+      )
+    );
 
     setUltimaSemanaAtiva(streakRow?.ultima_semana_ativa ?? null);
 

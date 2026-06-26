@@ -1,10 +1,12 @@
 "use client";
 
+import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { CheckCircle2, ClipboardCheck } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Confetti } from "@/components/rewards/Confetti";
 import { bounceIn, staggerContainer } from "@/lib/motion/presets";
+import { useSounds } from "@/contexts/SoundsContext";
 
 interface AtividadeResultScreenProps {
   titulo: string;
@@ -19,6 +21,12 @@ export function AtividadeResultScreen({
   respostaPreview,
   onContinue,
 }: AtividadeResultScreenProps) {
+  const { playComplete } = useSounds();
+
+  useEffect(() => {
+    playComplete();
+  }, [playComplete]);
+
   const preview =
     respostaPreview.length > 120
       ? `${respostaPreview.slice(0, 120).trim()}…`

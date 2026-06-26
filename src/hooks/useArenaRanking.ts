@@ -10,11 +10,13 @@ export interface ArenaLeaderboardEntry {
   username: string;
   display_name: string;
   avatar_url: string | null;
+  patente_slug?: string | null;
   eu: boolean;
 }
 
 export interface ArenaRankingState {
   ativa: boolean;
+  inscrito?: boolean;
   temporada?: {
     slug: string;
     inicio: string;
@@ -23,8 +25,6 @@ export interface ArenaRankingState {
   };
   liga?: { slug: string; nome: string; ordem: number };
   posicao?: number;
-  posicao_global?: number;
-  is_top3_global?: boolean;
   pontos_temporada?: number;
   partidas_hoje?: number;
   partidas_restantes_hoje?: number;
@@ -40,31 +40,7 @@ export function useArenaRanking() {
     setLoading(true);
     const { data: raw, error } = await supabase.rpc("obter_ranking_arena");
     if (!error && raw) {
-      const state = raw as ArenaRankingState;
-      const pontos = state.pontos_temporada ?? 0;
-      const slug = state.temporada?.slug;
-
-      if (slug && pontos >= 0) {
-        const { data: temp } = await supabase
-          .from("arena_temporadas")
-          .select("id")
-          .eq("slug", slug)
-          .single();
-
-        if (temp?.id) {
-          const { count } = await supabase
-            .from("arena_ranking")
-            .select("profile_id", { count: "exact", head: true })
-            .eq("temporada_id", temp.id)
-            .gt("pontos_temporada", pontos);
-
-          const posGlobal = (count ?? 0) + 1;
-          state.posicao_global = posGlobal;
-          state.is_top3_global = posGlobal <= 3;
-        }
-      }
-
-      setData(state);
+      setData(raw as ArenaRankingState);
     } else {
       setData({ ativa: false });
     }

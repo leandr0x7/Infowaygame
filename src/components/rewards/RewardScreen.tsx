@@ -2,7 +2,8 @@
 
 
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSounds } from "@/contexts/SoundsContext";
 
 import { motion } from "framer-motion";
 
@@ -79,10 +80,13 @@ export function RewardScreen({
   showFlame = true,
 
 }: RewardScreenProps) {
-
+  const { playComplete } = useSounds();
   const [chestOpened, setChestOpened] = useState(false);
-
   const percent = total > 0 ? Math.round((acertos / total) * 100) : 0;
+
+  useEffect(() => {
+    playComplete(percent === 100);
+  }, [playComplete, percent]);
 
   const msg = mensagem(percent);
 

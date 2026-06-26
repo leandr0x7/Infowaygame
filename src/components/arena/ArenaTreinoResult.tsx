@@ -1,8 +1,10 @@
 "use client";
 
+import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Target, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { useSounds } from "@/contexts/SoundsContext";
 
 interface ArenaTreinoResultProps {
   acertos: number;
@@ -15,8 +17,13 @@ export function ArenaTreinoResult({
   total,
   onContinue,
 }: ArenaTreinoResultProps) {
+  const { playComplete } = useSounds();
   const percent =
     total > 0 ? Math.round((acertos / total) * 100) : 0;
+
+  useEffect(() => {
+    playComplete(percent === 100);
+  }, [playComplete, percent]);
 
   return (
     <div className="flex flex-col items-center gap-6 py-8 text-center">

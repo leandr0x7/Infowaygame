@@ -11,6 +11,7 @@ import { Card } from "@/components/ui/Card";
 import { staggerContainer, bounceIn, fadeInUp, feedbackSpring } from "@/lib/motion/presets";
 import type { Profile, Streak, ProgressoTrilha, Turma } from "@/types/database";
 import type { TurmaDisplayInfo } from "@/lib/data/turma";
+import { diasStreakAtivos } from "@/lib/gamification/streak";
 
 interface ProfileHeaderProps {
   profile: Profile;
@@ -241,8 +242,8 @@ export function StatsGrid({
   const stats = [
     {
       icon: Flame,
-      value: streak?.semanas_consecutivas ?? 0,
-      label: "Sequência",
+      value: diasStreakAtivos(streak),
+      label: "Foguinho",
       color: "text-orange-400",
     },
     {

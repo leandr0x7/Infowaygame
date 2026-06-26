@@ -31,7 +31,8 @@ export function ArenaLeagueHeader({ ranking, loading }: ArenaLeagueHeaderProps) 
   }
 
   const pontos = ranking.pontos_temporada ?? 0;
-  const patente = getPatente(pontos, ranking.is_top3_global);
+  const isTop3 = (ranking.posicao ?? 99) <= 3;
+  const patente = getPatente(pontos, isTop3);
   const proxima = proximaPatente(patente);
   const falta = proxima ? proxima.minPontos - pontos : 0;
 
@@ -43,22 +44,13 @@ export function ArenaLeagueHeader({ ranking, loading }: ArenaLeagueHeaderProps) 
         <div>
           <PatenteBadge
             pontos={pontos}
-            isTop3Global={ranking.is_top3_global}
+            isTop3Global={isTop3}
             size="md"
           />
           {ranking.posicao != null && (
             <p className="text-sm text-muted mt-2">
-              Posição no grupo{" "}
+              Posição global{" "}
               <span className="text-foreground font-bold">#{ranking.posicao}</span>
-              {ranking.posicao_global != null && (
-                <>
-                  {" · "}
-                  Global{" "}
-                  <span className="text-foreground font-bold">
-                    #{ranking.posicao_global}
-                  </span>
-                </>
-              )}
             </p>
           )}
           {proxima && falta > 0 && (

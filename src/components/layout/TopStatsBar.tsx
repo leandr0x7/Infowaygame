@@ -2,7 +2,8 @@
 
 
 
-import { Flame, Code2 } from "lucide-react";
+import { Flame, Code2, Volume2, VolumeX } from "lucide-react";
+import { useSounds } from "@/contexts/SoundsContext";
 
 import { motion } from "framer-motion";
 
@@ -25,6 +26,7 @@ interface TopStatsBarProps {
 
 
 export function TopStatsBar({ xp, streak }: TopStatsBarProps) {
+  const { enabled, toggle } = useSounds();
 
   return (
 
@@ -116,10 +118,16 @@ export function TopStatsBar({ xp, streak }: TopStatsBarProps) {
 
       </div>
 
-      <div className="ml-auto">
-
+      <div className="ml-auto flex items-center gap-1">
+        <button
+          type="button"
+          onClick={toggle}
+          aria-label={enabled ? "Desativar sons" : "Ativar sons"}
+          className="rounded-full p-2 text-muted transition-colors hover:bg-surface-elevated hover:text-foreground"
+        >
+          {enabled ? <Volume2 size={18} /> : <VolumeX size={18} />}
+        </button>
         <NotificationBell />
-
       </div>
 
     </div>
