@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { useAuthUser } from "@/hooks/useAuthUser";
 import type { RankingScope } from "@/hooks/useLeaderboard";
 
 export interface ArenaLeaderboardEntry {
@@ -15,37 +16,63 @@ export interface ArenaLeaderboardEntry {
   eu: boolean;
 }
 
+function parseLeaderboard(data: unknown): ArenaLeaderboardEntry[] {
+  if (Array.isArray(data)) return data as ArenaLeaderboardEntry[];
+  if (typeof data === "string") {
+    try {
+      const parsed = JSON.parse(data) as unknown;
+      return Array.isArray(parsed) ? (parsed as ArenaLeaderboardEntry[]) : [];
+    } catch {
+      return [];
+    }
+  }
+  return [];
+}
+
 export function useArenaLeaderboard(
   currentUserId?: string,
   scope: RankingScope = "global"
 ) {
+  const { userId, ready } = useAuthUser();
   const [entries, setEntries] = useState<ArenaLeaderboardEntry[]>([]);
   const [loading, setLoading] = useState(true);
-  const supabase = createClient();
+  const [error, setError] = useState<string | null>(null);
+
+  const effectiveUserId = currentUserId ?? userId;
 
   const fetchLeaderboard = useCallback(async () => {
-    setLoading(true);
+    if (!userId) {
+      setEntries([]);
+      setLoading(false);
+      return;
+    }
 
-    const { data, error } = await supabase.rpc("listar_ranking_arena", {
+    setLoading(true);
+    setError(null);
+    const supabase = createClient();
+
+    const { data, error: rpcError } = await supabase.rpc("listar_ranking_arena", {
       p_escopo: scope,
     });
 
-    if (!error && data) {
-      setEntries(data as ArenaLeaderboardEntry[]);
+    if (!rpcError && data) {
+      setEntries(parseLeaderboard(data));
     } else {
-      if (error) {
-        console.error("[ranking] listar_ranking_arena:", error.message);
+      if (rpcError) {
+        console.error("[ranking] listar_ranking_arena:", rpcError.message);
+        setError(rpcError.message);
       }
       setEntries([]);
     }
     setLoading(false);
-  }, [supabase, scope]);
+  }, [userId, scope]);
 
   useEffect(() => {
-    fetchLeaderboard();
-  }, [fetchLeaderboard, currentUserId, scope]);
+    if (!ready) return;
+    void fetchLeaderboard();
+  }, [ready, fetchLeaderboard]);
 
-  const myPosition = entries.find((e) => e.profile_id === currentUserId);
+  const myPosition = entries.find((e) => e.profile_id === effectiveUserId);
 
-  return { entries, loading, myPosition, refetch: fetchLeaderboard };
+  return { entries, loading, error, myPosition, refetch: fetchLeaderboard };
 }

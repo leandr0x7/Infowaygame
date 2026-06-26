@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { useAuthUser } from "@/hooks/useAuthUser";
 
 export interface ArenaLeaderboardEntry {
   posicao: number;
@@ -32,24 +33,35 @@ export interface ArenaRankingState {
 }
 
 export function useArenaRanking() {
-  const supabase = createClient();
+  const { userId, ready } = useAuthUser();
   const [data, setData] = useState<ArenaRankingState | null>(null);
   const [loading, setLoading] = useState(true);
 
   const refresh = useCallback(async () => {
+    if (!userId) {
+      setData({ ativa: false });
+      setLoading(false);
+      return;
+    }
+
     setLoading(true);
+    const supabase = createClient();
     const { data: raw, error } = await supabase.rpc("obter_ranking_arena");
     if (!error && raw) {
       setData(raw as ArenaRankingState);
     } else {
+      if (error) {
+        console.error("[arena] obter_ranking_arena:", error.message);
+      }
       setData({ ativa: false });
     }
     setLoading(false);
-  }, [supabase]);
+  }, [userId]);
 
   useEffect(() => {
-    refresh();
-  }, [refresh]);
+    if (!ready) return;
+    void refresh();
+  }, [ready, refresh]);
 
   return { data, loading, refresh };
 }

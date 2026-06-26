@@ -17,17 +17,19 @@ import {
 } from "@/components/profile/ProfileSections";
 import type { Profile, Streak, ProgressoTrilha, Turma } from "@/types/database";
 import { buildTurmaDisplayInfo } from "@/lib/data/turma";
-import { useArenaRanking } from "@/hooks/useArenaRanking";
 
 export default function PerfilPage() {
   const router = useRouter();
-  const { data: arenaRanking } = useArenaRanking();
   const [userId, setUserId] = useState<string | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [streak, setStreak] = useState<Streak | null>(null);
   const [trilhas, setTrilhas] = useState<ProgressoTrilha[]>([]);
   const [turmaData, setTurmaData] = useState<Turma | null>(null);
+  const [pontosArena, setPontosArena] = useState(0);
+  const [posicaoArena, setPosicaoArena] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [reloadKey, setReloadKey] = useState(0);
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
 
@@ -47,6 +49,8 @@ export default function PerfilPage() {
     const supabase = createClient();
 
     async function load() {
+      setLoadError(null);
+
       const {
         data: { user },
       } = await supabase.auth.getUser();
@@ -69,18 +73,52 @@ export default function PerfilPage() {
 
       if (profileError) {
         console.error("[perfil] erro ao carregar profile:", profileError);
+        setLoadError("Não foi possível carregar seu perfil. Tente novamente.");
+        setLoading(false);
+        return;
       }
 
-      const { data: s } = await supabase
-        .from("streaks")
-        .select("*")
-        .eq("profile_id", user.id)
-        .maybeSingle();
+      const [
+        { data: s },
+        { data: trilhasRpc },
+        { data: tempAtiva },
+      ] = await Promise.all([
+        supabase
+          .from("streaks")
+          .select("*")
+          .eq("profile_id", user.id)
+          .maybeSingle(),
+        supabase.rpc("get_progresso_trilhas_aluno", {
+          p_profile_id: user.id,
+        }),
+        supabase
+          .from("arena_temporadas")
+          .select("id")
+          .eq("ativa", true)
+          .maybeSingle(),
+      ]);
 
-      const { data: prog } = await supabase
-        .from("progresso_trilhas")
-        .select("*")
-        .eq("profile_id", user.id);
+      let pa = 0;
+      let posicao: number | null = null;
+      if (tempAtiva?.id) {
+        const { data: ar } = await supabase
+          .from("arena_ranking")
+          .select("pontos_temporada")
+          .eq("profile_id", user.id)
+          .eq("temporada_id", tempAtiva.id)
+          .maybeSingle();
+        pa = ar?.pontos_temporada ?? 0;
+
+        const { data: rankingRpc } = await supabase.rpc("listar_ranking_arena", {
+          p_escopo: "global",
+        });
+        if (Array.isArray(rankingRpc)) {
+          const me = (
+            rankingRpc as { profile_id: string; posicao: number }[]
+          ).find((row) => row.profile_id === user.id);
+          posicao = me?.posicao ?? null;
+        }
+      }
 
       let turma: Turma | null = null;
       if (p?.turma_id) {
@@ -96,8 +134,15 @@ export default function PerfilPage() {
 
       setProfile(p as Profile | null);
       setStreak(s as Streak | null);
-      setTrilhas((prog as ProgressoTrilha[]) ?? []);
+      setTrilhas(
+        ((trilhasRpc as ProgressoTrilha[] | null) ?? []).map((t) => ({
+          ...t,
+          profile_id: user.id,
+        }))
+      );
       setTurmaData(turma);
+      setPontosArena(pa);
+      setPosicaoArena(posicao);
       setLoading(false);
     }
 
@@ -118,7 +163,26 @@ export default function PerfilPage() {
       cancelled = true;
       subscription.unsubscribe();
     };
-  }, [router]);
+  }, [router, reloadKey]);
+
+  if (loadError) {
+    return (
+      <div className="space-y-4 py-8 text-center">
+        <p className="font-semibold">{loadError}</p>
+        <Button
+          type="button"
+          variant="duolingo"
+          onClick={() => {
+            setLoadError(null);
+            setLoading(true);
+            setReloadKey((k) => k + 1);
+          }}
+        >
+          Tentar de novo
+        </Button>
+      </div>
+    );
+  }
 
   if (loading) {
     return (
@@ -272,8 +336,8 @@ export default function PerfilPage() {
       <StatsGrid
         streak={streak}
         xpTotal={profile.xp_total ?? 0}
-        pontosArena={arenaRanking?.pontos_temporada ?? 0}
-        isTop3Global={(arenaRanking?.posicao ?? 99) <= 3}
+        pontosArena={pontosArena}
+        isTop3Global={(posicaoArena ?? 99) <= 3}
       />
       <Link
         href={`/perfil/${encodeURIComponent(profile.username)}`}
