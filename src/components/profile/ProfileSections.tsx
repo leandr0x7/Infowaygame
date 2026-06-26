@@ -27,7 +27,9 @@ function ProfileAvatar({
   profile: Profile;
   size?: number;
 }) {
-  const initial = profile.display_name.charAt(0).toUpperCase();
+  const initial = (profile.display_name || profile.username || "?")
+    .charAt(0)
+    .toUpperCase();
 
   if (profile.avatar_url) {
     return (

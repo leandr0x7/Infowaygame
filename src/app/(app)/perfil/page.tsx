@@ -3,8 +3,11 @@
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
 import { Settings, LogOut, LifeBuoy } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { Button } from "@/components/ui/Button";
+import { feedbackSpring } from "@/lib/motion/presets";
 import {
   ProfileHeader,
   StatsGrid,
@@ -25,6 +28,15 @@ export default function PerfilPage() {
   const [trilhas, setTrilhas] = useState<ProgressoTrilha[]>([]);
   const [turmaData, setTurmaData] = useState<Turma | null>(null);
   const [loading, setLoading] = useState(true);
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
+
+  const handleLogout = useCallback(async () => {
+    setLoggingOut(true);
+    const supabase = createClient();
+    await supabase.auth.signOut();
+    router.replace("/login");
+  }, [router]);
 
   const handleAvatarChange = useCallback((url: string) => {
     setProfile((p) => (p ? { ...p, avatar_url: url } : p));
@@ -47,17 +59,23 @@ export default function PerfilPage() {
       if (cancelled) return;
       setUserId(user.id);
 
-      const { data: p } = await supabase
+      const { data: p, error: profileError } = await supabase
         .from("profiles")
         .select("*")
         .eq("id", user.id)
-        .single();
+        .maybeSingle();
+
+      if (cancelled) return;
+
+      if (profileError) {
+        console.error("[perfil] erro ao carregar profile:", profileError);
+      }
 
       const { data: s } = await supabase
         .from("streaks")
         .select("*")
         .eq("profile_id", user.id)
-        .single();
+        .maybeSingle();
 
       const { data: prog } = await supabase
         .from("progresso_trilhas")
@@ -70,7 +88,7 @@ export default function PerfilPage() {
           .from("turmas")
           .select("*")
           .eq("id", p.turma_id)
-          .single();
+          .maybeSingle();
         turma = (t as Turma | null) ?? null;
       }
 
@@ -82,6 +100,8 @@ export default function PerfilPage() {
       setTurmaData(turma);
       setLoading(false);
     }
+
+    void load();
 
     const {
       data: { subscription },
@@ -167,16 +187,75 @@ export default function PerfilPage() {
               <Settings size={20} className="text-muted" />
             </Link>
           )}
-          <form action="/auth/signout" method="post">
-            <button
-              type="submit"
-              className="p-2 rounded-xl hover:bg-surface-elevated"
-            >
-              <LogOut size={20} className="text-muted" />
-            </button>
-          </form>
+          <button
+            type="button"
+            onClick={() => setShowLogoutConfirm(true)}
+            className="p-2 rounded-xl hover:bg-surface-elevated"
+            title="Sair"
+            aria-label="Sair da conta"
+          >
+            <LogOut size={20} className="text-muted" />
+          </button>
         </div>
       </div>
+
+      <AnimatePresence>
+        {showLogoutConfirm && (
+          <>
+            <motion.button
+              type="button"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 z-50 bg-black/50"
+              aria-label="Fechar"
+              onClick={() => !loggingOut && setShowLogoutConfirm(false)}
+            />
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="logout-dialog-title"
+              initial={{ y: "100%" }}
+              animate={{ y: 0 }}
+              exit={{ y: "100%" }}
+              transition={feedbackSpring}
+              className="fixed bottom-0 left-0 right-0 z-50 mx-auto max-w-lg rounded-t-3xl border border-surface-border bg-surface-elevated p-6 pb-10 shadow-2xl"
+            >
+              <div className="mx-auto mb-4 h-1 w-12 rounded-full bg-surface-border" />
+              <div className="flex flex-col items-center gap-3 text-center">
+                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-surface-border/60">
+                  <LogOut size={28} className="text-muted" />
+                </div>
+                <h2 id="logout-dialog-title" className="text-xl font-bold">
+                  Sair da conta?
+                </h2>
+                <p className="text-sm text-muted">
+                  Tem certeza que deseja sair? Você precisará fazer login
+                  novamente para continuar.
+                </p>
+                <div className="mt-2 flex w-full gap-3">
+                  <Button
+                    fullWidth
+                    variant="ghost"
+                    onClick={() => setShowLogoutConfirm(false)}
+                    disabled={loggingOut}
+                  >
+                    Cancelar
+                  </Button>
+                  <Button
+                    fullWidth
+                    variant="duolingo"
+                    onClick={() => void handleLogout()}
+                    disabled={loggingOut}
+                  >
+                    {loggingOut ? "Saindo…" : "Sair"}
+                  </Button>
+                </div>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
 
       <ProfileHeader
         profile={profile}

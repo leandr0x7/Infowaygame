@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { Notificacao } from "@/types/database";
 
@@ -8,6 +8,9 @@ export function useNotifications() {
   const [items, setItems] = useState<Notificacao[]>([]);
   const [loading, setLoading] = useState(true);
   const [userId, setUserId] = useState<string | null>(null);
+  const channelIdRef = useRef(
+    typeof crypto !== "undefined" ? crypto.randomUUID() : String(Date.now())
+  );
   const supabase = createClient();
 
   const fetchItems = useCallback(async () => {
@@ -30,7 +33,7 @@ export function useNotifications() {
 
       if (uid) {
         channel = supabase
-          .channel("notificacoes-changes")
+          .channel(`notificacoes-changes-${uid}-${channelIdRef.current}`)
           .on(
             "postgres_changes",
             {

@@ -33,6 +33,9 @@ export function useArenaLeaderboard(
     if (!error && data) {
       setEntries(data as ArenaLeaderboardEntry[]);
     } else {
+      if (error) {
+        console.error("[ranking] listar_ranking_arena:", error.message);
+      }
       setEntries([]);
     }
     setLoading(false);
