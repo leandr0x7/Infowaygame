@@ -57,6 +57,17 @@ ON CONFLICT (code) DO UPDATE SET
   turma_id = NULL,
   max_uses = GREATEST(invite_codes.max_uses, 1000),
   universal = true,
+  universal = true,
+  ativo = true;
+
+-- Código universal de professor (cadastro em /cadastro?role=teacher)
+INSERT INTO invite_codes (turma_id, code, max_uses, universal, audience) VALUES
+  (NULL, 'PROF2026', 100, true, 'teacher')
+ON CONFLICT (code) DO UPDATE SET
+  turma_id = NULL,
+  universal = true,
+  audience = 'teacher',
+  max_uses = GREATEST(invite_codes.max_uses, 100),
   ativo = true;
 
 INSERT INTO trilhas (id, slug, nome, descricao, icone, ordem) VALUES

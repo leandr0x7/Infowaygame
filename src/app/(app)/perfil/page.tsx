@@ -270,7 +270,7 @@ export default function PerfilPage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 bg-black/50"
+              className="bottom-sheet-backdrop bg-black/50"
               aria-label="Fechar"
               onClick={() => !loggingOut && setShowLogoutConfirm(false)}
             />
@@ -282,7 +282,7 @@ export default function PerfilPage() {
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
               transition={feedbackSpring}
-              className="fixed bottom-0 left-0 right-0 z-50 mx-auto max-w-lg rounded-t-3xl border border-surface-border bg-surface-elevated p-6 pb-10 shadow-2xl"
+              className="bottom-sheet mx-auto max-w-lg rounded-t-3xl border border-surface-border bg-surface-elevated p-6 pb-10 shadow-2xl"
             >
               <div className="mx-auto mb-4 h-1 w-12 rounded-full bg-surface-border" />
               <div className="flex flex-col items-center gap-3 text-center">

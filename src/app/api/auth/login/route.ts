@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { supabaseConnectionError } from "@/lib/supabase/http-error";
+import { supabaseServerFetch } from "@/lib/supabase/server-fetch";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
@@ -25,7 +27,7 @@ export async function POST(request: Request) {
   // fetch direto (evita bug de SSL do supabase-js em alguns ambientes Windows)
   let authRes: Response;
   try {
-    authRes = await fetch(
+    authRes = await supabaseServerFetch(
       `${SUPABASE_URL}/auth/v1/token?grant_type=password`,
       {
         method: "POST",
@@ -37,14 +39,7 @@ export async function POST(request: Request) {
       }
     );
   } catch (err) {
-    return NextResponse.json(
-      {
-        error: "Falha de conexão com Supabase",
-        detail: String(err),
-        hint: "Verifique internet, firewall ou antivírus",
-      },
-      { status: 502 }
-    );
+    return NextResponse.json(supabaseConnectionError(err), { status: 502 });
   }
 
   const authData = await authRes.json().catch(() => ({}));

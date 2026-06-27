@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Swords, Flame, Gauge, Trophy, Zap, UserPlus } from "lucide-react";
+import { Swords, Flame, Gauge, Trophy, Zap, UserPlus, Play } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { calcArenaPontos } from "@/lib/gamification/arena-scoring";
 import { useArenaRanking } from "@/hooks/useArenaRanking";
@@ -22,6 +22,8 @@ import {
   type ArenaCompetitiveResultData,
 } from "@/components/arena/ArenaCompetitiveResult";
 import { ArenaDueloResult } from "@/components/arena/ArenaDueloResult";
+import { ArenaDueloWaiting } from "@/components/arena/ArenaDueloWaiting";
+import { useDueloWait } from "@/hooks/useDueloWait";
 import { ArenaSocialArea } from "@/components/arena/social/ArenaSocialArea";
 import { ConviteDueloModal } from "@/components/arena/social/ConviteDueloModal";
 import type {
@@ -90,6 +92,12 @@ export function ArenaGame() {
   const [resultadoComp, setResultadoComp] =
     useState<ArenaCompetitiveResultData | null>(null);
   const [resultadoDuelo, setResultadoDuelo] = useState<DueloResultData | null>(null);
+  const [aguardandoOponente, setAguardandoOponente] = useState(false);
+  const [dueloWaitStats, setDueloWaitStats] = useState({
+    meusPontos: 0,
+    acertos: 0,
+    total: 0,
+  });
   const [salaDueloId, setSalaDueloId] = useState<string | null>(null);
   const [oponenteDueloNome, setOponenteDueloNome] = useState("");
   const [userId, setUserId] = useState<string | null>(null);
@@ -128,6 +136,8 @@ export function ArenaGame() {
     setQuestoesTreino([]);
     setSalaDueloId(null);
     setOponenteDueloNome("");
+    setAguardandoOponente(false);
+    setDueloWaitStats({ meusPontos: 0, acertos: 0, total: 0 });
     setFeedbackCorreta(false);
     setFeedbackExplicacao(null);
     setTimerRunning(false);
@@ -242,6 +252,16 @@ export function ArenaGame() {
   );
 
   const matchmaking = useArenaMatchmaking(userId, userName, iniciarDuelo);
+
+  useDueloWait(
+    salaDueloId,
+    oponenteDueloNome,
+    aguardandoOponente,
+    (result) => {
+      setAguardandoOponente(false);
+      setResultadoDuelo(result);
+    }
+  );
 
   async function handleAceitarConvite() {
     setAceitandoConvite(true);
@@ -417,7 +437,16 @@ export function ArenaGame() {
     setLoading(false);
 
     if (!error && data) {
-      const res = data as DueloResultData;
+      const res = data as DueloResultData & { aguardando?: boolean };
+      if (res.aguardando) {
+        setAguardandoOponente(true);
+        setDueloWaitStats({
+          meusPontos: res.meus_pontos ?? pontosRodada,
+          acertos: res.acertos ?? acertosRef.current,
+          total: res.total ?? total,
+        });
+        return;
+      }
       setResultadoDuelo({ ...res, oponente_nome: oponenteDueloNome });
     } else {
       setSaveWarning("Não foi possível salvar o resultado do duelo.");
@@ -454,6 +483,17 @@ export function ArenaGame() {
     resetJogo();
     refreshRanking();
     router.refresh();
+  }
+
+  if (fase === "fim" && modo === "duelo" && aguardandoOponente) {
+    return (
+      <ArenaDueloWaiting
+        oponenteNome={oponenteDueloNome}
+        meusPontos={dueloWaitStats.meusPontos}
+        acertos={dueloWaitStats.acertos}
+        total={dueloWaitStats.total}
+      />
+    );
   }
 
   if (fase === "fim" && modo === "duelo" && resultadoDuelo) {
@@ -703,17 +743,36 @@ export function ArenaGame() {
         <>
           <ArenaLeagueHeader ranking={ranking} loading={rankingLoading} />
 
-          <Card
-            onClick={loading ? undefined : iniciarCompeticao}
-            className="flex flex-col items-center gap-2 py-8 border-accent/40 bg-gradient-to-br from-accent/15 to-surface-elevated"
-          >
-            <Trophy className="text-yellow-400" size={40} />
-            <span className="font-bold text-lg">Iniciar rodada competitiva</span>
-            <span className="text-xs text-muted text-center px-4">
-              8 questões mistas de todas as trilhas · cronometradas · pontos por
-              velocidade e precisão · máx. 5 rodadas/dia
-            </span>
-          </Card>
+          <div className="rounded-2xl border-2 border-[#46a302]/40 bg-gradient-to-br from-[#58cc02]/15 via-accent/10 to-surface-elevated p-5 space-y-4 shadow-lg shadow-[#58cc02]/10">
+            <div className="flex flex-col items-center gap-2 text-center">
+              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-yellow-400/20 ring-2 ring-yellow-400/40">
+                <Trophy className="text-yellow-400" size={32} />
+              </div>
+              <h2 className="font-bold text-lg">Rodada competitiva</h2>
+              <p className="text-xs text-muted px-2">
+                8 questões mistas · cronometradas · pontos por velocidade e
+                precisão · máx. 5 rodadas/dia
+              </p>
+            </div>
+
+            <Button
+              type="button"
+              variant="duolingo"
+              size="lg"
+              fullWidth
+              disabled={loading}
+              onClick={iniciarCompeticao}
+              className="gap-2 text-base normal-case tracking-normal"
+            >
+              <Play size={22} fill="currentColor" className="shrink-0" />
+              {loading ? "Preparando rodada…" : "Iniciar rodada"}
+            </Button>
+            {!loading && (
+              <p className="text-center text-xs font-medium text-[#58cc02]">
+                Toque no botão verde para começar
+              </p>
+            )}
+          </div>
 
           <Link href="/ranking">
             <Card className="p-3 hover:border-accent/40 transition-colors">

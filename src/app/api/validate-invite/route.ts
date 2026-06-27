@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { supabaseConnectionError } from "@/lib/supabase/http-error";
+import { supabaseServerFetch } from "@/lib/supabase/server-fetch";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
@@ -31,7 +33,7 @@ export async function POST(request: Request) {
   let rpcStatus: number;
 
   try {
-    const res = await fetch(rpcUrl, {
+    const res = await supabaseServerFetch(rpcUrl, {
       method: "POST",
       headers: {
         apikey: SUPABASE_ANON_KEY,
@@ -39,7 +41,10 @@ export async function POST(request: Request) {
         "Content-Type": "application/json",
         Accept: "application/json",
       },
-      body: JSON.stringify({ p_code: code }),
+      body: JSON.stringify({
+        p_code: code,
+        p_audience: body.audience === "teacher" ? "teacher" : "student",
+      }),
     });
 
     rpcStatus = res.status;
@@ -62,7 +67,7 @@ export async function POST(request: Request) {
     return NextResponse.json({
       valid: false,
       debug: "FETCH_ERROR",
-      error: String(fetchErr),
+      ...supabaseConnectionError(fetchErr),
     });
   }
 

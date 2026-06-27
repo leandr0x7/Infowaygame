@@ -44,6 +44,8 @@ export default function RankingPage() {
 
   const [hasTurma, setHasTurma] = useState(false);
 
+  const [meuAlunoIds, setMeuAlunoIds] = useState<Set<string>>(new Set());
+
   const supabase = createClient();
 
 
@@ -115,6 +117,20 @@ export default function RankingPage() {
         hasTurmaIdentity(profile as Profile, turma)
 
       );
+
+      const { data: roleRow } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      if (roleRow?.role === "teacher" || roleRow?.role === "admin") {
+        const { data: alunos } = await supabase.rpc("listar_alunos_do_professor");
+        const ids = Array.isArray(alunos)
+          ? alunos.filter((id): id is string => typeof id === "string")
+          : [];
+        setMeuAlunoIds(new Set(ids));
+      }
 
     }
 
@@ -357,6 +373,8 @@ export default function RankingPage() {
             entries={arenaEntries}
 
             currentUserId={userId}
+
+            meuAlunoIds={meuAlunoIds.size > 0 ? meuAlunoIds : undefined}
 
           />
 

@@ -35,6 +35,9 @@ export default async function AdminLayout({
           <Link href="/professor/turmas" className="hover:text-accent">
             Turmas
           </Link>
+          <Link href="/professor/atividades" className="hover:text-accent">
+            Atividades
+          </Link>
           <Link href="/aprender" className="text-muted hover:text-foreground">
             Voltar
           </Link>

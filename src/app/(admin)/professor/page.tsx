@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Radio, BookOpen, Users, ClipboardList } from "lucide-react";
 import { Card } from "@/components/ui/Card";
+import { ProfessorRankingSection } from "@/components/professor/ProfessorRankingSection";
 
 export default function ProfessorDashboardPage() {
   return (
@@ -11,6 +12,8 @@ export default function ProfessorDashboardPage() {
           Gerencie turmas, questões e atividades dos alunos.
         </p>
       </div>
+
+      <ProfessorRankingSection />
 
       <section className="grid gap-3 sm:grid-cols-2">
         <Link href="/professor/questoes">
@@ -36,6 +39,20 @@ export default function ProfessorDashboardPage() {
               <p className="font-semibold">Turmas</p>
               <p className="text-sm text-muted">
                 Visualizar turmas e alunos matriculados
+              </p>
+            </div>
+          </Card>
+        </Link>
+
+        <Link href="/professor/atividades">
+          <Card className="flex items-start gap-3 p-4 hover:border-accent/50 transition-colors h-full">
+            <div className="h-10 w-10 rounded-xl bg-accent/10 flex items-center justify-center shrink-0">
+              <ClipboardList size={20} className="text-accent" />
+            </div>
+            <div>
+              <p className="font-semibold">Atividades</p>
+              <p className="text-sm text-muted">
+                Ver entregas recentes dos alunos
               </p>
             </div>
           </Card>

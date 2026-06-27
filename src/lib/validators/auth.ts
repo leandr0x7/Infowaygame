@@ -22,11 +22,7 @@ export const teacherCadastroSchema = z.object({
   email: z.string().email("E-mail inválido"),
   password: z.string().min(6, "Mínimo 6 caracteres"),
   displayName: z.string().min(2, "Nome muito curto").max(50),
-  username: z
-    .string()
-    .min(3, "Mínimo 3 caracteres")
-    .max(20)
-    .regex(/^[a-z0-9_]+$/, "Use apenas letras minúsculas, números e _"),
+  inviteCode: z.string().min(4, "Código inválido"),
 });
 
 export const questaoSchema = z.object({

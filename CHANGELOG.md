@@ -10,6 +10,25 @@ O formato segue o padrão [Keep a Changelog](https://keepachangelog.com/pt-BR/1.
 
 ### 🚀 Adicionado
 
+- **Duelo Arena — estado de espera**: quem termina primeiro vê "Aguardando oponente…"; resultado só aparece quando ambos finalizam (poll + Realtime em `duelo_salas`).
+- **Cadastro separado aluno/professor**: aluno usa `INFO2026` + turma; professor usa `PROF2026` (sem turma).
+- **Recuperação de senha**: `/recuperar-senha` e `/redefinir-senha` via Supabase Auth.
+- **Área do professor**: ranking com alunos destacados ("Seu aluno"), página `/professor/atividades` com entregas recentes.
+- Migration `20240629200000_duelo_wait_professor_codes.sql` — flags de prontidão no duelo, `audience` em `invite_codes`, RPCs `listar_nomes_professores`, `listar_alunos_do_professor`, `obter_status_duelo`.
+
+### 🔧 Modificado
+
+- Cadastro de professor via `/api/auth/signup` com código `PROF2026`; nome de exibição com sugestões de `turmas.professor_nome`.
+- `validar_codigo_convite` aceita `p_audience` (`student`|`teacher`); `INFO2026` permanece universal da escola (turma escolhida no formulário).
+- `resgatar_codigo_convite_para_usuario` aguarda criação do perfil (retry) para signup com confirmação de e-mail.
+
+### 🐛 Corrigido
+
+- Duelo travava quando um jogador terminava antes do oponente — `finalizar_duelo` não encerra a sala até os dois estarem prontos.
+- Cadastro de aluno falhava quando o perfil ainda não existia após signup com confirmação de e-mail.
+
+### 🚀 Adicionado (anterior)
+
 - **Sistema de sons** estilo Duolingo (Web Audio API procedural, sem dependências extras): feedback de acerto/erro no quiz, tap em botões e navegação, fanfarra ao completar lições/atividades/Arena; toggle de volume na `TopStatsBar` (persistido em `localStorage`).
 - Página **`/suporte`**: FAQ, ajuda rápida, ideias do sistema (animações, avatares, competições, assuntos), contato e formulário de sugestões.
 - Migration `20240629170000_sugestoes_suporte.sql` — tabela `sugestoes_sistema` + RPC `enviar_sugestao_sistema`.

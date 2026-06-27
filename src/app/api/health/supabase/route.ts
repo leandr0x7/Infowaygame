@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { supabaseConnectionError } from "@/lib/supabase/http-error";
+import { supabaseServerFetch } from "@/lib/supabase/server-fetch";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
@@ -18,7 +20,7 @@ export async function GET() {
   let rpcStatus: number;
 
   try {
-    const res = await fetch(
+    const res = await supabaseServerFetch(
       `${SUPABASE_URL}/rest/v1/rpc/validar_codigo_convite`,
       {
         method: "POST",
@@ -34,11 +36,14 @@ export async function GET() {
     rpcStatus = res.status;
     rpcResult = await res.json().catch(() => res.text());
   } catch (e) {
-    return NextResponse.json({ ok: false, step: "FETCH", error: String(e) });
+    return NextResponse.json(
+      { ok: false, step: "FETCH", ...supabaseConnectionError(e) },
+      { status: 502 }
+    );
   }
 
   // Testa contagem da tabela invite_codes via service (anon não tem acesso direto, normal)
-  const countRes = await fetch(
+  const countRes = await supabaseServerFetch(
     `${SUPABASE_URL}/rest/v1/invite_codes?select=count`,
     {
       headers: {

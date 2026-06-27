@@ -11,6 +11,7 @@ import type { ArenaLeaderboardEntry } from "@/hooks/useArenaLeaderboard";
 interface ArenaRankRowProps {
   entry: ArenaLeaderboardEntry;
   isCurrentUser?: boolean;
+  isMeuAluno?: boolean;
   podium?: "gold" | "silver" | "bronze" | null;
 }
 
@@ -44,7 +45,7 @@ function EntryAvatar({ entry }: { entry: ArenaLeaderboardEntry }) {
   );
 }
 
-function ArenaRankRow({ entry, isCurrentUser, podium }: ArenaRankRowProps) {
+function ArenaRankRow({ entry, isCurrentUser, isMeuAluno, podium }: ArenaRankRowProps) {
   const patente = getPatente(
     entry.pontos_temporada,
     entry.posicao <= 3 && entry.pontos_temporada >= 10000
@@ -81,6 +82,9 @@ function ArenaRankRow({ entry, isCurrentUser, podium }: ArenaRankRowProps) {
           {isCurrentUser && (
             <span className="text-xs text-accent ml-1">(você)</span>
           )}
+          {isMeuAluno && !isCurrentUser && (
+            <span className="text-xs text-yellow-400 ml-1">Seu aluno</span>
+          )}
         </p>
         <p className={`text-xs ${patente.textClass}`}>{patente.nome}</p>
       </div>
@@ -93,11 +97,13 @@ function ArenaRankRow({ entry, isCurrentUser, podium }: ArenaRankRowProps) {
   const rowClass = `flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${
     isCurrentUser
       ? "bg-accent/15 border border-accent/30"
-      : podium
-        ? podiumStyles[podium]
-        : profileHref
-          ? "hover:bg-surface-elevated"
-          : ""
+      : isMeuAluno
+        ? "bg-yellow-400/10 border border-yellow-400/40 shadow-[0_0_12px_rgba(250,204,21,0.15)]"
+        : podium
+          ? podiumStyles[podium]
+          : profileHref
+            ? "hover:bg-surface-elevated"
+            : ""
   }`;
 
   return (
@@ -116,6 +122,7 @@ function ArenaRankRow({ entry, isCurrentUser, podium }: ArenaRankRowProps) {
 interface ArenaLeaderboardListProps {
   entries: ArenaLeaderboardEntry[];
   currentUserId?: string;
+  meuAlunoIds?: Set<string>;
 }
 
 function podiumForPosition(pos: number): "gold" | "silver" | "bronze" | null {
@@ -128,6 +135,7 @@ function podiumForPosition(pos: number): "gold" | "silver" | "bronze" | null {
 export function ArenaLeaderboardList({
   entries,
   currentUserId,
+  meuAlunoIds,
 }: ArenaLeaderboardListProps) {
   return (
     <motion.div
@@ -141,6 +149,7 @@ export function ArenaLeaderboardList({
           key={entry.profile_id}
           entry={entry}
           isCurrentUser={entry.profile_id === currentUserId}
+          isMeuAluno={meuAlunoIds?.has(entry.profile_id)}
           podium={podiumForPosition(entry.posicao)}
         />
       ))}

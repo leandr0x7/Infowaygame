@@ -36,6 +36,7 @@ import {
 import type { Turma } from "@/types/database";
 import type { AuthRole } from "@/components/auth/RolePicker";
 import { redirectAfterLogin } from "@/lib/auth/redirect-after-login";
+import { formatApiErrorMessage } from "@/lib/supabase/http-error";
 
 
 
@@ -197,11 +198,7 @@ export function LoginForm({
       const data = await res.json().catch(() => ({}));
 
       if (!res.ok) {
-        setError(
-          typeof data.error === "string"
-            ? data.error
-            : "E-mail ou senha incorretos"
-        );
+        setError(formatApiErrorMessage(data));
         setLoading(false);
         return;
       }
@@ -265,6 +262,12 @@ export function LoginForm({
 
         {error && <p className="text-sm text-red-400">{error}</p>}
 
+        <p className="text-right text-sm">
+          <Link href="/recuperar-senha" className="text-accent hover:underline">
+            Esqueci minha senha
+          </Link>
+        </p>
+
         <Button type="submit" fullWidth size="lg" disabled={loading}>
 
           {loading ? "Entrando..." : "Entrar"}
@@ -301,8 +304,11 @@ export function TeacherCadastroForm({
     email: "",
     password: "",
     displayName: "",
-    username: "",
+    inviteCode: "",
   });
+  const [professorSugestoes, setProfessorSugestoes] = useState<string[]>([]);
+  const [codeValid, setCodeValid] = useState<boolean | null>(null);
+  const [codeChecking, setCodeChecking] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const router = useRouter();
@@ -310,6 +316,33 @@ export function TeacherCadastroForm({
     () => createClient(supabaseUrl, supabaseAnonKey),
     [supabaseUrl, supabaseAnonKey]
   );
+
+  useEffect(() => {
+    supabase.rpc("listar_nomes_professores").then(({ data }) => {
+      const nomes = Array.isArray(data) ? data : [];
+      setProfessorSugestoes(nomes.filter((n): n is string => typeof n === "string"));
+    });
+  }, [supabase]);
+
+  async function validateProfessorCode(code: string) {
+    const trimmed = code.trim();
+    if (trimmed.length < 4) {
+      setCodeValid(null);
+      return;
+    }
+    setCodeChecking(true);
+    const { data, error: rpcError } = await supabase.rpc("validar_codigo_convite", {
+      p_code: trimmed,
+      p_audience: "teacher",
+    });
+    setCodeChecking(false);
+    if (rpcError) {
+      setCodeValid(false);
+      return;
+    }
+    const row = Array.isArray(data) ? data[0] : data;
+    setCodeValid(row?.valido === true || row?.valido === "true");
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -323,30 +356,40 @@ export function TeacherCadastroForm({
       return;
     }
 
-    const { data: signUpData, error: signUpError } =
-      await supabase.auth.signUp({
+    const username = form.email
+      .split("@")[0]
+      .toLowerCase()
+      .replace(/[^a-z0-9_]/g, "")
+      .slice(0, 16) || "prof";
+
+    const signupRes = await fetch("/api/auth/signup", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
         email: form.email,
         password: form.password,
-        options: {
-          data: {
-            username: form.username,
-            display_name: form.displayName,
-            role: "teacher",
-          },
-        },
-      });
+        username,
+        displayName: form.displayName,
+        inviteCode: form.inviteCode.trim(),
+        role: "teacher",
+      }),
+    });
 
-    if (signUpError) {
-      setError(signUpError.message);
+    const signupData = await signupRes.json().catch(() => ({}));
+
+    if (!signupRes.ok) {
+      setError(formatApiErrorMessage(signupData));
       setLoading(false);
       return;
     }
 
-    if (signUpData.user) {
-      await supabase
-        .from("profiles")
-        .update({ role: "teacher" })
-        .eq("id", signUpData.user.id);
+    if (signupData.needsEmailConfirmation) {
+      setError(
+        "Conta criada! Confirme seu e-mail (link enviado) e depois faça login."
+      );
+      setLoading(false);
+      router.push("/login?role=teacher");
+      return;
     }
 
     setLoading(false);
@@ -361,24 +404,47 @@ export function TeacherCadastroForm({
       </p>
       <form onSubmit={handleSubmit} className="space-y-4">
         <Input
-          label="Nome de exibição"
-          value={form.displayName}
-          onChange={(e) => setForm({ ...form, displayName: e.target.value })}
-          placeholder="Seu nome"
+          label="Código de professor"
+          value={form.inviteCode}
+          onChange={(e) => {
+            const v = e.target.value.toUpperCase();
+            setForm({ ...form, inviteCode: v });
+            void validateProfessorCode(v);
+          }}
+          placeholder="PROF2026"
           required
         />
-        <Input
-          label="Nome de usuário"
-          value={form.username}
-          onChange={(e) =>
-            setForm({
-              ...form,
-              username: e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ""),
-            })
-          }
-          placeholder="seu_usuario"
-          required
-        />
+        {codeChecking && (
+          <p className="text-sm text-muted">Verificando código...</p>
+        )}
+        {!codeChecking && codeValid === true && (
+          <p className="text-sm text-green-400">Código válido — cadastro de professor</p>
+        )}
+        {!codeChecking && codeValid === false && (
+          <p className="text-sm text-red-400">Código inválido ou expirado</p>
+        )}
+
+        <div className="space-y-1.5">
+          <Input
+            label="Nome de exibição"
+            value={form.displayName}
+            onChange={(e) => setForm({ ...form, displayName: e.target.value })}
+            placeholder="Ex.: Leandro"
+            list="professor-nomes"
+            required
+          />
+          <datalist id="professor-nomes">
+            {professorSugestoes.map((nome) => (
+              <option key={nome} value={nome} />
+            ))}
+          </datalist>
+          {professorSugestoes.length > 0 && (
+            <p className="text-xs text-muted">
+              Use o mesmo nome das turmas para identificar seus alunos depois.
+            </p>
+          )}
+        </div>
+
         <Input
           label="E-mail"
           type="email"
@@ -394,7 +460,12 @@ export function TeacherCadastroForm({
           required
         />
         {error && <p className="text-sm text-red-400">{error}</p>}
-        <Button type="submit" fullWidth size="lg" disabled={loading}>
+        <Button
+          type="submit"
+          fullWidth
+          size="lg"
+          disabled={loading || codeChecking || codeValid !== true}
+        >
           {loading ? "Criando conta..." : "Criar conta de professor"}
         </Button>
         <p className="text-center text-sm text-muted">
@@ -592,7 +663,7 @@ function StudentCadastroForm({ supabaseUrl, supabaseAnonKey }: SupabaseConfig) {
 
         "validar_codigo_convite",
 
-        { p_code: trimmed }
+        { p_code: trimmed, p_audience: "student" }
 
       );
 
@@ -868,11 +939,7 @@ function StudentCadastroForm({ supabaseUrl, supabaseAnonKey }: SupabaseConfig) {
     const signupData = await signupRes.json().catch(() => ({}));
 
     if (!signupRes.ok) {
-      setError(
-        typeof signupData.error === "string"
-          ? signupData.error
-          : "Erro ao criar conta"
-      );
+      setError(formatApiErrorMessage(signupData));
       setLoading(false);
       return;
     }

@@ -1,16 +1,48 @@
 import { NextResponse } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { supabaseConnectionError } from "@/lib/supabase/http-error";
+import { supabaseServerFetch } from "@/lib/supabase/server-fetch";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY ?? "";
 
+function usernameFromEmail(email: string): string {
+  const base = email
+    .split("@")[0]
+    .toLowerCase()
+    .replace(/[^a-z0-9_]/g, "")
+    .slice(0, 16);
+  return base.length >= 3 ? base : "prof";
+}
+
+async function validateInviteCode(
+  code: string,
+  audience: "student" | "teacher"
+): Promise<{ valid: boolean; error?: string }> {
+  const res = await supabaseServerFetch(`${SUPABASE_URL}/rest/v1/rpc/validar_codigo_convite`, {
+    method: "POST",
+    headers: {
+      apikey: SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ p_code: code.trim(), p_audience: audience }),
+  });
+  const data = await res.json().catch(() => []);
+  const row = Array.isArray(data) ? data[0] : data;
+  if (!row?.valido) {
+    return { valid: false, error: "Código inválido ou expirado" };
+  }
+  return { valid: true };
+}
+
 async function callRedeemRpc(
   accessToken: string,
   body: Record<string, unknown>
 ): Promise<{ ok: boolean; data?: Record<string, unknown>; error?: string }> {
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/resgatar_codigo_convite`, {
+  const res = await supabaseServerFetch(`${SUPABASE_URL}/rest/v1/rpc/resgatar_codigo_convite`, {
     method: "POST",
     headers: {
       apikey: SUPABASE_ANON_KEY,
@@ -50,7 +82,7 @@ async function redeemWithoutSession(
     };
   }
 
-  const res = await fetch(
+  const res = await supabaseServerFetch(
     `${SUPABASE_URL}/rest/v1/rpc/resgatar_codigo_convite_para_usuario`,
     {
       method: "POST",
@@ -92,7 +124,7 @@ export async function POST(request: Request) {
   const {
     email,
     password,
-    username,
+    username: rawUsername,
     displayName,
     inviteCode,
     turmaId,
@@ -102,10 +134,20 @@ export async function POST(request: Request) {
     role,
   } = body;
 
+  const username = rawUsername || usernameFromEmail(String(email ?? ""));
+
   if (role === "teacher") {
+    const codeCheck = await validateInviteCode(String(inviteCode ?? ""), "teacher");
+    if (!codeCheck.valid) {
+      return NextResponse.json(
+        { error: codeCheck.error ?? "Código de professor inválido" },
+        { status: 400 }
+      );
+    }
+
     let signRes: Response;
     try {
-      signRes = await fetch(`${SUPABASE_URL}/auth/v1/signup`, {
+      signRes = await supabaseServerFetch(`${SUPABASE_URL}/auth/v1/signup`, {
         method: "POST",
         headers: {
           apikey: SUPABASE_ANON_KEY,
@@ -114,14 +156,15 @@ export async function POST(request: Request) {
         body: JSON.stringify({
           email,
           password,
-          data: { username, display_name: displayName, role: "teacher" },
+          data: {
+            username,
+            display_name: displayName,
+            role: "teacher",
+          },
         }),
       });
     } catch (err) {
-      return NextResponse.json(
-        { error: "Falha de conexão com Supabase", detail: String(err) },
-        { status: 502 }
-      );
+      return NextResponse.json(supabaseConnectionError(err), { status: 502 });
     }
 
     const signData = await signRes.json().catch(() => ({}));
@@ -134,29 +177,37 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: msg }, { status: 400 });
     }
 
+    const redeemPayload = { p_code: String(inviteCode).trim() };
+    let redeemResult: { ok: boolean; error?: string };
+
+    if (signData.access_token) {
+      redeemResult = await callRedeemRpc(signData.access_token, redeemPayload);
+    } else if (signData.user?.id) {
+      redeemResult = await redeemWithoutSession(signData.user.id, redeemPayload);
+    } else {
+      return NextResponse.json(
+        { error: "Conta não criada. Tente novamente." },
+        { status: 400 }
+      );
+    }
+
+    if (!redeemResult.ok) {
+      return NextResponse.json(
+        { error: redeemResult.error ?? "Erro ao validar código de professor" },
+        { status: 400 }
+      );
+    }
+
     return NextResponse.json({
       success: true,
       needsEmailConfirmation: !signData.access_token,
     });
   }
 
-  const codeRes = await fetch(
-    `${SUPABASE_URL}/rest/v1/rpc/validar_codigo_convite`,
-    {
-      method: "POST",
-      headers: {
-        apikey: SUPABASE_ANON_KEY,
-        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ p_code: String(inviteCode ?? "").trim() }),
-    }
-  );
-  const codeData = await codeRes.json().catch(() => []);
-  const row = Array.isArray(codeData) ? codeData[0] : codeData;
-  if (!row?.valido) {
+  const codeCheck = await validateInviteCode(String(inviteCode ?? ""), "student");
+  if (!codeCheck.valid) {
     return NextResponse.json(
-      { error: "Código inválido ou expirado" },
+      { error: codeCheck.error ?? "Código inválido ou expirado" },
       { status: 400 }
     );
   }
@@ -170,7 +221,7 @@ export async function POST(request: Request) {
 
   let signRes: Response;
   try {
-    signRes = await fetch(`${SUPABASE_URL}/auth/v1/signup`, {
+    signRes = await supabaseServerFetch(`${SUPABASE_URL}/auth/v1/signup`, {
       method: "POST",
       headers: {
         apikey: SUPABASE_ANON_KEY,
@@ -183,10 +234,7 @@ export async function POST(request: Request) {
       }),
     });
   } catch (err) {
-    return NextResponse.json(
-      { error: "Falha de conexão com Supabase", detail: String(err) },
-      { status: 502 }
-    );
+    return NextResponse.json(supabaseConnectionError(err), { status: 502 });
   }
 
   const signData = await signRes.json().catch(() => ({}));

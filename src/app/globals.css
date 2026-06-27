@@ -8,6 +8,7 @@
   --muted: #8888aa;
   --accent: #9d8df1;
   --accent-hover: #8b7ae8;
+  --bottom-nav-height: 4.75rem;
 }
 
 @theme inline {
@@ -30,6 +31,20 @@ body {
 
 .safe-bottom {
   padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.bottom-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+}
+
+.bottom-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
 }
 
 @keyframes pulse-subtle {
