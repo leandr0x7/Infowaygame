@@ -11,6 +11,7 @@ export type PatenteSlug =
 export interface Patente {
   slug: PatenteSlug;
   nome: string;
+  sigla: string;
   minPontos: number;
   textClass: string;
   borderClass: string;
@@ -23,6 +24,7 @@ export const PATENTES: Patente[] = [
   {
     slug: "bronze",
     nome: "Bronze",
+    sigla: "BR",
     minPontos: 0,
     textClass: "text-amber-700",
     borderClass: "border-amber-800/40",
@@ -33,6 +35,7 @@ export const PATENTES: Patente[] = [
   {
     slug: "prata",
     nome: "Prata",
+    sigla: "PR",
     minPontos: 1000,
     textClass: "text-slate-300",
     borderClass: "border-slate-400/50",
@@ -43,6 +46,7 @@ export const PATENTES: Patente[] = [
   {
     slug: "ouro",
     nome: "Ouro",
+    sigla: "OU",
     minPontos: 2000,
     textClass: "text-yellow-400",
     borderClass: "border-yellow-500/40",
@@ -53,6 +57,7 @@ export const PATENTES: Patente[] = [
   {
     slug: "platina",
     nome: "Platina",
+    sigla: "PT",
     minPontos: 3500,
     textClass: "text-cyan-300",
     borderClass: "border-teal-400/50",
@@ -63,6 +68,7 @@ export const PATENTES: Patente[] = [
   {
     slug: "diamante",
     nome: "Diamante",
+    sigla: "DM",
     minPontos: 5000,
     textClass: "text-violet-200",
     borderClass: "border-white/20",
@@ -74,6 +80,7 @@ export const PATENTES: Patente[] = [
   {
     slug: "mestre",
     nome: "Mestre",
+    sigla: "ME",
     minPontos: 7500,
     textClass: "text-orange-300",
     borderClass: "border-orange-400/50",
@@ -84,6 +91,7 @@ export const PATENTES: Patente[] = [
   {
     slug: "elite",
     nome: "Elite",
+    sigla: "EL",
     minPontos: 10000,
     textClass: "text-fuchsia-300",
     borderClass: "border-fuchsia-400/50",
@@ -94,6 +102,7 @@ export const PATENTES: Patente[] = [
   {
     slug: "desafiante",
     nome: "Desafiante",
+    sigla: "DS",
     minPontos: 10000,
     textClass: "text-amber-200",
     borderClass: "border-red-500/60",

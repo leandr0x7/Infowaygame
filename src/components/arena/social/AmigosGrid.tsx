@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Swords, Trophy } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { getPatente } from "@/lib/gamification/patentes";
+import { isRemoteAvatarUrl } from "@/lib/avatars";
 import { TRILHAS_DUELO } from "@/types/arena-duelo";
 import type { AmigoComRanking, TrilhaDueloSlug } from "@/types/arena-duelo";
 import { feedbackSpring } from "@/lib/motion/presets";
@@ -123,7 +124,7 @@ export function AmigosGrid({
                   alt=""
                   fill
                   className="object-cover"
-                  unoptimized={amigo.avatar_url.includes("dicebear.com")}
+                  unoptimized={isRemoteAvatarUrl(amigo.avatar_url)}
                 />
               </div>
             ) : (

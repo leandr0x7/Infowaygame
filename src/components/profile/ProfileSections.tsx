@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { isRemoteAvatarUrl } from "@/lib/avatars";
 import { motion } from "framer-motion";
 import { Flame, Zap, Award, GraduationCap, Share2 } from "lucide-react";
 import { formatXp } from "@/lib/gamification/xp";
@@ -42,7 +43,7 @@ function ProfileAvatar({
           alt={profile.display_name}
           fill
           className="object-cover"
-          unoptimized={profile.avatar_url.includes("dicebear.com")}
+          unoptimized={isRemoteAvatarUrl(profile.avatar_url)}
         />
       </div>
     );
@@ -194,9 +195,6 @@ export function ProfileTurmaInfo({
     { label: "Usuário", value: `@${profile.username}` },
     { label: "Curso", value: turmaInfo.curso },
     { label: "Turma", value: turmaInfo.turmaLabel },
-    { label: "Dia", value: turmaInfo.dia },
-    { label: "Horário", value: turmaInfo.turno },
-    { label: "Professor", value: turmaInfo.professor },
   ].filter((r) => r.value);
 
   if (rows.length <= 2) return null;

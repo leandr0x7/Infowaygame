@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
+import type { RealtimeChannel } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/client";
 import type { LeaderboardEntry } from "@/types/database";
 
@@ -13,6 +14,7 @@ export function useLeaderboard(
 ) {
   const [entries, setEntries] = useState<LeaderboardEntry[]>([]);
   const [loading, setLoading] = useState(true);
+  const channelRef = useRef<RealtimeChannel | null>(null);
   const supabase = createClient();
 
   const fetchLeaderboard = useCallback(async () => {
@@ -43,21 +45,48 @@ export function useLeaderboard(
   }, [supabase, scope, turmaId]);
 
   useEffect(() => {
-    fetchLeaderboard();
+    const loadTimer = window.setTimeout(() => {
+      void fetchLeaderboard();
+    }, 0);
+
+    return () => {
+      window.clearTimeout(loadTimer);
+    };
+  }, [fetchLeaderboard]);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    if (channelRef.current) {
+      supabase.removeChannel(channelRef.current);
+      channelRef.current = null;
+    }
 
     const channel = supabase
-      .channel(`leaderboard-${scope}`)
+      .channel(`leaderboard-${scope}-${Date.now()}`)
       .on(
         "postgres_changes",
         { event: "INSERT", schema: "public", table: "xp_eventos" },
-        () => fetchLeaderboard()
+        () => {
+          void fetchLeaderboard();
+        }
       )
       .subscribe();
 
-    return () => {
+    if (cancelled) {
       supabase.removeChannel(channel);
+    } else {
+      channelRef.current = channel;
+    }
+
+    return () => {
+      cancelled = true;
+      if (channelRef.current) {
+        supabase.removeChannel(channelRef.current);
+        channelRef.current = null;
+      }
     };
-  }, [fetchLeaderboard, supabase, scope]);
+  }, [supabase, scope, fetchLeaderboard]);
 
   const myPosition = entries.find((e) => e.profile_id === currentUserId);
 

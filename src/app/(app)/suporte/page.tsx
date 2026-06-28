@@ -4,10 +4,9 @@ import { LifeBuoy } from "lucide-react";
 import {
   AjudaRapidaGrid,
   FaqSection,
-  IdeiasRoadmap,
   ContatoSuporte,
 } from "@/components/suporte/SuporteSections";
-import { SugestaoForm } from "@/components/suporte/SugestaoForm";
+import { SuporteForms } from "@/components/suporte/SuporteForms";
 
 export default function SuportePage() {
   return (
@@ -24,6 +23,8 @@ export default function SuportePage() {
         </div>
       </div>
 
+      <SuporteForms />
+
       <section className="space-y-3">
         <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">
           Ajuda rápida
@@ -33,11 +34,7 @@ export default function SuportePage() {
 
       <FaqSection />
 
-      <IdeiasRoadmap />
-
       <ContatoSuporte />
-
-      <SugestaoForm />
     </div>
   );
 }

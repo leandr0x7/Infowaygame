@@ -45,9 +45,21 @@ export function supabaseConnectionError(err: unknown): SupabaseConnectionError {
 export function formatApiErrorMessage(data: {
   error?: unknown;
   hint?: unknown;
+  title?: unknown;
 }): string {
   const base =
     typeof data.error === "string" ? data.error : "Erro inesperado";
   const hint = typeof data.hint === "string" ? data.hint : "";
   return hint ? `${base} ${hint}` : base;
+}
+
+export function formatSignupApiError(data: {
+  error?: unknown;
+  hint?: unknown;
+  title?: unknown;
+}): { title?: string; message: string } {
+  return {
+    title: typeof data.title === "string" ? data.title : undefined,
+    message: formatApiErrorMessage(data),
+  };
 }

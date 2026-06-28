@@ -1,5 +1,5 @@
-import { ArenaGame } from "@/components/arena/ArenaGame";
+import { ArenaHub } from "@/components/arena/ArenaHub";
 
 export default function PraticaPage() {
-  return <ArenaGame />;
+  return <ArenaHub />;
 }

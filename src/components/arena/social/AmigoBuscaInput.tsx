@@ -5,6 +5,13 @@ import { motion } from "framer-motion";
 import { UserPlus } from "lucide-react";
 import { springBounce } from "@/lib/motion/presets";
 import { Button } from "@/components/ui/Button";
+import {
+  erroFormatoCodigoAmigo,
+  formatCodigoAmigoInput,
+  isValidCodigoAmigo,
+  normalizeCodigoAmigo,
+  sugestaoCodigoAmigo,
+} from "@/lib/validators/codigo-amigo";
 
 interface AmigoBuscaInputProps {
   onSolicitar: (codigo: string) => Promise<{ success: boolean; display_name?: string; error?: string }>;
@@ -19,9 +26,17 @@ export function AmigoBuscaInput({ onSolicitar, loading }: AmigoBuscaInputProps) 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!codigo.trim() || submitting) return;
+
+    const normalizado = normalizeCodigoAmigo(codigo);
+    const erroFormato = erroFormatoCodigoAmigo(codigo);
+    if (erroFormato) {
+      setMsg(erroFormato);
+      return;
+    }
+
     setSubmitting(true);
     setMsg("");
-    const res = await onSolicitar(codigo.trim().toUpperCase());
+    const res = await onSolicitar(normalizado);
     setSubmitting(false);
     if (res.success) {
       setMsg(
@@ -31,8 +46,16 @@ export function AmigoBuscaInput({ onSolicitar, loading }: AmigoBuscaInputProps) 
       );
       setCodigo("");
     } else {
-      setMsg(res.error ?? "Não foi possível adicionar.");
+      const sugestao = sugestaoCodigoAmigo(codigo);
+      setMsg(
+        `${res.error ?? "Não foi possível adicionar."} Formato correto: ${sugestao}`
+      );
     }
+  }
+
+  function handleChange(value: string) {
+    setCodigo(formatCodigoAmigoInput(value));
+    if (msg && !msg.includes("enviada")) setMsg("");
   }
 
   return (
@@ -42,10 +65,13 @@ export function AmigoBuscaInput({ onSolicitar, loading }: AmigoBuscaInputProps) 
         <input
           type="text"
           value={codigo}
-          onChange={(e) => setCodigo(e.target.value.toUpperCase())}
+          onChange={(e) => handleChange(e.target.value)}
           placeholder="INFO-XXXX"
           className="flex-1 rounded-xl border border-surface-border bg-surface-elevated px-4 py-2.5 text-sm font-mono tracking-wider uppercase focus:border-accent focus:outline-none"
           maxLength={9}
+          inputMode="text"
+          autoComplete="off"
+          spellCheck={false}
         />
         <motion.div whileTap={{ scale: 0.92 }} transition={springBounce}>
           <Button
@@ -58,6 +84,11 @@ export function AmigoBuscaInput({ onSolicitar, loading }: AmigoBuscaInputProps) 
           </Button>
         </motion.div>
       </div>
+      {!msg && codigo.length > 0 && !isValidCodigoAmigo(codigo) && (
+        <p className="text-xs text-muted">
+          Formato: <span className="font-mono text-foreground">{sugestaoCodigoAmigo(codigo)}</span>
+        </p>
+      )}
       {msg && (
         <p className={`text-xs ${msg.includes("enviada") ? "text-green-400" : "text-red-400"}`}>
           {msg}

@@ -12,6 +12,7 @@ import { formatXp } from "@/lib/gamification/xp";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 
 import { NotificationBell } from "@/components/notifications/NotificationBell";
+import { ProfessorPanelLink } from "@/components/layout/ProfessorPanelLink";
 
 
 
@@ -118,7 +119,8 @@ export function TopStatsBar({ xp, streak }: TopStatsBarProps) {
 
       </div>
 
-      <div className="ml-auto flex items-center gap-1">
+      <div className="ml-auto flex items-center gap-2">
+        <ProfessorPanelLink />
         <button
           type="button"
           onClick={toggle}

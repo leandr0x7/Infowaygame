@@ -144,7 +144,7 @@ export default function AtividadeDetailPage({ params }: PageProps) {
       {concluida ? (
         <div className="flex items-center gap-2 text-green-400 text-sm">
           <CheckCircle2 size={18} />
-          Tarefa concluída — você pode editar e enviar novamente.
+          Atividade enviada — você pode editar e reenviar.
         </div>
       ) : null}
 

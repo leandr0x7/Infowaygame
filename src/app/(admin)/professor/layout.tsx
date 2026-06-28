@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Gamepad2 } from "lucide-react";
 import { redirect } from "next/navigation";
 import { createClient, getSessionUser } from "@/lib/supabase/server";
 
@@ -38,8 +39,12 @@ export default async function AdminLayout({
           <Link href="/professor/atividades" className="hover:text-accent">
             Atividades
           </Link>
-          <Link href="/aprender" className="text-muted hover:text-foreground">
-            Voltar
+          <Link
+            href="/aprender"
+            className="inline-flex items-center gap-1.5 text-muted hover:text-foreground"
+          >
+            <Gamepad2 size={16} />
+            Ir para o jogo
           </Link>
         </nav>
       </header>

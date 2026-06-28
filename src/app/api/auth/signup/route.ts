@@ -1,6 +1,21 @@
 import { NextResponse } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import {
+  emailDomain,
+  inviteCodeHint,
+  logSignupFailure,
+} from "@/lib/auth/signup-log";
+import {
+  signupError,
+  toUserAuthSignupError,
+  toUserInviteCodeError,
+  toUserRedeemError,
+  toUserRedeemWithoutSessionError,
+  toUserSignupEmptyAuthResponse,
+  toUserTurmaSelectionError,
+} from "@/lib/auth/signup-user-errors";
+import { parseAuthSignupResponse } from "@/lib/auth/parse-auth-signup";
 import { supabaseConnectionError } from "@/lib/supabase/http-error";
 import { supabaseServerFetch } from "@/lib/supabase/server-fetch";
 
@@ -20,7 +35,7 @@ function usernameFromEmail(email: string): string {
 async function validateInviteCode(
   code: string,
   audience: "student" | "teacher"
-): Promise<{ valid: boolean; error?: string }> {
+): Promise<{ valid: boolean; error?: string; rpcStatus?: number; rpcDetail?: unknown }> {
   const res = await supabaseServerFetch(`${SUPABASE_URL}/rest/v1/rpc/validar_codigo_convite`, {
     method: "POST",
     headers: {
@@ -32,8 +47,22 @@ async function validateInviteCode(
   });
   const data = await res.json().catch(() => []);
   const row = Array.isArray(data) ? data[0] : data;
+
+  if (!res.ok) {
+    return {
+      valid: false,
+      error: "Código inválido ou expirado",
+      rpcStatus: res.status,
+      rpcDetail: data,
+    };
+  }
+
   if (!row?.valido) {
-    return { valid: false, error: "Código inválido ou expirado" };
+    return {
+      valid: false,
+      error: "Código inválido ou expirado",
+      rpcDetail: row,
+    };
   }
   return { valid: true };
 }
@@ -41,7 +70,7 @@ async function validateInviteCode(
 async function callRedeemRpc(
   accessToken: string,
   body: Record<string, unknown>
-): Promise<{ ok: boolean; data?: Record<string, unknown>; error?: string }> {
+): Promise<{ ok: boolean; data?: Record<string, unknown>; error?: string; httpStatus?: number; rpcDetail?: unknown }> {
   const res = await supabaseServerFetch(`${SUPABASE_URL}/rest/v1/rpc/resgatar_codigo_convite`, {
     method: "POST",
     headers: {
@@ -60,11 +89,15 @@ async function callRedeemRpc(
       (data.message as string) ??
       (data.error as string) ??
       `Erro ao vincular turma (${res.status})`;
-    return { ok: false, error: msg };
+    return { ok: false, error: msg, httpStatus: res.status, rpcDetail: data };
   }
 
   if (data.success === false) {
-    return { ok: false, error: String(data.error ?? "Erro ao vincular turma") };
+    return {
+      ok: false,
+      error: String(data.error ?? "Erro ao vincular turma"),
+      rpcDetail: data,
+    };
   }
 
   return { ok: true, data };
@@ -73,12 +106,11 @@ async function callRedeemRpc(
 async function redeemWithoutSession(
   userId: string,
   body: Record<string, unknown>
-): Promise<{ ok: boolean; data?: Record<string, unknown>; error?: string }> {
+): Promise<{ ok: boolean; data?: Record<string, unknown>; error?: string; httpStatus?: number; rpcDetail?: unknown }> {
   if (!SUPABASE_SERVICE_ROLE_KEY) {
     return {
       ok: false,
-      error:
-        "Conta criada, mas confirme seu e-mail e faça login para concluir o cadastro. (Ou desative confirmação de e-mail no Supabase.)",
+      error: toUserRedeemWithoutSessionError(),
     };
   }
 
@@ -102,28 +134,50 @@ async function redeemWithoutSession(
     return {
       ok: false,
       error: String(data.message ?? data.error ?? "Erro ao vincular turma"),
+      httpStatus: res.status,
+      rpcDetail: data,
     };
   }
 
   if (data.success === false) {
-    return { ok: false, error: String(data.error ?? "Erro ao vincular turma") };
+    return { ok: false, error: String(data.error ?? "Erro ao vincular turma"), rpcDetail: data };
   }
 
   return { ok: true, data };
 }
 
+function authErrorFromResponse(
+  signData: Record<string, unknown>,
+  httpStatus?: number
+): string {
+  return toUserAuthSignupError(signData, httpStatus);
+}
+
 export async function POST(request: Request) {
   if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+    logSignupFailure("config_missing", {
+      hasUrl: Boolean(SUPABASE_URL),
+      hasAnonKey: Boolean(SUPABASE_ANON_KEY),
+    });
     return NextResponse.json(
       { error: "Supabase não configurado no servidor" },
       { status: 500 }
     );
   }
 
-  const body = await request.json();
+  let body: Record<string, unknown>;
+  try {
+    body = await request.json();
+  } catch (err) {
+    logSignupFailure("parse_body", {
+      error: err instanceof Error ? err.message : String(err),
+    });
+    return NextResponse.json({ error: "Corpo da requisição inválido" }, { status: 400 });
+  }
+
   const {
     email,
-    password,
+    password: _password,
     username: rawUsername,
     displayName,
     inviteCode,
@@ -134,15 +188,28 @@ export async function POST(request: Request) {
     role,
   } = body;
 
+  const signupRole = role === "teacher" ? "teacher" : "student";
+  const ctx = {
+    role: signupRole,
+    emailDomain: emailDomain(email),
+    inviteCodeHint: inviteCodeHint(String(inviteCode ?? "")),
+  };
+
   const username = rawUsername || usernameFromEmail(String(email ?? ""));
 
   if (role === "teacher") {
     const codeCheck = await validateInviteCode(String(inviteCode ?? ""), "teacher");
     if (!codeCheck.valid) {
-      return NextResponse.json(
-        { error: codeCheck.error ?? "Código de professor inválido" },
-        { status: 400 }
-      );
+      logSignupFailure("teacher_invite_validation", {
+        ...ctx,
+        rpcStatus: codeCheck.rpcStatus,
+        rpcDetail: codeCheck.rpcDetail,
+        userMessage: codeCheck.error,
+      });
+    return NextResponse.json(
+      signupError(toUserInviteCodeError("teacher"), "Código inválido"),
+      { status: 400 }
+    );
     }
 
     let signRes: Response;
@@ -155,7 +222,7 @@ export async function POST(request: Request) {
         },
         body: JSON.stringify({
           email,
-          password,
+          password: _password,
           data: {
             username,
             display_name: displayName,
@@ -164,57 +231,107 @@ export async function POST(request: Request) {
         }),
       });
     } catch (err) {
-      return NextResponse.json(supabaseConnectionError(err), { status: 502 });
+      const conn = supabaseConnectionError(err);
+      logSignupFailure("teacher_auth_signup_network", {
+        ...ctx,
+        detail: conn.detail,
+      });
+      return NextResponse.json(conn, { status: 502 });
     }
 
-    const signData = await signRes.json().catch(() => ({}));
+    const signData = (await signRes.json().catch(() => ({}))) as Record<string, unknown>;
     if (!signRes.ok) {
-      const msg =
-        signData.error_description ??
-        signData.msg ??
-        signData.message ??
-        "Erro ao criar conta";
-      return NextResponse.json({ error: msg }, { status: 400 });
+      const msg = authErrorFromResponse(signData, signRes.status);
+      logSignupFailure("teacher_auth_signup", {
+        ...ctx,
+        httpStatus: signRes.status,
+        authError: signData.error,
+        authErrorCode: signData.error_code,
+        message: msg,
+      });
+      return NextResponse.json(signupError(msg), { status: 400 });
     }
 
+    const parsed = parseAuthSignupResponse(signData);
     const redeemPayload = { p_code: String(inviteCode).trim() };
-    let redeemResult: { ok: boolean; error?: string };
+    let redeemResult: {
+      ok: boolean;
+      error?: string;
+      httpStatus?: number;
+      rpcDetail?: unknown;
+    };
+    let redeemMethod: "session" | "service_role" | "none" = "none";
 
-    if (signData.access_token) {
-      redeemResult = await callRedeemRpc(signData.access_token, redeemPayload);
-    } else if (signData.user?.id) {
-      redeemResult = await redeemWithoutSession(signData.user.id, redeemPayload);
+    if (parsed.accessToken) {
+      redeemMethod = "session";
+      redeemResult = await callRedeemRpc(parsed.accessToken, redeemPayload);
+    } else if (parsed.userId) {
+      redeemMethod = "service_role";
+      redeemResult = await redeemWithoutSession(parsed.userId, redeemPayload);
     } else {
+      logSignupFailure("teacher_auth_signup_no_user", {
+        ...ctx,
+        httpStatus: signRes.status,
+        responseKeys: parsed.responseKeys,
+        authError: signData.error,
+        authErrorCode: signData.error_code,
+        authMessage: signData.msg ?? signData.message,
+        serviceRoleConfigured: Boolean(SUPABASE_SERVICE_ROLE_KEY),
+      });
       return NextResponse.json(
-        { error: "Conta não criada. Tente novamente." },
+        signupError(toUserSignupEmptyAuthResponse(signData, parsed)),
         { status: 400 }
       );
     }
 
     if (!redeemResult.ok) {
+      logSignupFailure("teacher_redeem_invite", {
+        ...ctx,
+        redeemMethod,
+        httpStatus: redeemResult.httpStatus,
+        rpcDetail: redeemResult.rpcDetail,
+        userMessage: redeemResult.error,
+        serviceRoleConfigured: Boolean(SUPABASE_SERVICE_ROLE_KEY),
+      });
       return NextResponse.json(
-        { error: redeemResult.error ?? "Erro ao validar código de professor" },
+        signupError(
+          toUserRedeemError(redeemResult.error ?? "Erro ao validar código de professor"),
+          "Erro ao vincular professor"
+        ),
         { status: 400 }
       );
     }
 
     return NextResponse.json({
       success: true,
-      needsEmailConfirmation: !signData.access_token,
+      needsEmailConfirmation: parsed.emailConfirmationPending,
     });
   }
 
   const codeCheck = await validateInviteCode(String(inviteCode ?? ""), "student");
   if (!codeCheck.valid) {
+    logSignupFailure("student_invite_validation", {
+      ...ctx,
+      rpcStatus: codeCheck.rpcStatus,
+      rpcDetail: codeCheck.rpcDetail,
+      userMessage: codeCheck.error,
+    });
     return NextResponse.json(
-      { error: codeCheck.error ?? "Código inválido ou expirado" },
+      signupError(toUserInviteCodeError("student"), "Código inválido"),
       { status: 400 }
     );
   }
 
   if (!turmaId && (!professor || !dia || !turno)) {
+    logSignupFailure("student_turma_selection", {
+      ...ctx,
+      hasTurmaId: Boolean(turmaId),
+      hasProfessor: Boolean(professor),
+      hasDia: Boolean(dia),
+      hasTurno: Boolean(turno),
+    });
     return NextResponse.json(
-      { error: "Selecione professor, dia e horário da turma" },
+      signupError(toUserTurmaSelectionError(), "Turma não selecionada"),
       { status: 400 }
     );
   }
@@ -229,25 +346,34 @@ export async function POST(request: Request) {
       },
       body: JSON.stringify({
         email,
-        password,
+        password: _password,
         data: { username, display_name: displayName },
       }),
     });
   } catch (err) {
-    return NextResponse.json(supabaseConnectionError(err), { status: 502 });
+    const conn = supabaseConnectionError(err);
+    logSignupFailure("student_auth_signup_network", {
+      ...ctx,
+      detail: conn.detail,
+    });
+    return NextResponse.json(conn, { status: 502 });
   }
 
-  const signData = await signRes.json().catch(() => ({}));
+  const signData = (await signRes.json().catch(() => ({}))) as Record<string, unknown>;
 
   if (!signRes.ok) {
-    const msg =
-      signData.error_description ??
-      signData.msg ??
-      signData.message ??
-      "Erro ao criar conta";
-    return NextResponse.json({ error: msg }, { status: 400 });
+    const msg = authErrorFromResponse(signData, signRes.status);
+    logSignupFailure("student_auth_signup", {
+      ...ctx,
+      httpStatus: signRes.status,
+      authError: signData.error,
+      authErrorCode: signData.error_code,
+      message: msg,
+    });
+    return NextResponse.json(signupError(msg), { status: 400 });
   }
 
+  const parsed = parseAuthSignupResponse(signData);
   const redeemPayload = {
     p_code: String(inviteCode).trim(),
     p_turma_id: turmaId ?? null,
@@ -256,9 +382,17 @@ export async function POST(request: Request) {
     p_turno: turno ?? null,
   };
 
-  let redeemResult: { ok: boolean; data?: Record<string, unknown>; error?: string };
+  let redeemResult: {
+    ok: boolean;
+    data?: Record<string, unknown>;
+    error?: string;
+    httpStatus?: number;
+    rpcDetail?: unknown;
+  };
+  let redeemMethod: "session" | "service_role" | "none" = "none";
 
-  if (signData.access_token) {
+  if (parsed.accessToken) {
+    redeemMethod = "session";
     const cookieStore = await cookies();
     const supabase = createServerClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
       cookies: {
@@ -274,30 +408,52 @@ export async function POST(request: Request) {
     });
 
     await supabase.auth.setSession({
-      access_token: signData.access_token,
-      refresh_token: signData.refresh_token,
+      access_token: parsed.accessToken,
+      refresh_token: parsed.refreshToken ?? "",
     });
 
-    redeemResult = await callRedeemRpc(signData.access_token, redeemPayload);
-  } else if (signData.user?.id) {
-    redeemResult = await redeemWithoutSession(signData.user.id, redeemPayload);
+    redeemResult = await callRedeemRpc(parsed.accessToken, redeemPayload);
+  } else if (parsed.userId) {
+    redeemMethod = "service_role";
+    redeemResult = await redeemWithoutSession(parsed.userId, redeemPayload);
   } else {
+    logSignupFailure("student_auth_signup_no_user", {
+      ...ctx,
+      httpStatus: signRes.status,
+      responseKeys: parsed.responseKeys,
+      authError: signData.error,
+      authErrorCode: signData.error_code,
+      authMessage: signData.msg ?? signData.message,
+      serviceRoleConfigured: Boolean(SUPABASE_SERVICE_ROLE_KEY),
+    });
     return NextResponse.json(
-      { error: "Conta não criada. Tente novamente." },
+      signupError(toUserSignupEmptyAuthResponse(signData, parsed)),
       { status: 400 }
     );
   }
 
   if (!redeemResult.ok) {
+    logSignupFailure("student_redeem_invite", {
+      ...ctx,
+      redeemMethod,
+      turmaId: turmaId ?? null,
+      httpStatus: redeemResult.httpStatus,
+      rpcDetail: redeemResult.rpcDetail,
+      userMessage: redeemResult.error,
+      serviceRoleConfigured: Boolean(SUPABASE_SERVICE_ROLE_KEY),
+    });
     return NextResponse.json(
-      { error: redeemResult.error ?? "Erro ao vincular turma" },
+      signupError(
+        toUserRedeemError(redeemResult.error ?? "Erro ao vincular turma"),
+        "Erro ao vincular turma"
+      ),
       { status: 400 }
     );
   }
 
   return NextResponse.json({
     success: true,
-    needsEmailConfirmation: !signData.access_token,
+    needsEmailConfirmation: parsed.emailConfirmationPending,
     turmaNome: redeemResult.data?.turma_nome,
   });
 }

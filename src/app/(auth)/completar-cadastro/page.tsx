@@ -12,6 +12,7 @@ import {
   PROFESSORES_CADASTRO,
   labelHorarioCadastro,
 } from "@/lib/data/signup-turma";
+import { inviteCodeHint, logSignupClientFailure } from "@/lib/auth/signup-log";
 
 export default function CompletarCadastroPage() {
   const router = useRouter();
@@ -45,6 +46,7 @@ export default function CompletarCadastroPage() {
     } = await supabase.auth.getUser();
 
     if (!user) {
+      logSignupClientFailure("complete-profile", "no_session", {});
       router.replace("/login?role=student");
       return;
     }
@@ -63,12 +65,29 @@ export default function CompletarCadastroPage() {
     setLoading(false);
 
     if (rpcError) {
+      logSignupClientFailure("complete-profile", "redeem_rpc_error", {
+        step: "resgatar_codigo_convite",
+        inviteCodeHint: inviteCodeHint(inviteCode),
+        professor,
+        dia,
+        horario,
+        message: rpcError.message,
+        supabaseCode: rpcError.code,
+      });
       setError(rpcError.message);
       return;
     }
 
     const payload = data as { success?: boolean; error?: string };
     if (!payload?.success) {
+      logSignupClientFailure("complete-profile", "redeem_rpc_failed", {
+        step: "resgatar_codigo_convite",
+        inviteCodeHint: inviteCodeHint(inviteCode),
+        professor,
+        dia,
+        horario,
+        rpcError: payload?.error,
+      });
       setError(payload?.error ?? "Não foi possível vincular a turma.");
       return;
     }

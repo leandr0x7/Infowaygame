@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { inviteCodeHint, logValidateInviteFailure } from "@/lib/auth/signup-log";
 import { supabaseConnectionError } from "@/lib/supabase/http-error";
 import { supabaseServerFetch } from "@/lib/supabase/server-fetch";
 
@@ -6,8 +7,11 @@ const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
 
 export async function POST(request: Request) {
-  // Diagnóstico: verifica se o servidor tem as env vars
   if (!SUPABASE_URL || SUPABASE_URL.includes("placeholder")) {
+    logValidateInviteFailure("config_missing", {
+      hasUrl: Boolean(SUPABASE_URL),
+      isPlaceholder: SUPABASE_URL.includes("placeholder"),
+    });
     return NextResponse.json(
       {
         valid: false,
@@ -19,14 +23,23 @@ export async function POST(request: Request) {
     );
   }
 
-  const body = await request.json().catch(() => ({}));
+  const body = await request.json().catch((err) => {
+    logValidateInviteFailure("parse_body", {
+      error: err instanceof Error ? err.message : String(err),
+    });
+    return {};
+  });
   const code = typeof body.code === "string" ? body.code.trim().toUpperCase() : "";
+  const audience = body.audience === "teacher" ? "teacher" : "student";
 
   if (code.length < 4) {
+    logValidateInviteFailure("code_too_short", {
+      audience,
+      codeLength: code.length,
+    });
     return NextResponse.json({ valid: false, error: "Código muito curto" });
   }
 
-  // Chamada direta à API REST do Supabase (sem cookies, sem client SSR)
   const rpcUrl = `${SUPABASE_URL}/rest/v1/rpc/validar_codigo_convite`;
 
   let rpcData: unknown;
@@ -43,7 +56,7 @@ export async function POST(request: Request) {
       },
       body: JSON.stringify({
         p_code: code,
-        p_audience: body.audience === "teacher" ? "teacher" : "student",
+        p_audience: audience,
       }),
     });
 
@@ -57,6 +70,12 @@ export async function POST(request: Request) {
     }
 
     if (!res.ok) {
+      logValidateInviteFailure("rpc_http_error", {
+        audience,
+        inviteCodeHint: inviteCodeHint(code),
+        httpStatus: rpcStatus,
+        responsePreview: typeof text === "string" ? text.slice(0, 200) : text,
+      });
       return NextResponse.json({
         valid: false,
         debug: `RPC_HTTP_${rpcStatus}`,
@@ -64,14 +83,19 @@ export async function POST(request: Request) {
       });
     }
   } catch (fetchErr) {
+    const conn = supabaseConnectionError(fetchErr);
+    logValidateInviteFailure("network_error", {
+      audience,
+      inviteCodeHint: inviteCodeHint(code),
+      detail: conn.detail,
+    });
     return NextResponse.json({
       valid: false,
       debug: "FETCH_ERROR",
-      ...supabaseConnectionError(fetchErr),
+      ...conn,
     });
   }
 
-  // Normaliza o resultado (pode ser array ou objeto único)
   const arr = Array.isArray(rpcData) ? rpcData : [rpcData];
   const row = arr[0] as Record<string, unknown> | undefined;
 
@@ -79,6 +103,14 @@ export async function POST(request: Request) {
     row?.valido === true ||
     row?.valido === "true" ||
     String(row?.valido).toLowerCase() === "true";
+
+  if (!valid) {
+    logValidateInviteFailure("code_invalid", {
+      audience,
+      inviteCodeHint: inviteCodeHint(code),
+      rpcRow: row,
+    });
+  }
 
   return NextResponse.json({
     valid,

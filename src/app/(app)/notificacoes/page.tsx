@@ -1,9 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { BellOff, CheckCheck } from "lucide-react";
+import { BellOff, Check, CheckCheck, X } from "lucide-react";
 import { useNotifications } from "@/hooks/useNotifications";
+import { useAmigos } from "@/hooks/useAmigos";
 import { Card } from "@/components/ui/Card";
+import { Button } from "@/components/ui/Button";
 import type { Notificacao } from "@/types/database";
 
 function tempoRelativo(iso: string): string {
@@ -19,39 +22,98 @@ function tempoRelativo(iso: string): string {
 
 function NotifRow({
   n,
-  onClick,
+  onMarcarLida,
+  onResponderAmizade,
+  respondendo,
 }: {
   n: Notificacao;
-  onClick: () => void;
+  onMarcarLida: () => void;
+  onResponderAmizade?: (amizadeId: string, aceitar: boolean) => void;
+  respondendo?: boolean;
 }) {
+  const isPedidoAmizade = n.tipo === "pedido_amizade";
+  const amizadeId =
+    isPedidoAmizade && typeof n.data?.amizade_id === "string"
+      ? n.data.amizade_id
+      : null;
+
   return (
-    <motion.button
-      type="button"
-      onClick={onClick}
+    <motion.div
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      className={`flex w-full items-start gap-3 rounded-xl border px-3 py-3 text-left transition-colors ${
+      className={`rounded-xl border px-3 py-3 transition-colors ${
         n.lida
           ? "border-surface-border bg-surface-elevated/40"
           : "border-accent/40 bg-accent/10"
       }`}
     >
-      <span className="text-2xl leading-none">{n.icone ?? "🔔"}</span>
-      <div className="flex-1 min-w-0">
-        <p className="font-semibold leading-snug">{n.titulo}</p>
-        <p className="text-sm text-muted">{n.mensagem}</p>
-        <p className="text-[11px] text-muted mt-1">{tempoRelativo(n.created_at)}</p>
-      </div>
-      {!n.lida && (
-        <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-accent" />
+      <button
+        type="button"
+        onClick={onMarcarLida}
+        className="flex w-full items-start gap-3 text-left"
+      >
+        <span className="text-2xl leading-none">{n.icone ?? "🔔"}</span>
+        <div className="flex-1 min-w-0">
+          <p className="font-semibold leading-snug">{n.titulo}</p>
+          <p className="text-sm text-muted">{n.mensagem}</p>
+          <p className="text-[11px] text-muted mt-1">{tempoRelativo(n.created_at)}</p>
+        </div>
+        {!n.lida && (
+          <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-accent" />
+        )}
+      </button>
+
+      {isPedidoAmizade && amizadeId && onResponderAmizade && (
+        <div className="mt-3 flex gap-2 pl-11">
+          <Button
+            type="button"
+            size="sm"
+            variant="ghost"
+            disabled={respondendo}
+            onClick={() => onResponderAmizade(amizadeId, false)}
+            className="gap-1 text-muted"
+          >
+            <X size={14} />
+            Recusar
+          </Button>
+          <Button
+            type="button"
+            size="sm"
+            variant="duolingo"
+            disabled={respondendo}
+            onClick={() => onResponderAmizade(amizadeId, true)}
+            className="gap-1"
+          >
+            <Check size={14} />
+            Aceitar
+          </Button>
+        </div>
       )}
-    </motion.button>
+    </motion.div>
   );
 }
 
 export default function NotificacoesPage() {
-  const { items, loading, unread, marcarLida, marcarTodasLidas } =
+  const { items, loading, unread, marcarLida, marcarTodasLidas, refetch } =
     useNotifications();
+  const { responderPedido } = useAmigos();
+  const [respondendoId, setRespondendoId] = useState<string | null>(null);
+
+  async function handleResponderAmizade(amizadeId: string, aceitar: boolean) {
+    setRespondendoId(amizadeId);
+    const res = await responderPedido(amizadeId, aceitar);
+    if (res.success) {
+      const notif = items.find(
+        (n) =>
+          n.tipo === "pedido_amizade" &&
+          n.data?.amizade_id === amizadeId &&
+          !n.lida
+      );
+      if (notif) await marcarLida(notif.id);
+      await refetch();
+    }
+    setRespondendoId(null);
+  }
 
   return (
     <div className="space-y-4">
@@ -81,7 +143,17 @@ export default function NotificacoesPage() {
       ) : (
         <div className="flex flex-col gap-2">
           {items.map((n) => (
-            <NotifRow key={n.id} n={n} onClick={() => marcarLida(n.id)} />
+            <NotifRow
+              key={n.id}
+              n={n}
+              onMarcarLida={() => marcarLida(n.id)}
+              onResponderAmizade={handleResponderAmizade}
+              respondendo={
+                n.tipo === "pedido_amizade" &&
+                typeof n.data?.amizade_id === "string" &&
+                respondendoId === n.data.amizade_id
+              }
+            />
           ))}
         </div>
       )}

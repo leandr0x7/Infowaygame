@@ -150,3 +150,65 @@ body {
 .patente-desafiante {
   animation: patente-desafiante-fire 1.5s ease-in-out infinite;
 }
+
+@keyframes arena-glow-gold {
+  0%, 100% {
+    box-shadow:
+      0 0 16px rgba(234, 179, 8, 0.35),
+      0 0 32px rgba(234, 179, 8, 0.12),
+      inset 0 0 0 1px rgba(234, 179, 8, 0.45);
+  }
+  50% {
+    box-shadow:
+      0 0 28px rgba(234, 179, 8, 0.55),
+      0 0 48px rgba(234, 179, 8, 0.2),
+      inset 0 0 0 1px rgba(234, 179, 8, 0.65);
+  }
+}
+
+@keyframes arena-glow-green {
+  0%, 100% {
+    box-shadow:
+      0 0 16px rgba(88, 204, 2, 0.35),
+      0 0 32px rgba(88, 204, 2, 0.12),
+      inset 0 0 0 1px rgba(88, 204, 2, 0.45);
+  }
+  50% {
+    box-shadow:
+      0 0 28px rgba(88, 204, 2, 0.55),
+      0 0 48px rgba(88, 204, 2, 0.2),
+      inset 0 0 0 1px rgba(88, 204, 2, 0.65);
+  }
+}
+
+@keyframes arena-glow-duel {
+  0%, 100% {
+    box-shadow:
+      0 0 16px rgba(192, 132, 252, 0.35),
+      0 0 32px rgba(139, 92, 246, 0.12),
+      inset 0 0 0 1px rgba(192, 132, 252, 0.45);
+  }
+  50% {
+    box-shadow:
+      0 0 28px rgba(192, 132, 252, 0.55),
+      0 0 48px rgba(139, 92, 246, 0.2),
+      inset 0 0 0 1px rgba(192, 132, 252, 0.65);
+  }
+}
+
+@keyframes arena-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.arena-mode-glow-gold {
+  animation: arena-glow-gold 2.5s ease-in-out infinite;
+}
+
+.arena-mode-glow-green {
+  animation: arena-glow-green 2.5s ease-in-out infinite;
+}
+
+.arena-mode-glow-duel {
+  animation: arena-glow-duel 2.5s ease-in-out infinite;
+}

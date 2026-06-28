@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import { ClipboardList, BookOpen } from "lucide-react";
 import { useAtividadesList } from "@/hooks/useAtividades";
+import { AtividadeHistoricoSection } from "@/components/atividades/AtividadeHistoricoSection";
 import { AtividadeCard } from "@/components/atividades/AtividadeCard";
 import { Card } from "@/components/ui/Card";
 import {
@@ -24,9 +25,9 @@ export default function AtividadesPage() {
   const { atividades, loading, error } = useAtividadesList();
 
   const stats = useMemo(() => {
-    const concluidas = atividades.filter((a) => a.concluida).length;
+    const enviadas = atividades.filter((a) => a.concluida).length;
     const disponiveis = atividades.filter((a) => a.disponivel).length;
-    return { concluidas, total: atividades.length, disponiveis };
+    return { enviadas, total: atividades.length, disponiveis };
   }, [atividades]);
 
   const trilhas = useMemo(
@@ -72,9 +73,9 @@ export default function AtividadesPage() {
       <Card className="py-3 px-4">
         <p className="text-sm">
           <span className="font-semibold">
-            {stats.concluidas}/{stats.total}
+            {stats.enviadas}/{stats.total}
           </span>{" "}
-          <span className="text-muted">aulas concluídas</span>
+          <span className="text-muted">aulas enviadas</span>
           {stats.disponiveis < stats.total && (
             <>
               {" "}
@@ -145,6 +146,8 @@ export default function AtividadesPage() {
           })}
         </div>
       )}
+
+      <AtividadeHistoricoSection />
     </div>
   );
 }

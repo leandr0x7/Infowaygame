@@ -22,21 +22,22 @@ import { loginSchema, cadastroSchema, teacherCadastroSchema } from "@/lib/valida
 
 import {
   formatTurma,
-  findTurmaByFields,
   uniqueProfessores,
 } from "@/lib/data/turma";
 import { normalizeTurmaField } from "@/lib/data/normalizeTurma";
 import {
   DIAS_CADASTRO,
-  TURNOS_CADASTRO,
-  PROFESSORES_CADASTRO,
+  horariosParaDia,
   labelHorarioCadastro,
+  PROFESSORES_CADASTRO,
 } from "@/lib/data/signup-turma";
 
 import type { Turma } from "@/types/database";
 import type { AuthRole } from "@/components/auth/RolePicker";
 import { redirectAfterLogin } from "@/lib/auth/redirect-after-login";
-import { formatApiErrorMessage } from "@/lib/supabase/http-error";
+import { formatApiErrorMessage, formatSignupApiError } from "@/lib/supabase/http-error";
+import { SignupErrorBanner } from "@/components/auth/SignupErrorBanner";
+import { toUserTurmaSelectionError } from "@/lib/auth/signup-user-errors";
 
 
 
@@ -82,6 +83,8 @@ function SelectField({
 
   required,
 
+  hint,
+
 }: {
 
   label: string;
@@ -98,6 +101,8 @@ function SelectField({
 
   required?: boolean;
 
+  hint?: string;
+
 }) {
 
   return (
@@ -105,6 +110,8 @@ function SelectField({
     <div className="space-y-1.5">
 
       <label className="text-sm font-medium text-foreground">{label}</label>
+
+      {hint && <p className="text-xs text-muted">{hint}</p>}
 
       <select
 
@@ -260,7 +267,7 @@ export function LoginForm({
 
         />
 
-        {error && <p className="text-sm text-red-400">{error}</p>}
+        {error && <SignupErrorBanner title="Não foi possível entrar" message={error} />}
 
         <p className="text-right text-sm">
           <Link href="/recuperar-senha" className="text-accent hover:underline">
@@ -310,6 +317,7 @@ export function TeacherCadastroForm({
   const [codeValid, setCodeValid] = useState<boolean | null>(null);
   const [codeChecking, setCodeChecking] = useState(false);
   const [error, setError] = useState("");
+  const [errorTitle, setErrorTitle] = useState<string | undefined>();
   const [loading, setLoading] = useState(false);
   const router = useRouter();
   const supabase = useMemo(
@@ -347,11 +355,14 @@ export function TeacherCadastroForm({
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
+    setErrorTitle(undefined);
     setLoading(true);
 
     const parsed = teacherCadastroSchema.safeParse(form);
     if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message ?? "Dados inválidos");
+      const issue = parsed.error.issues[0];
+      setErrorTitle("Dados inválidos");
+      setError(issue?.message ?? "Confira os campos e tente novamente.");
       setLoading(false);
       return;
     }
@@ -362,23 +373,33 @@ export function TeacherCadastroForm({
       .replace(/[^a-z0-9_]/g, "")
       .slice(0, 16) || "prof";
 
-    const signupRes = await fetch("/api/auth/signup", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        email: form.email,
-        password: form.password,
-        username,
-        displayName: form.displayName,
-        inviteCode: form.inviteCode.trim(),
-        role: "teacher",
-      }),
-    });
+    let signupRes: Response;
+    try {
+      signupRes = await fetch("/api/auth/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: form.email,
+          password: form.password,
+          username,
+          displayName: form.displayName,
+          inviteCode: form.inviteCode.trim(),
+          role: "teacher",
+        }),
+      });
+    } catch {
+      setErrorTitle("Sem conexão");
+      setError("Não foi possível contactar o servidor. Verifique sua internet e tente de novo.");
+      setLoading(false);
+      return;
+    }
 
     const signupData = await signupRes.json().catch(() => ({}));
 
     if (!signupRes.ok) {
-      setError(formatApiErrorMessage(signupData));
+      const { title, message } = formatSignupApiError(signupData);
+      setErrorTitle(title);
+      setError(message);
       setLoading(false);
       return;
     }
@@ -459,7 +480,7 @@ export function TeacherCadastroForm({
           onChange={(e) => setForm({ ...form, password: e.target.value })}
           required
         />
-        {error && <p className="text-sm text-red-400">{error}</p>}
+        {error && <SignupErrorBanner title={errorTitle} message={error} />}
         <Button
           type="submit"
           fullWidth
@@ -529,6 +550,7 @@ function StudentCadastroForm({ supabaseUrl, supabaseAnonKey }: SupabaseConfig) {
   const [turmasLoading, setTurmasLoading] = useState(true);
 
   const [error, setError] = useState("");
+  const [errorTitle, setErrorTitle] = useState<string | undefined>();
 
   const [codeValid, setCodeValid] = useState<boolean | null>(null);
 
@@ -573,8 +595,8 @@ function StudentCadastroForm({ supabaseUrl, supabaseAnonKey }: SupabaseConfig) {
       if (!cancelled) {
 
         if (turmasError) {
-
-          setError("Não foi possível carregar as turmas.");
+          setErrorTitle("Turmas indisponíveis");
+          setError("Não foi possível carregar as turmas. Recarregue a página ou tente mais tarde.");
 
         } else {
 
@@ -615,13 +637,11 @@ function StudentCadastroForm({ supabaseUrl, supabaseAnonKey }: SupabaseConfig) {
 
   const horarios = useMemo(() => {
     if (!form.professor || !form.dia) return [];
-    return TURNOS_CADASTRO.map((turno) => ({
-      value: turno,
-      label: labelHorarioCadastro(turno, form.dia),
-      turmaId:
-        findTurmaByFields(turmas, form.professor, form.dia, turno)?.id ?? "",
+    return horariosParaDia(form.dia).map((value) => ({
+      value,
+      label: labelHorarioCadastro(value),
     }));
-  }, [turmas, form.professor, form.dia]);
+  }, [form.professor, form.dia]);
 
 
 
@@ -670,19 +690,12 @@ function StudentCadastroForm({ supabaseUrl, supabaseAnonKey }: SupabaseConfig) {
 
 
       if (rpcError) {
-
         return {
-
           valid: false,
-
           turmaNome: "",
-
           universal: false,
-
-          error: `Erro ao validar: ${rpcError.message}`,
-
+          error: "Não foi possível validar o código INFO2026. Tente novamente.",
         };
-
       }
 
 
@@ -806,29 +819,11 @@ function StudentCadastroForm({ supabaseUrl, supabaseAnonKey }: SupabaseConfig) {
 
 
   function handleHorarioChange(horario: string) {
-
-    const match = findTurmaByFields(
-
-      turmas,
-
-      form.professor,
-
-      form.dia,
-
-      horario
-
-    );
-
     setForm((f) => ({
-
       ...f,
-
       horario,
-
-      turmaId: match?.id ?? "",
-
+      turmaId: "",
     }));
-
   }
 
 
@@ -838,35 +833,16 @@ function StudentCadastroForm({ supabaseUrl, supabaseAnonKey }: SupabaseConfig) {
     e.preventDefault();
 
     setError("");
-
+    setErrorTitle(undefined);
     setLoading(true);
 
 
 
-    let turmaId = form.turmaId;
-
-    if (!turmaId && form.professor && form.dia && form.horario) {
-
-      const matched = findTurmaByFields(
-
-        turmas,
-
-        form.professor,
-
-        form.dia,
-
-        form.horario
-
-      );
-
-      turmaId = matched?.id ?? "";
-
-    }
-
-
+    let turmaId: string | null = null;
 
     if (!form.professor || !form.dia || !form.horario) {
-      setError("Selecione professor, dia e horário da turma");
+      setErrorTitle("Turma não selecionada");
+      setError(toUserTurmaSelectionError());
       setLoading(false);
       return;
     }
@@ -888,13 +864,11 @@ function StudentCadastroForm({ supabaseUrl, supabaseAnonKey }: SupabaseConfig) {
     });
 
     if (!parsed.success) {
-
-      setError(parsed.error.issues[0]?.message ?? "Dados inválidos");
-
+      const issue = parsed.error.issues[0];
+      setErrorTitle("Dados inválidos");
+      setError(issue?.message ?? "Confira os campos e tente novamente.");
       setLoading(false);
-
       return;
-
     }
 
 
@@ -908,38 +882,43 @@ function StudentCadastroForm({ supabaseUrl, supabaseAnonKey }: SupabaseConfig) {
 
 
     if (!codeCheck.valid) {
-
-      setError(codeCheck.error ?? "Código inválido");
-
+      setErrorTitle("Código inválido");
+      setError(codeCheck.error ?? "Código INFO2026 inválido ou expirado. Confira com seu professor.");
       setLoading(false);
-
       return;
-
     }
 
-
-
-    const signupRes = await fetch("/api/auth/signup", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        email: form.email,
-        password: form.password,
-        username: form.username,
-        displayName: form.displayName,
-        inviteCode: form.inviteCode.trim(),
-        turmaId: turmaId || null,
-        professor: form.professor,
-        dia: form.dia,
-        turno: form.horario,
-        role: "student",
-      }),
-    });
+    let signupRes: Response;
+    try {
+      signupRes = await fetch("/api/auth/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: form.email,
+          password: form.password,
+          username: form.username,
+          displayName: form.displayName,
+          inviteCode: form.inviteCode.trim(),
+          turmaId: turmaId || null,
+          professor: form.professor,
+          dia: form.dia,
+          turno: form.horario,
+          role: "student",
+        }),
+      });
+    } catch {
+      setErrorTitle("Sem conexão");
+      setError("Não foi possível contactar o servidor. Verifique sua internet e tente de novo.");
+      setLoading(false);
+      return;
+    }
 
     const signupData = await signupRes.json().catch(() => ({}));
 
     if (!signupRes.ok) {
-      setError(formatApiErrorMessage(signupData));
+      const { title, message } = formatSignupApiError(signupData);
+      setErrorTitle(title);
+      setError(message);
       setLoading(false);
       return;
     }
@@ -1071,13 +1050,15 @@ function StudentCadastroForm({ supabaseUrl, supabaseAnonKey }: SupabaseConfig) {
 
           <SelectField
 
-            label="Horário"
+            label="Horário que inicia a aula"
+
+            hint="Escolha o horário em que sua aula começa (ex.: 14:00)."
 
             value={form.horario}
 
             onChange={handleHorarioChange}
 
-            placeholder="Selecione o horário"
+            placeholder="Selecione o horário de início"
 
             options={horarios.map((h) => ({
 
@@ -1175,7 +1156,7 @@ function StudentCadastroForm({ supabaseUrl, supabaseAnonKey }: SupabaseConfig) {
 
         />
 
-        {error && <p className="text-sm text-red-400">{error}</p>}
+        {error && <SignupErrorBanner title={errorTitle} message={error} />}
 
         <Button
 

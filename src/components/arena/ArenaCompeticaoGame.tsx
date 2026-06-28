@@ -1,0 +1,383 @@
+"use client";
+
+import { useCallback, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { motion, AnimatePresence } from "framer-motion";
+import { Play, Trophy } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
+import { calcArenaPontos } from "@/lib/gamification/arena-scoring";
+import { useArenaRanking } from "@/hooks/useArenaRanking";
+import { Card } from "@/components/ui/Card";
+import { Button } from "@/components/ui/Button";
+import { QuestionCard } from "@/components/quiz/QuestionCard";
+import { FeedbackCard } from "@/components/quiz/FeedbackCard";
+import { ArenaTimer } from "@/components/arena/ArenaTimer";
+import { ArenaLeagueHeader } from "@/components/arena/ArenaLeagueHeader";
+import { ArenaLeaderboardPreview } from "@/components/arena/ArenaLeaderboardPreview";
+import { ArenaBackLink } from "@/components/arena/ArenaHub";
+import {
+  ArenaCompetitiveResult,
+  type ArenaCompetitiveResultData,
+} from "@/components/arena/ArenaCompetitiveResult";
+import type { Questao } from "@/types/database";
+import type { FaseArena, QuestaoCompetitiva } from "@/components/arena/arena-shared";
+
+export function ArenaCompeticaoGame() {
+  const supabase = createClient();
+  const router = useRouter();
+  const { data: ranking, loading: rankingLoading, refresh: refreshRanking } =
+    useArenaRanking();
+
+  const acertosRef = useRef(0);
+  const questaoInicioRef = useRef(0);
+  const timerKeyRef = useRef(0);
+
+  const [fase, setFase] = useState<FaseArena>("menu");
+  const [questoesComp, setQuestoesComp] = useState<QuestaoCompetitiva[]>([]);
+  const [partidaId, setPartidaId] = useState<string | null>(null);
+  const [index, setIndex] = useState(0);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [showResult, setShowResult] = useState(false);
+  const [pontosRodada, setPontosRodada] = useState(0);
+  const [loading, setLoading] = useState(false);
+  const [erro, setErro] = useState("");
+  const [resultadoComp, setResultadoComp] =
+    useState<ArenaCompetitiveResultData | null>(null);
+  const [saveWarning, setSaveWarning] = useState("");
+  const [feedbackCorreta, setFeedbackCorreta] = useState(false);
+  const [feedbackExplicacao, setFeedbackExplicacao] = useState<string | null>(null);
+  const [timerRunning, setTimerRunning] = useState(false);
+  const [ultimosPontos, setUltimosPontos] = useState(0);
+
+  const resetJogo = useCallback(() => {
+    acertosRef.current = 0;
+    setIndex(0);
+    setPontosRodada(0);
+    setSelectedId(null);
+    setShowResult(false);
+    setPartidaId(null);
+    setQuestoesComp([]);
+    setFeedbackCorreta(false);
+    setFeedbackExplicacao(null);
+    setTimerRunning(false);
+    setUltimosPontos(0);
+  }, []);
+
+  async function iniciarCompeticao() {
+    setErro("");
+    setSaveWarning("");
+    setLoading(true);
+    const { data, error } = await supabase.rpc("iniciar_arena_competitiva");
+    setLoading(false);
+
+    if (error) {
+      const raw = error.message ?? "";
+      let msg = "Não foi possível iniciar a competição. Tente novamente.";
+      if (raw.includes("Limite diário")) {
+        msg = "Você já jogou 5 rodadas hoje. Volte amanhã!";
+      } else if (raw.includes("Nenhuma temporada ativa")) {
+        msg = "Não há temporada ativa da Arena no momento.";
+      } else if (raw.includes("partida em andamento")) {
+        msg = "Você tem uma partida em andamento. Finalize ou aguarde.";
+      } else if (raw.includes("Não autenticado")) {
+        msg = "Faça login novamente para competir.";
+      } else if (process.env.NODE_ENV === "development") {
+        msg = raw;
+      }
+      setErro(msg);
+      return;
+    }
+
+    const payload = data as {
+      partida_id: string;
+      questoes: QuestaoCompetitiva[];
+    };
+    if (!payload?.questoes?.length) {
+      setErro("Não há perguntas suficientes para competir.");
+      return;
+    }
+
+    resetJogo();
+    setPartidaId(payload.partida_id);
+    setQuestoesComp(payload.questoes);
+    timerKeyRef.current += 1;
+    questaoInicioRef.current = Date.now();
+    setTimerRunning(true);
+    setFase("jogando");
+  }
+
+  async function selecionarCompeticao(altId: string) {
+    if (showResult || !partidaId) return;
+    setTimerRunning(false);
+
+    const q = questoesComp[index];
+    const tempoMs = Date.now() - questaoInicioRef.current;
+
+    setSelectedId(altId);
+    setLoading(true);
+
+    const { data, error } = await supabase.rpc("responder_arena_competitiva", {
+      p_partida_id: partidaId,
+      p_ordem: q.ordem,
+      p_alternativa_id: altId,
+      p_tempo_ms: tempoMs,
+    });
+    setLoading(false);
+
+    if (error) {
+      setErro("Erro ao registrar resposta. Tente novamente.");
+      setTimerRunning(true);
+      return;
+    }
+
+    const res = data as {
+      correta: boolean;
+      pontos: number;
+      explicacao: string | null;
+    };
+
+    setFeedbackCorreta(res.correta);
+    setFeedbackExplicacao(res.explicacao);
+    setUltimosPontos(res.pontos);
+    if (res.correta) {
+      acertosRef.current += 1;
+      setPontosRodada((p) => p + res.pontos);
+    }
+    setShowResult(true);
+  }
+
+  async function proximaCompeticao() {
+    const total = questoesComp.length;
+    if (index < total - 1) {
+      setIndex((i) => i + 1);
+      setSelectedId(null);
+      setShowResult(false);
+      timerKeyRef.current += 1;
+      questaoInicioRef.current = Date.now();
+      setTimerRunning(true);
+      return;
+    }
+
+    if (!partidaId) return;
+    setFase("fim");
+    setLoading(true);
+
+    const { data, error } = await supabase.rpc("finalizar_arena_competitiva", {
+      p_partida_id: partidaId,
+    });
+    setLoading(false);
+
+    if (!error && data) {
+      setResultadoComp(data as ArenaCompetitiveResultData);
+      refreshRanking();
+    } else {
+      setSaveWarning("Não foi possível salvar o resultado da competição.");
+      setResultadoComp({
+        pontos_rodada: pontosRodada,
+        acertos: acertosRef.current,
+        total,
+        pontos_temporada: ranking?.pontos_temporada ?? pontosRodada,
+        posicao_cohort: ranking?.posicao,
+        contou_ranking: true,
+      });
+    }
+  }
+
+  function handleTimerExpire() {
+    if (showResult || fase !== "jogando") return;
+    const q = questoesComp[index];
+    if (!q?.alternativas?.length) return;
+    selecionarCompeticao(q.alternativas[0].id);
+  }
+
+  function voltarMenu() {
+    setFase("menu");
+    setResultadoComp(null);
+    setSaveWarning("");
+    resetJogo();
+    refreshRanking();
+    router.refresh();
+  }
+
+  if (fase === "fim" && resultadoComp) {
+    return (
+      <div className="space-y-3">
+        <ArenaBackLink />
+        {saveWarning && (
+          <p className="text-center text-xs text-yellow-400">{saveWarning}</p>
+        )}
+        <ArenaCompetitiveResult
+          result={resultadoComp}
+          isTop3Global={(ranking?.posicao ?? 99) <= 3}
+          onContinue={voltarMenu}
+        />
+      </div>
+    );
+  }
+
+  if (fase === "jogando") {
+    const qComp = questoesComp[index];
+    const total = questoesComp.length;
+    const progress = ((index + 1) / total) * 100;
+
+    if (qComp) {
+      const previewPontos = calcArenaPontos(
+        qComp.dificuldade,
+        Date.now() - questaoInicioRef.current,
+        true
+      );
+
+      return (
+        <div className="space-y-6">
+          <ArenaBackLink label="Sair da rodada" />
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-sm text-muted">
+              {index + 1} / {total}
+            </span>
+            <div className="mx-2 h-2 flex-1 overflow-hidden rounded-full bg-surface-border">
+              <motion.div
+                className="h-full bg-accent"
+                animate={{ width: `${progress}%` }}
+              />
+            </div>
+            <span className="text-sm font-bold text-accent tabular-nums">
+              {pontosRodada} pts
+            </span>
+          </div>
+
+          <ArenaTimer
+            maxSeg={qComp.tempo_max_seg}
+            running={timerRunning && !showResult}
+            onExpire={handleTimerExpire}
+            resetKey={timerKeyRef.current}
+          />
+
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, x: 40 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -40 }}
+            >
+              <QuestionCard
+                questao={{
+                  ...qComp,
+                  quiz_id: "",
+                  ordem: index,
+                  alternativas: qComp.alternativas.map((a) => ({
+                    ...a,
+                    questao_id: qComp.id,
+                    correta: false,
+                  })),
+                } as unknown as Questao}
+                selectedId={selectedId}
+                onSelect={selecionarCompeticao}
+                showResult={showResult}
+                resultCorrect={showResult ? feedbackCorreta : undefined}
+              />
+            </motion.div>
+          </AnimatePresence>
+
+          {!showResult && (
+            <p className="text-center text-xs text-muted">
+              Até {previewPontos} pts se acertar agora
+            </p>
+          )}
+
+          <AnimatePresence>
+            {showResult && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="space-y-3"
+              >
+                <FeedbackCard
+                  isCorrect={feedbackCorreta}
+                  explicacao={feedbackExplicacao}
+                />
+                {ultimosPontos > 0 && (
+                  <p className="text-center text-accent font-bold">
+                    +{ultimosPontos} pontos
+                  </p>
+                )}
+                <Button
+                  fullWidth
+                  size="lg"
+                  variant="duolingo"
+                  onClick={proximaCompeticao}
+                  disabled={loading}
+                >
+                  {index === total - 1 ? "Ver resultado" : "Próxima"}
+                </Button>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      );
+    }
+  }
+
+  return (
+    <div className="space-y-6">
+      <ArenaBackLink />
+
+      <div>
+        <h1 className="flex items-center gap-2 text-xl font-bold">
+          <Trophy className="text-yellow-400" size={22} /> Competição
+        </h1>
+        <p className="text-sm text-muted mt-1">
+          Rodadas cronometradas valendo pontos de Arena (PA).
+        </p>
+      </div>
+
+      <ArenaLeagueHeader ranking={ranking} loading={rankingLoading} />
+
+      {erro && <p className="text-sm text-red-400">{erro}</p>}
+
+      <div className="rounded-2xl border-2 border-[#46a302]/40 bg-gradient-to-br from-[#58cc02]/15 via-accent/10 to-surface-elevated p-5 space-y-4 shadow-lg shadow-[#58cc02]/10">
+        <div className="flex flex-col items-center gap-2 text-center">
+          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-yellow-400/20 ring-2 ring-yellow-400/40">
+            <Trophy className="text-yellow-400" size={32} />
+          </div>
+          <h2 className="font-bold text-lg">Rodada competitiva</h2>
+          <p className="text-xs text-muted px-2">
+            8 questões mistas · cronometradas · pontos por velocidade e precisão ·
+            máx. 5 rodadas/dia
+          </p>
+        </div>
+
+        <Button
+          type="button"
+          variant="duolingo"
+          size="lg"
+          fullWidth
+          disabled={loading}
+          onClick={iniciarCompeticao}
+          className="gap-2 text-base normal-case tracking-normal"
+        >
+          <Play size={22} fill="currentColor" className="shrink-0" />
+          {loading ? "Preparando rodada…" : "Iniciar rodada"}
+        </Button>
+        {!loading && (
+          <p className="text-center text-xs font-medium text-[#58cc02]">
+            Toque no botão verde para começar
+          </p>
+        )}
+      </div>
+
+      <ArenaLeaderboardPreview ranking={ranking} loading={rankingLoading} />
+
+      <Card className="bg-surface-elevated">
+        <p className="text-xs text-muted">
+          <span className="font-semibold text-foreground">Pontuação:</span> base por
+          dificuldade + bônus por segundos restantes. Erro = 0 pts. Só a melhor
+          rodada do dia conta no ranking mensal.
+        </p>
+      </Card>
+
+      {loading && (
+        <p className="text-center text-muted">Preparando rodada...</p>
+      )}
+    </div>
+  );
+}

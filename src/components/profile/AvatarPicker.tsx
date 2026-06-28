@@ -5,6 +5,9 @@ import Image from "next/image";
 import { Check, Pencil } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { AVATAR_PRESETS } from "@/lib/data/avatar-presets";
+import { isRemoteAvatarUrl } from "@/lib/avatars";
+import { NARUTO_AVATARS } from "naruto-avatars";
+import { TAIZAI_AVATARS } from "taizai-avatars";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 
@@ -13,9 +16,12 @@ interface AvatarPickerProps {
   onSaved: (url: string) => void;
 }
 
+type AvatarTab = "naruto" | "taizai" | "classic";
+
 export function AvatarPicker({ currentUrl, onSaved }: AvatarPickerProps) {
   const supabase = createClient();
   const [open, setOpen] = useState(false);
+  const [tab, setTab] = useState<AvatarTab>("naruto");
   const [selected, setSelected] = useState<string | null>(currentUrl);
   const [saving, setSaving] = useState(false);
   const [erro, setErro] = useState("");
@@ -74,37 +80,149 @@ export function AvatarPicker({ currentUrl, onSaved }: AvatarPickerProps) {
         </button>
       </div>
 
-      <div className="grid grid-cols-5 gap-2 max-h-64 overflow-y-auto pr-1">
-        {AVATAR_PRESETS.map((preset) => {
-          const active = selected === preset.url;
-          return (
-            <button
-              key={preset.id}
-              type="button"
-              title={preset.label}
-              onClick={() => setSelected(preset.url)}
-              className={`relative aspect-square rounded-xl overflow-hidden border-2 transition-all ${
-                active
-                  ? "border-accent ring-2 ring-accent/40 scale-105"
-                  : "border-surface-border hover:border-accent/50"
-              }`}
-            >
-              <Image
-                src={preset.url}
-                alt={preset.label}
-                fill
-                className="object-cover bg-surface-elevated"
-                unoptimized
-              />
-              {active && (
-                <span className="absolute inset-0 flex items-center justify-center bg-accent/30">
-                  <Check size={20} className="text-white" />
-                </span>
-              )}
-            </button>
-          );
-        })}
+      <div className="flex gap-1 rounded-xl bg-background border border-surface-border p-1">
+        <button
+          type="button"
+          onClick={() => setTab("naruto")}
+          className={`flex-1 rounded-lg py-2 text-xs font-semibold transition-colors ${
+            tab === "naruto"
+              ? "bg-orange-500/20 text-orange-300 border border-orange-500/40"
+              : "text-muted hover:text-foreground"
+          }`}
+        >
+          🍥 Naruto
+        </button>
+        <button
+          type="button"
+          onClick={() => setTab("taizai")}
+          className={`flex-1 rounded-lg py-2 text-xs font-semibold transition-colors ${
+            tab === "taizai"
+              ? "bg-red-500/20 text-red-300 border border-red-500/40"
+              : "text-muted hover:text-foreground"
+          }`}
+        >
+          ⚔️ 7 Pecados
+        </button>
+        <button
+          type="button"
+          onClick={() => setTab("classic")}
+          className={`flex-1 rounded-lg py-2 text-xs font-semibold transition-colors ${
+            tab === "classic"
+              ? "bg-accent/20 text-accent border border-accent/40"
+              : "text-muted hover:text-foreground"
+          }`}
+        >
+          Estilos
+        </button>
       </div>
+
+      {tab === "naruto" ? (
+        <div className="grid grid-cols-4 gap-2 max-h-72 overflow-y-auto pr-1">
+          {NARUTO_AVATARS.map((char) => {
+            const active = selected === char.url;
+            return (
+              <button
+                key={char.id}
+                type="button"
+                title={char.name}
+                onClick={() => setSelected(char.url)}
+                className={`relative flex flex-col items-center gap-1 rounded-xl border-2 p-1.5 transition-all ${
+                  active
+                    ? "border-orange-400 ring-2 ring-orange-400/40 bg-orange-500/10"
+                    : "border-surface-border hover:border-orange-400/50"
+                }`}
+              >
+                <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-surface-elevated">
+                  <Image
+                    src={char.url}
+                    alt={char.name}
+                    fill
+                    className="object-cover object-top"
+                    unoptimized
+                  />
+                  {active && (
+                    <span className="absolute inset-0 flex items-center justify-center bg-orange-500/30">
+                      <Check size={18} className="text-white" />
+                    </span>
+                  )}
+                </div>
+                <span className="w-full truncate text-center text-[9px] font-medium leading-tight">
+                  {char.name.split(" ")[0]}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      ) : tab === "taizai" ? (
+        <div className="grid grid-cols-4 gap-2 max-h-72 overflow-y-auto pr-1">
+          {TAIZAI_AVATARS.map((char) => {
+            const active = selected === char.url;
+            return (
+              <button
+                key={char.id}
+                type="button"
+                title={char.name}
+                onClick={() => setSelected(char.url)}
+                className={`relative flex flex-col items-center gap-1 rounded-xl border-2 p-1.5 transition-all ${
+                  active
+                    ? "border-red-400 ring-2 ring-red-400/40 bg-red-500/10"
+                    : "border-surface-border hover:border-red-400/50"
+                }`}
+              >
+                <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-surface-elevated">
+                  <Image
+                    src={char.url}
+                    alt={char.name}
+                    fill
+                    className="object-cover object-top"
+                    unoptimized
+                  />
+                  {active && (
+                    <span className="absolute inset-0 flex items-center justify-center bg-red-500/30">
+                      <Check size={18} className="text-white" />
+                    </span>
+                  )}
+                </div>
+                <span className="w-full truncate text-center text-[9px] font-medium leading-tight">
+                  {char.name.split(" ")[0]}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="grid grid-cols-5 gap-2 max-h-64 overflow-y-auto pr-1">
+          {AVATAR_PRESETS.map((preset) => {
+            const active = selected === preset.url;
+            return (
+              <button
+                key={preset.id}
+                type="button"
+                title={preset.label}
+                onClick={() => setSelected(preset.url)}
+                className={`relative aspect-square rounded-xl overflow-hidden border-2 transition-all ${
+                  active
+                    ? "border-accent ring-2 ring-accent/40 scale-105"
+                    : "border-surface-border hover:border-accent/50"
+                }`}
+              >
+                <Image
+                  src={preset.url}
+                  alt={preset.label}
+                  fill
+                  className="object-cover bg-surface-elevated"
+                  unoptimized={isRemoteAvatarUrl(preset.url)}
+                />
+                {active && (
+                  <span className="absolute inset-0 flex items-center justify-center bg-accent/30">
+                    <Check size={20} className="text-white" />
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       {erro && <p className="text-xs text-red-400 text-center">{erro}</p>}
 

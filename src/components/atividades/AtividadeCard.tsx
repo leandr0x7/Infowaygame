@@ -35,7 +35,7 @@ export function AtividadeCard({ atividade }: AtividadeCardProps) {
           {questaoCount} {questaoCount === 1 ? "questão" : "questões"} abertas
         </p>
         {concluida && (
-          <p className="text-xs text-green-400 mt-0.5">Concluída</p>
+          <p className="text-xs text-green-400 mt-0.5">Enviada</p>
         )}
         {!disponivel && !concluida && (
           <p className="text-xs text-muted mt-0.5">

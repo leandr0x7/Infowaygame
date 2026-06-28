@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { normalizeCodigoAmigo } from "@/lib/validators/codigo-amigo";
 import type {
   AmigoComRanking,
 } from "@/types/arena-duelo";
@@ -65,7 +66,7 @@ export function useAmigos() {
   const buscarPorCodigo = useCallback(
     async (codigo: string) => {
       const { data, error } = await supabase.rpc("buscar_perfil_por_codigo", {
-        p_codigo: codigo.trim(),
+        p_codigo: normalizeCodigoAmigo(codigo),
       });
       if (error) return { found: false as const, error: "Erro ao buscar código." };
       const payload = data as {
@@ -90,7 +91,7 @@ export function useAmigos() {
     async (codigo: string) => {
       setErro("");
       const { data, error } = await supabase.rpc("solicitar_amizade", {
-        p_codigo: codigo.trim(),
+        p_codigo: normalizeCodigoAmigo(codigo),
       });
       if (error) {
         setErro("Não foi possível enviar solicitação.");

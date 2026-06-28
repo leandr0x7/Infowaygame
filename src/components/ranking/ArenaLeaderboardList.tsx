@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { Crown, Medal } from "lucide-react";
 import { getPatente } from "@/lib/gamification/patentes";
 import { bounceIn, staggerContainer } from "@/lib/motion/presets";
+import { isRemoteAvatarUrl } from "@/lib/avatars";
 import type { ArenaLeaderboardEntry } from "@/hooks/useArenaLeaderboard";
 
 interface ArenaRankRowProps {
@@ -32,7 +33,7 @@ function EntryAvatar({ entry }: { entry: ArenaLeaderboardEntry }) {
           alt=""
           fill
           className="object-cover"
-          unoptimized={entry.avatar_url.includes("dicebear.com")}
+          unoptimized={isRemoteAvatarUrl(entry.avatar_url)}
         />
       </div>
     );

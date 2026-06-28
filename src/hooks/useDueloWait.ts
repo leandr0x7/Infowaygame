@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
+import type { RealtimeChannel } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/client";
 import type { DueloResultData } from "@/types/arena-duelo";
 
@@ -39,8 +40,12 @@ export function useDueloWait(
   onResult: (result: DueloResultData) => void
 ) {
   const supabase = createClient();
+  const channelRef = useRef<RealtimeChannel | null>(null);
   const onResultRef = useRef(onResult);
-  onResultRef.current = onResult;
+
+  useEffect(() => {
+    onResultRef.current = onResult;
+  }, [onResult]);
 
   const fetchResult = useCallback(async () => {
     if (!salaId) return;
@@ -60,12 +65,19 @@ export function useDueloWait(
   useEffect(() => {
     if (!salaId || !aguardando) return;
 
+    let cancelled = false;
+
     const poll = setInterval(() => {
       void fetchResult();
     }, 2000);
 
+    if (channelRef.current) {
+      supabase.removeChannel(channelRef.current);
+      channelRef.current = null;
+    }
+
     const channel = supabase
-      .channel(`duelo_${salaId}`)
+      .channel(`duelo_${salaId}_${Date.now()}`)
       .on(
         "postgres_changes",
         {
@@ -80,9 +92,19 @@ export function useDueloWait(
       )
       .subscribe();
 
-    return () => {
-      clearInterval(poll);
+    if (cancelled) {
       supabase.removeChannel(channel);
+    } else {
+      channelRef.current = channel;
+    }
+
+    return () => {
+      cancelled = true;
+      clearInterval(poll);
+      if (channelRef.current) {
+        supabase.removeChannel(channelRef.current);
+        channelRef.current = null;
+      }
     };
   }, [salaId, aguardando, supabase, fetchResult]);
 }

@@ -15,7 +15,7 @@ export const cadastroSchema = z.object({
     .max(20)
     .regex(/^[a-z0-9_]+$/, "Use apenas letras minúsculas, números e _"),
   inviteCode: z.string().min(4, "Código inválido"),
-  turmaId: z.string().uuid("Selecione sua turma").optional().or(z.literal("")),
+  turmaId: z.string().uuid().optional().nullable().or(z.literal("")),
 });
 
 export const teacherCadastroSchema = z.object({

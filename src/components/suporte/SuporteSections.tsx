@@ -5,26 +5,8 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, Mail, MessageCircle } from "lucide-react";
 import { Card } from "@/components/ui/Card";
-import {
-  AJUDA_RAPIDA,
-  FAQ_ITENS,
-  IDEIAS_SISTEMA,
-  CATEGORIA_LABEL,
-  CATEGORIA_ICONE,
-  STATUS_LABEL,
-  type SugestaoCategoria,
-} from "@/lib/data/suporte";
+import { AJUDA_RAPIDA, FAQ_ITENS } from "@/lib/data/suporte";
 import { bounceIn, staggerContainer } from "@/lib/motion/presets";
-
-const FILTROS: Array<SugestaoCategoria | "todos"> = [
-  "todos",
-  "animacoes",
-  "avatares",
-  "competicao",
-  "assuntos",
-  "social",
-  "geral",
-];
 
 function FaqAccordion() {
   const [aberto, setAberto] = useState<number | null>(0);
@@ -93,89 +75,12 @@ export function AjudaRapidaGrid() {
   );
 }
 
-export function IdeiasRoadmap() {
-  const [filtro, setFiltro] = useState<SugestaoCategoria | "todos">("todos");
-
-  const itens =
-    filtro === "todos"
-      ? IDEIAS_SISTEMA
-      : IDEIAS_SISTEMA.filter((i) => i.categoria === filtro);
-
-  return (
-    <div className="space-y-4">
-      <div>
-        <h2 className="font-bold text-lg">Ideias para o sistema</h2>
-        <p className="text-sm text-muted mt-1">
-          Sugestões em estudo pela equipe — animações, avatares, competições e novos assuntos.
-        </p>
-      </div>
-
-      <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 scrollbar-hide">
-        {FILTROS.map((f) => (
-          <button
-            key={f}
-            type="button"
-            onClick={() => setFiltro(f)}
-            className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
-              filtro === f
-                ? "bg-accent text-white"
-                : "bg-surface-elevated border border-surface-border text-muted"
-            }`}
-          >
-            {f === "todos" ? "Todas" : CATEGORIA_LABEL[f]}
-          </button>
-        ))}
-      </div>
-
-      <motion.div
-        layout
-        className="grid grid-cols-1 gap-3 sm:grid-cols-2"
-      >
-        {itens.map((ideia) => (
-          <motion.div
-            key={ideia.id}
-            layout
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-          >
-            <Card className="h-full space-y-2">
-              <div className="flex items-start justify-between gap-2">
-                <span className="text-xl">
-                  {CATEGORIA_ICONE[ideia.categoria]}
-                </span>
-                <span
-                  className={`text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full ${
-                    ideia.status === "planejado"
-                      ? "bg-green-500/15 text-green-400"
-                      : ideia.status === "em_analise"
-                        ? "bg-yellow-500/15 text-yellow-400"
-                        : "bg-surface-border text-muted"
-                  }`}
-                >
-                  {STATUS_LABEL[ideia.status]}
-                </span>
-              </div>
-              <p className="font-semibold text-sm">{ideia.titulo}</p>
-              <p className="text-xs text-muted leading-relaxed">
-                {ideia.descricao}
-              </p>
-              <p className="text-[10px] text-muted pt-1">
-                {CATEGORIA_LABEL[ideia.categoria]}
-              </p>
-            </Card>
-          </motion.div>
-        ))}
-      </motion.div>
-    </div>
-  );
-}
-
 export function ContatoSuporte() {
   return (
     <Card className="space-y-4">
       <h2 className="font-bold text-lg">Fale conosco</h2>
       <p className="text-sm text-muted">
-        Problemas técnicos, dúvidas sobre a turma ou sugestões urgentes — entre em contato com seu professor ou use os canais abaixo.
+        Dúvidas sobre a turma ou problemas urgentes — fale com seu professor ou use os canais abaixo.
       </p>
       <div className="space-y-3">
         <a
@@ -189,13 +94,13 @@ export function ContatoSuporte() {
           </div>
         </a>
         <Link
-          href="#enviar-sugestao"
+          href="#enviar-ideia"
           className="flex items-center gap-3 rounded-xl border border-surface-border p-3 hover:border-accent/40 transition-colors"
         >
           <MessageCircle size={20} className="text-accent shrink-0" />
           <div>
-            <p className="font-semibold text-sm">Formulário de sugestões</p>
-            <p className="text-xs text-muted">Envie ideias direto pelo app</p>
+            <p className="font-semibold text-sm">Formulários no app</p>
+            <p className="text-xs text-muted">Ideias e feedback no topo desta página</p>
           </div>
         </Link>
       </div>

@@ -18,7 +18,10 @@ export function formatTurma(turma: Partial<Turma> | null | undefined): string {
   const partes: string[] = [];
   if (turma.curso) partes.push(turma.curso);
   if (turma.dia_semana) partes.push(turma.dia_semana);
-  if (turma.turno) partes.push(TURNO_LABEL[turma.turno] ?? turma.turno);
+  if (turma.turno) {
+    const t = turma.turno.trim();
+    partes.push(/^\d{1,2}:\d{2}$/.test(t) ? t : (TURNO_LABEL[t] ?? t));
+  }
   if (turma.professor_nome) partes.push(`Prof. ${turma.professor_nome}`);
   if (partes.length === 0) return turma.nome ?? "";
   return partes.join(" · ");
@@ -67,6 +70,7 @@ export function uniqueProfessores(turmas: Turma[]): string[] {
 
 export function formatTurno(turno: string | null | undefined): string {
   if (!turno) return "";
+  if (/^\d{1,2}:\d{2}$/.test(turno.trim())) return turno.trim();
   return TURNO_LABEL_SHORT[turno] ?? turno;
 }
 

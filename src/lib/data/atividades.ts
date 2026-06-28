@@ -96,6 +96,74 @@ export async function fetchRespostaAtividade(
   } | null;
 }
 
+export async function fetchHistoricoRespostasAluno(
+  supabase: SupabaseClient,
+  userId: string
+) {
+  const { data, error } = await supabase
+    .from("atividade_respostas")
+    .select(
+      `
+      id,
+      concluida_em,
+      respostas_json,
+      atividade:atividades(
+        id,
+        titulo,
+        ordem_global,
+        questoes:atividade_questoes(id, ordem, enunciado)
+      )
+    `
+    )
+    .eq("profile_id", userId)
+    .order("concluida_em", { ascending: false });
+
+  if (error) throw error;
+
+  return (data ?? []).map((row) => {
+    const atividadeRaw = row.atividade;
+    const atividade = (Array.isArray(atividadeRaw)
+      ? atividadeRaw[0]
+      : atividadeRaw) as {
+      id: string;
+      titulo: string;
+      ordem_global: number;
+      questoes?: { id: string; ordem: number; enunciado: string }[];
+    } | null;
+
+    const questoes = [...(atividade?.questoes ?? [])].sort(
+      (a, b) => a.ordem - b.ordem
+    );
+
+    return {
+      id: row.id as string,
+      concluida_em: row.concluida_em as string,
+      respostas_json: row.respostas_json as Record<string, string>,
+      atividade: atividade
+        ? { ...atividade, questoes }
+        : null,
+    };
+  });
+}
+
+export function formatRespostasParaExibicao(
+  respostasJson: Record<string, string>,
+  questoes?: { id: string; ordem: number; enunciado: string }[]
+): { enunciado: string; resposta: string }[] {
+  if (!questoes?.length) {
+    const legacy = respostasJson.legacy;
+    if (legacy) return [{ enunciado: "Resposta", resposta: legacy }];
+    return Object.entries(respostasJson)
+      .filter(([k]) => k !== "legacy")
+      .map(([, v]) => ({ enunciado: "Resposta", resposta: v }));
+  }
+
+  return questoes.map((q, i) => ({
+    enunciado: q.enunciado || `Questão ${i + 1}`,
+    resposta: respostasJson[q.id] ?? respostasJson.legacy ?? "",
+  }));
+}
+
 export async function submitAtividadeResposta(
   supabase: SupabaseClient,
   userId: string,

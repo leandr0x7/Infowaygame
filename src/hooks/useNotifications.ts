@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { RealtimeChannel } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/client";
 import type { Notificacao } from "@/types/database";
 
@@ -8,9 +9,7 @@ export function useNotifications() {
   const [items, setItems] = useState<Notificacao[]>([]);
   const [loading, setLoading] = useState(true);
   const [userId, setUserId] = useState<string | null>(null);
-  const channelIdRef = useRef(
-    typeof crypto !== "undefined" ? crypto.randomUUID() : String(Date.now())
-  );
+  const channelRef = useRef<RealtimeChannel | null>(null);
   const supabase = createClient();
 
   const fetchItems = useCallback(async () => {
@@ -24,35 +23,56 @@ export function useNotifications() {
   }, [supabase]);
 
   useEffect(() => {
-    let channel: ReturnType<typeof supabase.channel> | null = null;
+    let cancelled = false;
 
-    supabase.auth.getUser().then(({ data }) => {
+    async function setup() {
+      const { data } = await supabase.auth.getUser();
+      if (cancelled) return;
+
       const uid = data.user?.id ?? null;
       setUserId(uid);
-      fetchItems();
+      await fetchItems();
+      if (cancelled || !uid) return;
 
-      if (uid) {
-        channel = supabase
-          .channel(`notificacoes-changes-${uid}-${channelIdRef.current}`)
-          .on(
-            "postgres_changes",
-            {
-              event: "*",
-              schema: "public",
-              table: "notificacoes",
-              filter: `profile_id=eq.${uid}`,
-            },
-            () => fetchItems()
-          )
-          .subscribe();
+      if (channelRef.current) {
+        supabase.removeChannel(channelRef.current);
+        channelRef.current = null;
       }
-    });
+
+      const channel = supabase
+        .channel(`notificacoes-changes-${uid}-${Date.now()}`)
+        .on(
+          "postgres_changes",
+          {
+            event: "*",
+            schema: "public",
+            table: "notificacoes",
+            filter: `profile_id=eq.${uid}`,
+          },
+          () => {
+            void fetchItems();
+          }
+        )
+        .subscribe();
+
+      if (cancelled) {
+        supabase.removeChannel(channel);
+        return;
+      }
+
+      channelRef.current = channel;
+    }
+
+    void setup();
 
     return () => {
-      if (channel) supabase.removeChannel(channel);
+      cancelled = true;
+      if (channelRef.current) {
+        supabase.removeChannel(channelRef.current);
+        channelRef.current = null;
+      }
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [supabase, fetchItems]);
 
   const unread = items.filter((n) => !n.lida).length;
 
