@@ -9,8 +9,10 @@ import { calcArenaPontos } from "@/lib/gamification/arena-scoring";
 import { useArenaRanking } from "@/hooks/useArenaRanking";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
-import { QuestionCard } from "@/components/quiz/QuestionCard";
+import { QuizQuestionRenderer } from "@/components/quiz/QuizQuestionRenderer";
+import type { QuizAnswerPayload } from "@/components/quiz/QuizQuestionRenderer";
 import { FeedbackCard } from "@/components/quiz/FeedbackCard";
+import { buildArenaRpcParams } from "@/lib/quiz/arena-answer";
 import { ArenaTimer } from "@/components/arena/ArenaTimer";
 import { ArenaLeagueHeader } from "@/components/arena/ArenaLeagueHeader";
 import { ArenaLeaderboardPreview } from "@/components/arena/ArenaLeaderboardPreview";
@@ -19,6 +21,8 @@ import {
   ArenaCompetitiveResult,
   type ArenaCompetitiveResultData,
 } from "@/components/arena/ArenaCompetitiveResult";
+import { PatentesRankingTable } from "@/components/gamification/PatentesRankingTable";
+import { getPatente } from "@/lib/gamification/patentes";
 import type { Questao } from "@/types/database";
 import type { FaseArena, QuestaoCompetitiva } from "@/components/arena/arena-shared";
 
@@ -106,21 +110,25 @@ export function ArenaCompeticaoGame() {
     setFase("jogando");
   }
 
-  async function selecionarCompeticao(altId: string) {
+  async function submitCompeticaoAnswer(resposta: {
+    alternativaId?: string;
+    texto?: string;
+    ordemIds?: string[];
+  }) {
     if (showResult || !partidaId) return;
     setTimerRunning(false);
 
     const q = questoesComp[index];
     const tempoMs = Date.now() - questaoInicioRef.current;
+    const rpcParams = buildArenaRpcParams(q, resposta, tempoMs);
 
-    setSelectedId(altId);
+    if (resposta.alternativaId) setSelectedId(resposta.alternativaId);
     setLoading(true);
 
     const { data, error } = await supabase.rpc("responder_arena_competitiva", {
       p_partida_id: partidaId,
       p_ordem: q.ordem,
-      p_alternativa_id: altId,
-      p_tempo_ms: tempoMs,
+      ...rpcParams,
     });
     setLoading(false);
 
@@ -144,6 +152,21 @@ export function ArenaCompeticaoGame() {
       setPontosRodada((p) => p + res.pontos);
     }
     setShowResult(true);
+  }
+
+  async function selecionarCompeticao(altId: string) {
+    await submitCompeticaoAnswer({ alternativaId: altId });
+  }
+
+  async function responderEstruturadoComp(payload: QuizAnswerPayload) {
+    if (payload.kind === "lacuna") {
+      await submitCompeticaoAnswer({
+        alternativaId: payload.alternativaId,
+        texto: payload.texto,
+      });
+    } else if (payload.kind === "ordenacao") {
+      await submitCompeticaoAnswer({ ordemIds: payload.ordemIds });
+    }
   }
 
   async function proximaCompeticao() {
@@ -259,7 +282,7 @@ export function ArenaCompeticaoGame() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -40 }}
             >
-              <QuestionCard
+              <QuizQuestionRenderer
                 questao={{
                   ...qComp,
                   quiz_id: "",
@@ -271,9 +294,11 @@ export function ArenaCompeticaoGame() {
                   })),
                 } as unknown as Questao}
                 selectedId={selectedId}
-                onSelect={selecionarCompeticao}
+                onSelectAlternativa={selecionarCompeticao}
+                onStructuredAnswer={responderEstruturadoComp}
                 showResult={showResult}
                 resultCorrect={showResult ? feedbackCorreta : undefined}
+                disabled={loading}
               />
             </motion.div>
           </AnimatePresence>
@@ -366,6 +391,13 @@ export function ArenaCompeticaoGame() {
       </div>
 
       <ArenaLeaderboardPreview ranking={ranking} loading={rankingLoading} />
+
+      <PatentesRankingTable
+        patenteAtual={getPatente(
+          ranking?.pontos_temporada ?? 0,
+          (ranking?.posicao ?? 99) <= 3
+        )}
+      />
 
       <Card className="bg-surface-elevated">
         <p className="text-xs text-muted">

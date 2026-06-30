@@ -70,35 +70,50 @@ export function ProfessorAtividadesView({ turmas }: ProfessorAtividadesViewProps
 
                   return (
                     <li key={entrega.id}>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setEntregaAberta(detalheAberto ? null : entrega.id)
-                        }
-                        className="flex w-full items-start gap-2 p-4 text-left hover:bg-surface-elevated/30 transition-colors"
-                      >
+                      <div className="flex w-full items-start gap-2 p-4">
                         <div className="min-w-0 flex-1">
-                          <p className="font-medium text-sm">
-                            {entrega.profile.display_name}
-                          </p>
-                          <p className="text-xs text-muted">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setEntregaAberta(
+                                detalheAberto ? null : entrega.id
+                              )
+                            }
+                            className="flex items-center gap-1.5 text-left group"
+                          >
+                            {detalheAberto ? (
+                              <ChevronDown
+                                size={14}
+                                className="text-accent shrink-0"
+                              />
+                            ) : (
+                              <ChevronRight
+                                size={14}
+                                className="text-muted shrink-0 group-hover:text-accent"
+                              />
+                            )}
+                            <span className="font-medium text-sm text-accent group-hover:underline">
+                              {entrega.profile.display_name}
+                            </span>
+                          </button>
+                          <p className="text-xs text-muted mt-0.5 pl-5">
                             {entrega.atividade.titulo}
                           </p>
                           {!detalheAberto && respostas[0]?.resposta && (
-                            <p className="text-sm mt-1 line-clamp-2 text-foreground/80">
+                            <p className="text-sm mt-1 pl-5 line-clamp-2 text-foreground/80">
                               {respostas[0].resposta}
                             </p>
                           )}
                         </div>
-                        <time className="text-[10px] text-muted shrink-0">
+                        <time className="text-[10px] text-muted shrink-0 pt-0.5">
                           {new Date(entrega.concluida_em).toLocaleDateString(
                             "pt-BR"
                           )}
                         </time>
-                      </button>
+                      </div>
 
                       {detalheAberto && (
-                        <div className="px-4 pb-4 space-y-3">
+                        <div className="px-4 pb-4 pl-9 space-y-3">
                           {respostas.map((r, i) => (
                             <div
                               key={i}

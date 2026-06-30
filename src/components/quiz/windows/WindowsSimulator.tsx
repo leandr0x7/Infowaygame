@@ -69,13 +69,11 @@ export function WindowsSimulator({ config, onSuccess }: WindowsSimulatorProps) {
     }
   }
 
-  function handleDesktopLongPress(clientX: number, clientY: number) {
-    const parent = desktopRef.current?.getBoundingClientRect();
-    if (!parent) return;
+  function handleDesktopLongPress(relativeX: number, relativeY: number) {
     dispatch({
       type: "OPEN_CONTEXT_MENU",
-      x: clientX - parent.left,
-      y: clientY - parent.top,
+      x: relativeX,
+      y: relativeY,
       target: "desktop",
     });
   }
@@ -83,6 +81,7 @@ export function WindowsSimulator({ config, onSuccess }: WindowsSimulatorProps) {
   function handleDesktopPointerDown(e: React.PointerEvent) {
     if (e.target !== e.currentTarget) return;
     clearLongPress();
+    e.currentTarget.setPointerCapture(e.pointerId);
     const rect = desktopRef.current?.getBoundingClientRect();
     if (!rect) return;
     const x = e.clientX - rect.left;
@@ -90,6 +89,13 @@ export function WindowsSimulator({ config, onSuccess }: WindowsSimulatorProps) {
     longPressTimer.current = setTimeout(() => {
       handleDesktopLongPress(x, y);
     }, LONG_PRESS_MS);
+  }
+
+  function handleDesktopPointerUp(e: React.PointerEvent) {
+    clearLongPress();
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
   }
 
   function handleContextAction(actionId: string) {
@@ -143,9 +149,8 @@ export function WindowsSimulator({ config, onSuccess }: WindowsSimulatorProps) {
           ref={desktopRef}
           className="absolute inset-0 bottom-11 touch-none select-none"
           onPointerDown={handleDesktopPointerDown}
-          onPointerUp={clearLongPress}
-          onPointerLeave={clearLongPress}
-          onPointerCancel={clearLongPress}
+          onPointerUp={handleDesktopPointerUp}
+          onPointerCancel={handleDesktopPointerUp}
         >
           <DesktopIcon
             id="documents"

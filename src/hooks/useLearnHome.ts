@@ -145,6 +145,16 @@ export function useLearnHome(trilhaSlug?: string) {
         return;
       }
 
+      if (resumo.locked) {
+        if (!cancelled) {
+          setPathLoading(false);
+          setError(
+            "Conclua 100% das 7 trilhas essenciais para desbloquear Informática Avançada."
+          );
+        }
+        return;
+      }
+
       try {
         const path = await fetchLearnPathData(supabase, user.id, resumo.id);
         if (cancelled) return;

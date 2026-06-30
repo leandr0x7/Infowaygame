@@ -2,34 +2,55 @@ import Link from "next/link";
 import { Radio, BookOpen, Users, ClipboardList } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { ProfessorRankingSection } from "@/components/professor/ProfessorRankingSection";
+import { ProfessorAtividadesView } from "@/components/professor/ProfessorAtividadesView";
+import { createClient, getSessionUser } from "@/lib/supabase/server";
+import { fetchEntregasProfessor } from "@/lib/data/professor-atividades";
 
-export default function ProfessorDashboardPage() {
+export default async function ProfessorDashboardPage() {
+  const user = await getSessionUser();
+  const supabase = await createClient();
+
+  const { data: teacherProfile } = await supabase
+    .from("profiles")
+    .select("display_name")
+    .eq("id", user?.id ?? "")
+    .single();
+
+  const professorNome = teacherProfile?.display_name ?? "";
+  const turmas = professorNome
+    ? await fetchEntregasProfessor(supabase, professorNome)
+    : [];
+
   return (
     <div className="space-y-6">
       <div>
         <h2 className="text-2xl font-bold">Painel do Professor</h2>
         <p className="text-sm text-muted mt-1">
-          Gerencie turmas, questões e atividades dos alunos.
+          Acompanhe entregas dos alunos, gerencie turmas e questões.
         </p>
       </div>
 
-      <ProfessorRankingSection />
+      <section className="space-y-3">
+        <div className="flex items-center justify-between">
+          <h3 className="text-lg font-bold flex items-center gap-2">
+            <ClipboardList size={20} className="text-accent" />
+            Atividades dos alunos
+          </h3>
+          <Link
+            href="/professor/atividades"
+            className="text-xs text-accent font-semibold hover:underline"
+          >
+            Ver todas →
+          </Link>
+        </div>
+        <p className="text-xs text-muted">
+          Entregas recentes agrupadas por turma. Clique no nome do aluno para ver
+          as respostas.
+        </p>
+        <ProfessorAtividadesView turmas={turmas} />
+      </section>
 
       <section className="grid gap-3 sm:grid-cols-2">
-        <Link href="/professor/questoes">
-          <Card className="flex items-start gap-3 p-4 hover:border-accent/50 transition-colors h-full">
-            <div className="h-10 w-10 rounded-xl bg-accent/10 flex items-center justify-center shrink-0">
-              <BookOpen size={20} className="text-accent" />
-            </div>
-            <div>
-              <p className="font-semibold">Perguntas</p>
-              <p className="text-sm text-muted">
-                Criar e editar questões dos quizzes
-              </p>
-            </div>
-          </Card>
-        </Link>
-
         <Link href="/professor/turmas">
           <Card className="flex items-start gap-3 p-4 hover:border-accent/50 transition-colors h-full">
             <div className="h-10 w-10 rounded-xl bg-accent/10 flex items-center justify-center shrink-0">
@@ -44,15 +65,15 @@ export default function ProfessorDashboardPage() {
           </Card>
         </Link>
 
-        <Link href="/professor/atividades">
+        <Link href="/professor/questoes">
           <Card className="flex items-start gap-3 p-4 hover:border-accent/50 transition-colors h-full">
             <div className="h-10 w-10 rounded-xl bg-accent/10 flex items-center justify-center shrink-0">
-              <ClipboardList size={20} className="text-accent" />
+              <BookOpen size={20} className="text-accent" />
             </div>
             <div>
-              <p className="font-semibold">Atividades</p>
+              <p className="font-semibold">Perguntas</p>
               <p className="text-sm text-muted">
-                Ver entregas recentes dos alunos
+                Criar e editar questões dos quizzes
               </p>
             </div>
           </Card>
@@ -95,6 +116,8 @@ export default function ProfessorDashboardPage() {
           </div>
         </Card>
       </section>
+
+      <ProfessorRankingSection />
     </div>
   );
 }

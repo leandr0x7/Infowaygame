@@ -4,6 +4,8 @@ export type LicaoTipo = "lesson" | "review" | "boss";
 export type QuestaoTipo =
   | "multipla_escolha"
   | "verdadeiro_falso"
+  | "complete_lacuna"
+  | "ordenacao_blocos"
   | "pratica_windows";
 export type Dificuldade = "basico" | "intermediario" | "avancado";
 export type TipoNotificacao =
@@ -82,6 +84,7 @@ export interface Quiz {
 export interface Questao {
   id: string;
   quiz_id: string;
+  trilha_slug?: string | null;
   enunciado: string;
   tipo: QuestaoTipo;
   ordem: number;
@@ -89,6 +92,7 @@ export interface Questao {
   ilustracao?: string | null;
   dificuldade?: Dificuldade;
   configuracao_pratica?: Record<string, unknown> | null;
+  configuracao_variante?: Record<string, unknown> | null;
   alternativas?: Alternativa[];
   /** Revisão espaçada vinculada (quando surfacing via RPC) */
   revisao_id?: string;

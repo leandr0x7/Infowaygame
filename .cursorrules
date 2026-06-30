@@ -1,0 +1,20 @@
+You must ALWAYS read, follow, and respect the architecture guidelines defined in the `INFO_ARCH.md` file located at the root of this project before generating any code, SQL migrations, components, or database seeds for InfoPlay.
+
+Critical rules to enforce automatically:
+
+1. Never mix `atividades` logic with Arena/Duelo systems.
+2. `informatica_avancada` must remain locked and excluded from global Arena matches by default.
+3. Keep the 3-step pedagogical evolution pattern (`multipla_escolha` → `complete_lacuna` → `ordenacao_blocos`) when creating variants.
+4. Always use exact column names and matching structures specified in the model section of `INFO_ARCH.md`.
+5. Ao concluir alterações estruturais, acrescente uma entrada datada ao `CHANGELOG.md` na raiz do projeto.
+
+### 📜 AUTOMATIC CHANGELOG ENFORCEMENT
+Before finalizing ANY task, code generation, refactoring, or database migration, you MUST automatically append a new entry to the `CHANGELOG.md` file at the root.
+
+The entry must strictly follow this format:
+## [YYYY-MM-DD] — Short title of what you just did
+- **O que foi alterado:** Clear list of files changed, tables created, or logic injected.
+- **Por que foi alterado:** The technical or pedagogical reason behind this change.
+- **Impacto no Sistema:** Any side effects, new environment variables needed, or Supabase migrations to run.
+
+NEVER consider a task complete until you have documented your own changes inside `CHANGELOG.md`.

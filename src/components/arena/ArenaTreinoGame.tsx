@@ -5,9 +5,11 @@ import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Dumbbell, Flame, Gauge, Swords, Trophy } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { useFase1Unlock } from "@/hooks/useFase1Unlock";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
-import { QuestionCard } from "@/components/quiz/QuestionCard";
+import { QuizQuestionRenderer } from "@/components/quiz/QuizQuestionRenderer";
+import type { QuizAnswerPayload } from "@/components/quiz/QuizQuestionRenderer";
 import { FeedbackCard } from "@/components/quiz/FeedbackCard";
 import { ArenaTreinoResult } from "@/components/arena/ArenaTreinoResult";
 import { ArenaBackLink } from "@/components/arena/ArenaHub";
@@ -30,6 +32,7 @@ const NIVEIS: {
 export function ArenaTreinoGame() {
   const supabase = createClient();
   const router = useRouter();
+  const { unlocked: fase1Ok } = useFase1Unlock();
 
   const acertosRef = useRef(0);
 
@@ -46,12 +49,15 @@ export function ArenaTreinoGame() {
     total: number;
   } | null>(null);
 
+  const [feedbackCorreta, setFeedbackCorreta] = useState(false);
+
   const resetJogo = useCallback(() => {
     acertosRef.current = 0;
     setIndex(0);
     setAcertos(0);
     setSelectedId(null);
     setShowResult(false);
+    setFeedbackCorreta(false);
     setQuestoesTreino([]);
   }, []);
 
@@ -61,6 +67,7 @@ export function ArenaTreinoGame() {
     const { data, error } = await supabase.rpc("arena_questoes", {
       p_dificuldade: nivel === "misto" ? null : nivel,
       p_limit: TOTAL_QUESTOES_TREINO,
+      p_incluir_avancada: fase1Ok,
     });
     setLoading(false);
 
@@ -84,7 +91,22 @@ export function ArenaTreinoGame() {
     const alt = q?.alternativas?.find((a) => a.id === altId);
     setSelectedId(altId);
     setShowResult(true);
-    if (alt?.correta) {
+    const ok = alt?.correta ?? false;
+    setFeedbackCorreta(ok);
+    if (ok) {
+      acertosRef.current += 1;
+      setAcertos(acertosRef.current);
+    }
+  }
+
+  function responderEstruturadoTreino(payload: QuizAnswerPayload) {
+    if (showResult) return;
+    setShowResult(true);
+    setFeedbackCorreta(payload.correta);
+    if (payload.kind === "lacuna" && payload.alternativaId) {
+      setSelectedId(payload.alternativaId);
+    }
+    if (payload.correta) {
       acertosRef.current += 1;
       setAcertos(acertosRef.current);
     }
@@ -129,8 +151,6 @@ export function ArenaTreinoGame() {
     const qTreino = questoesTreino[index];
     const total = questoesTreino.length;
     const progress = ((index + 1) / total) * 100;
-    const selectedAlt = qTreino?.alternativas?.find((a) => a.id === selectedId);
-    const isCorrect = selectedAlt?.correta ?? false;
 
     return (
       <div className="space-y-6">
@@ -156,11 +176,13 @@ export function ArenaTreinoGame() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -40 }}
             >
-              <QuestionCard
+              <QuizQuestionRenderer
                 questao={{ ...qTreino, quiz_id: "", ordem: index } as unknown as Questao}
                 selectedId={selectedId}
-                onSelect={selecionarTreino}
+                onSelectAlternativa={selecionarTreino}
+                onStructuredAnswer={responderEstruturadoTreino}
                 showResult={showResult}
+                resultCorrect={showResult ? feedbackCorreta : undefined}
               />
             </motion.div>
           )}
@@ -173,7 +195,7 @@ export function ArenaTreinoGame() {
               animate={{ opacity: 1, y: 0 }}
               className="space-y-3"
             >
-              <FeedbackCard isCorrect={isCorrect} explicacao={qTreino.explicacao} />
+              <FeedbackCard isCorrect={feedbackCorreta} explicacao={qTreino.explicacao} />
               <Button fullWidth size="lg" variant="duolingo" onClick={proximaTreino}>
                 {index === total - 1 ? "Ver resultado" : "Próxima"}
               </Button>

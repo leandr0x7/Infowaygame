@@ -30,14 +30,17 @@ export default async function AdminLayout({
           <Link href="/professor" className="hover:text-accent">
             Painel
           </Link>
-          <Link href="/professor/questoes" className="hover:text-accent">
-            Perguntas
+          <Link
+            href="/professor/atividades"
+            className="font-semibold text-accent hover:text-accent/80"
+          >
+            Atividades
           </Link>
           <Link href="/professor/turmas" className="hover:text-accent">
             Turmas
           </Link>
-          <Link href="/professor/atividades" className="hover:text-accent">
-            Atividades
+          <Link href="/professor/questoes" className="hover:text-accent">
+            Perguntas
           </Link>
           <Link
             href="/aprender"
@@ -48,7 +51,7 @@ export default async function AdminLayout({
           </Link>
         </nav>
       </header>
-      <main className="max-w-2xl mx-auto px-4 py-6">{children}</main>
+      <main className="max-w-4xl mx-auto px-4 py-6">{children}</main>
     </div>
   );
 }

@@ -1,27 +1,42 @@
-export type TrilhaDueloSlug =
-  | "ipd"
-  | "windows-11"
-  | "seguranca-digital"
-  | "word"
-  | "excel"
-  | "powerpoint"
-  | "workspace";
+import {
+  INFORMATICA_AVANCADA_SLUG,
+  type Fase1TrilhaSlug,
+} from "@/lib/quiz/fase1-slugs";
+
+export type TrilhaDueloSlug = Fase1TrilhaSlug | typeof INFORMATICA_AVANCADA_SLUG;
 
 export interface TrilhaDueloOption {
   slug: TrilhaDueloSlug;
   nome: string;
   icone: string;
+  requerFase1?: boolean;
 }
 
-export const TRILHAS_DUELO: TrilhaDueloOption[] = [
+export const TRILHAS_DUELO_ESSENCIAIS: TrilhaDueloOption[] = [
   { slug: "ipd", nome: "IPD", icone: "🖥️" },
-  { slug: "windows-11", nome: "Windows 11", icone: "🪟" },
-  { slug: "seguranca-digital", nome: "Segurança Digital", icone: "🔒" },
+  { slug: "windows", nome: "Windows 11", icone: "🪟" },
+  { slug: "seguranca_informacao", nome: "Segurança Digital", icone: "🔒" },
   { slug: "word", nome: "Microsoft Word", icone: "📝" },
   { slug: "excel", nome: "Microsoft Excel", icone: "📊" },
   { slug: "powerpoint", nome: "PowerPoint", icone: "📽️" },
   { slug: "workspace", nome: "Google Workspace", icone: "☁️" },
 ];
+
+export const TRILHA_DUELO_AVANCADA: TrilhaDueloOption = {
+  slug: INFORMATICA_AVANCADA_SLUG,
+  nome: "Informática Avançada",
+  icone: "🔥",
+  requerFase1: true,
+};
+
+/** Trilhas disponíveis no duelo conforme desbloqueio Fase 1 */
+export function trilhasDueloDisponiveis(fase1Concluida: boolean): TrilhaDueloOption[] {
+  if (!fase1Concluida) return TRILHAS_DUELO_ESSENCIAIS;
+  return [...TRILHAS_DUELO_ESSENCIAIS, TRILHA_DUELO_AVANCADA];
+}
+
+/** @deprecated Use trilhasDueloDisponiveis — mantido para imports legados */
+export const TRILHAS_DUELO = TRILHAS_DUELO_ESSENCIAIS;
 
 export interface ConvitePayload {
   convite_id: string;

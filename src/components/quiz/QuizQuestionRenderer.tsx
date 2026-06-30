@@ -1,0 +1,94 @@
+"use client";
+
+import type { Questao } from "@/types/database";
+import { QuestionCard } from "@/components/quiz/QuestionCard";
+import { CompleteLacunaCard } from "@/components/quiz/CompleteLacunaCard";
+import { OrdenacaoBlocosCard } from "@/components/quiz/OrdenacaoBlocosCard";
+
+export type QuizAnswerPayload =
+  | { kind: "alternativa"; alternativaId: string; correta: boolean }
+  | { kind: "lacuna"; texto?: string; alternativaId?: string; correta: boolean }
+  | { kind: "ordenacao"; ordemIds: string[]; correta: boolean };
+
+interface QuizQuestionRendererProps {
+  questao: Questao;
+  selectedId: string | null;
+  showResult?: boolean;
+  resultCorrect?: boolean;
+  disabled?: boolean;
+  onSelectAlternativa: (alternativaId: string) => void;
+  onStructuredAnswer: (payload: QuizAnswerPayload) => void;
+}
+
+export function QuizQuestionRenderer({
+  questao,
+  selectedId,
+  showResult,
+  resultCorrect,
+  disabled,
+  onSelectAlternativa,
+  onStructuredAnswer,
+}: QuizQuestionRendererProps) {
+  switch (questao.tipo) {
+    case "complete_lacuna":
+      return (
+        <CompleteLacunaCard
+          questao={questao}
+          showResult={showResult}
+          disabled={disabled}
+          onAnswer={(correta, payload) =>
+            onStructuredAnswer({
+              kind: "lacuna",
+              correta,
+              texto: payload.texto,
+              alternativaId: payload.alternativaId,
+            })
+          }
+        />
+      );
+
+    case "ordenacao_blocos":
+      return (
+        <OrdenacaoBlocosCard
+          questao={questao}
+          showResult={showResult}
+          disabled={disabled}
+          onAnswer={(correta, payload) =>
+            onStructuredAnswer({
+              kind: "ordenacao",
+              correta,
+              ordemIds: payload.ordemIds,
+            })
+          }
+        />
+      );
+
+    case "multipla_escolha":
+    case "verdadeiro_falso":
+      return (
+        <QuestionCard
+          questao={questao}
+          selectedId={selectedId}
+          onSelect={onSelectAlternativa}
+          showResult={showResult}
+          resultCorrect={resultCorrect}
+          disabled={disabled}
+        />
+      );
+
+    default:
+      return (
+        <div className="rounded-2xl border border-surface-border bg-surface-elevated p-6 text-center">
+          <p className="text-sm text-muted">
+            Tipo de questão não suportado:{" "}
+            <span className="font-mono text-foreground">{questao.tipo}</span>
+          </p>
+          <p className="mt-2 text-xs text-muted">{questao.enunciado}</p>
+        </div>
+      );
+  }
+}
+
+export function isStructuredQuestaoTipo(tipo: Questao["tipo"]): boolean {
+  return tipo === "complete_lacuna" || tipo === "ordenacao_blocos";
+}

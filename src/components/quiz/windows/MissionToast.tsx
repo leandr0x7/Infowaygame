@@ -14,7 +14,7 @@ export function MissionToast({ mission, hint }: MissionToastProps) {
       initial={{ opacity: 0, y: -12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ type: "spring", stiffness: 400, damping: 28 }}
-      className="absolute top-2 left-2 right-2 z-30 rounded-xl border border-white/20 bg-black/50 px-3 py-2 backdrop-blur-md"
+      className="pointer-events-none absolute top-2 left-2 right-2 z-30 rounded-xl border border-white/20 bg-black/50 px-3 py-2 backdrop-blur-md"
     >
       <div className="flex items-start gap-2">
         <Target size={16} className="mt-0.5 shrink-0 text-[#58cc02]" />

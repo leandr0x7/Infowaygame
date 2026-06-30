@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { clearLearnCache } from "@/lib/data/learn-cache";
 import { concluirRevisao } from "@/lib/data/revisao";
+import type { QuizAnswerPayload } from "@/components/quiz/QuizQuestionRenderer";
 import type { Questao, QuizResult } from "@/types/database";
 
 export function useQuizSession(
@@ -15,6 +16,7 @@ export function useQuizSession(
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [lastCorrect, setLastCorrect] = useState<boolean | null>(null);
   const [showResult, setShowResult] = useState(false);
   const [finished, setFinished] = useState(false);
   const [quizResult, setQuizResult] = useState<QuizResult | null>(null);
@@ -43,16 +45,13 @@ export function useQuizSession(
     return data?.id;
   }
 
-  async function handleSelect(alternativaId: string) {
-    if (showResult || loading) return;
-    setSelectedId(alternativaId);
-    setShowResult(true);
-
+  async function persistResposta(
+    correta: boolean,
+    alternativaId: string | null
+  ) {
     const tid = await startTentativa();
     if (!tid || !questaoAtual) return;
 
-    const alt = questaoAtual.alternativas?.find((a) => a.id === alternativaId);
-    const correta = alt?.correta ?? false;
     await supabase.from("respostas_aluno").upsert(
       {
         tentativa_id: tid,
@@ -70,25 +69,59 @@ export function useQuizSession(
         console.error("[concluir_revisao]", e);
       }
     }
+  }
 
-    setAnswers((prev) => ({ ...prev, [questaoAtual.id]: alternativaId }));
+  async function handleSelect(alternativaId: string) {
+    if (showResult || loading) return;
+    setSelectedId(alternativaId);
+    setShowResult(true);
+
+    const alt = questaoAtual?.alternativas?.find((a) => a.id === alternativaId);
+    const correta = alt?.correta ?? false;
+    setLastCorrect(correta);
+
+    await persistResposta(correta, alternativaId);
+    if (questaoAtual) {
+      setAnswers((prev) => ({ ...prev, [questaoAtual.id]: alternativaId }));
+    }
+  }
+
+  async function handleStructuredAnswer(payload: QuizAnswerPayload) {
+    if (showResult || loading || !questaoAtual) return;
+
+    setShowResult(true);
+    setLastCorrect(payload.correta);
+
+    let alternativaId: string | null = null;
+    let answerKey = "";
+
+    if (payload.kind === "lacuna") {
+      alternativaId =
+        payload.alternativaId ??
+        questaoAtual.alternativas?.find(
+          (a) =>
+            a.correta &&
+            a.texto.trim().toLowerCase() ===
+              (payload.texto ?? "").trim().toLowerCase()
+        )?.id ??
+        questaoAtual.alternativas?.find((a) => a.correta)?.id ??
+        null;
+      answerKey = payload.texto ?? alternativaId ?? "lacuna";
+      if (alternativaId) setSelectedId(alternativaId);
+    } else if (payload.kind === "ordenacao") {
+      answerKey = payload.ordemIds.join(",");
+      alternativaId = null;
+    }
+
+    await persistResposta(payload.correta, alternativaId);
+    setAnswers((prev) => ({ ...prev, [questaoAtual.id]: answerKey }));
   }
 
   async function handlePracticeAnswer(correta: boolean) {
     if (showResult || loading || !correta || !questaoAtual) return;
 
-    const tid = await startTentativa();
-    if (!tid) return;
-
-    await supabase.from("respostas_aluno").upsert(
-      {
-        tentativa_id: tid,
-        questao_id: questaoAtual.id,
-        alternativa_id: null,
-        correta: true,
-      },
-      { onConflict: "tentativa_id,questao_id" }
-    );
+    setLastCorrect(true);
+    await persistResposta(true, null);
 
     setAnswers((prev) => ({ ...prev, [questaoAtual.id]: "practice_ok" }));
     setSelectedId("practice_ok");
@@ -139,6 +172,7 @@ export function useQuizSession(
       setCurrentIndex((i) => i + 1);
       const nextId = questoes[currentIndex + 1]?.id;
       setSelectedId(nextId ? (answers[nextId] ?? null) : null);
+      setLastCorrect(null);
       setShowResult(nextId ? !!answers[nextId] : false);
     }
   }
@@ -152,6 +186,7 @@ export function useQuizSession(
     currentIndex,
     questaoAtual,
     selectedId,
+    lastCorrect,
     showResult,
     finished,
     quizResult,
@@ -160,6 +195,7 @@ export function useQuizSession(
     isPractice,
     total: questoes.length,
     handleSelect,
+    handleStructuredAnswer,
     handlePracticeAnswer,
     handleNext,
     handleContinue,

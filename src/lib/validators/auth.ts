@@ -25,9 +25,17 @@ export const teacherCadastroSchema = z.object({
   inviteCode: z.string().min(4, "Código inválido"),
 });
 
+const questaoTipoEnum = z.enum([
+  "multipla_escolha",
+  "verdadeiro_falso",
+  "complete_lacuna",
+  "ordenacao_blocos",
+  "pratica_windows",
+]);
+
 export const questaoSchema = z.object({
   enunciado: z.string().min(5),
-  tipo: z.enum(["multipla_escolha", "verdadeiro_falso"]),
+  tipo: questaoTipoEnum,
   explicacao: z.string().optional(),
   quiz_id: z.string().uuid(),
   alternativas: z
@@ -35,9 +43,10 @@ export const questaoSchema = z.object({
       z.object({
         texto: z.string().min(1),
         correta: z.boolean(),
+        ordem: z.number().int().optional(),
       })
     )
-    .min(2),
+    .min(1),
 });
 
 export type LoginInput = z.infer<typeof loginSchema>;

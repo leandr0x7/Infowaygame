@@ -1,22 +1,37 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Card } from "@/components/ui/Card";
 import { questaoSchema } from "@/lib/validators/auth";
+import type { QuestaoTipo } from "@/types/database";
 
 interface QuestionFormProps {
   quizzes: { id: string; label: string }[];
+  initialQuizId?: string;
+  onCreated?: () => void;
 }
 
-export function QuestionForm({ quizzes }: QuestionFormProps) {
-  const [quizId, setQuizId] = useState(quizzes[0]?.id ?? "");
+const TIPOS_PROFESSOR: { value: QuestaoTipo; label: string }[] = [
+  { value: "multipla_escolha", label: "Múltipla escolha" },
+  { value: "verdadeiro_falso", label: "Verdadeiro ou Falso" },
+  { value: "complete_lacuna", label: "Completar lacuna (_____)" },
+  { value: "ordenacao_blocos", label: "Ordenação de blocos" },
+];
+
+export function QuestionForm({
+  quizzes,
+  initialQuizId,
+  onCreated,
+}: QuestionFormProps) {
+  const [quizId, setQuizId] = useState(initialQuizId ?? quizzes[0]?.id ?? "");
   const [enunciado, setEnunciado] = useState("");
-  const [tipo, setTipo] = useState<"multipla_escolha" | "verdadeiro_falso">(
-    "multipla_escolha"
-  );
+  const [tipo, setTipo] = useState<QuestaoTipo>("multipla_escolha");
+  const [dificuldade, setDificuldade] = useState<
+    "basico" | "intermediario" | "avancado"
+  >("intermediario");
   const [explicacao, setExplicacao] = useState("");
   const [alternativas, setAlternativas] = useState([
     { texto: "", correta: true },
@@ -28,17 +43,52 @@ export function QuestionForm({ quizzes }: QuestionFormProps) {
   const [loading, setLoading] = useState(false);
   const supabase = createClient();
 
+  useEffect(() => {
+    if (initialQuizId) setQuizId(initialQuizId);
+  }, [initialQuizId]);
+
+  useEffect(() => {
+    if (tipo === "verdadeiro_falso") {
+      setAlternativas([{ texto: "Verdadeiro", correta: true }]);
+    } else if (tipo === "ordenacao_blocos") {
+      setAlternativas([
+        { texto: "", correta: true },
+        { texto: "", correta: true },
+        { texto: "", correta: true },
+      ]);
+    } else if (alternativas.length < 2) {
+      setAlternativas([
+        { texto: "", correta: true },
+        { texto: "", correta: false },
+        { texto: "", correta: false },
+        { texto: "", correta: false },
+      ]);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- reset alts ao trocar tipo
+  }, [tipo]);
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setMessage("");
 
-    const alts =
+    let alts: { texto: string; correta: boolean; ordem: number }[] =
       tipo === "verdadeiro_falso"
         ? [
-            { texto: "Verdadeiro", correta: alternativas[0].correta },
-            { texto: "Falso", correta: !alternativas[0].correta },
+            { texto: "Verdadeiro", correta: alternativas[0].correta, ordem: 0 },
+            { texto: "Falso", correta: !alternativas[0].correta, ordem: 1 },
           ]
-        : alternativas.filter((a) => a.texto.trim());
+        : alternativas
+            .filter((a) => a.texto.trim())
+            .map((a, i) => ({
+              texto: a.texto.trim(),
+              correta: tipo === "ordenacao_blocos" ? true : a.correta,
+              ordem: tipo === "ordenacao_blocos" ? i + 1 : i,
+            }));
+
+    if (tipo === "complete_lacuna" && !enunciado.includes("_____")) {
+      setMessage('Inclua "_____" no enunciado para a lacuna.');
+      return;
+    }
 
     const parsed = questaoSchema.safeParse({
       enunciado,
@@ -55,13 +105,13 @@ export function QuestionForm({ quizzes }: QuestionFormProps) {
 
     setLoading(true);
 
-    const { data: maxOrdem } = await supabase
+    const { data: maxRow } = await supabase
       .from("questoes")
       .select("ordem")
       .eq("quiz_id", quizId)
       .order("ordem", { ascending: false })
       .limit(1)
-      .single();
+      .maybeSingle();
 
     const { data: questao, error } = await supabase
       .from("questoes")
@@ -70,25 +120,32 @@ export function QuestionForm({ quizzes }: QuestionFormProps) {
         enunciado,
         tipo,
         explicacao: explicacao || null,
-        ordem: (maxOrdem?.ordem ?? -1) + 1,
+        dificuldade,
+        ordem: (maxRow?.ordem ?? -1) + 1,
       })
       .select("id")
       .single();
 
     if (error || !questao) {
-      setMessage("Erro ao criar pergunta");
+      setMessage(error?.message ?? "Erro ao criar pergunta");
       setLoading(false);
       return;
     }
 
-    await supabase.from("alternativas").insert(
+    const { error: altError } = await supabase.from("alternativas").insert(
       alts.map((a, i) => ({
         questao_id: questao.id,
         texto: a.texto,
         correta: a.correta,
-        ordem: i,
+        ordem: a.ordem,
       }))
     );
+
+    if (altError) {
+      setMessage("Pergunta criada, mas falhou ao salvar alternativas.");
+      setLoading(false);
+      return;
+    }
 
     setMessage("Pergunta criada com sucesso!");
     setEnunciado("");
@@ -100,6 +157,7 @@ export function QuestionForm({ quizzes }: QuestionFormProps) {
       { texto: "", correta: false },
     ]);
     setLoading(false);
+    onCreated?.();
   }
 
   return (
@@ -120,18 +178,37 @@ export function QuestionForm({ quizzes }: QuestionFormProps) {
             ))}
           </select>
         </div>
-        <div>
-          <label className="text-sm text-muted font-medium">Tipo</label>
-          <select
-            value={tipo}
-            onChange={(e) =>
-              setTipo(e.target.value as "multipla_escolha" | "verdadeiro_falso")
-            }
-            className="w-full mt-1.5 px-4 py-3 rounded-xl bg-surface-elevated border border-surface-border"
-          >
-            <option value="multipla_escolha">Múltipla escolha</option>
-            <option value="verdadeiro_falso">Verdadeiro ou Falso</option>
-          </select>
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <label className="text-sm text-muted font-medium">Tipo</label>
+            <select
+              value={tipo}
+              onChange={(e) => setTipo(e.target.value as QuestaoTipo)}
+              className="w-full mt-1.5 px-4 py-3 rounded-xl bg-surface-elevated border border-surface-border"
+            >
+              {TIPOS_PROFESSOR.map((t) => (
+                <option key={t.value} value={t.value}>
+                  {t.label}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className="text-sm text-muted font-medium">Dificuldade</label>
+            <select
+              value={dificuldade}
+              onChange={(e) =>
+                setDificuldade(
+                  e.target.value as "basico" | "intermediario" | "avancado"
+                )
+              }
+              className="w-full mt-1.5 px-4 py-3 rounded-xl bg-surface-elevated border border-surface-border"
+            >
+              <option value="basico">Básico</option>
+              <option value="intermediario">Intermediário</option>
+              <option value="avancado">Avançado</option>
+            </select>
+          </div>
         </div>
         <Input
           label="Enunciado"
@@ -148,9 +225,11 @@ export function QuestionForm({ quizzes }: QuestionFormProps) {
           <div>
             <label className="text-sm text-muted">Resposta correta</label>
             <select
-              value={alternativas[0].correta ? "v" : "f"}
+              value={alternativas[0]?.correta ? "v" : "f"}
               onChange={(e) =>
-                setAlternativas([{ texto: "Verdadeiro", correta: e.target.value === "v" }])
+                setAlternativas([
+                  { texto: "Verdadeiro", correta: e.target.value === "v" },
+                ])
               }
               className="w-full mt-1.5 px-4 py-3 rounded-xl bg-surface-elevated border border-surface-border"
             >
@@ -158,32 +237,72 @@ export function QuestionForm({ quizzes }: QuestionFormProps) {
               <option value="f">Falso</option>
             </select>
           </div>
-        ) : (
-          alternativas.map((alt, i) => (
-            <div key={i} className="flex gap-2 items-center">
-              <input
-                type="radio"
-                name="correta"
-                checked={alt.correta}
-                onChange={() =>
-                  setAlternativas((prev) =>
-                    prev.map((a, j) => ({ ...a, correta: j === i }))
-                  )
-                }
-              />
-              <Input
-                value={alt.texto}
-                onChange={(e) =>
-                  setAlternativas((prev) =>
-                    prev.map((a, j) =>
-                      j === i ? { ...a, texto: e.target.value } : a
+        ) : tipo === "ordenacao_blocos" ? (
+          <div className="space-y-2">
+            <p className="text-xs text-muted">
+              Blocos na ordem correta (1 → 2 → 3…). O aluno verá embaralhados.
+            </p>
+            {alternativas.map((alt, i) => (
+              <div key={i} className="flex gap-2 items-center">
+                <span className="text-xs font-mono text-muted w-5">{i + 1}.</span>
+                <Input
+                  value={alt.texto}
+                  onChange={(e) =>
+                    setAlternativas((prev) =>
+                      prev.map((a, j) =>
+                        j === i ? { ...a, texto: e.target.value } : a
+                      )
                     )
-                  )
-                }
-                placeholder={`Alternativa ${i + 1}`}
-              />
-            </div>
-          ))
+                  }
+                  placeholder={`Bloco ${i + 1}`}
+                />
+              </div>
+            ))}
+            <Button
+              type="button"
+              variant="secondary"
+              className="text-xs"
+              onClick={() =>
+                setAlternativas((prev) => [...prev, { texto: "", correta: true }])
+              }
+            >
+              + Bloco
+            </Button>
+          </div>
+        ) : (
+          <>
+            {tipo === "complete_lacuna" && (
+              <p className="text-xs text-muted -mt-2">
+                Use &quot;_____&quot; no enunciado. Marque a alternativa correta
+                abaixo (ou sinônimos aceitos).
+              </p>
+            )}
+            {alternativas.map((alt, i) => (
+              <div key={i} className="flex gap-2 items-center">
+                <input
+                  type="radio"
+                  name="correta"
+                  checked={alt.correta}
+                  onChange={() =>
+                    setAlternativas((prev) =>
+                      prev.map((a, j) => ({ ...a, correta: j === i }))
+                    )
+                  }
+                />
+                <Input
+                  value={alt.texto}
+                  onChange={(e) =>
+                    setAlternativas((prev) =>
+                      prev.map((a, j) =>
+                        j === i ? { ...a, texto: e.target.value } : a
+                      )
+                    )
+                  }
+                  placeholder={`Alternativa ${i + 1}`}
+                />
+              </div>
+            ))}
+          </>
         )}
         {message && (
           <p

@@ -8,7 +8,8 @@ import { Swords, Trophy } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { getPatente } from "@/lib/gamification/patentes";
 import { isRemoteAvatarUrl } from "@/lib/avatars";
-import { TRILHAS_DUELO } from "@/types/arena-duelo";
+import { trilhasDueloDisponiveis } from "@/types/arena-duelo";
+import { useFase1Unlock } from "@/hooks/useFase1Unlock";
 import type { AmigoComRanking, TrilhaDueloSlug } from "@/types/arena-duelo";
 import { feedbackSpring } from "@/lib/motion/presets";
 
@@ -20,6 +21,8 @@ interface DesafiarPopoverProps {
 
 export function DesafiarPopover({ amigo, onDesafiar, disabled }: DesafiarPopoverProps) {
   const [open, setOpen] = useState(false);
+  const { unlocked: fase1Ok } = useFase1Unlock();
+  const trilhas = trilhasDueloDisponiveis(fase1Ok);
 
   return (
     <div className="relative">
@@ -52,7 +55,7 @@ export function DesafiarPopover({ amigo, onDesafiar, disabled }: DesafiarPopover
             >
               <p className="mb-2 px-2 text-xs font-medium text-muted">Escolha o assunto</p>
               <div className="grid grid-cols-1 gap-1 max-h-48 overflow-y-auto">
-                {TRILHAS_DUELO.map((t) => (
+                {trilhas.map((t) => (
                   <button
                     key={t.slug}
                     type="button"

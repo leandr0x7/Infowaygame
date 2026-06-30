@@ -12,7 +12,10 @@ export interface Patente {
   slug: PatenteSlug;
   nome: string;
   sigla: string;
+  /** PA mínimo para alcançar a patente (exceto Desafiante). */
   minPontos: number;
+  /** Emoji exibido na tabela de patentes. */
+  emoji: string;
   textClass: string;
   borderClass: string;
   cardClass: string;
@@ -26,6 +29,7 @@ export const PATENTES: Patente[] = [
     nome: "Bronze",
     sigla: "BR",
     minPontos: 0,
+    emoji: "🥉",
     textClass: "text-amber-700",
     borderClass: "border-amber-800/40",
     cardClass: "bg-amber-950/20",
@@ -37,6 +41,7 @@ export const PATENTES: Patente[] = [
     nome: "Prata",
     sigla: "PR",
     minPontos: 1000,
+    emoji: "🥈",
     textClass: "text-slate-300",
     borderClass: "border-slate-400/50",
     cardClass: "bg-gradient-to-br from-slate-800/30 to-surface-elevated",
@@ -48,6 +53,7 @@ export const PATENTES: Patente[] = [
     nome: "Ouro",
     sigla: "OU",
     minPontos: 2000,
+    emoji: "🥇",
     textClass: "text-yellow-400",
     borderClass: "border-yellow-500/40",
     cardClass: "bg-gradient-to-br from-yellow-500/10 to-surface-elevated",
@@ -59,6 +65,7 @@ export const PATENTES: Patente[] = [
     nome: "Platina",
     sigla: "PT",
     minPontos: 3500,
+    emoji: "💠",
     textClass: "text-cyan-300",
     borderClass: "border-teal-400/50",
     cardClass: "bg-gradient-to-br from-cyan-500/15 via-teal-500/10 to-surface-elevated",
@@ -70,6 +77,7 @@ export const PATENTES: Patente[] = [
     nome: "Diamante",
     sigla: "DM",
     minPontos: 5000,
+    emoji: "💎",
     textClass: "text-violet-200",
     borderClass: "border-white/20",
     cardClass:
@@ -82,6 +90,7 @@ export const PATENTES: Patente[] = [
     nome: "Mestre",
     sigla: "ME",
     minPontos: 7500,
+    emoji: "🔥",
     textClass: "text-orange-300",
     borderClass: "border-orange-400/50",
     cardClass: "bg-gradient-to-br from-orange-500/15 to-red-500/10",
@@ -93,6 +102,7 @@ export const PATENTES: Patente[] = [
     nome: "Elite",
     sigla: "EL",
     minPontos: 10000,
+    emoji: "⚡",
     textClass: "text-fuchsia-300",
     borderClass: "border-fuchsia-400/50",
     cardClass: "bg-gradient-to-br from-fuchsia-500/15 via-violet-500/10 to-surface-elevated",
@@ -104,6 +114,7 @@ export const PATENTES: Patente[] = [
     nome: "Desafiante",
     sigla: "DS",
     minPontos: 10000,
+    emoji: "👑",
     textClass: "text-amber-200",
     borderClass: "border-red-500/60",
     cardClass: "bg-gradient-to-br from-red-600/20 via-amber-500/15 to-surface-elevated",
@@ -114,6 +125,38 @@ export const PATENTES: Patente[] = [
 
 const DESAFIANTE = PATENTES.find((p) => p.slug === "desafiante")!;
 const ELITE = PATENTES.find((p) => p.slug === "elite")!;
+
+/** Patentes em ordem crescente (Bronze → Desafiante), para tabelas. */
+export const PATENTES_ORDENADAS: Patente[] = [
+  "bronze",
+  "prata",
+  "ouro",
+  "platina",
+  "diamante",
+  "mestre",
+  "elite",
+  "desafiante",
+]
+  .map((slug) => PATENTES.find((p) => p.slug === slug))
+  .filter((p): p is Patente => Boolean(p));
+
+/** Faixa de PA exibida na tabela de patentes. */
+export function faixaPontosPatente(patente: Patente): string {
+  if (patente.slug === "desafiante") {
+    return "Top 3 global · 10.000+ PA";
+  }
+  const ranked = PATENTES_ORDENADAS.filter((p) => p.slug !== "desafiante");
+  const idx = ranked.findIndex((p) => p.slug === patente.slug);
+  const next = ranked[idx + 1];
+  if (!next) {
+    return `${patente.minPontos.toLocaleString("pt-BR")}+ PA`;
+  }
+  const max = next.minPontos - 1;
+  if (patente.minPontos === 0) {
+    return `0 — ${max.toLocaleString("pt-BR")} PA`;
+  }
+  return `${patente.minPontos.toLocaleString("pt-BR")} — ${max.toLocaleString("pt-BR")} PA`;
+}
 
 /** Patente mensal da Arena a partir de PA (pontos_temporada). */
 export function getPatente(pontos: number, isTop3Global = false): Patente {

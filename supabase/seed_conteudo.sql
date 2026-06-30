@@ -39,6 +39,8 @@ INSERT INTO modulos (id, trilha_id, titulo, subtitulo, ordem, ilustracao) VALUES
   -- Trilha 1: IPD
   ('a2a2a2a2-0000-4000-8000-000000000001', 'a1a1a1a1-0000-4000-8000-000000000001', '1. Fundamentos do Computador', 'O que é informática, hardware e software', 0, '🖥️'),
   ('a2a2a2a2-0000-4000-8000-000000000002', 'a1a1a1a1-0000-4000-8000-000000000001', '2. Por Dentro do PC', 'Componentes internos e periféricos', 1, '🔧'),
+  ('a2a2a2a2-0000-4000-8000-000000000103', 'a1a1a1a1-0000-4000-8000-000000000001', '3. Armazenamento e Arquivos', 'Memória, HD, SSD, compressão e sistemas de arquivos', 2, '💾'),
+  ('a2a2a2a2-0000-4000-8000-000000000104', 'a1a1a1a1-0000-4000-8000-000000000001', '4. Introdução a Redes e Internet', 'Internet, IP, modems, roteadores, Wi-Fi e DNS', 3, '🌐'),
   -- Trilha 2: Windows 11
   ('a2a2a2a2-0000-4000-8000-000000000003', 'a1a1a1a1-0000-4000-8000-000000000002', '1. Conhecendo o Windows 11', 'Interface, janelas e atalhos', 0, '🪟'),
   ('a2a2a2a2-0000-4000-8000-000000000004', 'a1a1a1a1-0000-4000-8000-000000000002', '2. Arquivos e Configurações', 'Explorador, pastas e contas de usuário', 1, '📁'),
@@ -75,6 +77,18 @@ INSERT INTO licoes (id, modulo_id, titulo, tipo, ordem, ilustracao) VALUES
   ('a3a3a3a3-0000-4000-8000-000000000004', 'a2a2a2a2-0000-4000-8000-000000000002', 'Componentes Internos do PC', 'lesson', 0, '🧠'),
   ('a3a3a3a3-0000-4000-8000-000000000005', 'a2a2a2a2-0000-4000-8000-000000000002', 'Periféricos de Entrada e Saída', 'lesson', 1, '🖱️'),
   ('a3a3a3a3-0000-4000-8000-000000000006', 'a2a2a2a2-0000-4000-8000-000000000002', 'Desafio Final: Fundamentos', 'boss', 2, '🏆'),
+  -- IPD m03
+  ('a3a3a3a3-0000-4000-8000-000000000207', 'a2a2a2a2-0000-4000-8000-000000000103', 'Memória vs Armazenamento', 'lesson', 0, '🧠'),
+  ('a3a3a3a3-0000-4000-8000-000000000208', 'a2a2a2a2-0000-4000-8000-000000000103', 'HD vs SSD na Prática', 'lesson', 1, '⚡'),
+  ('a3a3a3a3-0000-4000-8000-000000000209', 'a2a2a2a2-0000-4000-8000-000000000103', 'Compressão e Tamanho de Arquivos', 'lesson', 2, '📦'),
+  ('a3a3a3a3-0000-4000-8000-000000000210', 'a2a2a2a2-0000-4000-8000-000000000103', 'Sistemas de Arquivos e Pendrives', 'lesson', 3, '🔌'),
+  ('a3a3a3a3-0000-4000-8000-000000000211', 'a2a2a2a2-0000-4000-8000-000000000103', 'BOSS - Desafio de Armazenamento', 'boss', 4, '🏆'),
+  -- IPD m04
+  ('a3a3a3a3-0000-4000-8000-000000000212', 'a2a2a2a2-0000-4000-8000-000000000104', 'O que é a Internet e o IP?', 'lesson', 0, '🌍'),
+  ('a3a3a3a3-0000-4000-8000-000000000213', 'a2a2a2a2-0000-4000-8000-000000000104', 'Modems, Roteadores e Cabos', 'lesson', 1, '📡'),
+  ('a3a3a3a3-0000-4000-8000-000000000214', 'a2a2a2a2-0000-4000-8000-000000000104', 'Wi-Fi 2.4GHz vs 5GHz', 'lesson', 2, '📶'),
+  ('a3a3a3a3-0000-4000-8000-000000000215', 'a2a2a2a2-0000-4000-8000-000000000104', 'Servidores DNS', 'lesson', 3, '🔍'),
+  ('a3a3a3a3-0000-4000-8000-000000000216', 'a2a2a2a2-0000-4000-8000-000000000104', 'BOSS - Desafio de Redes', 'boss', 4, '🏆'),
   -- Win m03
   ('a3a3a3a3-0000-4000-8000-000000000007', 'a2a2a2a2-0000-4000-8000-000000000003', 'Introdução ao Windows 11', 'lesson', 0, '🪟'),
   ('a3a3a3a3-0000-4000-8000-000000000008', 'a2a2a2a2-0000-4000-8000-000000000003', 'Janelas, Barra de Tarefas e Área de Trabalho', 'lesson', 1, '🗔'),
@@ -140,6 +154,16 @@ INSERT INTO quizzes (id, licao_id, xp_base, tempo_estimado_min) VALUES
   ('a4a4a4a4-0000-4000-8000-000000000004', 'a3a3a3a3-0000-4000-8000-000000000004', 20, 6),
   ('a4a4a4a4-0000-4000-8000-000000000005', 'a3a3a3a3-0000-4000-8000-000000000005', 20, 5),
   ('a4a4a4a4-0000-4000-8000-000000000006', 'a3a3a3a3-0000-4000-8000-000000000006', 30, 8),
+  ('a4a4a4a4-0000-4000-8000-000000000207', 'a3a3a3a3-0000-4000-8000-000000000207', 20, 5),
+  ('a4a4a4a4-0000-4000-8000-000000000208', 'a3a3a3a3-0000-4000-8000-000000000208', 20, 6),
+  ('a4a4a4a4-0000-4000-8000-000000000209', 'a3a3a3a3-0000-4000-8000-000000000209', 20, 6),
+  ('a4a4a4a4-0000-4000-8000-000000000210', 'a3a3a3a3-0000-4000-8000-000000000210', 20, 6),
+  ('a4a4a4a4-0000-4000-8000-000000000211', 'a3a3a3a3-0000-4000-8000-000000000211', 30, 8),
+  ('a4a4a4a4-0000-4000-8000-000000000212', 'a3a3a3a3-0000-4000-8000-000000000212', 20, 5),
+  ('a4a4a4a4-0000-4000-8000-000000000213', 'a3a3a3a3-0000-4000-8000-000000000213', 20, 6),
+  ('a4a4a4a4-0000-4000-8000-000000000214', 'a3a3a3a3-0000-4000-8000-000000000214', 20, 6),
+  ('a4a4a4a4-0000-4000-8000-000000000215', 'a3a3a3a3-0000-4000-8000-000000000215', 20, 6),
+  ('a4a4a4a4-0000-4000-8000-000000000216', 'a3a3a3a3-0000-4000-8000-000000000216', 30, 8),
   ('a4a4a4a4-0000-4000-8000-000000000007', 'a3a3a3a3-0000-4000-8000-000000000007', 20, 5),
   ('a4a4a4a4-0000-4000-8000-000000000008', 'a3a3a3a3-0000-4000-8000-000000000008', 20, 6),
   ('a4a4a4a4-0000-4000-8000-000000000009', 'a3a3a3a3-0000-4000-8000-000000000009', 20, 5),
@@ -276,6 +300,50 @@ FROM (VALUES
 ) AS v(questao_id, texto, correta, ordem)
 WHERE NOT EXISTS (SELECT 1 FROM alternativas a WHERE a.questao_id = v.questao_id AND a.ordem = v.ordem);
 
+-- ── IPD M1 expansão pedagógica (migration 20260631) ─────────────────────────
+INSERT INTO questoes (id, quiz_id, trilha_slug, enunciado, tipo, ordem, explicacao, ilustracao, dificuldade) VALUES
+  ('a5a5a5a5-0000-4000-8000-000000001001', 'a4a4a4a4-0000-4000-8000-000000000001', 'ipd', 'Ordene o fluxo básico de interação entre usuário e computador, do primeiro passo ao feedback visual na tela:', 'ordenacao_blocos', 5, 'Primeiro o usuário age na interface; o sistema processa internamente; por fim a tela mostra o resultado.', '🔄', 'intermediario'),
+  ('a5a5a5a5-0000-4000-8000-000000001002', 'a4a4a4a4-0000-4000-8000-000000000002', 'ipd', 'Se o monitor, o mouse e o gabinete são considerados partes físicas, o sistema operacional que gerencia tudo isso é classificado como _____.', 'complete_lacuna', 5, 'O sistema operacional é software: a parte lógica que comanda o hardware físico.', '🧩', 'basico'),
+  ('a5a5a5a5-0000-4000-8000-000000001003', 'a4a4a4a4-0000-4000-8000-000000000003', 'ipd', 'Durante uma queda de energia, você precisa manter o computador ligado por cerca de 10 minutos para salvar seus arquivos com segurança. Qual dispositivo foi projetado exatamente para essa função?', 'multipla_escolha', 5, 'O nobreak (UPS) possui bateria interna e mantém o PC ligado durante faltas de energia. O estabilizador apenas regula a tensão, sem fornecer energia de reserva.', '🔋', 'intermediario')
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO alternativas (questao_id, texto, correta, ordem)
+SELECT v.questao_id, v.texto, v.correta, v.ordem
+FROM (VALUES
+  ('a5a5a5a5-0000-4000-8000-000000001001'::uuid, 'Usuário interage com a interface', true, 1),
+  ('a5a5a5a5-0000-4000-8000-000000001001'::uuid, 'O sistema processa o comando interno', true, 2),
+  ('a5a5a5a5-0000-4000-8000-000000001001'::uuid, 'A tela exibe o feedback visual', true, 3),
+  ('a5a5a5a5-0000-4000-8000-000000001002'::uuid, 'Software', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000001002'::uuid, 'Hardware', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000001002'::uuid, 'Periférico', false, 2),
+  ('a5a5a5a5-0000-4000-8000-000000001003'::uuid, 'Nobreak (UPS)', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000001003'::uuid, 'Estabilizador', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000001003'::uuid, 'Filtro de linha', false, 2),
+  ('a5a5a5a5-0000-4000-8000-000000001003'::uuid, 'Transformador', false, 3)
+) AS v(questao_id, texto, correta, ordem)
+WHERE NOT EXISTS (SELECT 1 FROM alternativas a WHERE a.questao_id = v.questao_id AND a.ordem = v.ordem);
+
+INSERT INTO questao_variantes (id, questao_origem_id, formato, enunciado, explicacao, semanas_apos, ordem_variante, configuracao_variante) VALUES
+  ('b2b2b2b2-0000-4000-8000-000000000001', 'a5a5a5a5-0000-4000-8000-000000000001', 'complete_lacuna', 'A palavra Informática nasceu da junção de duas outras palavras do nosso dia a dia: _____ + Automática.', 'Informática = Informação + Automática. Revisite a etimologia para fixar o conceito.', 3, 3, '{"gabarito": "Informação"}'),
+  ('b2b2b2b2-0000-4000-8000-000000000002', 'a5a5a5a5-0000-4000-8000-000000000015', 'ordenacao_blocos', 'Ordene as unidades de medida de informação da menor para a maior:', 'A sequência correta é: bit → byte → kilobyte → megabyte → gigabyte → terabyte.', 2, 1, '{}')
+ON CONFLICT (questao_origem_id, ordem_variante) DO NOTHING;
+
+INSERT INTO variante_alternativas (variante_id, texto, correta, ordem)
+SELECT v.variante_id, v.texto, v.correta, v.ordem
+FROM (VALUES
+  ('b2b2b2b2-0000-4000-8000-000000000001'::uuid, 'Informação', true, 0),
+  ('b2b2b2b2-0000-4000-8000-000000000001'::uuid, 'Informação automática', false, 1),
+  ('b2b2b2b2-0000-4000-8000-000000000001'::uuid, 'Internet', false, 2),
+  ('b2b2b2b2-0000-4000-8000-000000000001'::uuid, 'Interface', false, 3),
+  ('b2b2b2b2-0000-4000-8000-000000000002'::uuid, 'Bit', true, 1),
+  ('b2b2b2b2-0000-4000-8000-000000000002'::uuid, 'Byte', true, 2),
+  ('b2b2b2b2-0000-4000-8000-000000000002'::uuid, 'Kilobyte', true, 3),
+  ('b2b2b2b2-0000-4000-8000-000000000002'::uuid, 'Megabyte', true, 4),
+  ('b2b2b2b2-0000-4000-8000-000000000002'::uuid, 'Gigabyte', true, 5),
+  ('b2b2b2b2-0000-4000-8000-000000000002'::uuid, 'Terabyte', true, 6)
+) AS v(variante_id, texto, correta, ordem)
+WHERE NOT EXISTS (SELECT 1 FROM variante_alternativas va WHERE va.variante_id = v.variante_id AND va.ordem = v.ordem);
+
 -- Quiz 4 (Lição: Componentes Internos do PC)
 INSERT INTO questoes (id, quiz_id, enunciado, tipo, ordem, explicacao, ilustracao, dificuldade) VALUES
   ('a5a5a5a5-0000-4000-8000-000000000016', 'a4a4a4a4-0000-4000-8000-000000000004', 'Qual componente é considerado o "cérebro" do computador?', 'multipla_escolha', 0, 'A CPU (processador) executa as instruções e cálculos do computador.', '🧠', 'basico'),
@@ -374,6 +442,332 @@ FROM (VALUES
   ('a5a5a5a5-0000-4000-8000-000000000031'::uuid, 'Mouse, caixa de som e webcam', false, 3),
   ('a5a5a5a5-0000-4000-8000-000000000032'::uuid, 'Verdadeiro', false, 0),
   ('a5a5a5a5-0000-4000-8000-000000000032'::uuid, 'Falso', true, 1)
+) AS v(questao_id, texto, correta, ordem)
+WHERE NOT EXISTS (SELECT 1 FROM alternativas a WHERE a.questao_id = v.questao_id AND a.ordem = v.ordem);
+
+-- ── IPD M3: Armazenamento e Arquivos (migration 20260701) ─────────────────────
+-- Quiz 207 (Lição: Memória vs Armazenamento)
+INSERT INTO questoes (id, quiz_id, trilha_slug, enunciado, tipo, ordem, explicacao, ilustracao, dificuldade) VALUES
+  ('a5a5a5a5-0000-4000-8000-000000002101', 'a4a4a4a4-0000-4000-8000-000000000207', 'ipd', 'Qual componente guarda os programas em execução enquanto o computador está ligado?', 'multipla_escolha', 0, 'A RAM (memória) armazena temporariamente os dados dos programas abertos. O SSD/HD guarda arquivos de forma permanente.', '🧠', 'basico'),
+  ('a5a5a5a5-0000-4000-8000-000000002102', 'a4a4a4a4-0000-4000-8000-000000000207', 'ipd', 'Ao desligar o computador, todo o conteúdo da memória RAM é apagado.', 'verdadeiro_falso', 1, 'A RAM é volátil: perde os dados quando a energia é cortada. Por isso salvamos documentos no disco (SSD/HD).', '⚡', 'basico'),
+  ('a5a5a5a5-0000-4000-8000-000000002103', 'a4a4a4a4-0000-4000-8000-000000000207', 'ipd', 'A memória RAM é classificada como memória _____ porque perde os dados ao desligar o PC.', 'complete_lacuna', 2, 'Volátil = temporária. O oposto seria memória não volátil, como SSD, HD e pen drive.', '💨', 'intermediario'),
+  ('a5a5a5a5-0000-4000-8000-000000002104', 'a4a4a4a4-0000-4000-8000-000000000207', 'ipd', 'Um arquivo salvo na Área de Trabalho permanece disponível mesmo após reiniciar o computador. Onde ele fica armazenado?', 'multipla_escolha', 3, 'Arquivos salvos no disco (SSD ou HD) persistem após o desligamento. A RAM só guarda dados temporários.', '💾', 'intermediario'),
+  ('a5a5a5a5-0000-4000-8000-000000002105', 'a4a4a4a4-0000-4000-8000-000000000207', 'ipd', 'Ordene o fluxo ao abrir um programa já instalado no disco:', 'ordenacao_blocos', 4, 'O SO lê o programa do armazenamento permanente, carrega na RAM para execução e a CPU processa as instruções.', '🔄', 'avancado')
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO alternativas (questao_id, texto, correta, ordem)
+SELECT v.questao_id, v.texto, v.correta, v.ordem
+FROM (VALUES
+  ('a5a5a5a5-0000-4000-8000-000000002101'::uuid, 'Memória RAM', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002101'::uuid, 'SSD ou HD', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002101'::uuid, 'Placa de vídeo', false, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002101'::uuid, 'Monitor', false, 3),
+  ('a5a5a5a5-0000-4000-8000-000000002102'::uuid, 'Verdadeiro', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002102'::uuid, 'Falso', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002103'::uuid, 'volátil', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002103'::uuid, 'permanente', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002103'::uuid, 'magnética', false, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002103'::uuid, 'compactada', false, 3),
+  ('a5a5a5a5-0000-4000-8000-000000002104'::uuid, 'No SSD ou HD (armazenamento permanente)', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002104'::uuid, 'Somente na memória RAM', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002104'::uuid, 'No processador (CPU)', false, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002104'::uuid, 'Na placa de rede', false, 3),
+  ('a5a5a5a5-0000-4000-8000-000000002105'::uuid, 'Sistema operacional lê o programa do disco', true, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002105'::uuid, 'Programa é carregado na memória RAM', true, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002105'::uuid, 'CPU executa as instruções do programa', true, 3)
+) AS v(questao_id, texto, correta, ordem)
+WHERE NOT EXISTS (SELECT 1 FROM alternativas a WHERE a.questao_id = v.questao_id AND a.ordem = v.ordem);
+
+-- Quiz 208 (Lição: HD vs SSD na Prática)
+INSERT INTO questoes (id, quiz_id, trilha_slug, enunciado, tipo, ordem, explicacao, ilustracao, dificuldade) VALUES
+  ('a5a5a5a5-0000-4000-8000-000000002106', 'a4a4a4a4-0000-4000-8000-000000000208', 'ipd', 'Qual tecnologia de armazenamento usa discos magnéticos giratórios e um braço de leitura?', 'multipla_escolha', 0, 'O HD (HDD) usa pratos magnéticos e partes mecânicas. O SSD usa chips de memória flash, sem partes móveis.', '💿', 'basico'),
+  ('a5a5a5a5-0000-4000-8000-000000002107', 'a4a4a4a4-0000-4000-8000-000000000208', 'ipd', 'O SSD não possui partes mecânicas móveis, o que o torna mais resistente a impactos que o HD.', 'verdadeiro_falso', 1, 'Sem discos girando, o SSD aguenta melhor quedas e vibrações. O HD depende de mecanismos delicados.', '🛡️', 'basico'),
+  ('a5a5a5a5-0000-4000-8000-000000002108', 'a4a4a4a4-0000-4000-8000-000000000208', 'ipd', 'Um SSD conectado via NVMe costuma ser _____ que um SSD SATA, pois usa o barramento PCIe com maior largura de banda.', 'complete_lacuna', 2, 'NVMe aproveita o PCIe (até milhares de MB/s). SATA III limita em cerca de 550 MB/s — comum em provas de concurso.', '🚀', 'intermediario'),
+  ('a5a5a5a5-0000-4000-8000-000000002109', 'a4a4a4a4-0000-4000-8000-000000000208', 'ipd', 'Em um notebook silencioso, qual dispositivo de armazenamento interno tende a produzir menos ruído?', 'multipla_escolha', 3, 'O HD emite ruído mecânico (discos e braço). O SSD é eletrônico e praticamente silencioso.', '🔇', 'intermediario'),
+  ('a5a5a5a5-0000-4000-8000-000000002110', 'a4a4a4a4-0000-4000-8000-000000000208', 'ipd', 'Ordene do mais lento ao mais rápido em tempo de boot típico:', 'ordenacao_blocos', 4, 'HD mecânico é o mais lento; SSD SATA é intermediário; SSD NVMe é o mais rápido para iniciar o sistema.', '⏱️', 'avancado')
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO alternativas (questao_id, texto, correta, ordem)
+SELECT v.questao_id, v.texto, v.correta, v.ordem
+FROM (VALUES
+  ('a5a5a5a5-0000-4000-8000-000000002106'::uuid, 'HD (HDD)', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002106'::uuid, 'SSD', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002106'::uuid, 'Pen drive', false, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002106'::uuid, 'CD-ROM', false, 3),
+  ('a5a5a5a5-0000-4000-8000-000000002107'::uuid, 'Verdadeiro', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002107'::uuid, 'Falso', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002108'::uuid, 'mais rápido', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002108'::uuid, 'mais lento', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002108'::uuid, 'mais barato', false, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002108'::uuid, 'mais pesado', false, 3),
+  ('a5a5a5a5-0000-4000-8000-000000002109'::uuid, 'SSD', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002109'::uuid, 'HD mecânico', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002109'::uuid, 'Os dois produzem o mesmo ruído', false, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002109'::uuid, 'Nenhum produz ruído', false, 3),
+  ('a5a5a5a5-0000-4000-8000-000000002110'::uuid, 'HD mecânico (HDD)', true, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002110'::uuid, 'SSD SATA', true, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002110'::uuid, 'SSD NVMe', true, 3)
+) AS v(questao_id, texto, correta, ordem)
+WHERE NOT EXISTS (SELECT 1 FROM alternativas a WHERE a.questao_id = v.questao_id AND a.ordem = v.ordem);
+
+-- Quiz 209 (Lição: Compressão e Tamanho de Arquivos)
+INSERT INTO questoes (id, quiz_id, trilha_slug, enunciado, tipo, ordem, explicacao, ilustracao, dificuldade) VALUES
+  ('a5a5a5a5-0000-4000-8000-000000002111', 'a4a4a4a4-0000-4000-8000-000000000209', 'ipd', 'Para enviar vários arquivos em um único pacote menor pela internet, qual formato é mais usado no Windows?', 'multipla_escolha', 0, 'Arquivos .zip (e .rar) compactam um ou mais arquivos em um único pacote, reduzindo o tamanho para transferência.', '📦', 'basico'),
+  ('a5a5a5a5-0000-4000-8000-000000002112', 'a4a4a4a4-0000-4000-8000-000000000209', 'ipd', 'A compressão de arquivos reduz o espaço ocupado no disco, facilitando backup e envio por e-mail.', 'verdadeiro_falso', 1, 'Algoritmos de compressão eliminam redundâncias nos dados. Arquivos já comprimidos (como .jpg) ganham pouco.', '🗜️', 'basico'),
+  ('a5a5a5a5-0000-4000-8000-000000002113', 'a4a4a4a4-0000-4000-8000-000000000209', 'ipd', 'No sistema binário usado pela memória e pelos discos, 1024 kilobytes equivalem a 1 _____.', 'complete_lacuna', 2, '1 KB = 1024 bytes; 1 MB = 1024 KB; 1 GB = 1024 MB. Fabricantes de HD às vezes usam base 1000 (pegadinha de prova).', '📏', 'intermediario'),
+  ('a5a5a5a5-0000-4000-8000-000000002114', 'a4a4a4a4-0000-4000-8000-000000000209', 'ipd', 'Um pen drive de 32 GB mostra apenas 29,8 GB disponíveis no Windows. Qual explicação é a mais correta?', 'multipla_escolha', 3, 'Fabricantes usam 1 GB = 1000 MB (decimal). O Windows usa 1 GB = 1024 MB (binário). Soma-se o espaço do sistema de arquivos.', '🎯', 'avancado'),
+  ('a5a5a5a5-0000-4000-8000-000000002115', 'a4a4a4a4-0000-4000-8000-000000000209', 'ipd', 'Ordene os passos para compactar uma pasta no Windows (clique direito):', 'ordenacao_blocos', 4, 'Selecione a pasta → menu Enviar para → Pasta compactada → o Windows gera o arquivo .zip.', '📁', 'intermediario')
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO alternativas (questao_id, texto, correta, ordem)
+SELECT v.questao_id, v.texto, v.correta, v.ordem
+FROM (VALUES
+  ('a5a5a5a5-0000-4000-8000-000000002111'::uuid, 'Arquivo .zip', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002111'::uuid, 'Arquivo .exe', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002111'::uuid, 'Arquivo .txt', false, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002111'::uuid, 'Arquivo .dll', false, 3),
+  ('a5a5a5a5-0000-4000-8000-000000002112'::uuid, 'Verdadeiro', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002112'::uuid, 'Falso', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002113'::uuid, 'megabyte', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002113'::uuid, 'gigabyte', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002113'::uuid, 'kilobyte', false, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002113'::uuid, 'terabyte', false, 3),
+  ('a5a5a5a5-0000-4000-8000-000000002114'::uuid, 'Diferença entre base decimal (fabricante) e binária (Windows)', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002114'::uuid, 'O pen drive está com vírus', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002114'::uuid, '32 GB é menor que 29,8 GB', false, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002114'::uuid, 'O Windows não reconhece pen drives', false, 3),
+  ('a5a5a5a5-0000-4000-8000-000000002115'::uuid, 'Clique direito na pasta desejada', true, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002115'::uuid, 'Selecione "Enviar para" → "Pasta compactada"', true, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002115'::uuid, 'Aguarde a criação do arquivo .zip', true, 3)
+) AS v(questao_id, texto, correta, ordem)
+WHERE NOT EXISTS (SELECT 1 FROM alternativas a WHERE a.questao_id = v.questao_id AND a.ordem = v.ordem);
+
+-- Quiz 210 (Lição: Sistemas de Arquivos e Pendrives)
+INSERT INTO questoes (id, quiz_id, trilha_slug, enunciado, tipo, ordem, explicacao, ilustracao, dificuldade) VALUES
+  ('a5a5a5a5-0000-4000-8000-000000002116', 'a4a4a4a4-0000-4000-8000-000000000210', 'ipd', 'Qual sistema de arquivos impede copiar um único arquivo maior que 4 GB em um pen drive?', 'multipla_escolha', 0, 'FAT32 limita cada arquivo a no máximo 4 GB (2³² bytes). NTFS e exFAT suportam arquivos muito maiores.', '⚠️', 'basico'),
+  ('a5a5a5a5-0000-4000-8000-000000002117', 'a4a4a4a4-0000-4000-8000-000000000210', 'ipd', 'O NTFS, padrão em discos do Windows, permite armazenar arquivos individuais maiores que 4 GB.', 'verdadeiro_falso', 1, 'NTFS foi criado para substituir o FAT32 em discos modernos, suportando arquivos e partições muito grandes.', '✅', 'basico'),
+  ('a5a5a5a5-0000-4000-8000-000000002118', 'a4a4a4a4-0000-4000-8000-000000000210', 'ipd', 'No sistema FAT32, o tamanho máximo de um único arquivo é de _____ GB.', 'complete_lacuna', 2, '4 GB é o limite clássico do FAT32 — muito cobrado em concursos. Para vídeos 4K ou ISOs grandes, use NTFS ou exFAT.', '4️⃣', 'intermediario'),
+  ('a5a5a5a5-0000-4000-8000-000000002119', 'a4a4a4a4-0000-4000-8000-000000000210', 'ipd', 'Você precisa gravar um filme de 6 GB em um pen drive usado no Windows e no Mac. Qual formatação é a mais indicada?', 'multipla_escolha', 3, 'exFAT aceita arquivos grandes e é compatível com Windows e macOS. NTFS tem leitura limitada no Mac; FAT32 não aceita 6 GB.', '🔌', 'intermediario'),
+  ('a5a5a5a5-0000-4000-8000-000000002120', 'a4a4a4a4-0000-4000-8000-000000000210', 'ipd', 'Ordene os passos para formatar um pen drive no Windows 11:', 'ordenacao_blocos', 4, 'Conecte o pen drive → abra Este Computador → clique direito na unidade → Formatar → escolha o sistema de arquivos → Iniciar.', '🖱️', 'avancado')
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO alternativas (questao_id, texto, correta, ordem)
+SELECT v.questao_id, v.texto, v.correta, v.ordem
+FROM (VALUES
+  ('a5a5a5a5-0000-4000-8000-000000002116'::uuid, 'FAT32', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002116'::uuid, 'NTFS', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002116'::uuid, 'exFAT', false, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002116'::uuid, 'ReFS', false, 3),
+  ('a5a5a5a5-0000-4000-8000-000000002117'::uuid, 'Verdadeiro', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002117'::uuid, 'Falso', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002118'::uuid, '4', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002118'::uuid, '2', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002118'::uuid, '8', false, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002118'::uuid, '16', false, 3),
+  ('a5a5a5a5-0000-4000-8000-000000002119'::uuid, 'exFAT', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002119'::uuid, 'FAT32', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002119'::uuid, 'NTFS sem drivers no Mac', false, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002119'::uuid, 'CDFS', false, 3),
+  ('a5a5a5a5-0000-4000-8000-000000002120'::uuid, 'Conecte o pen drive ao computador', true, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002120'::uuid, 'Abra Este Computador e clique direito na unidade', true, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002120'::uuid, 'Escolha Formatar, selecione o sistema de arquivos e clique em Iniciar', true, 3)
+) AS v(questao_id, texto, correta, ordem)
+WHERE NOT EXISTS (SELECT 1 FROM alternativas a WHERE a.questao_id = v.questao_id AND a.ordem = v.ordem);
+
+-- Quiz 211 (BOSS: Desafio de Armazenamento)
+INSERT INTO questoes (id, quiz_id, trilha_slug, enunciado, tipo, ordem, explicacao, ilustracao, dificuldade) VALUES
+  ('a5a5a5a5-0000-4000-8000-000000002121', 'a4a4a4a4-0000-4000-8000-000000000211', 'ipd', 'Enquanto você edita um documento no Word, as alterações não salvas ficam principalmente na _____.', 'complete_lacuna', 0, 'Até clicar em Salvar, o conteúdo em edição reside na RAM. Ao salvar, vai para o armazenamento permanente (SSD/HD).', '📝', 'avancado'),
+  ('a5a5a5a5-0000-4000-8000-000000002122', 'a4a4a4a4-0000-4000-8000-000000000211', 'ipd', 'Ordene as unidades de armazenamento da menor para a maior capacidade típica em um PC doméstico:', 'ordenacao_blocos', 1, 'RAM: 8–32 GB. SSD: 256 GB–2 TB. HD secundário: até vários TB. Pen drive: geralmente menor que o disco interno.', '📊', 'avancado'),
+  ('a5a5a5a5-0000-4000-8000-000000002123', 'a4a4a4a4-0000-4000-8000-000000000211', 'ipd', 'Um técnico diz que "trocar a RAM de 8 GB para 16 GB vai acelerar a abertura de programas já instalados no SSD". Essa afirmação é:', 'multipla_escolha', 2, 'Mais RAM ajuda a manter mais programas abertos simultaneamente, mas a velocidade de abrir apps depende sobretudo do SSD/HD e da CPU.', '🧩', 'avancado'),
+  ('a5a5a5a5-0000-4000-8000-000000002124', 'a4a4a4a4-0000-4000-8000-000000000211', 'ipd', 'Formatar um pen drive apaga todos os dados e recria a estrutura do sistema de arquivos na unidade.', 'verdadeiro_falso', 3, 'Formatação destrói a tabela de alocação e marca o espaço como livre. Dados podem ser recuperáveis com ferramentas forenses, mas para o usuário comum são perdidos.', '🗑️', 'intermediario'),
+  ('a5a5a5a5-0000-4000-8000-000000002125', 'a4a4a4a4-0000-4000-8000-000000000211', 'ipd', 'Qual afirmação sobre armazenamento está INCORRETA?', 'multipla_escolha', 4, 'SSD e HD são armazenamento não volátil (permanente). RAM é volátil. Confundir os dois é a pegadinha clássica de prova.', '🏆', 'avancado')
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO alternativas (questao_id, texto, correta, ordem)
+SELECT v.questao_id, v.texto, v.correta, v.ordem
+FROM (VALUES
+  ('a5a5a5a5-0000-4000-8000-000000002121'::uuid, 'RAM', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002121'::uuid, 'SSD', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002121'::uuid, 'BIOS', false, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002121'::uuid, 'Cache do processador', false, 3),
+  ('a5a5a5a5-0000-4000-8000-000000002122'::uuid, 'Memória RAM (8–32 GB)', true, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002122'::uuid, 'SSD interno (256 GB – 2 TB)', true, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002122'::uuid, 'HD secundário (1–8 TB)', true, 3),
+  ('a5a5a5a5-0000-4000-8000-000000002122'::uuid, 'Pen drive (8–128 GB)', true, 4),
+  ('a5a5a5a5-0000-4000-8000-000000002123'::uuid, 'Parcialmente correta: mais RAM ajuda multitarefa, mas não substitui um SSD rápido', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002123'::uuid, 'Totalmente correta: RAM é o único fator de velocidade', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002123'::uuid, 'Totalmente incorreta: RAM não influencia em nada', false, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002123'::uuid, 'Correta: RAM acelera o disco magnético', false, 3),
+  ('a5a5a5a5-0000-4000-8000-000000002124'::uuid, 'Verdadeiro', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002124'::uuid, 'Falso', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002125'::uuid, 'A RAM é um dispositivo de armazenamento permanente como o HD', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002125'::uuid, 'O FAT32 limita arquivos individuais a 4 GB', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002125'::uuid, '1 MB = 1024 KB no sistema binário', false, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002125'::uuid, 'SSD NVMe é mais rápido que SSD SATA', false, 3)
+) AS v(questao_id, texto, correta, ordem)
+WHERE NOT EXISTS (SELECT 1 FROM alternativas a WHERE a.questao_id = v.questao_id AND a.ordem = v.ordem);
+
+-- ── IPD M4: Introdução a Redes e Internet (migration 20260702) ───────────────
+-- Quiz 212 (Lição: O que é a Internet e o IP?)
+INSERT INTO questoes (id, quiz_id, trilha_slug, enunciado, tipo, ordem, explicacao, ilustracao, dificuldade) VALUES
+  ('a5a5a5a5-0000-4000-8000-000000002201', 'a4a4a4a4-0000-4000-8000-000000000212', 'ipd', 'O que é a Internet, em termos técnicos?', 'multipla_escolha', 0, 'A Internet é uma rede global de computadores interconectados que trocam dados usando protocolos padronizados (como TCP/IP). Não é um único servidor nem um programa.', '🌍', 'basico'),
+  ('a5a5a5a5-0000-4000-8000-000000002202', 'a4a4a4a4-0000-4000-8000-000000000212', 'ipd', 'Um endereço IPv4 é formado por 32 bits, geralmente escrito em quatro grupos decimais (ex.: 192.168.1.1).', 'verdadeiro_falso', 1, 'IPv4 usa endereços de 32 bits (4 octetos). IPv6 usa 128 bits e notação hexadecimal — pegadinha comum em provas.', '🔢', 'basico'),
+  ('a5a5a5a5-0000-4000-8000-000000002203', 'a4a4a4a4-0000-4000-8000-000000000212', 'ipd', 'Endereços como 192.168.1.10 ou 10.0.0.5 são classificados como IP _____ porque só funcionam dentro da rede local.', 'complete_lacuna', 2, 'IPs privados (faixas 10.x, 172.16–31.x e 192.168.x) não são roteados diretamente na Internet. O roteador usa NAT para traduzir para um IP público.', '🏠', 'intermediario'),
+  ('a5a5a5a5-0000-4000-8000-000000002204', 'a4a4a4a4-0000-4000-8000-000000000212', 'ipd', 'Qual é a principal vantagem do IPv6 sobre o IPv4?', 'multipla_escolha', 3, 'IPv6 oferece cerca de 340 undecilhões de endereços (128 bits) contra ~4,3 bilhões do IPv4 (32 bits). Velocidade depende da infraestrutura, não só da versão do protocolo.', '🚀', 'intermediario'),
+  ('a5a5a5a5-0000-4000-8000-000000002205', 'a4a4a4a4-0000-4000-8000-000000000212', 'ipd', 'Ordene o caminho simplificado de um pacote de dados na Internet entre dois computadores distantes:', 'ordenacao_blocos', 4, 'O pacote sai da origem, passa por roteadores intermediários que escolhem o melhor caminho, e chega ao destino final.', '🔄', 'avancado')
+ON CONFLICT (id) DO NOTHING;
+
+-- Quiz 213 (Lição: Modems, Roteadores e Cabos)
+INSERT INTO questoes (id, quiz_id, trilha_slug, enunciado, tipo, ordem, explicacao, ilustracao, dificuldade) VALUES
+  ('a5a5a5a5-0000-4000-8000-000000002206', 'a4a4a4a4-0000-4000-8000-000000000213', 'ipd', 'Qual é a função principal do modem em uma conexão residencial?', 'multipla_escolha', 0, 'O modem (modulador-demodulador) converte o sinal da operadora (fibra, cabo ou DSL) em sinal que a rede doméstica pode usar. O roteador distribui essa conexão aos dispositivos.', '📡', 'basico'),
+  ('a5a5a5a5-0000-4000-8000-000000002207', 'a4a4a4a4-0000-4000-8000-000000000213', 'ipd', 'O roteador distribui a conexão de internet para vários dispositivos na rede local e gerencia o tráfego entre eles.', 'verdadeiro_falso', 1, 'Roteadores criam a rede local (LAN), atribuem IPs internos e encaminham pacotes. Modems apenas conectam à operadora — funções diferentes, embora muitos aparelhos combinem os dois.', '🔀', 'basico'),
+  ('a5a5a5a5-0000-4000-8000-000000002208', 'a4a4a4a4-0000-4000-8000-000000000213', 'ipd', 'Cabos de rede Ethernet com par trançado usam o conector padrão chamado _____.', 'complete_lacuna', 2, 'RJ45 é o conector de 8 pinos usado em cabos Ethernet (Cat5e, Cat6). RJ11 é menor e usado em telefone — pegadinha clássica de concurso.', '🔌', 'intermediario'),
+  ('a5a5a5a5-0000-4000-8000-000000002209', 'a4a4a4a4-0000-4000-8000-000000000213', 'ipd', 'Comparando fibra óptica e cabo de cobre (par trançado), qual afirmação está correta?', 'multipla_escolha', 3, 'Fibra transmite pulsos de luz, suporta velocidades muito altas e perde menos sinal em longas distâncias. Cobre é mais barato e comum em redes locais, mas sofre mais com interferência e distância.', '💡', 'intermediario'),
+  ('a5a5a5a5-0000-4000-8000-000000002210', 'a4a4a4a4-0000-4000-8000-000000000213', 'ipd', 'Ordene o fluxo da internet desde a operadora até o seu notebook conectado por Wi-Fi:', 'ordenacao_blocos', 4, 'Sinal da operadora → modem converte → roteador distribui (Wi-Fi ou cabo) → dispositivo recebe IP local e acessa a web.', '📶', 'avancado')
+ON CONFLICT (id) DO NOTHING;
+
+-- Quiz 214 (Lição: Wi-Fi 2.4GHz vs 5GHz)
+INSERT INTO questoes (id, quiz_id, trilha_slug, enunciado, tipo, ordem, explicacao, ilustracao, dificuldade) VALUES
+  ('a5a5a5a5-0000-4000-8000-000000002211', 'a4a4a4a4-0000-4000-8000-000000000214', 'ipd', 'Em uma casa com paredes grossas, qual banda Wi-Fi costuma alcançar cômodos mais distantes do roteador?', 'multipla_escolha', 0, '2,4 GHz tem ondas de menor frequência, penetram paredes melhor e alcançam mais longe. 5 GHz é mais rápido, mas o alcance é menor.', '📡', 'basico'),
+  ('a5a5a5a5-0000-4000-8000-000000002212', 'a4a4a4a4-0000-4000-8000-000000000214', 'ipd', 'A banda de 5 GHz tende a sofrer menos interferência de micro-ondas e Bluetooth do que a de 2,4 GHz.', 'verdadeiro_falso', 1, 'Micro-ondas, Bluetooth e muitos roteadores vizinhos operam na faixa de 2,4 GHz, congestionando o espectro. 5 GHz tem mais canais livres, mas alcance menor.', '📻', 'basico'),
+  ('a5a5a5a5-0000-4000-8000-000000002213', 'a4a4a4a4-0000-4000-8000-000000000214', 'ipd', 'Para streaming em 4K perto do roteador, prefira a banda de _____ GHz pela maior velocidade disponível.', 'complete_lacuna', 2, '5 GHz oferece taxas de transferência maiores e menos congestionamento. Use 2,4 GHz quando a distância ou as paredes forem o problema, não a velocidade.', '⚡', 'intermediario'),
+  ('a5a5a5a5-0000-4000-8000-000000002214', 'a4a4a4a4-0000-4000-8000-000000000214', 'ipd', 'Por que o Wi-Fi 2,4 GHz é mais lento que o 5 GHz na mesma distância próxima ao roteador?', 'multipla_escolha', 3, '2,4 GHz usa canais mais estreitos e compartilha o espectro com muitos dispositivos (micro-ondas, Bluetooth, vizinhos). 5 GHz tem banda mais larga e menos interferência.', '🐢', 'intermediario'),
+  ('a5a5a5a5-0000-4000-8000-000000002215', 'a4a4a4a4-0000-4000-8000-000000000214', 'ipd', 'Ordene os passos para diagnosticar Wi-Fi lento em casa:', 'ordenacao_blocos', 4, 'Primeiro verifique distância/obstáculos; depois teste trocar de banda (2,4 ↔ 5 GHz); por fim reinicie o roteador se o problema persistir.', '🔧', 'avancado')
+ON CONFLICT (id) DO NOTHING;
+
+-- Quiz 215 (Lição: Servidores DNS)
+INSERT INTO questoes (id, quiz_id, trilha_slug, enunciado, tipo, ordem, explicacao, ilustracao, dificuldade) VALUES
+  ('a5a5a5a5-0000-4000-8000-000000002216', 'a4a4a4a4-0000-4000-8000-000000000215', 'ipd', 'Qual é a função principal do serviço DNS?', 'multipla_escolha', 0, 'DNS (Domain Name System) traduz nomes de domínio legíveis (ex.: www.google.com) em endereços IP numéricos que os computadores usam para se conectar.', '🔍', 'basico'),
+  ('a5a5a5a5-0000-4000-8000-000000002217', 'a4a4a4a4-0000-4000-8000-000000000215', 'ipd', 'Ao digitar uma URL no navegador, o DNS é consultado para descobrir o endereço IP do servidor daquele site.', 'verdadeiro_falso', 1, 'Sem DNS, teríamos que memorizar IPs como 142.250.185.78 em vez de nomes amigáveis. O navegador consulta DNS antes de abrir a conexão HTTP/HTTPS.', '🌐', 'basico'),
+  ('a5a5a5a5-0000-4000-8000-000000002218', 'a4a4a4a4-0000-4000-8000-000000000215', 'ipd', 'O DNS converte nomes de domínio em endereços _____, que identificam servidores na rede.', 'complete_lacuna', 2, 'IP é o "endereço numérico" real. DNS é a "agenda telefônica" da Internet — traduz nomes para IPs. Confundir URL com IP é pegadinha comum.', '📇', 'intermediario'),
+  ('a5a5a5a5-0000-4000-8000-000000002219', 'a4a4a4a4-0000-4000-8000-000000000215', 'ipd', 'Um site específico não abre, mas outros sites funcionam normalmente. Qual causa relacionada a DNS é mais provável?', 'multipla_escolha', 3, 'Cache DNS corrompido ou registro DNS desatualizado do site podem afetar apenas aquele domínio. Se nada abrir, o problema tende a ser conexão ou DNS geral (roteador/provedor).', '⚠️', 'intermediario'),
+  ('a5a5a5a5-0000-4000-8000-000000002220', 'a4a4a4a4-0000-4000-8000-000000000215', 'ipd', 'Ordene as etapas de resolução DNS ao acessar www.exemplo.com.br:', 'ordenacao_blocos', 4, 'Navegador pede IP ao DNS → DNS retorna o endereço → navegador conecta ao servidor e carrega a página.', '🔄', 'avancado')
+ON CONFLICT (id) DO NOTHING;
+
+-- Quiz 216 (Lição: BOSS - Desafio de Redes)
+INSERT INTO questoes (id, quiz_id, trilha_slug, enunciado, tipo, ordem, explicacao, ilustracao, dificuldade) VALUES
+  ('a5a5a5a5-0000-4000-8000-000000002221', 'a4a4a4a4-0000-4000-8000-000000000216', 'ipd', 'O endereço 172.16.50.2 é um IP _____ usado apenas dentro de redes locais corporativas ou domésticas.', 'complete_lacuna', 0, 'A faixa 172.16.0.0 a 172.31.255.255 é privada (RFC 1918), assim como 10.x.x.x e 192.168.x.x. Não é visível diretamente na Internet pública.', '🏢', 'avancado'),
+  ('a5a5a5a5-0000-4000-8000-000000002222', 'a4a4a4a4-0000-4000-8000-000000000216', 'ipd', 'Ordene a jornada completa ao abrir https://www.gov.br no navegador de um PC em casa:', 'ordenacao_blocos', 1, 'DNS traduz o domínio → pacote passa pelo roteador (NAT) → trafega pela Internet → servidor responde → navegador renderiza a página.', '🗺️', 'avancado'),
+  ('a5a5a5a5-0000-4000-8000-000000002223', 'a4a4a4a4-0000-4000-8000-000000000216', 'ipd', 'Um aluno afirma: "Modem e roteador são sempre a mesma coisa — basta um aparelho para tudo". Essa afirmação é:', 'multipla_escolha', 2, 'São funções distintas: modem conecta à operadora; roteador distribui na LAN. Muitos equipamentos combinam ambos (modem-roteador), mas conceitualmente são papéis diferentes — pegadinha de prova.', '🧩', 'avancado'),
+  ('a5a5a5a5-0000-4000-8000-000000002224', 'a4a4a4a4-0000-4000-8000-000000000216', 'ipd', 'O IP público identifica seu roteador na Internet, enquanto endereços 192.168.x.x são privados e não roteáveis globalmente.', 'verdadeiro_falso', 3, 'NAT no roteador traduz IPs privados (192.168.x.x) para um IP público compartilhado. Vários dispositivos em casa usam o mesmo IP público visto de fora.', '🌐', 'intermediario'),
+  ('a5a5a5a5-0000-4000-8000-000000002225', 'a4a4a4a4-0000-4000-8000-000000000216', 'ipd', 'Qual afirmação sobre redes e Internet está INCORRETA?', 'multipla_escolha', 4, 'DNS traduz nomes em IPs — não "traduz IP em URL". IPv6 tem MAIS endereços que IPv4, não menos. 5 GHz não alcança mais longe que 2,4 GHz. Pegadinhas clássicas de concurso.', '🏆', 'avancado')
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO alternativas (questao_id, texto, correta, ordem)
+SELECT v.questao_id, v.texto, v.correta, v.ordem
+FROM (VALUES
+  -- L12 Q1
+  ('a5a5a5a5-0000-4000-8000-000000002201'::uuid, 'Rede global de computadores interconectados', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002201'::uuid, 'Um único servidor da Google', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002201'::uuid, 'Um programa instalado no Windows', false, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002201'::uuid, 'Um tipo de cabo de rede', false, 3),
+  -- L12 Q2
+  ('a5a5a5a5-0000-4000-8000-000000002202'::uuid, 'Verdadeiro', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002202'::uuid, 'Falso', false, 1),
+  -- L12 Q3
+  ('a5a5a5a5-0000-4000-8000-000000002203'::uuid, 'privado', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002203'::uuid, 'público', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002203'::uuid, 'dinâmico', false, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002203'::uuid, 'estático', false, 3),
+  -- L12 Q4
+  ('a5a5a5a5-0000-4000-8000-000000002204'::uuid, 'Espaço de endereçamento muito maior (128 bits)', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002204'::uuid, 'Velocidade garantida de 1 Gbps em todo lugar', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002204'::uuid, 'Substitui completamente o DNS', false, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002204'::uuid, 'Usa apenas endereços privados 192.168.x.x', false, 3),
+  -- L12 Q5 ordenacao
+  ('a5a5a5a5-0000-4000-8000-000000002205'::uuid, 'Pacote sai do computador de origem', true, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002205'::uuid, 'Roteadores intermediários encaminham o pacote', true, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002205'::uuid, 'Pacote chega ao computador de destino', true, 3),
+  -- L13 Q1
+  ('a5a5a5a5-0000-4000-8000-000000002206'::uuid, 'Converter o sinal da operadora para a rede doméstica', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002206'::uuid, 'Distribuir Wi-Fi para vários celulares', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002206'::uuid, 'Armazenar sites visitados no disco', false, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002206'::uuid, 'Traduzir nomes de domínio em IP', false, 3),
+  -- L13 Q2
+  ('a5a5a5a5-0000-4000-8000-000000002207'::uuid, 'Verdadeiro', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002207'::uuid, 'Falso', false, 1),
+  -- L13 Q3
+  ('a5a5a5a5-0000-4000-8000-000000002208'::uuid, 'RJ45', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002208'::uuid, 'RJ11', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002208'::uuid, 'USB-A', false, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002208'::uuid, 'HDMI', false, 3),
+  -- L13 Q4
+  ('a5a5a5a5-0000-4000-8000-000000002209'::uuid, 'Fibra transmite luz e mantém velocidade em longas distâncias', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002209'::uuid, 'Cobre sempre é mais rápido que fibra', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002209'::uuid, 'Fibra usa sinais elétricos como o par trançado', false, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002209'::uuid, 'Par trançado não sofre interferência eletromagnética', false, 3),
+  -- L13 Q5 ordenacao
+  ('a5a5a5a5-0000-4000-8000-000000002210'::uuid, 'Sinal chega da operadora (fibra/cabo/telefone)', true, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002210'::uuid, 'Modem converte o sinal da operadora', true, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002210'::uuid, 'Roteador distribui internet ao notebook via Wi-Fi', true, 3),
+  -- L14 Q1
+  ('a5a5a5a5-0000-4000-8000-000000002211'::uuid, '2,4 GHz', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002211'::uuid, '5 GHz', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002211'::uuid, 'As duas bandas têm o mesmo alcance', false, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002211'::uuid, 'Nenhuma atravessa paredes', false, 3),
+  -- L14 Q2
+  ('a5a5a5a5-0000-4000-8000-000000002212'::uuid, 'Verdadeiro', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002212'::uuid, 'Falso', false, 1),
+  -- L14 Q3
+  ('a5a5a5a5-0000-4000-8000-000000002213'::uuid, '5', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002213'::uuid, '2,4', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002213'::uuid, '1', false, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002213'::uuid, '10', false, 3),
+  -- L14 Q4
+  ('a5a5a5a5-0000-4000-8000-000000002214'::uuid, 'Canais mais estreitos e muito congestionamento na faixa de 2,4 GHz', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002214'::uuid, '2,4 GHz usa fibra óptica internamente', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002214'::uuid, '5 GHz não suporta streaming', false, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002214'::uuid, '2,4 GHz só funciona com cabo RJ45', false, 3),
+  -- L14 Q5 ordenacao
+  ('a5a5a5a5-0000-4000-8000-000000002215'::uuid, 'Verifique distância e obstáculos entre dispositivo e roteador', true, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002215'::uuid, 'Teste trocar de banda (2,4 GHz ↔ 5 GHz)', true, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002215'::uuid, 'Reinicie o roteador se o problema continuar', true, 3),
+  -- L15 Q1
+  ('a5a5a5a5-0000-4000-8000-000000002216'::uuid, 'Traduzir nomes de domínio (URL) em endereços IP', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002216'::uuid, 'Compactar arquivos para download', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002216'::uuid, 'Criptografar senhas do Wi-Fi', false, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002216'::uuid, 'Medir a velocidade da internet', false, 3),
+  -- L15 Q2
+  ('a5a5a5a5-0000-4000-8000-000000002217'::uuid, 'Verdadeiro', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002217'::uuid, 'Falso', false, 1),
+  -- L15 Q3
+  ('a5a5a5a5-0000-4000-8000-000000002218'::uuid, 'IP', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002218'::uuid, 'URL', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002218'::uuid, 'HTML', false, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002218'::uuid, 'HTTP', false, 3),
+  -- L15 Q4
+  ('a5a5a5a5-0000-4000-8000-000000002219'::uuid, 'Cache DNS corrompido ou registro DNS desatualizado daquele site', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002219'::uuid, 'O cabo RJ45 está desconectado do roteador', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002219'::uuid, 'O SSD do computador está cheio', false, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002219'::uuid, 'O monitor está em resolução errada', false, 3),
+  -- L15 Q5 ordenacao
+  ('a5a5a5a5-0000-4000-8000-000000002220'::uuid, 'Navegador consulta o servidor DNS', true, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002220'::uuid, 'DNS retorna o endereço IP do servidor', true, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002220'::uuid, 'Navegador conecta ao IP e carrega a página', true, 3),
+  -- L16 BOSS Q1
+  ('a5a5a5a5-0000-4000-8000-000000002221'::uuid, 'privado', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002221'::uuid, 'público', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002221'::uuid, 'loopback', false, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002221'::uuid, 'multicast', false, 3),
+  -- L16 BOSS Q2 ordenacao
+  ('a5a5a5a5-0000-4000-8000-000000002222'::uuid, 'DNS resolve www.gov.br para um endereço IP', true, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002222'::uuid, 'Pacote passa pelo roteador (NAT/IP público)', true, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002222'::uuid, 'Pacote trafega pela Internet até o servidor', true, 3),
+  ('a5a5a5a5-0000-4000-8000-000000002222'::uuid, 'Servidor responde e o navegador exibe a página', true, 4),
+  -- L16 BOSS Q3
+  ('a5a5a5a5-0000-4000-8000-000000002223'::uuid, 'Incorreta: são funções diferentes, embora existam aparelhos combinados', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002223'::uuid, 'Correta: modem e roteador são sinônimos', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002223'::uuid, 'Correta: só o roteador conecta à operadora', false, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002223'::uuid, 'Correta: o modem distribui Wi-Fi na casa', false, 3),
+  -- L16 BOSS Q4
+  ('a5a5a5a5-0000-4000-8000-000000002224'::uuid, 'Verdadeiro', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002224'::uuid, 'Falso', false, 1),
+  -- L16 BOSS Q5 (resposta = afirmação INCORRETA)
+  ('a5a5a5a5-0000-4000-8000-000000002225'::uuid, 'O DNS traduz endereços IP em nomes de domínio para o navegador', true, 0),
+  ('a5a5a5a5-0000-4000-8000-000000002225'::uuid, 'IPv6 possui mais endereços disponíveis que IPv4', false, 1),
+  ('a5a5a5a5-0000-4000-8000-000000002225'::uuid, '2,4 GHz alcança distâncias maiores que 5 GHz em geral', false, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002225'::uuid, '192.168.0.1 é um endereço IP privado típico de roteadores', false, 3)
+) AS v(questao_id, texto, correta, ordem)
 ) AS v(questao_id, texto, correta, ordem)
 WHERE NOT EXISTS (SELECT 1 FROM alternativas a WHERE a.questao_id = v.questao_id AND a.ordem = v.ordem);
 

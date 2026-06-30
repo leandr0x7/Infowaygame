@@ -1,8 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Shield, Crown, Flame } from "lucide-react";
 import { getPatente, type Patente } from "@/lib/gamification/patentes";
+import { PatenteIcon } from "@/components/gamification/PatenteIcon";
 
 interface PatenteBadgeProps {
   pontos: number;
@@ -10,19 +10,6 @@ interface PatenteBadgeProps {
   size?: "sm" | "md" | "lg";
   showPoints?: boolean;
   className?: string;
-}
-
-function PatenteIcon({ patente, size }: { patente: Patente; size: "sm" | "md" | "lg" }) {
-  const px = size === "sm" ? 14 : size === "md" ? 18 : 22;
-  const cls = patente.iconClass;
-
-  if (patente.slug === "desafiante") {
-    return <Crown size={px} className={cls} />;
-  }
-  if (patente.slug === "mestre" || patente.slug === "elite") {
-    return <Flame size={px} className={cls} />;
-  }
-  return <Shield size={px} className={cls} />;
 }
 
 export function PatenteBadge({

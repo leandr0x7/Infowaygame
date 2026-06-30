@@ -58,8 +58,11 @@ export function ContextMenu({ x, y, target, onAction, onClose }: ContextMenuProp
       <button
         type="button"
         aria-label="Fechar menu"
-        className="absolute inset-0 z-40"
-        onClick={onClose}
+        className="absolute inset-0 z-40 touch-manipulation"
+        onPointerDown={(e) => {
+          e.preventDefault();
+          onClose();
+        }}
       />
       <motion.div
         initial={{ opacity: 0, scale: 0.92, y: 4 }}
@@ -74,11 +77,12 @@ export function ContextMenu({ x, y, target, onAction, onClose }: ContextMenuProp
             <button
               key={item.id}
               type="button"
-              onClick={() => {
+              onPointerDown={(e) => {
+                e.preventDefault();
                 item.action();
                 onClose();
               }}
-              className="flex w-full items-center gap-2 border-b-4 border-surface-border bg-surface-elevated px-3 py-2.5 text-left text-sm font-medium text-foreground transition-all duration-75 last:border-b-0 active:translate-y-1 active:border-b-0 hover:bg-accent/10"
+              className="flex w-full touch-manipulation items-center gap-2 border-b-4 border-surface-border bg-surface-elevated px-3 py-2.5 text-left text-sm font-medium text-foreground transition-all duration-75 last:border-b-0 active:translate-y-1 active:border-b-0 hover:bg-accent/10"
             >
               <Icon size={16} className="text-accent" />
               {item.label}

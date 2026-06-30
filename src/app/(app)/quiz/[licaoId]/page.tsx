@@ -5,13 +5,17 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { createClient } from "@/lib/supabase/client";
 import { useQuizSession } from "@/hooks/useQuizSession";
-import { QuestionCard } from "@/components/quiz/QuestionCard";
+import { QuizQuestionRenderer } from "@/components/quiz/QuizQuestionRenderer";
 import { FeedbackCard } from "@/components/quiz/FeedbackCard";
 import { WindowsSimulator } from "@/components/quiz/windows/WindowsSimulator";
+import { KeyboardSimulator } from "@/components/quiz/keyboard/KeyboardSimulator";
 import { RewardScreen } from "@/components/rewards/RewardScreen";
 import { Button } from "@/components/ui/Button";
 import { slideInOut } from "@/lib/motion/presets";
-import { parsePracticeConfig } from "@/lib/simulator/parse-config";
+import {
+  isKeyboardPractice,
+  parsePracticeConfig,
+} from "@/lib/simulator/parse-config";
 import { sortQuestoesPorDificuldade } from "@/lib/quiz/dificuldade";
 import { fetchRevisoesPendentes } from "@/lib/data/revisao";
 import type { Questao } from "@/types/database";
@@ -173,7 +177,11 @@ export default function QuizPage() {
   );
   const isCorrect = isPractice
     ? session.showResult
-    : (selectedAlt?.correta ?? false);
+    : session.lastCorrect ??
+      (questao?.tipo === "multipla_escolha" ||
+      questao?.tipo === "verdadeiro_falso"
+        ? (selectedAlt?.correta ?? false)
+        : (session.lastCorrect ?? false));
 
   return (
     <div className="space-y-6 pb-4">
@@ -196,13 +204,20 @@ export default function QuizPage() {
 
       {isPractice && practiceConfig ? (
         <div className="-mx-2 min-h-[70vh]">
-          {!session.showResult && (
-            <WindowsSimulator
-              key={questao.id}
-              config={practiceConfig}
-              onSuccess={() => session.handlePracticeAnswer(true)}
-            />
-          )}
+          {!session.showResult &&
+            (isKeyboardPractice(practiceConfig) ? (
+              <KeyboardSimulator
+                key={questao.id}
+                config={practiceConfig}
+                onSuccess={() => session.handlePracticeAnswer(true)}
+              />
+            ) : (
+              <WindowsSimulator
+                key={questao.id}
+                config={practiceConfig}
+                onSuccess={() => session.handlePracticeAnswer(true)}
+              />
+            ))}
         </div>
       ) : (
         <AnimatePresence mode="wait" custom={direction}>
@@ -216,10 +231,11 @@ export default function QuizPage() {
               exit="exit"
               transition={{ duration: 0.25, ease: "easeInOut" }}
             >
-              <QuestionCard
+              <QuizQuestionRenderer
                 questao={questao}
                 selectedId={session.selectedId}
-                onSelect={session.handleSelect}
+                onSelectAlternativa={session.handleSelect}
+                onStructuredAnswer={session.handleStructuredAnswer}
                 showResult={session.showResult}
               />
             </motion.div>

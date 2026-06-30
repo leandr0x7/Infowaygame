@@ -9,8 +9,10 @@ import { calcArenaPontos } from "@/lib/gamification/arena-scoring";
 import { dueloOponente, useArenaMatchmaking } from "@/hooks/useArenaMatchmaking";
 import { useDueloWait } from "@/hooks/useDueloWait";
 import { Button } from "@/components/ui/Button";
-import { QuestionCard } from "@/components/quiz/QuestionCard";
+import { QuizQuestionRenderer } from "@/components/quiz/QuizQuestionRenderer";
+import type { QuizAnswerPayload } from "@/components/quiz/QuizQuestionRenderer";
 import { FeedbackCard } from "@/components/quiz/FeedbackCard";
+import { buildArenaRpcParams } from "@/lib/quiz/arena-answer";
 import { ArenaDueloResult } from "@/components/arena/ArenaDueloResult";
 import { ArenaDueloWaiting } from "@/components/arena/ArenaDueloWaiting";
 import { ArenaDueloCountdown } from "@/components/arena/ArenaDueloCountdown";
@@ -153,21 +155,25 @@ export function ArenaDueloGame() {
     setAceitandoConvite(false);
   }
 
-  async function selecionarDuelo(altId: string) {
+  async function submitDueloAnswer(resposta: {
+    alternativaId?: string;
+    texto?: string;
+    ordemIds?: string[];
+  }) {
     if (showResult || !salaDueloId) return;
     setTimerRunning(false);
 
     const q = questoesComp[index];
     const tempoMs = Date.now() - questaoInicioRef.current;
+    const rpcParams = buildArenaRpcParams(q, resposta, tempoMs);
 
-    setSelectedId(altId);
+    if (resposta.alternativaId) setSelectedId(resposta.alternativaId);
     setLoading(true);
 
     const { data, error } = await supabase.rpc("responder_duelo", {
       p_sala_id: salaDueloId,
       p_ordem: q.ordem,
-      p_alternativa_id: altId,
-      p_tempo_ms: tempoMs,
+      ...rpcParams,
     });
     setLoading(false);
 
@@ -191,6 +197,21 @@ export function ArenaDueloGame() {
       setPontosRodada((p) => p + res.pontos);
     }
     setShowResult(true);
+  }
+
+  async function selecionarDuelo(altId: string) {
+    await submitDueloAnswer({ alternativaId: altId });
+  }
+
+  async function responderEstruturadoDuelo(payload: QuizAnswerPayload) {
+    if (payload.kind === "lacuna") {
+      await submitDueloAnswer({
+        alternativaId: payload.alternativaId,
+        texto: payload.texto,
+      });
+    } else if (payload.kind === "ordenacao") {
+      await submitDueloAnswer({ ordemIds: payload.ordemIds });
+    }
   }
 
   async function proximaDuelo() {
@@ -338,7 +359,7 @@ export function ArenaDueloGame() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -40 }}
             >
-              <QuestionCard
+              <QuizQuestionRenderer
                 questao={{
                   ...qComp,
                   quiz_id: "",
@@ -350,9 +371,11 @@ export function ArenaDueloGame() {
                   })),
                 } as unknown as Questao}
                 selectedId={selectedId}
-                onSelect={selecionarDuelo}
+                onSelectAlternativa={selecionarDuelo}
+                onStructuredAnswer={responderEstruturadoDuelo}
                 showResult={showResult}
                 resultCorrect={showResult ? feedbackCorreta : undefined}
+                disabled={loading}
               />
             </motion.div>
           </AnimatePresence>

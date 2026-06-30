@@ -1,175 +1,201 @@
-# Changelog
+# 📜 HISTÓRICO DE ATUALIZAÇÕES — INFOPLAY
 
-Todas as mudanças relevantes do **Infoway Pro** (plataforma gamificada de informática) são documentadas neste arquivo.
-
-O formato segue o padrão [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/), com entradas **da mais recente para a mais antiga**.
+Este arquivo registra cronologicamente todas as alterações estruturais, correções de bugs, adições de conteúdo e refatorações do sistema, servindo como memória técnica do projeto.
 
 ---
 
-## [Unreleased]
+## [2026-06-30] — Correção de toque no simulador Windows (criar pasta)
 
-### 🚀 Adicionado
-
-- **Duelo Arena — estado de espera**: quem termina primeiro vê "Aguardando oponente…"; resultado só aparece quando ambos finalizam (poll + Realtime em `duelo_salas`).
-- **Cadastro separado aluno/professor**: aluno usa `INFO2026` + turma; professor usa `PROF2026` (sem turma).
-- **Recuperação de senha**: `/recuperar-senha` e `/redefinir-senha` via Supabase Auth.
-- **Área do professor**: ranking com alunos destacados ("Seu aluno"), página `/professor/atividades` com entregas recentes.
-- Migration `20240629200000_duelo_wait_professor_codes.sql` — flags de prontidão no duelo, `audience` em `invite_codes`, RPCs `listar_nomes_professores`, `listar_alunos_do_professor`, `obter_status_duelo`.
-
-### 🔧 Modificado
-
-- Cadastro de professor via `/api/auth/signup` com código `PROF2026`; nome de exibição com sugestões de `turmas.professor_nome`.
-- `validar_codigo_convite` aceita `p_audience` (`student`|`teacher`); `INFO2026` permanece universal da escola (turma escolhida no formulário).
-- `resgatar_codigo_convite_para_usuario` aguarda criação do perfil (retry) para signup com confirmação de e-mail.
-
-### 🐛 Corrigido
-
-- Duelo travava quando um jogador terminava antes do oponente — `finalizar_duelo` não encerra a sala até os dois estarem prontos.
-- Cadastro de aluno falhava quando o perfil ainda não existia após signup com confirmação de e-mail.
-
-### 🚀 Adicionado (anterior)
-
-- **Sistema de sons** estilo Duolingo (Web Audio API procedural, sem dependências extras): feedback de acerto/erro no quiz, tap em botões e navegação, fanfarra ao completar lições/atividades/Arena; toggle de volume na `TopStatsBar` (persistido em `localStorage`).
-- Página **`/suporte`**: FAQ, ajuda rápida, ideias do sistema (animações, avatares, competições, assuntos), contato e formulário de sugestões.
-- Migration `20240629170000_sugestoes_suporte.sql` — tabela `sugestoes_sistema` + RPC `enviar_sugestao_sistema`.
-- Link para Suporte no perfil (ícone LifeBuoy).
-- **Foguinho diário** na área Aprender (`AprenderStreakCard`) — ofensiva por dia ao completar lições.
-- **Notificação** ao receber pedido de amizade (`pedido_amizade`).
-- **Perfil público** com botão adicionar amigo, PA Arena e certificados via `get_progresso_trilhas_aluno`.
-- Cadastro: dias **Sáb→Sáb** e todos os horários (Manhã/Tarde/19:30) — turma criada automaticamente se não existir.
-- Seed de **25 alunos demo** (`supabase/seed_demo_alunos.sql`) — 12 turmas (7 professores, dias variados, 19:30 seg–sex / 08:00 sáb), PA Arena distribuído para testar ranking; senha `Demo@2026`.
-- Toggle **Global | Minha turma** na página `/ranking` (Arena PA) — filtro por dia + horário + professor, alinhado ao cadastro.
-- Helpers SQL `perfil_campos_turma` e `perfis_mesma_turma`; util `src/lib/data/turma-match.ts` para a mesma regra no frontend.
-- Ranking Arena mensal na página `/ranking` (somente PA mensal) com links para perfis dos alunos.
-- RPC `listar_ranking_arena` e hook `useArenaLeaderboard` — lista todos os alunos (incluindo 0 PA e sem turma), até 500 posições.
-- Componente `ArenaLeaderboardList` com pódio, avatares e patentes.
-- Embaralhamento Fisher-Yates das alternativas em `QuestionCard` (quiz, Arena, duelo).
-
-### 🔧 Modificado
-
-- `listar_ranking_arena('turma')` filtra por professor + dia + turno normalizados (não só `turma_id`) — migration `20240629140000_ranking_turma_por_horario.sql`.
-- Cohort da Arena unificado (sem split em ~30 jogadores) — migration `20240629120000_arena_ranking_unificado.sql`.
-- `obter_ranking_arena` usa posição global; preview de top 5 na Arena com link para ranking completo.
-- BottomNav: label **Rank. XP** renomeado para **Ranking**.
-- Removido `ArenaCohortLeaderboard` (substituído por preview + `/ranking`).
-- Removida aba **Aprender** da página `/ranking` — XP semanal permanece apenas no perfil.
-
-### 🐛 Corrigido
-
-- Perfil público (`/perfil/[username]`) retornava 404 ao abrir pelo ranking — página convertida para client-side com busca `ilike` no username.
-- Trilhas vazias para alunos novos: `inicializar_progresso_aluno` ao abrir Aprender + progresso inicializado para alunos existentes sem lições.
-- Perfil ausente no ranking Arena: filtros `role = 'student'` e `turma_id IS NOT NULL` excluíam professores e alunos sem turma — migration `20240629130000_arena_ranking_todos_alunos.sql`.
-- Alternativa correta sempre aparecia em primeiro lugar — ordem fixa por `ordem` no banco; agora embaralhada na exibição (validação por `alternativa.id`).
-
-## [2026-06-25] - Módulo Social, Patentes e Arena Free Fire
-
-### 🐛 Corrigido
-
-- Competição falhando com mensagem genérica: RPCs `iniciar_arena_competitiva`, `responder_arena_competitiva`, `finalizar_arena_competitiva` e `obter_ranking_arena` ausentes no Supabase remoto — migration `20240629000000_arena_competitive_rpcs_fix.sql`.
-- Mensagens de erro da competição mais específicas (temporada inativa, partida em andamento, limite diário).
-- Alternativa marcada em vermelho na competição/duelo mesmo com acerto — `QuestionCard` agora usa `resultCorrect` do servidor quando `correta` não vem nas alternativas.
-- Ranking da competição vazio para quem já tinha PA — lista era só do cohort isolado (~30); `obter_ranking_arena` agora retorna ranking global da temporada (todos com PA > 0).
-- Crash em `/perfil` por violação das Rules of Hooks (`useCallback` após `return` condicional de loading) — `handleAvatarChange` movido para o topo do componente.
-
-### 🚀 Adicionado
-
-- **Sistema de Patentes** (estilo Free Fire) com 8 níveis: Bronze, Prata, Ouro, Platina, Diamante, Mestre, Elite e Desafiante (`src/lib/gamification/patentes.ts`, `PatenteBadge.tsx`).
-- Efeitos visuais por patente: bordas metálicas, glassmorphism, animações CSS de fogo e gradiente (`globals.css`).
-- **Modo Duelo contra Amigos** na Arena (`/pratica`): terceira aba com área social, convites em tempo real via Supabase Broadcast e partidas PvP de 8 questões por trilha.
-- Migration `20260625_modulo_social.sql`: `codigo_aluno` (INFO-XXXX), tabela `amizades`, salas de duelo (`duelo_salas`, `duelo_questoes`, `duelo_respostas`) e RPCs sociais/de duelo.
-- Hooks `useArenaMatchmaking.ts` e `useAmigos.ts` para matchmaking e gestão de amizades.
-- Componentes sociais da Arena: `ArenaSocialArea`, `AmigoBuscaInput`, `AmigosGrid`, `DesafiarPopover`, `ConviteDueloModal`, `ArenaDueloResult`.
-- **Seletor de avatar** com 44 presets estilo personagem via DiceBear (`AvatarPicker.tsx`, `avatar-presets.ts`).
-- Código de amigo compartilhável no perfil (`CodigoAlunoCard`) com `navigator.share` e fallback para clipboard.
-- Tela `ArenaTreinoResult` para encerramento do modo treino sem recompensas.
-
-### 🔧 Modificado
-
-- **Competição**: 8 questões aleatórias misturadas de todas as trilhas (básico a avançado), timer por questão, pontos por velocidade e precisão; resultado exibe pontuação, ranking do cohort e patente atual.
-- **Treino**: removida pontuação e XP — modo puramente prático, sem chamada a `finalizar_arena`.
-- `ArenaLeagueHeader`, `ArenaCompetitiveResult` e `ArenaCohortLeaderboard` passam a exibir patentes, avatares e PA (Pontos de Arena) da temporada.
-- `ProfileHeader` exibe `avatar_url` quando definido; `StatsGrid` mostra patente em vez de liga fixa.
-- `next.config.ts`: domínio `api.dicebear.com` liberado em `images.remotePatterns`.
-
-### 🐛 Corrigido
-
-- Lógica de payload `duelo_aceito` no Broadcast para sincronizar desafiante e desafiado na mesma sala.
-- Tipagem de pedidos de amizade pendentes em `useAmigos.ts`.
+- **O que foi alterado:** `WindowsSimulator.tsx` — coordenadas relativas corretas no long-press da área de trabalho e `setPointerCapture` para não cancelar o gesto no mobile; `DesktopIcon.tsx` — mesma melhoria de captura de ponteiro; `MissionToast.tsx` — `pointer-events-none` para não bloquear toques; `ContextMenu.tsx` — `onPointerDown` nos itens e backdrop para resposta imediata no touch.
+- **Por que foi alterado:** No cenário `create_folder`, o menu de contexto abria fora da tela (coordenadas subtraídas duas vezes) e o long-press era cancelado por `pointerleave` em dispositivos touch.
+- **Impacto no Sistema:** Sem migration. Testar em `/aprender?trilha=aprendendo-pc` → módulo **Organização de Arquivos** → lição com prática **"Crie uma nova pasta no Desktop"** (toque longo na área vazia → Nova pasta).
 
 ---
 
-## [2026-06-18] - Atividades da Apostila e Redesign do Aprender
+## [2026-06-30] — Simulador de teclado virtual na trilha Aprendendo no Computador
 
-### 🚀 Adicionado
-
-- Extração automatizada de atividades escritas dos 7 PDFs da apostila 2026 (`scripts/extract_atividades_apostila.py`).
-- Seed `seed_atividades_apostila.sql`: **27 atividades** e **131 questões** distribuídas por módulo e aula.
-- Página `/atividades` agrupada por trilha (módulo PDF) → aula, com cards por lição.
-- `agruparAtividadesPorTrilha()` e `labelTrilhaModulo()` em `atividade-progresso.ts`.
-- Redesign da trilha **Aprender**: seletor de trilha + caminho vertical estilo Duolingo (`TrilhaPathView`, `ModuleSectionHeader`).
-- Hook `useLearnHome.ts` carrega caminho apenas quando uma trilha é selecionada.
-
-### 🔧 Modificado
-
-- `LearningPath.tsx` refatorado para exibir trilha completa vertical com cabeçalhos de módulo.
-- `TrilhaList.tsx` com cards em largura total.
-- `learn-core.ts` retorna todos os módulos e lições por trilha.
-
-### 🐛 Corrigido
-
-- Erro `iso_week_label(timestamp)` inexistente ao finalizar quiz — migration `20240628000000_fix_iso_week_label.sql`.
-- Crash do Framer Motion em `NotificationBell.tsx` (animação `scale` com 3 keyframes em spring).
+- **O que foi alterado:** `KeyboardSimulator.tsx`, `keyboard-types.ts`, `keyboard-layout.ts`, `keyboard-validator.ts`; `parse-config.ts` com modo `keyboard`; `quiz/[licaoId]/page.tsx` roteia prática de teclado vs desktop; migration `supabase/migrations/20260704_aprendendo_pc_teclado.sql` — lição "Teclado e Atalhos" com 5 questões `pratica_windows` (Shift, Caps Lock, Backspace, Ctrl+C, tecla Windows).
+- **Por que foi alterado:** Alunos da trilha `aprendendo-pc` precisam praticar teclas e atalhos com feedback visual no teclado virtual, sem quebrar o simulador de desktop existente.
+- **Impacto no Sistema:** Migração `20260704_aprendendo_pc_teclado.sql` no Supabase `erwpykvdhqckdmtfjizw`. Sem novas dependências npm. Teste em `/aprender?trilha=aprendendo-pc` → lição **Teclado e Atalhos**.
 
 ---
 
-## [2026-06-17] - Arena Competitiva Mensal e Fundação da Plataforma
+## [2026-06-30] — Painel professor (Atividades primeiro) + trilha Aprendendo no Computador
 
-### 🚀 Adicionado
-
-- **Arena Competitiva Mensal** com temporadas, cohorts (~30 jogadores), ligas e ranking separado do Aprender.
-- Migration `20240627000000_arena_temporadas.sql`: tabelas `arena_temporadas`, `arena_cohortes`, `arena_partidas`, `arena_ranking` e RPCs competitivos.
-- RPCs: `iniciar_arena_competitiva`, `responder_arena_competitiva`, `finalizar_arena_competitiva`, `obter_ranking_arena`, `virar_temporada_arena`.
-- Componentes Arena: `ArenaGame`, `ArenaTimer`, `ArenaLeagueHeader`, `ArenaCohortLeaderboard`, `ArenaCompetitiveResult`.
-- Fórmula de pontuação por dificuldade e tempo (`arena-scoring.ts` + `arena_calc_pontos` no Postgres).
-- Limite de 5 rodadas competitivas por dia; apenas a melhor rodada do dia conta no ranking.
-- **7 trilhas didáticas** completas no seed de conteúdo: IPD, Windows 11, Segurança Digital, Word, Excel, PowerPoint, Google Workspace (`seed_conteudo.sql`).
-- Sistema de **revisão espaçada** e dificuldade adaptativa (`20240624000000_dificuldade_revisao.sql`).
-- Simulador **Prática Windows** com questões interativas (`pratica_windows`).
-- **Atividades** de resposta aberta vinculadas a módulos e aulas (`atividades`, `atividade_questoes`).
-- Cadastro universal com código `INFO2026`, matching de turma por professor/dia/turno (`20240626000000_role_turma_matching.sql`).
-- Painel do professor: turmas, questões, códigos de convite.
-- Ranking semanal com Supabase Realtime (`useLeaderboard.ts`).
-- Notificações in-app: streak, ultrapassagem, conquistas (`notificacoes` + `NotificationBell`).
-- PWA via `@ducanh2912/next-pwa`.
-- Stack inicial: Next.js 16, React 19, Tailwind CSS 4, Framer Motion, Supabase Auth + RLS.
-
-### 🔧 Modificado
-
-- `/ranking` renomeado conceitualmente para **Ranking Aprender** (XP semanal), distinto da Arena mensal.
-- BottomNav: label "Rank. XP" para diferenciar do ranking competitivo.
-
-### 🗑️ Removido
-
-- _(nenhuma remoção relevante nesta sprint)_
+- **O que foi alterado:** `src/app/(admin)/professor/page.tsx` — dashboard com seção **Atividades** no topo e **Ranking** no rodapé; `layout.tsx` — nav reordenada (Atividades em destaque); `ProfessorAtividadesView.tsx` — clique no nome do aluno expande respostas; `TrilhaList.tsx` + `fase1-slugs.ts` — card promocional 🖥️ para trilha `aprendendo-pc`; migration `supabase/migrations/20260703_seed_aprendendo_pc.sql` — 1 trilha, 2 módulos, 3 lições, 7 questões (3× `pratica_windows` + MC/VF); RPC `arena_questoes` exclui `aprendendo-pc`.
+- **Por que foi alterado:** Professores precisam ver entregas dos alunos ao abrir o painel; alunos precisam de entrada dedicada para praticar Windows com simulador interativo, fora da trava da Fase 1 e da Arena global.
+- **Impacto no Sistema:** Migração `20260703_seed_aprendendo_pc.sql` aplicada no Supabase `erwpykvdhqckdmtfjizw`. Acesse `/aprender?trilha=aprendendo-pc` ou o card azul no topo de **Aprender**. Professor: `/professor` mostra atividades primeiro.
 
 ---
 
-## [2026-06-17] - Commit Inicial
+## [2026-06-30] — Tabela de patentes da Competição (PA e ícones)
 
-### 🚀 Adicionado
-
-- Projeto base **Next.js 16** (Create Next App) com App Router e TypeScript.
-- Schema inicial Supabase: `profiles`, `trilhas`, `modulos`, `licoes`, `quizzes`, `questoes`, `alternativas`, gamificação (XP, streaks, badges, ligas).
-- Páginas: login, cadastro, aprender, quiz, ranking, perfil.
-- README com instruções de configuração e primeiro uso.
+- **O que foi alterado:** `PatentesRankingTable.tsx`, `PatenteIcon.tsx`; `patentes.ts` com emojis e `faixaPontosPatente()`; tabela visível em `/pratica` e `/pratica/competicao`; modal `PatentesInfoModal` refatorado; ícones distintos por patente (Medal, Award, Star, Gem, Diamond, Flame, Sparkles, Crown).
+- **Por que foi alterado:** Alunos e professores precisam consultar claramente quantos PA cada patente exige e qual ícone representa cada ranking na temporada competitiva.
+- **Impacto no Sistema:** Apenas frontend. Sem migração. Consulte a tabela na Arena ou no modo Competição.
 
 ---
 
-## Regra de manutenção
+## [2026-06-30] — Painel do professor: banco de perguntas por trilha/módulo
 
-A partir desta versão do changelog, **toda nova funcionalidade, correção de bug ou refatoração relevante** deve ser registrada automaticamente na seção da **data atual**, no topo do arquivo, usando os tópicos:
+- **O que foi alterado:** `ProfessorQuestoesView.tsx`, `ProfessorQuestoesPanel.tsx`, `professor-questoes.ts`; página `/professor/questoes` reestruturada; `QuestionForm` ampliado (tipos lacuna/ordenação, dificuldade, callback pós-criação); layout professor `max-w-4xl`.
+- **Por que foi alterado:** Professores precisam consultar perguntas e alternativas organizadas por conteúdo, com paginação leve (3 iniciais + Ver mais), e poder adicionar ou excluir questões sem sobrecarregar a interface.
+- **Impacto no Sistema:** Apenas frontend + RLS existente (`questoes_teacher`, `alternativas_teacher`). Nenhuma migração necessária. Acesse **Área do Professor → Perguntas**.
 
-- `### 🚀 Adicionado`
-- `### 🔧 Modificado`
-- `### 🐛 Corrigido`
-- `### 🗑️ Removido`
+---
+
+
+- **O que foi alterado:** Migration `supabase/migrations/20260702_seed_ipd_modulo4_redes.sql` e bloco correspondente em `supabase/seed_conteudo.sql` — novo módulo IPD M4 (`ordem` 3), 5 lições (L12–L16, incluindo boss), 5 quizzes e 25 questões sobre Internet/IP, modems/roteadores/cabos, Wi-Fi 2,4 vs 5 GHz, DNS e desafio boss integrador; todos com `trilha_slug = 'ipd'`.
+- **Por que foi alterado:** Fechar o arco de conectividade da trilha IPD com conteúdo pedagógico sobre rede global, endereçamento IP (público/privado, IPv4/IPv6), infraestrutura doméstica, escolha de banda Wi-Fi e resolução DNS — seguindo o mix M3 (~2 MC, 1 VF, 1 lacuna, 1 ordenação por lição) e pegadinhas de concurso no boss.
+- **Impacto no Sistema:** Requer aplicação da migração `20260702_seed_ipd_modulo4_redes.sql` no Supabase. IPD passa de 60 para 85 questões no modo Aprender. Novas questões entram na Arena/Duelo/Treino via filtro `trilha_slug = 'ipd'`.
+
+---
+
+## [2026-07-01] — IPD Módulo 3: Armazenamento e Arquivos (25 questões)
+
+- **O que foi alterado:** Migration `supabase/migrations/20260701_seed_ipd_modulo3_armazenamento.sql` e bloco correspondente em `supabase/seed_conteudo.sql` — novo módulo IPD M3 (`ordem` 2), 5 lições (L7–L11, incluindo boss), 5 quizzes e 25 questões com mix de `multipla_escolha`, `verdadeiro_falso`, `complete_lacuna` e `ordenacao_blocos`; todos com `trilha_slug = 'ipd'`.
+- **Por que foi alterado:** Expandir a trilha IPD com conteúdo pedagógico sobre memória vs armazenamento, HD/SSD, compressão, sistemas de arquivos (FAT32/NTFS/exFAT) e desafio boss integrador — alinhado à meta de 100 lições por trilha e ao padrão de 5 questões por lição.
+- **Impacto no Sistema:** Requer aplicação da migração `20260701_seed_ipd_modulo3_armazenamento.sql` no Supabase. IPD passa de 35 para 60 questões no modo Aprender. Novas questões entram na Arena/Duelo/Treino via filtro `trilha_slug = 'ipd'`.
+
+---
+
+## [2026-06-29] — Expansão pedagógica IPD Módulo 1 (Fundamentos do Computador)
+
+- **O que foi alterado:** Migration `supabase/migrations/20260631_expand_ipd_modulo1.sql` e bloco correspondente em `supabase/seed_conteudo.sql` — 3 novas questões (`complete_lacuna`, `ordenacao_blocos`, `multipla_escolha` nobreak) nas lições 1–3 do módulo IPD M1; 2 variantes de repetição espaçada (`complete_lacuna` para Q1, `ordenacao_blocos` para Q15) com alternativas em `variante_alternativas`.
+- **Por que foi alterado:** Evoluir o padrão pedagógico em 3 formatos (múltipla escolha → completar lacuna → ordenação de blocos) no primeiro módulo da trilha IPD, reforçando etimologia de informática, fluxo usuário-sistema e distinção nobreak/estabilizador.
+- **Impacto no Sistema:** Requer aplicação da migração `20260631_expand_ipd_modulo1.sql` no Supabase. Cada quiz do M1 passa de 5 para 6 questões no modo Aprender (18 total no módulo). Novos tipos entram na Arena/Duelo via `arena_tipos_questao()` existente.
+
+---
+
+## [2026-06-30] — Seed Informática Avançada (Fase 2) — Questões de Concurso Q33–Q42
+
+- **O que foi alterado:** Migration `supabase/migrations/20260630_seed_informatica_avancada.sql` com trilha `informatica_avancada` (inativa por padrão), 2 módulos, 5 lições, quizzes e 10 questões reais de concurso (FGV/CESPE/VUNESP). Componentes `TrilhaList.tsx` e animações em `globals.css` (`trilha-avancada-glow-locked`, `trilha-avancada-glow-unlocked`, `trilha-avancada-icon-glow`) para destaque visual da trilha bloqueada/desbloqueada.
+- **Por que foi alterado:** Introduzir a Fase 2 pedagógica com conteúdo de alto nível (concurso público), mantendo a trilha invisível na Arena global até o aluno concluir 100% das 7 trilhas essenciais — conforme `INFO_ARCH.md`.
+- **Impacto no Sistema:** Requer aplicação da migração `20260630_seed_informatica_avancada.sql` no Supabase. A trilha só aparece desbloqueada em Aprender/Duelo/Treino quando `aluno_concluiu_fase1()` retorna verdadeiro; permanece excluída da Competição global por padrão.
+
+---
+
+## [2026-06-29] — Novos tipos pedagógicos, trava Fase 1 e RPCs Arena
+
+- **O que foi alterado:** Migration `supabase/migrations/20260629_novos_tipos_e_travas.sql` — enum `questao_tipo` estendido com `complete_lacuna` e `ordenacao_blocos`; coluna `questoes.trilha_slug` denormalizada com trigger de sync; funções `fase1_trilha_slugs()`, `aluno_concluiu_fase1()`, `arena_tipos_questao()`, `questao_resposta_correta()`; RPCs `arena_questoes`, `duelo_questoes` e `finalizar_quiz` atualizados para filtrar Fase 1 e validar novos tipos. Frontend: `CompleteLacunaCard.tsx`, `OrdenacaoBlocosCard.tsx`, `QuizQuestionRenderer.tsx`, `validate-answer.ts`, `arena-answer.ts`, hooks `useFase1Unlock.ts` e lib `fase1-unlock.ts` / `fase1-slugs.ts`.
+- **Por que foi alterado:** Implementar a evolução pedagógica em 3 formatos (múltipla escolha → completar lacuna → ordenação de blocos) e garantir no servidor que `informatica_avancada` e `pratica_windows` não entrem em sorteios globais da Arena sem autorização explícita.
+- **Impacto no Sistema:** Requer aplicação da migração `20260629_novos_tipos_e_travas.sql`. Slugs canônicos de trilha normalizados (`windows`, `seguranca_informacao`). Quiz, Arena, Duelo e Treino passam a renderizar e validar os novos tipos de questão.
+
+---
+
+## [2026-06-29] — Documento de arquitetura INFO_ARCH e regras do Cursor
+
+- **O que foi alterado:** Criação de `INFO_ARCH.md` na raiz do projeto e de `.cursorrules` com regras obrigatórias para agentes e desenvolvedores (separação Atividades vs Arena/Duelo, trava `informatica_avancada`, padrão pedagógico de variantes, nomes de colunas SQL, meta de 100 lições por trilha).
+- **Por que foi alterado:** Centralizar a fonte única da verdade sobre modelagem de dados, regras de conteúdo e comportamento dos modos de jogo, evitando regressões quando o código é gerado por IA ou por múltiplos contribuidores.
+- **Impacto no Sistema:** Toda nova migração, seed ou componente deve ser validada contra `INFO_ARCH.md`. Agentes do Cursor devem ler o arquivo antes de gerar código estrutural.
+
+---
+
+## [2026-06-30] — Correção de cadastro: turma criada automaticamente no signup
+
+- **O que foi alterado:** Migrations `20240630120000_signup_turma_auto_create.sql` e `20240630130000_fix_turma_found_null.sql` — RPC `obter_ou_criar_turma`, correção de `find_turma_by_normalized_fields` (retorno `NULL` quando não há match real), integração em `resgatar_codigo_convite` e `handle_new_user`. Cadastro aceita dias Sáb→Sáb e horários Manhã/Tarde/19:30.
+- **Por que foi alterado:** Alunos com código universal `INFO2026` falhavam ao se cadastrar quando a combinação professor+dia+turno ainda não existia na tabela `turmas`, ou quando a função de busca retornava linha vazia com `FOUND=true`.
+- **Impacto no Sistema:** Requer aplicação das duas migrações no Supabase. Novos alunos passam a obter `turma_id` automaticamente sem intervenção manual do professor.
+
+---
+
+## [2026-06-29] — Duelo com espera do oponente e códigos de professor
+
+- **O que foi alterado:** Migration `20240629200000_duelo_wait_professor_codes.sql` — flags de prontidão em `duelo_salas`, coluna `audience` em `invite_codes`, RPCs `listar_nomes_professores`, `listar_alunos_do_professor`, `obter_status_duelo`. Cadastro separado aluno (`INFO2026`) / professor (`PROF2026`); páginas `/recuperar-senha` e `/redefinir-senha`; área `/professor/atividades`.
+- **Por que foi alterado:** O duelo encerrava prematuramente quando um jogador terminava antes do oponente; professores precisavam de fluxo de cadastro e convite distinto do aluno.
+- **Impacto no Sistema:** Requer aplicação da migração no Supabase. Resultado do duelo só é exibido quando ambos os jogadores finalizam (poll + Realtime em `duelo_salas`).
+
+---
+
+## [2026-06-28] — Cadastro liberado e ranking Arena ampliado
+
+- **O que foi alterado:** Ajustes em fluxo de cadastro e perfil (`0444ffe`); migrations `20240629130000_arena_ranking_todos_alunos.sql`, `20240629140000_ranking_turma_por_horario.sql`, `20240629180000_ranking_arena_participantes.sql` — ranking inclui alunos com 0 PA e filtro de turma por professor+dia+turno normalizados; página `/perfil/[username]` client-side; `inicializar_progresso_aluno` para alunos novos.
+- **Por que foi alterado:** Professores e alunos sem turma eram excluídos do ranking; perfis públicos retornavam 404 ao abrir pelo leaderboard; trilhas vazias para contas recém-criadas.
+- **Impacto no Sistema:** Ranking Arena e perfis públicos funcionam para todo aluno autenticado. Toggle Global | Minha turma em `/ranking` usa mesma regra de matching do cadastro.
+
+---
+
+## [2026-06-26] — Sons, avatares, amigos e duelo entre amigos
+
+- **O que foi alterado:** `SoundsContext.tsx` (Web Audio API procedural), `AvatarPicker.tsx` com 44 presets DiceBear, componentes sociais (`AmigosGrid`, `DesafiarPopover`, `ConviteDueloModal`), migration `20240629170000_sugestoes_suporte.sql` (tabela `sugestoes_sistema`), página `/suporte`, foguinho diário `AprenderStreakCard`, embaralhamento Fisher-Yates em `QuestionCard`.
+- **Por que foi alterado:** Elevar engajamento (feedback sonoro estilo Duolingo), identidade visual por avatar e interação social PvP fora do ranking mensal.
+- **Impacto no Sistema:** Domínio `api.dicebear.com` liberado em `next.config.ts`. Sons persistidos via toggle em `localStorage`.
+
+---
+
+## [2026-06-25] — Módulo Social, Patentes e Arena estilo Free Fire
+
+- **O que foi alterado:** Migration `20260625_modulo_social.sql` — `codigo_aluno` (INFO-XXXX), tabelas `amizades`, `duelo_salas`, `duelo_questoes`, `duelo_respostas` e RPCs sociais/de duelo. Componentes `ArenaDueloGame.tsx`, `ArenaCompeticaoGame.tsx`, `ArenaTreinoGame.tsx`, `PatenteBadge.tsx`, `src/lib/gamification/patentes.ts` (8 patentes Bronze→Desafiante). Rotas `/pratica` com abas Competição / Treino / Duelo.
+- **Por que foi alterado:** Separar ranking mensal (PA) de duelos informais entre amigos; gamificação visual com patentes metálicas e efeitos CSS (`arena-mode-glow-*` em `globals.css`).
+- **Impacto no Sistema:** Requer aplicação de `20260625_modulo_social.sql` e correção `20240629000000_arena_competitive_rpcs_fix.sql` no remoto. Treino deixa de conceder XP; Competição usa 8 questões mistas das trilhas Fase 1.
+
+---
+
+## [2026-06-24] — Perfil aluno/professor, matching de turma e atividades da apostila
+
+- **O que foi alterado:** Migration `20240626000000_role_turma_matching.sql` — `profiles.curso`, `normalize_turma_field`, `find_turma_by_normalized_fields`, role no `handle_new_user`. Migration `20240625000000_atividades_apostila.sql` — `atividade_questoes`, `respostas_json`, 27 atividades e 131 questões extraídas dos PDFs 2026 via `scripts/extract_atividades_apostila.py`. Páginas `/login` e `/cadastro` com seletor Aluno/Professor; painel `/professor`.
+- **Por que foi alterado:** Cadastro flexível sem turma fixa no código de convite; substituir tarefas genéricas por conteúdo real da apostila com desbloqueio progressivo linear.
+- **Impacto no Sistema:** Seeds `seed_atividades_apostila.sql` devem ser aplicados após a migration de atividades. Professores redirecionam para `/professor` após login.
+
+---
+
+## [2026-06-24] — Dificuldade adaptativa e revisão espaçada
+
+- **O que foi alterado:** Migration `20240624000000_dificuldade_revisao.sql` — constraint e backfill de `dificuldade`, tabelas `questao_variantes`, `variante_alternativas`, `revisao_agendada`, RPCs `revisoes_pendentes`, `concluir_revisao`, `agendar_revisoes_tentativa`. Componentes `StreakFlame`, `AtividadeResultScreen`; quiz ordena básico → avançado com revisões no início da sessão.
+- **Por que foi alterado:** Fundar repetição espaçada e rampa de dificuldade no modo Aprender, aumentando retenção sem misturar com fluxo da Arena.
+- **Impacto no Sistema:** `finalizar_quiz` agenda revisões automaticamente. `arena_questoes` exclui `pratica_windows`.
+
+---
+
+## [2026-06-22] — Cadastro universal INFO2026 e seção Atividades
+
+- **O que foi alterado:** Migration `20240622000000_universal_signup_atividades.sql` — código de convite sem turma fixa, tabelas `atividades` e `atividade_respostas`, listagem e envio de respostas abertas semanais.
+- **Por que foi alterado:** Permitir que cada aluno escolha turma no cadastro e responder tarefas escritas fora do fluxo de quiz/Arena.
+- **Impacto no Sistema:** Lógica de `atividades` permanece isolada da Arena e do Duelo (regra permanente em `INFO_ARCH.md`).
+
+---
+
+## [2026-06-21] — Simulador Windows 11 (Prática interativa)
+
+- **O que foi alterado:** Migration `20240621000000_pratica_windows.sql` e seed `seed_pratica_windows.sql` — tipo `pratica_windows` com cenários interativos (Menu Iniciar, pastas, etc.).
+- **Por que foi alterado:** Treinar habilidades práticas de Windows 11 com simulação hands-on, distinta de múltipla escolha tradicional.
+- **Impacto no Sistema:** Questões `pratica_windows` excluídas dos sorteios globais da Arena por padrão.
+
+---
+
+## [2026-06-18] — Arena competitiva mensal e multitrilha
+
+- **O que foi alterado:** Migrations `20240618000000`–`20240618000300` e `20240627000000_arena_temporadas.sql` — `arena_temporadas`, `arena_cohortes`, `arena_ranking`, `arena_partidas`, RPCs `iniciar_arena_competitiva`, `responder_arena_competitiva`, `finalizar_arena_competitiva`, `obter_ranking_arena`, `virar_temporada_arena`, `progresso_trilha`, notificações, colunas `ilustracao` e `dificuldade`.
+- **Por que foi alterado:** Criar competição mensal com ligas (Pedra→Diamante), PA separado do XP semanal de Aprender, e progresso independente por trilha.
+- **Impacto no Sistema:** Limite de 5 rodadas competitivas/dia; job `pg_cron` no dia 1 para virada de temporada. `/ranking` deixa explícito que é XP semanal, não Arena.
+
+---
+
+## [2026-06-17] — Schema inicial e conteúdo das 7 trilhas essenciais
+
+- **O que foi alterado:** Migration `20240617000000_initial_schema.sql`, seed `seed_conteudo.sql` (IPD, Windows, Segurança, Word, Excel, PowerPoint, Workspace), páginas login/cadastro/aprender/quiz/ranking/perfil, gamificação (XP, streaks, badges, `finalizar_quiz`). Projeto base Next.js 16 (commit `225928c`).
+- **Por que foi alterado:** Fundar a plataforma InfoPlay com trilhas didáticas, autenticação Supabase e fluxo de quiz gamificado.
+- **Impacto no Sistema:** Stack inicial: Next.js 16, React 19, Tailwind CSS 4, Supabase Auth + RLS, PWA via `@ducanh2912/next-pwa`.
+
+---
+
+## Como registrar alterações
+
+Toda funcionalidade nova, correção de bug relevante, migração de banco ou refatoração estrutural deve gerar uma entrada **no topo** deste arquivo (abaixo do separador `---`), na data em que a alteração for concluída.
+
+**Formato obrigatório:**
+
+```markdown
+## [AAAA-MM-DD] — Título resumido
+- **O que foi alterado:** arquivos, tabelas, RPCs ou componentes tocados.
+- **Por que foi alterado:** motivo técnico ou pedagógico.
+- **Impacto no Sistema:** migrações a aplicar, variáveis de ambiente, mudança de fluxo.
+```
+
+**Regras:**
+
+1. Uma entrada por entrega lógica (não misturar migração de Arena com seed de atividades na mesma data sem subtítulo claro).
+2. Mencionar migrations pelo nome exato do arquivo em `supabase/migrations/`.
+3. Escrever em português, objetivo e verificável.
+4. Agentes do Cursor devem acrescentar a entrada antes de considerar a tarefa concluída (ver também `.cursorrules`).
+5. O arquivo `.cursor/CHANGELOG.md` é legado interno do Cursor; o histórico oficial do projeto é **este** `CHANGELOG.md` na raiz.

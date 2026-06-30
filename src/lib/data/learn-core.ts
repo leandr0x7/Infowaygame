@@ -1,15 +1,23 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import {
+  INFORMATICA_AVANCADA_SLUG,
+  normalizeTrilhaSlug,
+} from "@/lib/quiz/fase1-slugs";
+import { fetchFase1Concluida } from "@/lib/data/fase1-unlock";
 
 export interface TrilhaResumo {
   id: string;
   slug: string;
   nome: string;
+  descricao: string | null;
   icone: string;
   ilustracao: string | null;
   ordem: number;
   percentual: number;
   total_licoes: number;
   licoes_concluidas: number;
+  /** Trilha avançada bloqueada até concluir Fase 1 */
+  locked?: boolean;
 }
 
 export type LearnPathData = NonNullable<
@@ -47,10 +55,18 @@ export async function fetchTrilhaResumos(
   supabase: SupabaseClient,
   userId: string
 ): Promise<TrilhaResumo[]> {
+  const fase1Ok = await fetchFase1Concluida(supabase, userId);
+
+  if (fase1Ok) {
+    await supabase.rpc("garantir_progresso_avancada", {
+      p_profile_id: userId,
+    });
+  }
+
   const { data: trilhasData, error: trilhasError } = await supabase
     .from("trilhas")
     .select("*")
-    .eq("ativo", true)
+    .or("ativo.eq.true,slug.eq.informatica_avancada")
     .order("ordem");
 
   if (trilhasError) {
@@ -62,9 +78,11 @@ export async function fetchTrilhaResumos(
     id: string;
     slug: string;
     nome: string;
+    descricao: string | null;
     icone: string;
     ilustracao: string | null;
     ordem: number;
+    ativo?: boolean;
   }[];
 
   if (trilhas.length === 0) return [];
@@ -80,16 +98,20 @@ export async function fetchTrilhaResumos(
 
   return trilhas.map((t) => {
     const p = progMap.get(t.id);
+    const slug = normalizeTrilhaSlug(t.slug);
+    const isAvancada = slug === INFORMATICA_AVANCADA_SLUG;
     return {
       id: t.id,
-      slug: t.slug,
+      slug,
       nome: t.nome,
+      descricao: t.descricao,
       icone: t.icone,
       ilustracao: t.ilustracao,
       ordem: t.ordem,
       percentual: Number(p?.percentual ?? 0),
       total_licoes: Number(p?.total_licoes ?? 0),
       licoes_concluidas: Number(p?.licoes_concluidas ?? 0),
+      locked: isAvancada && !fase1Ok,
     };
   });
 }
@@ -122,7 +144,6 @@ export async function fetchLearnPathData(
     ? await supabase
         .from("trilhas")
         .select("*")
-        .eq("ativo", true)
         .eq("id", trilhaId)
         .single()
     : await supabase
@@ -134,6 +155,18 @@ export async function fetchLearnPathData(
         .single();
 
   const { data: trilha, error: trilhaError } = trilhaResult;
+
+  if (
+    trilha &&
+    normalizeTrilhaSlug(trilha.slug) === INFORMATICA_AVANCADA_SLUG
+  ) {
+    const fase1Ok = await fetchFase1Concluida(supabase, userId);
+    if (fase1Ok) {
+      await supabase.rpc("garantir_progresso_avancada", {
+        p_profile_id: userId,
+      });
+    }
+  }
 
   if (trilhaError || !trilha) {
     if (trilhaError) {

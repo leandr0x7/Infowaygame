@@ -46,6 +46,8 @@ export function DesktopIcon({
     longPressTriggered.current = false;
     if (!onLongPress) return;
 
+    e.currentTarget.setPointerCapture(e.pointerId);
+
     const rect = iconRef.current?.getBoundingClientRect();
     const parent = constraintsRef.current?.getBoundingClientRect();
     if (!rect || !parent) return;
@@ -59,8 +61,11 @@ export function DesktopIcon({
     }, LONG_PRESS_MS);
   }
 
-  function handlePointerUp() {
+  function handlePointerUp(e: React.PointerEvent) {
     clearTimer();
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
     if (!longPressTriggered.current && onTap) {
       onTap();
     }
@@ -76,8 +81,7 @@ export function DesktopIcon({
       initial={{ x: defaultX, y: defaultY }}
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
-      onPointerLeave={clearTimer}
-      onPointerCancel={clearTimer}
+      onPointerCancel={handlePointerUp}
       {...squashStretch}
       className={`absolute z-10 flex w-[72px] flex-col items-center gap-1 touch-none select-none ${
         dimmed ? "opacity-50" : ""
