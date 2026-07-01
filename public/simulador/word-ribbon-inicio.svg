@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#f3f3f3"/>
+  <rect width="800" height="120" fill="#2b579a"/>
+  <text x="20" y="28" fill="white" font-size="14" font-weight="600">Documento1  Editor de Textos</text>
+  <rect x="12" y="40" width="60" height="28" rx="4" fill="#fff" fill-opacity="0.2"/>
+  <text x="24" y="58" fill="white" font-size="11">Arquivo</text>
+  <rect x="80" y="40" width="52" height="28" rx="4" fill="#fff"/>
+  <text x="88" y="58" fill="#2b579a" font-size="11" font-weight="600">Início</text>
+  <rect x="140" y="40" width="52" height="28" rx="4" fill="#fff" fill-opacity="0.15"/>
+  <text x="148" y="58" fill="white" font-size="11">Inserir</text>
+  <rect x="12" y="78" width="776" height="36" fill="#fff"/>
+  <text x="24" y="100" fill="#333" font-size="10">N</text><text x="48" y="100" fill="#333" font-size="10">B</text><text x="72" y="100" fill="#333" font-size="10">I</text>
+  <rect y="120" width="800" height="380" fill="#fff"/>
+  <text x="80" y="180" fill="#222" font-size="14">Relatório de estágio  não salvo</text>
+  <circle cx="760" cy="24" r="6" fill="#e81123"/>
+</svg>

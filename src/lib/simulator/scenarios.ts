@@ -44,10 +44,40 @@ export const SCENARIO_OPEN_EXCEL: PracticeConfig = {
   },
 };
 
+/** Abrir Word pelo Menu Iniciar — trilha Word */
+export const SCENARIO_OPEN_WORD: PracticeConfig = {
+  scenarioId: "open_word",
+  mission: "Abra o Microsoft Word pelo Menu Iniciar",
+  hint: "Abra o Menu Iniciar e toque no ícone do Word",
+  initialState: {
+    startMenuOpen: false,
+    wordOpened: false,
+  },
+  victory: {
+    all: [{ field: "wordOpened", equals: true }],
+  },
+};
+
+/** Abrir PowerPoint pelo Menu Iniciar — trilha PowerPoint */
+export const SCENARIO_OPEN_POWERPOINT: PracticeConfig = {
+  scenarioId: "open_powerpoint",
+  mission: "Abra o Microsoft PowerPoint pelo Menu Iniciar",
+  hint: "Abra o Menu Iniciar e toque no ícone do PowerPoint",
+  initialState: {
+    startMenuOpen: false,
+    powerpointOpened: false,
+  },
+  victory: {
+    all: [{ field: "powerpointOpened", equals: true }],
+  },
+};
+
 export const PRACTICE_SCENARIOS: Record<string, PracticeConfig> = {
   open_start_menu: SCENARIO_OPEN_START_MENU,
   create_folder: SCENARIO_CREATE_FOLDER,
   open_excel: SCENARIO_OPEN_EXCEL,
+  open_word: SCENARIO_OPEN_WORD,
+  open_powerpoint: SCENARIO_OPEN_POWERPOINT,
 };
 
 export function getScenario(id: string): PracticeConfig {

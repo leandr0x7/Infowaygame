@@ -56,6 +56,22 @@ export function simulatorReducer(
         contextMenu: null,
       };
 
+    case "OPEN_WORD":
+      return {
+        ...state,
+        wordOpened: true,
+        startMenuOpen: false,
+        contextMenu: null,
+      };
+
+    case "OPEN_POWERPOINT":
+      return {
+        ...state,
+        powerpointOpened: true,
+        startMenuOpen: false,
+        contextMenu: null,
+      };
+
     case "OPEN_CONTEXT_MENU":
       return {
         ...state,

@@ -179,7 +179,7 @@ export function useQuizSession(
 
   function handleContinue() {
     clearLearnCache();
-    router.push("/aprender");
+    router.push("/aprender/trilhas");
   }
 
   return {

@@ -122,6 +122,20 @@ export function WindowsSimulator({ config, onSuccess }: WindowsSimulatorProps) {
     }
   }
 
+  function handleOpenWord() {
+    dispatch({ type: "OPEN_WORD" });
+    if (!config.victory.all.some((r) => r.field === "wordOpened")) {
+      triggerShake("Word aberto, mas a missão pede outra ação.");
+    }
+  }
+
+  function handleOpenPowerPoint() {
+    dispatch({ type: "OPEN_POWERPOINT" });
+    if (!config.victory.all.some((r) => r.field === "powerpointOpened")) {
+      triggerShake("PowerPoint aberto, mas a missão pede outra ação.");
+    }
+  }
+
   function handleToggleStart() {
     dispatch({ type: "TOGGLE_START_MENU" });
   }
@@ -133,7 +147,10 @@ export function WindowsSimulator({ config, onSuccess }: WindowsSimulatorProps) {
         animate={shaking ? "shake" : undefined}
         className={`relative aspect-[9/16] w-full overflow-hidden rounded-2xl border border-white/10 shadow-2xl ${WALLPAPER[state.wallpaper] ?? WALLPAPER.default}`}
       >
-        <MissionToast mission={config.mission} hint={config.hint} />
+        <MissionToast
+          mission={config.mission}
+          hint={config.noVisualHints ? undefined : config.hint}
+        />
 
         {errorHint && (
           <motion.p
@@ -228,6 +245,34 @@ export function WindowsSimulator({ config, onSuccess }: WindowsSimulatorProps) {
             </motion.div>
           )}
 
+          {state.wordOpened && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={feedbackSpring}
+              className="absolute left-1/2 top-1/3 z-20 w-[75%] -translate-x-1/2 rounded-lg border border-white/20 bg-[#2B579A] p-3 shadow-xl"
+            >
+              <p className="text-xs font-bold text-white">Microsoft Word</p>
+              <p className="mt-1 text-[10px] text-white/70">
+                Documento em branco — Pronto para digitar!
+              </p>
+            </motion.div>
+          )}
+
+          {state.powerpointOpened && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={feedbackSpring}
+              className="absolute left-1/2 top-1/3 z-20 w-[75%] -translate-x-1/2 rounded-lg border border-white/20 bg-[#B7472A] p-3 shadow-xl"
+            >
+              <p className="text-xs font-bold text-white">Microsoft PowerPoint</p>
+              <p className="mt-1 text-[10px] text-white/70">
+                Apresentação em branco — Pronto para criar slides!
+              </p>
+            </motion.div>
+          )}
+
           {state.contextMenu && (
             <ContextMenu
               x={state.contextMenu.x}
@@ -242,6 +287,8 @@ export function WindowsSimulator({ config, onSuccess }: WindowsSimulatorProps) {
         <StartMenu
           open={state.startMenuOpen}
           onOpenExcel={handleOpenExcel}
+          onOpenWord={handleOpenWord}
+          onOpenPowerPoint={handleOpenPowerPoint}
           onClose={() => dispatch({ type: "CLOSE_START_MENU" })}
         />
 

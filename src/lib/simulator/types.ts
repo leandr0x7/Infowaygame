@@ -1,9 +1,13 @@
+import type { PracticeMeta } from "./practice-meta";
+
 /** Estado mutável do desktop simulado */
 export interface SimulatorState {
   startMenuOpen: boolean;
   recycleBinEmpty: boolean;
   folderCreated: boolean;
   excelOpened: boolean;
+  wordOpened: boolean;
+  powerpointOpened: boolean;
   wallpaper: "default" | "blue" | "dark";
   contextMenu: ContextMenuState | null;
 }
@@ -24,7 +28,7 @@ export interface VictoryRule {
   notEquals?: boolean | string;
 }
 
-export interface PracticeConfig {
+export interface PracticeConfig extends PracticeMeta {
   scenarioId: string;
   mission: string;
   hint?: string;
@@ -41,6 +45,8 @@ export type SimulatorAction =
   | { type: "EMPTY_RECYCLE_BIN" }
   | { type: "CREATE_FOLDER" }
   | { type: "OPEN_EXCEL" }
+  | { type: "OPEN_WORD" }
+  | { type: "OPEN_POWERPOINT" }
   | { type: "OPEN_CONTEXT_MENU"; x: number; y: number; target: ContextTarget }
   | { type: "CLOSE_CONTEXT_MENU" }
   | { type: "SET_WALLPAPER"; wallpaper: SimulatorState["wallpaper"] };
@@ -50,6 +56,8 @@ export const DEFAULT_SIMULATOR_STATE: SimulatorState = {
   recycleBinEmpty: false,
   folderCreated: false,
   excelOpened: false,
+  wordOpened: false,
+  powerpointOpened: false,
   wallpaper: "default",
   contextMenu: null,
 };

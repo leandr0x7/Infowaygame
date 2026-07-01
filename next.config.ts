@@ -36,7 +36,7 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "static.wikia.nocookie.net",
-        pathname: "/nanatsu-no-taizai/**",
+        pathname: "/marvelcinematicuniverse/**",
       },
     ],
   },

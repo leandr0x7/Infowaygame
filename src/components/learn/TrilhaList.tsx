@@ -6,7 +6,6 @@ import { staggerContainer, bounceIn, scaleTap } from "@/lib/motion/presets";
 import {
   FASE1_TRILHA_SLUGS,
   INFORMATICA_AVANCADA_SLUG,
-  APRENDENDO_PC_SLUG,
 } from "@/lib/quiz/fase1-slugs";
 import type { TrilhaResumo } from "@/lib/data/learn-core";
 
@@ -20,20 +19,14 @@ function isAvancada(t: TrilhaResumo) {
 }
 
 export function TrilhaList({ trilhas, onSelect }: TrilhaListProps) {
-  const aprendendoPc = trilhas.find(
-    (t) => t.slug === APRENDENDO_PC_SLUG && !t.locked
-  );
-  const essenciais = trilhas.filter(
-    (t) =>
-      !t.locked && !isAvancada(t) && t.slug !== APRENDENDO_PC_SLUG
-  );
+  const essenciais = trilhas.filter((t) => !t.locked && !isAvancada(t));
   const avancadaUnlocked = trilhas.find((t) => !t.locked && isAvancada(t));
   const avancadaLocked = trilhas.find((t) => t.locked && isAvancada(t));
 
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-xl font-bold">Aprender</h1>
+        <h1 className="text-xl font-bold">Trilhas essenciais</h1>
         <p className="text-sm text-muted mt-1">
           Escolha uma trilha para ver o caminho de lições
         </p>
@@ -45,49 +38,6 @@ export function TrilhaList({ trilhas, onSelect }: TrilhaListProps) {
         animate="visible"
         className="flex flex-col gap-3"
       >
-        {aprendendoPc && (
-          <motion.div key={aprendendoPc.id} variants={bounceIn}>
-            <motion.button
-              type="button"
-              {...scaleTap}
-              onClick={() => onSelect(aprendendoPc.slug)}
-              className="relative flex w-full items-center gap-4 overflow-hidden rounded-2xl border-2 border-sky-500/60 bg-gradient-to-br from-sky-950/40 via-surface-elevated to-indigo-950/30 p-4 text-left transition-colors hover:border-sky-400/80"
-            >
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-sky-500/15 text-3xl leading-none">
-                🖥️
-              </span>
-              <div className="flex-1 min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <p className="font-bold leading-tight text-sky-100">
-                    {aprendendoPc.nome}
-                  </p>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-sky-500/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-sky-300 ring-1 ring-sky-400/30">
-                    ⌨️ Simulação
-                  </span>
-                </div>
-                {aprendendoPc.descricao && (
-                  <p className="mt-1.5 text-xs leading-relaxed text-sky-200/70 line-clamp-2">
-                    {aprendendoPc.descricao}
-                  </p>
-                )}
-                <div className="mt-2 h-2 overflow-hidden rounded-full bg-sky-950/50">
-                  <motion.div
-                    className="h-full rounded-full bg-gradient-to-r from-sky-500 to-indigo-400"
-                    initial={{ width: 0 }}
-                    animate={{ width: `${aprendendoPc.percentual}%` }}
-                    transition={{ duration: 0.6 }}
-                  />
-                </div>
-                <p className="mt-1.5 text-xs text-sky-300/60">
-                  {aprendendoPc.licoes_concluidas}/{aprendendoPc.total_licoes}{" "}
-                  lições · {aprendendoPc.percentual}%
-                </p>
-              </div>
-              <ChevronRight size={20} className="text-sky-400 shrink-0" />
-            </motion.button>
-          </motion.div>
-        )}
-
         {essenciais.map((t) => {
           const done = t.percentual >= 100;
           return (

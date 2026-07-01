@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/client";
 import { AVATAR_PRESETS } from "@/lib/data/avatar-presets";
 import { isRemoteAvatarUrl } from "@/lib/avatars";
 import { NARUTO_AVATARS } from "naruto-avatars";
-import { TAIZAI_AVATARS } from "taizai-avatars";
+import { AVENGERS_AVATARS } from "avengers-avatars";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 
@@ -16,7 +16,7 @@ interface AvatarPickerProps {
   onSaved: (url: string) => void;
 }
 
-type AvatarTab = "naruto" | "taizai" | "classic";
+type AvatarTab = "naruto" | "avengers" | "classic";
 
 export function AvatarPicker({ currentUrl, onSaved }: AvatarPickerProps) {
   const supabase = createClient();
@@ -94,14 +94,14 @@ export function AvatarPicker({ currentUrl, onSaved }: AvatarPickerProps) {
         </button>
         <button
           type="button"
-          onClick={() => setTab("taizai")}
+          onClick={() => setTab("avengers")}
           className={`flex-1 rounded-lg py-2 text-xs font-semibold transition-colors ${
-            tab === "taizai"
-              ? "bg-red-500/20 text-red-300 border border-red-500/40"
+            tab === "avengers"
+              ? "bg-blue-500/20 text-blue-300 border border-blue-500/40"
               : "text-muted hover:text-foreground"
           }`}
         >
-          ⚔️ 7 Pecados
+          🛡️ Vingadores
         </button>
         <button
           type="button"
@@ -153,9 +153,9 @@ export function AvatarPicker({ currentUrl, onSaved }: AvatarPickerProps) {
             );
           })}
         </div>
-      ) : tab === "taizai" ? (
+      ) : tab === "avengers" ? (
         <div className="grid grid-cols-4 gap-2 max-h-72 overflow-y-auto pr-1">
-          {TAIZAI_AVATARS.map((char) => {
+          {AVENGERS_AVATARS.map((char) => {
             const active = selected === char.url;
             return (
               <button
@@ -165,8 +165,8 @@ export function AvatarPicker({ currentUrl, onSaved }: AvatarPickerProps) {
                 onClick={() => setSelected(char.url)}
                 className={`relative flex flex-col items-center gap-1 rounded-xl border-2 p-1.5 transition-all ${
                   active
-                    ? "border-red-400 ring-2 ring-red-400/40 bg-red-500/10"
-                    : "border-surface-border hover:border-red-400/50"
+                    ? "border-blue-400 ring-2 ring-blue-400/40 bg-blue-500/10"
+                    : "border-surface-border hover:border-blue-400/50"
                 }`}
               >
                 <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-surface-elevated">
@@ -178,7 +178,7 @@ export function AvatarPicker({ currentUrl, onSaved }: AvatarPickerProps) {
                     unoptimized
                   />
                   {active && (
-                    <span className="absolute inset-0 flex items-center justify-center bg-red-500/30">
+                    <span className="absolute inset-0 flex items-center justify-center bg-blue-500/30">
                       <Check size={18} className="text-white" />
                     </span>
                   )}

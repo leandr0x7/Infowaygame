@@ -4,6 +4,38 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-07-01] — Pacote de avatares Vingadores substitui 7 Pecados
+
+- **O que foi alterado:** Removido pacote `taizai-avatars` (Nanatsu no Taizai / 7 Pecados); criado `packages/avengers-avatars` com 16 heróis MCU; `AvatarPicker.tsx` aba renomeada para "Vingadores"; `package.json` e `next.config.ts` atualizados para o novo pacote e domínio Fandom MCU.
+- **Por que foi alterado:** Substituir o tema dos 7 Pecados Capitais por avatares dos Vingadores, mantendo o mesmo padrão de pacotes locais com imagens via Fandom CDN.
+- **Impacto no Sistema:** Rodar `npm install` após pull. Sem migration de banco — `profiles.avatar_url` continua armazenando URLs; usuários com avatar Taizai antigo mantêm a URL salva, mas o personagem deixa de aparecer no seletor.
+
+---
+
+## [2026-06-30] — Práticas avançadas no Modo Computador Online
+
+- **O que foi alterado:** Modo `practiceKind: typing` com `expectedText`; flag `noVisualHints` (sem highlight/pulse/hint); teclado com números e símbolos; `PracticeContextPanel` com enunciado e `contextImage`; mockups SVG em `public/simulador/`; migration `20260707_modo_computador_avancado.sql` reescreve ~29 questões.
+- **Por que foi alterado:** Práticas de uma tecla com dicas visuais eram triviais; alunos precisam ler contexto (Excel/Word/Explorer) e digitar fórmulas/atalhos sem ajuda de cores.
+- **Impacto no Sistema:** Aplicar migration `20260707_modo_computador_avancado.sql`. Testar Excel com fórmula `=SOMA(A1:A10)`.
+
+---
+
+## [2026-06-30] — Conteúdo Modo Computador para 6 assuntos restantes
+
+- **O que foi alterado:** Migration `20260706_seed_modo_computador_conteudo.sql` — 16 sessões, 21 questões `pratica_windows` e vínculos `modo_computador_questoes` para IPD, Segurança, Word, Excel, PowerPoint e Workspace; lições/quizzes placeholder (prefixos f3/f4); cenários `open_word` e `open_powerpoint` em `scenarios.ts`, `types.ts`, `windows-engine.ts`, `StartMenu.tsx` e `WindowsSimulator.tsx`.
+- **Por que foi alterado:** Assuntos do Modo Computador Online exibiam "Em breve" por não terem sessões — alunos precisam praticar simulador Windows/teclado alinhado a cada trilha da Fase 1.
+- **Impacto no Sistema:** Aplicar migration `20260706_seed_modo_computador_conteudo.sql` no Supabase. Acesse **Aprender → Computador Online** e teste cada assunto. Deploy do frontend necessário para cenários Word/PowerPoint.
+
+---
+
+## [2026-06-18] — Modo Computador Online (separado das trilhas)
+
+- **O que foi alterado:** Hub em `/aprender` com `AprenderModeSelector` (Trilhas | Computador Online); rotas `/aprender/trilhas`, `/aprender/computador`, `/aprender/computador/[assuntoSlug]`, `/aprender/computador/sessao/[sessaoId]`; componentes `ComputadorAssuntosGrid`, `ComputadorSessoesList`, `KeyboardSimulator`/`WindowsSimulator` reutilizados; migration `20260705_modo_computador.sql` — tabelas do modo, RPCs `modo_computador_home`, `modo_computador_assunto`, `finalizar_sessao_computador`; trilha `aprendendo-pc` desativada; conteúdo de prática migrado para assunto `windows`.
+- **Por que foi alterado:** O simulador Windows/teclado deve ser um **modo de aprendizado** com assuntos de todas as trilhas, não uma trilha isolada — prática livre no celular simulando o computador.
+- **Impacto no Sistema:** Aplicar migration `20260705_modo_computador.sql` no Supabase. Acesse **Aprender → Computador Online**. URLs antigas `/aprender?trilha=...` redirecionam para `/aprender/trilhas?trilha=...`.
+
+---
+
 ## [2026-06-30] — Correção de toque no simulador Windows (criar pasta)
 
 - **O que foi alterado:** `WindowsSimulator.tsx` — coordenadas relativas corretas no long-press da área de trabalho e `setPointerCapture` para não cancelar o gesto no mobile; `DesktopIcon.tsx` — mesma melhoria de captura de ponteiro; `MissionToast.tsx` — `pointer-events-none` para não bloquear toques; `ContextMenu.tsx` — `onPointerDown` nos itens e backdrop para resposta imediata no touch.

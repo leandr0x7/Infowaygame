@@ -1,142 +1,71 @@
 "use client";
 
-import { Suspense, useCallback, useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { useLearnHome } from "@/hooks/useLearnHome";
-import { TrilhaList } from "@/components/learn/TrilhaList";
-import { TrilhaPathView } from "@/components/learn/TrilhaPathView";
+import { AprenderModeSelector } from "@/components/learn/AprenderModeSelector";
 import { AprenderStreakCard } from "@/components/learn/AprenderStreakCard";
-import { LearnSkeleton, LearnPathSkeleton } from "@/components/learn/LearnSkeleton";
-import { Card } from "@/components/ui/Card";
+import { LearnSkeleton } from "@/components/learn/LearnSkeleton";
 import { diasStreakAtivos, estudouHoje } from "@/lib/gamification/streak";
 import type { Streak } from "@/types/database";
 
-function AprenderContent() {
+function AprenderHubContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const slugFromUrl = searchParams.get("trilha") ?? undefined;
-
-  const [activeSlug, setActiveSlug] = useState<string | undefined>(slugFromUrl);
+  const trilhaLegacy = searchParams.get("trilha");
   const [streak, setStreak] = useState<Streak | null>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    setActiveSlug(slugFromUrl);
-  }, [slugFromUrl]);
+    if (trilhaLegacy) {
+      router.replace(
+        `/aprender/trilhas?trilha=${encodeURIComponent(trilhaLegacy)}`
+      );
+    }
+  }, [trilhaLegacy, router]);
 
   useEffect(() => {
     const supabase = createClient();
     supabase.auth.getUser().then(({ data: { user } }) => {
-      if (!user) return;
+      if (!user) {
+        setLoading(false);
+        return;
+      }
       supabase
         .from("streaks")
         .select("*")
         .eq("profile_id", user.id)
         .maybeSingle()
-        .then(({ data }) => setStreak(data as Streak | null));
+        .then(({ data }) => {
+          setStreak(data as Streak | null);
+          setLoading(false);
+        });
     });
   }, []);
 
-  const { home, loading, pathLoading, error } = useLearnHome(activeSlug);
-
-  const selectTrilha = useCallback(
-    (slug: string) => {
-      setActiveSlug(slug);
-      router.push(`/aprender?trilha=${encodeURIComponent(slug)}`);
-    },
-    [router]
-  );
-
-  const exitTrilha = useCallback(() => {
-    setActiveSlug(undefined);
-    router.push("/aprender");
-  }, [router]);
+  if (trilhaLegacy) {
+    return <LearnSkeleton />;
+  }
 
   if (loading) {
     return <LearnSkeleton />;
   }
 
-  if (error && !home) {
-    return (
-      <Card className="space-y-4 text-center py-8">
-        <p className="text-muted">{error}</p>
-        <a
-          href="/auth/signout"
-          className="inline-flex rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-white"
-        >
-          Fazer login
-        </a>
-      </Card>
-    );
-  }
-
-  if (!home) {
-    return (
-      <Card className="text-center py-8">
-        <p className="text-muted">Nenhuma trilha disponível ainda.</p>
-      </Card>
-    );
-  }
-
-  const { trilhas, ativa } = home;
-
-  if (!activeSlug) {
-    return (
-      <div className="space-y-4">
-        <AprenderStreakCard
-          diasConsecutivos={diasStreakAtivos(streak)}
-          estudouHoje={estudouHoje(streak?.ultimo_dia_ativo)}
-        />
-        <TrilhaList trilhas={trilhas} onSelect={selectTrilha} />
-      </div>
-    );
-  }
-
-  if (pathLoading) {
-    return (
-      <div className="space-y-4">
-        <AprenderStreakCard
-          diasConsecutivos={diasStreakAtivos(streak)}
-          estudouHoje={estudouHoje(streak?.ultimo_dia_ativo)}
-        />
-        <button
-          type="button"
-          onClick={exitTrilha}
-          className="text-sm text-muted hover:text-foreground"
-        >
-          ← Trilhas
-        </button>
-        <LearnPathSkeleton />
-      </div>
-    );
-  }
-
-  if (error || !ativa || ativa.trilha.slug !== activeSlug) {
-    return (
-      <div className="space-y-4">
-        <button
-          type="button"
-          onClick={exitTrilha}
-          className="text-sm text-muted hover:text-foreground"
-        >
-          ← Trilhas
-        </button>
-        <Card className="text-center py-8">
-          <p className="text-muted">
-            {error ?? "Não foi possível carregar esta trilha."}
-          </p>
-        </Card>
-      </div>
-    );
-  }
-
   return (
     <div className="space-y-4">
+      <div>
+        <h1 className="text-xl font-bold">Aprender</h1>
+        <p className="text-sm text-muted mt-1">
+          Trilhas sequenciais ou prática no simulador de computador
+        </p>
+      </div>
+
       <AprenderStreakCard
         diasConsecutivos={diasStreakAtivos(streak)}
         estudouHoje={estudouHoje(streak?.ultimo_dia_ativo)}
       />
-      <TrilhaPathView data={ativa} onExit={exitTrilha} />
+
+      <AprenderModeSelector />
     </div>
   );
 }
@@ -144,7 +73,7 @@ function AprenderContent() {
 export default function AprenderPage() {
   return (
     <Suspense fallback={<LearnSkeleton />}>
-      <AprenderContent />
+      <AprenderHubContent />
     </Suspense>
   );
 }

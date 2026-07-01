@@ -1,22 +1,43 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { Globe, Settings, Table } from "lucide-react";
+import { FileText, Globe, Presentation, Settings, Table } from "lucide-react";
 import { squashStretch } from "@/lib/motion/presets";
 
 interface StartMenuProps {
   open: boolean;
   onOpenExcel: () => void;
+  onOpenWord: () => void;
+  onOpenPowerPoint: () => void;
   onClose: () => void;
 }
 
 const APPS = [
   { id: "edge", label: "Edge", icon: Globe, action: null },
+  { id: "word", label: "Word", icon: FileText, action: "word" as const },
   { id: "excel", label: "Excel", icon: Table, action: "excel" as const },
+  {
+    id: "powerpoint",
+    label: "PowerPoint",
+    icon: Presentation,
+    action: "powerpoint" as const,
+  },
   { id: "settings", label: "Configurações", icon: Settings, action: null },
 ];
 
-export function StartMenu({ open, onOpenExcel, onClose }: StartMenuProps) {
+export function StartMenu({
+  open,
+  onOpenExcel,
+  onOpenWord,
+  onOpenPowerPoint,
+  onClose,
+}: StartMenuProps) {
+  function handleAppClick(action: (typeof APPS)[number]["action"]) {
+    if (action === "excel") onOpenExcel();
+    if (action === "word") onOpenWord();
+    if (action === "powerpoint") onOpenPowerPoint();
+  }
+
   return (
     <AnimatePresence>
       {open && (
@@ -45,9 +66,7 @@ export function StartMenu({ open, onOpenExcel, onClose }: StartMenuProps) {
                     key={app.id}
                     type="button"
                     {...squashStretch}
-                    onClick={() => {
-                      if (app.action === "excel") onOpenExcel();
-                    }}
+                    onClick={() => handleAppClick(app.action)}
                     className="flex flex-col items-center gap-1.5 rounded-xl p-2 transition-colors hover:bg-white/10"
                   >
                     <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/15 border border-white/10">

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { createClient } from "@/lib/supabase/client";
 import { useQuizSession } from "@/hooks/useQuizSession";
+import { PracticeContextPanel } from "@/components/quiz/PracticeContextPanel";
 import { QuizQuestionRenderer } from "@/components/quiz/QuizQuestionRenderer";
 import { FeedbackCard } from "@/components/quiz/FeedbackCard";
 import { WindowsSimulator } from "@/components/quiz/windows/WindowsSimulator";
@@ -201,6 +202,10 @@ export default function QuizPage() {
           />
         </div>
       </div>
+
+      {isPractice && practiceConfig && questao && (
+        <PracticeContextPanel enunciado={questao.enunciado} meta={practiceConfig} />
+      )}
 
       {isPractice && practiceConfig ? (
         <div className="-mx-2 min-h-[70vh]">

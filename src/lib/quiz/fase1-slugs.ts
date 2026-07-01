@@ -13,7 +13,18 @@ export type Fase1TrilhaSlug = (typeof FASE1_TRILHA_SLUGS)[number];
 
 export const INFORMATICA_AVANCADA_SLUG = "informatica_avancada" as const;
 
-/** Trilha paralela de simulação Windows — fora da Fase 1 e da Arena global */
+/** Metadados UI dos assuntos do Modo Computador Online */
+export const MODO_COMPUTADOR_ASSUNTOS = [
+  { slug: "ipd", trilha_slug: "ipd", nome: "Introdução à Informática", icone: "💻" },
+  { slug: "windows", trilha_slug: "windows", nome: "Windows e Teclado", icone: "🖥️" },
+  { slug: "seguranca_informacao", trilha_slug: "seguranca_informacao", nome: "Segurança da Informação", icone: "🔒" },
+  { slug: "word", trilha_slug: "word", nome: "Microsoft Word", icone: "📝" },
+  { slug: "excel", trilha_slug: "excel", nome: "Microsoft Excel", icone: "📊" },
+  { slug: "powerpoint", trilha_slug: "powerpoint", nome: "Microsoft PowerPoint", icone: "📽️" },
+  { slug: "workspace", trilha_slug: "workspace", nome: "Google Workspace", icone: "☁️" },
+] as const;
+
+/** @deprecated Trilha legada desativada — use Modo Computador Online */
 export const APRENDENDO_PC_SLUG = "aprendendo-pc" as const;
 
 /** Mapeamento legado → canônico (pós-migração de slugs) */

@@ -19,7 +19,7 @@
     "nodemailer": "^9.0.1",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
-    "taizai-avatars": "file:packages/taizai-avatars",
+    "avengers-avatars": "file:packages/avengers-avatars",
     "zod": "^4.4.3"
   },
   "devDependencies": {

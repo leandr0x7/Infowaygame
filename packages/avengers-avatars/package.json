@@ -1,8 +1,8 @@
 {
-  "name": "taizai-avatars",
+  "name": "avengers-avatars",
   "version": "1.0.0",
   "private": true,
-  "description": "Avatares de Nanatsu no Taizai (7 Pecados) para Infoway Pro",
+  "description": "Avatares dos Vingadores (MCU) para Infoway Pro",
   "main": "./index.ts",
   "types": "./index.ts",
   "exports": {

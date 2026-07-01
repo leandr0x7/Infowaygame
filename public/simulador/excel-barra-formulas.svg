@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#1e6b38"/>
+  <rect y="0" width="800" height="36" fill="#217346"/>
+  <text x="16" y="24" fill="white" font-family="Segoe UI,sans-serif" font-size="14" font-weight="600">Planilha  Vendas</text>
+  <rect y="36" width="800" height="28" fill="#f3f3f3"/>
+  <text x="12" y="54" fill="#333" font-family="Consolas,monospace" font-size="13">B3</text>
+  <rect x="48" y="40" width="720" height="20" fill="white" stroke="#ccc"/>
+  <rect y="64" width="48" height="436" fill="#f0f0f0"/>
+  <text x="18" y="90" fill="#666" font-size="11">1</text>
+  <text x="18" y="118" fill="#666" font-size="11">2</text>
+  <text x="18" y="146" fill="#666" font-size="11">3</text>
+  <rect x="48" y="64" width="752" height="24" fill="#e8e8e8"/>
+  <text x="68" y="80" fill="#444" font-size="11">A</text>
+  <text x="148" y="80" fill="#444" font-size="11">B</text>
+  <text x="228" y="80" fill="#444" font-size="11">C</text>
+  <rect x="128" y="112" width="72" height="24" fill="#b4d7ff" stroke="#0066cc" stroke-width="2"/>
+  <text x="152" y="128" fill="#111" font-size="12">1250</text>
+  <text x="56" y="128" fill="#333" font-size="11">Produto A</text>
+</svg>

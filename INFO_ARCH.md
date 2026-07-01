@@ -31,10 +31,19 @@ Os alunos podem escolher por qual assunto querem navegar dentro destas 7 trilhas
 
 | Modo | Regra de conteúdo | Regra de filtro |
 | :--- | :--- | :--- |
-| **Aprender** | Sequencial por lição | Fixo por lição. Ordem: Básico → Avançado |
+| **Aprender — Trilhas** | Sequencial por lição | Fixo por lição. Ordem: Básico → Avançado |
+| **Aprender — Computador Online** | Prática hands-on por assunto | 7 assuntos (espelham Fase 1), todos abertos. Somente `pratica_windows` (desktop + teclado). Progresso independente em `progresso_modo_computador`. |
 | **Competição** | Global aleatório | Puxa **apenas** as 7 trilhas essenciais (Fase 1). Nível misto. |
 | **Treino** | Global aleatório | Filtra pelo nível de dificuldade escolhido pelo aluno. |
 | **Duelo** | Por assunto escolhido | Puxa 8 questões aleatórias da trilha selecionada. |
+
+### Modo Computador Online (estrutura de dados)
+
+- **Tabelas:** `modo_computador_assuntos`, `modo_computador_sessoes`, `modo_computador_questoes`, `progresso_modo_computador`
+- **Rotas:** `/aprender/computador` → assuntos → sessões → `/aprender/computador/sessao/[id]`
+- **Regra:** Questões `pratica_windows` **nunca** entram na Arena. A trilha legada `aprendendo-pc` está **desativada** (`ativo = false`).
+- **XP:** Concedido na primeira conclusão de cada sessão via RPC `finalizar_sessao_computador` (fonte `modo_computador`).
+- **Prática avançada:** `configuracao_pratica` aceita `noVisualHints`, `contextImage`, `practiceKind: "typing"` com `expectedText`, e atalhos sem `highlightKeys`. Imagens em `public/simulador/`.
 
 ---
 
