@@ -322,11 +322,13 @@ export function QuestionForm({
 interface TurmaManagerProps {
   turmas: { id: string; nome: string; ano_letivo: string }[];
   codes: { id: string; turma_id: string; code: string; uses_count: number; max_uses: number }[];
+  alunosPorTurma: Record<string, { id: string; display_name: string; username: string }[]>;
 }
 
-export function TurmaManager({ turmas, codes }: TurmaManagerProps) {
+export function TurmaManager({ turmas, codes, alunosPorTurma }: TurmaManagerProps) {
   const [nome, setNome] = useState("");
   const [message, setMessage] = useState("");
+  const [deletingId, setDeletingId] = useState<string | null>(null);
   const supabase = createClient();
 
   async function createTurma(e: React.FormEvent) {
@@ -346,6 +348,20 @@ export function TurmaManager({ turmas, codes }: TurmaManagerProps) {
       setMessage(`Turma criada! Código: ${code}`);
       setNome("");
     }
+  }
+
+  async function deleteTurma(turmaId: string, turmaNome: string) {
+    if (!confirm(`Excluir a turma "${turmaNome}"? Os alunos serão desvinculados.`)) return;
+    setDeletingId(turmaId);
+    const { data, error } = await supabase.rpc("excluir_turma", { p_turma_id: turmaId });
+    setDeletingId(null);
+    const payload = data as { success?: boolean; error?: string } | null;
+    if (error || !payload?.success) {
+      setMessage(payload?.error ?? "Não foi possível excluir a turma.");
+      return;
+    }
+    setMessage(`Turma "${turmaNome}" excluída.`);
+    window.location.reload();
   }
 
   return (
@@ -368,6 +384,7 @@ export function TurmaManager({ turmas, codes }: TurmaManagerProps) {
         <div className="space-y-3">
           {turmas.map((t) => {
             const turmaCodes = codes.filter((c) => c.turma_id === t.id);
+            const alunos = alunosPorTurma[t.id] ?? [];
             return (
               <div
                 key={t.id}
@@ -375,12 +392,37 @@ export function TurmaManager({ turmas, codes }: TurmaManagerProps) {
               >
                 <p className="font-semibold">{t.nome}</p>
                 <p className="text-xs text-muted">{t.ano_letivo}</p>
+                <button
+                  type="button"
+                  onClick={() => deleteTurma(t.id, t.nome)}
+                  disabled={deletingId === t.id}
+                  className="mt-2 text-xs text-red-400 hover:text-red-300 disabled:opacity-50"
+                >
+                  {deletingId === t.id ? "Excluindo..." : "Excluir turma"}
+                </button>
                 {turmaCodes.map((c) => (
                   <p key={c.id} className="text-sm mt-1">
                     Código: <span className="text-accent font-mono">{c.code}</span>{" "}
                     ({c.uses_count}/{c.max_uses} usos)
                   </p>
                 ))}
+                <div className="mt-3 border-t border-surface-border pt-3">
+                  <p className="text-xs font-semibold text-muted mb-2">
+                    Alunos ({alunos.length})
+                  </p>
+                  {alunos.length === 0 ? (
+                    <p className="text-xs text-muted">Nenhum aluno matriculado.</p>
+                  ) : (
+                    <ul className="space-y-1 max-h-40 overflow-y-auto">
+                      {alunos.map((a) => (
+                        <li key={a.id} className="text-sm flex justify-between gap-2">
+                          <span>{a.display_name}</span>
+                          <span className="text-muted text-xs">@{a.username}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
               </div>
             );
           })}

@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/Button";
 import { QuizQuestionRenderer } from "@/components/quiz/QuizQuestionRenderer";
 import type { QuizAnswerPayload } from "@/components/quiz/QuizQuestionRenderer";
 import { FeedbackCard } from "@/components/quiz/FeedbackCard";
-import { buildArenaRpcParams } from "@/lib/quiz/arena-answer";
+import { buildArenaRpcParams, buildTimeoutRpcParams } from "@/lib/quiz/arena-answer";
 import { ArenaTimer } from "@/components/arena/ArenaTimer";
 import { ArenaLeagueHeader } from "@/components/arena/ArenaLeagueHeader";
 import { ArenaLeaderboardPreview } from "@/components/arena/ArenaLeaderboardPreview";
@@ -35,6 +35,7 @@ export function ArenaCompeticaoGame() {
   const acertosRef = useRef(0);
   const questaoInicioRef = useRef(0);
   const timerKeyRef = useRef(0);
+  const timeoutAdvanceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [fase, setFase] = useState<FaseArena>("menu");
   const [questoesComp, setQuestoesComp] = useState<QuestaoCompetitiva[]>([]);
@@ -52,6 +53,7 @@ export function ArenaCompeticaoGame() {
   const [feedbackExplicacao, setFeedbackExplicacao] = useState<string | null>(null);
   const [timerRunning, setTimerRunning] = useState(false);
   const [ultimosPontos, setUltimosPontos] = useState(0);
+  const [saindo, setSaindo] = useState(false);
 
   const resetJogo = useCallback(() => {
     acertosRef.current = 0;
@@ -110,17 +112,22 @@ export function ArenaCompeticaoGame() {
     setFase("jogando");
   }
 
-  async function submitCompeticaoAnswer(resposta: {
-    alternativaId?: string;
-    texto?: string;
-    ordemIds?: string[];
-  }) {
+  async function submitCompeticaoAnswer(
+    resposta: {
+      alternativaId?: string;
+      texto?: string;
+      ordemIds?: string[];
+    },
+    isTimeout = false
+  ) {
     if (showResult || !partidaId) return;
     setTimerRunning(false);
 
     const q = questoesComp[index];
     const tempoMs = Date.now() - questaoInicioRef.current;
-    const rpcParams = buildArenaRpcParams(q, resposta, tempoMs);
+    const rpcParams = isTimeout
+      ? buildTimeoutRpcParams(q, tempoMs)
+      : buildArenaRpcParams(q, resposta, tempoMs);
 
     if (resposta.alternativaId) setSelectedId(resposta.alternativaId);
     setLoading(true);
@@ -142,16 +149,28 @@ export function ArenaCompeticaoGame() {
       correta: boolean;
       pontos: number;
       explicacao: string | null;
+      timeout?: boolean;
     };
 
     setFeedbackCorreta(res.correta);
-    setFeedbackExplicacao(res.explicacao);
+    setFeedbackExplicacao(
+      res.timeout
+        ? "Tempo esgotado — 0 pontos nesta questão."
+        : res.explicacao
+    );
     setUltimosPontos(res.pontos);
     if (res.correta) {
       acertosRef.current += 1;
       setPontosRodada((p) => p + res.pontos);
     }
     setShowResult(true);
+
+    if (isTimeout) {
+      if (timeoutAdvanceRef.current) clearTimeout(timeoutAdvanceRef.current);
+      timeoutAdvanceRef.current = setTimeout(() => {
+        void proximaCompeticao();
+      }, 1200);
+    }
   }
 
   async function selecionarCompeticao(altId: string) {
@@ -170,6 +189,10 @@ export function ArenaCompeticaoGame() {
   }
 
   async function proximaCompeticao() {
+    if (timeoutAdvanceRef.current) {
+      clearTimeout(timeoutAdvanceRef.current);
+      timeoutAdvanceRef.current = null;
+    }
     const total = questoesComp.length;
     if (index < total - 1) {
       setIndex((i) => i + 1);
@@ -207,10 +230,36 @@ export function ArenaCompeticaoGame() {
   }
 
   function handleTimerExpire() {
-    if (showResult || fase !== "jogando") return;
-    const q = questoesComp[index];
-    if (!q?.alternativas?.length) return;
-    selecionarCompeticao(q.alternativas[0].id);
+    if (showResult || fase !== "jogando" || loading) return;
+    void submitCompeticaoAnswer({}, true);
+  }
+
+  async function sairDaRodada() {
+    if (!partidaId || saindo) return;
+    setSaindo(true);
+    setErro("");
+
+    const { data, error } = await supabase.rpc("abandonar_arena_competitiva", {
+      p_partida_id: partidaId,
+    });
+    setSaindo(false);
+
+    if (error) {
+      setErro("Não foi possível encerrar a rodada.");
+      return;
+    }
+
+    const res = data as ArenaCompetitiveResultData & { abandonou?: boolean };
+    setFase("fim");
+    setResultadoComp({
+      pontos_rodada: res.pontos_rodada ?? pontosRodada,
+      acertos: res.acertos ?? acertosRef.current,
+      total: res.total ?? questoesComp.length,
+      pontos_temporada: res.pontos_temporada ?? ranking?.pontos_temporada ?? 0,
+      posicao_cohort: res.posicao_cohort ?? ranking?.posicao,
+      contou_ranking: res.contou_ranking,
+    });
+    refreshRanking();
   }
 
   function voltarMenu() {
@@ -252,7 +301,11 @@ export function ArenaCompeticaoGame() {
 
       return (
         <div className="space-y-6">
-          <ArenaBackLink label="Sair da rodada" />
+          <ArenaBackLink
+            label="Sair da rodada"
+            onLeave={sairDaRodada}
+            leaving={saindo}
+          />
           <div className="flex items-center justify-between gap-2">
             <span className="text-sm text-muted">
               {index + 1} / {total}
@@ -351,7 +404,7 @@ export function ArenaCompeticaoGame() {
           <Trophy className="text-yellow-400" size={22} /> Competição
         </h1>
         <p className="text-sm text-muted mt-1">
-          Rodadas cronometradas valendo pontos de Arena (PA).
+          Rodadas cronometradas valendo pontos de ranking na Arena.
         </p>
       </div>
 
@@ -403,7 +456,7 @@ export function ArenaCompeticaoGame() {
         <p className="text-xs text-muted">
           <span className="font-semibold text-foreground">Pontuação:</span> base por
           dificuldade + bônus por segundos restantes. Erro = 0 pts. Só a melhor
-          rodada do dia conta no ranking mensal.
+          rodada do dia conta no ranking acumulativo.
         </p>
       </Card>
 

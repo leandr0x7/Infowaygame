@@ -25,7 +25,7 @@ export function PatentesRankingTable({
       <div className="border-b border-surface-border px-4 py-3">
         <h3 className="font-bold text-sm">Tabela de patentes — Competição</h3>
         <p className="text-xs text-muted mt-0.5">
-          Pontos de Arena (PA) acumulados na temporada mensal
+          Pontos de Arena (PA) acumulados no ranking
         </p>
       </div>
       <div className="overflow-x-auto">

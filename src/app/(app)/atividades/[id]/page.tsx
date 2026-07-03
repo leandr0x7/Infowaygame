@@ -4,7 +4,7 @@ import { use } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
-import { useAtividadeDetail } from "@/hooks/useAtividades";
+import { MIN_QUESTOES_PARA_ENVIO, useAtividadeDetail } from "@/hooks/useAtividades";
 import { AtividadeResultScreen } from "@/components/atividades/AtividadeResultScreen";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -28,7 +28,8 @@ export default function AtividadeDetailPage({ params }: PageProps) {
     submitting,
     error,
     submit,
-    todasPreenchidas,
+    podeEnviar,
+    questoesPreenchidasCount,
   } = useAtividadeDetail(id);
 
   const moduloLabel = atividade
@@ -114,9 +115,12 @@ export default function AtividadeDetailPage({ params }: PageProps) {
         <p className="text-xs text-muted font-medium">{moduloLabel}</p>
         <h1 className="text-xl font-bold mt-1">{atividade.titulo}</h1>
         <p className="text-sm text-muted mt-1">
-          {(atividade.questoes?.length ?? 0) > 1
-            ? `Responda as ${atividade.questoes?.length} questões abaixo.`
-            : "Responda a questão abaixo."}
+          {(() => {
+            const total = atividade.questoes?.length ?? 0;
+            const minimo = Math.min(MIN_QUESTOES_PARA_ENVIO, total);
+            if (total <= 1) return "Responda a questão abaixo.";
+            return `Responda pelo menos ${minimo} de ${total} questões para enviar.`;
+          })()}
         </p>
       </div>
 
@@ -152,13 +156,13 @@ export default function AtividadeDetailPage({ params }: PageProps) {
         fullWidth
         size="lg"
         onClick={submit}
-        disabled={submitting || !todasPreenchidas()}
+        disabled={submitting || !podeEnviar()}
       >
         {submitting
           ? "Enviando..."
           : concluida
             ? "Atualizar respostas"
-            : "Enviar atividade"}
+            : `Enviar atividade (${questoesPreenchidasCount()}/${Math.min(MIN_QUESTOES_PARA_ENVIO, atividade.questoes?.length ?? MIN_QUESTOES_PARA_ENVIO)} mín.)`}
       </Button>
     </div>
   );

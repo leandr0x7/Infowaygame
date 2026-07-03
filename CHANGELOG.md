@@ -4,7 +4,21 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
-## [2026-07-01] — Pacote de avatares Vingadores substitui 7 Pecados
+## [2026-07-02] — Pacote de features: ranking livre, amigos, turmas, streak, e-mail
+
+- **O que foi alterado:** Migration `20260709_feature_requests.sql` — ranking acumulativo (cron mensal desativado, temporada `acumulativo`), RPCs `excluir_turma`, `aplicar_decay_arena_inatividade`, `notificar_amigos_ultrapassagem_arena`, `username_disponivel`, `touch_last_seen`, `listar_amigos` com online; colunas `nome_completo`, `last_seen_at`; página `/amigos`; `StreakFlame`/`TopStatsBar` com foguinhos azul+laranja; horários manhã/tarde 2h em `signup-turma.ts`; e-mail boas-vindas em `welcome-mail.ts` + `signup/route.ts`; exclusão de turma em `AdminForms.tsx`; `@username` no ranking; labels "Nome completo" no cadastro/perfil.
+- **Por que foi alterado:** Implementar os 13 pedidos de produto (pontuação sem reset mensal, gestão de turmas, decay por inatividade, social/amigos, streak visual, nome completo, horários, e-mail pós-cadastro, notificações de ultrapassagem, username único).
+- **Impacto no Sistema:** Aplicar migration `20260709_feature_requests.sql` no Supabase. E-mail de boas-vindas requer `RESEND_API_KEY` ou SMTP configurado (mesmas vars do suporte). Decay da Arena roda via pg_cron diário se extensão disponível.
+
+---
+
+## [2026-07-02] — Pacote WhatsApp: turmas, atividades, arena, foguinho
+
+- **O que foi alterado:** `professor/turmas/page.tsx` e `AdminForms.tsx` — lista de alunos por turma; `useAtividades.ts` e `atividades/[id]/page.tsx` — envio liberado após ≥3 questões preenchidas; migration `20260708_whatsapp_fixes.sql` — timeout arena (0 pts), abandono de rodada/duelo, notificações `desafio_duelo`; `ArenaCompeticaoGame.tsx`, `ArenaDueloGame.tsx`, `arena-answer.ts`, `ArenaHub.tsx`; `notificacoes/page.tsx`, `useNotifications.ts`, `useArenaMatchmaking.ts`; `StreakFlame.tsx`, `AppShell.tsx`, `streak.ts` — foguinho diário; `ArenaTreinoResult.tsx` — removido texto "modo prática"; labels PA → pts na competição.
+- **Por que foi alterado:** Pedidos recebidos via WhatsApp para melhorar gestão de turmas, trava pedagógica de atividades, UX da arena (timer, saída, notificações) e correção do indicador de ofensiva diária.
+- **Impacto no Sistema:** Aplicar migration `20260708_whatsapp_fixes.sql` no Supabase. Duelos passam a gerar notificação persistente além do broadcast realtime.
+
+---
 
 - **O que foi alterado:** Removido pacote `taizai-avatars` (Nanatsu no Taizai / 7 Pecados); criado `packages/avengers-avatars` com 16 heróis MCU; `AvatarPicker.tsx` aba renomeada para "Vingadores"; `package.json` e `next.config.ts` atualizados para o novo pacote e domínio Fandom MCU.
 - **Por que foi alterado:** Substituir o tema dos 7 Pecados Capitais por avatares dos Vingadores, mantendo o mesmo padrão de pacotes locais com imagens via Fandom CDN.

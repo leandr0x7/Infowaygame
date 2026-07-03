@@ -162,7 +162,7 @@ export default function RankingPage() {
 
         <p className="text-sm text-muted">
 
-          Pontos de Arena (PA) da competição mensal.
+          Pontos de Arena (PA) do ranking acumulativo.
 
         </p>
 
@@ -334,7 +334,7 @@ export default function RankingPage() {
 
         <p className="px-2 py-2 text-xs font-semibold uppercase tracking-wide text-muted">
 
-          {scopeLabel} — Arena mensal (PA)
+          {scopeLabel} — Arena acumulativa (PA)
 
         </p>
 

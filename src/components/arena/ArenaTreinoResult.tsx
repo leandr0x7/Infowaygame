@@ -38,7 +38,7 @@ export function ArenaTreinoResult({
       <div>
         <h2 className="text-2xl font-bold mb-1">Treino concluído!</h2>
         <p className="text-sm text-muted">
-          Modo prática — sem XP nem pontos de ranking.
+          {acertos}/{total} acertos neste treino.
         </p>
       </div>
 

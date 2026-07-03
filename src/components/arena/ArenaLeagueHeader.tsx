@@ -1,6 +1,5 @@
 "use client";
 
-import { CalendarDays } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { PatenteBadge } from "@/components/gamification/PatenteBadge";
 import { getPatente, proximaPatente } from "@/lib/gamification/patentes";
@@ -56,19 +55,15 @@ export function ArenaLeagueHeader({ ranking, loading }: ArenaLeagueHeaderProps) 
           {proxima && falta > 0 && (
             <p className="text-xs text-muted mt-1">
               Faltam{" "}
-              <span className="text-accent font-semibold">
-                {falta.toLocaleString("pt-BR")} PA
+              <span className="font-semibold text-accent">
+                {falta.toLocaleString("pt-BR")} pts
               </span>{" "}
               para Patente {proxima.nome}
             </p>
           )}
         </div>
         <div className="text-right text-xs text-muted">
-          <div className="flex items-center justify-end gap-1">
-            <CalendarDays size={14} />
-            {ranking.temporada?.dias_restantes ?? 0}d restantes
-          </div>
-          <p className="mt-1">{ranking.temporada?.slug}</p>
+          <p className="font-medium text-foreground">Ranking acumulativo</p>
           {ranking.partidas_restantes_hoje != null && (
             <p className="mt-1">
               {ranking.partidas_restantes_hoje}/5 rodadas hoje

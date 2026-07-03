@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/Button";
 import { QuizQuestionRenderer } from "@/components/quiz/QuizQuestionRenderer";
 import type { QuizAnswerPayload } from "@/components/quiz/QuizQuestionRenderer";
 import { FeedbackCard } from "@/components/quiz/FeedbackCard";
-import { buildArenaRpcParams } from "@/lib/quiz/arena-answer";
+import { buildArenaRpcParams, buildTimeoutRpcParams } from "@/lib/quiz/arena-answer";
 import { ArenaDueloResult } from "@/components/arena/ArenaDueloResult";
 import { ArenaDueloWaiting } from "@/components/arena/ArenaDueloWaiting";
 import { ArenaDueloCountdown } from "@/components/arena/ArenaDueloCountdown";
@@ -31,6 +31,7 @@ export function ArenaDueloGame() {
   const acertosRef = useRef(0);
   const questaoInicioRef = useRef(0);
   const timerKeyRef = useRef(0);
+  const timeoutAdvanceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [fase, setFase] = useState<FaseArena>("menu");
   const [questoesComp, setQuestoesComp] = useState<QuestaoCompetitiva[]>([]);
@@ -57,6 +58,7 @@ export function ArenaDueloGame() {
   const [feedbackExplicacao, setFeedbackExplicacao] = useState<string | null>(null);
   const [timerRunning, setTimerRunning] = useState(false);
   const [ultimosPontos, setUltimosPontos] = useState(0);
+  const [saindo, setSaindo] = useState(false);
 
   useEffect(() => {
     supabase.auth.getUser().then(async ({ data }) => {
@@ -155,17 +157,22 @@ export function ArenaDueloGame() {
     setAceitandoConvite(false);
   }
 
-  async function submitDueloAnswer(resposta: {
-    alternativaId?: string;
-    texto?: string;
-    ordemIds?: string[];
-  }) {
+  async function submitDueloAnswer(
+    resposta: {
+      alternativaId?: string;
+      texto?: string;
+      ordemIds?: string[];
+    },
+    isTimeout = false
+  ) {
     if (showResult || !salaDueloId) return;
     setTimerRunning(false);
 
     const q = questoesComp[index];
     const tempoMs = Date.now() - questaoInicioRef.current;
-    const rpcParams = buildArenaRpcParams(q, resposta, tempoMs);
+    const rpcParams = isTimeout
+      ? buildTimeoutRpcParams(q, tempoMs)
+      : buildArenaRpcParams(q, resposta, tempoMs);
 
     if (resposta.alternativaId) setSelectedId(resposta.alternativaId);
     setLoading(true);
@@ -187,16 +194,28 @@ export function ArenaDueloGame() {
       correta: boolean;
       pontos: number;
       explicacao: string | null;
+      timeout?: boolean;
     };
 
     setFeedbackCorreta(res.correta);
-    setFeedbackExplicacao(res.explicacao);
+    setFeedbackExplicacao(
+      res.timeout
+        ? "Tempo esgotado — 0 pontos nesta questão."
+        : res.explicacao
+    );
     setUltimosPontos(res.pontos);
     if (res.correta) {
       acertosRef.current += 1;
       setPontosRodada((p) => p + res.pontos);
     }
     setShowResult(true);
+
+    if (isTimeout) {
+      if (timeoutAdvanceRef.current) clearTimeout(timeoutAdvanceRef.current);
+      timeoutAdvanceRef.current = setTimeout(() => {
+        void proximaDuelo();
+      }, 1200);
+    }
   }
 
   async function selecionarDuelo(altId: string) {
@@ -215,6 +234,10 @@ export function ArenaDueloGame() {
   }
 
   async function proximaDuelo() {
+    if (timeoutAdvanceRef.current) {
+      clearTimeout(timeoutAdvanceRef.current);
+      timeoutAdvanceRef.current = null;
+    }
     const total = questoesComp.length;
     if (index < total - 1) {
       setIndex((i) => i + 1);
@@ -263,10 +286,26 @@ export function ArenaDueloGame() {
   }
 
   function handleTimerExpire() {
-    if (showResult || fase !== "jogando") return;
-    const q = questoesComp[index];
-    if (!q?.alternativas?.length) return;
-    selecionarDuelo(q.alternativas[0].id);
+    if (showResult || fase !== "jogando" || loading) return;
+    void submitDueloAnswer({}, true);
+  }
+
+  async function sairDoDuelo() {
+    if (!salaDueloId || saindo) return;
+    setSaindo(true);
+    setErro("");
+
+    const { error } = await supabase.rpc("abandonar_duelo", {
+      p_sala_id: salaDueloId,
+    });
+    setSaindo(false);
+
+    if (error) {
+      setErro("Não foi possível encerrar o duelo.");
+      return;
+    }
+
+    voltarMenu();
   }
 
   function voltarMenu() {
@@ -326,6 +365,11 @@ export function ArenaDueloGame() {
 
       return (
         <div className="space-y-6">
+          <ArenaBackLink
+            label="Sair do duelo"
+            onLeave={sairDoDuelo}
+            leaving={saindo}
+          />
           <p className="text-center text-sm text-muted">
             Duelo vs{" "}
             <span className="font-semibold text-foreground">{oponenteDueloNome}</span>

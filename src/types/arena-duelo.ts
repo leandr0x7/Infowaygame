@@ -73,6 +73,8 @@ export interface AmigoComRanking {
   liga_nome: string;
   liga_slug: string;
   pontos_temporada: number;
+  online?: boolean;
+  last_seen_at?: string | null;
 }
 
 export interface DueloResultData {

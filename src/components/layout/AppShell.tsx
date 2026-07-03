@@ -8,7 +8,7 @@ import { usePathname } from "next/navigation";
 
 import { createClient } from "@/lib/supabase/client";
 
-import { isStreakAtRisk, diasStreakAtivos } from "@/lib/gamification/streak";
+import { isDiaStreakAtRisk, diasStreakAtivos } from "@/lib/gamification/streak";
 
 import { TopStatsBar } from "./TopStatsBar";
 
@@ -36,11 +36,7 @@ export function AppShell({ children, showStats = true }: AppShellProps) {
 
   const [streak, setStreak] = useState(0);
 
-  const [ultimaSemanaAtiva, setUltimaSemanaAtiva] = useState<string | null>(
-
-    null
-
-  );
+  const [ultimoDiaAtivo, setUltimoDiaAtivo] = useState<string | null>(null);
 
   const [toastDismissed, setToastDismissed] = useState(false);
 
@@ -62,7 +58,7 @@ export function AppShell({ children, showStats = true }: AppShellProps) {
 
       setStreak(0);
 
-      setUltimaSemanaAtiva(null);
+      setUltimoDiaAtivo(null);
 
       return;
 
@@ -107,7 +103,9 @@ export function AppShell({ children, showStats = true }: AppShellProps) {
       )
     );
 
-    setUltimaSemanaAtiva(streakRow?.ultima_semana_ativa ?? null);
+    setUltimoDiaAtivo(streakRow?.ultimo_dia_ativo ?? null);
+
+    void supabase.rpc("touch_last_seen");
 
   }, []);
 
@@ -149,7 +147,7 @@ export function AppShell({ children, showStats = true }: AppShellProps) {
 
         setStreak(0);
 
-        setUltimaSemanaAtiva(null);
+        setUltimoDiaAtivo(null);
 
       }
 
@@ -178,10 +176,8 @@ export function AppShell({ children, showStats = true }: AppShellProps) {
 
 
   const streakAtRisk =
-
     !toastDismissed &&
-
-    isStreakAtRisk(streak, ultimaSemanaAtiva);
+    isDiaStreakAtRisk(streak, ultimoDiaAtivo);
 
 
 
@@ -199,7 +195,7 @@ export function AppShell({ children, showStats = true }: AppShellProps) {
 
       />
 
-      {showStats && <TopStatsBar xp={xp} streak={streak} />}
+      {showStats && <TopStatsBar xp={xp} streak={streak} ultimoDiaAtivo={ultimoDiaAtivo} />}
 
       <main className="flex-1 pb-24 px-4 max-w-lg mx-auto w-full">{children}</main>
 

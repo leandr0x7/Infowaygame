@@ -108,6 +108,13 @@ export function useArenaMatchmaking(
         conviteRecusado: false,
       }));
 
+      void supabase.rpc("notificar_desafio_duelo", {
+        p_para_id: amigoId,
+        p_de_nome: userNameRef.current,
+        p_trilha_nome: trilhaNome,
+        p_convite_id: convite.convite_id,
+      });
+
       clearTimeoutRef();
       timeoutRef.current = setTimeout(() => {
         setState((s) =>
@@ -117,7 +124,7 @@ export function useArenaMatchmaking(
         );
       }, CONVITE_TTL_MS);
     },
-    [broadcast, clearTimeoutRef]
+    [broadcast, clearTimeoutRef, supabase]
   );
 
   const aceitarConvite = useCallback(async () => {
@@ -128,6 +135,10 @@ export function useArenaMatchmaking(
 
     clearTimeoutRef();
     setState((s) => ({ ...s, conviteAtivo: null }));
+
+    void supabase.rpc("resolver_notificacao_desafio", {
+      p_convite_id: convite.convite_id,
+    });
 
     const { data, error } = await supabase.rpc("criar_duelo", {
       p_desafiante_id: convite.de_id,
@@ -173,8 +184,12 @@ export function useArenaMatchmaking(
       para_id: convite.para_id,
     } satisfies ConviteRecusadoPayload as unknown as Record<string, unknown>);
 
+    void supabase.rpc("resolver_notificacao_desafio", {
+      p_convite_id: convite.convite_id,
+    });
+
     setState((s) => ({ ...s, conviteAtivo: null }));
-  }, [state.conviteAtivo, broadcast, clearTimeoutRef]);
+  }, [state.conviteAtivo, broadcast, clearTimeoutRef, supabase]);
 
   useEffect(() => {
     if (!userId) return;

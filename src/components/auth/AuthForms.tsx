@@ -447,7 +447,7 @@ export function TeacherCadastroForm({
 
         <div className="space-y-1.5">
           <Input
-            label="Nome de exibição"
+            label="Nome completo"
             value={form.displayName}
             onChange={(e) => setForm({ ...form, displayName: e.target.value })}
             placeholder="Ex.: Leandro"
@@ -1092,7 +1092,7 @@ function StudentCadastroForm({ supabaseUrl, supabaseAnonKey }: SupabaseConfig) {
 
         <Input
 
-          label="Nome de exibição"
+          label="Nome completo"
 
           value={form.displayName}
 

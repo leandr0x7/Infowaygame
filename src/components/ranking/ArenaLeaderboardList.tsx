@@ -80,6 +80,9 @@ function ArenaRankRow({ entry, isCurrentUser, isMeuAluno, podium }: ArenaRankRow
       <div className="flex-1 min-w-0">
         <p className="font-semibold truncate">
           {entry.display_name}
+          {entry.username && (
+            <span className="text-xs text-muted font-normal ml-1">@{entry.username}</span>
+          )}
           {isCurrentUser && (
             <span className="text-xs text-accent ml-1">(você)</span>
           )}

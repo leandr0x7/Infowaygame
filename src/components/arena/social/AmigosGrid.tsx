@@ -136,7 +136,12 @@ export function AmigosGrid({
               </div>
             )}
             <div className="min-w-0 flex-1">
-              <p className="font-semibold truncate">{amigo.display_name}</p>
+              <div className="flex items-center gap-2">
+                <p className="font-semibold truncate">{amigo.display_name}</p>
+                {amigo.online && (
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-green-400 ring-2 ring-green-400/30" title="Online" />
+                )}
+              </div>
               <p className="text-xs text-muted">@{amigo.username}</p>
             </div>
           </Link>

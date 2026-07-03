@@ -14,27 +14,23 @@ export const PROFESSORES_CADASTRO = [
   "Milton",
 ] as const;
 
-/** Gera slots de 30 min: dias úteis até 19:30, sábado até 13:00. */
+/** Turnos de 2 horas: manhã e tarde (sábado só manhã). */
 export function horariosParaDia(dia: string): string[] {
   const isSabado = dia.toLowerCase().startsWith("sab");
-  const inicioMin = 8 * 60;
-  const fimMin = isSabado ? 13 * 60 : 19 * 60 + 30;
-  const slots: string[] = [];
-
-  for (let m = inicioMin; m <= fimMin; m += 30) {
-    const h = Math.floor(m / 60);
-    const min = m % 60;
-    slots.push(
-      `${String(h).padStart(2, "0")}:${String(min).padStart(2, "0")}`
-    );
-  }
-
-  return slots;
+  if (isSabado) return ["08:00"];
+  return ["08:00", "14:00"];
 }
+
+const HORARIO_LABELS: Record<string, string> = {
+  "08:00": "Manhã — 08:00 às 10:00",
+  "14:00": "Tarde — 14:00 às 16:00",
+  manha: "Manhã — 08:00 às 10:00",
+  tarde: "Tarde — 14:00 às 16:00",
+};
 
 /** Rótulo exibido no select de horário. */
 export function labelHorarioCadastro(horario: string): string {
-  return `${horario} — início da aula`;
+  return HORARIO_LABELS[horario] ?? `${horario} — turno de 2h`;
 }
 
 /** @deprecated Use horariosParaDia — mantido para compatibilidade temporária */

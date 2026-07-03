@@ -24,7 +24,7 @@ export function ArenaHub() {
           <Swords className="text-accent" size={22} /> Arena
         </h1>
         <p className="text-sm text-muted mt-1">
-          Competição mensal, treino livre ou duelo contra amigos.
+          Competição acumulativa, treino livre ou duelo contra amigos.
         </p>
       </div>
 
@@ -47,12 +47,34 @@ export function ArenaHub() {
   );
 }
 
-export function ArenaBackLink({ label = "Voltar à Arena" }: { label?: string }) {
+export function ArenaBackLink({
+  label = "Voltar à Arena",
+  onLeave,
+  leaving,
+}: {
+  label?: string;
+  onLeave?: () => void | Promise<void>;
+  leaving?: boolean;
+}) {
+  const className =
+    "inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent transition-colors disabled:opacity-50";
+
+  if (onLeave) {
+    return (
+      <button
+        type="button"
+        onClick={() => void onLeave()}
+        disabled={leaving}
+        className={className}
+      >
+        <ArrowLeft size={16} />
+        {leaving ? "Saindo..." : label}
+      </button>
+    );
+  }
+
   return (
-    <Link
-      href="/pratica"
-      className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent transition-colors"
-    >
+    <Link href="/pratica" className={className}>
       <ArrowLeft size={16} />
       {label}
     </Link>

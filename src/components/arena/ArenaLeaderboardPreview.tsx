@@ -59,6 +59,9 @@ export function ArenaLeaderboardPreview({
                   )}
                   <span className="flex-1 truncate font-medium">
                     {e.display_name || e.username}
+                    {e.username && (
+                      <span className="text-muted text-[10px] ml-1">@{e.username}</span>
+                    )}
                   </span>
                   <span className="font-bold tabular-nums">{e.pontos_temporada} PA</span>
                 </li>

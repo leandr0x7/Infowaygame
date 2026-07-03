@@ -91,5 +91,35 @@ export function useNotifications() {
     await supabase.rpc("marcar_todas_notificacoes_lidas");
   }, [supabase]);
 
-  return { items, loading, unread, userId, marcarLida, marcarTodasLidas, refetch: fetchItems };
+  const removerItem = useCallback((id: string) => {
+    setItems((prev) => prev.filter((n) => n.id !== id));
+  }, []);
+
+  const resolverDesafioDuelo = useCallback(
+    async (conviteId: string) => {
+      setItems((prev) =>
+        prev.filter(
+          (n) =>
+            n.tipo !== "desafio_duelo" ||
+            n.data?.convite_id !== conviteId
+        )
+      );
+      await supabase.rpc("resolver_notificacao_desafio", {
+        p_convite_id: conviteId,
+      });
+    },
+    [supabase]
+  );
+
+  return {
+    items,
+    loading,
+    unread,
+    userId,
+    marcarLida,
+    marcarTodasLidas,
+    removerItem,
+    resolverDesafioDuelo,
+    refetch: fetchItems,
+  };
 }

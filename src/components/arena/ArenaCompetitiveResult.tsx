@@ -98,7 +98,7 @@ export function ArenaCompetitiveResult({
       <div className="text-sm text-muted">
         Total na temporada:{" "}
         <span className={`font-bold ${patente.textClass}`}>
-          {result.pontos_temporada.toLocaleString("pt-BR")} PA
+          {result.pontos_temporada.toLocaleString("pt-BR")} pts
         </span>
       </div>
 

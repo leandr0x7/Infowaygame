@@ -29,6 +29,19 @@ export function validateArenaAnswer(
   );
 }
 
+export function buildTimeoutRpcParams(
+  questao: QuestaoCompetitiva,
+  tempoMs: number
+) {
+  const maxMs = (questao.tempo_max_seg ?? 20) * 1000;
+  return {
+    p_alternativa_id:
+      questao.alternativas[0]?.id ?? "00000000-0000-0000-0000-000000000000",
+    p_tempo_ms: Math.min(tempoMs, maxMs),
+    p_resposta_json: { timeout: true },
+  };
+}
+
 export function buildArenaRpcParams(
   questao: QuestaoCompetitiva,
   resposta: ArenaAnswerInput,

@@ -327,6 +327,13 @@ export default function PerfilPage() {
         onAvatarChange={handleAvatarChange}
       />
       {profile.codigo_aluno && <CodigoAlunoCard codigo={profile.codigo_aluno} />}
+
+      <Link
+        href="/amigos"
+        className="flex items-center justify-center gap-2 rounded-xl border border-surface-border bg-surface-elevated py-3 text-sm font-semibold text-accent hover:bg-surface-elevated/80"
+      >
+        Ver lista de amigos
+      </Link>
       <ProfileTurmaInfo
         profile={profile}
         turmaInfo={turmaInfo}

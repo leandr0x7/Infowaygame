@@ -1,80 +1,241 @@
 "use client";
 
+
+
 import { motion } from "framer-motion";
+
 import { Flame } from "lucide-react";
 
+import { streakFlameState } from "@/lib/gamification/streak";
+
+
+
 interface StreakFlameProps {
+
   streak?: number;
+
+  ultimoDiaAtivo?: string | null;
+
   size?: "sm" | "lg";
+
   className?: string;
+
+  showMessage?: boolean;
+
 }
 
-export function StreakFlame({
-  streak = 0,
-  size = "lg",
-  className = "",
-}: StreakFlameProps) {
-  const lit = streak > 0;
-  const iconSize = size === "lg" ? 64 : 28;
+
+
+function FlameIcon({
+
+  color,
+
+  fill,
+
+  scale,
+
+  iconSize,
+
+  glow,
+
+}: {
+
+  color: string;
+
+  fill: string;
+
+  scale: number;
+
+  iconSize: number;
+
+  glow?: string;
+
+}) {
 
   return (
-    <div className={`relative inline-flex items-center justify-center ${className}`}>
-      {lit && (
-        <>
-          <motion.div
-            className="absolute inset-0 rounded-full bg-orange-500/30 blur-xl"
-            animate={{ scale: [1, 1.35, 1.1], opacity: [0.5, 0.85, 0.55] }}
-            transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
-          />
-          <motion.div
-            className="absolute -top-1 left-1/2 h-3 w-1.5 -translate-x-1/2 rounded-full bg-yellow-300"
-            animate={{ y: [0, -6, -2], opacity: [0.9, 0.2, 0], scaleY: [1, 1.6, 0.4] }}
-            transition={{ duration: 0.9, repeat: Infinity, ease: "easeOut" }}
-          />
-          <motion.div
-            className="absolute -top-0.5 left-1/3 h-2 w-1 rounded-full bg-orange-300"
-            animate={{ y: [0, -5, 0], opacity: [0.8, 0.1, 0], scaleY: [1, 1.4, 0.5] }}
-            transition={{ duration: 1.1, repeat: Infinity, ease: "easeOut", delay: 0.2 }}
-          />
-        </>
-      )}
-      <motion.div
-        animate={
-          lit
-            ? {
-                scale: [1, 1.12, 1.05, 1.15, 1],
-                rotate: [0, -6, 4, -3, 0],
-              }
-            : { scale: 1 }
-        }
-        transition={
-          lit ? { duration: 1.3, repeat: Infinity, ease: "easeInOut" } : undefined
-        }
-      >
-        <Flame
-          size={iconSize}
-          className={lit ? "text-orange-400" : "text-muted"}
-          fill={lit ? "#f97316" : "none"}
-          style={
-            lit
-              ? {
-                  filter:
-                    "drop-shadow(0 0 8px rgba(251, 146, 60, 0.85)) drop-shadow(0 0 3px rgba(253, 224, 71, 0.6))",
-                }
-              : undefined
-          }
-        />
-      </motion.div>
-      {lit && size === "lg" && (
-        <motion.span
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-          className="absolute -bottom-2 text-xs font-bold text-orange-300"
-        >
-          {streak} sem.
-        </motion.span>
-      )}
-    </div>
+
+    <motion.div
+
+      animate={{ scale: [scale, scale * 1.08, scale] }}
+
+      transition={{ duration: 1.3, repeat: Infinity, ease: "easeInOut" }}
+
+    >
+
+      <Flame
+
+        size={iconSize}
+
+        className={color}
+
+        fill={fill}
+
+        style={glow ? { filter: glow } : undefined}
+
+      />
+
+    </motion.div>
+
   );
+
 }
+
+
+
+export function StreakFlame({
+
+  streak = 0,
+
+  ultimoDiaAtivo = null,
+
+  size = "lg",
+
+  className = "",
+
+  showMessage = true,
+
+}: StreakFlameProps) {
+
+  const { state, blueScale, orangeScale, message } = streakFlameState(
+
+    streak,
+
+    ultimoDiaAtivo
+
+  );
+
+  const iconSize = size === "lg" ? 56 : 24;
+
+  const smallIcon = size === "lg" ? 36 : 16;
+
+
+
+  const blueActive = state !== "inactive";
+
+  const orangeLit = state === "at_risk";
+
+
+
+  return (
+
+    <div className={`relative inline-flex flex-col items-center justify-center ${className}`}>
+
+      <div className="relative inline-flex items-end justify-center gap-1">
+
+        {blueActive && (
+
+          <motion.div
+
+            className="absolute inset-0 rounded-full bg-sky-500/25 blur-xl"
+
+            animate={{ scale: [1, 1.2, 1], opacity: [0.4, 0.7, 0.45] }}
+
+            transition={{ duration: 1.6, repeat: Infinity }}
+
+          />
+
+        )}
+
+        {orangeLit && (
+
+          <motion.div
+
+            className="absolute inset-0 rounded-full bg-orange-500/30 blur-lg"
+
+            animate={{ scale: [1, 1.3, 1.1], opacity: [0.5, 0.85, 0.55] }}
+
+            transition={{ duration: 1.2, repeat: Infinity }}
+
+          />
+
+        )}
+
+
+
+        <FlameIcon
+
+          color={blueActive ? "text-sky-400" : "text-muted"}
+
+          fill={blueActive ? "#38bdf8" : "none"}
+
+          scale={blueScale}
+
+          iconSize={Math.round(iconSize * blueScale)}
+
+          glow={
+
+            blueActive
+
+              ? "drop-shadow(0 0 8px rgba(56, 189, 248, 0.85))"
+
+              : undefined
+
+          }
+
+        />
+
+
+
+        <FlameIcon
+
+          color={orangeLit ? "text-orange-400" : "text-muted/60"}
+
+          fill={orangeLit ? "#f97316" : "none"}
+
+          scale={orangeScale}
+
+          iconSize={Math.round(smallIcon * orangeScale)}
+
+          glow={
+
+            orangeLit
+
+              ? "drop-shadow(0 0 6px rgba(251, 146, 60, 0.8))"
+
+              : undefined
+
+          }
+
+        />
+
+      </div>
+
+
+
+      {streak > 0 && size === "lg" && (
+
+        <motion.span
+
+          initial={{ opacity: 0, y: 6 }}
+
+          animate={{ opacity: 1, y: 0 }}
+
+          className="mt-2 text-xs font-bold text-sky-300"
+
+        >
+
+          {streak} {streak === 1 ? "dia" : "dias"}
+
+        </motion.span>
+
+      )}
+
+
+
+      {showMessage && size === "lg" && message && (
+
+        <p className="mt-1 max-w-[220px] text-center text-[11px] text-muted leading-snug">
+
+          {message}
+
+        </p>
+
+      )}
+
+    </div>
+
+  );
+
+}
+
+

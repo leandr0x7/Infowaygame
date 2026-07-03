@@ -13,6 +13,7 @@ import { staggerContainer, bounceIn, fadeInUp, feedbackSpring } from "@/lib/moti
 import type { Profile, Streak, ProgressoTrilha, Turma } from "@/types/database";
 import type { TurmaDisplayInfo } from "@/lib/data/turma";
 import { diasStreakAtivos } from "@/lib/gamification/streak";
+import { profileDisplayName } from "@/lib/profile/display-name";
 
 interface ProfileHeaderProps {
   profile: Profile;
@@ -28,9 +29,8 @@ function ProfileAvatar({
   profile: Profile;
   size?: number;
 }) {
-  const initial = (profile.display_name || profile.username || "?")
-    .charAt(0)
-    .toUpperCase();
+  const name = profileDisplayName(profile);
+  const initial = name.charAt(0).toUpperCase();
 
   if (profile.avatar_url) {
     return (
@@ -40,7 +40,7 @@ function ProfileAvatar({
       >
         <Image
           src={profile.avatar_url}
-          alt={profile.display_name}
+          alt={name}
           fill
           className="object-cover"
           unoptimized={isRemoteAvatarUrl(profile.avatar_url)}
@@ -79,7 +79,7 @@ export function ProfileHeader({
         <ProfileAvatar profile={profile} />
       </motion.div>
       <div className="text-center">
-        <h1 className="text-xl font-bold">{profile.display_name}</h1>
+        <h1 className="text-xl font-bold">{profileDisplayName(profile)}</h1>
         <p className="text-muted text-sm">@{profile.username}</p>
       </div>
       {turmaLabel && (
@@ -180,7 +180,7 @@ export function ProfileTurmaInfo({
         <h2 className="text-lg font-bold mb-3">Informações</h2>
         <Card className="space-y-2 text-sm">
           <InfoRow label="Perfil" value="Professor" />
-          <InfoRow label="Nome" value={profile.display_name} />
+          <InfoRow label="Nome completo" value={profileDisplayName(profile)} />
           <InfoRow label="Usuário" value={`@${profile.username}`} />
           {turmaInfo.professor && (
             <InfoRow label="Professor" value={turmaInfo.professor} />
@@ -191,7 +191,7 @@ export function ProfileTurmaInfo({
   }
 
   const rows = [
-    { label: "Nome", value: profile.display_name },
+    { label: "Nome completo", value: profileDisplayName(profile) },
     { label: "Usuário", value: `@${profile.username}` },
     { label: "Curso", value: turmaInfo.curso },
     { label: "Turma", value: turmaInfo.turmaLabel },

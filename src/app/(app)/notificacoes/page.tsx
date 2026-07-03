@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { BellOff, Check, CheckCheck, X } from "lucide-react";
+import { BellOff, Check, CheckCheck, Swords, X } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useNotifications } from "@/hooks/useNotifications";
 import { useAmigos } from "@/hooks/useAmigos";
 import { Card } from "@/components/ui/Card";
@@ -24,14 +25,17 @@ function NotifRow({
   n,
   onMarcarLida,
   onResponderAmizade,
+  onIrArena,
   respondendo,
 }: {
   n: Notificacao;
   onMarcarLida: () => void;
   onResponderAmizade?: (amizadeId: string, aceitar: boolean) => void;
+  onIrArena?: () => void;
   respondendo?: boolean;
 }) {
   const isPedidoAmizade = n.tipo === "pedido_amizade";
+  const isDesafioDuelo = n.tipo === "desafio_duelo";
   const amizadeId =
     isPedidoAmizade && typeof n.data?.amizade_id === "string"
       ? n.data.amizade_id
@@ -89,14 +93,38 @@ function NotifRow({
           </Button>
         </div>
       )}
+
+      {isDesafioDuelo && onIrArena && (
+        <div className="mt-3 pl-11">
+          <Button
+            type="button"
+            size="sm"
+            variant="duolingo"
+            onClick={onIrArena}
+            className="gap-1"
+          >
+            <Swords size={14} />
+            Ir para Arena
+          </Button>
+        </div>
+      )}
     </motion.div>
   );
 }
 
 export default function NotificacoesPage() {
-  const { items, loading, unread, marcarLida, marcarTodasLidas, refetch } =
-    useNotifications();
+  const {
+    items,
+    loading,
+    unread,
+    marcarLida,
+    marcarTodasLidas,
+    removerItem,
+    resolverDesafioDuelo,
+    refetch,
+  } = useNotifications();
   const { responderPedido } = useAmigos();
+  const router = useRouter();
   const [respondendoId, setRespondendoId] = useState<string | null>(null);
 
   async function handleResponderAmizade(amizadeId: string, aceitar: boolean) {
@@ -106,13 +134,20 @@ export default function NotificacoesPage() {
       const notif = items.find(
         (n) =>
           n.tipo === "pedido_amizade" &&
-          n.data?.amizade_id === amizadeId &&
-          !n.lida
+          n.data?.amizade_id === amizadeId
       );
-      if (notif) await marcarLida(notif.id);
+      if (notif) removerItem(notif.id);
       await refetch();
     }
     setRespondendoId(null);
+  }
+
+  function handleIrArena(n: Notificacao) {
+    if (typeof n.data?.convite_id === "string") {
+      void resolverDesafioDuelo(n.data.convite_id);
+    }
+    removerItem(n.id);
+    router.push("/pratica/duelo");
   }
 
   return (
@@ -148,6 +183,11 @@ export default function NotificacoesPage() {
               n={n}
               onMarcarLida={() => marcarLida(n.id)}
               onResponderAmizade={handleResponderAmizade}
+              onIrArena={
+                n.tipo === "desafio_duelo"
+                  ? () => handleIrArena(n)
+                  : undefined
+              }
               respondendo={
                 n.tipo === "pedido_amizade" &&
                 typeof n.data?.amizade_id === "string" &&

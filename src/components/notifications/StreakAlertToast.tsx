@@ -37,8 +37,8 @@ export function StreakAlertToast({
                 Ofensiva em risco!
               </p>
               <p className="text-xs text-muted">
-                Complete uma lição esta semana para manter sua ofensiva de{" "}
-                {streak} {streak === 1 ? "semana" : "semanas"}.
+                Complete uma lição hoje para manter sua ofensiva de{" "}
+                {streak} {streak === 1 ? "dia" : "dias"}.
               </p>
             </div>
             <button

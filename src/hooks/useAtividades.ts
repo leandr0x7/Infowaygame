@@ -10,6 +10,8 @@ import {
 } from "@/lib/data/atividades";
 import type { Atividade, AtividadeComStatus } from "@/types/database";
 
+export const MIN_QUESTOES_PARA_ENVIO = 3;
+
 export function useAtividadesList() {
   const [atividades, setAtividades] = useState<AtividadeComStatus[]>([]);
   const [loading, setLoading] = useState(true);
@@ -143,16 +145,26 @@ export function useAtividadeDetail(atividadeId: string) {
     setRespostas((prev) => ({ ...prev, [questaoId]: texto }));
   }
 
-  function todasPreenchidas(): boolean {
-    if (!atividade?.questoes?.length) return false;
-    return atividade.questoes.every(
+  function questoesPreenchidasCount(): number {
+    if (!atividade?.questoes?.length) return 0;
+    return atividade.questoes.filter(
       (q) => (respostas[q.id] ?? "").trim().length >= 3
-    );
+    ).length;
+  }
+
+  function podeEnviar(): boolean {
+    if (!atividade?.questoes?.length) return false;
+    const minimo = Math.min(MIN_QUESTOES_PARA_ENVIO, atividade.questoes.length);
+    return questoesPreenchidasCount() >= minimo;
   }
 
   async function submit() {
-    if (!atividade || !todasPreenchidas()) {
-      setError("Responda todas as questões (mínimo 3 caracteres cada).");
+    if (!atividade || !podeEnviar()) {
+      const minimo = Math.min(
+        MIN_QUESTOES_PARA_ENVIO,
+        atividade?.questoes?.length ?? MIN_QUESTOES_PARA_ENVIO
+      );
+      setError(`Responda pelo menos ${minimo} questões (mínimo 3 caracteres cada).`);
       return;
     }
 
@@ -208,6 +220,7 @@ export function useAtividadeDetail(atividadeId: string) {
     submitting,
     error,
     submit,
-    todasPreenchidas,
+    podeEnviar,
+    questoesPreenchidasCount,
   };
 }

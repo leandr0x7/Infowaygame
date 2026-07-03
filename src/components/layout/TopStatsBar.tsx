@@ -4,119 +4,59 @@
 
 import { Flame, Code2, Volume2, VolumeX } from "lucide-react";
 import { useSounds } from "@/contexts/SoundsContext";
-
 import { motion } from "framer-motion";
-
 import { formatXp } from "@/lib/gamification/xp";
-
+import { streakFlameState } from "@/lib/gamification/streak";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
-
 import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { ProfessorPanelLink } from "@/components/layout/ProfessorPanelLink";
 
-
-
 interface TopStatsBarProps {
-
   xp: number;
-
   streak: number;
-
+  ultimoDiaAtivo?: string | null;
 }
 
-
-
-export function TopStatsBar({ xp, streak }: TopStatsBarProps) {
+export function TopStatsBar({ xp, streak, ultimoDiaAtivo = null }: TopStatsBarProps) {
   const { enabled, toggle } = useSounds();
+  const flames = streakFlameState(streak, ultimoDiaAtivo);
 
   return (
-
     <div className="flex items-center gap-2 px-4 py-3">
-
-      <motion.div
-
-        className="flex items-center gap-1.5 rounded-full bg-surface-elevated border border-surface-border px-3 py-1.5"
-
-      >
-
+      <motion.div className="flex items-center gap-1.5 rounded-full bg-surface-elevated border border-surface-border px-3 py-1.5">
         <Code2 size={16} className="text-accent" />
-
-        <AnimatedCounter
-
-          value={xp}
-
-          format={formatXp}
-
-          className="text-sm font-bold"
-
-          pulseOnChange
-
-        />
-
+        <AnimatedCounter value={xp} format={formatXp} className="text-sm font-bold" pulseOnChange />
       </motion.div>
 
-      <div className="flex items-center gap-1.5 rounded-full bg-surface-elevated border border-surface-border px-3 py-1.5">
-
+      <div
+        className="flex items-center gap-1 rounded-full bg-surface-elevated border border-surface-border px-2.5 py-1.5"
+        title={flames.message}
+      >
         <motion.div
-
-          animate={
-
-            streak > 0
-
-              ? {
-
-                  scale: [1, 1.25, 1.1, 1.2, 1],
-
-                  rotate: [0, -8, 6, -4, 0],
-
-                }
-
-              : { scale: 1 }
-
-          }
-
-          transition={
-
-            streak > 0
-
-              ? { duration: 1.2, repeat: Infinity, ease: "easeInOut" }
-
-              : undefined
-
-          }
-
+          animate={{ scale: [flames.blueScale, flames.blueScale * 1.1, flames.blueScale] }}
+          transition={{ duration: 1.2, repeat: Infinity }}
         >
-
           <Flame
-
-            size={16}
-
-            className={streak > 0 ? "text-yellow-400" : "text-muted"}
-
-            fill={streak > 0 ? "#f97316" : "none"}
-
-            style={
-
-              streak > 0
-
-                ? {
-
-                    filter:
-
-                      "drop-shadow(0 0 5px rgba(251, 146, 60, 0.7)) drop-shadow(0 0 2px rgba(253, 224, 71, 0.5))",
-
-                  }
-
-                : undefined
-
-            }
-
+            size={14}
+            className={streak > 0 ? "text-sky-400" : "text-muted"}
+            fill={streak > 0 ? "#38bdf8" : "none"}
           />
-
         </motion.div>
-
+        <motion.div
+          animate={
+            flames.state === "at_risk"
+              ? { scale: [flames.orangeScale, flames.orangeScale * 1.15, flames.orangeScale] }
+              : { scale: flames.orangeScale * 0.85 }
+          }
+          transition={{ duration: 1, repeat: Infinity }}
+        >
+          <Flame
+            size={11}
+            className={flames.state === "at_risk" ? "text-orange-400" : "text-muted/50"}
+            fill={flames.state === "at_risk" ? "#f97316" : "none"}
+          />
+        </motion.div>
         <AnimatedCounter value={streak} className="text-sm font-bold" />
-
       </div>
 
       <div className="ml-auto flex items-center gap-2">

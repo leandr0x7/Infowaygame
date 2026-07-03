@@ -18,6 +18,7 @@ import {
 import { parseAuthSignupResponse } from "@/lib/auth/parse-auth-signup";
 import { supabaseConnectionError } from "@/lib/supabase/http-error";
 import { supabaseServerFetch } from "@/lib/supabase/server-fetch";
+import { sendWelcomeEmail } from "@/lib/email/welcome-mail";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
@@ -30,6 +31,21 @@ function usernameFromEmail(email: string): string {
     .replace(/[^a-z0-9_]/g, "")
     .slice(0, 16);
   return base.length >= 3 ? base : "prof";
+}
+
+async function isUsernameAvailable(username: string): Promise<boolean> {
+  const res = await supabaseServerFetch(`${SUPABASE_URL}/rest/v1/rpc/username_disponivel`, {
+    method: "POST",
+    headers: {
+      apikey: SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ p_username: username }),
+  });
+  const data = await res.json().catch(() => false);
+  if (typeof data === "boolean") return data;
+  return Boolean(data);
 }
 
 async function validateInviteCode(
@@ -195,7 +211,17 @@ export async function POST(request: Request) {
     inviteCodeHint: inviteCodeHint(String(inviteCode ?? "")),
   };
 
-  const username = rawUsername || usernameFromEmail(String(email ?? ""));
+  const username =
+    typeof rawUsername === "string" && rawUsername.trim()
+      ? rawUsername.trim()
+      : usernameFromEmail(String(email ?? ""));
+
+  if (!(await isUsernameAvailable(username))) {
+    return NextResponse.json(
+      signupError("Este nome de usuário já está em uso. Escolha outro."),
+      { status: 400 }
+    );
+  }
 
   if (role === "teacher") {
     const codeCheck = await validateInviteCode(String(inviteCode ?? ""), "teacher");
@@ -226,6 +252,7 @@ export async function POST(request: Request) {
           data: {
             username,
             display_name: displayName,
+            nome_completo: displayName,
             role: "teacher",
           },
         }),
@@ -302,6 +329,11 @@ export async function POST(request: Request) {
       );
     }
 
+    void sendWelcomeEmail({
+      to: String(email),
+      displayName: String(displayName ?? username),
+    }).catch(() => {});
+
     return NextResponse.json({
       success: true,
       needsEmailConfirmation: parsed.emailConfirmationPending,
@@ -347,7 +379,7 @@ export async function POST(request: Request) {
       body: JSON.stringify({
         email,
         password: _password,
-        data: { username, display_name: displayName },
+        data: { username, display_name: displayName, nome_completo: displayName },
       }),
     });
   } catch (err) {
@@ -450,6 +482,16 @@ export async function POST(request: Request) {
       { status: 400 }
     );
   }
+
+  void sendWelcomeEmail({
+    to: String(email),
+    displayName: String(displayName ?? username),
+  }).catch((err) => {
+    logSignupFailure("welcome_email", {
+      ...ctx,
+      error: err instanceof Error ? err.message : String(err),
+    });
+  });
 
   return NextResponse.json({
     success: true,

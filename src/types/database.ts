@@ -15,12 +15,14 @@ export type TipoNotificacao =
   | "subiu_ranking"
   | "conquista"
   | "generica"
-  | "pedido_amizade";
+  | "pedido_amizade"
+  | "desafio_duelo";
 
 export interface Profile {
   id: string;
   username: string;
   display_name: string;
+  nome_completo?: string | null;
   avatar_url: string | null;
   bio: string | null;
   role: UserRole;
@@ -32,6 +34,7 @@ export interface Profile {
   xp_total: number;
   codigo_aluno?: string | null;
   liga_arena_id?: string | null;
+  last_seen_at?: string | null;
   created_at: string;
 }
 
