@@ -6,7 +6,7 @@ import {
   ClipboardList,
   GraduationCap,
   Swords,
-  Trophy,
+  Users,
   User,
 } from "lucide-react";
 import { useAtividadesBadge } from "@/hooks/useAtividadesBadge";
@@ -22,7 +22,7 @@ const navItems = [
 
   { href: "/pratica", label: "Arena", icon: Swords },
 
-  { href: "/ranking", label: "Ranking", icon: Trophy },
+  { href: "/amigos", label: "Amigos", icon: Users },
 
   { href: "/perfil", label: "Perfil", icon: User },
 

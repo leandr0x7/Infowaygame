@@ -4,6 +4,38 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-07-03] — Chat amigos: inbox, abas e atalhos de mensagem
+
+- **O que foi alterado:** Migration `20260714_listar_conversas_amigos.sql` — RPC `listar_conversas_amigos` (última mensagem, preview, não lidas); `useConversasAmigos.ts`, `ConversasList.tsx`; `/amigos` com abas **Amigos | Mensagens**, inbox e deep link `?tab=mensagens&chat=username`; `AmigoChat.tsx` com `initialUsername`/`initialChatUserId`, dropdown oculto quando pré-selecionado, marcação de lidas; botões de mensagem em `ProfileFriendsSection.tsx`, `AmigosGrid.tsx` e `PublicProfileActions.tsx` via `buildAmigosChatUrl`.
+- **Por que foi alterado:** Completar o fluxo social de mensagens entre amigos — abrir chat a partir do perfil ou da lista, ver conversas recentes e responder sem escolher amigo manualmente.
+- **Impacto no Sistema:** Migration `20260714_listar_conversas_amigos.sql` aplicada no projeto Supabase `erwpykvdhqckdmtfjizw`. Links usam `/amigos?tab=mensagens&chat=USERNAME` (sem `@`).
+
+---
+
+## [2026-07-03] — UX de chat entre amigos (mensagens, atalhos e inbox)
+
+- **O que foi alterado:** `buildAmigosChatUrl` em `chat-url.ts`; `useConversasAmigos.ts` + `ConversasList.tsx` (inbox com preview e não lidas); `AmigoChat.tsx` com `initialUsername`/`initialChatUserId`, marcação de lidas e realtime; `/amigos` com abas Amigos/Mensagens e query `?tab=mensagens&chat=username`; botão Mensagem em `AmigosGrid.tsx`; ícone/link de mensagem em `ProfileFriendsSection.tsx`; "Mandar mensagem" em `PublicProfileActions.tsx` quando amigos.
+- **Por que foi alterado:** Facilitar iniciar conversas a partir de perfis e listas de amigos, com área dedicada de mensagens além do dropdown de chat.
+- **Impacto no Sistema:** Sem migration — conversas agregadas client-side a partir de `mensagens_amigos` (RLS existente). Mensagens marcadas como lidas ao abrir o chat.
+
+---
+
+## [2026-07-03] — Apagar notificações, pedido aceito e amigos no perfil
+
+- **O que foi alterado:** Migration `20260711_notificacoes_amigos_perfil.sql` — RPCs `excluir_notificacao`, `listar_amigos_perfil` e `responder_amizade` mantém notificação lida com `respondido: aceito`; `useNotifications.ts` + `notificacoes/page.tsx` com botão apagar; estado "Pedido aceito" em notificações e `/amigos`; `ProfileFriendsSection.tsx` com mini-avatares no perfil próprio e público.
+- **Por que foi alterado:** Permitir dismiss de notificações, feedback claro ao aceitar pedidos de amizade e rede social no perfil (ver/adicionar amigos de outros alunos).
+- **Impacto no Sistema:** Migration `20260711_notificacoes_amigos_perfil.sql` aplicada no projeto Supabase. Pedidos aceitos permanecem visíveis na lista até o usuário apagar.
+
+---
+
+## [2026-07-03] — Turmas, ranking na Arena, foguinho, nomes e chat amigos
+
+- **O que foi alterado:** Migration `20260710_super_admin_streak_chat.sql` — `touch_last_seen` chama `atualizar_streak`, tabela `mensagens_amigos` + RLS/realtime, `excluir_turma` com bypass super admin; `super-admin.ts`; `professor/turmas/page.tsx` filtra por `professor_id`/nome + accordion/check-ins; `TurmaManager` em `AdminForms.tsx`; `ArenaRankingSection.tsx` + ranking em `ArenaHub.tsx`; `/ranking` redireciona para `/pratica#ranking`; nav Amigos em `BottomNav.tsx`; `AmigoChat.tsx`; foguinho laranja=sequência e azul=dias sem entrar em `streak.ts`, `StreakFlame.tsx`, `TopStatsBar.tsx`; `profilePublicName`/`profileDisplayName` em `display-name.ts`; `@username` em ranking/arena/amigos; cadastro exige nome completo; `BackLink` em páginas admin/app.
+- **Por que foi alterado:** Pacote de 6 pedidos de produto — escopo de professor por turma, check-ins de atividades, botão voltar, lógica correta do foguinho, regras de exibição de nomes e reestruturação ranking/amigos.
+- **Impacto no Sistema:** Aplicar migration `20260710_super_admin_streak_chat.sql`. Super admin `leandrostfj@gmail.com` acessa painel professor e todas as turmas. Chat amigos requer amizade aceita.
+
+---
+
 ## [2026-07-02] — Pacote de features: ranking livre, amigos, turmas, streak, e-mail
 
 - **O que foi alterado:** Migration `20260709_feature_requests.sql` — ranking acumulativo (cron mensal desativado, temporada `acumulativo`), RPCs `excluir_turma`, `aplicar_decay_arena_inatividade`, `notificar_amigos_ultrapassagem_arena`, `username_disponivel`, `touch_last_seen`, `listar_amigos` com online; colunas `nome_completo`, `last_seen_at`; página `/amigos`; `StreakFlame`/`TopStatsBar` com foguinhos azul+laranja; horários manhã/tarde 2h em `signup-turma.ts`; e-mail boas-vindas em `welcome-mail.ts` + `signup/route.ts`; exclusão de turma em `AdminForms.tsx`; `@username` no ranking; labels "Nome completo" no cadastro/perfil.

@@ -3,12 +3,23 @@
 import Link from "next/link";
 import { LayoutDashboard } from "lucide-react";
 import { useProfile } from "@/hooks/useProfile";
+import { createClient } from "@/lib/supabase/client";
+import { useEffect, useState } from "react";
+import { canAccessProfessorPanel } from "@/lib/auth/super-admin";
 
 export function ProfessorPanelLink() {
   const { profile, loading } = useProfile();
+  const [email, setEmail] = useState<string | null>(null);
+
+  useEffect(() => {
+    const supabase = createClient();
+    supabase.auth.getUser().then(({ data: { user } }) => {
+      setEmail(user?.email ?? null);
+    });
+  }, []);
 
   if (loading) return null;
-  if (profile?.role !== "teacher" && profile?.role !== "admin") return null;
+  if (!canAccessProfessorPanel(profile?.role, email)) return null;
 
   return (
     <Link

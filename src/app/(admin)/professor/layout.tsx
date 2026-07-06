@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Gamepad2 } from "lucide-react";
 import { redirect } from "next/navigation";
 import { createClient, getSessionUser } from "@/lib/supabase/server";
+import { canAccessProfessorPanel } from "@/lib/auth/super-admin";
+import { BackLink } from "@/components/ui/BackLink";
 
 export default async function AdminLayout({
   children,
@@ -18,7 +20,7 @@ export default async function AdminLayout({
     .eq("id", user.id)
     .single();
 
-  if (profile?.role !== "teacher" && profile?.role !== "admin") {
+  if (!canAccessProfessorPanel(profile?.role, user.email)) {
     redirect("/aprender");
   }
 
@@ -51,7 +53,10 @@ export default async function AdminLayout({
           </Link>
         </nav>
       </header>
-      <main className="max-w-4xl mx-auto px-4 py-6">{children}</main>
+      <main className="max-w-4xl mx-auto px-4 py-6 space-y-4">
+        <BackLink href="/aprender" label="Voltar ao jogo" />
+        {children}
+      </main>
     </div>
   );
 }

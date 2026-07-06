@@ -5,6 +5,7 @@ import { ClipboardList, BookOpen } from "lucide-react";
 import { useAtividadesList } from "@/hooks/useAtividades";
 import { AtividadeHistoricoSection } from "@/components/atividades/AtividadeHistoricoSection";
 import { AtividadeCard } from "@/components/atividades/AtividadeCard";
+import { BackLink } from "@/components/ui/BackLink";
 import { Card } from "@/components/ui/Card";
 import {
   agruparAtividadesPorTrilha,
@@ -59,6 +60,7 @@ export default function AtividadesPage() {
 
   return (
     <div className="space-y-5">
+      <BackLink href="/aprender" label="Voltar" />
       <div>
         <div className="flex items-center gap-2 mb-1">
           <ClipboardList size={22} className="text-accent" />

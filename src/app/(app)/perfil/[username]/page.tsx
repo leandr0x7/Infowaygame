@@ -12,6 +12,7 @@ import {
   ProfileTurmaInfo,
 } from "@/components/profile/ProfileSections";
 import { PublicProfileActions } from "@/components/profile/PublicProfileActions";
+import { ProfileFriendsSection } from "@/components/profile/ProfileFriendsSection";
 import { Card } from "@/components/ui/Card";
 import type { Profile, Streak, ProgressoTrilha, Turma } from "@/types/database";
 import { buildTurmaDisplayInfo } from "@/lib/data/turma";
@@ -141,11 +142,11 @@ export default function PerfilPublicoPage() {
     return (
       <div className="space-y-4">
         <Link
-          href="/ranking"
+          href="/pratica#ranking"
           className="inline-flex items-center gap-1 text-sm text-muted hover:text-foreground"
         >
           <ArrowLeft size={16} />
-          Voltar ao ranking
+          Voltar à Arena
         </Link>
         <Card className="text-center py-12">
           <p className="font-semibold mb-1">Perfil não encontrado</p>
@@ -163,11 +164,11 @@ export default function PerfilPublicoPage() {
   return (
     <div>
       <Link
-        href="/ranking"
+        href="/pratica#ranking"
         className="inline-flex items-center gap-1 text-sm text-muted hover:text-foreground mb-4"
       >
         <ArrowLeft size={16} />
-        Voltar ao ranking
+        Voltar à Arena
       </Link>
       <ProfileHeader profile={profile} turmaLabel={turmaInfo.turmaLabel} />
       <PublicProfileActions
@@ -176,6 +177,7 @@ export default function PerfilPublicoPage() {
         displayName={profile.display_name}
         codigoAluno={profile.codigo_aluno}
       />
+      <ProfileFriendsSection profileId={profile.id} />
       <ProfileTurmaInfo
         profile={profile}
         turmaInfo={turmaInfo}

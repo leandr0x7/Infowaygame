@@ -67,10 +67,14 @@ export function ArenaDueloGame() {
       if (uid) {
         const { data: profile } = await supabase
           .from("profiles")
-          .select("display_name")
+          .select("username, display_name")
           .eq("id", uid)
           .single();
-        setUserName(profile?.display_name ?? "Aluno");
+        setUserName(
+          profile?.username
+            ? `@${profile.username}`
+            : profile?.display_name ?? "Aluno"
+        );
       }
     });
   }, [supabase]);

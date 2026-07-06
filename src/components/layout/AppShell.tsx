@@ -15,6 +15,7 @@ import { TopStatsBar } from "./TopStatsBar";
 import { BottomNav } from "./BottomNav";
 
 import { StreakAlertToast } from "@/components/notifications/StreakAlertToast";
+import { usePresenceHeartbeat } from "@/hooks/usePresenceHeartbeat";
 
 
 
@@ -29,6 +30,8 @@ interface AppShellProps {
 
 
 export function AppShell({ children, showStats = true }: AppShellProps) {
+
+  usePresenceHeartbeat();
 
   const pathname = usePathname();
 
@@ -104,8 +107,6 @@ export function AppShell({ children, showStats = true }: AppShellProps) {
     );
 
     setUltimoDiaAtivo(streakRow?.ultimo_dia_ativo ?? null);
-
-    void supabase.rpc("touch_last_seen");
 
   }, []);
 

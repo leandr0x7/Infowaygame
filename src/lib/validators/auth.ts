@@ -8,7 +8,13 @@ export const loginSchema = z.object({
 export const cadastroSchema = z.object({
   email: z.string().email("E-mail inválido"),
   password: z.string().min(6, "Mínimo 6 caracteres"),
-  displayName: z.string().min(2, "Nome muito curto").max(50),
+  displayName: z
+    .string()
+    .min(3, "Nome muito curto")
+    .max(80, "Nome muito longo")
+    .refine((s) => s.trim().split(/\s+/).filter(Boolean).length >= 2, {
+      message: "Informe nome e sobrenome (nome completo)",
+    }),
   username: z
     .string()
     .min(3, "Mínimo 3 caracteres")

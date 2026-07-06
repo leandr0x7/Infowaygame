@@ -95,6 +95,14 @@ export function useNotifications() {
     setItems((prev) => prev.filter((n) => n.id !== id));
   }, []);
 
+  const excluirNotificacao = useCallback(
+    async (id: string) => {
+      setItems((prev) => prev.filter((n) => n.id !== id));
+      await supabase.rpc("excluir_notificacao", { p_id: id });
+    },
+    [supabase]
+  );
+
   const resolverDesafioDuelo = useCallback(
     async (conviteId: string) => {
       setItems((prev) =>
@@ -119,6 +127,7 @@ export function useNotifications() {
     marcarLida,
     marcarTodasLidas,
     removerItem,
+    excluirNotificacao,
     resolverDesafioDuelo,
     refetch: fetchItems,
   };

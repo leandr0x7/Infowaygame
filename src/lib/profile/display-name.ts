@@ -1,4 +1,4 @@
-/** Nome exibido na UI — prioriza nome_completo do cadastro. */
+/** Nome completo — apenas perfil próprio ou página de perfil da pessoa. */
 export function profileDisplayName(profile: {
   nome_completo?: string | null;
   display_name?: string | null;
@@ -9,4 +9,14 @@ export function profileDisplayName(profile: {
   const display = profile.display_name?.trim();
   if (display) return display;
   return profile.username?.trim() || "Aluno";
+}
+
+/** Nome público em ranking, arena, amigos e jogos — só @username. */
+export function profilePublicName(profile: {
+  username?: string | null;
+  display_name?: string | null;
+}): string {
+  const user = profile.username?.trim();
+  if (user) return `@${user}`;
+  return profile.display_name?.trim() || "Aluno";
 }

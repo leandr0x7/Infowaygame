@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { UserPlus, UserCheck, Clock, Swords } from "lucide-react";
+import { UserPlus, UserCheck, Clock, Swords, MessageCircle } from "lucide-react";
+import { buildAmigosChatUrl } from "@/lib/social/chat-url";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -110,8 +111,8 @@ export function PublicProfileActions({
     const payload = data as { success: boolean };
     if (payload.success) {
       setState(aceitar ? "friends" : "none");
-      setAmizadeId(null);
-      setMsg(aceitar ? `Você e ${displayName} agora são amigos!` : "Pedido recusado.");
+      if (!aceitar) setAmizadeId(null);
+      setMsg(aceitar ? `Pedido aceito — você e ${displayName} agora são amigos!` : "Pedido recusado.");
     }
   }
 
@@ -170,6 +171,13 @@ export function PublicProfileActions({
             <UserCheck size={16} />
             Vocês são amigos
           </div>
+          <Link
+            href={buildAmigosChatUrl(username)}
+            className="flex items-center justify-center gap-2 rounded-xl border border-surface-border bg-surface-elevated py-2.5 text-sm font-semibold text-foreground hover:bg-surface-elevated/80"
+          >
+            <MessageCircle size={16} />
+            Mandar mensagem
+          </Link>
           <Link
             href="/pratica"
             className="flex items-center justify-center gap-2 rounded-xl border border-accent/30 bg-accent/10 py-2.5 text-sm font-semibold text-accent hover:bg-accent/15"

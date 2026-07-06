@@ -5,6 +5,7 @@ import { ArrowLeft, Swords } from "lucide-react";
 import { ArenaModeSelector } from "@/components/arena/ArenaModeSelector";
 import { ArenaLeagueHeader } from "@/components/arena/ArenaLeagueHeader";
 import { ArenaLeaderboardPreview } from "@/components/arena/ArenaLeaderboardPreview";
+import { ArenaRankingSection } from "@/components/arena/ArenaRankingSection";
 import { PatentesInfoModal } from "@/components/gamification/PatentesInfoModal";
 import { PatentesRankingTable } from "@/components/gamification/PatentesRankingTable";
 import { getPatente } from "@/lib/gamification/patentes";
@@ -41,6 +42,8 @@ export function ArenaHub() {
       <ArenaModeSelector />
 
       <ArenaLeaderboardPreview ranking={ranking} loading={rankingLoading} />
+
+      <ArenaRankingSection />
 
       <PatentesRankingTable patenteAtual={patenteAtual} />
     </div>

@@ -7,6 +7,7 @@ import { Crown, Medal } from "lucide-react";
 import { getPatente } from "@/lib/gamification/patentes";
 import { bounceIn, staggerContainer } from "@/lib/motion/presets";
 import { isRemoteAvatarUrl } from "@/lib/avatars";
+import { profilePublicName } from "@/lib/profile/display-name";
 import type { ArenaLeaderboardEntry } from "@/hooks/useArenaLeaderboard";
 
 interface ArenaRankRowProps {
@@ -23,7 +24,7 @@ const podiumStyles = {
 };
 
 function EntryAvatar({ entry }: { entry: ArenaLeaderboardEntry }) {
-  const initial = (entry.display_name || entry.username).charAt(0).toUpperCase();
+  const initial = (entry.username || "A").charAt(0).toUpperCase();
 
   if (entry.avatar_url) {
     return (
@@ -79,10 +80,7 @@ function ArenaRankRow({ entry, isCurrentUser, isMeuAluno, podium }: ArenaRankRow
       <EntryAvatar entry={entry} />
       <div className="flex-1 min-w-0">
         <p className="font-semibold truncate">
-          {entry.display_name}
-          {entry.username && (
-            <span className="text-xs text-muted font-normal ml-1">@{entry.username}</span>
-          )}
+          {profilePublicName(entry)}
           {isCurrentUser && (
             <span className="text-xs text-accent ml-1">(você)</span>
           )}

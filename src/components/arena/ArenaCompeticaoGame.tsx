@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Play, Trophy } from "lucide-react";
@@ -54,6 +54,37 @@ export function ArenaCompeticaoGame() {
   const [timerRunning, setTimerRunning] = useState(false);
   const [ultimosPontos, setUltimosPontos] = useState(0);
   const [saindo, setSaindo] = useState(false);
+  const [partidaPendente, setPartidaPendente] = useState<{
+    partida_id: string;
+    respondidas: number;
+    questoes_total: number;
+  } | null>(null);
+  const [encerrandoPendente, setEncerrandoPendente] = useState(false);
+
+  const carregarPartidaPendente = useCallback(async () => {
+    const { data } = await supabase.rpc("obter_partida_competitiva_pendente");
+    const payload = data as {
+      pendente?: boolean;
+      partida_id?: string;
+      respondidas?: number;
+      questoes_total?: number;
+    } | null;
+    if (payload?.pendente && payload.partida_id) {
+      setPartidaPendente({
+        partida_id: payload.partida_id,
+        respondidas: payload.respondidas ?? 0,
+        questoes_total: payload.questoes_total ?? 8,
+      });
+    } else {
+      setPartidaPendente(null);
+    }
+  }, [supabase]);
+
+  useEffect(() => {
+    if (fase === "menu") {
+      void carregarPartidaPendente();
+    }
+  }, [fase, carregarPartidaPendente]);
 
   const resetJogo = useCallback(() => {
     acertosRef.current = 0;
@@ -234,6 +265,27 @@ export function ArenaCompeticaoGame() {
     void submitCompeticaoAnswer({}, true);
   }
 
+  async function encerrarPartidaPendente() {
+    const id = partidaPendente?.partida_id;
+    if (!id || encerrandoPendente) return;
+    setEncerrandoPendente(true);
+    setErro("");
+
+    const { error } = await supabase.rpc("abandonar_arena_competitiva", {
+      p_partida_id: id,
+    });
+
+    setEncerrandoPendente(false);
+
+    if (error) {
+      setErro("Não foi possível encerrar a rodada anterior.");
+      return;
+    }
+
+    setPartidaPendente(null);
+    setErro("");
+  }
+
   async function sairDaRodada() {
     if (!partidaId || saindo) return;
     setSaindo(true);
@@ -260,6 +312,7 @@ export function ArenaCompeticaoGame() {
       contou_ranking: res.contou_ranking,
     });
     refreshRanking();
+    setPartidaPendente(null);
   }
 
   function voltarMenu() {
@@ -268,6 +321,7 @@ export function ArenaCompeticaoGame() {
     setSaveWarning("");
     resetJogo();
     refreshRanking();
+    void carregarPartidaPendente();
     router.refresh();
   }
 
@@ -410,7 +464,42 @@ export function ArenaCompeticaoGame() {
 
       <ArenaLeagueHeader ranking={ranking} loading={rankingLoading} />
 
-      {erro && <p className="text-sm text-red-400">{erro}</p>}
+      {partidaPendente && (
+        <Card className="border-amber-500/40 bg-amber-500/10 p-4 space-y-3">
+          <p className="text-sm">
+            <span className="font-semibold text-amber-200">Rodada não finalizada.</span>{" "}
+            Você saiu no meio da partida ({partidaPendente.respondidas}/
+            {partidaPendente.questoes_total} questões). Encerre para iniciar uma nova.
+          </p>
+          <Button
+            type="button"
+            variant="secondary"
+            fullWidth
+            disabled={encerrandoPendente || loading}
+            onClick={() => void encerrarPartidaPendente()}
+          >
+            {encerrandoPendente ? "Encerrando…" : "Encerrar rodada anterior"}
+          </Button>
+        </Card>
+      )}
+
+      {erro && (
+        <div className="space-y-2">
+          <p className="text-sm text-red-400">{erro}</p>
+          {partidaPendente && erro.includes("partida em andamento") && (
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              fullWidth
+              disabled={encerrandoPendente}
+              onClick={() => void encerrarPartidaPendente()}
+            >
+              Encerrar rodada e tentar de novo
+            </Button>
+          )}
+        </div>
+      )}
 
       <div className="rounded-2xl border-2 border-[#46a302]/40 bg-gradient-to-br from-[#58cc02]/15 via-accent/10 to-surface-elevated p-5 space-y-4 shadow-lg shadow-[#58cc02]/10">
         <div className="flex flex-col items-center gap-2 text-center">
@@ -429,7 +518,7 @@ export function ArenaCompeticaoGame() {
           variant="duolingo"
           size="lg"
           fullWidth
-          disabled={loading}
+          disabled={loading || !!partidaPendente || encerrandoPendente}
           onClick={iniciarCompeticao}
           className="gap-2 text-base normal-case tracking-normal"
         >

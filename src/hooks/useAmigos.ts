@@ -3,21 +3,20 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { normalizeCodigoAmigo } from "@/lib/validators/codigo-amigo";
-import type {
-  AmigoComRanking,
-} from "@/types/arena-duelo";
+import type { AmigoComRanking } from "@/types/arena-duelo";
+import { PRESENCE_HEARTBEAT_MS } from "@/hooks/usePresenceHeartbeat";
 
 export function useAmigos() {
   const supabase = createClient();
   const [amigos, setAmigos] = useState<AmigoComRanking[]>([]);
   const [pendentes, setPendentes] = useState<
-    { id: string; display_name: string; usuario_envio_id: string }[]
+    { id: string; display_name: string; username?: string; usuario_envio_id: string }[]
   >([]);
   const [loading, setLoading] = useState(true);
   const [erro, setErro] = useState("");
 
-  const refresh = useCallback(async () => {
-    setLoading(true);
+  const refresh = useCallback(async (opts?: { silent?: boolean }) => {
+    if (!opts?.silent) setLoading(true);
     setErro("");
 
     const {
@@ -29,7 +28,7 @@ export function useAmigos() {
       user
         ? supabase
             .from("amizades")
-            .select("id, usuario_envio_id, usuario_envio:profiles!usuario_envio_id(display_name)")
+            .select("id, usuario_envio_id, usuario_envio:profiles!usuario_envio_id(display_name, username)")
             .eq("status", "pendente")
             .eq("usuario_recebe_id", user.id)
         : Promise.resolve({ data: null, error: null }),
@@ -51,16 +50,24 @@ export function useAmigos() {
             id: row.id as string,
             usuario_envio_id: row.usuario_envio_id as string,
             display_name: (profile as { display_name?: string } | null)?.display_name ?? "Aluno",
+            username: (profile as { username?: string } | null)?.username,
           };
         })
       );
     }
 
-    setLoading(false);
+    if (!opts?.silent) setLoading(false);
   }, [supabase]);
 
   useEffect(() => {
-    refresh();
+    void refresh();
+  }, [refresh]);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      void refresh({ silent: true });
+    }, PRESENCE_HEARTBEAT_MS);
+    return () => clearInterval(id);
   }, [refresh]);
 
   const buscarPorCodigo = useCallback(

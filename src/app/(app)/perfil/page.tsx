@@ -16,6 +16,7 @@ import {
   ProfileTurmaInfo,
   CodigoAlunoCard,
 } from "@/components/profile/ProfileSections";
+import { ProfileFriendsSection } from "@/components/profile/ProfileFriendsSection";
 import type { Profile, Streak, ProgressoTrilha, Turma } from "@/types/database";
 import { buildTurmaDisplayInfo } from "@/lib/data/turma";
 
@@ -328,12 +329,7 @@ export default function PerfilPage() {
       />
       {profile.codigo_aluno && <CodigoAlunoCard codigo={profile.codigo_aluno} />}
 
-      <Link
-        href="/amigos"
-        className="flex items-center justify-center gap-2 rounded-xl border border-surface-border bg-surface-elevated py-3 text-sm font-semibold text-accent hover:bg-surface-elevated/80"
-      >
-        Ver lista de amigos
-      </Link>
+      <ProfileFriendsSection profileId={profile.id} isOwn />
       <ProfileTurmaInfo
         profile={profile}
         turmaInfo={turmaInfo}

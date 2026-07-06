@@ -7,6 +7,9 @@ import { Input } from "@/components/ui/Input";
 import { Card } from "@/components/ui/Card";
 import { questaoSchema } from "@/lib/validators/auth";
 import type { QuestaoTipo } from "@/types/database";
+import type { AtividadeCheckinResumo, AlunoCheckins } from "@/lib/data/turma-checkins";
+import { profilePublicName } from "@/lib/profile/display-name";
+import { ChevronDown, ChevronRight, Check, Minus } from "lucide-react";
 
 interface QuestionFormProps {
   quizzes: { id: string; label: string }[];
@@ -323,19 +326,90 @@ interface TurmaManagerProps {
   turmas: { id: string; nome: string; ano_letivo: string }[];
   codes: { id: string; turma_id: string; code: string; uses_count: number; max_uses: number }[];
   alunosPorTurma: Record<string, { id: string; display_name: string; username: string }[]>;
+  atividades?: AtividadeCheckinResumo[];
+  checkinsPorAluno?: Record<string, AlunoCheckins>;
+  isSuperAdmin?: boolean;
 }
 
-export function TurmaManager({ turmas, codes, alunosPorTurma }: TurmaManagerProps) {
+function AlunoCheckinsBar({
+  aluno,
+  atividades,
+  checkins,
+}: {
+  aluno: { id: string; username: string };
+  atividades: AtividadeCheckinResumo[];
+  checkins?: AlunoCheckins;
+}) {
+  const entregues = checkins?.entregues ?? 0;
+  const total = checkins?.total ?? atividades.length;
+  const pct = total > 0 ? Math.round((entregues / total) * 100) : 0;
+
+  return (
+    <li className="border border-surface-border/60 rounded-lg p-2 space-y-2">
+      <div className="flex justify-between gap-2 items-center">
+        <span className="text-sm font-semibold">{profilePublicName(aluno)}</span>
+        <span className="text-xs text-muted tabular-nums">
+          {entregues}/{total} atividades
+        </span>
+      </div>
+      <div className="h-1.5 rounded-full bg-surface-border overflow-hidden">
+        <div
+          className="h-full bg-accent transition-all"
+          style={{ width: `${pct}%` }}
+        />
+      </div>
+      {atividades.length > 0 && (
+        <div className="flex flex-wrap gap-1">
+          {atividades.map((a) => {
+            const ok = checkins?.porAtividade[a.id];
+            return (
+              <span
+                key={a.id}
+                title={a.titulo}
+                className={`inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[10px] font-medium ${
+                  ok
+                    ? "bg-green-500/15 text-green-400"
+                    : "bg-surface-elevated text-muted"
+                }`}
+              >
+                {ok ? <Check size={10} /> : <Minus size={10} />}
+                A{a.ordem_global}
+              </span>
+            );
+          })}
+        </div>
+      )}
+    </li>
+  );
+}
+
+export function TurmaManager({
+  turmas,
+  codes,
+  alunosPorTurma,
+  atividades = [],
+  checkinsPorAluno = {},
+  isSuperAdmin = false,
+}: TurmaManagerProps) {
   const [nome, setNome] = useState("");
   const [message, setMessage] = useState("");
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [expandedId, setExpandedId] = useState<string | null>(null);
   const supabase = createClient();
 
   async function createTurma(e: React.FormEvent) {
     e.preventDefault();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
     const { data: turma } = await supabase
       .from("turmas")
-      .insert({ nome, ano_letivo: new Date().getFullYear().toString() })
+      .insert({
+        nome,
+        ano_letivo: new Date().getFullYear().toString(),
+        professor_id: user?.id ?? null,
+      })
       .select("id")
       .single();
 
@@ -381,48 +455,71 @@ export function TurmaManager({ turmas, codes, alunosPorTurma }: TurmaManagerProp
       </Card>
       <Card>
         <h2 className="text-lg font-bold mb-4">Turmas e Códigos</h2>
-        <div className="space-y-3">
+        <div className="space-y-2">
           {turmas.map((t) => {
             const turmaCodes = codes.filter((c) => c.turma_id === t.id);
             const alunos = alunosPorTurma[t.id] ?? [];
+            const expanded = expandedId === t.id;
             return (
               <div
                 key={t.id}
-                className="border border-surface-border rounded-xl p-3"
+                className="border border-surface-border rounded-xl overflow-hidden"
               >
-                <p className="font-semibold">{t.nome}</p>
-                <p className="text-xs text-muted">{t.ano_letivo}</p>
                 <button
                   type="button"
-                  onClick={() => deleteTurma(t.id, t.nome)}
-                  disabled={deletingId === t.id}
-                  className="mt-2 text-xs text-red-400 hover:text-red-300 disabled:opacity-50"
+                  onClick={() => setExpandedId(expanded ? null : t.id)}
+                  className="w-full flex items-center gap-2 p-3 text-left hover:bg-surface-elevated/50 transition-colors"
                 >
-                  {deletingId === t.id ? "Excluindo..." : "Excluir turma"}
-                </button>
-                {turmaCodes.map((c) => (
-                  <p key={c.id} className="text-sm mt-1">
-                    Código: <span className="text-accent font-mono">{c.code}</span>{" "}
-                    ({c.uses_count}/{c.max_uses} usos)
-                  </p>
-                ))}
-                <div className="mt-3 border-t border-surface-border pt-3">
-                  <p className="text-xs font-semibold text-muted mb-2">
-                    Alunos ({alunos.length})
-                  </p>
-                  {alunos.length === 0 ? (
-                    <p className="text-xs text-muted">Nenhum aluno matriculado.</p>
+                  {expanded ? (
+                    <ChevronDown size={18} className="text-muted shrink-0" />
                   ) : (
-                    <ul className="space-y-1 max-h-40 overflow-y-auto">
-                      {alunos.map((a) => (
-                        <li key={a.id} className="text-sm flex justify-between gap-2">
-                          <span>{a.display_name}</span>
-                          <span className="text-muted text-xs">@{a.username}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    <ChevronRight size={18} className="text-muted shrink-0" />
                   )}
-                </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="font-semibold truncate">{t.nome}</p>
+                    <p className="text-xs text-muted">
+                      {t.ano_letivo} · {alunos.length} aluno{alunos.length !== 1 ? "s" : ""}
+                    </p>
+                  </div>
+                </button>
+
+                {expanded && (
+                  <div className="px-3 pb-3 border-t border-surface-border pt-3 space-y-3">
+                    <button
+                      type="button"
+                      onClick={() => deleteTurma(t.id, t.nome)}
+                      disabled={deletingId === t.id}
+                      className="text-xs text-red-400 hover:text-red-300 disabled:opacity-50"
+                    >
+                      {deletingId === t.id ? "Excluindo..." : "Excluir turma"}
+                    </button>
+                    {turmaCodes.map((c) => (
+                      <p key={c.id} className="text-sm">
+                        Código: <span className="text-accent font-mono">{c.code}</span>{" "}
+                        ({c.uses_count}/{c.max_uses} usos)
+                      </p>
+                    ))}
+                    <div>
+                      <p className="text-xs font-semibold text-muted mb-2">
+                        Alunos e check-ins de atividades
+                      </p>
+                      {alunos.length === 0 ? (
+                        <p className="text-xs text-muted">Nenhum aluno matriculado.</p>
+                      ) : (
+                        <ul className="space-y-2 max-h-96 overflow-y-auto">
+                          {alunos.map((a) => (
+                            <AlunoCheckinsBar
+                              key={a.id}
+                              aluno={a}
+                              atividades={atividades}
+                              checkins={checkinsPorAluno[a.id]}
+                            />
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </div>
+                )}
               </div>
             );
           })}

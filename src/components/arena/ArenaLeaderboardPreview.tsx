@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Card } from "@/components/ui/Card";
 import { isRemoteAvatarUrl } from "@/lib/avatars";
+import { profilePublicName } from "@/lib/profile/display-name";
 import type { ArenaRankingState } from "@/hooks/useArenaRanking";
 
 interface ArenaLeaderboardPreviewProps {
@@ -16,7 +17,7 @@ export function ArenaLeaderboardPreview({
   loading,
 }: ArenaLeaderboardPreviewProps) {
   return (
-    <Link href="/ranking">
+    <Link href="/pratica#ranking">
       <Card className="p-3 hover:border-accent/40 transition-colors">
         <div className="flex items-center justify-between gap-2 mb-2">
           <p className="text-xs font-semibold uppercase tracking-wide text-muted">
@@ -33,7 +34,7 @@ export function ArenaLeaderboardPreview({
         ) : (
           <ul className="space-y-2">
             {(ranking?.leaderboard ?? []).slice(0, 5).map((e) => {
-              const initial = (e.display_name || e.username).charAt(0).toUpperCase();
+              const initial = (e.username || "A").charAt(0).toUpperCase();
               return (
                 <li
                   key={e.profile_id}
@@ -58,10 +59,7 @@ export function ArenaLeaderboardPreview({
                     </div>
                   )}
                   <span className="flex-1 truncate font-medium">
-                    {e.display_name || e.username}
-                    {e.username && (
-                      <span className="text-muted text-[10px] ml-1">@{e.username}</span>
-                    )}
+                    {profilePublicName(e)}
                   </span>
                   <span className="font-bold tabular-nums">{e.pontos_temporada} PA</span>
                 </li>

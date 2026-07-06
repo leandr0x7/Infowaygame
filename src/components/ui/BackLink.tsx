@@ -1,0 +1,24 @@
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+
+interface BackLinkProps {
+  href: string;
+  label?: string;
+  className?: string;
+}
+
+export function BackLink({
+  href,
+  label = "Voltar",
+  className = "",
+}: BackLinkProps) {
+  return (
+    <Link
+      href={href}
+      className={`inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent transition-colors ${className}`}
+    >
+      <ArrowLeft size={16} />
+      {label}
+    </Link>
+  );
+}

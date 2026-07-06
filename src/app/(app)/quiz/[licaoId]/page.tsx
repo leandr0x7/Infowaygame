@@ -11,6 +11,7 @@ import { FeedbackCard } from "@/components/quiz/FeedbackCard";
 import { WindowsSimulator } from "@/components/quiz/windows/WindowsSimulator";
 import { KeyboardSimulator } from "@/components/quiz/keyboard/KeyboardSimulator";
 import { RewardScreen } from "@/components/rewards/RewardScreen";
+import { AprenderBackLink } from "@/components/learn/AprenderModeSelector";
 import { Button } from "@/components/ui/Button";
 import { slideInOut } from "@/lib/motion/presets";
 import {
@@ -186,6 +187,7 @@ export default function QuizPage() {
 
   return (
     <div className="space-y-6 pb-4">
+      <AprenderBackLink label="Voltar ao Aprender" />
       <div className="flex items-center justify-between">
         <span className="text-sm text-muted">
           {session.currentIndex + 1} / {session.total}

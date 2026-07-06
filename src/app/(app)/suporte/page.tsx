@@ -1,6 +1,7 @@
 "use client";
 
 import { LifeBuoy } from "lucide-react";
+import { BackLink } from "@/components/ui/BackLink";
 import {
   AjudaRapidaGrid,
   FaqSection,
@@ -11,6 +12,7 @@ import { SuporteForms } from "@/components/suporte/SuporteForms";
 export default function SuportePage() {
   return (
     <div className="space-y-8 pb-4">
+      <BackLink href="/aprender" label="Voltar" />
       <div className="flex items-start gap-3">
         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent/15 border border-accent/30">
           <LifeBuoy size={26} className="text-accent" />
