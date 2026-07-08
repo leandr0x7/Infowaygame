@@ -4,7 +4,7 @@ import { useParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { createClient } from "@/lib/supabase/client";
-import { useQuizSession } from "@/hooks/useQuizSession";
+import { useQuizSession, type QuizResumeState } from "@/hooks/useQuizSession";
 import { PracticeContextPanel } from "@/components/quiz/PracticeContextPanel";
 import { QuizQuestionRenderer } from "@/components/quiz/QuizQuestionRenderer";
 import { FeedbackCard } from "@/components/quiz/FeedbackCard";
@@ -24,83 +24,35 @@ import type { Questao } from "@/types/database";
 
 const MILESTONES = [25, 50, 75, 100];
 
-export default function QuizPage() {
-  const params = useParams();
-  const licaoId = params.licaoId as string;
-  const [questoes, setQuestoes] = useState<Questao[]>([]);
-  const [quizId, setQuizId] = useState("");
-  const [loading, setLoading] = useState(true);
+function QuizRunner({
+  quizId,
+  questoes,
+  licaoId,
+  resume,
+  trilhaSlug,
+  streak,
+  onStreakRefresh,
+}: {
+  quizId: string;
+  questoes: Questao[];
+  licaoId: string;
+  resume: QuizResumeState | null;
+  trilhaSlug: string | null;
+  streak: number;
+  onStreakRefresh: (value: number) => void;
+}) {
   const [direction, setDirection] = useState(1);
   const [flashProgress, setFlashProgress] = useState(false);
-  const [streak, setStreak] = useState(0);
   const crossedMilestones = useRef<Set<number>>(new Set());
   const supabase = createClient();
 
-  useEffect(() => {
-    async function load() {
-      const [{ data: quiz }, { data: streakRow }] = await Promise.all([
-        supabase.from("quizzes").select("id").eq("licao_id", licaoId).single(),
-        supabase.auth.getUser().then(async ({ data: { user } }) => {
-          if (!user) return { data: null };
-          return supabase
-            .from("streaks")
-            .select("semanas_consecutivas")
-            .eq("profile_id", user.id)
-            .maybeSingle();
-        }),
-      ]);
-
-      if (streakRow?.semanas_consecutivas) {
-        setStreak(streakRow.semanas_consecutivas);
-      }
-
-      if (!quiz) {
-        setLoading(false);
-        return;
-      }
-      setQuizId(quiz.id);
-
-      const [{ data: qs }, revisoes] = await Promise.all([
-        supabase
-          .from("questoes")
-          .select("*, alternativas(*)")
-          .eq("quiz_id", quiz.id)
-          .order("ordem"),
-        fetchRevisoesPendentes(supabase, 2),
-      ]);
-
-      const lessonQuestions: Questao[] = (qs ?? []).map((q) => ({
-        ...q,
-        alternativas: (q.alternativas as Questao["alternativas"])?.sort(
-          (a, b) => a!.ordem - b!.ordem
-        ),
-      })) as Questao[];
-
-      const reviewQuestions: Questao[] = revisoes.map((r, i) => ({
-        id: r.variante_id ?? r.questao_origem_id,
-        quiz_id: quiz.id,
-        enunciado: r.enunciado,
-        tipo: r.formato,
-        ordem: -10 + i,
-        explicacao: r.explicacao,
-        dificuldade: r.dificuldade,
-        alternativas: r.alternativas,
-        revisao_id: r.revisao_id,
-        questao_origem_id: r.questao_origem_id,
-      }));
-
-      const merged = sortQuestoesPorDificuldade([
-        ...reviewQuestions,
-        ...lessonQuestions,
-      ]);
-
-      setQuestoes(merged);
-      setLoading(false);
-    }
-    load();
-  }, [licaoId]);
-
-  const session = useQuizSession(quizId, questoes, licaoId);
+  const session = useQuizSession(
+    quizId,
+    questoes,
+    licaoId,
+    resume,
+    trilhaSlug
+  );
 
   const progress =
     session.total > 0
@@ -131,29 +83,11 @@ export default function QuizPage() {
         .eq("profile_id", user.id)
         .maybeSingle();
       if (data?.semanas_consecutivas != null) {
-        setStreak(data.semanas_consecutivas);
+        onStreakRefresh(data.semanas_consecutivas);
       }
     }
     void refreshStreak();
-  }, [session.finished]);
-
-  if (loading) {
-    return (
-      <div className="space-y-4 py-12 animate-pulse">
-        <div className="h-2 bg-surface-elevated rounded-full" />
-        <div className="h-32 bg-surface-elevated rounded-2xl" />
-        <div className="h-12 bg-surface-elevated rounded-xl" />
-      </div>
-    );
-  }
-
-  if (questoes.length === 0) {
-    return (
-      <p className="text-center text-muted py-12">
-        Nenhuma pergunta nesta lição ainda.
-      </p>
-    );
-  }
+  }, [session.finished, onStreakRefresh, supabase]);
 
   if (session.finished && session.quizResult) {
     return (
@@ -187,7 +121,14 @@ export default function QuizPage() {
 
   return (
     <div className="space-y-6 pb-4">
-      <AprenderBackLink label="Voltar ao Aprender" />
+      <AprenderBackLink
+        label="Voltar à trilha"
+        href={
+          trilhaSlug
+            ? `/aprender/trilhas?trilha=${encodeURIComponent(trilhaSlug)}`
+            : "/aprender/trilhas"
+        }
+      />
       <div className="flex items-center justify-between">
         <span className="text-sm text-muted">
           {session.currentIndex + 1} / {session.total}
@@ -291,5 +232,169 @@ export default function QuizPage() {
         )}
       </AnimatePresence>
     </div>
+  );
+}
+
+export default function QuizPage() {
+  const params = useParams();
+  const licaoId = params.licaoId as string;
+  const [questoes, setQuestoes] = useState<Questao[]>([]);
+  const [quizId, setQuizId] = useState("");
+  const [trilhaSlug, setTrilhaSlug] = useState<string | null>(null);
+  const [resume, setResume] = useState<QuizResumeState | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [streak, setStreak] = useState(0);
+  const supabase = createClient();
+
+  useEffect(() => {
+    async function load() {
+      const [{ data: licao }, { data: streakRow }] = await Promise.all([
+        supabase
+          .from("licoes")
+          .select("id, modulos(trilhas(slug))")
+          .eq("id", licaoId)
+          .single(),
+        supabase.auth.getUser().then(async ({ data: { user } }) => {
+          if (!user) return { data: null };
+          return supabase
+            .from("streaks")
+            .select("semanas_consecutivas")
+            .eq("profile_id", user.id)
+            .maybeSingle();
+        }),
+      ]);
+
+      const slug =
+        (licao?.modulos as { trilhas?: { slug?: string } } | null)?.trilhas
+          ?.slug ?? null;
+      setTrilhaSlug(slug);
+
+      const [{ data: quiz }, { data: { user } }] = await Promise.all([
+        supabase.from("quizzes").select("id").eq("licao_id", licaoId).single(),
+        supabase.auth.getUser(),
+      ]);
+
+      if (streakRow?.semanas_consecutivas) {
+        setStreak(streakRow.semanas_consecutivas);
+      }
+
+      if (!quiz) {
+        setLoading(false);
+        return;
+      }
+      setQuizId(quiz.id);
+
+      const [{ data: qs }, revisoes] = await Promise.all([
+        supabase
+          .from("questoes")
+          .select("*, alternativas(*)")
+          .eq("quiz_id", quiz.id)
+          .order("ordem"),
+        fetchRevisoesPendentes(supabase, 2),
+      ]);
+
+      const lessonQuestions: Questao[] = (qs ?? []).map((q) => ({
+        ...q,
+        alternativas: (q.alternativas as Questao["alternativas"])?.sort(
+          (a, b) => a!.ordem - b!.ordem
+        ),
+      })) as Questao[];
+
+      const reviewQuestions: Questao[] = revisoes.map((r, i) => ({
+        id: r.variante_id ?? r.questao_origem_id,
+        quiz_id: quiz.id,
+        enunciado: r.enunciado,
+        tipo: r.formato,
+        ordem: -10 + i,
+        explicacao: r.explicacao,
+        dificuldade: r.dificuldade,
+        alternativas: r.alternativas,
+        revisao_id: r.revisao_id,
+        questao_origem_id: r.questao_origem_id,
+      }));
+
+      const merged = sortQuestoesPorDificuldade([
+        ...reviewQuestions,
+        ...lessonQuestions,
+      ]);
+
+      let resumeState: QuizResumeState | null = null;
+      if (user) {
+        const { data: tentativa } = await supabase
+          .from("tentativas_quiz")
+          .select("id")
+          .eq("quiz_id", quiz.id)
+          .eq("profile_id", user.id)
+          .is("finalizado_em", null)
+          .order("iniciado_em", { ascending: false })
+          .limit(1)
+          .maybeSingle();
+
+        if (tentativa) {
+          const { data: respostas } = await supabase
+            .from("respostas_aluno")
+            .select("questao_id, alternativa_id, correta")
+            .eq("tentativa_id", tentativa.id);
+
+          const answersMap: Record<string, string> = {};
+          for (const r of respostas ?? []) {
+            const questao = merged.find(
+              (q) => (q.questao_origem_id ?? q.id) === r.questao_id
+            );
+            if (!questao) continue;
+            answersMap[questao.id] =
+              r.alternativa_id ?? (r.correta ? "practice_ok" : "answered");
+          }
+
+          const firstUnanswered = merged.findIndex((q) => !answersMap[q.id]);
+          const resumeIndex =
+            firstUnanswered === -1
+              ? Math.max(0, merged.length - 1)
+              : firstUnanswered;
+
+          resumeState = {
+            tentativaId: tentativa.id,
+            answers: answersMap,
+            currentIndex: resumeIndex,
+          };
+        }
+      }
+
+      setResume(resumeState);
+      setQuestoes(merged);
+      setLoading(false);
+    }
+    load();
+  }, [licaoId, supabase]);
+
+  if (loading) {
+    return (
+      <div className="space-y-4 py-12 animate-pulse">
+        <div className="h-2 bg-surface-elevated rounded-full" />
+        <div className="h-32 bg-surface-elevated rounded-2xl" />
+        <div className="h-12 bg-surface-elevated rounded-xl" />
+      </div>
+    );
+  }
+
+  if (questoes.length === 0) {
+    return (
+      <p className="text-center text-muted py-12">
+        Nenhuma pergunta nesta lição ainda.
+      </p>
+    );
+  }
+
+  return (
+    <QuizRunner
+      key={`${quizId}-${resume?.tentativaId ?? "new"}`}
+      quizId={quizId}
+      questoes={questoes}
+      licaoId={licaoId}
+      resume={resume}
+      trilhaSlug={trilhaSlug}
+      streak={streak}
+      onStreakRefresh={setStreak}
+    />
   );
 }

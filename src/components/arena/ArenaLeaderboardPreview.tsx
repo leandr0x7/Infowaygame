@@ -61,7 +61,7 @@ export function ArenaLeaderboardPreview({
                   <span className="flex-1 truncate font-medium">
                     {profilePublicName(e)}
                   </span>
-                  <span className="font-bold tabular-nums">{e.pontos_temporada} PA</span>
+                  <span className="font-bold tabular-nums">{e.pontos_temporada} pts</span>
                 </li>
               );
             })}

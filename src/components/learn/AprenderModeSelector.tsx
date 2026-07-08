@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-import { GraduationCap, Monitor, type LucideIcon } from "lucide-react";
+import { GraduationCap, Lock, Monitor, type LucideIcon } from "lucide-react";
 import { springBounce } from "@/lib/motion/presets";
 
 export type ModoAprender = "trilhas" | "computador";
@@ -20,6 +20,7 @@ interface ModoConfig {
   iconRing: string;
   iconColor: string;
   dotActive: string;
+  locked?: boolean;
 }
 
 const MODOS: ModoConfig[] = [
@@ -39,14 +40,15 @@ const MODOS: ModoConfig[] = [
     key: "computador",
     href: "/aprender/computador",
     label: "Computador Online",
-    subtitle: "Simule Windows e teclado no celular · prática por assunto",
-    badge: "Simulação",
+    subtitle: "Temporariamente bloqueado — em breve",
+    badge: "Em breve",
     icon: Monitor,
     glowClass: "arena-mode-glow-duel",
     gradient: "from-sky-500/25 via-indigo-600/10 to-surface-elevated",
     iconRing: "bg-sky-500/20 ring-2 ring-sky-400/50",
     iconColor: "text-sky-400",
     dotActive: "bg-sky-400 shadow-[0_0_10px_rgba(56,189,248,0.8)]",
+    locked: true,
   },
 ];
 
@@ -62,9 +64,64 @@ export function AprenderModeSelector({ activeModo = null }: AprenderModeSelector
       {MODOS.map((m, i) => {
         const Icon = m.icon;
         const active =
-          activeModo === m.key ||
-          pathname === m.href ||
-          pathname.startsWith(`${m.href}/`);
+          !m.locked &&
+          (activeModo === m.key ||
+            pathname === m.href ||
+            pathname.startsWith(`${m.href}/`));
+
+        const cardClass = `relative block w-full overflow-hidden rounded-2xl border-2 p-4 text-left transition-all duration-300 bg-gradient-to-br ${m.gradient} ${
+          m.locked
+            ? "border-surface-border/60 opacity-55 cursor-not-allowed"
+            : active
+              ? `border-transparent ${m.glowClass} scale-[1.02]`
+              : "border-surface-border/80 opacity-85 hover:opacity-100 hover:border-surface-border"
+        }`;
+
+        const content = (
+          <div className="relative flex items-center gap-4">
+            <motion.div
+              animate={active ? { scale: [1, 1.06, 1] } : { scale: 1 }}
+              transition={
+                active
+                  ? { duration: 2, repeat: Infinity, ease: "easeInOut" }
+                  : undefined
+              }
+              className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl ${m.iconRing}`}
+            >
+              {m.locked ? (
+                <Lock size={28} className="text-muted" strokeWidth={2.25} />
+              ) : (
+                <Icon size={32} className={m.iconColor} strokeWidth={2.25} />
+              )}
+            </motion.div>
+
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-lg font-bold tracking-tight">{m.label}</span>
+                {m.badge && (
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
+                      m.locked
+                        ? "bg-amber-500/20 text-amber-300"
+                        : active
+                          ? "bg-white/15 text-foreground"
+                          : "bg-surface-border/60 text-muted"
+                    }`}
+                  >
+                    {m.badge}
+                  </span>
+                )}
+              </div>
+              <p className="mt-0.5 text-xs text-muted leading-snug">{m.subtitle}</p>
+            </div>
+
+            <div
+              className={`h-3 w-3 shrink-0 rounded-full transition-all ${
+                active ? m.dotActive : "bg-surface-border"
+              }`}
+            />
+          </div>
+        );
 
         return (
           <motion.div
@@ -73,52 +130,19 @@ export function AprenderModeSelector({ activeModo = null }: AprenderModeSelector
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.07, ...springBounce }}
           >
-            <Link
-              href={m.href}
-              className={`relative block w-full overflow-hidden rounded-2xl border-2 p-4 text-left transition-all duration-300 bg-gradient-to-br ${m.gradient} ${
-                active
-                  ? `border-transparent ${m.glowClass} scale-[1.02]`
-                  : "border-surface-border/80 opacity-85 hover:opacity-100 hover:border-surface-border"
-              }`}
-            >
-              <div className="relative flex items-center gap-4">
-                <motion.div
-                  animate={active ? { scale: [1, 1.06, 1] } : { scale: 1 }}
-                  transition={
-                    active
-                      ? { duration: 2, repeat: Infinity, ease: "easeInOut" }
-                      : undefined
-                  }
-                  className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl ${m.iconRing}`}
-                >
-                  <Icon size={32} className={m.iconColor} strokeWidth={2.25} />
-                </motion.div>
-
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-lg font-bold tracking-tight">{m.label}</span>
-                    {m.badge && (
-                      <span
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
-                          active
-                            ? "bg-white/15 text-foreground"
-                            : "bg-surface-border/60 text-muted"
-                        }`}
-                      >
-                        {m.badge}
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-0.5 text-xs text-muted leading-snug">{m.subtitle}</p>
-                </div>
-
-                <div
-                  className={`h-3 w-3 shrink-0 rounded-full transition-all ${
-                    active ? m.dotActive : "bg-surface-border"
-                  }`}
-                />
+            {m.locked ? (
+              <div
+                className={cardClass}
+                aria-disabled="true"
+                title="Computador Online temporariamente bloqueado"
+              >
+                {content}
               </div>
-            </Link>
+            ) : (
+              <Link href={m.href} className={cardClass}>
+                {content}
+              </Link>
+            )}
           </motion.div>
         );
       })}
@@ -126,10 +150,16 @@ export function AprenderModeSelector({ activeModo = null }: AprenderModeSelector
   );
 }
 
-export function AprenderBackLink({ label = "Voltar ao Aprender" }: { label?: string }) {
+export function AprenderBackLink({
+  label = "Voltar ao Aprender",
+  href = "/aprender",
+}: {
+  label?: string;
+  href?: string;
+}) {
   return (
     <Link
-      href="/aprender"
+      href={href}
       className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent transition-colors"
     >
       ← {label}

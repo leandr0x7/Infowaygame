@@ -9,11 +9,13 @@ import { bounceIn } from "@/lib/motion/presets";
 interface AprenderStreakCardProps {
   diasConsecutivos: number;
   estudouHoje: boolean;
+  ultimoDiaAtivo?: string | null;
 }
 
 export function AprenderStreakCard({
   diasConsecutivos,
   estudouHoje,
+  ultimoDiaAtivo = null,
 }: AprenderStreakCardProps) {
   const lit = estudouHoje || diasConsecutivos > 0;
 
@@ -28,7 +30,11 @@ export function AprenderStreakCard({
       >
         <div className="shrink-0">
           {diasConsecutivos > 0 ? (
-            <StreakFlame streak={diasConsecutivos} size="lg" />
+            <StreakFlame
+              streak={diasConsecutivos}
+              ultimoDiaAtivo={ultimoDiaAtivo}
+              size="lg"
+            />
           ) : (
             <div className="flex h-14 w-14 items-center justify-center rounded-full bg-surface-border/50">
               <Flame size={28} className="text-muted" />

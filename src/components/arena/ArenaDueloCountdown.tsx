@@ -2,21 +2,27 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Swords } from "lucide-react";
+import { Swords, Trophy } from "lucide-react";
 import { feedbackSpring } from "@/lib/motion/presets";
 
+export type ArenaCountdownVariant = "duelo" | "competicao";
+
 interface ArenaDueloCountdownProps {
-  oponenteNome: string;
   onComplete: () => void;
+  variant?: ArenaCountdownVariant;
+  /** Obrigatório no modo duelo */
+  oponenteNome?: string;
 }
 
 const STEPS = ["3", "2", "1", "Go!"] as const;
 
 export function ArenaDueloCountdown({
-  oponenteNome,
+  oponenteNome = "",
   onComplete,
+  variant = "duelo",
 }: ArenaDueloCountdownProps) {
   const [step, setStep] = useState(0);
+  const isCompeticao = variant === "competicao";
 
   useEffect(() => {
     if (step >= STEPS.length) {
@@ -32,12 +38,29 @@ export function ArenaDueloCountdown({
 
   return (
     <div className="flex min-h-[50vh] flex-col items-center justify-center gap-6 py-12 text-center">
-      <p className="text-sm text-muted">
-        Duelo vs{" "}
-        <span className="font-semibold text-foreground">{oponenteNome}</span>
-      </p>
-      <div className="flex h-24 w-24 items-center justify-center rounded-full bg-fuchsia-500/20 ring-2 ring-fuchsia-400/40">
-        <Swords className="text-fuchsia-400" size={36} />
+      {isCompeticao ? (
+        <p className="text-sm text-muted">
+          Rodada competitiva —{" "}
+          <span className="font-semibold text-foreground">valendo pontos!</span>
+        </p>
+      ) : (
+        <p className="text-sm text-muted">
+          Duelo vs{" "}
+          <span className="font-semibold text-foreground">{oponenteNome}</span>
+        </p>
+      )}
+      <div
+        className={`flex h-24 w-24 items-center justify-center rounded-full ring-2 ${
+          isCompeticao
+            ? "bg-yellow-400/20 ring-yellow-400/40"
+            : "bg-fuchsia-500/20 ring-fuchsia-400/40"
+        }`}
+      >
+        {isCompeticao ? (
+          <Trophy className="text-yellow-400" size={36} />
+        ) : (
+          <Swords className="text-fuchsia-400" size={36} />
+        )}
       </div>
       <AnimatePresence mode="wait">
         <motion.p
@@ -53,7 +76,9 @@ export function ArenaDueloCountdown({
           {label}
         </motion.p>
       </AnimatePresence>
-      <p className="text-xs text-muted">Prepare-se…</p>
+      <p className="text-xs text-muted">
+        {isCompeticao ? "Respire fundo e capriche!" : "Prepare-se…"}
+      </p>
     </div>
   );
 }

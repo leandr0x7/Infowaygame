@@ -63,10 +63,10 @@ export function ArenaLeagueHeader({ ranking, loading }: ArenaLeagueHeaderProps) 
           )}
         </div>
         <div className="text-right text-xs text-muted">
-          <p className="font-medium text-foreground">Ranking acumulativo</p>
-          {ranking.partidas_restantes_hoje != null && (
+          <p className="font-medium text-foreground">Sua temporada</p>
+          {ranking.partidas_hoje != null && (
             <p className="mt-1">
-              {ranking.partidas_restantes_hoje}/5 rodadas hoje
+              {ranking.partidas_hoje} de 3 rodadas jogadas hoje
             </p>
           )}
         </div>

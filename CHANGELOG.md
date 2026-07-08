@@ -4,6 +4,54 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-07-08] — Foguinhos com contagens separadas (laranja e azul)
+
+- **O que foi alterado:** `StreakFlame.tsx` — cada chama exibe seu próprio número (laranja = dias de ofensiva, azul = dias sem entrar). `TopStatsBar.tsx` — contadores independentes ao lado de cada foguinho. `AprenderStreakCard.tsx` e páginas Aprender passam `ultimoDiaAtivo` para o azul. `RewardScreen.tsx` — card de ofensiva usa contagens do componente em vez de número único.
+- **Por que foi alterado:** A barra superior e os cards mostravam um único número para as duas chamas; o aluno precisa ver ofensiva e inatividade separadamente.
+- **Impacto no Sistema:** Apenas frontend. Lógica em `streak.ts` inalterada.
+
+---
+
+## [2026-07-08] — UX Competição: tabela de pontos, countdown e copy
+
+- **O que foi alterado:** Novo `ArenaCompeticaoRegrasCard` (tabela colapsável ganha/perde pontos, incluindo abandono −75 e decay −50/dia após 5 dias). `ArenaCompeticaoGame` — contagem regressiva 3-2-1 antes das questões (`ArenaDueloCountdown` com `variant="competicao"`), textos revisados. Copy amigável em `ArenaCompetitiveResult`, `ArenaLeagueHeader`, `ArenaModeSelector`, `ArenaLeaderboardPreview` e FAQ em `suporte.ts`. `ArenaDueloCountdown` generalizado para duelo e competição.
+- **Por que foi alterado:** Alunos precisavam entender as regras de pontuação (incluindo abandono e inatividade) em linguagem natural; a rodada competitiva ganha preparação visual como no Duelo; remover jargão técnico (PA, contou_ranking) da interface.
+- **Impacto no Sistema:** Apenas frontend. Sem migrations. Fluxo: menu → contagem → 8 questões → resultado.
+
+---
+
+## [2026-07-08] — Quiz trilha, abandono Arena e contagem diária
+
+- **O que foi alterado:** Migration `20260717_arena_abandono_penalidade_count.sql` — abandono competitivo aplica −75 PA, `obter_ranking_arena` encerra partidas órfãs antes de contar, stale reduzido para 10 min. UI: `ArenaCompeticaoGame` (abandono ao sair/navegar, refresh do ranking), `ArenaCompetitiveResult`, `ArenaLeagueHeader` (“X de 3 rodadas usadas”), FAQ em `suporte.ts`. Quiz: voltar à trilha correta (`AprenderBackLink` com `href`), retomada de `tentativas_quiz` em `useQuizSession` e `quiz/[licaoId]/page.tsx`.
+- **Por que foi alterado:** Voltar do quiz para a trilha certa; salvar progresso parcial da lição; abandonar rodada deve penalizar PA e contar no limite de 3/dia (UI mostrava contagem errada/confusa ao sair pelo navegador).
+- **Impacto no Sistema:** Migration aplicada no projeto `erwpykvdhqckdmtfjizw`. Abandonar via botão, encerrar pendente ou sair da página consome rodada e desconta 75 PA.
+
+---
+
+## [2026-07-08] — Audit: cron de decay Arena + FAQ 3/dia
+
+- **O que foi alterado:** Migration remota `enable_pg_cron_arena_decay` (+ arquivo `supabase/migrations/20260716_enable_pg_cron_arena_decay.sql`) — habilitou `pg_cron` e agendou `arena-decay-inatividade` (04:15 UTC → `aplicar_decay_arena_inatividade`). FAQ em `src/lib/data/suporte.ts` atualizado de “até 5/dia” para 3/dia + regras de abandono/timeout/decay.
+- **Por que foi alterado:** Verificação pós-implementação: as RPCs/UI das regras da Competição já estavam OK, mas o decay **não rodava** porque `pg_cron` não estava instalado; o FAQ ainda citava 5 rodadas.
+- **Impacto no Sistema:** Job ativo no projeto `erwpykvdhqckdmtfjizw`. Sem mudança de UX nas telas principais além do texto de suporte.
+
+---
+
+## [2026-07-08] — Regras da Competição, decay e bloqueio Computador Online
+
+- **O que foi alterado:** Migration `20260715_arena_competicao_regras.sql` — limite diário 3 rodadas; abandono de rodada = 0 PA e conta no limite; timeout sem resposta = penalidade (−40/−50/−60 pts); decay fixo de −50 PA/dia a partir de 5 dias sem competição. UI: textos 3/dia; aba **Patentes** ao lado de Global/Minha turma; Computador Online bloqueado no seletor e nas rotas `/aprender/computador*`.
+- **Por que foi alterado:** Pedidos de produto — fair play na Arena (limite, abandono, timeout) e pressão acumulativa de retorno; patentes só sob demanda; pausar o simulador.
+- **Impacto no Sistema:** Migration aplicada no projeto Supabase `erwpykvdhqckdmtfjizw`. Cron `arena-decay-inatividade` permanece (04:15) com nova regra de −50 pts/dia.
+
+---
+
+## [2026-07-08] — Catálogo estruturado de questões das trilhas
+
+- **O que foi alterado:** Documento `docs/CATALOGO_QUESTOES_TRILHAS.md` com ~292 questões e ~950 alternativas (7 trilhas Fase 1 via seed + Informática Avançada via Supabase); script `scripts/export-questoes-catalogo.mjs` para regenerar a partir do seed.
+- **Por que foi alterado:** Disponibilizar lista estruturada (trilha → módulo → lição → questão → alternativas) para revisão pedagógica.
+- **Impacto no Sistema:** Apenas documentação/scripts; conteúdo do banco não foi alterado.
+
+---
+
 ## [2026-07-03] — Chat amigos: inbox, abas e atalhos de mensagem
 
 - **O que foi alterado:** Migration `20260714_listar_conversas_amigos.sql` — RPC `listar_conversas_amigos` (última mensagem, preview, não lidas); `useConversasAmigos.ts`, `ConversasList.tsx`; `/amigos` com abas **Amigos | Mensagens**, inbox e deep link `?tab=mensagens&chat=username`; `AmigoChat.tsx` com `initialUsername`/`initialChatUserId`, dropdown oculto quando pré-selecionado, marcação de lidas; botões de mensagem em `ProfileFriendsSection.tsx`, `AmigosGrid.tsx` e `PublicProfileActions.tsx` via `buildAmigosChatUrl`.

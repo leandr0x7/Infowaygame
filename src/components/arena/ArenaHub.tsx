@@ -7,8 +7,6 @@ import { ArenaLeagueHeader } from "@/components/arena/ArenaLeagueHeader";
 import { ArenaLeaderboardPreview } from "@/components/arena/ArenaLeaderboardPreview";
 import { ArenaRankingSection } from "@/components/arena/ArenaRankingSection";
 import { PatentesInfoModal } from "@/components/gamification/PatentesInfoModal";
-import { PatentesRankingTable } from "@/components/gamification/PatentesRankingTable";
-import { getPatente } from "@/lib/gamification/patentes";
 import { useArenaRanking } from "@/hooks/useArenaRanking";
 
 export function ArenaHub() {
@@ -16,7 +14,6 @@ export function ArenaHub() {
 
   const pontos = ranking?.pontos_temporada ?? 0;
   const posicao = ranking?.posicao ?? null;
-  const patenteAtual = getPatente(pontos, posicao !== null && posicao <= 3);
 
   return (
     <div className="space-y-6">
@@ -44,8 +41,6 @@ export function ArenaHub() {
       <ArenaLeaderboardPreview ranking={ranking} loading={rankingLoading} />
 
       <ArenaRankingSection />
-
-      <PatentesRankingTable patenteAtual={patenteAtual} />
     </div>
   );
 }

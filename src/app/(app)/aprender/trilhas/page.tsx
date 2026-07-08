@@ -88,6 +88,7 @@ function TrilhasContent() {
         <AprenderStreakCard
           diasConsecutivos={diasStreakAtivos(streak)}
           estudouHoje={estudouHoje(streak?.ultimo_dia_ativo)}
+          ultimoDiaAtivo={streak?.ultimo_dia_ativo}
         />
         <TrilhaList trilhas={trilhas} onSelect={selectTrilha} />
       </div>
@@ -101,6 +102,7 @@ function TrilhasContent() {
         <AprenderStreakCard
           diasConsecutivos={diasStreakAtivos(streak)}
           estudouHoje={estudouHoje(streak?.ultimo_dia_ativo)}
+          ultimoDiaAtivo={streak?.ultimo_dia_ativo}
         />
         <button
           type="button"
@@ -140,6 +142,7 @@ function TrilhasContent() {
       <AprenderStreakCard
         diasConsecutivos={diasStreakAtivos(streak)}
         estudouHoje={estudouHoje(streak?.ultimo_dia_ativo)}
+        ultimoDiaAtivo={streak?.ultimo_dia_ativo}
       />
       <TrilhaPathView data={ativa} onExit={exitTrilha} />
     </div>

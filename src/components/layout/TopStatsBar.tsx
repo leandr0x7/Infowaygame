@@ -29,38 +29,51 @@ export function TopStatsBar({ xp, streak, ultimoDiaAtivo = null }: TopStatsBarPr
       </motion.div>
 
       <div
-        className="flex items-center gap-1 rounded-full bg-surface-elevated border border-surface-border px-2.5 py-1.5"
+        className="flex items-center gap-1.5 rounded-full bg-surface-elevated border border-surface-border px-2.5 py-1.5"
         title={flames.message}
       >
-        <motion.div
-          animate={
-            orangeLit
-              ? { scale: [flames.orangeScale, flames.orangeScale * 1.1, flames.orangeScale] }
-              : { scale: flames.orangeScale * 0.85 }
-          }
-          transition={{ duration: 1.2, repeat: Infinity }}
-        >
-          <Flame
-            size={14}
-            className={orangeLit ? "text-orange-400" : "text-muted/50"}
-            fill={orangeLit ? "#f97316" : "none"}
+        <div className="flex items-center gap-0.5">
+          <motion.div
+            animate={
+              orangeLit
+                ? { scale: [flames.orangeScale, flames.orangeScale * 1.1, flames.orangeScale] }
+                : { scale: flames.orangeScale * 0.85 }
+            }
+            transition={{ duration: 1.2, repeat: Infinity }}
+          >
+            <Flame
+              size={14}
+              className={orangeLit ? "text-orange-400" : "text-muted/50"}
+              fill={orangeLit ? "#f97316" : "none"}
+            />
+          </motion.div>
+          <AnimatedCounter
+            value={streak}
+            className={`text-sm font-bold ${orangeLit ? "text-orange-400" : ""}`}
           />
-        </motion.div>
-        <motion.div
-          animate={
-            blueLit
-              ? { scale: [flames.blueScale, flames.blueScale * 1.15, flames.blueScale] }
-              : { scale: flames.blueScale * 0.85 }
-          }
-          transition={{ duration: 1, repeat: Infinity }}
-        >
-          <Flame
-            size={11}
-            className={blueLit ? "text-sky-400" : "text-muted/40"}
-            fill={blueLit ? "#38bdf8" : "none"}
-          />
-        </motion.div>
-        <AnimatedCounter value={streak} className="text-sm font-bold" />
+        </div>
+        <div className="flex items-center gap-0.5">
+          <motion.div
+            animate={
+              blueLit
+                ? { scale: [flames.blueScale, flames.blueScale * 1.15, flames.blueScale] }
+                : { scale: flames.blueScale * 0.85 }
+            }
+            transition={{ duration: 1, repeat: Infinity }}
+          >
+            <Flame
+              size={11}
+              className={blueLit ? "text-sky-400" : "text-muted/40"}
+              fill={blueLit ? "#38bdf8" : "none"}
+            />
+          </motion.div>
+          {flames.diasSemEntrar > 0 && (
+            <AnimatedCounter
+              value={flames.diasSemEntrar}
+              className="text-sm font-bold text-sky-400"
+            />
+          )}
+        </div>
       </div>
 
       <div className="ml-auto flex items-center gap-2">

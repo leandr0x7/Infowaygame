@@ -17,12 +17,12 @@ import { ArenaTimer } from "@/components/arena/ArenaTimer";
 import { ArenaLeagueHeader } from "@/components/arena/ArenaLeagueHeader";
 import { ArenaLeaderboardPreview } from "@/components/arena/ArenaLeaderboardPreview";
 import { ArenaBackLink } from "@/components/arena/ArenaHub";
+import { ArenaDueloCountdown } from "@/components/arena/ArenaDueloCountdown";
+import { ArenaCompeticaoRegrasCard } from "@/components/arena/ArenaCompeticaoRegrasCard";
 import {
   ArenaCompetitiveResult,
   type ArenaCompetitiveResultData,
 } from "@/components/arena/ArenaCompetitiveResult";
-import { PatentesRankingTable } from "@/components/gamification/PatentesRankingTable";
-import { getPatente } from "@/lib/gamification/patentes";
 import type { Questao } from "@/types/database";
 import type { FaseArena, QuestaoCompetitiva } from "@/components/arena/arena-shared";
 
@@ -36,6 +36,9 @@ export function ArenaCompeticaoGame() {
   const questaoInicioRef = useRef(0);
   const timerKeyRef = useRef(0);
   const timeoutAdvanceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const partidaIdRef = useRef<string | null>(null);
+  const faseRef = useRef<FaseArena>("menu");
+  const saindoRef = useRef(false);
 
   const [fase, setFase] = useState<FaseArena>("menu");
   const [questoesComp, setQuestoesComp] = useState<QuestaoCompetitiva[]>([]);
@@ -60,6 +63,34 @@ export function ArenaCompeticaoGame() {
     questoes_total: number;
   } | null>(null);
   const [encerrandoPendente, setEncerrandoPendente] = useState(false);
+
+  useEffect(() => {
+    partidaIdRef.current = partidaId;
+  }, [partidaId]);
+
+  useEffect(() => {
+    faseRef.current = fase;
+  }, [fase]);
+
+  useEffect(() => {
+    saindoRef.current = saindo;
+  }, [saindo]);
+
+  useEffect(() => {
+    const abandonarSeNecessario = () => {
+      const id = partidaIdRef.current;
+      if (faseRef.current !== "jogando" || !id || saindoRef.current) return;
+      void supabase.rpc("abandonar_arena_competitiva", { p_partida_id: id });
+    };
+
+    const handlePageHide = () => abandonarSeNecessario();
+    window.addEventListener("pagehide", handlePageHide);
+
+    return () => {
+      window.removeEventListener("pagehide", handlePageHide);
+      abandonarSeNecessario();
+    };
+  }, [supabase]);
 
   const carregarPartidaPendente = useCallback(async () => {
     const { data } = await supabase.rpc("obter_partida_competitiva_pendente");
@@ -111,7 +142,7 @@ export function ArenaCompeticaoGame() {
       const raw = error.message ?? "";
       let msg = "Não foi possível iniciar a competição. Tente novamente.";
       if (raw.includes("Limite diário")) {
-        msg = "Você já jogou 5 rodadas hoje. Volte amanhã!";
+        msg = "Você já jogou 3 rodadas hoje. Volte amanhã!";
       } else if (raw.includes("Nenhuma temporada ativa")) {
         msg = "Não há temporada ativa da Arena no momento.";
       } else if (raw.includes("partida em andamento")) {
@@ -137,11 +168,16 @@ export function ArenaCompeticaoGame() {
     resetJogo();
     setPartidaId(payload.partida_id);
     setQuestoesComp(payload.questoes);
+    setFase("countdown");
+    void refreshRanking();
+  }
+
+  const handleCountdownComplete = useCallback(() => {
     timerKeyRef.current += 1;
     questaoInicioRef.current = Date.now();
     setTimerRunning(true);
     setFase("jogando");
-  }
+  }, []);
 
   async function submitCompeticaoAnswer(
     resposta: {
@@ -186,13 +222,13 @@ export function ArenaCompeticaoGame() {
     setFeedbackCorreta(res.correta);
     setFeedbackExplicacao(
       res.timeout
-        ? "Tempo esgotado — 0 pontos nesta questão."
+        ? "O tempo acabou! Você perdeu pontos nesta questão."
         : res.explicacao
     );
     setUltimosPontos(res.pontos);
+    setPontosRodada((p) => p + res.pontos);
     if (res.correta) {
       acertosRef.current += 1;
-      setPontosRodada((p) => p + res.pontos);
     }
     setShowResult(true);
 
@@ -284,10 +320,12 @@ export function ArenaCompeticaoGame() {
 
     setPartidaPendente(null);
     setErro("");
+    void refreshRanking();
   }
 
   async function sairDaRodada() {
     if (!partidaId || saindo) return;
+    saindoRef.current = true;
     setSaindo(true);
     setErro("");
 
@@ -295,23 +333,32 @@ export function ArenaCompeticaoGame() {
       p_partida_id: partidaId,
     });
     setSaindo(false);
+    saindoRef.current = false;
 
     if (error) {
       setErro("Não foi possível encerrar a rodada.");
       return;
     }
 
-    const res = data as ArenaCompetitiveResultData & { abandonou?: boolean };
+    const res = data as ArenaCompetitiveResultData & {
+      abandonou?: boolean;
+      penalidade_abandono?: number;
+    };
+    partidaIdRef.current = null;
+    faseRef.current = "fim";
+    setPartidaId(null);
     setFase("fim");
     setResultadoComp({
-      pontos_rodada: res.pontos_rodada ?? pontosRodada,
+      pontos_rodada: res.pontos_rodada ?? 0,
       acertos: res.acertos ?? acertosRef.current,
       total: res.total ?? questoesComp.length,
       pontos_temporada: res.pontos_temporada ?? ranking?.pontos_temporada ?? 0,
       posicao_cohort: res.posicao_cohort ?? ranking?.posicao,
-      contou_ranking: res.contou_ranking,
+      contou_ranking: res.contou_ranking ?? true,
+      abandonou: true,
+      penalidade_abandono: res.penalidade_abandono,
     });
-    refreshRanking();
+    await refreshRanking();
     setPartidaPendente(null);
   }
 
@@ -337,6 +384,15 @@ export function ArenaCompeticaoGame() {
           isTop3Global={(ranking?.posicao ?? 99) <= 3}
           onContinue={voltarMenu}
         />
+      </div>
+    );
+  }
+
+  if (fase === "countdown") {
+    return (
+      <div className="space-y-4">
+        <ArenaBackLink label="Cancelar rodada" onLeave={sairDaRodada} leaving={saindo} />
+        <ArenaDueloCountdown variant="competicao" onComplete={handleCountdownComplete} />
       </div>
     );
   }
@@ -427,9 +483,14 @@ export function ArenaCompeticaoGame() {
                   isCorrect={feedbackCorreta}
                   explicacao={feedbackExplicacao}
                 />
-                {ultimosPontos > 0 && (
-                  <p className="text-center text-accent font-bold">
-                    +{ultimosPontos} pontos
+                {ultimosPontos !== 0 && (
+                  <p
+                    className={`text-center font-bold ${
+                      ultimosPontos > 0 ? "text-accent" : "text-red-400"
+                    }`}
+                  >
+                    {ultimosPontos > 0 ? "+" : ""}
+                    {ultimosPontos} pontos
                   </p>
                 )}
                 <Button
@@ -458,7 +519,7 @@ export function ArenaCompeticaoGame() {
           <Trophy className="text-yellow-400" size={22} /> Competição
         </h1>
         <p className="text-sm text-muted mt-1">
-          Rodadas cronometradas valendo pontos de ranking na Arena.
+          8 perguntas cronometradas valendo pontos no ranking da temporada.
         </p>
       </div>
 
@@ -467,9 +528,9 @@ export function ArenaCompeticaoGame() {
       {partidaPendente && (
         <Card className="border-amber-500/40 bg-amber-500/10 p-4 space-y-3">
           <p className="text-sm">
-            <span className="font-semibold text-amber-200">Rodada não finalizada.</span>{" "}
-            Você saiu no meio da partida ({partidaPendente.respondidas}/
-            {partidaPendente.questoes_total} questões). Encerre para iniciar uma nova.
+            <span className="font-semibold text-amber-200">Rodada em andamento.</span>{" "}
+            Você parou na questão {partidaPendente.respondidas + 1} de{" "}
+            {partidaPendente.questoes_total}. Encerre para começar outra rodada.
           </p>
           <Button
             type="button"
@@ -508,8 +569,7 @@ export function ArenaCompeticaoGame() {
           </div>
           <h2 className="font-bold text-lg">Rodada competitiva</h2>
           <p className="text-xs text-muted px-2">
-            8 questões mistas · cronometradas · pontos por velocidade e precisão ·
-            máx. 5 rodadas/dia
+            8 questões mistas · cronômetro por pergunta · até 3 rodadas por dia
           </p>
         </div>
 
@@ -527,27 +587,14 @@ export function ArenaCompeticaoGame() {
         </Button>
         {!loading && (
           <p className="text-center text-xs font-medium text-[#58cc02]">
-            Toque no botão verde para começar
+            Pronto? O cronômetro começa depois da contagem
           </p>
         )}
       </div>
 
       <ArenaLeaderboardPreview ranking={ranking} loading={rankingLoading} />
 
-      <PatentesRankingTable
-        patenteAtual={getPatente(
-          ranking?.pontos_temporada ?? 0,
-          (ranking?.posicao ?? 99) <= 3
-        )}
-      />
-
-      <Card className="bg-surface-elevated">
-        <p className="text-xs text-muted">
-          <span className="font-semibold text-foreground">Pontuação:</span> base por
-          dificuldade + bônus por segundos restantes. Erro = 0 pts. Só a melhor
-          rodada do dia conta no ranking acumulativo.
-        </p>
-      </Card>
+      <ArenaCompeticaoRegrasCard />
 
       {loading && (
         <p className="text-center text-muted">Preparando rodada...</p>

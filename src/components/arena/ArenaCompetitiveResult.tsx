@@ -17,6 +17,8 @@ export interface ArenaCompetitiveResultData {
   pontos_temporada: number;
   posicao_cohort?: number;
   contou_ranking?: boolean;
+  abandonou?: boolean;
+  penalidade_abandono?: number;
 }
 
 interface ArenaCompetitiveResultProps {
@@ -37,17 +39,20 @@ export function ArenaCompetitiveResult({
       : 0;
 
   const patente = getPatente(result.pontos_temporada, isTop3Global);
+  const abandoned = Boolean(result.abandonou);
+  const pontosNegativos = result.pontos_rodada < 0;
 
   useEffect(() => {
+    if (abandoned) return;
     playComplete(percent === 100);
     if (isTop3Global || percent === 100) {
       playStreak();
     }
-  }, [playComplete, playStreak, percent, isTop3Global]);
+  }, [playComplete, playStreak, percent, isTop3Global, abandoned]);
 
   return (
     <div className="relative flex flex-col items-center gap-6 py-8 text-center">
-      {percent >= 70 && <Confetti count={48} />}
+      {!abandoned && percent >= 70 && <Confetti count={48} />}
 
       <motion.div
         initial={{ scale: 0 }}
@@ -58,26 +63,44 @@ export function ArenaCompetitiveResult({
       </motion.div>
 
       <div>
-        <h2 className="text-2xl font-bold mb-2">Rodada concluída!</h2>
+        <h2 className="text-2xl font-bold mb-2">
+          {abandoned ? "Você saiu da rodada" : "Rodada concluída!"}
+        </h2>
         <PatenteBadge
           pontos={result.pontos_temporada}
           isTop3Global={isTop3Global}
           size="md"
         />
-        {!result.contou_ranking && (
-          <p className="text-xs text-yellow-400 mt-2">
-            Pontuação não superou sua melhor de hoje — ranking mantido.
+        {abandoned ? (
+          <p className="text-xs text-red-400 mt-2">
+            Você saiu antes de terminar e perdeu{" "}
+            {result.penalidade_abandono ?? Math.abs(result.pontos_rodada)} pontos.
+            Essa tentativa conta como uma das suas 3 rodadas de hoje.
           </p>
-        )}
+        ) : result.contou_ranking === false ? (
+          <p className="text-xs text-yellow-400 mt-2">
+            Você já tinha feito uma rodada melhor hoje — o ranking não mudou.
+          </p>
+        ) : null}
       </div>
 
       <div className="flex w-full max-w-sm justify-center gap-3">
         <div className="flex-1 rounded-2xl border border-surface-border bg-surface-elevated py-4">
           <Zap size={20} className="mx-auto mb-1 text-accent" />
-          <div className="text-xl font-black text-accent">
-            +<AnimatedCounter value={result.pontos_rodada} />
+          <div
+            className={`text-xl font-black ${
+              pontosNegativos ? "text-red-400" : "text-accent"
+            }`}
+          >
+            {pontosNegativos ? (
+              <AnimatedCounter value={result.pontos_rodada} />
+            ) : (
+              <>
+                +<AnimatedCounter value={result.pontos_rodada} />
+              </>
+            )}
           </div>
-          <div className="text-[10px] uppercase text-muted">Pontos</div>
+          <div className="text-[10px] uppercase text-muted">Pontos da rodada</div>
         </div>
         <div className="flex-1 rounded-2xl border border-surface-border bg-surface-elevated py-4">
           <Target size={20} className="mx-auto mb-1 text-[#58cc02]" />
@@ -98,12 +121,12 @@ export function ArenaCompetitiveResult({
       <div className="text-sm text-muted">
         Total na temporada:{" "}
         <span className={`font-bold ${patente.textClass}`}>
-          {result.pontos_temporada.toLocaleString("pt-BR")} pts
+          {result.pontos_temporada.toLocaleString("pt-BR")} pontos
         </span>
       </div>
 
       <Button variant="duolingo" size="lg" fullWidth onClick={onContinue}>
-        Jogar de novo
+        {abandoned ? "Voltar à competição" : "Jogar outra rodada"}
       </Button>
     </div>
   );

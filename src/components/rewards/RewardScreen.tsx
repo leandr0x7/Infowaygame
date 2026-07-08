@@ -266,10 +266,8 @@ export function RewardScreen({
           >
 
             <div className="flex justify-center mb-1">
-              <StreakFlame streak={streak} size="sm" />
+              <StreakFlame streak={streak} size="sm" showMessage={false} />
             </div>
-
-            <div className="text-xl font-black">{streak}</div>
 
             <div className="text-[10px] uppercase text-muted">Ofensiva</div>
 

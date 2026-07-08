@@ -56,13 +56,14 @@ function AprenderHubContent() {
       <div>
         <h1 className="text-xl font-bold">Aprender</h1>
         <p className="text-sm text-muted mt-1">
-          Trilhas sequenciais ou prática no simulador de computador
+          Trilhas sequenciais — simulador de computador em breve
         </p>
       </div>
 
       <AprenderStreakCard
         diasConsecutivos={diasStreakAtivos(streak)}
         estudouHoje={estudouHoje(streak?.ultimo_dia_ativo)}
+        ultimoDiaAtivo={streak?.ultimo_dia_ativo}
       />
 
       <AprenderModeSelector />

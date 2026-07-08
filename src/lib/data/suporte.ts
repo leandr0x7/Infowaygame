@@ -19,7 +19,7 @@ export const AJUDA_RAPIDA: AjudaRapida[] = [
   },
   {
     titulo: "Arena & ranking",
-    descricao: "Rodadas competitivas, PA mensal e patentes.",
+    descricao: "Rodadas competitivas, pontos da temporada e patentes.",
     icone: "⚔️",
     href: "#faq-arena",
   },
@@ -49,9 +49,9 @@ export const FAQ_ITENS: FaqItem[] = [
       "Estude pelo menos uma lição por dia em Aprender para manter o foguinho aceso. Se pular um dia, a sequência reinicia. O contador aparece no topo da área Aprender.",
   },
   {
-    pergunta: "O que são Pontos de Arena (PA)?",
+    pergunta: "Como funcionam os pontos da Competição?",
     resposta:
-      "PA é a pontuação da competição mensal na Arena. Só contam rodadas competitivas (até 5 por dia). O duelo entre amigos não altera o ranking mensal.",
+      "Na Competição você joga rodadas de 8 perguntas cronometradas e soma pontos na temporada. Acertar rápido vale mais; errar não dá pontos naquela questão; deixar o tempo acabar tira pontos. Você pode jogar até 3 rodadas por dia, mas só a melhor de cada dia conta no ranking. Sair no meio da rodada custa 75 pontos e gasta uma das 3 tentativas. Se ficar 5 dias ou mais sem competir, você perde 50 pontos por dia. Duelos entre amigos não alteram o ranking.",
   },
   {
     pergunta: "Como adicionar um amigo?",

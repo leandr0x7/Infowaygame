@@ -8,19 +8,34 @@ import { concluirRevisao } from "@/lib/data/revisao";
 import type { QuizAnswerPayload } from "@/components/quiz/QuizQuestionRenderer";
 import type { Questao, QuizResult } from "@/types/database";
 
+export interface QuizResumeState {
+  tentativaId: string;
+  answers: Record<string, string>;
+  currentIndex: number;
+}
+
 export function useQuizSession(
   quizId: string,
   questoes: Questao[],
-  licaoId: string
+  licaoId: string,
+  resume?: QuizResumeState | null,
+  trilhaSlug?: string | null
 ) {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [answers, setAnswers] = useState<Record<string, string>>({});
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [currentIndex, setCurrentIndex] = useState(resume?.currentIndex ?? 0);
+  const [answers, setAnswers] = useState<Record<string, string>>(
+    resume?.answers ?? {}
+  );
+  const [selectedId, setSelectedId] = useState<string | null>(() => {
+    const q = questoes[resume?.currentIndex ?? 0];
+    return q && resume?.answers?.[q.id] ? resume.answers[q.id] : null;
+  });
   const [lastCorrect, setLastCorrect] = useState<boolean | null>(null);
   const [showResult, setShowResult] = useState(false);
   const [finished, setFinished] = useState(false);
   const [quizResult, setQuizResult] = useState<QuizResult | null>(null);
-  const [tentativaId, setTentativaId] = useState<string | null>(null);
+  const [tentativaId, setTentativaId] = useState<string | null>(
+    resume?.tentativaId ?? null
+  );
   const [loading, setLoading] = useState(false);
   const router = useRouter();
   const supabase = createClient();
@@ -179,7 +194,11 @@ export function useQuizSession(
 
   function handleContinue() {
     clearLearnCache();
-    router.push("/aprender/trilhas");
+    router.push(
+      trilhaSlug
+        ? `/aprender/trilhas?trilha=${encodeURIComponent(trilhaSlug)}`
+        : "/aprender/trilhas"
+    );
   }
 
   return {

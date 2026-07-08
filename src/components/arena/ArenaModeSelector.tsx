@@ -27,7 +27,7 @@ const MODOS: ModoConfig[] = [
     key: "competicao",
     href: "/pratica/competicao",
     label: "Competição",
-    subtitle: "Ranking acumulativo · pontos PA · até 5 rodadas/dia",
+    subtitle: "Ranking da temporada · até 3 rodadas por dia",
     badge: "Arena",
     icon: Trophy,
     glowClass: "arena-mode-glow-gold",
