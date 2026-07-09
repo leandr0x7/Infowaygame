@@ -19,6 +19,8 @@ import { ArenaDueloCountdown } from "@/components/arena/ArenaDueloCountdown";
 import { ArenaSocialArea } from "@/components/arena/social/ArenaSocialArea";
 import { ConviteDueloModal } from "@/components/arena/social/ConviteDueloModal";
 import { ArenaBackLink } from "@/components/arena/ArenaHub";
+import { ArenaFocusShell } from "@/components/arena/ArenaFocusShell";
+import { useArenaFocusSession } from "@/contexts/ArenaFocusContext";
 import type { Questao } from "@/types/database";
 import type { DueloAceitoPayload, DueloResultData } from "@/types/arena-duelo";
 import type { FaseArena, QuestaoCompetitiva } from "@/components/arena/arena-shared";
@@ -59,6 +61,8 @@ export function ArenaDueloGame() {
   const [timerRunning, setTimerRunning] = useState(false);
   const [ultimosPontos, setUltimosPontos] = useState(0);
   const [saindo, setSaindo] = useState(false);
+
+  const focusActive = fase === "countdown" || fase === "jogando";
 
   useEffect(() => {
     supabase.auth.getUser().then(async ({ data }) => {
@@ -214,12 +218,10 @@ export function ArenaDueloGame() {
     }
     setShowResult(true);
 
-    if (isTimeout) {
-      if (timeoutAdvanceRef.current) clearTimeout(timeoutAdvanceRef.current);
-      timeoutAdvanceRef.current = setTimeout(() => {
-        void proximaDuelo();
-      }, 1200);
-    }
+    if (timeoutAdvanceRef.current) clearTimeout(timeoutAdvanceRef.current);
+    timeoutAdvanceRef.current = setTimeout(() => {
+      void proximaDuelo();
+    }, isTimeout ? 1200 : 1600);
   }
 
   async function selecionarDuelo(altId: string) {
@@ -294,7 +296,7 @@ export function ArenaDueloGame() {
     void submitDueloAnswer({}, true);
   }
 
-  async function sairDoDuelo() {
+  const sairDoDuelo = useCallback(async () => {
     if (!salaDueloId || saindo) return;
     setSaindo(true);
     setErro("");
@@ -309,8 +311,15 @@ export function ArenaDueloGame() {
       return;
     }
 
-    voltarMenu();
-  }
+    setFase("menu");
+    setResultadoDuelo(null);
+    setSaveWarning("");
+    resetJogo();
+    matchmaking.limparSala();
+    router.refresh();
+  }, [salaDueloId, saindo, supabase, resetJogo, matchmaking, router]);
+
+  useArenaFocusSession(focusActive, sairDoDuelo);
 
   function voltarMenu() {
     setFase("menu");
@@ -323,12 +332,21 @@ export function ArenaDueloGame() {
 
   if (fase === "countdown") {
     return (
-      <div className="space-y-4">
-        <ArenaDueloCountdown
-          oponenteNome={oponenteDueloNome}
-          onComplete={handleCountdownComplete}
-        />
-      </div>
+      <ArenaFocusShell active>
+        <div className="space-y-4">
+          <ArenaBackLink
+            label="Cancelar duelo"
+            onLeave={sairDoDuelo}
+            leaving={saindo}
+            confirmLeave
+            confirmMessage="Cancelar o duelo agora? Seu oponente ficará sem adversário."
+          />
+          <ArenaDueloCountdown
+            oponenteNome={oponenteDueloNome}
+            onComplete={handleCountdownComplete}
+          />
+        </div>
+      </ArenaFocusShell>
     );
   }
 
@@ -368,12 +386,16 @@ export function ArenaDueloGame() {
       );
 
       return (
-        <div className="space-y-6">
-          <ArenaBackLink
-            label="Sair do duelo"
-            onLeave={sairDoDuelo}
-            leaving={saindo}
-          />
+        <ArenaFocusShell active>
+          <div className="space-y-6">
+            <ArenaBackLink
+              label="Sair do duelo"
+              onLeave={sairDoDuelo}
+              leaving={saindo}
+              confirmLeave
+              confirmMessage="Sair do duelo agora? Você perderá o progresso desta partida."
+            />
+            {erro && <p className="text-sm text-red-400 text-center">{erro}</p>}
           <p className="text-center text-sm text-muted">
             Duelo vs{" "}
             <span className="font-semibold text-foreground">{oponenteDueloNome}</span>
@@ -462,7 +484,8 @@ export function ArenaDueloGame() {
               </motion.div>
             )}
           </AnimatePresence>
-        </div>
+          </div>
+        </ArenaFocusShell>
       );
     }
   }

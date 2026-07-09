@@ -17,6 +17,8 @@ import { ArenaTimer } from "@/components/arena/ArenaTimer";
 import { ArenaLeagueHeader } from "@/components/arena/ArenaLeagueHeader";
 import { ArenaLeaderboardPreview } from "@/components/arena/ArenaLeaderboardPreview";
 import { ArenaBackLink } from "@/components/arena/ArenaHub";
+import { ArenaFocusShell } from "@/components/arena/ArenaFocusShell";
+import { useArenaFocusSession } from "@/contexts/ArenaFocusContext";
 import { ArenaDueloCountdown } from "@/components/arena/ArenaDueloCountdown";
 import { ArenaCompeticaoRegrasCard } from "@/components/arena/ArenaCompeticaoRegrasCard";
 import {
@@ -63,6 +65,8 @@ export function ArenaCompeticaoGame() {
     questoes_total: number;
   } | null>(null);
   const [encerrandoPendente, setEncerrandoPendente] = useState(false);
+
+  const focusActive = fase === "countdown" || fase === "jogando";
 
   useEffect(() => {
     partidaIdRef.current = partidaId;
@@ -232,12 +236,10 @@ export function ArenaCompeticaoGame() {
     }
     setShowResult(true);
 
-    if (isTimeout) {
-      if (timeoutAdvanceRef.current) clearTimeout(timeoutAdvanceRef.current);
-      timeoutAdvanceRef.current = setTimeout(() => {
-        void proximaCompeticao();
-      }, 1200);
-    }
+    if (timeoutAdvanceRef.current) clearTimeout(timeoutAdvanceRef.current);
+    timeoutAdvanceRef.current = setTimeout(() => {
+      void proximaCompeticao();
+    }, isTimeout ? 1200 : 1600);
   }
 
   async function selecionarCompeticao(altId: string) {
@@ -323,7 +325,7 @@ export function ArenaCompeticaoGame() {
     void refreshRanking();
   }
 
-  async function sairDaRodada() {
+  const sairDaRodada = useCallback(async () => {
     if (!partidaId || saindo) return;
     saindoRef.current = true;
     setSaindo(true);
@@ -360,7 +362,17 @@ export function ArenaCompeticaoGame() {
     });
     await refreshRanking();
     setPartidaPendente(null);
-  }
+  }, [
+    partidaId,
+    saindo,
+    supabase,
+    questoesComp.length,
+    ranking?.pontos_temporada,
+    ranking?.posicao,
+    refreshRanking,
+  ]);
+
+  useArenaFocusSession(focusActive, sairDaRodada);
 
   function voltarMenu() {
     setFase("menu");
@@ -390,10 +402,18 @@ export function ArenaCompeticaoGame() {
 
   if (fase === "countdown") {
     return (
-      <div className="space-y-4">
-        <ArenaBackLink label="Cancelar rodada" onLeave={sairDaRodada} leaving={saindo} />
-        <ArenaDueloCountdown variant="competicao" onComplete={handleCountdownComplete} />
-      </div>
+      <ArenaFocusShell active>
+        <div className="space-y-4">
+          <ArenaBackLink
+            label="Cancelar rodada"
+            onLeave={sairDaRodada}
+            leaving={saindo}
+            confirmLeave
+            confirmMessage="Cancelar a rodada agora? Você perderá 75 PA e esta tentativa conta no limite diário."
+          />
+          <ArenaDueloCountdown variant="competicao" onComplete={handleCountdownComplete} />
+        </div>
+      </ArenaFocusShell>
     );
   }
 
@@ -410,12 +430,16 @@ export function ArenaCompeticaoGame() {
       );
 
       return (
-        <div className="space-y-6">
-          <ArenaBackLink
-            label="Sair da rodada"
-            onLeave={sairDaRodada}
-            leaving={saindo}
-          />
+        <ArenaFocusShell active>
+          <div className="space-y-6">
+            <ArenaBackLink
+              label="Sair da rodada"
+              onLeave={sairDaRodada}
+              leaving={saindo}
+              confirmLeave
+              confirmMessage="Sair da rodada agora? Você perderá 75 PA e esta tentativa conta no limite diário."
+            />
+            {erro && <p className="text-sm text-red-400 text-center">{erro}</p>}
           <div className="flex items-center justify-between gap-2">
             <span className="text-sm text-muted">
               {index + 1} / {total}
@@ -505,7 +529,8 @@ export function ArenaCompeticaoGame() {
               </motion.div>
             )}
           </AnimatePresence>
-        </div>
+          </div>
+        </ArenaFocusShell>
       );
     }
   }

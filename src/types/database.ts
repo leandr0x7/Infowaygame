@@ -46,6 +46,7 @@ export interface Streak {
   dias_consecutivos?: number;
   ultimo_dia_ativo?: string | null;
   recorde_dias?: number;
+  ultimo_gap_dias?: number;
 }
 
 export interface Trilha {

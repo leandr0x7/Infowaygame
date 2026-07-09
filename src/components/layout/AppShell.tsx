@@ -1,102 +1,56 @@
 "use client";
 
-
-
 import { useCallback, useEffect, useState } from "react";
-
 import { usePathname } from "next/navigation";
-
 import { createClient } from "@/lib/supabase/client";
-
 import { isDiaStreakAtRisk, diasStreakAtivos } from "@/lib/gamification/streak";
-
+import { ArenaFocusProvider, useArenaFocus } from "@/contexts/ArenaFocusContext";
 import { TopStatsBar } from "./TopStatsBar";
-
 import { BottomNav } from "./BottomNav";
-
 import { StreakAlertToast } from "@/components/notifications/StreakAlertToast";
 import { usePresenceHeartbeat } from "@/hooks/usePresenceHeartbeat";
 
-
-
 interface AppShellProps {
-
   children: React.ReactNode;
-
   showStats?: boolean;
-
 }
 
-
-
-export function AppShell({ children, showStats = true }: AppShellProps) {
-
+function AppShellInner({ children, showStats = true }: AppShellProps) {
   usePresenceHeartbeat();
-
   const pathname = usePathname();
+  const { isActive: arenaFocusActive } = useArenaFocus();
 
   const [xp, setXp] = useState(0);
-
   const [streak, setStreak] = useState(0);
-
   const [ultimoDiaAtivo, setUltimoDiaAtivo] = useState<string | null>(null);
-
+  const [ultimoGapDias, setUltimoGapDias] = useState(0);
   const [toastDismissed, setToastDismissed] = useState(false);
 
-
-
   const loadStats = useCallback(async () => {
-
     const supabase = createClient();
-
     const {
-
       data: { user },
-
     } = await supabase.auth.getUser();
-
     if (!user) {
-
       setXp(0);
-
       setStreak(0);
-
       setUltimoDiaAtivo(null);
-
+      setUltimoGapDias(0);
       return;
-
     }
 
-
-
     const [{ data: profile }, { data: streakRow }] = await Promise.all([
-
+      supabase.from("profiles").select("xp_total").eq("id", user.id).maybeSingle(),
       supabase
-
-        .from("profiles")
-
-        .select("xp_total")
-
-        .eq("id", user.id)
-
-        .maybeSingle(),
-
-      supabase
-
         .from("streaks")
-
-        .select("semanas_consecutivas, ultima_semana_ativa, dias_consecutivos, ultimo_dia_ativo")
-
+        .select(
+          "semanas_consecutivas, ultima_semana_ativa, dias_consecutivos, ultimo_dia_ativo, ultimo_gap_dias"
+        )
         .eq("profile_id", user.id)
-
         .maybeSingle(),
-
     ]);
 
-
-
     setXp(profile?.xp_total ?? 0);
-
     setStreak(
       diasStreakAtivos(
         streakRow as {
@@ -105,106 +59,79 @@ export function AppShell({ children, showStats = true }: AppShellProps) {
         } | null
       )
     );
-
     setUltimoDiaAtivo(streakRow?.ultimo_dia_ativo ?? null);
-
+    setUltimoGapDias(streakRow?.ultimo_gap_dias ?? 0);
   }, []);
 
-
-
   useEffect(() => {
-
     const supabase = createClient();
-
-
 
     loadStats();
 
-
-
     const onStatsChange = () => {
-
       void loadStats();
-
     };
-
     window.addEventListener("profile-stats-changed", onStatsChange);
 
-
-
     const {
-
       data: { subscription },
-
     } = supabase.auth.onAuthStateChange((_event, session) => {
-
       if (session?.user) {
-
         void loadStats();
-
       } else {
-
         setXp(0);
-
         setStreak(0);
-
         setUltimoDiaAtivo(null);
-
+        setUltimoGapDias(0);
       }
-
     });
 
-
-
     return () => {
-
       window.removeEventListener("profile-stats-changed", onStatsChange);
-
       subscription.unsubscribe();
-
     };
-
   }, [loadStats]);
 
-
-
   useEffect(() => {
-
     void loadStats();
-
   }, [pathname, loadStats]);
 
-
-
   const streakAtRisk =
-    !toastDismissed &&
-    isDiaStreakAtRisk(streak, ultimoDiaAtivo);
+    !toastDismissed && isDiaStreakAtRisk(streak, ultimoDiaAtivo);
 
-
+  const hideChrome = arenaFocusActive;
 
   return (
-
     <div className="flex min-h-screen flex-col bg-background">
-
       <StreakAlertToast
-
-        visible={streakAtRisk}
-
+        visible={streakAtRisk && !hideChrome}
         streak={streak}
-
         onDismiss={() => setToastDismissed(true)}
-
       />
-
-      {showStats && <TopStatsBar xp={xp} streak={streak} ultimoDiaAtivo={ultimoDiaAtivo} />}
-
-      <main className="flex-1 pb-24 px-4 max-w-lg mx-auto w-full">{children}</main>
-
-      <BottomNav />
-
+      {showStats && !hideChrome && (
+        <TopStatsBar
+          xp={xp}
+          streak={streak}
+          ultimoDiaAtivo={ultimoDiaAtivo}
+          ultimoGapDias={ultimoGapDias}
+        />
+      )}
+      <main
+        className={`mx-auto w-full max-w-lg flex-1 px-4 ${
+          hideChrome ? "pb-4" : "app-main-with-nav"
+        }`}
+      >
+        {children}
+      </main>
+      <BottomNav hidden={hideChrome} />
     </div>
-
   );
-
 }
 
+export function AppShell(props: AppShellProps) {
+  return (
+    <ArenaFocusProvider>
+      <AppShellInner {...props} />
+    </ArenaFocusProvider>
+  );
+}

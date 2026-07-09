@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
@@ -13,6 +13,7 @@ interface Mensagem {
   destinatario_id: string;
   texto: string;
   created_at: string;
+  pending?: boolean;
 }
 
 interface AmigoChatProps {
@@ -40,6 +41,19 @@ function resolveAmigoId(
   return found?.id ?? null;
 }
 
+function appendMensagem(list: Mensagem[], msg: Mensagem): Mensagem[] {
+  if (list.some((m) => m.id === msg.id)) return list;
+  const withoutDuplicatePending = list.filter(
+    (m) =>
+      !(
+        m.pending &&
+        m.remetente_id === msg.remetente_id &&
+        m.texto === msg.texto
+      )
+  );
+  return [...withoutDuplicatePending, msg];
+}
+
 export function AmigoChat({
   amigos,
   currentUserId,
@@ -48,30 +62,62 @@ export function AmigoChat({
   onAmigoChange,
   onMessagesRead,
 }: AmigoChatProps) {
-  const supabase = createClient();
+  const supabase = useMemo(() => createClient(), []);
   const preSelected = Boolean(initialUsername?.trim() || initialChatUserId);
   const [amigoId, setAmigoId] = useState<string | null>(() =>
     resolveAmigoId(amigos, initialUsername, initialChatUserId) ?? amigos[0]?.id ?? null
   );
-  const [mensagens, setMensagens] = useState<Mensagem[]>([]);
+  const [mensagensByAmigo, setMensagensByAmigo] = useState<
+    Record<string, Mensagem[]>
+  >({});
+  const [bootstrappingId, setBootstrappingId] = useState<string | null>(null);
   const [texto, setTexto] = useState("");
-  const [loading, setLoading] = useState(false);
   const [enviando, setEnviando] = useState(false);
-  const bottomRef = useRef<HTMLDivElement>(null);
+
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const stickToBottomRef = useRef(true);
+  const isInitialScrollRef = useRef(true);
+  const mensagensByAmigoRef = useRef(mensagensByAmigo);
+  mensagensByAmigoRef.current = mensagensByAmigo;
+  const onMessagesReadRef = useRef(onMessagesRead);
+  onMessagesReadRef.current = onMessagesRead;
 
   const amigo = amigos.find((a) => a.id === amigoId);
+  const mensagens = amigoId ? (mensagensByAmigo[amigoId] ?? []) : [];
+  const bootstrapping =
+    Boolean(amigoId) && bootstrappingId === amigoId && mensagens.length === 0;
+
+  const scrollToBottom = useCallback((behavior: ScrollBehavior = "auto") => {
+    const el = scrollRef.current;
+    if (!el) return;
+    el.scrollTo({ top: el.scrollHeight, behavior });
+  }, []);
+
+  const handleScroll = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const distance = el.scrollHeight - el.scrollTop - el.clientHeight;
+    stickToBottomRef.current = distance < 48;
+  }, []);
 
   useEffect(() => {
     const id = resolveAmigoId(amigos, initialUsername, initialChatUserId);
     if (id) setAmigoId(id);
   }, [initialUsername, initialChatUserId, amigos]);
 
+  useEffect(() => {
+    isInitialScrollRef.current = true;
+    stickToBottomRef.current = true;
+  }, [amigoId]);
+
   const loadMensagens = useCallback(async () => {
-    if (!currentUserId || !amigoId) {
-      setMensagens([]);
-      return;
+    if (!currentUserId || !amigoId) return;
+
+    const cached = mensagensByAmigoRef.current[amigoId];
+    if (!cached?.length) {
+      setBootstrappingId(amigoId);
     }
-    setLoading(true);
+
     const { data } = await supabase
       .from("mensagens_amigos")
       .select("id, remetente_id, destinatario_id, texto, created_at")
@@ -80,8 +126,12 @@ export function AmigoChat({
       )
       .order("created_at", { ascending: true })
       .limit(100);
-    setMensagens((data as Mensagem[]) ?? []);
-    setLoading(false);
+
+    setMensagensByAmigo((prev) => ({
+      ...prev,
+      [amigoId]: (data as Mensagem[]) ?? [],
+    }));
+    setBootstrappingId((current) => (current === amigoId ? null : current));
 
     const { data: marked } = await supabase
       .from("mensagens_amigos")
@@ -91,12 +141,13 @@ export function AmigoChat({
       .eq("lida", false)
       .select("id");
 
-    if (marked && marked.length > 0) onMessagesRead?.();
-  }, [supabase, currentUserId, amigoId, onMessagesRead]);
+    if (marked && marked.length > 0) onMessagesReadRef.current?.();
+  }, [supabase, currentUserId, amigoId]);
 
   useEffect(() => {
+    if (!currentUserId || !amigoId) return;
     void loadMensagens();
-  }, [loadMensagens]);
+  }, [currentUserId, amigoId, loadMensagens]);
 
   useEffect(() => {
     if (!currentUserId || !amigoId) return;
@@ -113,19 +164,23 @@ export function AmigoChat({
         (payload) => {
           const msg = payload.new as Mensagem;
           const envolvido =
-            (msg.remetente_id === currentUserId && msg.destinatario_id === amigoId) ||
-            (msg.remetente_id === amigoId && msg.destinatario_id === currentUserId);
-          if (envolvido) {
-            setMensagens((prev) =>
-              prev.some((m) => m.id === msg.id) ? prev : [...prev, msg]
-            );
-            if (msg.remetente_id === amigoId) {
-              void supabase
-                .from("mensagens_amigos")
-                .update({ lida: true })
-                .eq("id", msg.id)
-                .then(() => onMessagesRead?.());
-            }
+            (msg.remetente_id === currentUserId &&
+              msg.destinatario_id === amigoId) ||
+            (msg.remetente_id === amigoId &&
+              msg.destinatario_id === currentUserId);
+          if (!envolvido) return;
+
+          setMensagensByAmigo((prev) => ({
+            ...prev,
+            [amigoId]: appendMensagem(prev[amigoId] ?? [], msg),
+          }));
+
+          if (msg.remetente_id === amigoId) {
+            void supabase
+              .from("mensagens_amigos")
+              .update({ lida: true })
+              .eq("id", msg.id)
+              .then(() => onMessagesReadRef.current?.());
           }
         }
       )
@@ -134,11 +189,16 @@ export function AmigoChat({
     return () => {
       void supabase.removeChannel(channel);
     };
-  }, [supabase, currentUserId, amigoId, onMessagesRead]);
+  }, [supabase, currentUserId, amigoId]);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [mensagens]);
+    if (!stickToBottomRef.current && !isInitialScrollRef.current) return;
+    const behavior: ScrollBehavior = isInitialScrollRef.current
+      ? "auto"
+      : "smooth";
+    isInitialScrollRef.current = false;
+    requestAnimationFrame(() => scrollToBottom(behavior));
+  }, [mensagens, amigoId, scrollToBottom]);
 
   function handleSelectAmigo(nextId: string | null) {
     setAmigoId(nextId);
@@ -147,14 +207,53 @@ export function AmigoChat({
 
   async function enviar(e: React.FormEvent) {
     e.preventDefault();
-    if (!currentUserId || !amigoId || !texto.trim()) return;
-    setEnviando(true);
-    const { error } = await supabase.from("mensagens_amigos").insert({
+    if (!currentUserId || !amigoId || !texto.trim() || enviando) return;
+
+    const trimmed = texto.trim();
+    const tempId = `pending-${crypto.randomUUID()}`;
+    const optimistic: Mensagem = {
+      id: tempId,
       remetente_id: currentUserId,
       destinatario_id: amigoId,
-      texto: texto.trim(),
-    });
-    if (!error) setTexto("");
+      texto: trimmed,
+      created_at: new Date().toISOString(),
+      pending: true,
+    };
+
+    stickToBottomRef.current = true;
+    setMensagensByAmigo((prev) => ({
+      ...prev,
+      [amigoId]: appendMensagem(prev[amigoId] ?? [], optimistic),
+    }));
+    setTexto("");
+    setEnviando(true);
+
+    const { data, error } = await supabase
+      .from("mensagens_amigos")
+      .insert({
+        remetente_id: currentUserId,
+        destinatario_id: amigoId,
+        texto: trimmed,
+      })
+      .select("id, remetente_id, destinatario_id, texto, created_at")
+      .single();
+
+    if (error) {
+      setMensagensByAmigo((prev) => ({
+        ...prev,
+        [amigoId]: (prev[amigoId] ?? []).filter((m) => m.id !== tempId),
+      }));
+      setTexto(trimmed);
+    } else if (data) {
+      setMensagensByAmigo((prev) => ({
+        ...prev,
+        [amigoId]: appendMensagem(
+          (prev[amigoId] ?? []).filter((m) => m.id !== tempId),
+          data as Mensagem
+        ),
+      }));
+    }
+
     setEnviando(false);
   }
 
@@ -190,7 +289,7 @@ export function AmigoChat({
 
   return (
     <Card className="flex flex-col overflow-hidden p-0">
-      <div className="border-b border-surface-border p-3 space-y-2">
+      <div className="border-b border-surface-border p-3 space-y-2 shrink-0">
         <p className="text-sm font-bold">
           {hideDropdown && amigo
             ? `Chat com ${profilePublicName(amigo)}`
@@ -211,13 +310,22 @@ export function AmigoChat({
         )}
       </div>
 
-      <div className="flex-1 min-h-[200px] max-h-72 overflow-y-auto p-3 space-y-2 bg-surface-elevated/30">
-        {loading ? (
-          <p className="text-xs text-muted text-center py-4">Carregando...</p>
+      <div
+        ref={scrollRef}
+        onScroll={handleScroll}
+        className="h-72 overflow-y-auto overflow-x-hidden p-3 space-y-2 bg-surface-elevated/30"
+      >
+        {bootstrapping ? (
+          <div className="flex h-full items-center justify-center">
+            <p className="text-xs text-muted">Carregando...</p>
+          </div>
         ) : mensagens.length === 0 ? (
-          <p className="text-xs text-muted text-center py-4">
-            Nenhuma mensagem com {amigo ? profilePublicName(amigo) : "amigo"} ainda.
-          </p>
+          <div className="flex h-full items-center justify-center">
+            <p className="text-xs text-muted text-center px-4">
+              Nenhuma mensagem com {amigo ? profilePublicName(amigo) : "amigo"}{" "}
+              ainda.
+            </p>
+          </div>
         ) : (
           mensagens.map((m) => {
             const eu = m.remetente_id === currentUserId;
@@ -229,7 +337,9 @@ export function AmigoChat({
                 <span
                   className={`max-w-[80%] rounded-xl px-3 py-1.5 text-sm ${
                     eu
-                      ? "bg-accent text-white"
+                      ? m.pending
+                        ? "bg-accent/70 text-white"
+                        : "bg-accent text-white"
                       : "bg-surface-elevated border border-surface-border"
                   }`}
                 >
@@ -239,10 +349,12 @@ export function AmigoChat({
             );
           })
         )}
-        <div ref={bottomRef} />
       </div>
 
-      <form onSubmit={enviar} className="flex gap-2 border-t border-surface-border p-3">
+      <form
+        onSubmit={enviar}
+        className="flex gap-2 border-t border-surface-border p-3 shrink-0"
+      >
         <input
           type="text"
           value={texto}

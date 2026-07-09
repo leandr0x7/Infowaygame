@@ -36,7 +36,7 @@ export function ConversasList({
   selectedFriendId,
   onSelect,
 }: ConversasListProps) {
-  if (loading) {
+  if (loading && conversas.length === 0) {
     return (
       <Card className="py-6 text-center">
         <p className="text-sm text-muted">Carregando conversas...</p>

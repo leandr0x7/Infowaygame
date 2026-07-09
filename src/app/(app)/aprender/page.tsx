@@ -64,6 +64,7 @@ function AprenderHubContent() {
         diasConsecutivos={diasStreakAtivos(streak)}
         estudouHoje={estudouHoje(streak?.ultimo_dia_ativo)}
         ultimoDiaAtivo={streak?.ultimo_dia_ativo}
+        ultimoGapDias={streak?.ultimo_gap_dias ?? 0}
       />
 
       <AprenderModeSelector />

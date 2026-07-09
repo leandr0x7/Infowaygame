@@ -187,6 +187,14 @@ export default function AmigosPage() {
 
 
 
+  const handleMessagesRead = useCallback(() => {
+
+    void refreshConversas({ silent: true });
+
+  }, [refreshConversas]);
+
+
+
   const handleSolicitar = useCallback(
 
     async (codigo: string) => {
@@ -509,7 +517,7 @@ export default function AmigosPage() {
 
               }}
 
-              onMessagesRead={() => void refreshConversas()}
+              onMessagesRead={handleMessagesRead}
 
             />
 

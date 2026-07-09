@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { ArrowLeft, Swords } from "lucide-react";
+import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { ArenaModeSelector } from "@/components/arena/ArenaModeSelector";
 import { ArenaLeagueHeader } from "@/components/arena/ArenaLeagueHeader";
 import { ArenaLeaderboardPreview } from "@/components/arena/ArenaLeaderboardPreview";
@@ -49,25 +51,52 @@ export function ArenaBackLink({
   label = "Voltar à Arena",
   onLeave,
   leaving,
+  confirmLeave = false,
+  confirmMessage = "Sair agora encerra a partida. Tem certeza?",
 }: {
   label?: string;
   onLeave?: () => void | Promise<void>;
   leaving?: boolean;
+  confirmLeave?: boolean;
+  confirmMessage?: string;
 }) {
+  const [confirmOpen, setConfirmOpen] = useState(false);
   const className =
     "inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent transition-colors disabled:opacity-50";
 
+  function requestLeave() {
+    if (confirmLeave) {
+      setConfirmOpen(true);
+      return;
+    }
+    void onLeave?.();
+  }
+
   if (onLeave) {
     return (
-      <button
-        type="button"
-        onClick={() => void onLeave()}
-        disabled={leaving}
-        className={className}
-      >
-        <ArrowLeft size={16} />
-        {leaving ? "Saindo..." : label}
-      </button>
+      <>
+        <button
+          type="button"
+          onClick={requestLeave}
+          disabled={leaving}
+          className={className}
+        >
+          <ArrowLeft size={16} />
+          {leaving ? "Saindo..." : label}
+        </button>
+        <ConfirmDialog
+          open={confirmOpen}
+          message={confirmMessage}
+          confirmLabel="Sair"
+          cancelLabel="Continuar jogando"
+          loading={leaving}
+          onCancel={() => setConfirmOpen(false)}
+          onConfirm={() => {
+            setConfirmOpen(false);
+            void onLeave();
+          }}
+        />
+      </>
     );
   }
 

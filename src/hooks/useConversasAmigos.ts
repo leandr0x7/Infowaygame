@@ -19,17 +19,20 @@ export function useConversasAmigos() {
   const [conversas, setConversas] = useState<ConversaAmigo[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const refresh = useCallback(async () => {
-    setLoading(true);
-    const { data, error } = await supabase.rpc("listar_conversas_amigos");
-    if (error) {
-      setConversas([]);
-    } else {
-      const payload = data as { conversas?: ConversaAmigo[] } | null;
-      setConversas(payload?.conversas ?? []);
-    }
-    setLoading(false);
-  }, [supabase]);
+  const refresh = useCallback(
+    async (opts?: { silent?: boolean }) => {
+      if (!opts?.silent) setLoading(true);
+      const { data, error } = await supabase.rpc("listar_conversas_amigos");
+      if (error) {
+        setConversas([]);
+      } else {
+        const payload = data as { conversas?: ConversaAmigo[] } | null;
+        setConversas(payload?.conversas ?? []);
+      }
+      setLoading(false);
+    },
+    [supabase]
+  );
 
   useEffect(() => {
     void refresh();
@@ -42,7 +45,7 @@ export function useConversasAmigos() {
         "postgres_changes",
         { event: "*", schema: "public", table: "mensagens_amigos" },
         () => {
-          void refresh();
+          void refresh({ silent: true });
         }
       )
       .subscribe();

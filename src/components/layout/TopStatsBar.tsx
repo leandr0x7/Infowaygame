@@ -13,13 +13,19 @@ interface TopStatsBarProps {
   xp: number;
   streak: number;
   ultimoDiaAtivo?: string | null;
+  ultimoGapDias?: number;
 }
 
-export function TopStatsBar({ xp, streak, ultimoDiaAtivo = null }: TopStatsBarProps) {
+export function TopStatsBar({
+  xp,
+  streak,
+  ultimoDiaAtivo = null,
+  ultimoGapDias = 0,
+}: TopStatsBarProps) {
   const { enabled, toggle } = useSounds();
-  const flames = streakFlameState(streak, ultimoDiaAtivo);
+  const flames = streakFlameState(streak, ultimoDiaAtivo, ultimoGapDias);
   const orangeLit = streak > 0 && flames.state !== "inactive";
-  const blueLit = flames.diasSemEntrar > 0 || flames.state === "at_risk";
+  const blueLit = flames.diasSemEntrar > 0;
 
   return (
     <div className="flex items-center gap-2 px-4 py-3">

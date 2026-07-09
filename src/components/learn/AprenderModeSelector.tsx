@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { GraduationCap, Lock, Monitor, type LucideIcon } from "lucide-react";
+import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { springBounce } from "@/lib/motion/presets";
 
 export type ModoAprender = "trilhas" | "computador";
@@ -153,15 +155,46 @@ export function AprenderModeSelector({ activeModo = null }: AprenderModeSelector
 export function AprenderBackLink({
   label = "Voltar ao Aprender",
   href = "/aprender",
+  confirmLeave = false,
+  confirmMessage = "Sair da lição agora? Seu progresso parcial fica salvo para retomar depois.",
 }: {
   label?: string;
   href?: string;
+  confirmLeave?: boolean;
+  confirmMessage?: string;
 }) {
+  const router = useRouter();
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const className =
+    "inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent transition-colors";
+
+  if (confirmLeave) {
+    return (
+      <>
+        <button
+          type="button"
+          onClick={() => setConfirmOpen(true)}
+          className={className}
+        >
+          ← {label}
+        </button>
+        <ConfirmDialog
+          open={confirmOpen}
+          message={confirmMessage}
+          confirmLabel="Sair"
+          cancelLabel="Continuar lição"
+          onCancel={() => setConfirmOpen(false)}
+          onConfirm={() => {
+            setConfirmOpen(false);
+            router.push(href);
+          }}
+        />
+      </>
+    );
+  }
+
   return (
-    <Link
-      href={href}
-      className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent transition-colors"
-    >
+    <Link href={href} className={className}>
       ← {label}
     </Link>
   );

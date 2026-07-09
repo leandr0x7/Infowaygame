@@ -7,6 +7,7 @@ import { streakFlameState } from "@/lib/gamification/streak";
 interface StreakFlameProps {
   streak?: number;
   ultimoDiaAtivo?: string | null;
+  ultimoGapDias?: number;
   size?: "sm" | "lg";
   className?: string;
   showMessage?: boolean;
@@ -44,19 +45,20 @@ function FlameIcon({
 export function StreakFlame({
   streak = 0,
   ultimoDiaAtivo = null,
+  ultimoGapDias = 0,
   size = "lg",
   className = "",
   showMessage = true,
   showCounts = true,
 }: StreakFlameProps) {
   const { state, orangeScale, blueScale, diasSemEntrar, message } =
-    streakFlameState(streak, ultimoDiaAtivo);
+    streakFlameState(streak, ultimoDiaAtivo, ultimoGapDias);
 
   const iconSize = size === "lg" ? 56 : 24;
   const smallIcon = size === "lg" ? 36 : 16;
 
   const orangeLit = streak > 0 && state !== "inactive";
-  const blueLit = diasSemEntrar > 0 || state === "at_risk";
+  const blueLit = diasSemEntrar > 0;
 
   const countClass =
     size === "lg"

@@ -10,12 +10,14 @@ interface AprenderStreakCardProps {
   diasConsecutivos: number;
   estudouHoje: boolean;
   ultimoDiaAtivo?: string | null;
+  ultimoGapDias?: number;
 }
 
 export function AprenderStreakCard({
   diasConsecutivos,
   estudouHoje,
   ultimoDiaAtivo = null,
+  ultimoGapDias = 0,
 }: AprenderStreakCardProps) {
   const lit = estudouHoje || diasConsecutivos > 0;
 
@@ -33,6 +35,7 @@ export function AprenderStreakCard({
             <StreakFlame
               streak={diasConsecutivos}
               ultimoDiaAtivo={ultimoDiaAtivo}
+              ultimoGapDias={ultimoGapDias}
               size="lg"
             />
           ) : (

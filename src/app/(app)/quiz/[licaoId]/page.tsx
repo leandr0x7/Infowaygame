@@ -119,15 +119,20 @@ function QuizRunner({
         ? (selectedAlt?.correta ?? false)
         : (session.lastCorrect ?? false));
 
+  const trilhaHref = trilhaSlug
+    ? `/aprender/trilhas?trilha=${encodeURIComponent(trilhaSlug)}`
+    : "/aprender/trilhas";
+  const quizEmAndamento =
+    !session.finished &&
+    (session.currentIndex > 0 || session.showResult || session.selectedId != null);
+
   return (
     <div className="space-y-6 pb-4">
       <AprenderBackLink
         label="Voltar à trilha"
-        href={
-          trilhaSlug
-            ? `/aprender/trilhas?trilha=${encodeURIComponent(trilhaSlug)}`
-            : "/aprender/trilhas"
-        }
+        href={trilhaHref}
+        confirmLeave={quizEmAndamento}
+        confirmMessage="Tem certeza? Seu progresso nesta lição fica salvo, mas você sairá da tentativa atual."
       />
       <div className="flex items-center justify-between">
         <span className="text-sm text-muted">

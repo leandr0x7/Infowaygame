@@ -33,6 +33,31 @@ body {
   padding-bottom: env(safe-area-inset-bottom, 0);
 }
 
+/* Fixed bottom nav — composited layer avoids mobile scroll jitter (backdrop-blur repaint). */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  min-height: var(--bottom-nav-height);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  transform: translate3d(0, 0, 0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  contain: layout style;
+}
+
+.bottom-nav--hidden {
+  transform: translate3d(0, 100%, 0);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.app-main-with-nav {
+  padding-bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px));
+}
+
 .bottom-sheet-backdrop {
   position: fixed;
   inset: 0;

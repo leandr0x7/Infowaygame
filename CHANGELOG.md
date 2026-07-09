@@ -4,6 +4,28 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-07-09] — Chat entre amigos fluido (sem flash de carregamento)
+
+- **O que foi alterado:** `AmigoChat.tsx` (UI otimista no envio, cache por amigo, scroll inteligente, altura fixa `h-72`, bootstrap só na primeira carga), `useConversasAmigos.ts` (`refresh({ silent: true })` no realtime), `ConversasList.tsx` (loading só quando lista vazia), `amigos/page.tsx` (`handleMessagesRead` estável com refresh silencioso).
+- **Por que foi alterado:** Enviar/receber mensagens disparava reload completo com "Carregando..." e `scrollIntoView` suave em toda mudança — causando solavancos e lista sumindo a cada evento realtime ou leitura de mensagens.
+- **Impacto no Sistema:** Apenas frontend. Mensagens aparecem na hora ao enviar; conversas atualizam em background; scroll só desce automaticamente se o usuário já estava no fim do chat.
+
+---
+
+- **O que foi alterado:** `BottomNav.tsx` (sempre montado, `memo`, indicador ativo com opacidade fixa, blur só em `md+`), `AppShell.tsx` (nav oculto via CSS em vez de desmontar), `globals.css` (`.bottom-nav`, `.app-main-with-nav` com altura alinhada a `--bottom-nav-height` + safe-area), `layout.tsx` (`viewportFit: cover`).
+- **Por que foi alterado:** No mobile o menu inferior tremia ao rolar, navegar ou alternar modo foco Arena — causado por `backdrop-blur` em elemento `fixed`, desmontagem do nav (layout shift com `pb-24`) e repaint sem camada GPU.
+- **Impacto no Sistema:** Apenas frontend. Modo foco Arena continua escondendo nav/stats; padding do `main` usa a mesma variável CSS da altura do nav.
+
+---
+
+## [2026-07-09] — Foguinho azul persistente, fix Duelo e modo foco Arena
+
+- **O que foi alterado:** Migration `20260718_streak_gap_dias_duelo_fix.sql` — coluna `streaks.ultimo_gap_dias`, `atualizar_streak` grava o gap ao retornar após ausência, `responder_duelo` corrigido (INSERT sem coluna inexistente `questao_id`). Migration `20260719_streak_gap_clear_on_engagement.sql` — `atualizar_streak(p_apenas_entrada)` zera o gap azul ao concluir atividade; `touch_last_seen` passa `true` (só entrada no app). Frontend: `streak.ts` (`diasFolgaExibidos`), `StreakFlame.tsx`, `TopStatsBar.tsx`, `AppShell.tsx`, `AprenderStreakCard.tsx`. Arena: `ArenaFocusShell.tsx`, `ArenaFocusContext.tsx`, `ConfirmDialog.tsx`, `ArenaHub.tsx` (confirmação ao sair), `ArenaDueloGame.tsx` e `ArenaCompeticaoGame.tsx` (modo foco fullscreen, auto-avanço após resposta, erros visíveis na partida). Quiz: `AprenderBackLink` com confirmação ao sair da lição em andamento.
+- **Por que foi alterado:** O foguinho azul zerava ao entrar no app; duelos não avançavam porque a RPC falhava no INSERT; competição e duelo precisavam de UI imersiva com confirmação antes de abandonar; o azul deve persistir após login até engajamento real (lição/arena).
+- **Impacto no Sistema:** Migrations `20260718_streak_gap_dias_duelo_fix.sql` e `20260719_streak_gap_clear_on_engagement.sql` aplicadas no Supabase (`erwpykvdhqckdmtfjizw`). Durante partida ativa, nav/stats somem; sair exige confirmação. Azul mostra ausência atual ou último gap até completar atividade.
+
+---
+
 ## [2026-07-08] — Foguinhos com contagens separadas (laranja e azul)
 
 - **O que foi alterado:** `StreakFlame.tsx` — cada chama exibe seu próprio número (laranja = dias de ofensiva, azul = dias sem entrar). `TopStatsBar.tsx` — contadores independentes ao lado de cada foguinho. `AprenderStreakCard.tsx` e páginas Aprender passam `ultimoDiaAtivo` para o azul. `RewardScreen.tsx` — card de ofensiva usa contagens do componente em vez de número único.

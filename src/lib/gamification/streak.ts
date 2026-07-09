@@ -44,6 +44,22 @@ export function diasSemEntrar(
   return daysBetween(ultimo, today);
 }
 
+/**
+ * Contagem exibida no foguinho azul.
+ * - Ausência atual: dias sem entrar (cresce ao longo do gap).
+ * - Retornou hoje: último gap registrado (persiste como histórico vs. ofensiva laranja).
+ */
+export function diasFolgaExibidos(
+  ultimoDiaAtivo: string | null | undefined,
+  ultimoGapDias = 0,
+  now = new Date()
+): number {
+  const ausenciaAtual = diasSemEntrar(ultimoDiaAtivo, now);
+  if (ausenciaAtual > 0) return ausenciaAtual;
+  if (estudouHoje(ultimoDiaAtivo) && ultimoGapDias > 0) return ultimoGapDias;
+  return 0;
+}
+
 /** Contagem exibida do foguinho laranja (dias consecutivos com entrada). */
 export function diasStreakAtivos(
   streak: {
@@ -91,23 +107,28 @@ export type StreakFlameState = "active" | "at_risk" | "inactive";
 export function streakFlameState(
   diasConsecutivos: number,
   ultimoDiaAtivo: string | null | undefined,
+  ultimoGapDias = 0,
   now = new Date()
 ): {
   state: StreakFlameState;
   orangeScale: number;
   blueScale: number;
   diasSemEntrar: number;
+  diasFolgaRegistro: number;
   message: string;
 } {
   const entrouHoje = estudouHoje(ultimoDiaAtivo);
-  const idleDays = diasSemEntrar(ultimoDiaAtivo, now);
+  const ausenciaAtual = diasSemEntrar(ultimoDiaAtivo, now);
+  const folgaExibida = diasFolgaExibidos(ultimoDiaAtivo, ultimoGapDias, now);
+  const registroFolga = entrouHoje && ausenciaAtual === 0 && folgaExibida > 0;
 
-  if (diasConsecutivos <= 0 && idleDays === 0) {
+  if (diasConsecutivos <= 0 && folgaExibida === 0) {
     return {
       state: "inactive",
       orangeScale: 0.5,
       blueScale: 0.55,
       diasSemEntrar: 0,
+      diasFolgaRegistro: 0,
       message: "Entre no app hoje para acender sua ofensiva!",
     };
   }
@@ -117,8 +138,8 @@ export function streakFlameState(
     diasConsecutivos > 0 ? 0.85 + diasConsecutivos * 0.05 : 0.5
   );
   const blueScale =
-    idleDays > 0
-      ? Math.min(1.35, 0.75 + idleDays * 0.08)
+    folgaExibida > 0
+      ? Math.min(1.35, 0.75 + folgaExibida * 0.08)
       : Math.max(0.45, 0.65 - diasConsecutivos * 0.02);
 
   if (diasConsecutivos > 0 && entrouHoje) {
@@ -126,8 +147,11 @@ export function streakFlameState(
       state: "active",
       orangeScale,
       blueScale,
-      diasSemEntrar: 0,
-      message: `${diasConsecutivos} ${diasConsecutivos === 1 ? "dia" : "dias"} de ofensiva! Continue entrando todo dia.`,
+      diasSemEntrar: folgaExibida,
+      diasFolgaRegistro: registroFolga ? folgaExibida : 0,
+      message: registroFolga
+        ? `${diasConsecutivos} ${diasConsecutivos === 1 ? "dia" : "dias"} de ofensiva! Última folga: ${folgaExibida} ${folgaExibida === 1 ? "dia" : "dias"}.`
+        : `${diasConsecutivos} ${diasConsecutivos === 1 ? "dia" : "dias"} de ofensiva! Continue entrando todo dia.`,
     };
   }
 
@@ -138,23 +162,27 @@ export function streakFlameState(
       state: "at_risk",
       orangeScale: orangeScale * 0.85,
       blueScale: Math.min(1.35, blueScale + urgency * 0.15),
-      diasSemEntrar: idleDays,
+      diasSemEntrar: folgaExibida,
+      diasFolgaRegistro: 0,
       message:
-        idleDays > 0
-          ? `${idleDays} ${idleDays === 1 ? "dia" : "dias"} sem entrar. Entre hoje para manter ${diasConsecutivos} ${diasConsecutivos === 1 ? "dia" : "dias"} de ofensiva!`
+        ausenciaAtual > 0
+          ? `${ausenciaAtual} ${ausenciaAtual === 1 ? "dia" : "dias"} sem entrar. Entre hoje para manter ${diasConsecutivos} ${diasConsecutivos === 1 ? "dia" : "dias"} de ofensiva!`
           : `Entre hoje para manter ${diasConsecutivos} ${diasConsecutivos === 1 ? "dia" : "dias"} de ofensiva!`,
     };
   }
 
   return {
-    state: idleDays > 0 ? "at_risk" : "inactive",
+    state: folgaExibida > 0 ? "at_risk" : "inactive",
     orangeScale: 0.5,
     blueScale,
-    diasSemEntrar: idleDays,
+    diasSemEntrar: folgaExibida,
+    diasFolgaRegistro: registroFolga ? folgaExibida : 0,
     message:
-      idleDays > 0
-        ? `${idleDays} ${idleDays === 1 ? "dia" : "dias"} sem entrar no app.`
-        : "Entre no app para iniciar sua ofensiva!",
+      ausenciaAtual > 0
+        ? `${ausenciaAtual} ${ausenciaAtual === 1 ? "dia" : "dias"} sem entrar no app.`
+        : registroFolga
+          ? `Última folga: ${folgaExibida} ${folgaExibida === 1 ? "dia" : "dias"}. Ofensiva em dia!`
+          : "Entre no app para iniciar sua ofensiva!",
   };
 }
 
