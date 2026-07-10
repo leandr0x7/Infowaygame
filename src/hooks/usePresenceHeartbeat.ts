@@ -1,15 +1,18 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { createClient } from "@/lib/supabase/client";
 
-/** Intervalo alinhado ao heartbeat de presença (1 min). */
-export const PRESENCE_HEARTBEAT_MS = 60_000;
+/** Heartbeat de presença — alinhado à janela online de 3 min no banco. */
+export const PRESENCE_HEARTBEAT_MS = 30_000;
+
+const ACTIVITY_DEBOUNCE_MS = 25_000;
 
 export function usePresenceHeartbeat() {
   useEffect(() => {
     const supabase = createClient();
     let intervalId: ReturnType<typeof setInterval> | null = null;
+    let lastActivityPing = 0;
 
     async function ping() {
       if (document.visibilityState === "hidden") return;
@@ -17,7 +20,14 @@ export function usePresenceHeartbeat() {
         data: { user },
       } = await supabase.auth.getUser();
       if (!user) return;
-      void supabase.rpc("touch_last_seen");
+      await supabase.rpc("touch_last_seen");
+    }
+
+    function activityPing() {
+      const now = Date.now();
+      if (now - lastActivityPing < ACTIVITY_DEBOUNCE_MS) return;
+      lastActivityPing = now;
+      void ping();
     }
 
     function start() {
@@ -34,16 +44,27 @@ export function usePresenceHeartbeat() {
     }
 
     function onVisibilityChange() {
-      if (document.visibilityState === "visible") start();
-      else stop();
+      if (document.visibilityState === "visible") {
+        void ping();
+        start();
+      } else {
+        stop();
+      }
     }
 
+    const activityEvents = ["pointerdown", "keydown", "touchstart", "scroll"] as const;
     start();
     document.addEventListener("visibilitychange", onVisibilityChange);
+    for (const ev of activityEvents) {
+      window.addEventListener(ev, activityPing, { passive: true });
+    }
 
     return () => {
       stop();
       document.removeEventListener("visibilitychange", onVisibilityChange);
+      for (const ev of activityEvents) {
+        window.removeEventListener(ev, activityPing);
+      }
     };
   }, []);
 }

@@ -14,12 +14,17 @@ import type { Profile, Streak, ProgressoTrilha, Turma } from "@/types/database";
 import type { TurmaDisplayInfo } from "@/lib/data/turma";
 import { diasStreakAtivos } from "@/lib/gamification/streak";
 import { profileDisplayName } from "@/lib/profile/display-name";
+import { OnlineStatusDot } from "@/components/social/OnlineStatusDot";
+import { onlineStatusLabel } from "@/lib/presence/online";
 
 interface ProfileHeaderProps {
   profile: Profile;
   isOwn?: boolean;
   turmaLabel?: string;
   onAvatarChange?: (url: string) => void;
+  /** Presença online (perfil de terceiros). */
+  online?: boolean | null;
+  lastSeenAt?: string | null;
 }
 
 function ProfileAvatar({
@@ -64,7 +69,11 @@ export function ProfileHeader({
   isOwn,
   turmaLabel,
   onAvatarChange,
+  online = null,
+  lastSeenAt = null,
 }: ProfileHeaderProps) {
+  const showPresence = !isOwn && online !== null;
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 12 }}
@@ -75,12 +84,23 @@ export function ProfileHeader({
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
         transition={{ type: "spring", stiffness: 300, damping: 18 }}
+        className="relative"
       >
         <ProfileAvatar profile={profile} />
+        {showPresence && (
+          <span className="absolute bottom-0 right-0 ring-2 ring-background rounded-full">
+            <OnlineStatusDot online={online ?? false} size="md" />
+          </span>
+        )}
       </motion.div>
       <div className="text-center">
         <h1 className="text-xl font-bold">{profileDisplayName(profile)}</h1>
         <p className="text-muted text-sm">@{profile.username}</p>
+        {showPresence && (
+          <p className="text-xs mt-1 text-muted">
+            {onlineStatusLabel(lastSeenAt)}
+          </p>
+        )}
       </div>
       {turmaLabel && (
         <div className="flex items-center gap-1.5 rounded-full bg-surface-elevated border border-surface-border px-3 py-1 text-xs font-medium text-muted">

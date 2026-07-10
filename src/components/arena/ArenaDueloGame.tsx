@@ -6,7 +6,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Swords } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { calcArenaPontos } from "@/lib/gamification/arena-scoring";
-import { dueloOponente, useArenaMatchmaking } from "@/hooks/useArenaMatchmaking";
+import { dueloOponente } from "@/hooks/useArenaMatchmaking";
+import { useArenaMatchmakingContext } from "@/contexts/ArenaMatchmakingContext";
 import { useDueloWait } from "@/hooks/useDueloWait";
 import { Button } from "@/components/ui/Button";
 import { QuizQuestionRenderer } from "@/components/quiz/QuizQuestionRenderer";
@@ -17,7 +18,6 @@ import { ArenaDueloResult } from "@/components/arena/ArenaDueloResult";
 import { ArenaDueloWaiting } from "@/components/arena/ArenaDueloWaiting";
 import { ArenaDueloCountdown } from "@/components/arena/ArenaDueloCountdown";
 import { ArenaSocialArea } from "@/components/arena/social/ArenaSocialArea";
-import { ConviteDueloModal } from "@/components/arena/social/ConviteDueloModal";
 import { ArenaBackLink } from "@/components/arena/ArenaHub";
 import { ArenaFocusShell } from "@/components/arena/ArenaFocusShell";
 import { useArenaFocusSession } from "@/contexts/ArenaFocusContext";
@@ -53,8 +53,6 @@ export function ArenaDueloGame() {
   const [salaDueloId, setSalaDueloId] = useState<string | null>(null);
   const [oponenteDueloNome, setOponenteDueloNome] = useState("");
   const [userId, setUserId] = useState<string | null>(null);
-  const [userName, setUserName] = useState("");
-  const [aceitandoConvite, setAceitandoConvite] = useState(false);
   const [saveWarning, setSaveWarning] = useState("");
   const [feedbackCorreta, setFeedbackCorreta] = useState(false);
   const [feedbackExplicacao, setFeedbackExplicacao] = useState<string | null>(null);
@@ -68,18 +66,6 @@ export function ArenaDueloGame() {
     supabase.auth.getUser().then(async ({ data }) => {
       const uid = data.user?.id ?? null;
       setUserId(uid);
-      if (uid) {
-        const { data: profile } = await supabase
-          .from("profiles")
-          .select("username, display_name")
-          .eq("id", uid)
-          .single();
-        setUserName(
-          profile?.username
-            ? `@${profile.username}`
-            : profile?.display_name ?? "Aluno"
-        );
-      }
     });
   }, [supabase]);
 
@@ -140,7 +126,24 @@ export function ArenaDueloGame() {
     [supabase, iniciarCountdown]
   );
 
-  const matchmaking = useArenaMatchmaking(userId, userName, iniciarDuelo);
+  const { matchmaking, registerDueloHandler, consumePendingDuelo } =
+    useArenaMatchmakingContext();
+
+  useEffect(() => {
+    registerDueloHandler(iniciarDuelo);
+    return () => registerDueloHandler(null);
+  }, [iniciarDuelo, registerDueloHandler]);
+
+  useEffect(() => {
+    const pending = consumePendingDuelo();
+    if (pending) void iniciarDuelo(pending);
+  }, [consumePendingDuelo, iniciarDuelo]);
+
+  useEffect(() => {
+    if (matchmaking.salaAtiva && fase === "menu") {
+      void iniciarDuelo(matchmaking.salaAtiva);
+    }
+  }, [matchmaking.salaAtiva, fase, iniciarDuelo]);
 
   useDueloWait(
     salaDueloId,
@@ -158,12 +161,6 @@ export function ArenaDueloGame() {
     setTimerRunning(true);
     setFase("jogando");
   }, []);
-
-  async function handleAceitarConvite() {
-    setAceitandoConvite(true);
-    await matchmaking.aceitarConvite();
-    setAceitandoConvite(false);
-  }
 
   async function submitDueloAnswer(
     resposta: {
@@ -510,13 +507,6 @@ export function ArenaDueloGame() {
       {loading && (
         <p className="text-center text-muted">Preparando duelo...</p>
       )}
-
-      <ConviteDueloModal
-        convite={fase === "menu" ? matchmaking.conviteAtivo : null}
-        onAceitar={handleAceitarConvite}
-        onRecusar={matchmaking.recusarConvite}
-        loading={aceitandoConvite}
-      />
     </div>
   );
 }

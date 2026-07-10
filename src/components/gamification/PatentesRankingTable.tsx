@@ -34,11 +34,6 @@ export function PatentesRankingTable({
             <tr>
               <th className="px-3 py-2 font-semibold w-12 text-center">Ícone</th>
               <th className="px-2 py-2 font-semibold">Patente</th>
-              {!compact && (
-                <th className="px-2 py-2 font-semibold hidden sm:table-cell">
-                  Sigla
-                </th>
-              )}
               <th className="px-3 py-2 font-semibold text-right">PA necessários</th>
             </tr>
           </thead>
@@ -79,11 +74,6 @@ export function PatentesRankingTable({
                       </p>
                     )}
                   </td>
-                  {!compact && (
-                    <td className="px-2 py-2.5 font-mono text-xs text-muted hidden sm:table-cell">
-                      {patente.sigla}
-                    </td>
-                  )}
                   <td className="px-3 py-2.5 text-right text-xs tabular-nums text-muted whitespace-nowrap">
                     {faixaPontosPatente(patente)}
                   </td>

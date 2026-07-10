@@ -4,6 +4,30 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-07-09] — Bottom nav estável no refresh (sem jitter)
+
+- **O que foi alterado:** `BottomNav.tsx` (portal para `document.body` via `useLayoutEffect`, classes `fixed` inline no Tailwind), `globals.css` (estado oculto com `opacity`/`visibility` em vez de `translateY`, `transition: none`, slot `--top-stats-bar-height`), `AppShell.tsx` (`min-h-dvh`, header com altura reservada para `TopStatsBar`), `layout.tsx` (`min-h-dvh` no `body`).
+- **Por que foi alterado:** No refresh o menu inferior parecia subir da parte de baixo — causado por `transform: translate3d(0,100%,0)` no estado oculto, posicionamento dentro do flex antes do portal, e possível FOUC antes do CSS `fixed` aplicar.
+- **Impacto no Sistema:** Apenas frontend. Modo foco Arena continua ocultando nav/stats via CSS (`bottom-nav--hidden` + `hidden` no header), sem animação de entrada.
+
+---
+
+## [2026-07-09] — Patentes sem sigla (só nomes)
+
+- **O que foi alterado:** Removido campo `sigla` de `patentes.ts`; coluna Sigla retirada de `PatentesRankingTable.tsx`; barra superior exibe nome da patente (`TopStatsBar.tsx`).
+- **Por que foi alterado:** Pedido de produto — nomes já identificam as patentes; siglas eram redundantes.
+- **Impacto no Sistema:** Apenas UI/tipos TypeScript.
+
+---
+
+## [2026-07-09] — Convite de duelo global, presença online e barra superior
+
+- **O que foi alterado:** `GlobalSocialOverlays` + `ArenaMatchmakingProvider` — convite de duelo em qualquer tela (exceto quiz, atividade, competição/duelo em jogo); toast minimalista de pedido de amizade (5s). `usePresenceHeartbeat` — ping a cada 30s + atividade; janela online 3 min no SQL. `TopStatsBar` — label **XP**, patente ao lado dos foguinhos. `ProfileHeader` — online/offline no perfil público. Migration `20260720_presence_social_overlays.sql`.
+- **Por que foi alterado:** Pedidos de produto — duelo visível fora da Arena, presença mais precisa, UX da barra e perfil.
+- **Impacto no Sistema:** Migration aplicada no Supabase `erwpykvdhqckdmtfjizw`.
+
+---
+
 ## [2026-07-09] — Chat entre amigos fluido (sem flash de carregamento)
 
 - **O que foi alterado:** `AmigoChat.tsx` (UI otimista no envio, cache por amigo, scroll inteligente, altura fixa `h-72`, bootstrap só na primeira carga), `useConversasAmigos.ts` (`refresh({ silent: true })` no realtime), `ConversasList.tsx` (loading só quando lista vazia), `amigos/page.tsx` (`handleMessagesRead` estável com refresh silencioso).

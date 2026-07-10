@@ -41,7 +41,7 @@ export function ConviteDueloModal({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="bottom-sheet-backdrop bg-black/50"
+            className="bottom-sheet-backdrop bg-black/50 z-[70]"
             onClick={onRecusar}
           />
           <motion.div
@@ -49,7 +49,7 @@ export function ConviteDueloModal({
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
             transition={feedbackSpring}
-            className="bottom-sheet mx-auto max-w-lg rounded-t-3xl border border-surface-border bg-surface-elevated p-6 pb-10 shadow-2xl"
+            className="bottom-sheet z-[71] mx-auto max-w-lg rounded-t-3xl border border-surface-border bg-surface-elevated p-6 pb-10 shadow-2xl"
           >
             <div className="mx-auto mb-4 h-1 w-12 rounded-full bg-surface-border" />
             <div className="flex flex-col items-center gap-3 text-center">

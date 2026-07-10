@@ -1,10 +1,12 @@
 "use client";
 
-import { Flame, Code2, Volume2, VolumeX } from "lucide-react";
+import { Flame, Volume2, VolumeX } from "lucide-react";
 import { useSounds } from "@/contexts/SoundsContext";
 import { motion } from "framer-motion";
 import { formatXp } from "@/lib/gamification/xp";
 import { streakFlameState } from "@/lib/gamification/streak";
+import { getPatente } from "@/lib/gamification/patentes";
+import { PatenteIcon } from "@/components/gamification/PatenteIcon";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { ProfessorPanelLink } from "@/components/layout/ProfessorPanelLink";
@@ -14,6 +16,8 @@ interface TopStatsBarProps {
   streak: number;
   ultimoDiaAtivo?: string | null;
   ultimoGapDias?: number;
+  pontosArena?: number;
+  posicaoArena?: number | null;
 }
 
 export function TopStatsBar({
@@ -21,18 +25,32 @@ export function TopStatsBar({
   streak,
   ultimoDiaAtivo = null,
   ultimoGapDias = 0,
+  pontosArena = 0,
+  posicaoArena = null,
 }: TopStatsBarProps) {
   const { enabled, toggle } = useSounds();
   const flames = streakFlameState(streak, ultimoDiaAtivo, ultimoGapDias);
   const orangeLit = streak > 0 && flames.state !== "inactive";
   const blueLit = flames.diasSemEntrar > 0;
+  const isTop3 = posicaoArena !== null && posicaoArena <= 3;
+  const patente = getPatente(pontosArena, isTop3);
 
   return (
     <div className="flex items-center gap-2 px-4 py-3">
       <motion.div className="flex items-center gap-1.5 rounded-full bg-surface-elevated border border-surface-border px-3 py-1.5">
-        <Code2 size={16} className="text-accent" />
+        <span className="text-[10px] font-black tracking-wide text-accent">XP</span>
         <AnimatedCounter value={xp} format={formatXp} className="text-sm font-bold" pulseOnChange />
       </motion.div>
+
+      <div
+        className={`flex items-center gap-1 rounded-full border px-2 py-1 ${patente.borderClass} ${patente.badgeClass}`}
+        title={`Patente ${patente.nome}`}
+      >
+        <PatenteIcon patente={patente} size="sm" />
+        <span className={`text-[10px] font-bold truncate max-w-[5.5rem] ${patente.textClass}`}>
+          {patente.nome}
+        </span>
+      </div>
 
       <div
         className="flex items-center gap-1.5 rounded-full bg-surface-elevated border border-surface-border px-2.5 py-1.5"

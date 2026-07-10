@@ -5,9 +5,11 @@ import { usePathname } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { isDiaStreakAtRisk, diasStreakAtivos } from "@/lib/gamification/streak";
 import { ArenaFocusProvider, useArenaFocus } from "@/contexts/ArenaFocusContext";
+import { ArenaMatchmakingProvider } from "@/contexts/ArenaMatchmakingContext";
 import { TopStatsBar } from "./TopStatsBar";
 import { BottomNav } from "./BottomNav";
 import { StreakAlertToast } from "@/components/notifications/StreakAlertToast";
+import { GlobalSocialOverlays } from "@/components/notifications/GlobalSocialOverlays";
 import { usePresenceHeartbeat } from "@/hooks/usePresenceHeartbeat";
 
 interface AppShellProps {
@@ -24,6 +26,8 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
   const [streak, setStreak] = useState(0);
   const [ultimoDiaAtivo, setUltimoDiaAtivo] = useState<string | null>(null);
   const [ultimoGapDias, setUltimoGapDias] = useState(0);
+  const [pontosArena, setPontosArena] = useState(0);
+  const [posicaoArena, setPosicaoArena] = useState<number | null>(null);
   const [toastDismissed, setToastDismissed] = useState(false);
 
   const loadStats = useCallback(async () => {
@@ -36,10 +40,12 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
       setStreak(0);
       setUltimoDiaAtivo(null);
       setUltimoGapDias(0);
+      setPontosArena(0);
+      setPosicaoArena(null);
       return;
     }
 
-    const [{ data: profile }, { data: streakRow }] = await Promise.all([
+    const [{ data: profile }, { data: streakRow }, { data: arenaRaw }] = await Promise.all([
       supabase.from("profiles").select("xp_total").eq("id", user.id).maybeSingle(),
       supabase
         .from("streaks")
@@ -48,6 +54,7 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
         )
         .eq("profile_id", user.id)
         .maybeSingle(),
+      supabase.rpc("obter_ranking_arena"),
     ]);
 
     setXp(profile?.xp_total ?? 0);
@@ -61,6 +68,13 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
     );
     setUltimoDiaAtivo(streakRow?.ultimo_dia_ativo ?? null);
     setUltimoGapDias(streakRow?.ultimo_gap_dias ?? 0);
+
+    const arena = arenaRaw as {
+      pontos_temporada?: number;
+      posicao?: number;
+    } | null;
+    setPontosArena(arena?.pontos_temporada ?? 0);
+    setPosicaoArena(arena?.posicao ?? null);
   }, []);
 
   useEffect(() => {
@@ -83,6 +97,8 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
         setStreak(0);
         setUltimoDiaAtivo(null);
         setUltimoGapDias(0);
+        setPontosArena(0);
+        setPosicaoArena(null);
       }
     });
 
@@ -102,19 +118,24 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
   const hideChrome = arenaFocusActive;
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="flex min-h-dvh flex-col bg-background">
+      <GlobalSocialOverlays />
       <StreakAlertToast
         visible={streakAtRisk && !hideChrome}
         streak={streak}
         onDismiss={() => setToastDismissed(true)}
       />
-      {showStats && !hideChrome && (
-        <TopStatsBar
-          xp={xp}
-          streak={streak}
-          ultimoDiaAtivo={ultimoDiaAtivo}
-          ultimoGapDias={ultimoGapDias}
-        />
+      {showStats && (
+        <header className={`top-stats-bar-slot ${hideChrome ? "hidden" : ""}`}>
+          <TopStatsBar
+            xp={xp}
+            streak={streak}
+            ultimoDiaAtivo={ultimoDiaAtivo}
+            ultimoGapDias={ultimoGapDias}
+            pontosArena={pontosArena}
+            posicaoArena={posicaoArena}
+          />
+        </header>
       )}
       <main
         className={`mx-auto w-full max-w-lg flex-1 px-4 ${
@@ -131,7 +152,9 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
 export function AppShell(props: AppShellProps) {
   return (
     <ArenaFocusProvider>
-      <AppShellInner {...props} />
+      <ArenaMatchmakingProvider>
+        <AppShellInner {...props} />
+      </ArenaMatchmakingProvider>
     </ArenaFocusProvider>
   );
 }

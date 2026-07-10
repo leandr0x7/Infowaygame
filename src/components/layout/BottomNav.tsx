@@ -1,6 +1,7 @@
 "use client";
 
-import { memo } from "react";
+import { memo, useLayoutEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -29,10 +30,15 @@ export const BottomNav = memo(function BottomNav({ hidden = false }: BottomNavPr
   const pathname = usePathname();
   const atividadesConcluidas = useAtividadesBadge();
   const { playTap } = useSounds();
+  const [portalTarget, setPortalTarget] = useState<HTMLElement | null>(null);
 
-  return (
+  useLayoutEffect(() => {
+    setPortalTarget(document.body);
+  }, []);
+
+  const nav = (
     <nav
-      className={`bottom-nav border-t border-surface-border bg-background md:bg-background/95 md:backdrop-blur-md ${
+      className={`bottom-nav fixed inset-x-0 bottom-0 z-50 border-t border-surface-border bg-background md:bg-background/95 md:backdrop-blur-md ${
         hidden ? "bottom-nav--hidden" : ""
       }`}
       aria-hidden={hidden}
@@ -80,4 +86,10 @@ export const BottomNav = memo(function BottomNav({ hidden = false }: BottomNavPr
       </div>
     </nav>
   );
+
+  if (portalTarget) {
+    return createPortal(nav, portalTarget);
+  }
+
+  return nav;
 });

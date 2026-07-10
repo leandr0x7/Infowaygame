@@ -16,6 +16,8 @@ import { ProfileFriendsSection } from "@/components/profile/ProfileFriendsSectio
 import { Card } from "@/components/ui/Card";
 import type { Profile, Streak, ProgressoTrilha, Turma } from "@/types/database";
 import { buildTurmaDisplayInfo } from "@/lib/data/turma";
+import { isOnlineLastSeen } from "@/lib/presence/online";
+import { PRESENCE_HEARTBEAT_MS } from "@/hooks/usePresenceHeartbeat";
 
 export default function PerfilPublicoPage() {
   const params = useParams();
@@ -27,6 +29,8 @@ export default function PerfilPublicoPage() {
   const [trilhas, setTrilhas] = useState<ProgressoTrilha[]>([]);
   const [turma, setTurma] = useState<Turma | null>(null);
   const [pontosArena, setPontosArena] = useState(0);
+  const [online, setOnline] = useState<boolean | null>(null);
+  const [lastSeenAt, setLastSeenAt] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
 
@@ -40,8 +44,8 @@ export default function PerfilPublicoPage() {
     let cancelled = false;
     const supabase = createClient();
 
-    async function load() {
-      setLoading(true);
+    async function load(opts?: { silent?: boolean }) {
+      if (!opts?.silent) setLoading(true);
       setNotFound(false);
 
       const {
@@ -54,7 +58,7 @@ export default function PerfilPublicoPage() {
 
       const { data: p, error } = await supabase
         .from("profiles")
-        .select("*")
+        .select("*, last_seen_at")
         .ilike("username", username)
         .maybeSingle();
 
@@ -69,6 +73,8 @@ export default function PerfilPublicoPage() {
 
       const typed = p as Profile;
       setProfile(typed);
+      setLastSeenAt(typed.last_seen_at ?? null);
+      setOnline(isOnlineLastSeen(typed.last_seen_at));
 
       const [{ data: s }, { data: trilhasRpc }, { data: tempAtiva }] =
         await Promise.all([
@@ -125,8 +131,12 @@ export default function PerfilPublicoPage() {
     }
 
     void load();
+    const poll = setInterval(() => {
+      void load({ silent: true });
+    }, PRESENCE_HEARTBEAT_MS);
     return () => {
       cancelled = true;
+      clearInterval(poll);
     };
   }, [username, router]);
 
@@ -170,7 +180,12 @@ export default function PerfilPublicoPage() {
         <ArrowLeft size={16} />
         Voltar à Arena
       </Link>
-      <ProfileHeader profile={profile} turmaLabel={turmaInfo.turmaLabel} />
+      <ProfileHeader
+        profile={profile}
+        turmaLabel={turmaInfo.turmaLabel}
+        online={online}
+        lastSeenAt={lastSeenAt}
+      />
       <PublicProfileActions
         profileId={profile.id}
         username={profile.username}

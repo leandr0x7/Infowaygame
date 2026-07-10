@@ -9,6 +9,7 @@
   --accent: #9d8df1;
   --accent-hover: #8b7ae8;
   --bottom-nav-height: 4.75rem;
+  --top-stats-bar-height: 3.25rem;
 }
 
 @theme inline {
@@ -33,25 +34,24 @@ body {
   padding-bottom: env(safe-area-inset-bottom, 0);
 }
 
-/* Fixed bottom nav — composited layer avoids mobile scroll jitter (backdrop-blur repaint). */
+/* Fixed bottom nav — portaled to body; no transform/transition on mount or hide. */
 .bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 50;
   min-height: var(--bottom-nav-height);
   padding-bottom: env(safe-area-inset-bottom, 0px);
-  transform: translate3d(0, 0, 0);
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
   contain: layout style;
+  transition: none !important;
+  animation: none !important;
 }
 
 .bottom-nav--hidden {
-  transform: translate3d(0, 100%, 0);
-  pointer-events: none;
+  opacity: 0;
   visibility: hidden;
+  pointer-events: none;
+}
+
+.top-stats-bar-slot {
+  min-height: var(--top-stats-bar-height);
+  flex-shrink: 0;
 }
 
 .app-main-with-nav {

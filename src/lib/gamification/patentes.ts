@@ -11,7 +11,6 @@ export type PatenteSlug =
 export interface Patente {
   slug: PatenteSlug;
   nome: string;
-  sigla: string;
   /** PA mínimo para alcançar a patente (exceto Desafiante). */
   minPontos: number;
   /** Emoji exibido na tabela de patentes. */
@@ -27,7 +26,6 @@ export const PATENTES: Patente[] = [
   {
     slug: "bronze",
     nome: "Bronze",
-    sigla: "BR",
     minPontos: 0,
     emoji: "🥉",
     textClass: "text-amber-700",
@@ -39,7 +37,6 @@ export const PATENTES: Patente[] = [
   {
     slug: "prata",
     nome: "Prata",
-    sigla: "PR",
     minPontos: 1000,
     emoji: "🥈",
     textClass: "text-slate-300",
@@ -51,7 +48,6 @@ export const PATENTES: Patente[] = [
   {
     slug: "ouro",
     nome: "Ouro",
-    sigla: "OU",
     minPontos: 2000,
     emoji: "🥇",
     textClass: "text-yellow-400",
@@ -63,7 +59,6 @@ export const PATENTES: Patente[] = [
   {
     slug: "platina",
     nome: "Platina",
-    sigla: "PT",
     minPontos: 3500,
     emoji: "💠",
     textClass: "text-cyan-300",
@@ -75,7 +70,6 @@ export const PATENTES: Patente[] = [
   {
     slug: "diamante",
     nome: "Diamante",
-    sigla: "DM",
     minPontos: 5000,
     emoji: "💎",
     textClass: "text-violet-200",
@@ -88,7 +82,6 @@ export const PATENTES: Patente[] = [
   {
     slug: "mestre",
     nome: "Mestre",
-    sigla: "ME",
     minPontos: 7500,
     emoji: "🔥",
     textClass: "text-orange-300",
@@ -100,7 +93,6 @@ export const PATENTES: Patente[] = [
   {
     slug: "elite",
     nome: "Elite",
-    sigla: "EL",
     minPontos: 10000,
     emoji: "⚡",
     textClass: "text-fuchsia-300",
@@ -112,7 +104,6 @@ export const PATENTES: Patente[] = [
   {
     slug: "desafiante",
     nome: "Desafiante",
-    sigla: "DS",
     minPontos: 10000,
     emoji: "👑",
     textClass: "text-amber-200",
