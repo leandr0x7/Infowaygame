@@ -86,7 +86,8 @@ export function useArenaMatchmaking(
       amigoId: string,
       _amigoNome: string,
       trilhaSlug: TrilhaDueloSlug,
-      trilhaNome: string
+      trilhaNome: string,
+      opts?: { revanche?: boolean }
     ) => {
       const uid = userIdRef.current;
       if (!uid) return;
@@ -99,6 +100,7 @@ export function useArenaMatchmaking(
         trilha_slug: trilhaSlug,
         trilha_nome: trilhaNome,
         expira_em: Date.now() + CONVITE_TTL_MS,
+        revanche: opts?.revanche === true,
       };
 
       broadcast("convite_recebido", convite as unknown as Record<string, unknown>);
@@ -113,6 +115,7 @@ export function useArenaMatchmaking(
         p_de_nome: userNameRef.current,
         p_trilha_nome: trilhaNome,
         p_convite_id: convite.convite_id,
+        p_revanche: opts?.revanche === true,
       });
 
       clearTimeoutRef();

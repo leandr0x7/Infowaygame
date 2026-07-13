@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ChevronRight, Flame, Lock, Trophy } from "lucide-react";
+import { Flame, Lock, Trophy } from "@/lib/icons/game";
+import { ChevronRight } from "lucide-react";
 import { staggerContainer, bounceIn, scaleTap } from "@/lib/motion/presets";
 import {
   FASE1_TRILHA_SLUGS,

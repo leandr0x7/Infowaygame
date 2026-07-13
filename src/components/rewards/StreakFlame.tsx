@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Flame } from "lucide-react";
+import { Flame } from "@/lib/icons/game";
 import { streakFlameState } from "@/lib/gamification/streak";
 
 interface StreakFlameProps {

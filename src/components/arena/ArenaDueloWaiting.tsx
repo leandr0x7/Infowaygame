@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Loader2, Swords } from "lucide-react";
+import { Swords } from "@/lib/icons/game";
+import { Loader2 } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 
 interface ArenaDueloWaitingProps {

@@ -4,6 +4,60 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-07-13] — Ícones de jogo (react-icons/gi) na plataforma
+
+- **O que foi alterado:**
+  - Dependência `react-icons`; módulo `src/lib/icons/game.tsx` (wrappers Game Icons com API `size`/`className`/`fill`).
+  - ~59 telas/componentes (Arena, recompensas, atividades, aprender, perfil, nav, notificações, suporte) passaram de Lucide genérico para `Gi*` (troféu, espadas, fogo, alvo, cadeado, check, etc.).
+  - **Mantido Lucide** em: `PatenteIcon` + podiums de ranking (`ArenaLeaderboardList` / `LeaderboardList`), simulador Windows, chevrons/X de UI e painel admin.
+- **Por que foi alterado:** Visual de eSports/jogo em vez de ícones genéricos de app.
+- **Impacto no Sistema:** `npm install` puxa `react-icons`. Framer Motion inalterado.
+
+---
+
+## [2026-07-13] — Catálogo de 290 conquistas (perfil leve)
+
+- **O que foi alterado:**
+  - Migration `20260729_conquistas_catalogo_200.sql` — ~290 badges (lições, XP, dias/semanas de ofensiva, PA, partidas, ranking Top N, duelos, atividades, amigos, trilhas); `conceder_badges` com novos critérios (`streak_dias`, `arena_pa`, `arena_partidas`, `arena_posicao`, `duelos_*`, `atividades`, `amigos`, `trilhas`).
+  - Perfil: `fetchBadgesForProfile` carrega **só desbloqueadas** + `count` total; `BadgesList` não lista as bloqueadas.
+- **Por que foi alterado:** Pedido de mais conquistas naturais (10/20/30/50 dias, ranking, etc.) sem pesar a página do perfil.
+- **Impacto no Sistema:** Catálogo no banco; UI leve. Conquistas existentes (`primeira_licao`, `streak_4`, `xp_500`) preservadas via upsert.
+
+---
+
+## [2026-07-13] — Popup de detalhes ao clicar na patente
+
+- **O que foi alterado:**
+  - `PatenteDetailModal` + `PatenteTrigger` — popup com ícone grande, faixa de PA, seus pontos e próxima patente.
+  - Clique ativo em: barra superior, perfil (avatar/badge/card), badge da Arena, tabela de patentes (linha inteira), ranking (ícone + nome).
+  - `PatenteIcon` — tamanho `xl` para o popup; helpers `descricaoPatente` / `maxPontosPatente`.
+- **Por que foi alterado:** Pedido de produto — ver detalhes da patente em qualquer lugar ao tocar no ícone/bloco.
+- **Impacto no Sistema:** Só frontend; dados já em memória (sem request). Custo desprezível.
+
+---
+
+## [2026-07-13] — Módulos 01–07 em Atividades + ícones Platina/Mestre/Elite
+
+- **O que foi alterado:**
+  - `atividade-progresso.ts` — `labelTrilhaModulo` usa `trilhas.ordem` direto (1–7); removido `+1` que fazia IPD aparecer como Módulo 02.
+  - `PatenteIcon.tsx` — escala ~18–22% maior para artes Platina, Mestre e Elite (mais margem interna nas PNGs).
+- **Por que foi alterado:** Apostila tem 7 módulos com IPD como primeiro; ícones dessas patentes pareciam menores que Bronze–Diamante.
+- **Impacto no Sistema:** Só UI; sem migration.
+
+---
+
+## [2026-07-13] — Revanche no duelo + conquistas no perfil
+
+- **O que foi alterado:**
+  - `ArenaDueloResult` — botão **Revanche** (escolhe módulo) + “Voltar à Arena”; convite marcado como revanche.
+  - `useArenaMatchmaking` / `ConviteDueloModal` / migration `20260728_notificar_desafio_revanche.sql` — oponente vê “pediu revanche” (modal + notificação).
+  - `ArenaDueloGame` — guarda `oponente_id` e inicia novo duelo também a partir da tela de resultado.
+  - Perfil (`BadgesList`, `fetchBadgesForProfile`) — seção **Conquistas** abaixo de Certificados (próprio e público), com medalhas desbloqueadas e bloqueadas.
+- **Por que foi alterado:** Pedido de produto — revanche pós-duelo e local claro para ver badges (ex.: 4 semanas seguidas).
+- **Impacto no Sistema:** Migration aplicada no projeto remoto. Revanche reutiliza o fluxo de convite (15s). Badges já concedidas por `conceder_badges` passam a aparecer no perfil.
+
+---
+
 ## [2026-07-13] — Link do professor na barra: “Painel”
 
 - **O que foi alterado:** `ProfessorPanelLink.tsx` — texto do atalho na TopStatsBar de “Painel do professor” para “Painel”.

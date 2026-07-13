@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useSounds } from "@/contexts/SoundsContext";
 import { motion } from "framer-motion";
-import { Trophy, Zap } from "lucide-react";
+import { Trophy, Zap } from "@/lib/icons/game";
 import { Button } from "@/components/ui/Button";
 import { Confetti } from "./Confetti";
 import { TreasureChest } from "./TreasureChest";

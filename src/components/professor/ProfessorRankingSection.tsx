@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Trophy } from "lucide-react";
+import { Trophy } from "@/lib/icons/game";
 import { createClient } from "@/lib/supabase/client";
 import { useArenaLeaderboard } from "@/hooks/useArenaLeaderboard";
 import { ArenaLeaderboardList } from "@/components/ranking/ArenaLeaderboardList";

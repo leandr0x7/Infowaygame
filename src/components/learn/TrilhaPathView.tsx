@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "@/lib/icons/game";
 import { Button } from "@/components/ui/Button";
 import { LearningPath } from "@/components/learn/LearningPath";
 import type { LearnPathData } from "@/lib/data/learn-core";

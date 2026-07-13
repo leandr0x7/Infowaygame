@@ -4,7 +4,7 @@ import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Settings, LogOut, LifeBuoy } from "lucide-react";
+import { Settings, LogOut, LifeBuoy } from "@/lib/icons/game";
 import { createClient } from "@/lib/supabase/client";
 import { signOutAndGoLogin } from "@/lib/auth/sign-out-client";
 import { Button } from "@/components/ui/Button";
@@ -13,12 +13,15 @@ import {
   ProfileHeader,
   StatsGrid,
   CertList,
+  BadgesList,
   ProfileTurmaInfo,
   CodigoAlunoCard,
+  type BadgeDisplay,
 } from "@/components/profile/ProfileSections";
 import { ProfileFriendsSection } from "@/components/profile/ProfileFriendsSection";
 import type { Profile, Streak, ProgressoTrilha, Turma } from "@/types/database";
 import { buildTurmaDisplayInfo } from "@/lib/data/turma";
+import { fetchBadgesForProfile } from "@/lib/data/badges";
 
 export default function PerfilPage() {
   const router = useRouter();
@@ -26,6 +29,8 @@ export default function PerfilPage() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [streak, setStreak] = useState<Streak | null>(null);
   const [trilhas, setTrilhas] = useState<ProgressoTrilha[]>([]);
+  const [badges, setBadges] = useState<BadgeDisplay[]>([]);
+  const [badgesTotal, setBadgesTotal] = useState(0);
   const [turmaData, setTurmaData] = useState<Turma | null>(null);
   const [pontosArena, setPontosArena] = useState(0);
   const [posicaoArena, setPosicaoArena] = useState<number | null>(null);
@@ -82,6 +87,7 @@ export default function PerfilPage() {
         { data: s },
         { data: trilhasRpc },
         { data: tempAtiva },
+        badgesList,
       ] = await Promise.all([
         supabase
           .from("streaks")
@@ -96,6 +102,7 @@ export default function PerfilPage() {
           .select("id")
           .eq("ativa", true)
           .maybeSingle(),
+        fetchBadgesForProfile(supabase, user.id),
       ]);
 
       let pa = 0;
@@ -140,6 +147,8 @@ export default function PerfilPage() {
           profile_id: user.id,
         }))
       );
+      setBadges(badgesList.unlocked);
+      setBadgesTotal(badgesList.totalCount);
       setTurmaData(turma);
       setPontosArena(pa);
       setPosicaoArena(posicao);
@@ -350,6 +359,7 @@ export default function PerfilPage() {
         Ver meu perfil público →
       </Link>
       <CertList trilhas={trilhas} />
+      <BadgesList badges={badges} totalCount={badgesTotal} />
     </div>
   );
 }

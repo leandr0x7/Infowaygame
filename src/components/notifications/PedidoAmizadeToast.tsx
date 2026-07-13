@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { UserPlus, X } from "lucide-react";
+import { UserPlus } from "@/lib/icons/game";
+import { X } from "lucide-react";
 import type { Notificacao } from "@/types/database";
 
 interface PedidoAmizadeToastProps {

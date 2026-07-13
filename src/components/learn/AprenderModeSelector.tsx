@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { GraduationCap, Lock, Monitor, type LucideIcon } from "lucide-react";
+import { GraduationCap, Lock, Monitor, type AppIcon } from "@/lib/icons/game";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { springBounce } from "@/lib/motion/presets";
 
@@ -16,7 +16,7 @@ interface ModoConfig {
   label: string;
   subtitle: string;
   badge?: string;
-  icon: LucideIcon;
+  icon: AppIcon;
   glowClass: string;
   gradient: string;
   iconRing: string;

@@ -2,7 +2,7 @@
 
 import { AprenderBackLink } from "@/components/learn/AprenderModeSelector";
 import { Card } from "@/components/ui/Card";
-import { Lock } from "lucide-react";
+import { Lock } from "@/lib/icons/game";
 
 /** Bloqueio temporário do Modo Computador (rotas /aprender/computador*). */
 export function ComputadorLockedNotice() {

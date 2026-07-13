@@ -3,13 +3,15 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "@/lib/icons/game";
 import { createClient } from "@/lib/supabase/client";
 import {
   ProfileHeader,
   StatsGrid,
   CertList,
+  BadgesList,
   ProfileTurmaInfo,
+  type BadgeDisplay,
 } from "@/components/profile/ProfileSections";
 import { PublicProfileActions } from "@/components/profile/PublicProfileActions";
 import { ProfileFriendsSection } from "@/components/profile/ProfileFriendsSection";
@@ -18,6 +20,7 @@ import type { Profile, Streak, ProgressoTrilha, Turma } from "@/types/database";
 import { buildTurmaDisplayInfo } from "@/lib/data/turma";
 import { isOnlineLastSeen } from "@/lib/presence/online";
 import { PRESENCE_HEARTBEAT_MS } from "@/hooks/usePresenceHeartbeat";
+import { fetchBadgesForProfile } from "@/lib/data/badges";
 
 export default function PerfilPublicoPage() {
   const params = useParams();
@@ -27,6 +30,8 @@ export default function PerfilPublicoPage() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [streak, setStreak] = useState<Streak | null>(null);
   const [trilhas, setTrilhas] = useState<ProgressoTrilha[]>([]);
+  const [badges, setBadges] = useState<BadgeDisplay[]>([]);
+  const [badgesTotal, setBadgesTotal] = useState(0);
   const [turma, setTurma] = useState<Turma | null>(null);
   const [pontosArena, setPontosArena] = useState(0);
   const [posicaoArena, setPosicaoArena] = useState<number | null>(null);
@@ -77,7 +82,7 @@ export default function PerfilPublicoPage() {
       setLastSeenAt(typed.last_seen_at ?? null);
       setOnline(isOnlineLastSeen(typed.last_seen_at));
 
-      const [{ data: s }, { data: trilhasRpc }, { data: tempAtiva }] =
+      const [{ data: s }, { data: trilhasRpc }, { data: tempAtiva }, badgesList] =
         await Promise.all([
           supabase
             .from("streaks")
@@ -92,6 +97,7 @@ export default function PerfilPublicoPage() {
             .select("id")
             .eq("ativa", true)
             .maybeSingle(),
+          fetchBadgesForProfile(supabase, typed.id),
         ]);
 
       if (cancelled) return;
@@ -139,6 +145,8 @@ export default function PerfilPublicoPage() {
           profile_id: typed.id,
         }))
       );
+      setBadges(badgesList.unlocked);
+      setBadgesTotal(badgesList.totalCount);
       setTurma(turmaRow);
       setPontosArena(pa);
       if (posicao != null || !opts?.silent) {
@@ -224,6 +232,7 @@ export default function PerfilPublicoPage() {
         isTop3Global={(posicaoArena ?? 99) <= 3}
       />
       <CertList trilhas={trilhas} />
+      <BadgesList badges={badges} totalCount={badgesTotal} />
     </div>
   );
 }

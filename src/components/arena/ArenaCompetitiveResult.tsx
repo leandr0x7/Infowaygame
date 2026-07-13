@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { motion } from "framer-motion";
-import { Trophy, Zap, Target, Hash } from "lucide-react";
+import { Trophy, Zap, Target, Hash } from "@/lib/icons/game";
 import { Button } from "@/components/ui/Button";
 import { Confetti } from "@/components/rewards/Confetti";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";

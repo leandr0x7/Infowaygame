@@ -3,20 +3,49 @@
 import Image from "next/image";
 import { isRemoteAvatarUrl } from "@/lib/avatars";
 import { motion } from "framer-motion";
-import { Flame, Zap, Award, GraduationCap, Share2 } from "lucide-react";
+import {
+  Flame,
+  Zap,
+  Award,
+  GraduationCap,
+  Share2,
+  Star,
+  Trophy,
+  Medal,
+  type AppIcon,
+} from "@/lib/icons/game";
 import { formatXp } from "@/lib/gamification/xp";
 import { getPatente } from "@/lib/gamification/patentes";
 import { PatenteBadge } from "@/components/gamification/PatenteBadge";
 import { PatenteIcon } from "@/components/gamification/PatenteIcon";
+import { PatenteTrigger } from "@/components/gamification/PatenteTrigger";
 import { AvatarPicker } from "@/components/profile/AvatarPicker";
 import { Card } from "@/components/ui/Card";
 import { staggerContainer, bounceIn, fadeInUp, feedbackSpring } from "@/lib/motion/presets";
-import type { Profile, Streak, ProgressoTrilha, Turma } from "@/types/database";
+import type { Profile, Streak, ProgressoTrilha, Badge } from "@/types/database";
 import type { TurmaDisplayInfo } from "@/lib/data/turma";
 import { diasStreakAtivos } from "@/lib/gamification/streak";
 import { profileDisplayName } from "@/lib/profile/display-name";
 import { OnlineStatusDot } from "@/components/social/OnlineStatusDot";
 import { onlineStatusLabel } from "@/lib/presence/online";
+
+const BADGE_ICONS: Record<string, AppIcon> = {
+  star: Star,
+  flame: Flame,
+  zap: Zap,
+  trophy: Trophy,
+  award: Award,
+  medal: Medal,
+  swords: Trophy,
+  crown: Trophy,
+  book: Award,
+  users: Medal,
+};
+
+function BadgeIcon({ icone, className }: { icone: string; className?: string }) {
+  const Icon = BADGE_ICONS[icone] ?? Medal;
+  return <Icon size={22} className={className} />;
+}
 
 interface ProfileHeaderProps {
   profile: Profile;
@@ -101,13 +130,13 @@ export function ProfileHeader({
           </span>
         )}
         {patente && (
-          <span
+          <PatenteTrigger
+            patente={patente}
+            pontosAtuais={pontosArena}
             className="absolute -bottom-1 -left-1 flex h-9 w-9 items-center justify-center"
-            title={`Patente ${patente.nome}`}
-            aria-label={`Patente ${patente.nome}`}
           >
             <PatenteIcon patente={patente} size="lg" />
-          </span>
+          </PatenteTrigger>
         )}
       </motion.div>
       <div className="text-center">
@@ -308,13 +337,19 @@ export function StatsGrid({
         </Card>
       </motion.div>
       <motion.div variants={bounceIn}>
-        <Card className="flex flex-col items-center py-3 text-center">
-          <PatenteIcon patente={patente} size="md" className="mb-1" />
-          <span className={`text-sm font-bold leading-tight ${patente.textClass}`}>
-            {patente.nome}
-          </span>
-          <span className="text-[10px] text-muted uppercase">Patente</span>
-        </Card>
+        <PatenteTrigger
+          patente={patente}
+          pontosAtuais={pontosArena}
+          className="w-full"
+        >
+          <Card className="flex flex-col items-center py-3 text-center hover:border-accent/40 transition-colors">
+            <PatenteIcon patente={patente} size="md" className="mb-1" />
+            <span className={`text-sm font-bold leading-tight ${patente.textClass}`}>
+              {patente.nome}
+            </span>
+            <span className="text-[10px] text-muted uppercase">Patente</span>
+          </Card>
+        </PatenteTrigger>
       </motion.div>
     </motion.div>
   );
@@ -380,6 +415,71 @@ export function CertList({ trilhas }: CertListProps) {
           </motion.div>
         ))}
       </div>
+    </motion.div>
+  );
+}
+
+export type BadgeDisplay = Badge & {
+  desbloqueado: boolean;
+  desbloqueado_em?: string | null;
+};
+
+interface BadgesListProps {
+  badges: BadgeDisplay[];
+  /** Total no catálogo (inclui bloqueadas não carregadas). */
+  totalCount?: number;
+}
+
+export function BadgesList({ badges, totalCount }: BadgesListProps) {
+  const desbloqueadas = badges.filter((b) => b.desbloqueado);
+  const total = totalCount ?? badges.length;
+
+  return (
+    <motion.div
+      initial="hidden"
+      animate="visible"
+      variants={staggerContainer}
+      className="mt-8"
+    >
+      <div className="mb-3 flex items-end justify-between gap-2">
+        <h2 className="text-lg font-bold">Conquistas</h2>
+        <span className="text-xs text-muted tabular-nums">
+          {desbloqueadas.length}/{total}
+        </span>
+      </div>
+      <p className="text-xs text-muted mb-3">
+        Mostrando só as medalhas que você já desbloqueou. Continue jogando para
+        conquistar as demais.
+      </p>
+      {desbloqueadas.length === 0 ? (
+        <Card className="py-6 text-center">
+          <p className="text-sm text-muted">
+            Nenhuma conquista ainda. Complete lições, ofensiva e Arena para
+            desbloquear!
+          </p>
+          <p className="text-[10px] text-muted mt-2 tabular-nums">
+            {total} conquistas disponíveis no jogo
+          </p>
+        </Card>
+      ) : (
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {desbloqueadas.map((b) => (
+            <motion.div key={b.id} variants={fadeInUp}>
+              <Card className="flex flex-col items-center gap-2 py-4 text-center border-accent/40 bg-accent/5">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full border border-accent/50 bg-accent/15 text-accent">
+                  <BadgeIcon icone={b.icone} />
+                </div>
+                <p className="text-sm font-semibold leading-snug px-1">{b.nome}</p>
+                {b.desbloqueado_em && (
+                  <p className="text-[10px] text-muted">
+                    {new Date(b.desbloqueado_em).toLocaleDateString("pt-BR")}
+                  </p>
+                )}
+              </Card>
+            </motion.div>
+          ))}
+        </div>
+      )}
     </motion.div>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Rocket } from "lucide-react";
+import { Rocket } from "@/lib/icons/game";
 import { Card } from "@/components/ui/Card";
 
 interface ModuleCardProps {

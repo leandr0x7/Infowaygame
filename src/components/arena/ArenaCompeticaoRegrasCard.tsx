@@ -2,16 +2,8 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  ChevronDown,
-  TrendingUp,
-  TrendingDown,
-  Target,
-  Trophy,
-  DoorOpen,
-  Moon,
-  Timer,
-} from "lucide-react";
+import { TrendingUp, TrendingDown, Target, Trophy, DoorOpen, Moon, Timer } from "@/lib/icons/game";
+import { ChevronDown } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import {
   ARENA_ACERTO,

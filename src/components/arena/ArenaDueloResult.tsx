@@ -1,18 +1,35 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Swords, Trophy, Minus } from "lucide-react";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Swords, Trophy, Minus, RotateCcw } from "@/lib/icons/game";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { feedbackSpring } from "@/lib/motion/presets";
-import type { DueloResultData } from "@/types/arena-duelo";
+import { trilhasDueloDisponiveis } from "@/types/arena-duelo";
+import { useFase1Unlock } from "@/hooks/useFase1Unlock";
+import type { DueloResultData, TrilhaDueloSlug } from "@/types/arena-duelo";
 
 interface ArenaDueloResultProps {
   result: DueloResultData;
   onContinue: () => void;
+  onRevanche?: (slug: TrilhaDueloSlug, nome: string) => void;
+  conviteEnviado?: boolean;
+  conviteRecusado?: boolean;
 }
 
-export function ArenaDueloResult({ result, onContinue }: ArenaDueloResultProps) {
+export function ArenaDueloResult({
+  result,
+  onContinue,
+  onRevanche,
+  conviteEnviado,
+  conviteRecusado,
+}: ArenaDueloResultProps) {
+  const [escolhendoModulo, setEscolhendoModulo] = useState(false);
+  const { unlocked: fase1Ok } = useFase1Unlock();
+  const trilhas = trilhasDueloDisponiveis(fase1Ok);
+  const podeRevanche = Boolean(onRevanche && result.oponente_id);
+
   const titulo = result.empate
     ? "Empate!"
     : result.sou_vencedor
@@ -53,7 +70,9 @@ export function ArenaDueloResult({ result, onContinue }: ArenaDueloResultProps) 
           <p className="text-2xl font-black text-accent tabular-nums">
             {result.meus_pontos}
           </p>
-          <p className="text-xs text-muted">{result.acertos}/{result.total} acertos</p>
+          <p className="text-xs text-muted">
+            {result.acertos}/{result.total} acertos
+          </p>
         </div>
         <div>
           <p className="text-xs text-muted mb-1">Oponente</p>
@@ -65,9 +84,89 @@ export function ArenaDueloResult({ result, onContinue }: ArenaDueloResultProps) 
         Duelo amistoso — não conta no ranking mensal da Arena
       </p>
 
-      <Button fullWidth size="lg" variant="duolingo" onClick={onContinue}>
-        Voltar à Arena
-      </Button>
+      {conviteEnviado && (
+        <Card className="border-accent/30 bg-accent/5 py-3 text-center">
+          <p className="text-sm font-medium text-accent">
+            Revanche enviada
+            {result.oponente_nome ? ` para ${result.oponente_nome}` : ""}!
+          </p>
+          <p className="mt-1 text-xs text-muted">
+            Aguardando o oponente aceitar (15s)…
+          </p>
+        </Card>
+      )}
+
+      {conviteRecusado && (
+        <p className="text-center text-sm text-red-400">
+          Revanche recusada. Você pode tentar de novo ou voltar à Arena.
+        </p>
+      )}
+
+      <AnimatePresence>
+        {escolhendoModulo && podeRevanche && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            className="overflow-hidden"
+          >
+            <Card className="space-y-2 p-3">
+              <p className="px-1 text-xs font-medium text-muted">
+                Escolha o módulo da revanche
+              </p>
+              <div className="grid max-h-52 grid-cols-1 gap-1 overflow-y-auto">
+                {trilhas.map((t) => (
+                  <button
+                    key={t.slug}
+                    type="button"
+                    onClick={() => {
+                      onRevanche?.(t.slug, t.nome);
+                      setEscolhendoModulo(false);
+                    }}
+                    className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm hover:bg-accent/10"
+                  >
+                    <span>{t.icone}</span>
+                    <span className="font-medium">{t.nome}</span>
+                  </button>
+                ))}
+              </div>
+              <Button
+                fullWidth
+                size="sm"
+                variant="ghost"
+                onClick={() => setEscolhendoModulo(false)}
+              >
+                Cancelar
+              </Button>
+            </Card>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <div className="flex flex-col gap-3">
+        {podeRevanche && !escolhendoModulo && (
+          <Button
+            fullWidth
+            size="lg"
+            variant="duolingo"
+            disabled={conviteEnviado}
+            onClick={() => setEscolhendoModulo(true)}
+          >
+            <span className="inline-flex items-center justify-center gap-2">
+              <RotateCcw size={18} />
+              {conviteEnviado ? "Aguardando…" : "Revanche"}
+            </span>
+          </Button>
+        )}
+        <Button
+          fullWidth
+          size="lg"
+          variant={podeRevanche ? "outline" : "duolingo"}
+          onClick={onContinue}
+        >
+          Voltar à Arena
+        </Button>
+      </div>
     </motion.div>
   );
 }

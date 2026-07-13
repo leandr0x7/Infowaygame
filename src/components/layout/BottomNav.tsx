@@ -4,13 +4,7 @@ import { memo, useLayoutEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  ClipboardList,
-  GraduationCap,
-  Swords,
-  Users,
-  User,
-} from "lucide-react";
+import { ClipboardList, GraduationCap, Swords, Users, User } from "@/lib/icons/game";
 import { useAtividadesBadge } from "@/hooks/useAtividadesBadge";
 import { useSounds } from "@/contexts/SoundsContext";
 

@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, Mail, MessageCircle } from "lucide-react";
+import { Mail, MessageCircle } from "@/lib/icons/game";
+import { ChevronDown } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { AJUDA_RAPIDA, FAQ_ITENS } from "@/lib/data/suporte";
 import { bounceIn, staggerContainer } from "@/lib/motion/presets";

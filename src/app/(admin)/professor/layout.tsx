@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Gamepad2 } from "lucide-react";
+import { Gamepad2 } from "@/lib/icons/game";
 import { redirect } from "next/navigation";
 import { createClient, getSessionUser } from "@/lib/supabase/server";
 import { canAccessProfessorPanel } from "@/lib/auth/super-admin";

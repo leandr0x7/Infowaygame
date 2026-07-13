@@ -1,6 +1,6 @@
 "use client";
 
-import { LifeBuoy } from "lucide-react";
+import { LifeBuoy } from "@/lib/icons/game";
 import { BackLink } from "@/components/ui/BackLink";
 import {
   AjudaRapidaGrid,

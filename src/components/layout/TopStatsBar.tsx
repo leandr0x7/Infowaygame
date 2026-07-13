@@ -1,12 +1,13 @@
 "use client";
 
-import { Flame, Volume2, VolumeX } from "lucide-react";
+import { Flame, Volume2, VolumeX } from "@/lib/icons/game";
 import { useSounds } from "@/contexts/SoundsContext";
 import { motion } from "framer-motion";
 import { formatXp } from "@/lib/gamification/xp";
 import { streakFlameState } from "@/lib/gamification/streak";
 import { getPatente } from "@/lib/gamification/patentes";
 import { PatenteIcon } from "@/components/gamification/PatenteIcon";
+import { PatenteTrigger } from "@/components/gamification/PatenteTrigger";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { ProfessorPanelLink } from "@/components/layout/ProfessorPanelLink";
@@ -42,13 +43,13 @@ export function TopStatsBar({
         <AnimatedCounter value={xp} format={formatXp} className="text-sm font-bold" pulseOnChange />
       </motion.div>
 
-      <div
-        className="flex items-center justify-center"
-        title={`Patente ${patente.nome}`}
-        aria-label={`Patente ${patente.nome}`}
+      <PatenteTrigger
+        patente={patente}
+        pontosAtuais={pontosArena}
+        className="inline-flex items-center justify-center rounded-full p-0.5 hover:bg-surface-elevated"
       >
         <PatenteIcon patente={patente} size="md" />
-      </div>
+      </PatenteTrigger>
 
       <div
         className="flex items-center gap-1.5 rounded-full bg-surface-elevated border border-surface-border px-2.5 py-1.5"

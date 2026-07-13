@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { UserPlus } from "lucide-react";
+import { UserPlus } from "@/lib/icons/game";
 import { springBounce } from "@/lib/motion/presets";
 import { Button } from "@/components/ui/Button";
 import {

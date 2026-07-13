@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { motion } from "framer-motion";
-import { CheckCircle2, ClipboardCheck } from "lucide-react";
+import { CheckCircle2, ClipboardCheck } from "@/lib/icons/game";
 import { Button } from "@/components/ui/Button";
 import { Confetti } from "@/components/rewards/Confetti";
 import { bounceIn, staggerContainer } from "@/lib/motion/presets";

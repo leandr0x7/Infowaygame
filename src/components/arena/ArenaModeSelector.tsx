@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-import { Dumbbell, Swords, Trophy, type LucideIcon } from "lucide-react";
+import { Dumbbell, Swords, Trophy, type AppIcon } from "@/lib/icons/game";
 import { springBounce } from "@/lib/motion/presets";
 
 export type ModoArena = "competicao" | "treino" | "duelo";
@@ -14,7 +14,7 @@ interface ModoConfig {
   label: string;
   subtitle: string;
   badge?: string;
-  icon: LucideIcon;
+  icon: AppIcon;
   glowClass: string;
   gradient: string;
   iconRing: string;

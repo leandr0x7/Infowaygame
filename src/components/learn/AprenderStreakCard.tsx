@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Flame } from "lucide-react";
+import { Flame } from "@/lib/icons/game";
 import { Card } from "@/components/ui/Card";
 import { StreakFlame } from "@/components/rewards/StreakFlame";
 import { bounceIn } from "@/lib/motion/presets";

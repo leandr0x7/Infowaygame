@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Info, X } from "lucide-react";
+import { Info } from "@/lib/icons/game";
+import { X } from "lucide-react";
 import { feedbackSpring } from "@/lib/motion/presets";
 import { getPatente } from "@/lib/gamification/patentes";
 import { PatentesRankingTable } from "@/components/gamification/PatentesRankingTable";
@@ -59,7 +60,10 @@ export function PatentesInfoModal({
                   <X size={18} />
                 </button>
               </div>
-              <PatentesRankingTable patenteAtual={patenteAtual} />
+              <PatentesRankingTable
+                patenteAtual={patenteAtual}
+                pontosAtuais={pontosAtuais}
+              />
             </motion.div>
           </>
         )}

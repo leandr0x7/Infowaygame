@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Target } from "lucide-react";
+import { Target } from "@/lib/icons/game";
 
 interface MissionToastProps {
   mission: string;

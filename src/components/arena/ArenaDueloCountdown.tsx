@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Swords, Trophy } from "lucide-react";
+import { Swords, Trophy } from "@/lib/icons/game";
 import { feedbackSpring } from "@/lib/motion/presets";
 
 export type ArenaCountdownVariant = "duelo" | "competicao";

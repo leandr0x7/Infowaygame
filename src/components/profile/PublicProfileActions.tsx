@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { UserPlus, UserCheck, Clock, Swords, MessageCircle } from "lucide-react";
+import { UserPlus, UserCheck, Clock, Swords, MessageCircle } from "@/lib/icons/game";
 import { buildAmigosChatUrl } from "@/lib/social/chat-url";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/Button";

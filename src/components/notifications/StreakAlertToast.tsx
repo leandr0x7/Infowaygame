@@ -1,7 +1,8 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { Flame, X } from "lucide-react";
+import { Flame } from "@/lib/icons/game";
+import { X } from "lucide-react";
 import { elasticPopIn } from "@/lib/motion/presets";
 
 interface StreakAlertToastProps {

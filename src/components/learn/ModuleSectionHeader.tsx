@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Check, Lock, Rocket } from "lucide-react";
+import { Check, Lock, Rocket } from "@/lib/icons/game";
 import type { ModuloPath } from "@/lib/data/learn-core";
 
 interface ModuleSectionHeaderProps {

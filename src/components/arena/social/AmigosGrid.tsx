@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { MessageCircle, Swords, Trophy } from "lucide-react";
+import { MessageCircle, Swords, Trophy } from "@/lib/icons/game";
 import { buildAmigosChatUrl } from "@/lib/social/chat-url";
 import { Card } from "@/components/ui/Card";
 import { getPatente } from "@/lib/gamification/patentes";

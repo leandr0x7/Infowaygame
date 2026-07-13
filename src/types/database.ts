@@ -49,6 +49,23 @@ export interface Streak {
   ultimo_gap_dias?: number;
 }
 
+export interface Badge {
+  id: string;
+  slug: string;
+  nome: string;
+  icone: string;
+  criterio: { tipo?: string; valor?: number } | Record<string, unknown>;
+  created_at?: string;
+}
+
+export interface BadgeUsuario {
+  id?: string;
+  profile_id: string;
+  badge_id: string;
+  desbloqueado_em: string;
+  badge?: Badge;
+}
+
 export interface Trilha {
   id: string;
   slug: string;

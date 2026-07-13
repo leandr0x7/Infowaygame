@@ -184,6 +184,23 @@ export function faixaPontosPatente(patente: Patente): string {
   return `${patente.minPontos.toLocaleString("pt-BR")} — ${max.toLocaleString("pt-BR")} PA`;
 }
 
+/** Teto da faixa (null = sem teto / Desafiante). */
+export function maxPontosPatente(patente: Patente): number | null {
+  if (patente.slug === "desafiante") return null;
+  return patente.minPontos + 99;
+}
+
+/** Texto curto para o popup de detalhes. */
+export function descricaoPatente(patente: Patente): string {
+  if (patente.slug === "desafiante") {
+    return "Exclusiva de quem está no Top 3 do ranking global e tem pelo menos 2.100 PA na temporada ativa.";
+  }
+  if (patente.familia === "elite") {
+    return "Topo da progressão por PA. Desafiante exige Top 3 global além dos pontos.";
+  }
+  return "Patente da Arena Competição. A cada 100 PA você sobe um nível (I → II → III) e depois a próxima família.";
+}
+
 /** Patente mensal da Arena a partir de PA (pontos_temporada). */
 export function getPatente(pontos: number, isTop3Global = false): Patente {
   if (pontos >= DESAFIANTE_MIN_PA && isTop3Global) return DESAFIANTE;

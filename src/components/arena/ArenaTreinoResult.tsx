@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { motion } from "framer-motion";
-import { Target, CheckCircle2 } from "lucide-react";
+import { Target, CheckCircle2 } from "@/lib/icons/game";
 import { Button } from "@/components/ui/Button";
 import { useSounds } from "@/contexts/SoundsContext";
 

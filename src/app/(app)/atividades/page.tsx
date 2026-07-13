@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { ClipboardList, BookOpen } from "lucide-react";
+import { ClipboardList, BookOpen } from "@/lib/icons/game";
 import { useAtividadesList } from "@/hooks/useAtividades";
 import { AtividadeHistoricoSection } from "@/components/atividades/AtividadeHistoricoSection";
 import { AtividadeCard } from "@/components/atividades/AtividadeCard";

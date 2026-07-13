@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { GraduationCap, BookOpen } from "lucide-react";
+import { GraduationCap, BookOpen } from "@/lib/icons/game";
 import { Card } from "@/components/ui/Card";
 
 type AuthRole = "student" | "teacher";

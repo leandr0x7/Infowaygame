@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Radio, BookOpen, Users, ClipboardList } from "lucide-react";
+import { Radio, BookOpen, Users, ClipboardList } from "@/lib/icons/game";
 import { Card } from "@/components/ui/Card";
 import { ProfessorRankingSection } from "@/components/professor/ProfessorRankingSection";
 import { ProfessorAtividadesView } from "@/components/professor/ProfessorAtividadesView";

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Swords } from "lucide-react";
+import { Swords } from "@/lib/icons/game";
 import { createClient } from "@/lib/supabase/client";
 import { calcArenaPontos } from "@/lib/gamification/arena-scoring";
 import { dueloOponente } from "@/hooks/useArenaMatchmaking";
@@ -22,7 +22,7 @@ import { ArenaBackLink } from "@/components/arena/ArenaHub";
 import { ArenaFocusShell } from "@/components/arena/ArenaFocusShell";
 import { useArenaFocusSession } from "@/contexts/ArenaFocusContext";
 import type { Questao } from "@/types/database";
-import type { DueloAceitoPayload, DueloResultData } from "@/types/arena-duelo";
+import type { DueloAceitoPayload, DueloResultData, TrilhaDueloSlug } from "@/types/arena-duelo";
 import type { FaseArena, QuestaoCompetitiva } from "@/components/arena/arena-shared";
 import { ArenaTimer } from "@/components/arena/ArenaTimer";
 
@@ -52,6 +52,7 @@ export function ArenaDueloGame() {
   });
   const [salaDueloId, setSalaDueloId] = useState<string | null>(null);
   const [oponenteDueloNome, setOponenteDueloNome] = useState("");
+  const [oponenteDueloId, setOponenteDueloId] = useState<string | null>(null);
   const [userId, setUserId] = useState<string | null>(null);
   const [saveWarning, setSaveWarning] = useState("");
   const [feedbackCorreta, setFeedbackCorreta] = useState(false);
@@ -78,6 +79,7 @@ export function ArenaDueloGame() {
     setQuestoesComp([]);
     setSalaDueloId(null);
     setOponenteDueloNome("");
+    setOponenteDueloId(null);
     setAguardandoOponente(false);
     setDueloWaitStats({ meusPontos: 0, acertos: 0, total: 0 });
     setFeedbackCorreta(false);
@@ -91,6 +93,7 @@ export function ArenaDueloGame() {
       resetJogo();
       const oponente = userId ? dueloOponente(sala, userId) : { id: "", nome: "Oponente" };
       setOponenteDueloNome(oponente.nome);
+      setOponenteDueloId(oponente.id || null);
       setSalaDueloId(sala.sala_id);
       setQuestoesComp(questoes);
       setFase("countdown");
@@ -98,11 +101,16 @@ export function ArenaDueloGame() {
     [userId, resetJogo]
   );
 
+  const { matchmaking, registerDueloHandler, consumePendingDuelo } =
+    useArenaMatchmakingContext();
+
   const iniciarDuelo = useCallback(
     async (sala: DueloAceitoPayload) => {
       setErro("");
       setSaveWarning("");
       setLoading(true);
+      matchmaking.limparSala();
+      matchmaking.limparConvite();
 
       const { data, error } = await supabase.rpc("obter_duelo", {
         p_sala_id: sala.sala_id,
@@ -123,11 +131,8 @@ export function ArenaDueloGame() {
 
       iniciarCountdown(sala, payload.questoes);
     },
-    [supabase, iniciarCountdown]
+    [supabase, iniciarCountdown, matchmaking]
   );
-
-  const { matchmaking, registerDueloHandler, consumePendingDuelo } =
-    useArenaMatchmakingContext();
 
   useEffect(() => {
     registerDueloHandler(iniciarDuelo);
@@ -140,7 +145,7 @@ export function ArenaDueloGame() {
   }, [consumePendingDuelo, iniciarDuelo]);
 
   useEffect(() => {
-    if (matchmaking.salaAtiva && fase === "menu") {
+    if (matchmaking.salaAtiva && (fase === "menu" || fase === "fim")) {
       void iniciarDuelo(matchmaking.salaAtiva);
     }
   }, [matchmaking.salaAtiva, fase, iniciarDuelo]);
@@ -151,7 +156,10 @@ export function ArenaDueloGame() {
     aguardandoOponente,
     (result) => {
       setAguardandoOponente(false);
-      setResultadoDuelo(result);
+      setResultadoDuelo({
+        ...result,
+        oponente_id: oponenteDueloId ?? result.oponente_id,
+      });
     }
   );
 
@@ -272,7 +280,7 @@ export function ArenaDueloGame() {
         });
         return;
       }
-      setResultadoDuelo({ ...res, oponente_nome: oponenteDueloNome });
+      setResultadoDuelo({ ...res, oponente_nome: oponenteDueloNome, oponente_id: oponenteDueloId ?? undefined });
     } else {
       setSaveWarning("Não foi possível salvar o resultado do duelo.");
       setResultadoDuelo({
@@ -284,6 +292,7 @@ export function ArenaDueloGame() {
         total,
         sou_vencedor: false,
         oponente_nome: oponenteDueloNome,
+        oponente_id: oponenteDueloId ?? undefined,
       });
     }
   }
@@ -324,7 +333,19 @@ export function ArenaDueloGame() {
     setSaveWarning("");
     resetJogo();
     matchmaking.limparSala();
+    matchmaking.limparConvite();
     router.refresh();
+  }
+
+  function pedirRevanche(slug: TrilhaDueloSlug, nome: string) {
+    if (!oponenteDueloId) return;
+    matchmaking.enviarConvite(
+      oponenteDueloId,
+      oponenteDueloNome,
+      slug,
+      nome,
+      { revanche: true }
+    );
   }
 
   if (fase === "countdown") {
@@ -365,7 +386,16 @@ export function ArenaDueloGame() {
         {saveWarning && (
           <p className="text-center text-xs text-yellow-400">{saveWarning}</p>
         )}
-        <ArenaDueloResult result={resultadoDuelo} onContinue={voltarMenu} />
+        <ArenaDueloResult
+          result={resultadoDuelo}
+          onContinue={voltarMenu}
+          onRevanche={pedirRevanche}
+          conviteEnviado={
+            matchmaking.conviteEnviado?.para_id === oponenteDueloId &&
+            matchmaking.conviteEnviado?.revanche === true
+          }
+          conviteRecusado={matchmaking.conviteRecusado}
+        />
       </div>
     );
   }

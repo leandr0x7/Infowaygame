@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { CheckCircle2, ChevronRight } from "lucide-react";
+import { CheckCircle2 } from "@/lib/icons/game";
+import { ChevronRight } from "lucide-react";
 import { staggerContainer, bounceIn, scaleTap } from "@/lib/motion/presets";
 import type { ModoComputadorSessao } from "@/lib/data/modo-computador";
 

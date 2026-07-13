@@ -100,6 +100,7 @@ export function agruparAtividadesPorTrilha(
 }
 
 export function labelTrilhaModulo(ordem: number, nome: string): string {
-  const num = String(ordem + 1).padStart(2, "0");
+  // `trilhas.ordem` já é 1–7 (IPD = 1); não somar +1.
+  const num = String(Math.max(1, ordem)).padStart(2, "0");
   return `Módulo ${num} · ${nome}`;
 }

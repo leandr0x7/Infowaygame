@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { UserPlus, UserCheck, Clock, ChevronDown, ChevronUp, MessageCircle } from "lucide-react";
+import { UserPlus, UserCheck, Clock, MessageCircle } from "@/lib/icons/game";
+import { ChevronDown, ChevronUp } from "lucide-react";
 import { buildAmigosChatUrl } from "@/lib/social/chat-url";
 import { createClient } from "@/lib/supabase/client";
 import { isRemoteAvatarUrl } from "@/lib/avatars";

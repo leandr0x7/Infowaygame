@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Swords } from "lucide-react";
+import { Swords } from "@/lib/icons/game";
 import { Button } from "@/components/ui/Button";
 import { feedbackSpring } from "@/lib/motion/presets";
 import type { ConvitePayload } from "@/types/arena-duelo";
@@ -61,10 +61,12 @@ export function ConviteDueloModal({
               >
                 <Swords className="text-accent" size={32} />
               </motion.div>
-              <h2 className="text-xl font-bold">Você foi desafiado!</h2>
+              <h2 className="text-xl font-bold">
+                {convite.revanche ? "Pedido de revanche!" : "Você foi desafiado!"}
+              </h2>
               <p className="text-sm text-muted">
-                <span className="font-semibold text-foreground">{convite.de_nome}</span> quer
-                duelar em{" "}
+                <span className="font-semibold text-foreground">{convite.de_nome}</span>{" "}
+                {convite.revanche ? "quer revanche em" : "quer duelar em"}{" "}
                 <span className="font-semibold text-accent">{convite.trilha_nome}</span>
               </p>
               <p className="text-xs text-muted tabular-nums">
@@ -85,7 +87,11 @@ export function ConviteDueloModal({
                   onClick={onAceitar}
                   disabled={loading || segundos <= 0}
                 >
-                  {loading ? "Preparando..." : "Aceitar duelo"}
+                  {loading
+                    ? "Preparando..."
+                    : convite.revanche
+                      ? "Aceitar revanche"
+                      : "Aceitar duelo"}
                 </Button>
               </div>
             </div>

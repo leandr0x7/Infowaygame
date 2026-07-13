@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Check, Pencil } from "lucide-react";
+import { Check, Pencil } from "@/lib/icons/game";
 import { createClient } from "@/lib/supabase/client";
 import { AVATAR_PRESETS } from "@/lib/data/avatar-presets";
 import { isRemoteAvatarUrl } from "@/lib/avatars";

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { chestWiggle } from "@/lib/motion/presets";
-import { Zap, Trophy } from "lucide-react";
+import { Zap, Trophy } from "@/lib/icons/game";
 
 interface TreasureChestProps {
   xpGanho: number;

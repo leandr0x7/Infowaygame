@@ -3,7 +3,7 @@
 import { use } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, CheckCircle2 } from "@/lib/icons/game";
 import { MIN_QUESTOES_PARA_ENVIO, useAtividadeDetail } from "@/hooks/useAtividades";
 import { AtividadeResultScreen } from "@/components/atividades/AtividadeResultScreen";
 import { Button } from "@/components/ui/Button";

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Play, Trophy } from "lucide-react";
+import { Play, Trophy } from "@/lib/icons/game";
 import { createClient } from "@/lib/supabase/client";
 import { calcArenaPontos } from "@/lib/gamification/arena-scoring";
 import { useArenaRanking } from "@/hooks/useArenaRanking";

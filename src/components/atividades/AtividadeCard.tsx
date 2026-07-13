@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { CheckCircle2, Lock, Circle, ChevronRight } from "lucide-react";
+import { CheckCircle2, Lock, Circle } from "@/lib/icons/game";
+import { ChevronRight } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import type { AtividadeComStatus } from "@/types/database";
 

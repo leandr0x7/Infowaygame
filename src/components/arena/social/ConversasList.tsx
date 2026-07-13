@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { MessageCircle } from "lucide-react";
+import { MessageCircle } from "@/lib/icons/game";
 import { Card } from "@/components/ui/Card";
 import { isRemoteAvatarUrl } from "@/lib/avatars";
 import { profilePublicName } from "@/lib/profile/display-name";

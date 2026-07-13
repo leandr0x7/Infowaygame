@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useMemo } from "react";
-import { Star } from "lucide-react";
+import { Star } from "@/lib/icons/game";
 
 interface SparkleBurstProps {
   active?: boolean;

@@ -8,6 +8,8 @@ import { getPatente, DESAFIANTE_MIN_PA } from "@/lib/gamification/patentes";
 import { bounceIn, staggerContainer } from "@/lib/motion/presets";
 import { isRemoteAvatarUrl } from "@/lib/avatars";
 import { profilePublicName } from "@/lib/profile/display-name";
+import { PatenteIcon } from "@/components/gamification/PatenteIcon";
+import { PatenteTrigger } from "@/components/gamification/PatenteTrigger";
 import type { ArenaLeaderboardEntry } from "@/hooks/useArenaLeaderboard";
 
 interface ArenaRankRowProps {
@@ -88,7 +90,16 @@ function ArenaRankRow({ entry, isCurrentUser, isMeuAluno, podium }: ArenaRankRow
             <span className="text-xs text-yellow-400 ml-1">Seu aluno</span>
           )}
         </p>
-        <p className={`text-xs ${patente.textClass}`}>{patente.nome}</p>
+        <PatenteTrigger
+          patente={patente}
+          pontosAtuais={entry.pontos_temporada}
+          className="mt-0.5 inline-flex items-center gap-1.5 max-w-full"
+        >
+          <PatenteIcon patente={patente} size="sm" />
+          <span className={`text-xs truncate ${patente.textClass}`}>
+            {patente.nome}
+          </span>
+        </PatenteTrigger>
       </div>
       <span className="text-sm font-bold text-accent shrink-0 tabular-nums">
         {entry.pontos_temporada} PA

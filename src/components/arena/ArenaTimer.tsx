@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Timer } from "lucide-react";
+import { Timer } from "@/lib/icons/game";
 
 interface ArenaTimerProps {
   maxSeg: number;

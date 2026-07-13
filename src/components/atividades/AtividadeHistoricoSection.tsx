@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ChevronDown, ChevronRight, History } from "lucide-react";
+import { History } from "@/lib/icons/game";
+import { ChevronDown, ChevronRight } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import {
   fetchHistoricoRespostasAluno,

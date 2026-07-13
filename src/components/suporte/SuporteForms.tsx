@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Lightbulb, MessageSquareWarning, Send, CheckCircle2 } from "lucide-react";
+import { Lightbulb, MessageSquareWarning, Send, CheckCircle2 } from "@/lib/icons/game";
 import { Card } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";

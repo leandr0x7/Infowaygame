@@ -3,7 +3,7 @@
 import { useCallback, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Dumbbell, Flame, Gauge, Swords, Trophy } from "lucide-react";
+import { Dumbbell, Flame, Gauge, Swords, Trophy } from "@/lib/icons/game";
 import { createClient } from "@/lib/supabase/client";
 import { useFase1Unlock } from "@/hooks/useFase1Unlock";
 import { Card } from "@/components/ui/Card";

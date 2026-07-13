@@ -46,6 +46,8 @@ export interface ConvitePayload {
   trilha_slug: TrilhaDueloSlug;
   trilha_nome: string;
   expira_em: number;
+  /** Pedido de revanche após um duelo concluído */
+  revanche?: boolean;
 }
 
 export interface ConviteRecusadoPayload {
@@ -86,4 +88,5 @@ export interface DueloResultData {
   total: number;
   sou_vencedor: boolean;
   oponente_nome?: string;
+  oponente_id?: string;
 }

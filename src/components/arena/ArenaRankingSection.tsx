@@ -3,7 +3,7 @@
 import { createClient } from "@/lib/supabase/client";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Crown, ThumbsUp, Calendar } from "lucide-react";
+import { Crown, ThumbsUp, Calendar } from "@/lib/icons/game";
 import { useArenaLeaderboard } from "@/hooks/useArenaLeaderboard";
 import { useArenaRanking } from "@/hooks/useArenaRanking";
 import type { RankingScope } from "@/hooks/useLeaderboard";
@@ -123,7 +123,10 @@ export function ArenaRankingSection() {
       </div>
 
       {tab === "patentes" ? (
-        <PatentesRankingTable patenteAtual={patenteAtual} />
+        <PatentesRankingTable
+          patenteAtual={patenteAtual}
+          pontosAtuais={arenaMeta?.pontos_temporada ?? 0}
+        />
       ) : (
         <>
           {tab === "turma" && !hasTurma && (

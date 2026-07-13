@@ -6,7 +6,8 @@ import { useState } from "react";
 
 import { motion } from "framer-motion";
 
-import { BellOff, Check, CheckCheck, Swords, Trash2, X } from "lucide-react";
+import { BellOff, Check, CheckCheck, Swords, Trash2 } from "@/lib/icons/game";
+import { X } from "lucide-react";
 
 import { useRouter } from "next/navigation";
 

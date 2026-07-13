@@ -56,8 +56,15 @@ const IMAGE_BY_FAMILIA: Partial<Record<PatenteFamilia | "desafiante", string>> =
   desafiante: "/patentes/desafiante.png",
 };
 
-const SIZE_PX = { sm: 16, md: 20, lg: 26 } as const;
-const IMAGE_SIZE_PX = { sm: 22, md: 28, lg: 36 } as const;
+const SIZE_PX = { sm: 16, md: 20, lg: 26, xl: 48 } as const;
+const IMAGE_SIZE_PX = { sm: 22, md: 28, lg: 36, xl: 96 } as const;
+
+/** Artes com mais margem interna — escala extra para alinhar visualmente. */
+const IMAGE_SCALE_BY_FAMILIA: Partial<Record<PatenteFamilia | "desafiante", number>> = {
+  platina: 1.18,
+  mestre: 1.22,
+  elite: 1.22,
+};
 
 function patenteImageSrc(slug: PatenteSlug): string | undefined {
   return IMAGE_BY_SLUG[slug] ?? IMAGE_BY_FAMILIA[patenteFamiliaIcon(slug)];
@@ -69,7 +76,7 @@ export function hasPatenteImage(slug: Patente["slug"]): boolean {
 
 interface PatenteIconProps {
   patente: Patente;
-  size?: "sm" | "md" | "lg";
+  size?: "sm" | "md" | "lg" | "xl";
   showEmoji?: boolean;
   className?: string;
 }
@@ -84,7 +91,9 @@ export function PatenteIcon({
   const imageSrc = patenteImageSrc(patente.slug);
 
   if (imageSrc) {
-    const px = IMAGE_SIZE_PX[size];
+    const base = IMAGE_SIZE_PX[size];
+    const scale = IMAGE_SCALE_BY_FAMILIA[familia] ?? 1;
+    const px = Math.round(base * scale);
     return (
       <span
         className={`relative inline-flex shrink-0 items-center justify-center ${className}`}
