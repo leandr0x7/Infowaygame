@@ -4,6 +4,181 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-07-13] — Link do professor na barra: “Painel”
+
+- **O que foi alterado:** `ProfessorPanelLink.tsx` — texto do atalho na TopStatsBar de “Painel do professor” para “Painel”.
+- **Por que foi alterado:** Na tela de jogo o rótulo longo ocupava espaço demais; “Painel” basta.
+- **Impacto no Sistema:** Só UI no header do app; o título “Painel do Professor” na área `/professor` permanece.
+
+---
+
+## [2026-07-13] — Foguinho azul: gap nunca zera ao continuar ofensiva
+
+- **O que foi alterado:**
+  - Migration `20260727_foguinho_azul_gap_nunca_zera.sql` — `atualizar_streak` reforçada: ao continuar a ofensiva (dia seguido) preserva `ultimo_gap_dias` explicitamente; só atualiza o azul na quebra de sequência; restaura `ultimo_gap_dias = 7` na conta `leandroz7` zerada pelo clear-on-engagement antigo.
+- **Por que foi alterado:** Produto quer laranja e azul sempre visíveis e independentes. O azul mostrava 0 após jogar porque a função anterior zerava o gap no 2º dia consecutivo (antes da migration de persistência).
+- **Impacto no Sistema:** Migration aplicada no projeto `erwpykvdhqckdmtfjizw`. Recarregar o app para ver azul = 7 de novo na conta afetada. Futuras ofensivas não apagam o último gap.
+
+---
+
+## [2026-07-13] — Foguinho azul com quantidade + penalidade Arena fácil −3
+
+- **O que foi alterado:**
+  - `streak.ts` — `diasFolgaExibidos` passa a exibir `ultimo_gap_dias` sempre que > 0 (sem exigir “jogou hoje”); contador azul independente do laranja.
+  - `TopStatsBar.tsx` / `StreakFlame.tsx` — contador numérico do foguinho azul sempre renderizado (mesmo padrão do laranja).
+  - Migration `20260726_arena_erro_facil_menos3.sql` — `arena_calc_pontos` erro: fácil −3, média −2, difícil −1 (acertos +2/+3/+5 iguais).
+  - `arena-scoring.ts` (`ARENA_ERRO`), `suporte.ts` (texto FAQ); `ArenaCompeticaoRegrasCard` já lê as constantes.
+- **Por que foi alterado:** O azul só mostrava o número após jogar no dia (`estudouHoje`) e o contador era condicional; produto pediu quantidade sempre visível com gap > 0. Erros fáceis devem penalizar mais que difíceis.
+- **Impacto no Sistema:** Migration aplicada no projeto `erwpykvdhqckdmtfjizw`. Partidas novas usam as novas penalidades; respostas já gravadas não são recalculadas.
+
+---
+
+## [2026-07-13] — Ofensiva 1ª jogada, gap azul persistente, revisão sem XP
+
+- **O que foi alterado:**
+  - Migration `20260725_ofensiva_primeira_jogada_gap_persistente.sql` (+ RPCs no projeto remoto): `app_hoje()` (America/Sao_Paulo); `atualizar_streak` retorna boolean e **não zera** `ultimo_gap_dias`; `touch_last_seen` só atualiza presença; `finalizar_quiz` sem XP em lição já concluída + flags `ofensiva_contou`/`revisao`; arena/duelo/computador passam a contar ofensiva e expor `ofensiva_contou`.
+  - Frontend: `LessonNode` (badge Revisar), `RewardScreen` (foguinho só se `ofensiva_contou`), quiz page usa `dias_consecutivos` (não `semanas_consecutivas`), `streak.ts` com data local e textos “jogue hoje”.
+- **Por que foi alterado:** Lições concluídas precisam comunicar revisão sem recompensar XP; ofensiva só na 1ª jogada do dia (sem celebrar nas seguintes); foguinho azul independente do laranja; bug UI “4 vs 2” por misturar streak semanal/diário.
+- **Impacto no Sistema:** Rodar a migration no Supabase (já aplicada no projeto `erwpykvdhqckdmtfjizw`). Abrir o app **não** conta mais ofensiva — só quiz/arena/duelo/computador.
+
+---
+
+## [2026-07-13] — Código de amigo sequencial INFO-0001
+
+- **O que foi alterado:** Migration `20260724_codigo_amigo_sequencial.sql` — `gerar_codigo_aluno()` usa sequência (`INFO-0001`, `INFO-0002`…); códigos existentes reatribuídos por data de criação. Validação frontend em `codigo-amigo.ts` + placeholders/textos de suporte/Arena.
+- **Por que foi alterado:** Pedido de produto — códigos numéricos sequenciais em vez de alfanuméricos aleatórios.
+- **Impacto no Sistema:** Migration aplicada. **Códigos antigos (INFO-XXXX alfanumérico) deixam de valer** — alunos precisam usar o novo código do perfil. Próximos cadastros continuam a sequência.
+
+---
+
+## [2026-07-13] — Fix finalizar_quiz: atualizar_streak ambígua
+
+- **O que foi alterado:** Migration `20260723_fix_atualizar_streak_overload.sql` — remove `atualizar_streak(uuid)` legado; mantém só `atualizar_streak(uuid, boolean DEFAULT false)`.
+- **Por que foi alterado:** Ao clicar em “Ver resultado” na trilha, `finalizar_quiz` falhava com `function atualizar_streak(uuid) is not unique` (duas overloads após migration do gap azul).
+- **Impacto no Sistema:** Migration aplicada no Supabase. Chamadas `atualizar_streak(id)` e `atualizar_streak(id, true)` continuam válidas.
+
+---
+
+## [2026-07-13] — Ícone de patente no perfil
+
+- **O que foi alterado:** `ProfileSections.tsx` — ícone da patente no avatar e badge sob o nome; `StatsGrid` usa `PatenteIcon` em vez do ícone genérico. Perfis próprio e público (`perfil/page.tsx`, `perfil/[username]/page.tsx`) passam PA + Top 3.
+- **Por que foi alterado:** Pedido de produto — patente visível no perfil.
+- **Impacto no Sistema:** Sem bucket Supabase — artes já estão em `public/patentes/` (estático, cacheável). Sem custo extra de Storage.
+
+---
+
+## [2026-07-13] — Barra superior: ícone de patente sem círculo
+
+- **O que foi alterado:** `TopStatsBar.tsx` — removidos `rounded-full`, `border` e classes de badge do wrapper do ícone de patente.
+- **Por que foi alterado:** Pedido de produto — ícone limpo ao lado dos foguinhos, sem moldura circular.
+- **Impacto no Sistema:** Apenas UI.
+
+---
+
+## [2026-07-12] — Ícones Bronze I / II / III (atualização)
+
+- **O que foi alterado:** Assets `public/patentes/bronze_i.png`, `bronze_ii.png`, `bronze_iii.png` substituídos pelas novas artes.
+- **Por que foi alterado:** Pedido de produto — novas artes da patente Bronze.
+- **Impacto no Sistema:** Apenas frontend/assets. Mapeamento em `PatenteIcon` já existia.
+
+---
+
+## [2026-07-12] — Ícones Prata I / II / III
+
+- **O que foi alterado:** Assets `public/patentes/prata_i.png`, `prata_ii.png`, `prata_iii.png`; `PatenteIcon.tsx` mapeia os três níveis de Prata por slug.
+- **Por que foi alterado:** Pedido de produto — arte própria por nível na patente Prata.
+- **Impacto no Sistema:** Apenas frontend/assets.
+
+---
+
+## [2026-07-12] — Ícones Ouro I / II / III
+
+- **O que foi alterado:** Assets `public/patentes/ouro_i.png`, `ouro_ii.png`, `ouro_iii.png`; `PatenteIcon.tsx` mapeia os três níveis de Ouro por slug.
+- **Por que foi alterado:** Pedido de produto — arte própria por nível na patente Ouro.
+- **Impacto no Sistema:** Apenas frontend/assets.
+
+---
+
+## [2026-07-12] — Ícone Desafiante atualizado
+
+- **O que foi alterado:** Asset `public/patentes/desafiante.png` substituído pela nova arte (crest dourado/laranja).
+- **Por que foi alterado:** Pedido de produto — novo símbolo da patente Desafiante.
+- **Impacto no Sistema:** Apenas frontend/assets. `PatenteIcon` já aponta para esse caminho.
+
+---
+
+## [2026-07-12] — Ícones Elite I / II / III
+
+- **O que foi alterado:** Assets `public/patentes/elite_i.png`, `elite_ii.png`, `elite_iii.png`; `PatenteIcon.tsx` mapeia os três níveis de Elite por slug.
+- **Por que foi alterado:** Pedido de produto — arte própria por nível na patente Elite.
+- **Impacto no Sistema:** Apenas frontend/assets.
+
+---
+
+## [2026-07-12] — Ícones Mestre I / II / III
+
+- **O que foi alterado:** Assets `public/patentes/mestre_i.png`, `mestre_ii.png`, `mestre_iii.png`; `PatenteIcon.tsx` mapeia os três níveis de Mestre por slug.
+- **Por que foi alterado:** Pedido de produto — arte própria por nível na patente Mestre.
+- **Impacto no Sistema:** Apenas frontend/assets.
+
+---
+
+## [2026-07-12] — Ícones Platina I / II / III
+
+- **O que foi alterado:** Assets `public/patentes/platina_i.png`, `platina_ii.png`, `platina_iii.png`; `PatenteIcon.tsx` mapeia os três níveis de Platina por slug.
+- **Por que foi alterado:** Pedido de produto — arte própria por nível na patente Platina.
+- **Impacto no Sistema:** Apenas frontend/assets.
+
+---
+
+## [2026-07-12] — Ícones Diamante I / II / III
+
+- **O que foi alterado:** Assets `public/patentes/diamante_i.png`, `diamante_ii.png`, `diamante_iii.png`; `PatenteIcon.tsx` mapeia os três níveis de Diamante por slug.
+- **Por que foi alterado:** Pedido de produto — arte própria por nível na patente Diamante.
+- **Impacto no Sistema:** Apenas frontend/assets.
+
+---
+
+## [2026-07-12] — Ícones Bronze I / II / III
+
+- **O que foi alterado:** Assets `public/patentes/bronze_i.png`, `bronze_ii.png`, `bronze_iii.png`; `PatenteIcon.tsx` passa a resolver arte por slug de nível (prioridade) e depois por família.
+- **Por que foi alterado:** Pedido de produto — cada nível de Bronze tem símbolo próprio.
+- **Impacto no Sistema:** Apenas frontend/assets.
+
+---
+
+## [2026-07-12] — Arena motor v2: pontuação por questão e patentes I/II/III
+
+- **O que foi alterado:** Migration `20260722_arena_motor_pontuacao_v2.sql` — `arena_calc_pontos` (+2/+3/+5 acerto, −1/−2/−3 erro/timeout), bônus +3 gabarito 8/8, abandono −25, decay −15/dia, `arena_patente_slug` com níveis I/II/III (100 PA cada). Frontend: `arena-scoring.ts`, `patentes.ts`, `PatenteIcon.tsx`, regras/resultado Arena, `ArenaLeagueHeader`, `ArenaLeaderboardList`, `suporte.ts`.
+- **Por que foi alterado:** Nova meta de progressão (~25 PA/rodada perfeita, patentes até 2.100+ PA); PA legado mantido sem reescala.
+- **Impacto no Sistema:** Aplicar migration no Supabase `erwpykvdhqckdmtfjizw`. Desafiante: ≥2.100 PA + Top 3 global.
+
+---
+
+## [2026-07-12] — Competição: soma das 3 rodadas do dia no ranking
+
+- **O que foi alterado:** Migration `20260721_arena_soma_todas_rodadas_dia.sql` — `finalizar_arena_competitiva` passa a somar `pontos_temporada` em toda rodada concluída (não substitui pela melhor do dia). Textos em `ArenaCompeticaoRegrasCard.tsx`, `ArenaCompetitiveResult.tsx` e `suporte.ts`.
+- **Por que foi alterado:** Pedido de produto — limite diário de 3 partidas permanece; agora as três contribuem para o ranking.
+- **Impacto no Sistema:** Aplicar a migration no Supabase remoto. Abandono (−75 PA) e decay de inatividade inalterados. `melhor_rodada_*` permanece só para desempate/estatística.
+
+---
+
+## [2026-07-12] — Barra superior: só ícone da patente
+
+- **O que foi alterado:** `TopStatsBar.tsx` — removido o nome da patente ao lado do ícone; mantém `title`/`aria-label` com o nome.
+- **Por que foi alterado:** Pedido de produto — barra superior mais limpa (XP + foguinhos + ícone).
+- **Impacto no Sistema:** Apenas UI.
+
+---
+
+## [2026-07-12] — Ícones customizados de patentes (Platina → Desafiante)
+
+- **O que foi alterado:** Assets em `public/patentes/` (`platina`, `diamante`, `mestre`, `elite`, `desafiante`); `PatenteIcon.tsx` mapeia essas patentes para `/patentes/{slug}.png`; `PatentesRankingTable.tsx` exibe um único ícone quando há arte customizada.
+- **Por que foi alterado:** Pedido de produto — símbolos visuais próprios por patente (Platina e Diamante adicionados nesta etapa).
+- **Impacto no Sistema:** Apenas frontend/assets. Bronze, Prata e Ouro continuam com emoji + Lucide até receberem arte.
+
+---
+
 ## [2026-07-09] — Bottom nav estável no refresh (sem jitter)
 
 - **O que foi alterado:** `BottomNav.tsx` (portal para `document.body` via `useLayoutEffect`, classes `fixed` inline no Tailwind), `globals.css` (estado oculto com `opacity`/`visibility` em vez de `translateY`, `transition: none`, slot `--top-stats-bar-height`), `AppShell.tsx` (`min-h-dvh`, header com altura reservada para `TopStatsBar`), `layout.tsx` (`min-h-dvh` no `body`).

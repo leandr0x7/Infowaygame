@@ -6,7 +6,10 @@ import {
   faixaPontosPatente,
   type Patente,
 } from "@/lib/gamification/patentes";
-import { PatenteIcon } from "@/components/gamification/PatenteIcon";
+import {
+  PatenteIcon,
+  hasPatenteImage,
+} from "@/components/gamification/PatenteIcon";
 
 interface PatentesRankingTableProps {
   /** Destaca a patente atual do jogador, se informada. */
@@ -48,14 +51,18 @@ export function PatentesRankingTable({
                   }`}
                 >
                   <td className="px-3 py-2.5 text-center">
-                    <span className="inline-flex flex-col items-center gap-0.5">
-                      <PatenteIcon patente={patente} size="sm" showEmoji />
-                      <PatenteIcon
-                        patente={patente}
-                        size="sm"
-                        className="opacity-80"
-                      />
-                    </span>
+                    {hasPatenteImage(patente.slug) ? (
+                      <PatenteIcon patente={patente} size="md" />
+                    ) : (
+                      <span className="inline-flex flex-col items-center gap-0.5">
+                        <PatenteIcon patente={patente} size="sm" showEmoji />
+                        <PatenteIcon
+                          patente={patente}
+                          size="sm"
+                          className="opacity-80"
+                        />
+                      </span>
+                    )}
                   </td>
                   <td className="px-2 py-2.5">
                     <span

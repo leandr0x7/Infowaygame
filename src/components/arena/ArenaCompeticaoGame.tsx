@@ -409,7 +409,7 @@ export function ArenaCompeticaoGame() {
             onLeave={sairDaRodada}
             leaving={saindo}
             confirmLeave
-            confirmMessage="Cancelar a rodada agora? Você perderá 75 PA e esta tentativa conta no limite diário."
+            confirmMessage="Cancelar a rodada agora? Você perderá 25 PA e esta tentativa conta no limite diário."
           />
           <ArenaDueloCountdown variant="competicao" onComplete={handleCountdownComplete} />
         </div>
@@ -423,11 +423,7 @@ export function ArenaCompeticaoGame() {
     const progress = ((index + 1) / total) * 100;
 
     if (qComp) {
-      const previewPontos = calcArenaPontos(
-        qComp.dificuldade,
-        Date.now() - questaoInicioRef.current,
-        true
-      );
+      const previewPontos = calcArenaPontos(qComp.dificuldade, true);
 
       return (
         <ArenaFocusShell active>
@@ -437,7 +433,7 @@ export function ArenaCompeticaoGame() {
               onLeave={sairDaRodada}
               leaving={saindo}
               confirmLeave
-              confirmMessage="Sair da rodada agora? Você perderá 75 PA e esta tentativa conta no limite diário."
+              confirmMessage="Sair da rodada agora? Você perderá 25 PA e esta tentativa conta no limite diário."
             />
             {erro && <p className="text-sm text-red-400 text-center">{erro}</p>}
           <div className="flex items-center justify-between gap-2">

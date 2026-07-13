@@ -121,11 +121,13 @@ export function StreakFlame({
               }
             />
           </div>
-          {showCounts && diasSemEntrar > 0 && (
+          {showCounts && (
             <motion.span
               initial={size === "lg" ? { opacity: 0, y: 4 } : false}
               animate={{ opacity: 1, y: 0 }}
-              className={`${countClass} text-sky-300`}
+              className={`${countClass} ${
+                diasSemEntrar > 0 ? "text-sky-300" : "text-muted/40"
+              }`}
             >
               {diasSemEntrar}
             </motion.span>

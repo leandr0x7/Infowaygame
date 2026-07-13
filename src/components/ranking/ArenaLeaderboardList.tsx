@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Crown, Medal } from "lucide-react";
-import { getPatente } from "@/lib/gamification/patentes";
+import { getPatente, DESAFIANTE_MIN_PA } from "@/lib/gamification/patentes";
 import { bounceIn, staggerContainer } from "@/lib/motion/presets";
 import { isRemoteAvatarUrl } from "@/lib/avatars";
 import { profilePublicName } from "@/lib/profile/display-name";
@@ -50,7 +50,7 @@ function EntryAvatar({ entry }: { entry: ArenaLeaderboardEntry }) {
 function ArenaRankRow({ entry, isCurrentUser, isMeuAluno, podium }: ArenaRankRowProps) {
   const patente = getPatente(
     entry.pontos_temporada,
-    entry.posicao <= 3 && entry.pontos_temporada >= 10000
+    entry.posicao <= 3 && entry.pontos_temporada >= DESAFIANTE_MIN_PA
   );
 
   const profileHref = entry.username

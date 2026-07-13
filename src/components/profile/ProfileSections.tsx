@@ -7,6 +7,7 @@ import { Flame, Zap, Award, GraduationCap, Share2 } from "lucide-react";
 import { formatXp } from "@/lib/gamification/xp";
 import { getPatente } from "@/lib/gamification/patentes";
 import { PatenteBadge } from "@/components/gamification/PatenteBadge";
+import { PatenteIcon } from "@/components/gamification/PatenteIcon";
 import { AvatarPicker } from "@/components/profile/AvatarPicker";
 import { Card } from "@/components/ui/Card";
 import { staggerContainer, bounceIn, fadeInUp, feedbackSpring } from "@/lib/motion/presets";
@@ -25,6 +26,9 @@ interface ProfileHeaderProps {
   /** Presença online (perfil de terceiros). */
   online?: boolean | null;
   lastSeenAt?: string | null;
+  /** PA da temporada ativa — exibe ícone estático de patente (public/patentes). */
+  pontosArena?: number;
+  isTop3Global?: boolean;
 }
 
 function ProfileAvatar({
@@ -71,8 +75,12 @@ export function ProfileHeader({
   onAvatarChange,
   online = null,
   lastSeenAt = null,
+  pontosArena,
+  isTop3Global = false,
 }: ProfileHeaderProps) {
   const showPresence = !isOwn && online !== null;
+  const patente =
+    pontosArena != null ? getPatente(pontosArena, isTop3Global) : null;
 
   return (
     <motion.div
@@ -92,6 +100,15 @@ export function ProfileHeader({
             <OnlineStatusDot online={online ?? false} size="md" />
           </span>
         )}
+        {patente && (
+          <span
+            className="absolute -bottom-1 -left-1 flex h-9 w-9 items-center justify-center"
+            title={`Patente ${patente.nome}`}
+            aria-label={`Patente ${patente.nome}`}
+          >
+            <PatenteIcon patente={patente} size="lg" />
+          </span>
+        )}
       </motion.div>
       <div className="text-center">
         <h1 className="text-xl font-bold">{profileDisplayName(profile)}</h1>
@@ -100,6 +117,16 @@ export function ProfileHeader({
           <p className="text-xs mt-1 text-muted">
             {onlineStatusLabel(lastSeenAt)}
           </p>
+        )}
+        {patente && pontosArena != null && (
+          <div className="mt-2 flex justify-center">
+            <PatenteBadge
+              pontos={pontosArena}
+              isTop3Global={isTop3Global}
+              size="sm"
+              showPoints
+            />
+          </div>
         )}
       </div>
       {turmaLabel && (
@@ -259,27 +286,6 @@ export function StatsGrid({
 }: StatsGridProps) {
   const patente = getPatente(pontosArena, isTop3Global);
 
-  const stats = [
-    {
-      icon: Flame,
-      value: diasStreakAtivos(streak),
-      label: "Foguinho",
-      color: "text-orange-400",
-    },
-    {
-      icon: Zap,
-      value: formatXp(xpTotal),
-      label: "XP",
-      color: "text-yellow-400",
-    },
-    {
-      icon: Award,
-      value: patente.nome,
-      label: "Patente",
-      color: patente.textClass,
-    },
-  ];
-
   return (
     <motion.div
       variants={staggerContainer}
@@ -287,18 +293,29 @@ export function StatsGrid({
       animate="visible"
       className="grid grid-cols-3 gap-2 mb-6"
     >
-      {stats.map((s) => {
-        const Icon = s.icon;
-        return (
-          <motion.div key={s.label} variants={bounceIn}>
-            <Card className="flex flex-col items-center py-3 text-center">
-              <Icon size={20} className={`${s.color} mb-1`} />
-              <span className="text-lg font-bold">{s.value}</span>
-              <span className="text-[10px] text-muted uppercase">{s.label}</span>
-            </Card>
-          </motion.div>
-        );
-      })}
+      <motion.div variants={bounceIn}>
+        <Card className="flex flex-col items-center py-3 text-center">
+          <Flame size={20} className="text-orange-400 mb-1" />
+          <span className="text-lg font-bold">{diasStreakAtivos(streak)}</span>
+          <span className="text-[10px] text-muted uppercase">Foguinho</span>
+        </Card>
+      </motion.div>
+      <motion.div variants={bounceIn}>
+        <Card className="flex flex-col items-center py-3 text-center">
+          <Zap size={20} className="text-yellow-400 mb-1" />
+          <span className="text-lg font-bold">{formatXp(xpTotal)}</span>
+          <span className="text-[10px] text-muted uppercase">XP</span>
+        </Card>
+      </motion.div>
+      <motion.div variants={bounceIn}>
+        <Card className="flex flex-col items-center py-3 text-center">
+          <PatenteIcon patente={patente} size="md" className="mb-1" />
+          <span className={`text-sm font-bold leading-tight ${patente.textClass}`}>
+            {patente.nome}
+          </span>
+          <span className="text-[10px] text-muted uppercase">Patente</span>
+        </Card>
+      </motion.div>
     </motion.div>
   );
 }

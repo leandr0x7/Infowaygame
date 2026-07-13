@@ -2,7 +2,7 @@
 
 import { Card } from "@/components/ui/Card";
 import { PatenteBadge } from "@/components/gamification/PatenteBadge";
-import { getPatente, proximaPatente } from "@/lib/gamification/patentes";
+import { getPatente, proximaPatente, DESAFIANTE_MIN_PA } from "@/lib/gamification/patentes";
 import type { ArenaRankingState } from "@/hooks/useArenaRanking";
 
 interface ArenaLeagueHeaderProps {
@@ -33,7 +33,9 @@ export function ArenaLeagueHeader({ ranking, loading }: ArenaLeagueHeaderProps) 
   const isTop3 = (ranking.posicao ?? 99) <= 3;
   const patente = getPatente(pontos, isTop3);
   const proxima = proximaPatente(patente);
-  const falta = proxima ? proxima.minPontos - pontos : 0;
+  const falta = proxima ? Math.max(0, proxima.minPontos - pontos) : 0;
+  const precisaTop3Desafiante =
+    proxima?.slug === "desafiante" && pontos >= DESAFIANTE_MIN_PA && !isTop3;
 
   return (
     <Card
@@ -52,14 +54,23 @@ export function ArenaLeagueHeader({ ranking, loading }: ArenaLeagueHeaderProps) 
               <span className="text-foreground font-bold">#{ranking.posicao}</span>
             </p>
           )}
-          {proxima && falta > 0 && (
+          {precisaTop3Desafiante ? (
             <p className="text-xs text-muted mt-1">
-              Faltam{" "}
-              <span className="font-semibold text-accent">
-                {falta.toLocaleString("pt-BR")} pts
-              </span>{" "}
-              para Patente {proxima.nome}
+              Entre no{" "}
+              <span className="font-semibold text-accent">Top 3 global</span>{" "}
+              para Patente Desafiante
             </p>
+          ) : (
+            proxima &&
+            falta > 0 && (
+              <p className="text-xs text-muted mt-1">
+                Faltam{" "}
+                <span className="font-semibold text-accent">
+                  {falta.toLocaleString("pt-BR")} pts
+                </span>{" "}
+                para Patente {proxima.nome}
+              </p>
+            )
           )}
         </div>
         <div className="text-right text-xs text-muted">

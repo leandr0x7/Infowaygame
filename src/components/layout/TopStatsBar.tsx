@@ -43,13 +43,11 @@ export function TopStatsBar({
       </motion.div>
 
       <div
-        className={`flex items-center gap-1 rounded-full border px-2 py-1 ${patente.borderClass} ${patente.badgeClass}`}
+        className="flex items-center justify-center"
         title={`Patente ${patente.nome}`}
+        aria-label={`Patente ${patente.nome}`}
       >
-        <PatenteIcon patente={patente} size="sm" />
-        <span className={`text-[10px] font-bold truncate max-w-[5.5rem] ${patente.textClass}`}>
-          {patente.nome}
-        </span>
+        <PatenteIcon patente={patente} size="md" />
       </div>
 
       <div
@@ -91,12 +89,12 @@ export function TopStatsBar({
               fill={blueLit ? "#38bdf8" : "none"}
             />
           </motion.div>
-          {flames.diasSemEntrar > 0 && (
-            <AnimatedCounter
-              value={flames.diasSemEntrar}
-              className="text-sm font-bold text-sky-400"
-            />
-          )}
+          <AnimatedCounter
+            value={flames.diasSemEntrar}
+            className={`text-sm font-bold min-w-[0.75rem] ${
+              blueLit ? "text-sky-400" : "text-muted/40"
+            }`}
+          />
         </div>
       </div>
 

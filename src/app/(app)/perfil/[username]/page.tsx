@@ -29,6 +29,7 @@ export default function PerfilPublicoPage() {
   const [trilhas, setTrilhas] = useState<ProgressoTrilha[]>([]);
   const [turma, setTurma] = useState<Turma | null>(null);
   const [pontosArena, setPontosArena] = useState(0);
+  const [posicaoArena, setPosicaoArena] = useState<number | null>(null);
   const [online, setOnline] = useState<boolean | null>(null);
   const [lastSeenAt, setLastSeenAt] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -96,6 +97,7 @@ export default function PerfilPublicoPage() {
       if (cancelled) return;
 
       let pa = 0;
+      let posicao: number | null = null;
       if (tempAtiva?.id) {
         const { data: ar } = await supabase
           .from("arena_ranking")
@@ -104,6 +106,18 @@ export default function PerfilPublicoPage() {
           .eq("temporada_id", tempAtiva.id)
           .maybeSingle();
         pa = ar?.pontos_temporada ?? 0;
+
+        if (!opts?.silent) {
+          const { data: rankingRpc } = await supabase.rpc("listar_ranking_arena", {
+            p_escopo: "global",
+          });
+          if (Array.isArray(rankingRpc)) {
+            const row = (
+              rankingRpc as { profile_id: string; posicao: number }[]
+            ).find((r) => r.profile_id === typed.id);
+            posicao = row?.posicao ?? null;
+          }
+        }
       }
 
       let turmaRow: Turma | null = null;
@@ -127,6 +141,9 @@ export default function PerfilPublicoPage() {
       );
       setTurma(turmaRow);
       setPontosArena(pa);
+      if (posicao != null || !opts?.silent) {
+        setPosicaoArena(posicao);
+      }
       setLoading(false);
     }
 
@@ -185,6 +202,8 @@ export default function PerfilPublicoPage() {
         turmaLabel={turmaInfo.turmaLabel}
         online={online}
         lastSeenAt={lastSeenAt}
+        pontosArena={pontosArena}
+        isTop3Global={(posicaoArena ?? 99) <= 3}
       />
       <PublicProfileActions
         profileId={profile.id}
@@ -202,6 +221,7 @@ export default function PerfilPublicoPage() {
         streak={streak}
         xpTotal={profile.xp_total}
         pontosArena={pontosArena}
+        isTop3Global={(posicaoArena ?? 99) <= 3}
       />
       <CertList trilhas={trilhas} />
     </div>

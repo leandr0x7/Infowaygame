@@ -32,6 +32,8 @@ export interface SessaoComputadorResult {
   total: number;
   nota: number;
   already_finished?: boolean;
+  ofensiva_contou?: boolean;
+  dias_consecutivos?: number;
 }
 
 export async function fetchModoComputadorHome(
@@ -164,5 +166,7 @@ export async function finalizarSessaoComputador(
     total: result.total ?? total,
     nota: result.nota ?? 0,
     already_finished: result.already_finished,
+    ofensiva_contou: result.ofensiva_contou,
+    dias_consecutivos: result.dias_consecutivos,
   };
 }

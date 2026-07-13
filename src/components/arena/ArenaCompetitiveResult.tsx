@@ -12,6 +12,8 @@ import { useSounds } from "@/contexts/SoundsContext";
 
 export interface ArenaCompetitiveResultData {
   pontos_rodada: number;
+  pontos_questoes?: number;
+  bonus_gabarito?: number;
   acertos: number;
   total: number;
   pontos_temporada: number;
@@ -77,11 +79,16 @@ export function ArenaCompetitiveResult({
             {result.penalidade_abandono ?? Math.abs(result.pontos_rodada)} pontos.
             Essa tentativa conta como uma das suas 3 rodadas de hoje.
           </p>
-        ) : result.contou_ranking === false ? (
-          <p className="text-xs text-yellow-400 mt-2">
-            Você já tinha feito uma rodada melhor hoje — o ranking não mudou.
+        ) : (
+          <p className="text-xs text-muted mt-2">
+            Os pontos desta rodada foram somados ao ranking da temporada.
+            {(result.bonus_gabarito ?? 0) > 0 && (
+              <span className="block text-[#58cc02] mt-0.5">
+                Bônus de gabarito: +{result.bonus_gabarito} PA
+              </span>
+            )}
           </p>
-        ) : null}
+        )}
       </div>
 
       <div className="flex w-full max-w-sm justify-center gap-3">

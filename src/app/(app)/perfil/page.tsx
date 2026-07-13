@@ -326,6 +326,8 @@ export default function PerfilPage() {
         isOwn
         turmaLabel={turmaInfo.turmaLabel}
         onAvatarChange={handleAvatarChange}
+        pontosArena={pontosArena}
+        isTop3Global={(posicaoArena ?? 99) <= 3}
       />
       {profile.codigo_aluno && <CodigoAlunoCard codigo={profile.codigo_aluno} />}
 

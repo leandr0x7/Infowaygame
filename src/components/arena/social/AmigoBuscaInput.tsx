@@ -66,7 +66,7 @@ export function AmigoBuscaInput({ onSolicitar, loading }: AmigoBuscaInputProps) 
           type="text"
           value={codigo}
           onChange={(e) => handleChange(e.target.value)}
-          placeholder="INFO-XXXX"
+          placeholder="INFO-0001"
           className="flex-1 rounded-xl border border-surface-border bg-surface-elevated px-4 py-2.5 text-sm font-mono tracking-wider uppercase focus:border-accent focus:outline-none"
           maxLength={9}
           inputMode="text"

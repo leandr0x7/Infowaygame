@@ -131,9 +131,20 @@ export function LessonNode({
         <motion.div
           whileHover={{ scale: 1.08 }}
           {...squashStretch}
-          className={`${baseClass} bg-gradient-to-br from-yellow-400 to-amber-500 border-yellow-300 shadow-lg shadow-yellow-400/30`}
+          className="relative"
         >
-          <Check size={isBoss ? 32 : 28} className="text-white" strokeWidth={3} />
+          <div
+            className={`${baseClass} bg-gradient-to-br from-yellow-400 to-amber-500 border-yellow-300 shadow-lg shadow-yellow-400/30`}
+          >
+            <Check size={isBoss ? 32 : 28} className="text-white" strokeWidth={3} />
+          </div>
+          <span
+            className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full border-2 border-background bg-sky-500 text-white shadow-md"
+            title="Pode revisar"
+            aria-hidden
+          >
+            <RefreshCw size={12} strokeWidth={2.5} />
+          </span>
         </motion.div>
       );
     }
@@ -224,6 +235,11 @@ export function LessonNode({
       {isBoss && status !== "locked" && (
         <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400">
           Desafio
+        </span>
+      )}
+      {status === "completed" && !isBoss && (
+        <span className="text-[10px] font-semibold uppercase tracking-wider text-sky-400/90">
+          Revisar
         </span>
       )}
     </motion.div>

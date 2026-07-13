@@ -6,49 +6,40 @@ import {
   ChevronDown,
   TrendingUp,
   TrendingDown,
-  Zap,
-  Timer,
   Target,
   Trophy,
   DoorOpen,
   Moon,
+  Timer,
 } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import {
-  ARENA_BASE,
-  ARENA_MULT,
-  ARENA_TEMPO_MAX,
+  ARENA_ACERTO,
+  ARENA_ERRO,
+  ARENA_BONUS_GABARITO,
 } from "@/lib/gamification/arena-scoring";
-import type { Dificuldade } from "@/types/database";
-
-function maxPontosAcerto(d: Dificuldade): number {
-  const base = ARENA_BASE[d];
-  const mult = ARENA_MULT[d];
-  const maxSeg = ARENA_TEMPO_MAX[d];
-  return base + maxSeg * mult;
-}
 
 const GANHA = [
   {
     icon: Target,
     titulo: "Acertar a questão",
     texto:
-      "Cada acerto vale pontos de base — quanto mais difícil a pergunta, maior o prêmio.",
-    destaque: `Básica até ${maxPontosAcerto("basico")} · Intermediária até ${maxPontosAcerto("intermediario")} · Avançada até ${maxPontosAcerto("avancado")} pts`,
-  },
-  {
-    icon: Zap,
-    titulo: "Responder rápido",
-    texto:
-      "Sobrou tempo no cronômetro? Você ganha um bônus extra por cada segundo restante.",
-    destaque: "Quanto mais ágil, mais pontos na questão!",
+      "Cada questão vale pontos conforme a dificuldade cadastrada no banco — os pontos vêm só das respostas.",
+    destaque: `Fácil +${ARENA_ACERTO.basico} · Média +${ARENA_ACERTO.intermediario} · Difícil +${ARENA_ACERTO.avancado} pts`,
   },
   {
     icon: Trophy,
-    titulo: "Melhor rodada do dia",
+    titulo: "Gabaritar a rodada (8/8)",
     texto:
-      "Você pode jogar até 3 rodadas por dia, mas só a sua melhor pontuação de cada dia entra no ranking da temporada.",
-    destaque: "Vale a pena tentar de novo se a rodada não foi boa!",
+      "Se acertar todas as 8 questões da partida, você ganha um bônus extra no final.",
+    destaque: `+${ARENA_BONUS_GABARITO} pts de bônus (ex.: rodada perfeita ≈ 25 PA)`,
+  },
+  {
+    icon: Trophy,
+    titulo: "Até 3 rodadas por dia",
+    texto:
+      "Você pode jogar até 3 rodadas por dia. Os pontos de cada uma somam no ranking da temporada.",
+    destaque: "Quanto mais você joga (até o limite), mais pontos acumula!",
   },
 ] as const;
 
@@ -56,28 +47,28 @@ const PERDE = [
   {
     icon: Target,
     titulo: "Errar a questão",
-    texto: "Naquela pergunta você não ganha pontos — mas não leva penalidade extra.",
-    destaque: "0 pts na questão",
+    texto: "Cada erro desconta pontos conforme a dificuldade da questão.",
+    destaque: `Fácil ${ARENA_ERRO.basico} · Média ${ARENA_ERRO.intermediario} · Difícil ${ARENA_ERRO.avancado} pts`,
   },
   {
     icon: Timer,
     titulo: "Tempo esgotar",
-    texto: "Se o cronômetro zerar antes de responder, a questão conta como erro com penalidade.",
-    destaque: "−40 (básica) · −50 (intermediária) · −60 (avançada) pts",
+    texto: "Se o cronômetro zerar, a questão conta como erro com a mesma penalidade.",
+    destaque: `Fácil ${ARENA_ERRO.basico} · Média ${ARENA_ERRO.intermediario} · Difícil ${ARENA_ERRO.avancado} pts`,
   },
   {
     icon: DoorOpen,
     titulo: "Abandonar a rodada",
     texto:
       "Sair no meio da partida (botão voltar ou fechar a página) desconta pontos e gasta uma das suas 3 rodadas do dia.",
-    destaque: "−75 pts na temporada",
+    destaque: "−25 pts na temporada",
   },
   {
     icon: Moon,
     titulo: "Ficar muito tempo parado",
     texto:
       "Depois de 5 dias seguidos sem jogar a Competição, você perde pontos automaticamente a cada dia.",
-    destaque: "−50 pts por dia de inatividade",
+    destaque: "−15 pts por dia de inatividade (nunca abaixo de 0 PA)",
   },
 ] as const;
 

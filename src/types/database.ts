@@ -259,4 +259,7 @@ export interface QuizResult {
   total: number;
   nota: number;
   already_finished?: boolean;
+  ofensiva_contou?: boolean;
+  dias_consecutivos?: number;
+  revisao?: boolean;
 }

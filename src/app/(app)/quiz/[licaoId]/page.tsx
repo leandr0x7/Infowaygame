@@ -71,7 +71,12 @@ function QuizRunner({
   }, [progress]);
 
   useEffect(() => {
-    if (!session.finished) return;
+    if (!session.finished || !session.quizResult) return;
+    const fromResult = session.quizResult.dias_consecutivos;
+    if (fromResult != null && fromResult > 0) {
+      onStreakRefresh(fromResult);
+      return;
+    }
     async function refreshStreak() {
       const {
         data: { user },
@@ -79,15 +84,18 @@ function QuizRunner({
       if (!user) return;
       const { data } = await supabase
         .from("streaks")
-        .select("semanas_consecutivas")
+        .select("dias_consecutivos, semanas_consecutivas")
         .eq("profile_id", user.id)
         .maybeSingle();
-      if (data?.semanas_consecutivas != null) {
-        onStreakRefresh(data.semanas_consecutivas);
-      }
+      if (!data) return;
+      const dias =
+        data.dias_consecutivos != null && data.dias_consecutivos > 0
+          ? data.dias_consecutivos
+          : (data.semanas_consecutivas ?? 0);
+      onStreakRefresh(dias);
     }
     void refreshStreak();
-  }, [session.finished, onStreakRefresh, supabase]);
+  }, [session.finished, session.quizResult, onStreakRefresh, supabase]);
 
   if (session.finished && session.quizResult) {
     return (
@@ -95,7 +103,9 @@ function QuizRunner({
         acertos={session.quizResult.acertos}
         total={session.quizResult.total}
         xpGanho={session.quizResult.xp_ganho}
-        streak={streak}
+        streak={session.quizResult.dias_consecutivos ?? streak}
+        showFlame={Boolean(session.quizResult.ofensiva_contou)}
+        revisao={Boolean(session.quizResult.revisao)}
         onContinue={session.handleContinue}
       />
     );
@@ -263,7 +273,7 @@ export default function QuizPage() {
           if (!user) return { data: null };
           return supabase
             .from("streaks")
-            .select("semanas_consecutivas")
+            .select("dias_consecutivos, semanas_consecutivas")
             .eq("profile_id", user.id)
             .maybeSingle();
         }),
@@ -279,8 +289,12 @@ export default function QuizPage() {
         supabase.auth.getUser(),
       ]);
 
-      if (streakRow?.semanas_consecutivas) {
-        setStreak(streakRow.semanas_consecutivas);
+      if (streakRow) {
+        const dias =
+          streakRow.dias_consecutivos != null && streakRow.dias_consecutivos > 0
+            ? streakRow.dias_consecutivos
+            : (streakRow.semanas_consecutivas ?? 0);
+        if (dias > 0) setStreak(dias);
       }
 
       if (!quiz) {

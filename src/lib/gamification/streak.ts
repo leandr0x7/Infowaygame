@@ -19,25 +19,32 @@ function dateOnly(iso: string | null | undefined): string {
   return iso?.slice(0, 10) ?? "";
 }
 
+/** Data local YYYY-MM-DD (alinhada ao app_hoje America/Sao_Paulo no browser BR). */
+export function todayLocal(now = new Date()): string {
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
 function daysBetween(from: string, to: string): number {
   const a = new Date(from + "T12:00:00");
   const b = new Date(to + "T12:00:00");
   return Math.max(0, Math.round((b.getTime() - a.getTime()) / 86400000));
 }
 
-/** Entrou no app hoje? (ultimo_dia_ativo atualizado via touch_last_seen) */
+/** Jogou / contou ofensiva hoje? (ultimo_dia_ativo via atualizar_streak em jogadas) */
 export function estudouHoje(ultimoDiaAtivo: string | null | undefined): boolean {
   if (!ultimoDiaAtivo) return false;
-  const today = new Date().toISOString().slice(0, 10);
-  return dateOnly(ultimoDiaAtivo) === today;
+  return dateOnly(ultimoDiaAtivo) === todayLocal();
 }
 
-/** Dias consecutivos sem entrar no app (0 se entrou hoje). */
+/** Dias consecutivos sem jogar (0 se jogou hoje). */
 export function diasSemEntrar(
   ultimoDiaAtivo: string | null | undefined,
   now = new Date()
 ): number {
-  const today = now.toISOString().slice(0, 10);
+  const today = todayLocal(now);
   const ultimo = dateOnly(ultimoDiaAtivo);
   if (!ultimo) return 0;
   if (ultimo === today) return 0;
@@ -45,9 +52,9 @@ export function diasSemEntrar(
 }
 
 /**
- * Contagem exibida no foguinho azul.
- * - Ausência atual: dias sem entrar (cresce ao longo do gap).
- * - Retornou hoje: último gap registrado (persiste como histórico vs. ofensiva laranja).
+ * Contagem exibida no foguinho azul (independente da ofensiva laranja).
+ * - Ausência atual: dias sem jogar (cresce enquanto falta).
+ * - Após retorno: `ultimo_gap_dias` persistido (não depende de ter jogado hoje).
  */
 export function diasFolgaExibidos(
   ultimoDiaAtivo: string | null | undefined,
@@ -56,8 +63,7 @@ export function diasFolgaExibidos(
 ): number {
   const ausenciaAtual = diasSemEntrar(ultimoDiaAtivo, now);
   if (ausenciaAtual > 0) return ausenciaAtual;
-  if (estudouHoje(ultimoDiaAtivo) && ultimoGapDias > 0) return ultimoGapDias;
-  return 0;
+  return Math.max(0, ultimoGapDias);
 }
 
 /** Contagem exibida do foguinho laranja (dias consecutivos com entrada). */
@@ -81,8 +87,7 @@ export function isDiaStreakAtRisk(
   now = new Date()
 ): boolean {
   if (diasConsecutivos <= 0) return false;
-  const today = now.toISOString().slice(0, 10);
-  return dateOnly(ultimoDiaAtivo) !== today;
+  return dateOnly(ultimoDiaAtivo) !== todayLocal(now);
 }
 
 /** Returns true when user has an active streak but hasn't studied this week and it's Fri–Sun */
@@ -120,7 +125,8 @@ export function streakFlameState(
   const entrouHoje = estudouHoje(ultimoDiaAtivo);
   const ausenciaAtual = diasSemEntrar(ultimoDiaAtivo, now);
   const folgaExibida = diasFolgaExibidos(ultimoDiaAtivo, ultimoGapDias, now);
-  const registroFolga = entrouHoje && ausenciaAtual === 0 && folgaExibida > 0;
+  /** Gap persistido visível (não é ausência “ao vivo”). */
+  const registroFolga = ausenciaAtual === 0 && folgaExibida > 0;
 
   if (diasConsecutivos <= 0 && folgaExibida === 0) {
     return {
@@ -129,7 +135,7 @@ export function streakFlameState(
       blueScale: 0.55,
       diasSemEntrar: 0,
       diasFolgaRegistro: 0,
-      message: "Entre no app hoje para acender sua ofensiva!",
+      message: "Jogue hoje para acender sua ofensiva!",
     };
   }
 
@@ -151,7 +157,7 @@ export function streakFlameState(
       diasFolgaRegistro: registroFolga ? folgaExibida : 0,
       message: registroFolga
         ? `${diasConsecutivos} ${diasConsecutivos === 1 ? "dia" : "dias"} de ofensiva! Última folga: ${folgaExibida} ${folgaExibida === 1 ? "dia" : "dias"}.`
-        : `${diasConsecutivos} ${diasConsecutivos === 1 ? "dia" : "dias"} de ofensiva! Continue entrando todo dia.`,
+        : `${diasConsecutivos} ${diasConsecutivos === 1 ? "dia" : "dias"} de ofensiva! Continue jogando todo dia.`,
     };
   }
 
@@ -166,8 +172,8 @@ export function streakFlameState(
       diasFolgaRegistro: 0,
       message:
         ausenciaAtual > 0
-          ? `${ausenciaAtual} ${ausenciaAtual === 1 ? "dia" : "dias"} sem entrar. Entre hoje para manter ${diasConsecutivos} ${diasConsecutivos === 1 ? "dia" : "dias"} de ofensiva!`
-          : `Entre hoje para manter ${diasConsecutivos} ${diasConsecutivos === 1 ? "dia" : "dias"} de ofensiva!`,
+          ? `${ausenciaAtual} ${ausenciaAtual === 1 ? "dia" : "dias"} sem jogar. Jogue hoje para manter ${diasConsecutivos} ${diasConsecutivos === 1 ? "dia" : "dias"} de ofensiva!`
+          : `Jogue hoje para manter ${diasConsecutivos} ${diasConsecutivos === 1 ? "dia" : "dias"} de ofensiva!`,
     };
   }
 
@@ -179,10 +185,10 @@ export function streakFlameState(
     diasFolgaRegistro: registroFolga ? folgaExibida : 0,
     message:
       ausenciaAtual > 0
-        ? `${ausenciaAtual} ${ausenciaAtual === 1 ? "dia" : "dias"} sem entrar no app.`
+        ? `${ausenciaAtual} ${ausenciaAtual === 1 ? "dia" : "dias"} sem jogar.`
         : registroFolga
           ? `Última folga: ${folgaExibida} ${folgaExibida === 1 ? "dia" : "dias"}. Ofensiva em dia!`
-          : "Entre no app para iniciar sua ofensiva!",
+          : "Jogue hoje para iniciar sua ofensiva!",
   };
 }
 

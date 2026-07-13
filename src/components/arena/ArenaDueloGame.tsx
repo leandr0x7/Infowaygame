@@ -376,11 +376,7 @@ export function ArenaDueloGame() {
     const progress = ((index + 1) / total) * 100;
 
     if (qComp) {
-      const previewPontos = calcArenaPontos(
-        qComp.dificuldade,
-        Date.now() - questaoInicioRef.current,
-        true
-      );
+      const previewPontos = calcArenaPontos(qComp.dificuldade, true);
 
       return (
         <ArenaFocusShell active>

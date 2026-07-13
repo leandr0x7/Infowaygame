@@ -58,7 +58,7 @@ export function AprenderStreakCard({
                 <span className="font-semibold text-orange-400">
                   {diasConsecutivos}
                 </span>{" "}
-                {diasConsecutivos === 1 ? "dia" : "dias"} seguidos estudando
+                {diasConsecutivos === 1 ? "dia" : "dias"} seguidos jogando
               </>
             ) : (
               "Complete uma lição hoje para acender o foguinho."
@@ -66,7 +66,7 @@ export function AprenderStreakCard({
           </p>
           {!estudouHoje && diasConsecutivos > 0 && (
             <p className="text-[11px] text-orange-400/90 mt-1 font-medium">
-              Estude hoje em Aprender para não perder a sequência.
+              Jogue hoje para não perder a sequência.
             </p>
           )}
         </div>

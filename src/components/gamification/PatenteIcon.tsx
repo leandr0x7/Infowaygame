@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import {
   Award,
   Crown,
@@ -11,9 +12,10 @@ import {
   Star,
   type LucideIcon,
 } from "lucide-react";
-import type { Patente, PatenteSlug } from "@/lib/gamification/patentes";
+import type { Patente, PatenteFamilia, PatenteSlug } from "@/lib/gamification/patentes";
+import { patenteFamiliaIcon } from "@/lib/gamification/patentes";
 
-const ICON_BY_SLUG: Record<PatenteSlug, LucideIcon> = {
+const ICON_BY_FAMILIA: Record<PatenteFamilia | "desafiante", LucideIcon> = {
   bronze: Medal,
   prata: Award,
   ouro: Star,
@@ -23,6 +25,47 @@ const ICON_BY_SLUG: Record<PatenteSlug, LucideIcon> = {
   elite: Sparkles,
   desafiante: Crown,
 };
+
+/** Arte por nível (prioridade sobre família). */
+const IMAGE_BY_SLUG: Partial<Record<PatenteSlug, string>> = {
+  bronze_i: "/patentes/bronze_i.png",
+  bronze_ii: "/patentes/bronze_ii.png",
+  bronze_iii: "/patentes/bronze_iii.png",
+  prata_i: "/patentes/prata_i.png",
+  prata_ii: "/patentes/prata_ii.png",
+  prata_iii: "/patentes/prata_iii.png",
+  ouro_i: "/patentes/ouro_i.png",
+  ouro_ii: "/patentes/ouro_ii.png",
+  ouro_iii: "/patentes/ouro_iii.png",
+  diamante_i: "/patentes/diamante_i.png",
+  diamante_ii: "/patentes/diamante_ii.png",
+  diamante_iii: "/patentes/diamante_iii.png",
+  platina_i: "/patentes/platina_i.png",
+  platina_ii: "/patentes/platina_ii.png",
+  platina_iii: "/patentes/platina_iii.png",
+  mestre_i: "/patentes/mestre_i.png",
+  mestre_ii: "/patentes/mestre_ii.png",
+  mestre_iii: "/patentes/mestre_iii.png",
+  elite_i: "/patentes/elite_i.png",
+  elite_ii: "/patentes/elite_ii.png",
+  elite_iii: "/patentes/elite_iii.png",
+};
+
+/** Ícones customizados por família em `public/patentes/`. */
+const IMAGE_BY_FAMILIA: Partial<Record<PatenteFamilia | "desafiante", string>> = {
+  desafiante: "/patentes/desafiante.png",
+};
+
+const SIZE_PX = { sm: 16, md: 20, lg: 26 } as const;
+const IMAGE_SIZE_PX = { sm: 22, md: 28, lg: 36 } as const;
+
+function patenteImageSrc(slug: PatenteSlug): string | undefined {
+  return IMAGE_BY_SLUG[slug] ?? IMAGE_BY_FAMILIA[patenteFamiliaIcon(slug)];
+}
+
+export function hasPatenteImage(slug: Patente["slug"]): boolean {
+  return Boolean(patenteImageSrc(slug));
+}
 
 interface PatenteIconProps {
   patente: Patente;
@@ -37,8 +80,29 @@ export function PatenteIcon({
   showEmoji = false,
   className = "",
 }: PatenteIconProps) {
-  const px = size === "sm" ? 16 : size === "md" ? 20 : 26;
-  const Icon = ICON_BY_SLUG[patente.slug];
+  const familia = patenteFamiliaIcon(patente.slug);
+  const imageSrc = patenteImageSrc(patente.slug);
+
+  if (imageSrc) {
+    const px = IMAGE_SIZE_PX[size];
+    return (
+      <span
+        className={`relative inline-flex shrink-0 items-center justify-center ${className}`}
+        style={{ width: px, height: px }}
+      >
+        <Image
+          src={imageSrc}
+          alt={patente.nome}
+          width={px}
+          height={px}
+          className="object-contain"
+          unoptimized
+        />
+      </span>
+    );
+  }
+
+  const px = SIZE_PX[size];
 
   if (showEmoji) {
     return (
@@ -53,6 +117,7 @@ export function PatenteIcon({
     );
   }
 
+  const Icon = ICON_BY_FAMILIA[familia];
   return (
     <Icon
       size={px}

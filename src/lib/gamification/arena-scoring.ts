@@ -1,38 +1,37 @@
 import type { Dificuldade } from "@/types/database";
 
+/** Tempo máximo por questão (cronômetro na UI). */
 export const ARENA_TEMPO_MAX: Record<Dificuldade, number> = {
   basico: 20,
   intermediario: 25,
   avancado: 30,
 };
 
-export const ARENA_BASE: Record<Dificuldade, number> = {
-  basico: 80,
-  intermediario: 100,
-  avancado: 120,
-};
-
-export const ARENA_MULT: Record<Dificuldade, number> = {
+/** Pontos por acerto conforme dificuldade cadastrada. */
+export const ARENA_ACERTO: Record<Dificuldade, number> = {
   basico: 2,
   intermediario: 3,
-  avancado: 4,
+  avancado: 5,
 };
 
-/** Espelha arena_calc_pontos no Postgres (preview local) */
+/** Penalidade por erro ou timeout (fácil mais severo; difícil mais leve). */
+export const ARENA_ERRO: Record<Dificuldade, number> = {
+  basico: -3,
+  intermediario: -2,
+  avancado: -1,
+};
+
+/** Bônus único ao gabaritar 8/8 na Competição. */
+export const ARENA_BONUS_GABARITO = 3;
+
+/** Espelha arena_calc_pontos no Postgres (preview local). */
 export function calcArenaPontos(
   dificuldade: Dificuldade,
-  tempoMs: number,
   correta: boolean
 ): number {
-  if (!correta) return 0;
-  const maxSeg = ARENA_TEMPO_MAX[dificuldade] ?? 20;
-  const segRestantes = Math.max(
-    0,
-    maxSeg - Math.ceil(tempoMs / 1000)
-  );
-  const base = ARENA_BASE[dificuldade] ?? 80;
-  const mult = ARENA_MULT[dificuldade] ?? 2;
-  return base + Math.floor(segRestantes * mult);
+  return correta
+    ? (ARENA_ACERTO[dificuldade] ?? 2)
+    : (ARENA_ERRO[dificuldade] ?? -3);
 }
 
 export const LIGA_CORES: Record<string, string> = {
