@@ -76,7 +76,7 @@ export function PublicProfileActions({
 
   async function handleAddFriend() {
     if (!codigoAluno) {
-      setMsg("Este aluno ainda não tem código INFO.");
+      setMsg("Este aluno ainda não tem ID.");
       return;
     }
     setActionLoading(true);

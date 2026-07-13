@@ -33,7 +33,7 @@ export function buildTimeoutRpcParams(
   questao: QuestaoCompetitiva,
   tempoMs: number
 ) {
-  const maxMs = (questao.tempo_max_seg ?? 20) * 1000;
+  const maxMs = (questao.tempo_max_seg ?? 25) * 1000;
   return {
     p_alternativa_id:
       questao.alternativas[0]?.id ?? "00000000-0000-0000-0000-000000000000",

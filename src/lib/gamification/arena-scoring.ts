@@ -1,11 +1,27 @@
-import type { Dificuldade } from "@/types/database";
+import type { Dificuldade, QuestaoTipo } from "@/types/database";
 
-/** Tempo máximo por questão (cronômetro na UI). */
+/**
+ * Tempo máximo por dificuldade (cronômetro Arena).
+ * Espelha `arena_tempo_max_seg` no Postgres — base 25s; difícil 30s.
+ * Ordenação de blocos usa 32s via `arenaTempoMaxSeg`.
+ */
 export const ARENA_TEMPO_MAX: Record<Dificuldade, number> = {
-  basico: 20,
+  basico: 25,
   intermediario: 25,
   avancado: 30,
 };
+
+/** Tempo extra para ordenação de blocos (mais interação). */
+export const ARENA_TEMPO_ORDENACAO_BLOCOS = 32;
+
+/** Espelha `arena_tempo_max_seg(dificuldade, tipo)` no Postgres. */
+export function arenaTempoMaxSeg(
+  dificuldade: Dificuldade,
+  tipo?: QuestaoTipo | string | null
+): number {
+  if (tipo === "ordenacao_blocos") return ARENA_TEMPO_ORDENACAO_BLOCOS;
+  return ARENA_TEMPO_MAX[dificuldade] ?? 25;
+}
 
 /** Pontos por acerto conforme dificuldade cadastrada. */
 export const ARENA_ACERTO: Record<Dificuldade, number> = {

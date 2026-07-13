@@ -53,8 +53,10 @@ import {
   GiRoundStar,
   GiScrollUnfurled,
   GiSettingsKnobs,
+  GiShrug,
   GiSpeaker,
   GiSpeedometer,
+  GiStarStruck,
   GiStopwatch,
   GiSwordClash,
   GiSwordsPower,
@@ -130,6 +132,10 @@ export const Check = wrap(GiCheckMark, "Check");
 export const CheckCircle2 = wrap(GiCheckMark, "CheckCircle2");
 export const XCircle = wrap(GiCrossMark, "XCircle");
 export const CrossMark = wrap(GiCrossMark, "CrossMark");
+/** Celebração genérica (estrelas). Preferir `Check` no feedback de acerto. */
+export const StarStruck = wrap(GiStarStruck, "StarStruck");
+/** Feedback de erro suave — “quase lá”, sem tom punitivo. */
+export const Shrug = wrap(GiShrug, "Shrug");
 export const Lock = wrap(GiPadlock, "Lock");
 export const LockedChest = wrap(GiLockedChest, "LockedChest");
 export const Swords = wrap(GiSwordClash, "Swords");

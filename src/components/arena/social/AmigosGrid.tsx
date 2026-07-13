@@ -102,7 +102,7 @@ export function AmigosGrid({
     return (
       <Card className="py-8 text-center">
         <p className="text-sm text-muted">
-          Nenhum amigo ainda. Adicione colegas pelo código INFO-0001!
+          Nenhum amigo ainda. Adicione colegas pelo ID (ex.: INFO-0001)!
         </p>
       </Card>
     );

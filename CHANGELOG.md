@@ -4,6 +4,52 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-07-13] — Perfil: conquistas colapsadas (Ver mais)
+
+- **O que foi alterado:** `BadgesList` em `ProfileSections.tsx` — lista colapsada com até 6 medalhas (1ª desbloqueada + 5 mais recentes, sem duplicar); botão «Ver conquistas» / «Ver menos» com chevron; controle oculto se ≤ 6.
+- **Por que foi alterado:** Perfis com muitas conquistas ficavam longos demais; o preview destaca a primeira conquista e as recentes sem esconder o restante.
+- **Impacto no Sistema:** Só UI no perfil próprio e público (componente compartilhado). Usa `desbloqueado_em` já retornado por `fetchBadgesForProfile`. Sem migration.
+
+## [2026-07-13] — Tempos da Competição + ícone de acerto
+
+- **O que foi alterado:**
+  - Migration `20260724_arena_tempo_competicao_ajustes.sql`: `arena_tempo_max_seg(dificuldade, tipo)` — fácil/médio **25s**, difícil (`avancado`) **30s**, `ordenacao_blocos` **32s**; `iniciar_arena_competitiva` e `criar_duelo` passam o `tipo`.
+  - `arena-scoring.ts`: espelho TS (`ARENA_TEMPO_MAX` + `arenaTempoMaxSeg`); `arena-answer.ts` fallback 20→25.
+  - `FeedbackCard.tsx` / `PracticeSuccessOverlay.tsx`: ícone de acerto `StarStruck` → `Check` (`GiCheckMark`); `Shrug` de erro mantido.
+- **Por que foi alterado:** Mais tempo nas questões cronometradas da Competição (e Duelo, mesma função); feedback de acerto com check claro em vez de estrelas.
+- **Impacto no Sistema:** Rodadas já em andamento guardam `tempo_max_seg` antigo; novas partidas usam os valores novos. Treino sem cronômetro inalterado. Rodar a migration no Supabase se ainda não aplicada.
+
+## [2026-07-13] — Feedback de acerto/erro com ícones de jogo
+
+- **O que foi alterado:**
+  - `FeedbackCard.tsx`: trocou emojis `🎯` / `😅` por ícones Game Icons (`StarStruck` no acerto, `Shrug` no erro), badge animado, `role="status"` / `aria-label`.
+  - `PracticeSuccessOverlay.tsx`: check genérico → `StarStruck` (celebração na prática Windows).
+  - `game.tsx`: novos exports `StarStruck`, `Shrug`.
+- **Por que foi alterado:** Feedback visual mais polido e alinhado ao sistema de ícones de jogo; erro com tom encorajador (shrug) em vez de emoji genérico.
+- **Impacto no Sistema:** Só UI. Afeta lições (`/quiz`), Treino, Competição e Duelo via `FeedbackCard` compartilhado. Animações (`SparkleBurst`, spring) preservadas.
+
+---
+
+## [2026-07-13] — Bottom nav mobile sem tremor (oscilação)
+
+- **O que foi alterado:** `globals.css` (nav com `position: fixed` explícito em `bottom: 0`, sem transform/transition; `html`/`body` com `min-height: 100svh` + `overscroll-behavior-y: none`); `BottomNav.tsx` (removido portal/`useLayoutEffect` que remountava no `body`); `AppShell.tsx` (`min-h-svh`, nav como irmão fora da coluna flex); `layout.tsx` (`min-h-svh`, `interactiveWidget: overlays-content`).
+- **Por que foi alterado:** No mobile o menu inferior oscilava sobe/desce — `min-h-dvh` reagia à barra de URL e competia com o fixed; o portal pós-mount e o teclado redimensionando o viewport agravavam o jitter.
+- **Impacto no Sistema:** Apenas frontend. Padding de `.app-main-with-nav` e modo foco Arena (`bottom-nav--hidden`) inalterados. Teclado virtual passa a sobrepor o conteúdo em vez de redimensionar o layout.
+
+---
+
+## [2026-07-13] — Perfil: ID (ex-código de amigo) em todos os perfis
+
+- **O que foi alterado:**
+  - Removido o link «Ver meu perfil público →» em `perfil/page.tsx`.
+  - Card «Código de amigo» passou a se chamar **ID** (`CodigoAlunoCard`); aparece no perfil próprio e no perfil público de qualquer aluno.
+  - Adicionar amigo pede **ID do amigo** (`AmigoBuscaInput`, textos em `AmigosGrid`, FAQ suporte, `PublicProfileActions`).
+  - Campo no banco continua `codigo_aluno` / RPC `p_codigo` (só mudança de UX).
+- **Por que foi alterado:** Pedido de produto — ID visível em qualquer perfil e fluxo de amizade por ID.
+- **Impacto no Sistema:** Só frontend/copy; sem migration.
+
+---
+
 ## [2026-07-13] — Ícones de jogo (react-icons/gi) na plataforma
 
 - **O que foi alterado:**

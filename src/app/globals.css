@@ -24,23 +24,44 @@
   --font-mono: var(--font-geist-mono);
 }
 
+html {
+  height: 100%;
+  /* svh stays stable when the mobile URL bar shows/hides — avoids dvh feedback loops */
+  min-height: 100svh;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
+  min-height: 100%;
+  min-height: 100svh;
+  overscroll-behavior-y: none;
 }
 
 .safe-bottom {
   padding-bottom: env(safe-area-inset-bottom, 0);
 }
 
-/* Fixed bottom nav — portaled to body; no transform/transition on mount or hide. */
+/*
+ * Hard-pinned bottom nav. Explicit fixed coords (not animated bottom/top/height).
+ * Do not use translateY for hide — that caused mount/refresh jitter.
+ * Do not tie position to visualViewport / dvh — that causes oscillation with URL bar.
+ */
 .bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  width: 100%;
   min-height: var(--bottom-nav-height);
   padding-bottom: env(safe-area-inset-bottom, 0px);
-  contain: layout style;
+  contain: layout style paint;
   transition: none !important;
   animation: none !important;
+  transform: none !important;
+  touch-action: manipulation;
 }
 
 .bottom-nav--hidden {

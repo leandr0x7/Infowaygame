@@ -1,4 +1,4 @@
-/** Formato do código de amigo: INFO- + dígitos sequenciais (ex.: INFO-0001) */
+/** Formato do ID de aluno: INFO- + dígitos sequenciais (ex.: INFO-0001) */
 export const CODIGO_AMIGO_REGEX = /^INFO-\d{4,}$/;
 
 export function formatCodigoAmigoInput(raw: string): string {
@@ -39,5 +39,5 @@ export function sugestaoCodigoAmigo(raw: string): string {
 export function erroFormatoCodigoAmigo(raw: string): string | null {
   const formatted = normalizeCodigoAmigo(raw);
   if (isValidCodigoAmigo(formatted)) return null;
-  return `Use o formato INFO-0001 (só números após INFO-)`;
+  return `Use o formato INFO-0001 (ID com números após INFO-)`;
 }

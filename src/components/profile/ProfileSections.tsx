@@ -1,8 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { isRemoteAvatarUrl } from "@/lib/avatars";
 import { motion } from "framer-motion";
+import { ChevronDown, ChevronUp } from "lucide-react";
 import {
   Flame,
   Zap,
@@ -28,6 +30,8 @@ import { diasStreakAtivos } from "@/lib/gamification/streak";
 import { profileDisplayName } from "@/lib/profile/display-name";
 import { OnlineStatusDot } from "@/components/social/OnlineStatusDot";
 import { onlineStatusLabel } from "@/lib/presence/online";
+
+const COLLAPSED_BADGE_LIMIT = 6;
 
 const BADGE_ICONS: Record<string, AppIcon> = {
   star: Star,
@@ -184,17 +188,19 @@ export function ProfileHeader({
 
 interface CodigoAlunoCardProps {
   codigo: string;
+  /** Se false, só exibe o ID (perfil de outra pessoa). */
+  isOwn?: boolean;
 }
 
-export function CodigoAlunoCard({ codigo }: CodigoAlunoCardProps) {
+export function CodigoAlunoCard({ codigo, isOwn = true }: CodigoAlunoCardProps) {
   async function compartilhar() {
-    const texto = `Me adicione no Infoway Pro! Meu código: ${codigo}`;
+    const texto = `Me adicione no Infoway Pro! Meu ID: ${codigo}`;
     const url = typeof window !== "undefined" ? window.location.origin : "";
 
     if (typeof navigator !== "undefined" && navigator.share) {
       try {
         await navigator.share({
-          title: "Infoway Pro — Código de amigo",
+          title: "Infoway Pro — ID",
           text: texto,
           url,
         });
@@ -209,6 +215,12 @@ export function CodigoAlunoCard({ codigo }: CodigoAlunoCardProps) {
     }
   }
 
+  async function copiar() {
+    if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(codigo);
+    }
+  }
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 8 }}
@@ -216,20 +228,32 @@ export function CodigoAlunoCard({ codigo }: CodigoAlunoCardProps) {
       transition={feedbackSpring}
       className="mb-6"
     >
-      <h2 className="text-lg font-bold mb-3">Código de amigo</h2>
+      <h2 className="text-lg font-bold mb-3">ID</h2>
       <Card className="flex flex-col items-center gap-3 py-5 bg-gradient-to-br from-accent/10 to-surface-elevated border-accent/30">
         <p className="text-2xl font-black tracking-widest text-accent">{codigo}</p>
         <p className="text-xs text-muted text-center px-4">
-          Compartilhe para seus colegas te adicionarem na Arena
+          {isOwn
+            ? "Compartilhe seu ID para colegas te adicionarem como amigo"
+            : "Use este ID para adicionar esta pessoa como amigo"}
         </p>
-        <button
-          type="button"
-          onClick={compartilhar}
-          className="flex items-center gap-2 rounded-full bg-accent px-5 py-2 text-sm font-semibold text-white"
-        >
-          <Share2 size={16} />
-          Compartilhar código
-        </button>
+        {isOwn ? (
+          <button
+            type="button"
+            onClick={compartilhar}
+            className="flex items-center gap-2 rounded-full bg-accent px-5 py-2 text-sm font-semibold text-white"
+          >
+            <Share2 size={16} />
+            Compartilhar ID
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={copiar}
+            className="flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-5 py-2 text-sm font-semibold text-accent"
+          >
+            Copiar ID
+          </button>
+        )}
       </Card>
     </motion.div>
   );
@@ -424,6 +448,38 @@ export type BadgeDisplay = Badge & {
   desbloqueado_em?: string | null;
 };
 
+function badgeUnlockTime(b: BadgeDisplay): number {
+  if (!b.desbloqueado_em) return 0;
+  const t = new Date(b.desbloqueado_em).getTime();
+  return Number.isFinite(t) ? t : 0;
+}
+
+/**
+ * Collapsed preview: 1ª conquista (mais antiga) + até 5 mais recentes,
+ * sem duplicar; completa com as seguintes mais recentes até 6.
+ */
+function selectCollapsedBadges(unlocked: BadgeDisplay[]): BadgeDisplay[] {
+  if (unlocked.length <= COLLAPSED_BADGE_LIMIT) return unlocked;
+
+  const byOldest = [...unlocked].sort(
+    (a, b) => badgeUnlockTime(a) - badgeUnlockTime(b)
+  );
+  const first = byOldest[0];
+  const byNewest = [...byOldest].reverse();
+
+  const selected: BadgeDisplay[] = [first];
+  const seen = new Set([first.id]);
+
+  for (const badge of byNewest) {
+    if (selected.length >= COLLAPSED_BADGE_LIMIT) break;
+    if (seen.has(badge.id)) continue;
+    selected.push(badge);
+    seen.add(badge.id);
+  }
+
+  return selected;
+}
+
 interface BadgesListProps {
   badges: BadgeDisplay[];
   /** Total no catálogo (inclui bloqueadas não carregadas). */
@@ -431,8 +487,14 @@ interface BadgesListProps {
 }
 
 export function BadgesList({ badges, totalCount }: BadgesListProps) {
+  const [expanded, setExpanded] = useState(false);
   const desbloqueadas = badges.filter((b) => b.desbloqueado);
   const total = totalCount ?? badges.length;
+  const canCollapse = desbloqueadas.length > COLLAPSED_BADGE_LIMIT;
+  const visible =
+    expanded || !canCollapse
+      ? desbloqueadas
+      : selectCollapsedBadges(desbloqueadas);
 
   return (
     <motion.div
@@ -462,23 +524,45 @@ export function BadgesList({ badges, totalCount }: BadgesListProps) {
           </p>
         </Card>
       ) : (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {desbloqueadas.map((b) => (
-            <motion.div key={b.id} variants={fadeInUp}>
-              <Card className="flex flex-col items-center gap-2 py-4 text-center border-accent/40 bg-accent/5">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full border border-accent/50 bg-accent/15 text-accent">
-                  <BadgeIcon icone={b.icone} />
-                </div>
-                <p className="text-sm font-semibold leading-snug px-1">{b.nome}</p>
-                {b.desbloqueado_em && (
-                  <p className="text-[10px] text-muted">
-                    {new Date(b.desbloqueado_em).toLocaleDateString("pt-BR")}
-                  </p>
-                )}
-              </Card>
-            </motion.div>
-          ))}
-        </div>
+        <>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {visible.map((b) => (
+              <motion.div key={b.id} variants={fadeInUp} layout>
+                <Card className="flex flex-col items-center gap-2 py-4 text-center border-accent/40 bg-accent/5">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full border border-accent/50 bg-accent/15 text-accent">
+                    <BadgeIcon icone={b.icone} />
+                  </div>
+                  <p className="text-sm font-semibold leading-snug px-1">{b.nome}</p>
+                  {b.desbloqueado_em && (
+                    <p className="text-[10px] text-muted">
+                      {new Date(b.desbloqueado_em).toLocaleDateString("pt-BR")}
+                    </p>
+                  )}
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+          {canCollapse && (
+            <button
+              type="button"
+              onClick={() => setExpanded((e) => !e)}
+              className="mt-4 mx-auto flex items-center gap-1.5 text-sm font-medium text-accent"
+              aria-expanded={expanded}
+            >
+              {expanded ? (
+                <>
+                  Ver menos
+                  <ChevronUp size={16} />
+                </>
+              ) : (
+                <>
+                  Ver conquistas
+                  <ChevronDown size={16} />
+                </>
+              )}
+            </button>
+          )}
+        </>
       )}
     </motion.div>
   );

@@ -11,6 +11,7 @@ import {
   CertList,
   BadgesList,
   ProfileTurmaInfo,
+  CodigoAlunoCard,
   type BadgeDisplay,
 } from "@/components/profile/ProfileSections";
 import { PublicProfileActions } from "@/components/profile/PublicProfileActions";
@@ -213,6 +214,9 @@ export default function PerfilPublicoPage() {
         pontosArena={pontosArena}
         isTop3Global={(posicaoArena ?? 99) <= 3}
       />
+      {profile.codigo_aluno && (
+        <CodigoAlunoCard codigo={profile.codigo_aluno} isOwn={false} />
+      )}
       <PublicProfileActions
         profileId={profile.id}
         username={profile.username}

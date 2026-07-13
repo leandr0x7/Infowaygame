@@ -118,34 +118,36 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
   const hideChrome = arenaFocusActive;
 
   return (
-    <div className="flex min-h-dvh flex-col bg-background">
-      <GlobalSocialOverlays />
-      <StreakAlertToast
-        visible={streakAtRisk && !hideChrome}
-        streak={streak}
-        onDismiss={() => setToastDismissed(true)}
-      />
-      {showStats && (
-        <header className={`top-stats-bar-slot ${hideChrome ? "hidden" : ""}`}>
-          <TopStatsBar
-            xp={xp}
-            streak={streak}
-            ultimoDiaAtivo={ultimoDiaAtivo}
-            ultimoGapDias={ultimoGapDias}
-            pontosArena={pontosArena}
-            posicaoArena={posicaoArena}
-          />
-        </header>
-      )}
-      <main
-        className={`mx-auto w-full max-w-lg flex-1 px-4 ${
-          hideChrome ? "pb-4" : "app-main-with-nav"
-        }`}
-      >
-        {children}
-      </main>
+    <>
+      <div className="flex min-h-svh flex-col bg-background">
+        <GlobalSocialOverlays />
+        <StreakAlertToast
+          visible={streakAtRisk && !hideChrome}
+          streak={streak}
+          onDismiss={() => setToastDismissed(true)}
+        />
+        {showStats && (
+          <header className={`top-stats-bar-slot ${hideChrome ? "hidden" : ""}`}>
+            <TopStatsBar
+              xp={xp}
+              streak={streak}
+              ultimoDiaAtivo={ultimoDiaAtivo}
+              ultimoGapDias={ultimoGapDias}
+              pontosArena={pontosArena}
+              posicaoArena={posicaoArena}
+            />
+          </header>
+        )}
+        <main
+          className={`mx-auto w-full max-w-lg flex-1 px-4 ${
+            hideChrome ? "pb-4" : "app-main-with-nav"
+          }`}
+        >
+          {children}
+        </main>
+      </div>
       <BottomNav hidden={hideChrome} />
-    </div>
+    </>
   );
 }
 

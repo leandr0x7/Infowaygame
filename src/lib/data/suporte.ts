@@ -56,7 +56,7 @@ export const FAQ_ITENS: FaqItem[] = [
   {
     pergunta: "Como adicionar um amigo?",
     resposta:
-      "No seu perfil, copie o código INFO-0001 (números sequenciais) e compartilhe. Na Arena, aba Duelo, use «Adicionar amigo» com o código do colega. Ele receberá uma notificação para aceitar.",
+      "No seu perfil, copie o ID (formato INFO-0001) e compartilhe. Na Arena, aba Duelo, use «Adicionar amigo» e digite o ID do colega. Ele receberá uma notificação para aceitar.",
   },
   {
     pergunta: "Global ou Minha turma no ranking?",

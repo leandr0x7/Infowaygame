@@ -60,18 +60,19 @@ export function AmigoBuscaInput({ onSolicitar, loading }: AmigoBuscaInputProps) 
 
   return (
     <form onSubmit={handleSubmit} className="space-y-2">
-      <label className="text-sm font-medium">Adicionar amigo pelo código</label>
+      <label className="text-sm font-medium">Adicionar amigo pelo ID</label>
       <div className="flex gap-2">
         <input
           type="text"
           value={codigo}
           onChange={(e) => handleChange(e.target.value)}
-          placeholder="INFO-0001"
+          placeholder="ID do amigo (ex.: INFO-0001)"
           className="flex-1 rounded-xl border border-surface-border bg-surface-elevated px-4 py-2.5 text-sm font-mono tracking-wider uppercase focus:border-accent focus:outline-none"
-          maxLength={9}
+          maxLength={13}
           inputMode="text"
           autoComplete="off"
           spellCheck={false}
+          aria-label="ID do amigo"
         />
         <motion.div whileTap={{ scale: 0.92 }} transition={springBounce}>
           <Button

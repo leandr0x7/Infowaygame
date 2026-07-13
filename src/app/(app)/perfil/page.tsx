@@ -338,7 +338,9 @@ export default function PerfilPage() {
         pontosArena={pontosArena}
         isTop3Global={(posicaoArena ?? 99) <= 3}
       />
-      {profile.codigo_aluno && <CodigoAlunoCard codigo={profile.codigo_aluno} />}
+      {profile.codigo_aluno && (
+        <CodigoAlunoCard codigo={profile.codigo_aluno} isOwn />
+      )}
 
       <ProfileFriendsSection profileId={profile.id} isOwn />
       <ProfileTurmaInfo
@@ -352,12 +354,6 @@ export default function PerfilPage() {
         pontosArena={pontosArena}
         isTop3Global={(posicaoArena ?? 99) <= 3}
       />
-      <Link
-        href={`/perfil/${encodeURIComponent(profile.username)}`}
-        className="mb-4 inline-flex text-sm text-accent font-medium hover:underline"
-      >
-        Ver meu perfil público →
-      </Link>
       <CertList trilhas={trilhas} />
       <BadgesList badges={badges} totalCount={badgesTotal} />
     </div>
