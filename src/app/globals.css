@@ -44,6 +44,22 @@ body {
 }
 
 /*
+ * Shell "app-like": o documento nunca rola — só o <main> interno rola.
+ * Sem rolagem do documento a barra de endereço do navegador nunca
+ * recolhe/expande, então o bottom nav fixo não se move (zero tremedeira).
+ */
+.app-shell-viewport {
+  height: 100svh;
+  overflow: hidden;
+}
+
+.app-main-scroll {
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/*
  * Hard-pinned bottom nav. Explicit fixed coords (not animated bottom/top/height).
  * Do not use translateY for hide — that caused mount/refresh jitter.
  * Do not tie position to visualViewport / dvh — that causes oscillation with URL bar.

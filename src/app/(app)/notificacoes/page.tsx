@@ -15,7 +15,7 @@ import { useNotifications } from "@/hooks/useNotifications";
 
 import { useAmigos } from "@/hooks/useAmigos";
 
-import { BackLink } from "@/components/ui/BackLink";
+import { ArrowLeft } from "@/lib/icons/game";
 
 import { Card } from "@/components/ui/Card";
 
@@ -373,6 +373,22 @@ export default function NotificacoesPage() {
 
 
 
+  function handleVoltar() {
+
+    if (typeof window !== "undefined" && window.history.length > 1) {
+
+      router.back();
+
+    } else {
+
+      router.push("/aprender");
+
+    }
+
+  }
+
+
+
   function handleIrArena(n: Notificacao) {
 
     if (typeof n.data?.convite_id === "string") {
@@ -393,7 +409,21 @@ export default function NotificacoesPage() {
 
     <div className="space-y-4">
 
-      <BackLink href="/aprender" label="Voltar" />
+      <button
+
+        type="button"
+
+        onClick={handleVoltar}
+
+        className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent transition-colors"
+
+      >
+
+        <ArrowLeft size={16} />
+
+        Voltar
+
+      </button>
 
       <div className="flex items-center justify-between">
 

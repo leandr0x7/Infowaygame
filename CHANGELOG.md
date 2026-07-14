@@ -4,6 +4,30 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-07-14] — Voltar das notificações + envio de atividade completo
+
+- **O que foi alterado:** `notificacoes/page.tsx` — «Voltar» usa `router.back()` (fallback `/aprender` sem histórico). `useAtividades.ts` / `atividades/[id]/page.tsx` — `podeEnviar` exige **todas** as questões respondidas; removidos o texto de regra («pelo menos X de Y») e o contador do botão; `MIN_QUESTOES_PARA_ENVIO` eliminado.
+- **Por que foi alterado:** Voltar levava sempre para /aprender em vez da página anterior; atividades podiam ser enviadas incompletas e a regra não deve ser anunciada na tela.
+- **Impacto no Sistema:** Só frontend; botão de envio fica desabilitado até preencher tudo (mínimo de 3 caracteres por resposta). Sem migration.
+
+---
+
+## [2026-07-14] — Menu inferior 100% fixo (scroll interno, sem barra de endereço)
+
+- **O que foi alterado:** `AppShell.tsx` — shell com altura travada em `100svh` e `overflow: hidden`; a rolagem passou para o `<main>` interno (`.app-main-scroll`). Novas classes `.app-shell-viewport` / `.app-main-scroll` em `globals.css`.
+- **Por que foi alterado:** Na Arena (página longa), rolar o documento recolhia/expandia a barra de endereço do navegador mobile, movendo o nav fixo (tremedeira/efeito de "surgir de baixo"). Com o documento sem rolagem, a barra de endereço nunca se move e o menu fica imóvel em todas as páginas.
+- **Impacto no Sistema:** Só layout. Barra superior de stats também fica sempre visível; rolagem por hash (`/pratica#ranking`) segue funcionando no container interno. Sem migration.
+
+---
+
+## [2026-07-14] — Fix: erro ao iniciar rodada competitiva (arena_tempo_max_seg)
+
+- **O que foi alterado:** Migration `20260731_fix_arena_tempo_max_seg_cast.sql` (aplicada no Supabase) — `iniciar_arena_competitiva` e `criar_duelo` agora chamam `arena_tempo_max_seg(q.dificuldade::text, q.tipo::text)` com cast explícito.
+- **Por que foi alterado:** `q.tipo` é do enum `questao_tipo` e o Postgres não faz cast implícito de enum para `text` na resolução de função — a rodada competitiva quebrava com «function arena_tempo_max_seg(text, questao_tipo) does not exist».
+- **Impacto no Sistema:** Competição e Duelo voltam a iniciar; tempos confirmados em produção (fácil/médio 25s, difícil 30s, ordenação 32s). Sem mudança de schema.
+
+---
+
 ## [2026-07-13] — Perfil: conquistas colapsadas (Ver mais)
 
 - **O que foi alterado:** `BadgesList` em `ProfileSections.tsx` — lista colapsada com até 6 medalhas (1ª desbloqueada + 5 mais recentes, sem duplicar); botão «Ver conquistas» / «Ver menos» com chevron; controle oculto se ≤ 6.

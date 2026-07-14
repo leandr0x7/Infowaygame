@@ -4,7 +4,7 @@ import { use } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, CheckCircle2 } from "@/lib/icons/game";
-import { MIN_QUESTOES_PARA_ENVIO, useAtividadeDetail } from "@/hooks/useAtividades";
+import { useAtividadeDetail } from "@/hooks/useAtividades";
 import { AtividadeResultScreen } from "@/components/atividades/AtividadeResultScreen";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -29,7 +29,6 @@ export default function AtividadeDetailPage({ params }: PageProps) {
     error,
     submit,
     podeEnviar,
-    questoesPreenchidasCount,
   } = useAtividadeDetail(id);
 
   const moduloLabel = atividade
@@ -115,12 +114,9 @@ export default function AtividadeDetailPage({ params }: PageProps) {
         <p className="text-xs text-muted font-medium">{moduloLabel}</p>
         <h1 className="text-xl font-bold mt-1">{atividade.titulo}</h1>
         <p className="text-sm text-muted mt-1">
-          {(() => {
-            const total = atividade.questoes?.length ?? 0;
-            const minimo = Math.min(MIN_QUESTOES_PARA_ENVIO, total);
-            if (total <= 1) return "Responda a questão abaixo.";
-            return `Responda pelo menos ${minimo} de ${total} questões para enviar.`;
-          })()}
+          {(atividade.questoes?.length ?? 0) <= 1
+            ? "Responda a questão abaixo."
+            : "Responda as questões abaixo."}
         </p>
       </div>
 
@@ -162,7 +158,7 @@ export default function AtividadeDetailPage({ params }: PageProps) {
           ? "Enviando..."
           : concluida
             ? "Atualizar respostas"
-            : `Enviar atividade (${questoesPreenchidasCount()}/${Math.min(MIN_QUESTOES_PARA_ENVIO, atividade.questoes?.length ?? MIN_QUESTOES_PARA_ENVIO)} mín.)`}
+            : "Enviar atividade"}
       </Button>
     </div>
   );

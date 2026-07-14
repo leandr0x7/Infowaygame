@@ -119,7 +119,7 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
 
   return (
     <>
-      <div className="flex min-h-svh flex-col bg-background">
+      <div className="app-shell-viewport flex flex-col bg-background">
         <GlobalSocialOverlays />
         <StreakAlertToast
           visible={streakAtRisk && !hideChrome}
@@ -138,12 +138,14 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
             />
           </header>
         )}
-        <main
-          className={`mx-auto w-full max-w-lg flex-1 px-4 ${
-            hideChrome ? "pb-4" : "app-main-with-nav"
-          }`}
-        >
-          {children}
+        <main className="app-main-scroll flex-1">
+          <div
+            className={`mx-auto w-full max-w-lg px-4 ${
+              hideChrome ? "pb-4" : "app-main-with-nav"
+            }`}
+          >
+            {children}
+          </div>
         </main>
       </div>
       <BottomNav hidden={hideChrome} />
