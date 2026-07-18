@@ -5,15 +5,15 @@
 
 -- ── Turmas demo ─────────────────────────────────────────────────────────────
 INSERT INTO turmas (id, nome, ano_letivo, curso, turno, dia_semana, professor_nome) VALUES
-  ('b1000000-0000-4000-8000-000000000001', 'Informática · Seg · 19:30 · Prof. Rayane',  '2026', 'Informática', 'noite', 'Seg', 'Rayane'),
-  ('b1000000-0000-4000-8000-000000000002', 'Informática · Sáb · 08:00 · Prof. Rayane',  '2026', 'Informática', 'manha', 'Sab', 'Rayane'),
+  ('b1000000-0000-4000-8000-000000000001', 'Informática · Seg · 19:30 · Prof. Rayanne',  '2026', 'Informática', 'noite', 'Seg', 'Rayanne'),
+  ('b1000000-0000-4000-8000-000000000002', 'Informática · Sáb · 08:00 · Prof. Rayanne',  '2026', 'Informática', 'manha', 'Sab', 'Rayanne'),
   ('b1000000-0000-4000-8000-000000000003', 'Informática · Ter · 19:30 · Prof. Hebert',  '2026', 'Informática', 'noite', 'Ter', 'Hebert'),
   ('b1000000-0000-4000-8000-000000000004', 'Informática · Qua · 19:30 · Prof. Hebert',  '2026', 'Informática', 'noite', 'Qua', 'Hebert'),
   ('b1000000-0000-4000-8000-000000000005', 'Informática · Qui · 19:30 · Prof. Lucas',   '2026', 'Informática', 'noite', 'Qui', 'Lucas'),
   ('b1000000-0000-4000-8000-000000000006', 'Informática · Sex · 19:30 · Prof. Lucas',   '2026', 'Informática', 'noite', 'Sex', 'Lucas'),
   ('b1000000-0000-4000-8000-000000000007', 'Informática · Seg · 19:30 · Prof. Leandro', '2026', 'Informática', 'noite', 'Seg', 'Leandro'),
   ('b1000000-0000-4000-8000-000000000008', 'Informática · Ter · 19:30 · Prof. Leandro', '2026', 'Informática', 'noite', 'Ter', 'Leandro'),
-  ('b1000000-0000-4000-8000-000000000009', 'Informática · Qua · 19:30 · Prof. Luiz',    '2026', 'Informática', 'noite', 'Qua', 'Luiz'),
+  ('b1000000-0000-4000-8000-000000000009', 'Informática · Qua · 19:30 · Prof. Luis',    '2026', 'Informática', 'noite', 'Qua', 'Luis'),
   ('b1000000-0000-4000-8000-00000000000a', 'Informática · Qui · 19:30 · Prof. Lailson', '2026', 'Informática', 'noite', 'Qui', 'Lailson'),
   ('b1000000-0000-4000-8000-00000000000b', 'Informática · Sex · 19:30 · Prof. Milton',  '2026', 'Informática', 'noite', 'Sex', 'Milton'),
   ('b1000000-0000-4000-8000-00000000000c', 'Informática · Sáb · 08:00 · Prof. Milton', '2026', 'Informática', 'manha', 'Sab', 'Milton')

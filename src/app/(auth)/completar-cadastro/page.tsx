@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { Card } from "@/components/ui/Card";
@@ -8,8 +8,8 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import {
   DIAS_CADASTRO,
-  TURNOS_CADASTRO,
   PROFESSORES_CADASTRO,
+  horariosParaDia,
   labelHorarioCadastro,
 } from "@/lib/data/signup-turma";
 import { inviteCodeHint, logSignupClientFailure } from "@/lib/auth/signup-log";
@@ -23,6 +23,11 @@ export default function CompletarCadastroPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [checking, setChecking] = useState(true);
+
+  const horarios = useMemo(
+    () => (dia ? horariosParaDia(dia) : []),
+    [dia]
+  );
 
   useEffect(() => {
     const supabase = createClient();
@@ -138,7 +143,10 @@ export default function CompletarCadastroPage() {
           <label className="text-sm font-medium">Dia</label>
           <select
             value={dia}
-            onChange={(e) => setDia(e.target.value)}
+            onChange={(e) => {
+              setDia(e.target.value);
+              setHorario("");
+            }}
             required
             className="w-full rounded-xl border border-surface-border bg-background px-4 py-2.5 text-sm"
           >
@@ -156,12 +164,15 @@ export default function CompletarCadastroPage() {
             value={horario}
             onChange={(e) => setHorario(e.target.value)}
             required
-            className="w-full rounded-xl border border-surface-border bg-background px-4 py-2.5 text-sm"
+            disabled={!dia}
+            className="w-full rounded-xl border border-surface-border bg-background px-4 py-2.5 text-sm disabled:opacity-50"
           >
-            <option value="">Selecione</option>
-            {TURNOS_CADASTRO.map((t) => (
-              <option key={t} value={t}>
-                {labelHorarioCadastro(t)}
+            <option value="">
+              {dia ? "Selecione" : "Escolha o dia primeiro"}
+            </option>
+            {horarios.map((h) => (
+              <option key={h} value={h}>
+                {labelHorarioCadastro(h)}
               </option>
             ))}
           </select>

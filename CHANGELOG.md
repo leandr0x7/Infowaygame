@@ -4,6 +4,61 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-07-17] — Duelo: sala personalizada colapsada + ordem amigos primeiro
+
+- **O que foi alterado:** `SalaCustomPanel` começa fechado (botão «Sala personalizada»); opções criar/entrar só ao abrir. Em `/pratica/duelo`, **amigos** ficam acima; sala personalizada abaixo.
+- **Por que foi alterado:** Pedido de UI mais limpa ao entrar no Duelo.
+- **Impacto no Sistema:** Só frontend.
+
+---
+
+## [2026-07-17] — Lobby sala custom: trocar de time com um toque
+
+- **O que foi alterado:** RPC `trocar_time_sala_custom` + `SalaCustomLobby` — toque no Time A ou B move o jogador (só no lobby, se houver vaga); Realtime atualiza os demais.
+- **Por que foi alterado:** Pedido para mudar de time clicando no lado desejado.
+- **Impacto no Sistema:** Migration `20260803_trocar_time_sala_custom.sql` (já aplicada).
+
+---
+
+## [2026-07-17] — Username automático no cadastro do aluno
+
+- **O que foi alterado:** `username-from-name.ts` + cadastro aluno — username gerado pelos **dois primeiros nomes** (ex.: João Silva → `joaosilva`); se existir, usa `joaosilva2`, `joaosilva3`… Campo só leitura. API `/api/auth/signup` realoca username único no servidor para alunos.
+- **Por que foi alterado:** Evitar o aluno inventar usuário e colisões de nome.
+- **Impacto no Sistema:** Depende de RPC `username_disponivel`. Professor continua gerando username pelo e-mail.
+
+---
+
+## [2026-07-17] — Cadastro: lista fixa de professores + horários completos
+
+- **O que foi alterado:** Select de professor no cadastro do aluno usa **somente** `PROFESSORES_CADASTRO` (Rayanne/Luis; sem Rayane/Luiz). RPC `listar_nomes_professores` filtra nomes antigos. Hint do horário deixa claro 08:00–18:00 + 19:30.
+- **Por que foi alterado:** Rayane/Luiz ainda apareciam via merge com turmas do banco; horários novos não estavam claros na UI.
+- **Impacto no Sistema:** Cadastro deixa de espelhar nomes legados do banco no select.
+
+---
+
+## [2026-07-17] — Cadastro: horários 8h–18h + 19:30 e limpeza de professores
+
+- **O que foi alterado:**
+  - `signup-turma.ts` — horários de **08:00 a 18:00** (de hora em hora) + **19:30 (noite)**; no **sábado** não há 19:30.
+  - Lista de professores: **Rayanne** (ex-Rayane), **Luis** (ex-Luiz); removidos **Maria** e **VerifyProf** do select (`PROFESSORES_CADASTRO_EXCLUIDOS`).
+  - `completar-cadastro` usa os mesmos horários por dia.
+  - Migration `20260802_cadastro_horarios_professores.sql` (aplicada): turmas/alunos VerifyProf → **Leandro**; renomes Luiz→Luis e Rayane→Rayanne; turmas Maria removidas; seeds atualizados.
+- **Por que foi alterado:** Pedido de grade horária realista e nomes corretos na lista de cadastro.
+- **Impacto no Sistema:** Novos cadastros gravam `turno` como `HH:MM` (já suportado por `obter_ou_criar_turma`). Ranking por turma usa o `professor_nome` atualizado.
+
+---
+
+## [2026-07-17] — Sala personalizada de duelo (1x1 / 2x2 / 3x3)
+
+- **O que foi alterado:**
+  - Migration `20260801_sala_custom_duelo.sql` (aplicada no Supabase) — tabelas `sala_custom`, `sala_custom_membros`, `sala_custom_questoes`, `sala_custom_respostas`; RPCs `criar_sala_custom`, `entrar_sala_custom`, `sair`/`cancelar`/`iniciar`/`obter`/`responder`/`finalizar_sala_custom`.
+  - UI em `/pratica/duelo`: `SalaCustomPanel`, `SalaCustomLobby`, `SalaCustomGame`, `SalaCustomResult` + hook `useSalaCustom` (Realtime por sala).
+  - Qualquer aluno logado entra com ID + senha (sem amizade). Times A/B; placar por time. Sem PA na Arena.
+- **Por que foi alterado:** Pedido de salas personalizadas com formatos 1x1, 2x2 e 3x3 para turma/escola, paralelo ao duelo entre amigos.
+- **Impacto no Sistema:** Duelo de amigos intacto. Senha com `pgcrypto` (bcrypt). Canal Realtime `sala_custom:{id}`. Ofensiva (`atualizar_streak`) na finalização; badges de `duelo_salas` não contam salas custom.
+
+---
+
 ## [2026-07-14] — Voltar das notificações + envio de atividade completo
 
 - **O que foi alterado:** `notificacoes/page.tsx` — «Voltar» usa `router.back()` (fallback `/aprender` sem histórico). `useAtividades.ts` / `atividades/[id]/page.tsx` — `podeEnviar` exige **todas** as questões respondidas; removidos o texto de regra («pelo menos X de Y») e o contador do botão; `MIN_QUESTOES_PARA_ENVIO` eliminado.

@@ -21,21 +21,28 @@ import { ArenaSocialArea } from "@/components/arena/social/ArenaSocialArea";
 import { ArenaBackLink } from "@/components/arena/ArenaHub";
 import { ArenaFocusShell } from "@/components/arena/ArenaFocusShell";
 import { useArenaFocusSession } from "@/contexts/ArenaFocusContext";
+import { SalaCustomPanel } from "@/components/arena/sala-custom/SalaCustomPanel";
+import { SalaCustomLobby } from "@/components/arena/sala-custom/SalaCustomLobby";
+import { SalaCustomGame } from "@/components/arena/sala-custom/SalaCustomGame";
+import { useSalaCustom } from "@/hooks/useSalaCustom";
 import type { Questao } from "@/types/database";
 import type { DueloAceitoPayload, DueloResultData, TrilhaDueloSlug } from "@/types/arena-duelo";
 import type { FaseArena, QuestaoCompetitiva } from "@/components/arena/arena-shared";
 import { ArenaTimer } from "@/components/arena/ArenaTimer";
 
+type FaseDueloUi = FaseArena | "sala_lobby" | "sala_jogo";
+
 export function ArenaDueloGame() {
   const supabase = createClient();
   const router = useRouter();
+  const salaCustom = useSalaCustom();
 
   const acertosRef = useRef(0);
   const questaoInicioRef = useRef(0);
   const timerKeyRef = useRef(0);
   const timeoutAdvanceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const [fase, setFase] = useState<FaseArena>("menu");
+  const [fase, setFase] = useState<FaseDueloUi>("menu");
   const [questoesComp, setQuestoesComp] = useState<QuestaoCompetitiva[]>([]);
   const [index, setIndex] = useState(0);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -62,6 +69,21 @@ export function ArenaDueloGame() {
   const [saindo, setSaindo] = useState(false);
 
   const focusActive = fase === "countdown" || fase === "jogando";
+
+  // Quando o host inicia, todos no lobby entram na partida
+  useEffect(() => {
+    if (fase !== "sala_lobby" || !salaCustom.sala) return;
+    if (
+      salaCustom.sala.status === "ativo" &&
+      (salaCustom.sala.questoes?.length ?? 0) > 0
+    ) {
+      setFase("sala_jogo");
+    }
+    if (salaCustom.sala.status === "cancelado") {
+      salaCustom.reset();
+      setFase("menu");
+    }
+  }, [fase, salaCustom.sala, salaCustom.reset]);
 
   useEffect(() => {
     supabase.auth.getUser().then(async ({ data }) => {
@@ -332,6 +354,7 @@ export function ArenaDueloGame() {
     setResultadoDuelo(null);
     setSaveWarning("");
     resetJogo();
+    salaCustom.reset();
     matchmaking.limparSala();
     matchmaking.limparConvite();
     router.refresh();
@@ -345,6 +368,56 @@ export function ArenaDueloGame() {
       slug,
       nome,
       { revanche: true }
+    );
+  }
+
+  if (fase === "sala_lobby" && salaCustom.sala) {
+    return (
+      <div className="space-y-4">
+        <ArenaBackLink
+          label="Sair do lobby"
+          onLeave={async () => {
+            await salaCustom.sair();
+            setFase("menu");
+          }}
+          leaving={salaCustom.loading}
+        />
+        <h1 className="text-xl font-bold">Lobby da sala</h1>
+        <SalaCustomLobby
+          sala={salaCustom.sala}
+          senhaVisivel={salaCustom.senhaVisivel}
+          loading={salaCustom.loading}
+          erro={salaCustom.erro}
+          onIniciar={async () => {
+            const payload = await salaCustom.iniciar();
+            if (payload?.status === "ativo") setFase("sala_jogo");
+          }}
+          onSair={async () => {
+            await salaCustom.sair();
+            setFase("menu");
+          }}
+          onTrocarTime={(time) => salaCustom.trocarTime(time)}
+        />
+      </div>
+    );
+  }
+
+  if (fase === "sala_jogo" && salaCustom.sala) {
+    return (
+      <SalaCustomGame
+        sala={salaCustom.sala}
+        onResponder={salaCustom.responder}
+        onFinalizar={salaCustom.finalizar}
+        onAbandonar={async () => {
+          await salaCustom.sair();
+          setFase("menu");
+        }}
+        onVoltar={voltarMenu}
+        refreshSala={async () => {
+          if (!salaCustom.sala) return null;
+          return salaCustom.refresh(salaCustom.sala.sala_id);
+        }}
+      />
     );
   }
 
@@ -527,6 +600,19 @@ export function ArenaDueloGame() {
       </div>
 
       {erro && <p className="text-sm text-red-400">{erro}</p>}
+
+      <SalaCustomPanel
+        loading={salaCustom.loading}
+        erro={salaCustom.erro}
+        onCriar={async (formato, trilha, senha) => {
+          const payload = await salaCustom.criar(formato, trilha, senha);
+          if (payload) setFase("sala_lobby");
+        }}
+        onEntrar={async (codigo, senha) => {
+          const payload = await salaCustom.entrar(codigo, senha);
+          if (payload) setFase("sala_lobby");
+        }}
+      />
 
       <ArenaSocialArea matchmaking={matchmaking} />
 

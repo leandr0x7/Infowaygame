@@ -14,8 +14,8 @@ ON CONFLICT (slug) DO NOTHING;
 INSERT INTO turmas (id, nome, ano_letivo, curso, turno, dia_semana, professor_nome) VALUES
   ('a0000000-0000-4000-8000-000000000001', 'Informática — Seg/Noite (Prof. Leandro)', '2026', 'Informática', 'noite', 'Seg', 'Leandro'),
   ('a0000000-0000-4000-8000-000000000002', 'Informática — Ter/Manhã (Prof. Leandro)', '2026', 'Informática', 'manha', 'Ter', 'Leandro'),
-  ('a0000000-0000-4000-8000-000000000003', 'Informática — Qua/Tarde (Prof. Maria)', '2026', 'Informática', 'tarde', 'Qua', 'Maria'),
-  ('a0000000-0000-4000-8000-000000000004', 'Informática — Qui/Noite (Prof. Maria)', '2026', 'Informática', 'noite', 'Qui', 'Maria')
+  ('a0000000-0000-4000-8000-000000000003', 'Informática — Qua/Tarde (Prof. Leandro)', '2026', 'Informática', 'tarde', 'Qua', 'Leandro'),
+  ('a0000000-0000-4000-8000-000000000004', 'Informática — Qui/Noite (Prof. Luis)', '2026', 'Informática', 'noite', 'Qui', 'Luis')
 ON CONFLICT (id) DO NOTHING;
 
 UPDATE turmas SET
@@ -35,19 +35,19 @@ UPDATE turmas SET
 WHERE id = 'a0000000-0000-4000-8000-000000000002';
 
 UPDATE turmas SET
-  nome = 'Informática — Qua/Tarde (Prof. Maria)',
+  nome = 'Informática — Qua/Tarde (Prof. Leandro)',
   curso = 'Informática',
   turno = 'tarde',
   dia_semana = 'Qua',
-  professor_nome = 'Maria'
+  professor_nome = 'Leandro'
 WHERE id = 'a0000000-0000-4000-8000-000000000003';
 
 UPDATE turmas SET
-  nome = 'Informática — Qui/Noite (Prof. Maria)',
+  nome = 'Informática — Qui/Noite (Prof. Luis)',
   curso = 'Informática',
   turno = 'noite',
   dia_semana = 'Qui',
-  professor_nome = 'Maria'
+  professor_nome = 'Luis'
 WHERE id = 'a0000000-0000-4000-8000-000000000004';
 
 -- Código universal INFO2026 — válido para todos; turma escolhida no formulário.

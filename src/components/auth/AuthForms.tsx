@@ -22,14 +22,13 @@ import { loginSchema, cadastroSchema, teacherCadastroSchema } from "@/lib/valida
 
 import {
   formatTurma,
-  uniqueProfessores,
 } from "@/lib/data/turma";
-import { normalizeTurmaField } from "@/lib/data/normalizeTurma";
 import {
   DIAS_CADASTRO,
   horariosParaDia,
   labelHorarioCadastro,
   PROFESSORES_CADASTRO,
+  PROFESSORES_CADASTRO_EXCLUIDOS,
 } from "@/lib/data/signup-turma";
 
 import type { Turma } from "@/types/database";
@@ -38,18 +37,10 @@ import { redirectAfterLogin } from "@/lib/auth/redirect-after-login";
 import { formatApiErrorMessage, formatSignupApiError } from "@/lib/supabase/http-error";
 import { SignupErrorBanner } from "@/components/auth/SignupErrorBanner";
 import { toUserTurmaSelectionError } from "@/lib/auth/signup-user-errors";
-
-
-
-const TURNO_LABEL: Record<string, string> = {
-
-  manha: "Manhã",
-
-  tarde: "Tarde",
-
-  noite: "Noite",
-
-};
+import {
+  allocateUniqueUsername,
+  baseUsernameFromDisplayName,
+} from "@/lib/auth/username-from-name";
 
 
 
@@ -327,8 +318,22 @@ export function TeacherCadastroForm({
 
   useEffect(() => {
     supabase.rpc("listar_nomes_professores").then(({ data }) => {
+      const excluded = new Set(
+        PROFESSORES_CADASTRO_EXCLUIDOS.map((p) => p.toLowerCase())
+      );
+      const rename: Record<string, string> = {
+        rayane: "Rayanne",
+        luiz: "Luis",
+      };
       const nomes = Array.isArray(data) ? data : [];
-      setProfessorSugestoes(nomes.filter((n): n is string => typeof n === "string"));
+      const limpos = nomes
+        .filter((n): n is string => typeof n === "string")
+        .map((n) => rename[n.toLowerCase()] ?? n)
+        .filter((n) => !excluded.has(n.toLowerCase()));
+      const merged = new Set([...PROFESSORES_CADASTRO, ...limpos]);
+      setProfessorSugestoes(
+        [...merged].sort((a, b) => a.localeCompare(b, "pt-BR"))
+      );
     });
   }, [supabase]);
 
@@ -549,6 +554,8 @@ function StudentCadastroForm({ supabaseUrl, supabaseAnonKey }: SupabaseConfig) {
 
   const [turmasLoading, setTurmasLoading] = useState(true);
 
+  const [usernameLoading, setUsernameLoading] = useState(false);
+
   const [error, setError] = useState("");
   const [errorTitle, setErrorTitle] = useState<string | undefined>();
 
@@ -620,15 +627,54 @@ function StudentCadastroForm({ supabaseUrl, supabaseAnonKey }: SupabaseConfig) {
 
   }, [supabase]);
 
+  useEffect(() => {
+    const name = form.displayName.trim();
+    if (name.split(/\s+/).filter(Boolean).length < 2) {
+      setForm((f) => (f.username ? { ...f, username: "" } : f));
+      return;
+    }
 
+    let cancelled = false;
+    const timer = setTimeout(() => {
+      void (async () => {
+        setUsernameLoading(true);
+        const preview = baseUsernameFromDisplayName(name);
+        setForm((f) => ({ ...f, username: preview }));
+        try {
+          const allocated = await allocateUniqueUsername(name, async (u) => {
+            const { data } = await supabase.rpc("username_disponivel", {
+              p_username: u,
+            });
+            return data === true;
+          });
+          if (!cancelled) {
+            setForm((f) => ({ ...f, username: allocated }));
+          }
+        } catch {
+          if (!cancelled) {
+            setForm((f) => ({
+              ...f,
+              username: baseUsernameFromDisplayName(name),
+            }));
+          }
+        } finally {
+          if (!cancelled) setUsernameLoading(false);
+        }
+      })();
+    }, 350);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [form.displayName, supabase]);
 
   const professores = useMemo(() => {
-    const fromDb = uniqueProfessores(turmas);
-    const merged = new Set<string>();
-    for (const p of PROFESSORES_CADASTRO) merged.add(p);
-    for (const p of fromDb) merged.add(p);
-    return [...merged].sort((a, b) => a.localeCompare(b, "pt-BR"));
-  }, [turmas]);
+    // Lista fixa do cadastro — não puxa Rayane/Luiz/Maria/VerifyProf do banco
+    return [...PROFESSORES_CADASTRO].sort((a, b) =>
+      a.localeCompare(b, "pt-BR")
+    );
+  }, []);
 
   const dias = useMemo(() => {
     if (!form.professor) return [];
@@ -847,6 +893,24 @@ function StudentCadastroForm({ supabaseUrl, supabaseAnonKey }: SupabaseConfig) {
       return;
     }
 
+    let username = form.username.trim();
+    if (!username) {
+      try {
+        username = await allocateUniqueUsername(
+          form.displayName,
+          async (u) => {
+            const { data } = await supabase.rpc("username_disponivel", {
+              p_username: u,
+            });
+            return data === true;
+          }
+        );
+        setForm((f) => ({ ...f, username }));
+      } catch {
+        username = baseUsernameFromDisplayName(form.displayName);
+      }
+    }
+
     const parsed = cadastroSchema.safeParse({
 
       email: form.email,
@@ -855,7 +919,7 @@ function StudentCadastroForm({ supabaseUrl, supabaseAnonKey }: SupabaseConfig) {
 
       displayName: form.displayName,
 
-      username: form.username,
+      username,
 
       inviteCode: form.inviteCode,
 
@@ -896,7 +960,7 @@ function StudentCadastroForm({ supabaseUrl, supabaseAnonKey }: SupabaseConfig) {
         body: JSON.stringify({
           email: form.email,
           password: form.password,
-          username: form.username,
+          username,
           displayName: form.displayName,
           inviteCode: form.inviteCode.trim(),
           turmaId: turmaId || null,
@@ -1052,8 +1116,6 @@ function StudentCadastroForm({ supabaseUrl, supabaseAnonKey }: SupabaseConfig) {
 
             label="Horário que inicia a aula"
 
-            hint="Escolha o horário em que sua aula começa (ex.: 14:00)."
-
             value={form.horario}
 
             onChange={handleHorarioChange}
@@ -1098,35 +1160,34 @@ function StudentCadastroForm({ supabaseUrl, supabaseAnonKey }: SupabaseConfig) {
 
           onChange={(e) => setForm({ ...form, displayName: e.target.value })}
 
-          placeholder="Seu nome"
+          placeholder="Seu nome e sobrenome"
 
           required
 
         />
 
-        <Input
-
-          label="Nome de usuário"
-
-          value={form.username}
-
-          onChange={(e) =>
-
-            setForm({
-
-              ...form,
-
-              username: e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ""),
-
-            })
-
-          }
-
-          placeholder="seu_usuario"
-
-          required
-
-        />
+        <div className="space-y-1.5">
+          <label className="text-sm font-medium text-foreground">
+            Nome de usuário
+          </label>
+          <input
+            type="text"
+            value={
+              usernameLoading && !form.username
+                ? "Gerando…"
+                : form.username
+            }
+            readOnly
+            tabIndex={-1}
+            className="w-full rounded-xl border border-surface-border bg-surface-elevated/50 px-4 py-2.5 text-sm font-mono text-muted"
+            aria-live="polite"
+          />
+          <p className="text-xs text-muted">
+            {form.username
+              ? `@${form.username}`
+              : "Preencha o nome completo para gerar"}
+          </p>
+        </div>
 
         <Input
 

@@ -19,6 +19,7 @@ import { parseAuthSignupResponse } from "@/lib/auth/parse-auth-signup";
 import { supabaseConnectionError } from "@/lib/supabase/http-error";
 import { supabaseServerFetch } from "@/lib/supabase/server-fetch";
 import { sendWelcomeEmail } from "@/lib/email/welcome-mail";
+import { allocateUniqueUsername } from "@/lib/auth/username-from-name";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
@@ -46,6 +47,31 @@ async function isUsernameAvailable(username: string): Promise<boolean> {
   const data = await res.json().catch(() => false);
   if (typeof data === "boolean") return data;
   return Boolean(data);
+}
+
+async function resolveSignupUsername(opts: {
+  role: "student" | "teacher";
+  rawUsername: unknown;
+  displayName: unknown;
+  email: unknown;
+}): Promise<string> {
+  if (opts.role === "student") {
+    const name = String(opts.displayName ?? "").trim();
+    if (name.length >= 3) {
+      return allocateUniqueUsername(name, isUsernameAvailable);
+    }
+  }
+
+  const raw =
+    typeof opts.rawUsername === "string" && opts.rawUsername.trim()
+      ? opts.rawUsername.trim()
+      : usernameFromEmail(String(opts.email ?? ""));
+
+  if (await isUsernameAvailable(raw)) return raw;
+  return allocateUniqueUsername(
+    String(opts.displayName ?? raw),
+    isUsernameAvailable
+  );
 }
 
 async function validateInviteCode(
@@ -211,14 +237,16 @@ export async function POST(request: Request) {
     inviteCodeHint: inviteCodeHint(String(inviteCode ?? "")),
   };
 
-  const username =
-    typeof rawUsername === "string" && rawUsername.trim()
-      ? rawUsername.trim()
-      : usernameFromEmail(String(email ?? ""));
+  const username = await resolveSignupUsername({
+    role: signupRole,
+    rawUsername,
+    displayName,
+    email,
+  });
 
   if (!(await isUsernameAvailable(username))) {
     return NextResponse.json(
-      signupError("Este nome de usuário já está em uso. Escolha outro."),
+      signupError("Não foi possível gerar um nome de usuário disponível. Tente de novo."),
       { status: 400 }
     );
   }

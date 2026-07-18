@@ -3,35 +3,70 @@ export const DIAS_CADASTRO = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sab"] as const
 
 export type DiaCadastro = (typeof DIAS_CADASTRO)[number];
 
-/** Professores disponíveis no formulário (união com turmas do banco no AuthForms). */
+/** Professores do formulário (não incluir VerifyProf / Maria). */
 export const PROFESSORES_CADASTRO = [
-  "Rayane",
+  "Rayanne",
   "Hebert",
   "Lucas",
   "Leandro",
-  "Luiz",
+  "Luis",
   "Lailson",
   "Milton",
 ] as const;
 
-/** Turnos de 2 horas: manhã e tarde (sábado só manhã). */
+/** Nomes antigos/teste que não devem aparecer no select. */
+export const PROFESSORES_CADASTRO_EXCLUIDOS = [
+  "VerifyProf",
+  "Maria",
+  "Rayane",
+  "Luiz",
+] as const;
+
+const HORARIOS_BASE = [
+  "08:00",
+  "09:00",
+  "10:00",
+  "11:00",
+  "12:00",
+  "13:00",
+  "14:00",
+  "15:00",
+  "16:00",
+  "17:00",
+  "18:00",
+] as const;
+
+const HORARIO_NOITE = "19:30";
+
+/** Horários de 1 em 1 hora (8h–18h) + noite 19:30 (exceto sábado). */
 export function horariosParaDia(dia: string): string[] {
   const isSabado = dia.toLowerCase().startsWith("sab");
-  if (isSabado) return ["08:00"];
-  return ["08:00", "14:00"];
+  if (isSabado) return [...HORARIOS_BASE];
+  return [...HORARIOS_BASE, HORARIO_NOITE];
 }
 
 const HORARIO_LABELS: Record<string, string> = {
-  "08:00": "Manhã — 08:00 às 10:00",
-  "14:00": "Tarde — 14:00 às 16:00",
-  manha: "Manhã — 08:00 às 10:00",
-  tarde: "Tarde — 14:00 às 16:00",
+  "08:00": "08:00",
+  "09:00": "09:00",
+  "10:00": "10:00",
+  "11:00": "11:00",
+  "12:00": "12:00",
+  "13:00": "13:00",
+  "14:00": "14:00",
+  "15:00": "15:00",
+  "16:00": "16:00",
+  "17:00": "17:00",
+  "18:00": "18:00",
+  "19:30": "19:30 (noite)",
+  manha: "08:00",
+  tarde: "14:00",
+  noite: "19:30 (noite)",
 };
 
 /** Rótulo exibido no select de horário. */
 export function labelHorarioCadastro(horario: string): string {
-  return HORARIO_LABELS[horario] ?? `${horario} — turno de 2h`;
+  return HORARIO_LABELS[horario] ?? horario;
 }
 
-/** @deprecated Use horariosParaDia — mantido para compatibilidade temporária */
+/** @deprecated Preferir horariosParaDia(dia) */
 export const TURNOS_CADASTRO = ["manha", "tarde", "noite"] as const;

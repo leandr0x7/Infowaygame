@@ -123,9 +123,15 @@ export function ArenaSocialArea({ matchmaking }: ArenaSocialAreaProps) {
       {matchmaking.conviteEnviado && (
         <Card className="text-center py-4 border-accent/30 bg-accent/5">
           <p className="text-sm">
-            Aguardando <span className="font-bold">{matchmaking.conviteEnviado.trilha_nome}</span>...
+            Aguardando{" "}
+            <span className="font-bold">
+              {matchmaking.conviteEnviado.trilha_nome}
+            </span>
+            ...
           </p>
-          <p className="text-xs text-muted mt-1">O amigo tem 15 segundos para aceitar</p>
+          <p className="text-xs text-muted mt-1">
+            O amigo tem 15 segundos para aceitar
+          </p>
         </Card>
       )}
     </div>
