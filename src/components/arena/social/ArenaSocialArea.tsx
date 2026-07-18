@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { Card } from "@/components/ui/Card";
 import { AmigoBuscaInput } from "./AmigoBuscaInput";
@@ -27,17 +27,6 @@ export function ArenaSocialArea({ matchmaking }: ArenaSocialAreaProps) {
   } = useAmigos();
 
   const [statusMsg, setStatusMsg] = useState("");
-
-  useEffect(() => {
-    if (matchmaking.conviteRecusado) {
-      setStatusMsg("Seu convite foi recusado.");
-      const t = setTimeout(() => {
-        setStatusMsg("");
-        matchmaking.limparConvite();
-      }, 3000);
-      return () => clearTimeout(t);
-    }
-  }, [matchmaking.conviteRecusado, matchmaking]);
 
   function handleDesafiar(
     amigoId: string,

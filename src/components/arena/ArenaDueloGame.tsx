@@ -468,6 +468,7 @@ export function ArenaDueloGame() {
             matchmaking.conviteEnviado?.revanche === true
           }
           conviteRecusado={matchmaking.conviteRecusado}
+          conviteRecusadoNome={matchmaking.conviteRecusadoNome}
         />
       </div>
     );

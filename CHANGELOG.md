@@ -4,6 +4,14 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-07-17] — Feedback visual ao recusar desafio de duelo
+
+- **O que foi alterado:** Broadcast de recusa inclui `para_nome`; estado `conviteRecusadoNome`; toast vermelho animado (`ConviteRecusadoToast`) no overlay global; mesma linguagem na tela de resultado de revanche.
+- **Por que foi alterado:** Quem desafia precisa ver claramente que o amigo recusou, com botão/aviso vermelho que aparece e some.
+- **Impacto no Sistema:** Só frontend + Realtime payload; sem migration.
+
+---
+
 ## [2026-07-17] — Duelo: sala personalizada colapsada + ordem amigos primeiro
 
 - **O que foi alterado:** `SalaCustomPanel` começa fechado (botão «Sala personalizada»); opções criar/entrar só ao abrir. Em `/pratica/duelo`, **amigos** ficam acima; sala personalizada abaixo.

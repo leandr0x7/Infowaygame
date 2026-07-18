@@ -3,6 +3,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ConviteDueloModal } from "@/components/arena/social/ConviteDueloModal";
+import { ConviteRecusadoToast } from "@/components/notifications/ConviteRecusadoToast";
 import { PedidoAmizadeToast } from "@/components/notifications/PedidoAmizadeToast";
 import { useArenaMatchmakingContext } from "@/contexts/ArenaMatchmakingContext";
 import { useIsInGameplay } from "@/hooks/useIsInGameplay";
@@ -15,6 +16,11 @@ export function GlobalSocialOverlays() {
   const { items, marcarLida } = useNotifications();
   const [aceitando, setAceitando] = useState(false);
   const [toastDismissedId, setToastDismissedId] = useState<string | null>(null);
+
+  const limparConvite = matchmaking.limparConvite;
+  const handleDismissRecusa = useCallback(() => {
+    limparConvite();
+  }, [limparConvite]);
 
   const pedidoAmizade = useMemo(() => {
     return (
@@ -46,6 +52,14 @@ export function GlobalSocialOverlays() {
   return (
     <>
       <div className="pointer-events-none fixed inset-x-0 top-[calc(env(safe-area-inset-top)+3.25rem)] z-[60] px-4">
+        <ConviteRecusadoToast
+          nome={
+            matchmaking.conviteRecusado
+              ? matchmaking.conviteRecusadoNome ?? "O amigo"
+              : null
+          }
+          onDismiss={handleDismissRecusa}
+        />
         <PedidoAmizadeToast
           notificacao={pedidoAmizade}
           onDismiss={handleDismissToast}

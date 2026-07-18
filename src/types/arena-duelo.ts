@@ -43,6 +43,8 @@ export interface ConvitePayload {
   de_id: string;
   de_nome: string;
   para_id: string;
+  /** Nome do desafiado (para feedback se recusar) */
+  para_nome?: string;
   trilha_slug: TrilhaDueloSlug;
   trilha_nome: string;
   expira_em: number;
@@ -54,6 +56,8 @@ export interface ConviteRecusadoPayload {
   convite_id: string;
   de_id: string;
   para_id: string;
+  /** Quem recusou (desafiado) */
+  para_nome?: string;
 }
 
 export interface DueloAceitoPayload {

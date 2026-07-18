@@ -16,6 +16,7 @@ interface ArenaDueloResultProps {
   onRevanche?: (slug: TrilhaDueloSlug, nome: string) => void;
   conviteEnviado?: boolean;
   conviteRecusado?: boolean;
+  conviteRecusadoNome?: string | null;
 }
 
 export function ArenaDueloResult({
@@ -24,6 +25,7 @@ export function ArenaDueloResult({
   onRevanche,
   conviteEnviado,
   conviteRecusado,
+  conviteRecusadoNome,
 }: ArenaDueloResultProps) {
   const [escolhendoModulo, setEscolhendoModulo] = useState(false);
   const { unlocked: fase1Ok } = useFase1Unlock();
@@ -97,9 +99,18 @@ export function ArenaDueloResult({
       )}
 
       {conviteRecusado && (
-        <p className="text-center text-sm text-red-400">
-          Revanche recusada. Você pode tentar de novo ou voltar à Arena.
-        </p>
+        <motion.div
+          initial={{ opacity: 0, y: -12, scale: 0.94 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: -8, scale: 0.96 }}
+          className="mx-auto flex max-w-sm items-center justify-center gap-2 rounded-xl border border-red-500/50 bg-red-600 px-4 py-3 shadow-lg shadow-red-900/30"
+        >
+          <span className="text-center text-sm font-bold text-white">
+            {conviteRecusadoNome
+              ? `${conviteRecusadoNome} recusou a revanche`
+              : "Revanche recusada"}
+          </span>
+        </motion.div>
       )}
 
       <AnimatePresence>

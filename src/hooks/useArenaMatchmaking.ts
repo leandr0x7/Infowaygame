@@ -18,6 +18,8 @@ export interface MatchmakingState {
   salaAtiva: DueloAceitoPayload | null;
   conectado: boolean;
   conviteRecusado: boolean;
+  /** Nome de quem recusou o desafio */
+  conviteRecusadoNome: string | null;
 }
 
 export function dueloOponente(
@@ -52,6 +54,7 @@ export function useArenaMatchmaking(
     salaAtiva: null,
     conectado: false,
     conviteRecusado: false,
+    conviteRecusadoNome: null,
   });
 
   const clearTimeoutRef = useCallback(() => {
@@ -74,7 +77,13 @@ export function useArenaMatchmaking(
 
   const limparConvite = useCallback(() => {
     clearTimeoutRef();
-    setState((s) => ({ ...s, conviteAtivo: null, conviteEnviado: null, conviteRecusado: false }));
+    setState((s) => ({
+      ...s,
+      conviteAtivo: null,
+      conviteEnviado: null,
+      conviteRecusado: false,
+      conviteRecusadoNome: null,
+    }));
   }, [clearTimeoutRef]);
 
   const limparSala = useCallback(() => {
@@ -84,7 +93,7 @@ export function useArenaMatchmaking(
   const enviarConvite = useCallback(
     (
       amigoId: string,
-      _amigoNome: string,
+      amigoNome: string,
       trilhaSlug: TrilhaDueloSlug,
       trilhaNome: string,
       opts?: { revanche?: boolean }
@@ -97,6 +106,7 @@ export function useArenaMatchmaking(
         de_id: uid,
         de_nome: userNameRef.current,
         para_id: amigoId,
+        para_nome: amigoNome,
         trilha_slug: trilhaSlug,
         trilha_nome: trilhaNome,
         expira_em: Date.now() + CONVITE_TTL_MS,
@@ -108,6 +118,7 @@ export function useArenaMatchmaking(
         ...s,
         conviteEnviado: convite,
         conviteRecusado: false,
+        conviteRecusadoNome: null,
       }));
 
       void supabase.rpc("notificar_desafio_duelo", {
@@ -185,6 +196,7 @@ export function useArenaMatchmaking(
       convite_id: convite.convite_id,
       de_id: convite.de_id,
       para_id: convite.para_id,
+      para_nome: userNameRef.current,
     } satisfies ConviteRecusadoPayload as unknown as Record<string, unknown>);
 
     void supabase.rpc("resolver_notificacao_desafio", {
@@ -220,11 +232,19 @@ export function useArenaMatchmaking(
       .on("broadcast", { event: "convite_recusado" }, ({ payload }) => {
         const rec = payload as ConviteRecusadoPayload;
         if (rec.de_id !== userIdRef.current) return;
-        setState((s) =>
-          s.conviteEnviado?.convite_id === rec.convite_id
-            ? { ...s, conviteEnviado: null, conviteRecusado: true }
-            : s
-        );
+        setState((s) => {
+          if (s.conviteEnviado?.convite_id !== rec.convite_id) return s;
+          const nome =
+            rec.para_nome?.trim() ||
+            s.conviteEnviado.para_nome?.trim() ||
+            "O amigo";
+          return {
+            ...s,
+            conviteEnviado: null,
+            conviteRecusado: true,
+            conviteRecusadoNome: nome,
+          };
+        });
         clearTimeoutRef();
       })
       .on("broadcast", { event: "duelo_aceito" }, ({ payload }) => {
