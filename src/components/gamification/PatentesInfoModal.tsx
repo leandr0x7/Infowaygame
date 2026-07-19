@@ -34,20 +34,24 @@ export function PatentesInfoModal({
 
       <AnimatePresence>
         {open && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 bg-black/60"
+          <motion.div
+            className="fixed inset-0 z-50 flex items-center justify-center p-4"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          >
+            <button
+              type="button"
+              className="absolute inset-0 bg-black/60"
               onClick={() => setOpen(false)}
+              aria-label="Fechar"
             />
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 8 }}
               transition={feedbackSpring}
-              className="fixed left-1/2 top-1/2 z-50 w-[min(100%-2rem,32rem)] max-h-[min(90vh,36rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-surface-border bg-background p-4 shadow-2xl"
+              className="relative z-10 w-full max-w-[32rem] max-h-[min(90vh,36rem)] overflow-y-auto rounded-2xl border border-surface-border bg-background p-4 shadow-2xl"
             >
               <div className="mb-3 flex items-center justify-between gap-2">
                 <h2 className="font-bold">Patentes da Arena</h2>
@@ -65,7 +69,7 @@ export function PatentesInfoModal({
                 pontosAtuais={pontosAtuais}
               />
             </motion.div>
-          </>
+          </motion.div>
         )}
       </AnimatePresence>
     </>

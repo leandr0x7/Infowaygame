@@ -133,11 +133,13 @@ export function useAtividadeDetail(atividadeId: string) {
     };
   }, [atividadeId]);
 
-  const disponivel =
+  const statusAtual =
     atividade && todasAtividades.length > 0
-      ? (todasAtividades.find((a) => a.id === atividade.id)?.disponivel ??
-        true)
-      : true;
+      ? todasAtividades.find((a) => a.id === atividade.id)
+      : undefined;
+
+  const disponivel = statusAtual?.disponivel ?? true;
+  const diasRestantes = statusAtual?.dias_restantes ?? null;
 
   function setResposta(questaoId: string, texto: string) {
     setRespostas((prev) => ({ ...prev, [questaoId]: texto }));
@@ -206,6 +208,7 @@ export function useAtividadeDetail(atividadeId: string) {
     setResposta,
     concluida,
     disponivel,
+    diasRestantes,
     showResult,
     wasFirstSubmit,
     dismissResult: () => setShowResult(false),

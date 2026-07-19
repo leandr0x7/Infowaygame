@@ -1084,7 +1084,7 @@ function StudentCadastroForm({ supabaseUrl, supabaseAnonKey }: SupabaseConfig) {
 
             placeholder="Selecione o professor"
 
-            options={professores.map((p) => ({ value: p, label: `Prof. ${p}` }))}
+            options={professores.map((p) => ({ value: p, label: `Professor ${p}` }))}
 
             required
 

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Gamepad2 } from "@/lib/icons/game";
 import { redirect } from "next/navigation";
 import { createClient, getSessionUser } from "@/lib/supabase/server";
-import { canAccessProfessorPanel } from "@/lib/auth/super-admin";
+import { canAccessProfessorPanel, isSuperAdminEmail } from "@/lib/auth/super-admin";
 import { BackLink } from "@/components/ui/BackLink";
 
 export default async function AdminLayout({
@@ -24,11 +24,18 @@ export default async function AdminLayout({
     redirect("/aprender");
   }
 
+  const isDev = isSuperAdminEmail(user.email);
+
   return (
     <div className="min-h-screen bg-background">
       <header className="border-b border-surface-border px-4 py-4 max-w-2xl mx-auto flex items-center justify-between">
         <h1 className="font-bold text-accent">Área do Professor</h1>
         <nav className="flex gap-4 text-sm">
+          {isDev && (
+            <Link href="/painel" className="font-semibold text-accent hover:text-accent/80">
+              Super Painel
+            </Link>
+          )}
           <Link href="/professor" className="hover:text-accent">
             Painel
           </Link>

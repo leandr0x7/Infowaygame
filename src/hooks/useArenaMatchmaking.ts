@@ -10,7 +10,8 @@ import type {
 } from "@/types/arena-duelo";
 
 const LOBBY_CHANNEL = "lobby_geral";
-const CONVITE_TTL_MS = 15_000;
+/** TTL generoso: 15s era curto demais p/ mobile (aba em background / iOS). */
+export const CONVITE_TTL_MS = 30_000;
 
 export interface MatchmakingState {
   conviteAtivo: ConvitePayload | null;
@@ -21,6 +22,10 @@ export interface MatchmakingState {
   /** Nome de quem recusou o desafio */
   conviteRecusadoNome: string | null;
 }
+
+export type EnviarConviteResult =
+  | { success: true; convite: ConvitePayload }
+  | { success: false; error: string };
 
 export function dueloOponente(
   sala: DueloAceitoPayload,
@@ -39,10 +44,17 @@ export function useArenaMatchmaking(
 ) {
   const supabase = createClient();
   const channelRef = useRef<ReturnType<typeof supabase.channel> | null>(null);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const incomingTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const outgoingTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const userIdRef = useRef(userId);
   const userNameRef = useRef(userName);
   const onDueloIniciadoRef = useRef(onDueloIniciado);
+  const conectadoRef = useRef(false);
+  const conviteAtivoRef = useRef<ConvitePayload | null>(null);
+  /** Contagem de pausas (gameplay + aba oculta) — só retoma em 0. */
+  const pauseCountRef = useRef(0);
+  const remainingMsRef = useRef<number | null>(null);
+  const expiryStartedAtRef = useRef<number | null>(null);
 
   userIdRef.current = userId;
   userNameRef.current = userName;
@@ -57,26 +69,118 @@ export function useArenaMatchmaking(
     conviteRecusadoNome: null,
   });
 
-  const clearTimeoutRef = useCallback(() => {
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-      timeoutRef.current = null;
+  conviteAtivoRef.current = state.conviteAtivo;
+
+  const clearIncomingTimer = useCallback(() => {
+    if (incomingTimeoutRef.current) {
+      clearTimeout(incomingTimeoutRef.current);
+      incomingTimeoutRef.current = null;
     }
   }, []);
 
+  const clearOutgoingTimer = useCallback(() => {
+    if (outgoingTimeoutRef.current) {
+      clearTimeout(outgoingTimeoutRef.current);
+      outgoingTimeoutRef.current = null;
+    }
+  }, []);
+
+  const clearIncomingExpiry = useCallback(() => {
+    clearIncomingTimer();
+    remainingMsRef.current = null;
+    expiryStartedAtRef.current = null;
+  }, [clearIncomingTimer]);
+
+  const armIncomingExpiry = useCallback(
+    (conviteId: string, remainingMs: number) => {
+      clearIncomingTimer();
+      remainingMsRef.current = remainingMs;
+      if (pauseCountRef.current > 0 || remainingMs <= 0) {
+        expiryStartedAtRef.current = null;
+        if (remainingMs <= 0 && pauseCountRef.current === 0) {
+          setState((s) =>
+            s.conviteAtivo?.convite_id === conviteId
+              ? { ...s, conviteAtivo: null }
+              : s
+          );
+        }
+        return;
+      }
+      expiryStartedAtRef.current = Date.now();
+      incomingTimeoutRef.current = setTimeout(() => {
+        setState((s) =>
+          s.conviteAtivo?.convite_id === conviteId
+            ? { ...s, conviteAtivo: null }
+            : s
+        );
+        remainingMsRef.current = null;
+        expiryStartedAtRef.current = null;
+      }, remainingMs);
+    },
+    [clearIncomingTimer]
+  );
+
+  const pauseConviteExpiry = useCallback(() => {
+    pauseCountRef.current += 1;
+    if (pauseCountRef.current !== 1) return;
+    if (expiryStartedAtRef.current != null && remainingMsRef.current != null) {
+      const elapsed = Date.now() - expiryStartedAtRef.current;
+      remainingMsRef.current = Math.max(0, remainingMsRef.current - elapsed);
+    }
+    expiryStartedAtRef.current = null;
+    clearIncomingTimer();
+  }, [clearIncomingTimer]);
+
+  const resumeConviteExpiry = useCallback(() => {
+    if (pauseCountRef.current === 0) return;
+    pauseCountRef.current -= 1;
+    if (pauseCountRef.current > 0) return;
+
+    const convite = conviteAtivoRef.current;
+    const remaining = remainingMsRef.current;
+    if (!convite || remaining == null) return;
+
+    if (remaining <= 0) {
+      clearIncomingExpiry();
+      setState((s) => ({ ...s, conviteAtivo: null }));
+      return;
+    }
+
+    const atualizado: ConvitePayload = {
+      ...convite,
+      expira_em: Date.now() + remaining,
+    };
+    conviteAtivoRef.current = atualizado;
+    setState((s) =>
+      s.conviteAtivo?.convite_id === atualizado.convite_id
+        ? { ...s, conviteAtivo: atualizado }
+        : s
+    );
+    armIncomingExpiry(atualizado.convite_id, remaining);
+  }, [armIncomingExpiry, clearIncomingExpiry]);
+
   const broadcast = useCallback(
-    (event: string, payload: Record<string, unknown>) => {
-      channelRef.current?.send({
-        type: "broadcast",
-        event,
-        payload,
-      });
+    async (event: string, payload: Record<string, unknown>) => {
+      const ch = channelRef.current;
+      if (!ch || !conectadoRef.current) return "error" as const;
+      try {
+        const status = await ch.send({
+          type: "broadcast",
+          event,
+          payload,
+        });
+        return status;
+      } catch {
+        return "error" as const;
+      }
     },
     []
   );
 
   const limparConvite = useCallback(() => {
-    clearTimeoutRef();
+    clearIncomingExpiry();
+    clearOutgoingTimer();
+    pauseCountRef.current = 0;
     setState((s) => ({
       ...s,
       conviteAtivo: null,
@@ -84,22 +188,30 @@ export function useArenaMatchmaking(
       conviteRecusado: false,
       conviteRecusadoNome: null,
     }));
-  }, [clearTimeoutRef]);
+  }, [clearIncomingExpiry, clearOutgoingTimer]);
 
   const limparSala = useCallback(() => {
     setState((s) => ({ ...s, salaAtiva: null }));
   }, []);
 
   const enviarConvite = useCallback(
-    (
+    async (
       amigoId: string,
       amigoNome: string,
       trilhaSlug: TrilhaDueloSlug,
       trilhaNome: string,
       opts?: { revanche?: boolean }
-    ) => {
+    ): Promise<EnviarConviteResult> => {
       const uid = userIdRef.current;
-      if (!uid) return;
+      if (!uid) {
+        return { success: false, error: "Sessão não carregada. Tente de novo." };
+      }
+      if (!conectadoRef.current || !channelRef.current) {
+        return {
+          success: false,
+          error: "Ainda conectando ao lobby. Aguarde e tente de novo.",
+        };
+      }
 
       const convite: ConvitePayload = {
         convite_id: crypto.randomUUID(),
@@ -113,7 +225,17 @@ export function useArenaMatchmaking(
         revanche: opts?.revanche === true,
       };
 
-      broadcast("convite_recebido", convite as unknown as Record<string, unknown>);
+      const status = await broadcast(
+        "convite_recebido",
+        convite as unknown as Record<string, unknown>
+      );
+      if (status !== "ok") {
+        return {
+          success: false,
+          error: "Falha ao enviar o convite. Verifique a conexão e tente de novo.",
+        };
+      }
+
       setState((s) => ({
         ...s,
         conviteEnviado: convite,
@@ -129,26 +251,29 @@ export function useArenaMatchmaking(
         p_revanche: opts?.revanche === true,
       });
 
-      clearTimeoutRef();
-      timeoutRef.current = setTimeout(() => {
+      clearOutgoingTimer();
+      outgoingTimeoutRef.current = setTimeout(() => {
         setState((s) =>
           s.conviteEnviado?.convite_id === convite.convite_id
             ? { ...s, conviteEnviado: null }
             : s
         );
       }, CONVITE_TTL_MS);
+
+      return { success: true, convite };
     },
-    [broadcast, clearTimeoutRef, supabase]
+    [broadcast, clearOutgoingTimer, supabase]
   );
 
   const aceitarConvite = useCallback(async () => {
-    const convite = state.conviteAtivo;
+    const convite = conviteAtivoRef.current;
     const uid = userIdRef.current;
     const nome = userNameRef.current;
     if (!convite || !uid) return;
 
-    clearTimeoutRef();
+    clearIncomingExpiry();
     setState((s) => ({ ...s, conviteAtivo: null }));
+    conviteAtivoRef.current = null;
 
     void supabase.rpc("resolver_notificacao_desafio", {
       p_convite_id: convite.convite_id,
@@ -160,6 +285,13 @@ export function useArenaMatchmaking(
     });
 
     if (error || !data) {
+      // Restaura convite se a criação falhar (ainda dentro do TTL local)
+      const restante = Math.max(0, convite.expira_em - Date.now());
+      if (restante > 0) {
+        conviteAtivoRef.current = convite;
+        setState((s) => ({ ...s, conviteAtivo: convite }));
+        armIncomingExpiry(convite.convite_id, restante);
+      }
       return { success: false, error: error?.message ?? "Erro ao criar duelo." };
     }
 
@@ -180,19 +312,32 @@ export function useArenaMatchmaking(
       desafiado_nome: nome,
     };
 
-    broadcast("duelo_aceito", aceito as unknown as Record<string, unknown>);
+    const sendStatus = await broadcast(
+      "duelo_aceito",
+      aceito as unknown as Record<string, unknown>
+    );
 
     setState((s) => ({ ...s, salaAtiva: aceito }));
     onDueloIniciadoRef.current?.(aceito);
+
+    if (sendStatus !== "ok") {
+      return {
+        success: true,
+        sala: aceito,
+        warning:
+          "Duelo iniciado, mas o aviso ao oponente pode ter falhado. Peça para abrir Duelo.",
+      };
+    }
+
     return { success: true, sala: aceito };
-  }, [state.conviteAtivo, supabase, broadcast, clearTimeoutRef]);
+  }, [supabase, broadcast, clearIncomingExpiry, armIncomingExpiry]);
 
   const recusarConvite = useCallback(() => {
-    const convite = state.conviteAtivo;
+    const convite = conviteAtivoRef.current;
     if (!convite) return;
 
-    clearTimeoutRef();
-    broadcast("convite_recusado", {
+    clearIncomingExpiry();
+    void broadcast("convite_recusado", {
       convite_id: convite.convite_id,
       de_id: convite.de_id,
       para_id: convite.para_id,
@@ -203,8 +348,9 @@ export function useArenaMatchmaking(
       p_convite_id: convite.convite_id,
     });
 
+    conviteAtivoRef.current = null;
     setState((s) => ({ ...s, conviteAtivo: null }));
-  }, [state.conviteAtivo, broadcast, clearTimeoutRef, supabase]);
+  }, [broadcast, clearIncomingExpiry, supabase]);
 
   useEffect(() => {
     if (!userId) return;
@@ -214,20 +360,20 @@ export function useArenaMatchmaking(
 
     channel
       .on("broadcast", { event: "convite_recebido" }, ({ payload }) => {
-        const convite = payload as ConvitePayload;
-        if (convite.para_id !== userIdRef.current) return;
-        if (Date.now() > convite.expira_em) return;
+        const raw = payload as ConvitePayload;
+        if (raw.para_id !== userIdRef.current) return;
 
-        clearTimeoutRef();
+        // TTL local a partir do recebimento — evita rejeitar por relógio dessincronizado
+        // entre aparelhos (Date.now() do remetente vs destinatário).
+        const convite: ConvitePayload = {
+          ...raw,
+          expira_em: Date.now() + CONVITE_TTL_MS,
+        };
+
+        clearIncomingExpiry();
+        conviteAtivoRef.current = convite;
         setState((s) => ({ ...s, conviteAtivo: convite }));
-
-        timeoutRef.current = setTimeout(() => {
-          setState((s) =>
-            s.conviteAtivo?.convite_id === convite.convite_id
-              ? { ...s, conviteAtivo: null }
-              : s
-          );
-        }, Math.max(0, convite.expira_em - Date.now()));
+        armIncomingExpiry(convite.convite_id, CONVITE_TTL_MS);
       })
       .on("broadcast", { event: "convite_recusado" }, ({ payload }) => {
         const rec = payload as ConviteRecusadoPayload;
@@ -245,7 +391,7 @@ export function useArenaMatchmaking(
             conviteRecusadoNome: nome,
           };
         });
-        clearTimeoutRef();
+        clearOutgoingTimer();
       })
       .on("broadcast", { event: "duelo_aceito" }, ({ payload }) => {
         const aceito = payload as DueloAceitoPayload;
@@ -253,25 +399,52 @@ export function useArenaMatchmaking(
         if (!uid) return;
         if (uid !== aceito.desafiante_id && uid !== aceito.desafiado_id) return;
 
+        clearIncomingExpiry();
+        clearOutgoingTimer();
         setState((s) => ({
           ...s,
           conviteEnviado: null,
           conviteAtivo: null,
           salaAtiva: aceito,
         }));
-        clearTimeoutRef();
         onDueloIniciadoRef.current?.(aceito);
       })
       .subscribe((status) => {
-        setState((s) => ({ ...s, conectado: status === "SUBSCRIBED" }));
+        const ok = status === "SUBSCRIBED";
+        conectadoRef.current = ok;
+        setState((s) => ({ ...s, conectado: ok }));
       });
 
+    function onVisibilityChange() {
+      if (document.visibilityState === "hidden") {
+        pauseConviteExpiry();
+      } else {
+        resumeConviteExpiry();
+      }
+    }
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    if (document.visibilityState === "hidden") {
+      pauseConviteExpiry();
+    }
+
     return () => {
-      clearTimeoutRef();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      clearIncomingExpiry();
+      clearOutgoingTimer();
+      conectadoRef.current = false;
+      pauseCountRef.current = 0;
       supabase.removeChannel(channel);
       channelRef.current = null;
     };
-  }, [userId, supabase, clearTimeoutRef]);
+  }, [
+    userId,
+    supabase,
+    clearOutgoingTimer,
+    clearIncomingExpiry,
+    armIncomingExpiry,
+    pauseConviteExpiry,
+    resumeConviteExpiry,
+  ]);
 
   return {
     ...state,
@@ -280,5 +453,7 @@ export function useArenaMatchmaking(
     recusarConvite,
     limparConvite,
     limparSala,
+    pauseConviteExpiry,
+    resumeConviteExpiry,
   };
 }

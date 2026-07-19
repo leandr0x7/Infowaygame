@@ -14,7 +14,7 @@ Os alunos podem escolher por qual assunto querem navegar dentro destas 7 trilhas
 
 1. `ipd` (Introdução à Informática)
 2. `windows` (Windows 11 e Recursos Práticos)
-3. `seguranca_informacao` (Segurança e Boas Práticas)
+3. `seguranca_informacao` (Introdução à segurança digital)
 4. `word` (Word e Normas ABNT)
 5. `excel` (Excel Essencial e Fórmulas de Negócios)
 6. `powerpoint` (PowerPoint e Apresentações Impactantes)

@@ -7,8 +7,14 @@ import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import type { Profile } from "@/types/database";
 import { hasTurmaIdentity } from "@/lib/data/turma-match";
+import { isGestorEducacaoEmail } from "@/lib/auth/gestor-educacao";
 
-type GuardState = "loading" | "ready" | "blocked" | "unauthenticated";
+type GuardState =
+  | "loading"
+  | "ready"
+  | "blocked"
+  | "unauthenticated"
+  | "gestor";
 
 interface AuthGuardProps {
   children: React.ReactNode;
@@ -33,6 +39,11 @@ export function AuthGuard({ children }: AuthGuardProps) {
 
       if (userError || !user) {
         setState("unauthenticated");
+        return;
+      }
+
+      if (isGestorEducacaoEmail(user.email)) {
+        setState("gestor");
         return;
       }
 
@@ -97,6 +108,22 @@ export function AuthGuard({ children }: AuthGuardProps) {
       <div className="flex flex-1 flex-col items-center justify-center gap-3 py-24">
         <p className="text-sm text-muted animate-pulse">Verificando sessão…</p>
       </div>
+    );
+  }
+
+  if (state === "gestor") {
+    return (
+      <Card className="my-8 space-y-4 p-6 text-center">
+        <h1 className="text-lg font-bold">Área do Gestor</h1>
+        <p className="text-sm text-muted">
+          Esta conta acessa o Super Painel do Gestor de Educação.
+        </p>
+        <Link href="/gestor">
+          <Button type="button" variant="duolingo" fullWidth>
+            Ir para o painel
+          </Button>
+        </Link>
+      </Card>
     );
   }
 

@@ -1,0 +1,206 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
+
+export type PainelAluno = {
+  id: string;
+  username: string;
+  display_name: string;
+  nome_completo: string | null;
+  turma_id: string | null;
+  professor_nome: string | null;
+  dia_semana: string | null;
+  turno: string | null;
+  role: string;
+  created_at: string;
+};
+
+export type PainelTurma = {
+  id: string;
+  professor_nome: string;
+  dia_semana: string;
+  turno: string;
+  alunos: number;
+};
+
+export type PainelAtividade = {
+  id: string;
+  titulo: string;
+  aula_numero: number | null;
+  ordem_global: number | null;
+  ativo: boolean;
+};
+
+export type PainelCodigo = {
+  id: string;
+  codigo: string;
+  tipo: string;
+  pontos: number;
+  mensagem_sucesso: string;
+  mensagem_login: string | null;
+  max_usos: number | null;
+  ativo: boolean;
+  expira_em: string | null;
+  usos: number;
+  created_at: string;
+};
+
+export async function painelListarAlunos(
+  supabase: SupabaseClient,
+  opts?: { busca?: string; turmaId?: string | null }
+) {
+  const { data, error } = await supabase.rpc("painel_listar_alunos", {
+    p_busca: opts?.busca ?? null,
+    p_turma_id: opts?.turmaId ?? null,
+    p_limit: 100,
+  });
+  if (error) throw error;
+  return (data as PainelAluno[]) ?? [];
+}
+
+export async function painelAtualizarAluno(
+  supabase: SupabaseClient,
+  payload: {
+    profileId: string;
+    displayName?: string;
+    nomeCompleto?: string;
+    professorNome?: string;
+    diaSemana?: string;
+    turno?: string;
+  }
+) {
+  const { data, error } = await supabase.rpc("painel_atualizar_aluno", {
+    p_profile_id: payload.profileId,
+    p_display_name: payload.displayName ?? null,
+    p_nome_completo: payload.nomeCompleto ?? null,
+    p_professor_nome: payload.professorNome ?? null,
+    p_dia_semana: payload.diaSemana ?? null,
+    p_turno: payload.turno ?? null,
+  });
+  if (error) throw error;
+  return data;
+}
+
+export async function painelApagarAlunoDb(
+  supabase: SupabaseClient,
+  profileId: string
+) {
+  const { data, error } = await supabase.rpc("painel_apagar_aluno", {
+    p_profile_id: profileId,
+  });
+  if (error) throw error;
+  return data as { ok: boolean; username: string; profile_id: string };
+}
+
+export async function painelListarTurmas(supabase: SupabaseClient) {
+  const { data, error } = await supabase.rpc("painel_listar_turmas");
+  if (error) throw error;
+  return (data as PainelTurma[]) ?? [];
+}
+
+export async function painelListarAtividades(supabase: SupabaseClient) {
+  const { data, error } = await supabase.rpc("painel_listar_atividades");
+  if (error) throw error;
+  return (data as PainelAtividade[]) ?? [];
+}
+
+export async function painelLiberarAtividade(
+  supabase: SupabaseClient,
+  opts: { atividadeId: string; turmaId?: string; profileId?: string }
+) {
+  const { data, error } = await supabase.rpc("painel_liberar_atividade", {
+    p_atividade_id: opts.atividadeId,
+    p_turma_id: opts.turmaId ?? null,
+    p_profile_id: opts.profileId ?? null,
+  });
+  if (error) throw error;
+  return data;
+}
+
+export async function painelPreviewMarcar(
+  supabase: SupabaseClient,
+  opts: {
+    atividadeIds: string[];
+    turmaId?: string;
+    profileIds?: string[];
+  }
+) {
+  const { data, error } = await supabase.rpc("painel_preview_marcar_atividades", {
+    p_atividade_ids: opts.atividadeIds,
+    p_turma_id: opts.turmaId ?? null,
+    p_profile_ids: opts.profileIds ?? null,
+  });
+  if (error) throw error;
+  return data as {
+    alunos: number;
+    atividades: number;
+    serao_marcados: number;
+    ja_tinham: number;
+  };
+}
+
+export async function painelMarcarConcluidas(
+  supabase: SupabaseClient,
+  opts: {
+    atividadeIds: string[];
+    turmaId?: string;
+    profileIds?: string[];
+    motivo?: string;
+  }
+) {
+  const { data, error } = await supabase.rpc(
+    "painel_marcar_atividades_concluidas",
+    {
+      p_atividade_ids: opts.atividadeIds,
+      p_turma_id: opts.turmaId ?? null,
+      p_profile_ids: opts.profileIds ?? null,
+      p_motivo: opts.motivo ?? "retroativo_painel",
+    }
+  );
+  if (error) throw error;
+  return data as { ok: boolean; inseridos: number; pulados: number };
+}
+
+export async function painelCriarCodigo(
+  supabase: SupabaseClient,
+  opts: {
+    codigo: string;
+    pontos: number;
+    mensagemSucesso?: string;
+    mensagemLogin?: string;
+    maxUsos?: number | null;
+  }
+) {
+  const { data, error } = await supabase.rpc("painel_criar_codigo", {
+    p_codigo: opts.codigo,
+    p_pontos: opts.pontos,
+    p_mensagem_sucesso: opts.mensagemSucesso ?? undefined,
+    p_mensagem_login: opts.mensagemLogin ?? null,
+    p_max_usos: opts.maxUsos ?? null,
+    p_expira_em: null,
+  });
+  if (error) throw error;
+  return data as PainelCodigo;
+}
+
+export async function painelListarCodigos(supabase: SupabaseClient) {
+  const { data, error } = await supabase.rpc("painel_listar_codigos");
+  if (error) throw error;
+  return (data as PainelCodigo[]) ?? [];
+}
+
+export async function resgatarCodigoPainel(
+  supabase: SupabaseClient,
+  codigo: string
+) {
+  const { data, error } = await supabase.rpc("resgatar_codigo_painel", {
+    p_codigo: codigo,
+  });
+  if (error) throw error;
+  return data as {
+    ok: boolean;
+    pontos: number;
+    mensagem: string;
+    mensagem_login: string | null;
+  };
+}
+
+export const PENDING_CODIGO_KEY = "infoway_pending_codigo";

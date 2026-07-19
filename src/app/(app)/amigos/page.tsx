@@ -26,7 +26,11 @@ import { useAmigos } from "@/hooks/useAmigos";
 
 import { useConversasAmigos } from "@/hooks/useConversasAmigos";
 
+import { useArenaMatchmakingContext } from "@/contexts/ArenaMatchmakingContext";
+
 import { profilePublicName } from "@/lib/profile/display-name";
+
+import type { TrilhaDueloSlug } from "@/types/arena-duelo";
 
 
 
@@ -51,6 +55,8 @@ export default function AmigosPage() {
   const searchParams = useSearchParams();
 
   const supabase = createClient();
+
+  const { matchmaking } = useArenaMatchmakingContext();
 
   const [userId, setUserId] = useState<string>();
 
@@ -449,11 +455,26 @@ export default function AmigosPage() {
 
               amigos={amigos}
 
-              onDesafiar={(id, nome, _slug, _trilhaNome) => {
-                router.push(
-                  `/pratica/duelo?amigo=${encodeURIComponent(id)}&nome=${encodeURIComponent(nome)}`
+              onDesafiar={async (id, nome, slug: TrilhaDueloSlug, trilhaNome) => {
+                clearErro();
+                setStatusMsg("");
+                const res = await matchmaking.enviarConvite(
+                  id,
+                  nome,
+                  slug,
+                  trilhaNome
                 );
+                if (!res.success) {
+                  setStatusMsg(res.error);
+                  return;
+                }
+                setStatusMsg(`Convite enviado para ${nome}!`);
+                router.push("/pratica/duelo");
               }}
+
+              conviteEnviadoPara={matchmaking.conviteEnviado?.para_id ?? null}
+
+              desafiarDisabled={!matchmaking.conectado}
 
               loading={loading}
 

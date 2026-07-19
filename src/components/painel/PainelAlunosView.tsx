@@ -1,0 +1,305 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
+import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
+import {
+  DIAS_CADASTRO,
+  PROFESSORES_CADASTRO,
+  horariosParaDia,
+  labelHorarioCadastro,
+} from "@/lib/data/signup-turma";
+import {
+  painelApagarAlunoDb,
+  painelAtualizarAluno,
+  painelListarAlunos,
+  painelListarTurmas,
+  type PainelAluno,
+  type PainelTurma,
+} from "@/lib/data/painel";
+
+export function PainelAlunosView() {
+  const supabase = createClient();
+  const [busca, setBusca] = useState("");
+  const [turmaId, setTurmaId] = useState("");
+  const [turmas, setTurmas] = useState<PainelTurma[]>([]);
+  const [alunos, setAlunos] = useState<PainelAluno[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [erro, setErro] = useState("");
+  const [msg, setMsg] = useState("");
+  const [edit, setEdit] = useState<PainelAluno | null>(null);
+  const [confirmUser, setConfirmUser] = useState("");
+  const [saving, setSaving] = useState(false);
+
+  const [displayName, setDisplayName] = useState("");
+  const [nomeCompleto, setNomeCompleto] = useState("");
+  const [professor, setProfessor] = useState("");
+  const [dia, setDia] = useState("Seg");
+  const [turno, setTurno] = useState("08:00");
+
+  const carregar = useCallback(async () => {
+    setLoading(true);
+    setErro("");
+    try {
+      const [a, t] = await Promise.all([
+        painelListarAlunos(supabase, {
+          busca: busca || undefined,
+          turmaId: turmaId || null,
+        }),
+        painelListarTurmas(supabase),
+      ]);
+      setAlunos(a);
+      setTurmas(t);
+    } catch (e) {
+      setErro(e instanceof Error ? e.message : "Falha ao listar alunos");
+    } finally {
+      setLoading(false);
+    }
+  }, [supabase, busca, turmaId]);
+
+  useEffect(() => {
+    void carregar();
+  }, [carregar]);
+
+  function abrirEdit(a: PainelAluno) {
+    setEdit(a);
+    setDisplayName(a.display_name ?? "");
+    setNomeCompleto(a.nome_completo ?? "");
+    setProfessor(a.professor_nome ?? PROFESSORES_CADASTRO[0]);
+    setDia(a.dia_semana ?? "Seg");
+    setTurno(a.turno ?? "08:00");
+    setConfirmUser("");
+    setMsg("");
+    setErro("");
+  }
+
+  async function salvar() {
+    if (!edit) return;
+    setSaving(true);
+    setErro("");
+    setMsg("");
+    try {
+      await painelAtualizarAluno(supabase, {
+        profileId: edit.id,
+        displayName,
+        nomeCompleto,
+        professorNome: professor,
+        diaSemana: dia,
+        turno,
+      });
+      setMsg("Aluno atualizado.");
+      setEdit(null);
+      await carregar();
+    } catch (e) {
+      setErro(e instanceof Error ? e.message : "Erro ao salvar");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function apagar() {
+    if (!edit) return;
+    if (confirmUser.trim() !== edit.username) {
+      setErro("Digite o username exatamente para confirmar a exclusão.");
+      return;
+    }
+    setSaving(true);
+    setErro("");
+    try {
+      await painelApagarAlunoDb(supabase, edit.id);
+      const res = await fetch("/api/painel/delete-user", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ profileId: edit.id }),
+      });
+      if (!res.ok) {
+        const body = (await res.json().catch(() => null)) as {
+          error?: string;
+        } | null;
+        // Profile já removido; Auth pode falhar sem service role
+        console.warn("delete-user auth:", body?.error);
+      }
+      setMsg(`Aluno ${edit.username} removido do perfil.`);
+      setEdit(null);
+      await carregar();
+    } catch (e) {
+      setErro(e instanceof Error ? e.message : "Erro ao apagar");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  const horarios = horariosParaDia(dia);
+
+  return (
+    <div className="space-y-4">
+      <div>
+        <h2 className="text-xl font-bold">Alunos</h2>
+        <p className="text-sm text-muted">
+          Edite dados de cadastro ou apague contas (confirmação por username).
+        </p>
+      </div>
+
+      <Card className="flex flex-col gap-2 sm:flex-row sm:items-end">
+        <label className="flex-1 text-xs">
+          Busca
+          <input
+            className="mt-1 w-full rounded-lg border border-surface-border bg-background px-3 py-2 text-sm"
+            value={busca}
+            onChange={(e) => setBusca(e.target.value)}
+            placeholder="Nome, username ou ID"
+          />
+        </label>
+        <label className="flex-1 text-xs">
+          Turma
+          <select
+            className="mt-1 w-full rounded-lg border border-surface-border bg-background px-3 py-2 text-sm"
+            value={turmaId}
+            onChange={(e) => setTurmaId(e.target.value)}
+          >
+            <option value="">Todas</option>
+            {turmas.map((t) => (
+              <option key={t.id} value={t.id}>
+                {t.professor_nome} · {t.dia_semana} · {t.turno} ({t.alunos})
+              </option>
+            ))}
+          </select>
+        </label>
+        <Button type="button" onClick={() => void carregar()} disabled={loading}>
+          Filtrar
+        </Button>
+      </Card>
+
+      {erro && <p className="text-sm text-red-400">{erro}</p>}
+      {msg && <p className="text-sm text-[#58cc02]">{msg}</p>}
+
+      {loading ? (
+        <p className="text-sm text-muted">Carregando…</p>
+      ) : (
+        <div className="space-y-2">
+          {alunos.map((a) => (
+            <Card
+              key={a.id}
+              className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <div className="min-w-0">
+                <p className="font-semibold truncate">{a.display_name}</p>
+                <p className="text-xs text-muted truncate">
+                  @{a.username} · {a.professor_nome ?? "—"} ·{" "}
+                  {a.dia_semana ?? "—"} {a.turno ?? ""}
+                </p>
+              </div>
+              <Button type="button" size="sm" variant="outline" onClick={() => abrirEdit(a)}>
+                Editar
+              </Button>
+            </Card>
+          ))}
+          {alunos.length === 0 && (
+            <p className="text-sm text-muted">Nenhum aluno encontrado.</p>
+          )}
+        </div>
+      )}
+
+      {edit && (
+        <Card className="space-y-3 border-accent/30">
+          <h3 className="font-bold">Editar @{edit.username}</h3>
+          <label className="block text-xs">
+            Nome de exibição
+            <input
+              className="mt-1 w-full rounded-lg border border-surface-border bg-background px-3 py-2 text-sm"
+              value={displayName}
+              onChange={(e) => setDisplayName(e.target.value)}
+            />
+          </label>
+          <label className="block text-xs">
+            Nome completo
+            <input
+              className="mt-1 w-full rounded-lg border border-surface-border bg-background px-3 py-2 text-sm"
+              value={nomeCompleto}
+              onChange={(e) => setNomeCompleto(e.target.value)}
+            />
+          </label>
+          <div className="grid gap-2 sm:grid-cols-3">
+            <label className="text-xs">
+              Professor
+              <select
+                className="mt-1 w-full rounded-lg border border-surface-border bg-background px-3 py-2 text-sm"
+                value={professor}
+                onChange={(e) => setProfessor(e.target.value)}
+              >
+                {PROFESSORES_CADASTRO.map((p) => (
+                  <option key={p} value={p}>
+                    {p}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="text-xs">
+              Dia
+              <select
+                className="mt-1 w-full rounded-lg border border-surface-border bg-background px-3 py-2 text-sm"
+                value={dia}
+                onChange={(e) => setDia(e.target.value)}
+              >
+                {DIAS_CADASTRO.map((d) => (
+                  <option key={d} value={d}>
+                    {d}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="text-xs">
+              Horário
+              <select
+                className="mt-1 w-full rounded-lg border border-surface-border bg-background px-3 py-2 text-sm"
+                value={turno}
+                onChange={(e) => setTurno(e.target.value)}
+              >
+                {horarios.map((h) => (
+                  <option key={h} value={h}>
+                    {labelHorarioCadastro(h)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Button type="button" onClick={() => void salvar()} disabled={saving}>
+              Salvar
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={() => setEdit(null)}
+              disabled={saving}
+            >
+              Cancelar
+            </Button>
+          </div>
+          <div className="border-t border-surface-border pt-3 space-y-2">
+            <p className="text-xs text-red-400 font-semibold">Zona de exclusão</p>
+            <p className="text-[11px] text-muted">
+              Digite <strong>{edit.username}</strong> para confirmar.
+            </p>
+            <input
+              className="w-full rounded-lg border border-red-500/40 bg-background px-3 py-2 text-sm"
+              value={confirmUser}
+              onChange={(e) => setConfirmUser(e.target.value)}
+              placeholder={edit.username}
+            />
+            <Button
+              type="button"
+              variant="outline"
+              className="border-red-500/50 text-red-400"
+              disabled={saving}
+              onClick={() => void apagar()}
+            >
+              Apagar aluno
+            </Button>
+          </div>
+        </Card>
+      )}
+    </div>
+  );
+}

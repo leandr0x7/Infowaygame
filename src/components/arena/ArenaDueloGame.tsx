@@ -15,6 +15,7 @@ import type { QuizAnswerPayload } from "@/components/quiz/QuizQuestionRenderer";
 import { FeedbackCard } from "@/components/quiz/FeedbackCard";
 import { buildArenaRpcParams, buildTimeoutRpcParams } from "@/lib/quiz/arena-answer";
 import { ArenaDueloResult } from "@/components/arena/ArenaDueloResult";
+import type { ArenaReviewItem } from "@/components/arena/ArenaRoundReview";
 import { ArenaDueloWaiting } from "@/components/arena/ArenaDueloWaiting";
 import { ArenaDueloCountdown } from "@/components/arena/ArenaDueloCountdown";
 import { ArenaSocialArea } from "@/components/arena/social/ArenaSocialArea";
@@ -38,6 +39,7 @@ export function ArenaDueloGame() {
   const salaCustom = useSalaCustom();
 
   const acertosRef = useRef(0);
+  const historicoRef = useRef<ArenaReviewItem[]>([]);
   const questaoInicioRef = useRef(0);
   const timerKeyRef = useRef(0);
   const timeoutAdvanceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -51,6 +53,7 @@ export function ArenaDueloGame() {
   const [loading, setLoading] = useState(false);
   const [erro, setErro] = useState("");
   const [resultadoDuelo, setResultadoDuelo] = useState<DueloResultData | null>(null);
+  const [historicoRodada, setHistoricoRodada] = useState<ArenaReviewItem[]>([]);
   const [aguardandoOponente, setAguardandoOponente] = useState(false);
   const [dueloWaitStats, setDueloWaitStats] = useState({
     meusPontos: 0,
@@ -94,6 +97,8 @@ export function ArenaDueloGame() {
 
   const resetJogo = useCallback(() => {
     acertosRef.current = 0;
+    historicoRef.current = [];
+    setHistoricoRodada([]);
     setIndex(0);
     setPontosRodada(0);
     setSelectedId(null);
@@ -230,7 +235,19 @@ export function ArenaDueloGame() {
       pontos: number;
       explicacao: string | null;
       timeout?: boolean;
+      resposta_correta?: string | null;
     };
+
+    historicoRef.current = [
+      ...historicoRef.current,
+      {
+        ordem: q.ordem,
+        enunciado: q.enunciado,
+        correta: res.correta,
+        respostaCorreta: res.resposta_correta ?? null,
+        explicacao: res.explicacao,
+      },
+    ];
 
     setFeedbackCorreta(res.correta);
     setFeedbackExplicacao(
@@ -283,6 +300,7 @@ export function ArenaDueloGame() {
     }
 
     if (!salaDueloId) return;
+    setHistoricoRodada([...historicoRef.current]);
     setFase("fim");
     setLoading(true);
 
@@ -362,13 +380,18 @@ export function ArenaDueloGame() {
 
   function pedirRevanche(slug: TrilhaDueloSlug, nome: string) {
     if (!oponenteDueloId) return;
-    matchmaking.enviarConvite(
-      oponenteDueloId,
-      oponenteDueloNome,
-      slug,
-      nome,
-      { revanche: true }
-    );
+    void (async () => {
+      const res = await matchmaking.enviarConvite(
+        oponenteDueloId,
+        oponenteDueloNome,
+        slug,
+        nome,
+        { revanche: true }
+      );
+      if (!res.success) {
+        setErro(res.error);
+      }
+    })();
   }
 
   if (fase === "sala_lobby" && salaCustom.sala) {
@@ -463,6 +486,7 @@ export function ArenaDueloGame() {
           result={resultadoDuelo}
           onContinue={voltarMenu}
           onRevanche={pedirRevanche}
+          review={historicoRodada}
           conviteEnviado={
             matchmaking.conviteEnviado?.para_id === oponenteDueloId &&
             matchmaking.conviteEnviado?.revanche === true
@@ -596,7 +620,7 @@ export function ArenaDueloGame() {
           <Swords className="text-fuchsia-400" size={22} /> Duelo
         </h1>
         <p className="text-sm text-muted mt-1">
-          Desafie amigos em tempo real — convites expiram em 15 segundos.
+          Desafie amigos em tempo real — convites expiram em 30 segundos.
         </p>
       </div>
 

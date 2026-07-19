@@ -19,8 +19,10 @@ import {
   parsePracticeConfig,
 } from "@/lib/simulator/parse-config";
 import { sortQuestoesPorDificuldade } from "@/lib/quiz/dificuldade";
+import { isIpdRedesModulo } from "@/lib/quiz/redes-competicao";
 import { fetchRevisoesPendentes } from "@/lib/data/revisao";
 import type { Questao } from "@/types/database";
+import Link from "next/link";
 
 const MILESTONES = [25, 50, 75, 100];
 
@@ -259,6 +261,7 @@ export default function QuizPage() {
   const [resume, setResume] = useState<QuizResumeState | null>(null);
   const [loading, setLoading] = useState(true);
   const [streak, setStreak] = useState(0);
+  const [blockedRedes, setBlockedRedes] = useState(false);
   const supabase = createClient();
 
   useEffect(() => {
@@ -266,7 +269,7 @@ export default function QuizPage() {
       const [{ data: licao }, { data: streakRow }] = await Promise.all([
         supabase
           .from("licoes")
-          .select("id, modulos(trilhas(slug))")
+          .select("id, modulo_id, modulos(trilhas(slug))")
           .eq("id", licaoId)
           .single(),
         supabase.auth.getUser().then(async ({ data: { user } }) => {
@@ -278,6 +281,12 @@ export default function QuizPage() {
             .maybeSingle();
         }),
       ]);
+
+      if (licao?.modulo_id && isIpdRedesModulo(licao.modulo_id)) {
+        setBlockedRedes(true);
+        setLoading(false);
+        return;
+      }
 
       const slug =
         (licao?.modulos as { trilhas?: { slug?: string } } | null)?.trilhas
@@ -385,6 +394,19 @@ export default function QuizPage() {
     }
     load();
   }, [licaoId, supabase]);
+
+  if (blockedRedes) {
+    return (
+      <div className="space-y-4 py-12 text-center">
+        <p className="text-sm text-muted">
+          Este conteúdo de redes agora aparece só na Competição da Arena.
+        </p>
+        <Link href="/aprender" className="text-sm font-semibold text-accent">
+          Voltar ao Aprender
+        </Link>
+      </div>
+    );
+  }
 
   if (loading) {
     return (

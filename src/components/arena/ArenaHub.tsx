@@ -6,7 +6,6 @@ import { ArrowLeft, Swords } from "@/lib/icons/game";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { ArenaModeSelector } from "@/components/arena/ArenaModeSelector";
 import { ArenaLeagueHeader } from "@/components/arena/ArenaLeagueHeader";
-import { ArenaLeaderboardPreview } from "@/components/arena/ArenaLeaderboardPreview";
 import { ArenaRankingSection } from "@/components/arena/ArenaRankingSection";
 import { PatentesInfoModal } from "@/components/gamification/PatentesInfoModal";
 import { useArenaRanking } from "@/hooks/useArenaRanking";
@@ -16,6 +15,7 @@ export function ArenaHub() {
 
   const pontos = ranking?.pontos_temporada ?? 0;
   const posicao = ranking?.posicao ?? null;
+  const isTop3 = posicao !== null && posicao <= 3;
 
   return (
     <div className="space-y-6">
@@ -24,7 +24,7 @@ export function ArenaHub() {
           <Swords className="text-accent" size={22} /> Arena
         </h1>
         <p className="text-sm text-muted mt-1">
-          Competição acumulativa, treino livre ou duelo contra amigos.
+          Competição, treino livre ou duelo contra amigos.
         </p>
       </div>
 
@@ -32,15 +32,16 @@ export function ArenaHub() {
         <div className="absolute right-3 top-3 z-10">
           <PatentesInfoModal
             pontosAtuais={pontos}
-            isTop3Global={posicao !== null && posicao <= 3}
+            isTop3Global={isTop3}
           />
         </div>
         <ArenaLeagueHeader ranking={ranking} loading={rankingLoading} />
       </div>
 
-      <ArenaModeSelector />
-
-      <ArenaLeaderboardPreview ranking={ranking} loading={rankingLoading} />
+      <ArenaModeSelector
+        pontosTemporada={pontos}
+        isTop3Global={isTop3}
+      />
 
       <ArenaRankingSection />
     </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ConviteDueloModal } from "@/components/arena/social/ConviteDueloModal";
 import { ConviteRecusadoToast } from "@/components/notifications/ConviteRecusadoToast";
@@ -18,9 +18,20 @@ export function GlobalSocialOverlays() {
   const [toastDismissedId, setToastDismissedId] = useState<string | null>(null);
 
   const limparConvite = matchmaking.limparConvite;
+  const pauseConviteExpiry = matchmaking.pauseConviteExpiry;
+  const resumeConviteExpiry = matchmaking.resumeConviteExpiry;
+
   const handleDismissRecusa = useCallback(() => {
     limparConvite();
   }, [limparConvite]);
+
+  // Congela o TTL do convite enquanto o aluno está em partida — senão o modal
+  // fica oculto e o timer zera antes de sair do quiz/duelo.
+  useEffect(() => {
+    if (!inGameplay) return;
+    pauseConviteExpiry();
+    return () => resumeConviteExpiry();
+  }, [inGameplay, pauseConviteExpiry, resumeConviteExpiry]);
 
   const pedidoAmizade = useMemo(() => {
     return (

@@ -3,6 +3,9 @@
 import { useRouter } from "next/navigation";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { AuthRole } from "@/components/auth/RolePicker";
+import { isGestorEducacaoEmail } from "@/lib/auth/gestor-educacao";
+import { isPainelDevEmail } from "@/lib/auth/painel-dev";
+import { PENDING_CODIGO_KEY } from "@/lib/data/painel";
 
 /** Após login válido, envia para a área correta conforme o perfil do usuário logado. */
 export async function redirectAfterLogin(
@@ -16,6 +19,29 @@ export async function redirectAfterLogin(
 
   if (!user) {
     router.replace("/login");
+    return;
+  }
+
+  try {
+    const pending = sessionStorage.getItem(PENDING_CODIGO_KEY);
+    if (pending) {
+      router.replace(`/resgatar?c=${encodeURIComponent(pending)}`);
+      router.refresh();
+      return;
+    }
+  } catch {
+    /* sessionStorage indisponível */
+  }
+
+  if (isPainelDevEmail(user.email)) {
+    router.replace("/painel");
+    router.refresh();
+    return;
+  }
+
+  if (isGestorEducacaoEmail(user.email)) {
+    router.replace("/gestor");
+    router.refresh();
     return;
   }
 

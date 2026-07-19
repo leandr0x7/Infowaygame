@@ -20,7 +20,7 @@ export function ConviteDueloModal({
   onRecusar,
   loading,
 }: ConviteDueloModalProps) {
-  const [segundos, setSegundos] = useState(15);
+  const [segundos, setSegundos] = useState(30);
 
   useEffect(() => {
     if (!convite) return;

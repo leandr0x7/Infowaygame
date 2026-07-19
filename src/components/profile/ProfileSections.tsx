@@ -121,6 +121,23 @@ export function ProfileHeader({
       animate={{ opacity: 1, y: 0 }}
       className="flex flex-col items-center gap-3 py-4"
     >
+      {patente && pontosArena != null && (
+        <div className="flex w-full flex-col items-center gap-1.5 pt-1">
+          <PatenteTrigger
+            patente={patente}
+            pontosAtuais={pontosArena}
+            className="flex items-center justify-center"
+          >
+            <PatenteIcon patente={patente} size="xl" />
+          </PatenteTrigger>
+          <PatenteBadge
+            pontos={pontosArena}
+            isTop3Global={isTop3Global}
+            size="sm"
+            showPoints
+          />
+        </div>
+      )}
       <motion.div
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
@@ -133,15 +150,6 @@ export function ProfileHeader({
             <OnlineStatusDot online={online ?? false} size="md" />
           </span>
         )}
-        {patente && (
-          <PatenteTrigger
-            patente={patente}
-            pontosAtuais={pontosArena}
-            className="absolute -bottom-1 -left-1 flex h-9 w-9 items-center justify-center"
-          >
-            <PatenteIcon patente={patente} size="lg" />
-          </PatenteTrigger>
-        )}
       </motion.div>
       <div className="text-center">
         <h1 className="text-xl font-bold">{profileDisplayName(profile)}</h1>
@@ -150,16 +158,6 @@ export function ProfileHeader({
           <p className="text-xs mt-1 text-muted">
             {onlineStatusLabel(lastSeenAt)}
           </p>
-        )}
-        {patente && pontosArena != null && (
-          <div className="mt-2 flex justify-center">
-            <PatenteBadge
-              pontos={pontosArena}
-              isTop3Global={isTop3Global}
-              size="sm"
-              showPoints
-            />
-          </div>
         )}
       </div>
       {turmaLabel && (

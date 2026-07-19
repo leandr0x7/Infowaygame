@@ -96,19 +96,10 @@ function FriendActionButton({
 
   if (rel === "friends") {
     return (
-      <div className="flex items-center gap-2 shrink-0">
-        <Link
-          href={`/amigos?chat=${encodeURIComponent(friend.username)}`}
-          title={`Mensagem para ${profilePublicName(friend)}`}
-          className="inline-flex items-center justify-center h-7 w-7 rounded-lg border border-accent/30 bg-accent/10 text-accent hover:bg-accent/20 transition-colors"
-        >
-          <MessageCircle size={14} />
-        </Link>
-        <span className="inline-flex items-center gap-1 text-xs text-accent font-medium">
-          <UserCheck size={12} />
-          Amigos
-        </span>
-      </div>
+      <span className="inline-flex items-center gap-1 text-xs text-accent font-medium shrink-0">
+        <UserCheck size={12} />
+        Amigos
+      </span>
     );
   }
 
@@ -255,13 +246,14 @@ export function ProfileFriendsSection({
     return null;
   }
 
-  const visible = friends.slice(0, MAX_VISIBLE);
+  const visibleAvatars = friends.slice(0, MAX_VISIBLE);
   const overflow = friends.length - MAX_VISIBLE;
-  const showExpand = !isOwn && friends.length > 0;
+  const listFriends = expanded ? friends : friends.slice(0, MAX_VISIBLE);
+  const canExpand = friends.length > MAX_VISIBLE;
 
   return (
     <Card className="mb-4 space-y-3 p-4">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-2">
         <h2 className="text-sm font-bold">
           Amigos{" "}
           <span className="text-muted font-normal">({friends.length})</span>
@@ -271,54 +263,24 @@ export function ProfileFriendsSection({
             Ver todos
           </Link>
         )}
-        {showExpand && (
-          <button
-            type="button"
-            onClick={() => setExpanded((e) => !e)}
-            className="flex items-center gap-1 text-xs text-accent font-medium"
-          >
-            {expanded ? (
-              <>
-                Ocultar <ChevronUp size={14} />
-              </>
-            ) : (
-              <>
-                Ver lista <ChevronDown size={14} />
-              </>
-            )}
-          </button>
-        )}
       </div>
 
       <div className="flex items-center gap-1">
-        {visible.map((friend) => {
-          const canMessage =
-            isOwn || friend.relacao === "friends";
-          return (
-            <div
-              key={friend.id}
-              className="relative -ml-1 first:ml-0 hover:z-10 group"
+        {visibleAvatars.map((friend) => (
+          <div
+            key={friend.id}
+            className="relative -ml-1 first:ml-0 hover:z-10"
+          >
+            <Link
+              href={`/perfil/${encodeURIComponent(friend.username)}`}
+              title={profilePublicName(friend)}
+              className="block hover:scale-110 transition-transform"
             >
-              <Link
-                href={`/perfil/${encodeURIComponent(friend.username)}`}
-                title={profilePublicName(friend)}
-                className="block hover:scale-110 transition-transform"
-              >
-                <FriendAvatar friend={friend} showStatus />
-              </Link>
-              {canMessage && (
-                <Link
-                  href={buildAmigosChatUrl(friend.username)}
-                  title={`Mensagem para ${profilePublicName(friend)}`}
-                  className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-accent text-white shadow-sm opacity-0 group-hover:opacity-100 transition-opacity hover:scale-110"
-                >
-                  <MessageCircle size={10} />
-                </Link>
-              )}
-            </div>
-          );
-        })}
-        {overflow > 0 && (
+              <FriendAvatar friend={friend} showStatus />
+            </Link>
+          </div>
+        ))}
+        {overflow > 0 && !expanded && (
           <button
             type="button"
             onClick={() => setExpanded(true)}
@@ -330,23 +292,23 @@ export function ProfileFriendsSection({
         )}
       </div>
 
-      {friends.length > 0 && (isOwn || expanded) && (
-        <ul className="space-y-2 pt-1 border-t border-surface-border">
-          {friends.map((friend) => (
-            <li
-              key={friend.id}
-              className="flex items-center justify-between gap-2"
+      <ul className="space-y-2 pt-1 border-t border-surface-border">
+        {listFriends.map((friend) => (
+          <li
+            key={friend.id}
+            className="flex items-center justify-between gap-2"
+          >
+            <Link
+              href={`/perfil/${encodeURIComponent(friend.username)}`}
+              className="flex items-center gap-2 min-w-0 hover:opacity-80"
             >
-              <Link
-                href={`/perfil/${encodeURIComponent(friend.username)}`}
-                className="flex items-center gap-2 min-w-0 hover:opacity-80"
-              >
-                <FriendAvatar friend={friend} size="sm" showStatus />
-                <span className="text-sm font-medium truncate">
-                  {profilePublicName(friend)}
-                </span>
-                <OnlineStatusDot online={friend.online} />
-              </Link>
+              <FriendAvatar friend={friend} size="sm" showStatus />
+              <span className="text-sm font-medium truncate">
+                {profilePublicName(friend)}
+              </span>
+              <OnlineStatusDot online={friend.online} />
+            </Link>
+            <div className="flex items-center gap-2 shrink-0">
               <FriendActionButton
                 friend={friend}
                 onAction={handleFriendAction}
@@ -355,15 +317,33 @@ export function ProfileFriendsSection({
               {(isOwn || friend.relacao === "friends") && (
                 <Link
                   href={buildAmigosChatUrl(friend.username)}
-                  className="inline-flex items-center gap-1 text-xs text-accent font-medium hover:underline shrink-0"
+                  className="inline-flex items-center justify-center h-7 w-7 rounded-lg border border-accent/30 bg-accent/10 text-accent hover:bg-accent/20 transition-colors"
+                  title={`Mensagem para ${profilePublicName(friend)}`}
                 >
-                  <MessageCircle size={12} />
-                  Mensagem
+                  <MessageCircle size={14} />
                 </Link>
               )}
-            </li>
-          ))}
-        </ul>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      {canExpand && (
+        <button
+          type="button"
+          onClick={() => setExpanded((e) => !e)}
+          className="flex w-full items-center justify-center gap-1 py-1.5 text-xs text-accent font-medium hover:underline"
+        >
+          {expanded ? (
+            <>
+              Mostrar menos <ChevronUp size={16} />
+            </>
+          ) : (
+            <>
+              Ver mais amigos <ChevronDown size={16} />
+            </>
+          )}
+        </button>
       )}
     </Card>
   );

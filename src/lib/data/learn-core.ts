@@ -4,6 +4,7 @@ import {
   normalizeTrilhaSlug,
 } from "@/lib/quiz/fase1-slugs";
 import { fetchFase1Concluida } from "@/lib/data/fase1-unlock";
+import { isIpdRedesModulo } from "@/lib/quiz/redes-competicao";
 
 export interface TrilhaResumo {
   id: string;
@@ -175,7 +176,7 @@ export async function fetchLearnPathData(
     return null;
   }
 
-  const [{ data: modulos }, { data: progresso }] = await Promise.all([
+  const [{ data: modulosRaw }, { data: progresso }] = await Promise.all([
     supabase
       .from("modulos")
       .select("*")
@@ -187,11 +188,14 @@ export async function fetchLearnPathData(
       .eq("profile_id", userId),
   ]);
 
+  // Redes (IPD M4) fica só na Competição — fora do caminho Aprender
+  const modulos = (modulosRaw ?? []).filter((m) => !isIpdRedesModulo(m.id));
+
   const progressMap = new Map(
     (progresso ?? []).map((p) => [p.licao_id, p.status])
   );
 
-  const moduloIds = (modulos ?? []).map((m) => m.id);
+  const moduloIds = modulos.map((m) => m.id);
   const { data: licoes, error: licoesError } =
     moduloIds.length > 0
       ? await supabase
@@ -223,7 +227,7 @@ export async function fetchLearnPathData(
     };
   });
 
-  const modulosPath: ModuloPath[] = (modulos ?? []).map((m) => {
+  const modulosPath: ModuloPath[] = modulos.map((m) => {
     const licoesMod = licoesComProgresso
       .filter((l) => l.modulo_id === m.id)
       .sort((a, b) => a.ordem - b.ordem);

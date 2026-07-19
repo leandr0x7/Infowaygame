@@ -5,6 +5,7 @@ import { CheckCircle2, Lock, Circle } from "@/lib/icons/game";
 import { ChevronRight } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import type { AtividadeComStatus } from "@/types/database";
+import { labelLiberacaoAtividade } from "@/lib/gamification/atividade-progresso";
 
 type AtividadeCardProps = {
   atividade: AtividadeComStatus;
@@ -23,6 +24,8 @@ export function AtividadeCard({ atividade }: AtividadeCardProps) {
     <Lock size={20} className="text-muted shrink-0" />
   );
 
+  const lockedHint = labelLiberacaoAtividade(atividade.dias_restantes);
+
   const inner = (
     <Card
       className={`flex items-center gap-3 p-3 transition-colors ${
@@ -39,9 +42,7 @@ export function AtividadeCard({ atividade }: AtividadeCardProps) {
           <p className="text-xs text-green-400 mt-0.5">Enviada</p>
         )}
         {!disponivel && !concluida && (
-          <p className="text-xs text-muted mt-0.5">
-            Conclua a aula anterior
-          </p>
+          <p className="text-xs text-muted mt-0.5">{lockedHint}</p>
         )}
       </div>
       {disponivel && <ChevronRight size={18} className="text-muted shrink-0" />}

@@ -10,7 +10,7 @@ const TURNO_LABEL: Record<string, string> = {
 };
 
 /**
- * Identificação curta da turma, ex.: "Informática · Seg · Noite · Prof. Leandro".
+ * Identificação curta da turma, ex.: "Informática · Seg · Noite · Professor Leandro".
  * Ignora campos ausentes para nunca quebrar a UI.
  */
 export function formatTurma(turma: Partial<Turma> | null | undefined): string {
@@ -22,7 +22,7 @@ export function formatTurma(turma: Partial<Turma> | null | undefined): string {
     const t = turma.turno.trim();
     partes.push(/^\d{1,2}:\d{2}$/.test(t) ? t : (TURNO_LABEL[t] ?? t));
   }
-  if (turma.professor_nome) partes.push(`Prof. ${turma.professor_nome}`);
+  if (turma.professor_nome) partes.push(`Professor ${turma.professor_nome}`);
   if (partes.length === 0) return turma.nome ?? "";
   return partes.join(" · ");
 }

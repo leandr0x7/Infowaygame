@@ -4,6 +4,86 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-07-18] — Super Painel Dev (MVP)
+
+- **O que foi alterado:** Painel exclusivo em `/painel` para `leandrostfj@gmail.com` (hub + Alunos + Atividades + Códigos/QR). Login desse e-mail cai no Super Painel, com atalhos Professor / Jogo. Migrations `20260807`/`20260808`: `is_painel_dev`, audit log, liberações, marcar atividades concluidas, códigos `bonus_pontos` + `resgatar_codigo_painel`. Página `/resgatar?c=`. API `DELETE` Auth opcional.
+- **Por que foi alterado:** Operar alunos, retroativo de atividades (meio do ano) e dinâmicas de pontos sem SQL/código; sem misturar com `/gestor` nem `/professor`.
+- **Impacto no Sistema:** Coordenador e professores inalterados. Checklist: login Dev → `/painel`; editar turma; marcar feitas → gestor sobe %; QR → +PA uma vez.
+
+---
+
+## [2026-07-18] — Redes só na Competição + revisão rápida pós-partida
+
+- **O que foi alterado:** Questões do módulo IPD Redes (quizzes `…212–216`) saem do Aprender, Treino e Duelo; em Competição entram **somente como última questão** (7 gerais + 1 redes). Migration `20260806_redes_so_competicao_ultima.sql`. Responders passam `resposta_correta`. UI `ArenaRoundReview` em Competição/Duelo/Treino (memória da rodada, limpa ao sair/recomeçar).
+- **Por que foi alterado:** Separar redes do caminho IPD e usá-las só na Competição; permitir ver acertos/erros e gabarito logo após a partida.
+- **Impacto no Sistema:** Migration aplicada no Supabase. Aprender deixa de listar o módulo 4 de redes; URL direta de lição redes é bloqueada.
+
+---
+
+## [2026-07-18] — UI: seletor de assunto no duelo e modal da patente
+
+- **O que foi alterado:**
+  - `AmigosGrid` (`DesafiarPopover`): lista de assuntos deixou de ser um popover absoluto preso à largura do botão Desafiar; agora abre modal via `createPortal` (bottom sheet no mobile, painel `max-w-md` no desktop), com linhas legíveis e scroll.
+  - `PatenteDetailModal`: render via portal em `document.body` (não herda containing block de ancestrais com `transform`); dialog com largura fixa `min(100%,22rem)` + `shrink-0`.
+  - `TopStatsBar`: centralização da patente com grid `1fr auto 1fr` em vez de `absolute` + `-translate-x-1/2` (que quebrava `position: fixed` do modal).
+  - `PatenteIcon`: dimensões explícitas no wrapper e na `Image` (`object-contain`), evitando stretch.
+- **Por que foi alterado:** No desktop, o seletor de módulo do desafio ficava numa “fresta” estreita; o popup da patente no header ainda esticava porque `fixed` ficava relativo ao wrapper com translate.
+- **Impacto no Sistema:** Só frontend. Sem migration. Vale retestar Desafiar em Amigos/Arena e clique na patente do header em desktop largo.
+
+---
+
+## [2026-07-18] — Patente modal, rename trilha segurança, intervalo 7 dias em Atividades
+
+- **O que foi alterado:**
+  - `PatenteDetailModal` / `PatentesInfoModal`: centralização via flex (evita conflito Framer Motion × `-translate-*` que esticava o popup); `PatenteIcon` com `object-contain` e limites de tamanho.
+  - Renomeação de display **Segurança Digital** → **Introdução à segurança digital** (`trilhas.nome`, seeds/constantes, Arena/Duelo labels, material digital, INFO_ARCH). Slug `seguranca_informacao` inalterado.
+  - Atividades: cooldown de **7 dias** entre aulas (`ordem_global`). Client em `atividade-progresso.ts` + UI (“Liberada em X dias”); server com `atividade_esta_liberada`, trigger em INSERT e RPC `enviar_atividade_resposta` (migration `20260805_atividades_intervalo_7_dias.sql`).
+- **Por que foi alterado:** Popup da patente bugado/esticado no header; nome pedagógico do módulo; ritmo de uma atividade por semana na apostila, sem misturar com Arena.
+- **Impacto no Sistema:** Migration já aplicada no projeto remoto `erwpykvdhqckdmtfjizw`. Ambientes locais precisam rodar a migration. Reenviar respostas de uma atividade já concluída **não** reinicia o relógio de 7 dias. Primeira atividade da sequência permanece livre.
+
+---
+
+## [2026-07-18] — Correção do fluxo de convite de duelo entre amigos
+
+- **O que foi alterado:**
+  - `useArenaMatchmaking.ts`: TTL 30s; TTL local no destinatário (anti clock-skew); bloqueio de envio sem `SUBSCRIBED`; `await` no broadcast; timers de entrada/saída separados; pause/resume do TTL (aba oculta + gameplay); refs estáveis em aceitar/recusar; restaura convite se `criar_duelo` falhar.
+  - `GlobalSocialOverlays.tsx`: pausa o TTL enquanto `useIsInGameplay` (quiz/atividade/duelo em foco).
+  - `ArenaSocialArea` / `AmigosGrid`: feedback de erro se o envio falhar; Desafiar desabilitado sem lobby conectado.
+  - `/amigos`: **bug crítico** — escolher módulo só redirecionava para `/pratica/duelo?amigo=…` sem chamar `enviarConvite` (slug ignorado). Agora envia o convite de verdade e só então navega.
+  - Copy/UI de 15s → 30s (`ArenaDueloGame`, `ArenaDueloResult`, `ConviteDueloModal`).
+- **Por que foi alterado:** Relatos intermitentes de “escolhi o assunto e o convite não foi” / “não chegou no outro celular”, especialmente em mobile.
+- **Impacto no Sistema:** Só frontend + Realtime broadcast. Ambos os aparelhos ainda precisam estar online e inscritos em `lobby_geral`. Notificação `desafio_duelo` continua só informativa (não reconstrói o convite). Sem migration.
+
+---
+
+## [2026-07-18] — Super Painel do Gestor + UI header/ranking/cadastro
+
+- **O que foi alterado:**
+  - Header (`TopStatsBar`): ícone de patente centralizado no meio do header.
+  - Ranking Arena: ordem das abas = Global → Minha turma → Amigos → Patentes.
+  - Cadastro: labels `Prof.` → `Professor` (select e `formatTurma`).
+  - Novo Super Painel do Gestor de Educação em `/gestor`, `/gestor/turmas`, `/gestor/modulos`, `/gestor/professores`.
+  - Auth: redirect pós-login para `/gestor` quando e-mail for `infowaypro@gmail.com`; gate por allowlist + role `admin`.
+  - Migration/RPC `is_gestor_educacao` + `gestor_painel_atividades` (agregados por turma/professor/módulo).
+  - Conta Auth criada: `infowaypro@gmail.com` (role admin / username `gestor_educacao`).
+- **Por que foi alterado:** Pedido de monitoramento pedagógico das entregas de atividades por todas as turmas, sem misturar com Arena/Duelo, além de polish de UI.
+- **Impacto no Sistema:** Rodar migration `20260804_gestor_educacao_painel.sql` se ainda não aplicada no ambiente local. Login do gestor usa Auth normal (senha não fica no client). Painel isolado do fluxo aluno/professor.
+
+---
+
+## [2026-07-18] — Ajustes de UI: Atividades, Arena, ofensiva, ranking e perfil
+
+- **O que foi alterado:**
+  - Hub `/atividades` com áreas **Material digital** (`/atividades/material`, placeholders por assunto) e **Atividades** (`/atividades/lista`).
+  - Arena: removido preview do top 5 (`ArenaLeaderboardPreview`) e o card de countdown da temporada; Competição usa ícone da **patente atual** (seletor, rodada e resultado).
+  - Aprender: texto **«Ofensiva acesa hoje»** e visual de notificação (não botão) em `AprenderStreakCard`.
+  - Ranking Arena: aba **Amigos** entre Patentes e Minha turma; pontos via `listar_amigos`.
+  - Amigos: `PatenteIcon` real ao lado dos PA; perfil com patente centralizada no topo; lista de amigos do perfil limitada a 5 + seta para expandir; removido balão de mensagem à esquerda do ícone de amigos.
+- **Por que foi alterado:** Pedido de polish de UX nas áreas Atividades, Arena, Aprender, ranking, amigos e perfil.
+- **Impacto no Sistema:** Só frontend; sem migration. Links de material digital ficam prontos para preenchimento futuro.
+
+---
+
 ## [2026-07-17] — Feedback visual ao recusar desafio de duelo
 
 - **O que foi alterado:** Broadcast de recusa inclui `para_nome`; estado `conviteRecusadoNome`; toast vermelho animado (`ConviteRecusadoToast`) no overlay global; mesma linguagem na tela de resultado de revanche.

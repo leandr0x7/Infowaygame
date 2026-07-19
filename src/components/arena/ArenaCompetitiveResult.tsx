@@ -2,13 +2,18 @@
 
 import { useEffect } from "react";
 import { motion } from "framer-motion";
-import { Trophy, Zap, Target, Hash } from "@/lib/icons/game";
+import { Zap, Target, Hash } from "@/lib/icons/game";
 import { Button } from "@/components/ui/Button";
 import { Confetti } from "@/components/rewards/Confetti";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 import { PatenteBadge } from "@/components/gamification/PatenteBadge";
+import { PatenteIcon } from "@/components/gamification/PatenteIcon";
 import { getPatente } from "@/lib/gamification/patentes";
 import { useSounds } from "@/contexts/SoundsContext";
+import {
+  ArenaRoundReview,
+  type ArenaReviewItem,
+} from "@/components/arena/ArenaRoundReview";
 
 export interface ArenaCompetitiveResultData {
   pontos_rodada: number;
@@ -26,12 +31,14 @@ export interface ArenaCompetitiveResultData {
 interface ArenaCompetitiveResultProps {
   result: ArenaCompetitiveResultData;
   isTop3Global?: boolean;
+  review?: ArenaReviewItem[];
   onContinue: () => void;
 }
 
 export function ArenaCompetitiveResult({
   result,
   isTop3Global = false,
+  review = [],
   onContinue,
 }: ArenaCompetitiveResultProps) {
   const { playComplete, playStreak } = useSounds();
@@ -61,7 +68,7 @@ export function ArenaCompetitiveResult({
         animate={{ scale: 1 }}
         className={`flex h-24 w-24 items-center justify-center rounded-full border-2 ${patente.borderClass} ${patente.cardClass}`}
       >
-        <Trophy size={48} className={patente.iconClass} />
+        <PatenteIcon patente={patente} size="xl" />
       </motion.div>
 
       <div>
@@ -131,6 +138,8 @@ export function ArenaCompetitiveResult({
           {result.pontos_temporada.toLocaleString("pt-BR")} pontos
         </span>
       </div>
+
+      {!abandoned && review.length > 0 && <ArenaRoundReview items={review} />}
 
       <Button variant="duolingo" size="lg" fullWidth onClick={onContinue}>
         {abandoned ? "Voltar à competição" : "Jogar outra rodada"}

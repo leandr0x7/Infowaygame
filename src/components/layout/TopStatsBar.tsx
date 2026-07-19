@@ -37,69 +37,73 @@ export function TopStatsBar({
   const patente = getPatente(pontosArena, isTop3);
 
   return (
-    <div className="flex items-center gap-2 px-4 py-3">
-      <motion.div className="flex items-center gap-1.5 rounded-full bg-surface-elevated border border-surface-border px-3 py-1.5">
-        <span className="text-[10px] font-black tracking-wide text-accent">XP</span>
-        <AnimatedCounter value={xp} format={formatXp} className="text-sm font-bold" pulseOnChange />
-      </motion.div>
+    <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-3">
+      <div className="flex min-w-0 items-center gap-2">
+        <motion.div className="flex items-center gap-1.5 rounded-full bg-surface-elevated border border-surface-border px-3 py-1.5">
+          <span className="text-[10px] font-black tracking-wide text-accent">XP</span>
+          <AnimatedCounter value={xp} format={formatXp} className="text-sm font-bold" pulseOnChange />
+        </motion.div>
 
-      <PatenteTrigger
-        patente={patente}
-        pontosAtuais={pontosArena}
-        className="inline-flex items-center justify-center rounded-full p-0.5 hover:bg-surface-elevated"
-      >
-        <PatenteIcon patente={patente} size="md" />
-      </PatenteTrigger>
-
-      <div
-        className="flex items-center gap-1.5 rounded-full bg-surface-elevated border border-surface-border px-2.5 py-1.5"
-        title={flames.message}
-      >
-        <div className="flex items-center gap-0.5">
-          <motion.div
-            animate={
-              orangeLit
-                ? { scale: [flames.orangeScale, flames.orangeScale * 1.1, flames.orangeScale] }
-                : { scale: flames.orangeScale * 0.85 }
-            }
-            transition={{ duration: 1.2, repeat: Infinity }}
-          >
-            <Flame
-              size={14}
-              className={orangeLit ? "text-orange-400" : "text-muted/50"}
-              fill={orangeLit ? "#f97316" : "none"}
+        <div
+          className="flex items-center gap-1.5 rounded-full bg-surface-elevated border border-surface-border px-2.5 py-1.5"
+          title={flames.message}
+        >
+          <div className="flex items-center gap-0.5">
+            <motion.div
+              animate={
+                orangeLit
+                  ? { scale: [flames.orangeScale, flames.orangeScale * 1.1, flames.orangeScale] }
+                  : { scale: flames.orangeScale * 0.85 }
+              }
+              transition={{ duration: 1.2, repeat: Infinity }}
+            >
+              <Flame
+                size={14}
+                className={orangeLit ? "text-orange-400" : "text-muted/50"}
+                fill={orangeLit ? "#f97316" : "none"}
+              />
+            </motion.div>
+            <AnimatedCounter
+              value={streak}
+              className={`text-sm font-bold ${orangeLit ? "text-orange-400" : ""}`}
             />
-          </motion.div>
-          <AnimatedCounter
-            value={streak}
-            className={`text-sm font-bold ${orangeLit ? "text-orange-400" : ""}`}
-          />
-        </div>
-        <div className="flex items-center gap-0.5">
-          <motion.div
-            animate={
-              blueLit
-                ? { scale: [flames.blueScale, flames.blueScale * 1.15, flames.blueScale] }
-                : { scale: flames.blueScale * 0.85 }
-            }
-            transition={{ duration: 1, repeat: Infinity }}
-          >
-            <Flame
-              size={11}
-              className={blueLit ? "text-sky-400" : "text-muted/40"}
-              fill={blueLit ? "#38bdf8" : "none"}
+          </div>
+          <div className="flex items-center gap-0.5">
+            <motion.div
+              animate={
+                blueLit
+                  ? { scale: [flames.blueScale, flames.blueScale * 1.15, flames.blueScale] }
+                  : { scale: flames.blueScale * 0.85 }
+              }
+              transition={{ duration: 1, repeat: Infinity }}
+            >
+              <Flame
+                size={11}
+                className={blueLit ? "text-sky-400" : "text-muted/40"}
+                fill={blueLit ? "#38bdf8" : "none"}
+              />
+            </motion.div>
+            <AnimatedCounter
+              value={flames.diasSemEntrar}
+              className={`text-sm font-bold min-w-[0.75rem] ${
+                blueLit ? "text-sky-400" : "text-muted/40"
+              }`}
             />
-          </motion.div>
-          <AnimatedCounter
-            value={flames.diasSemEntrar}
-            className={`text-sm font-bold min-w-[0.75rem] ${
-              blueLit ? "text-sky-400" : "text-muted/40"
-            }`}
-          />
+          </div>
         </div>
       </div>
 
-      <div className="ml-auto flex items-center gap-2">
+      <div className="flex items-center justify-center">
+        <PatenteTrigger
+          patente={patente}
+          pontosAtuais={pontosArena}
+          className="inline-flex shrink-0 items-center justify-center rounded-full p-0.5 hover:bg-surface-elevated"
+        >
+          <PatenteIcon patente={patente} size="md" />
+        </PatenteTrigger>
+      </div>
+
+      <div className="flex items-center justify-end gap-2">
         <ProfessorPanelLink />
         <button
           type="button"

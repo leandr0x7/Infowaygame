@@ -17,7 +17,7 @@ export const INFORMATICA_AVANCADA_SLUG = "informatica_avancada" as const;
 export const MODO_COMPUTADOR_ASSUNTOS = [
   { slug: "ipd", trilha_slug: "ipd", nome: "Introdução à Informática", icone: "💻" },
   { slug: "windows", trilha_slug: "windows", nome: "Windows e Teclado", icone: "🖥️" },
-  { slug: "seguranca_informacao", trilha_slug: "seguranca_informacao", nome: "Segurança da Informação", icone: "🔒" },
+  { slug: "seguranca_informacao", trilha_slug: "seguranca_informacao", nome: "Introdução à segurança digital", icone: "🔒" },
   { slug: "word", trilha_slug: "word", nome: "Microsoft Word", icone: "📝" },
   { slug: "excel", trilha_slug: "excel", nome: "Microsoft Excel", icone: "📊" },
   { slug: "powerpoint", trilha_slug: "powerpoint", nome: "Microsoft PowerPoint", icone: "📽️" },

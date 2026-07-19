@@ -9,11 +9,16 @@ import { feedbackSpring } from "@/lib/motion/presets";
 import { trilhasDueloDisponiveis } from "@/types/arena-duelo";
 import { useFase1Unlock } from "@/hooks/useFase1Unlock";
 import type { DueloResultData, TrilhaDueloSlug } from "@/types/arena-duelo";
+import {
+  ArenaRoundReview,
+  type ArenaReviewItem,
+} from "@/components/arena/ArenaRoundReview";
 
 interface ArenaDueloResultProps {
   result: DueloResultData;
   onContinue: () => void;
   onRevanche?: (slug: TrilhaDueloSlug, nome: string) => void;
+  review?: ArenaReviewItem[];
   conviteEnviado?: boolean;
   conviteRecusado?: boolean;
   conviteRecusadoNome?: string | null;
@@ -23,6 +28,7 @@ export function ArenaDueloResult({
   result,
   onContinue,
   onRevanche,
+  review = [],
   conviteEnviado,
   conviteRecusado,
   conviteRecusadoNome,
@@ -93,7 +99,7 @@ export function ArenaDueloResult({
             {result.oponente_nome ? ` para ${result.oponente_nome}` : ""}!
           </p>
           <p className="mt-1 text-xs text-muted">
-            Aguardando o oponente aceitar (15s)…
+            Aguardando o oponente aceitar (30s)…
           </p>
         </Card>
       )}
@@ -153,6 +159,8 @@ export function ArenaDueloResult({
           </motion.div>
         )}
       </AnimatePresence>
+
+      {review.length > 0 && <ArenaRoundReview items={review} />}
 
       <div className="flex flex-col gap-3">
         {podeRevanche && !escolhendoModulo && (

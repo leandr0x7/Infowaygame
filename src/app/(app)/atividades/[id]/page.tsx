@@ -8,7 +8,7 @@ import { useAtividadeDetail } from "@/hooks/useAtividades";
 import { AtividadeResultScreen } from "@/components/atividades/AtividadeResultScreen";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { labelModuloAtividade } from "@/lib/gamification/atividade-progresso";
+import { labelModuloAtividade, labelLiberacaoAtividade } from "@/lib/gamification/atividade-progresso";
 
 type PageProps = {
   params: Promise<{ id: string }>;
@@ -23,6 +23,7 @@ export default function AtividadeDetailPage({ params }: PageProps) {
     setResposta,
     concluida,
     disponivel,
+    diasRestantes,
     showResult,
     loading,
     submitting,
@@ -37,6 +38,11 @@ export default function AtividadeDetailPage({ params }: PageProps) {
         atividade.modulo?.titulo
       )
     : "";
+
+  const lockedMessage =
+    diasRestantes != null && diasRestantes > 0
+      ? `${labelLiberacaoAtividade(diasRestantes)}. A próxima aula da apostila só libera 7 dias após você concluir a anterior.`
+      : "Conclua a atividade anterior da apostila para desbloquear esta.";
 
   const respostaPreview = atividade?.questoes
     ?.map((q, i) => {
@@ -60,7 +66,7 @@ export default function AtividadeDetailPage({ params }: PageProps) {
     return (
       <Card className="text-center py-8">
         <p className="text-muted">{error ?? "Atividade não encontrada."}</p>
-        <Link href="/atividades" className="text-accent text-sm mt-4 inline-block">
+        <Link href="/atividades/lista" className="text-accent text-sm mt-4 inline-block">
           Voltar
         </Link>
       </Card>
@@ -74,7 +80,7 @@ export default function AtividadeDetailPage({ params }: PageProps) {
         moduloLabel={moduloLabel}
         respostaPreview={respostaPreview}
         onContinue={() => {
-          router.push("/atividades");
+          router.push("/atividades/lista");
         }}
       />
     );
@@ -84,7 +90,7 @@ export default function AtividadeDetailPage({ params }: PageProps) {
     return (
       <div className="space-y-4">
         <Link
-          href="/atividades"
+          href="/atividades/lista"
           className="inline-flex items-center gap-1 text-sm text-muted hover:text-foreground"
         >
           <ArrowLeft size={16} />
@@ -92,9 +98,7 @@ export default function AtividadeDetailPage({ params }: PageProps) {
         </Link>
         <Card className="text-center py-8">
           <p className="font-semibold mb-2">Atividade bloqueada</p>
-          <p className="text-sm text-muted">
-            Conclua a atividade anterior da apostila para desbloquear esta.
-          </p>
+          <p className="text-sm text-muted">{lockedMessage}</p>
         </Card>
       </div>
     );
@@ -103,7 +107,7 @@ export default function AtividadeDetailPage({ params }: PageProps) {
   return (
     <div className="space-y-5">
       <Link
-        href="/atividades"
+        href="/atividades/lista"
         className="inline-flex items-center gap-1 text-sm text-muted hover:text-foreground"
       >
         <ArrowLeft size={16} />

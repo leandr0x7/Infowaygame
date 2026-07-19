@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Play, Trophy } from "@/lib/icons/game";
+import { Play } from "@/lib/icons/game";
 import { createClient } from "@/lib/supabase/client";
 import { calcArenaPontos } from "@/lib/gamification/arena-scoring";
 import { useArenaRanking } from "@/hooks/useArenaRanking";
@@ -15,8 +15,9 @@ import { FeedbackCard } from "@/components/quiz/FeedbackCard";
 import { buildArenaRpcParams, buildTimeoutRpcParams } from "@/lib/quiz/arena-answer";
 import { ArenaTimer } from "@/components/arena/ArenaTimer";
 import { ArenaLeagueHeader } from "@/components/arena/ArenaLeagueHeader";
-import { ArenaLeaderboardPreview } from "@/components/arena/ArenaLeaderboardPreview";
 import { ArenaBackLink } from "@/components/arena/ArenaHub";
+import { PatenteIcon } from "@/components/gamification/PatenteIcon";
+import { getPatente } from "@/lib/gamification/patentes";
 import { ArenaFocusShell } from "@/components/arena/ArenaFocusShell";
 import { useArenaFocusSession } from "@/contexts/ArenaFocusContext";
 import { ArenaDueloCountdown } from "@/components/arena/ArenaDueloCountdown";
@@ -25,6 +26,7 @@ import {
   ArenaCompetitiveResult,
   type ArenaCompetitiveResultData,
 } from "@/components/arena/ArenaCompetitiveResult";
+import type { ArenaReviewItem } from "@/components/arena/ArenaRoundReview";
 import type { Questao } from "@/types/database";
 import type { FaseArena, QuestaoCompetitiva } from "@/components/arena/arena-shared";
 
@@ -35,12 +37,18 @@ export function ArenaCompeticaoGame() {
     useArenaRanking();
 
   const acertosRef = useRef(0);
+  const historicoRef = useRef<ArenaReviewItem[]>([]);
   const questaoInicioRef = useRef(0);
   const timerKeyRef = useRef(0);
   const timeoutAdvanceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const partidaIdRef = useRef<string | null>(null);
   const faseRef = useRef<FaseArena>("menu");
   const saindoRef = useRef(false);
+
+  const pontosTemporada = ranking?.pontos_temporada ?? 0;
+  const isTop3Global =
+    ranking?.posicao != null && ranking.posicao <= 3;
+  const patenteAtual = getPatente(pontosTemporada, isTop3Global);
 
   const [fase, setFase] = useState<FaseArena>("menu");
   const [questoesComp, setQuestoesComp] = useState<QuestaoCompetitiva[]>([]);
@@ -53,6 +61,7 @@ export function ArenaCompeticaoGame() {
   const [erro, setErro] = useState("");
   const [resultadoComp, setResultadoComp] =
     useState<ArenaCompetitiveResultData | null>(null);
+  const [historicoRodada, setHistoricoRodada] = useState<ArenaReviewItem[]>([]);
   const [saveWarning, setSaveWarning] = useState("");
   const [feedbackCorreta, setFeedbackCorreta] = useState(false);
   const [feedbackExplicacao, setFeedbackExplicacao] = useState<string | null>(null);
@@ -123,6 +132,8 @@ export function ArenaCompeticaoGame() {
 
   const resetJogo = useCallback(() => {
     acertosRef.current = 0;
+    historicoRef.current = [];
+    setHistoricoRodada([]);
     setIndex(0);
     setPontosRodada(0);
     setSelectedId(null);
@@ -221,7 +232,19 @@ export function ArenaCompeticaoGame() {
       pontos: number;
       explicacao: string | null;
       timeout?: boolean;
+      resposta_correta?: string | null;
     };
+
+    historicoRef.current = [
+      ...historicoRef.current,
+      {
+        ordem: q.ordem,
+        enunciado: q.enunciado,
+        correta: res.correta,
+        respostaCorreta: res.resposta_correta ?? null,
+        explicacao: res.explicacao,
+      },
+    ];
 
     setFeedbackCorreta(res.correta);
     setFeedbackExplicacao(
@@ -274,6 +297,7 @@ export function ArenaCompeticaoGame() {
     }
 
     if (!partidaId) return;
+    setHistoricoRodada([...historicoRef.current]);
     setFase("fim");
     setLoading(true);
 
@@ -394,6 +418,7 @@ export function ArenaCompeticaoGame() {
         <ArenaCompetitiveResult
           result={resultadoComp}
           isTop3Global={(ranking?.posicao ?? 99) <= 3}
+          review={historicoRodada}
           onContinue={voltarMenu}
         />
       </div>
@@ -537,7 +562,7 @@ export function ArenaCompeticaoGame() {
 
       <div>
         <h1 className="flex items-center gap-2 text-xl font-bold">
-          <Trophy className="text-yellow-400" size={22} /> Competição
+          <PatenteIcon patente={patenteAtual} size="md" /> Competição
         </h1>
         <p className="text-sm text-muted mt-1">
           8 perguntas cronometradas valendo pontos no ranking da temporada.
@@ -585,8 +610,10 @@ export function ArenaCompeticaoGame() {
 
       <div className="rounded-2xl border-2 border-[#46a302]/40 bg-gradient-to-br from-[#58cc02]/15 via-accent/10 to-surface-elevated p-5 space-y-4 shadow-lg shadow-[#58cc02]/10">
         <div className="flex flex-col items-center gap-2 text-center">
-          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-yellow-400/20 ring-2 ring-yellow-400/40">
-            <Trophy className="text-yellow-400" size={32} />
+          <div
+            className={`flex h-14 w-14 items-center justify-center rounded-full border-2 ${patenteAtual.borderClass} ${patenteAtual.cardClass}`}
+          >
+            <PatenteIcon patente={patenteAtual} size="lg" />
           </div>
           <h2 className="font-bold text-lg">Rodada competitiva</h2>
           <p className="text-xs text-muted px-2">
@@ -612,8 +639,6 @@ export function ArenaCompeticaoGame() {
           </p>
         )}
       </div>
-
-      <ArenaLeaderboardPreview ranking={ranking} loading={rankingLoading} />
 
       <ArenaCompeticaoRegrasCard />
 

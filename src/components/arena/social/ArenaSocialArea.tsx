@@ -27,8 +27,9 @@ export function ArenaSocialArea({ matchmaking }: ArenaSocialAreaProps) {
   } = useAmigos();
 
   const [statusMsg, setStatusMsg] = useState("");
+  const [statusErro, setStatusErro] = useState("");
 
-  function handleDesafiar(
+  async function handleDesafiar(
     amigoId: string,
     amigoNome: string,
     slug: TrilhaDueloSlug,
@@ -36,7 +37,12 @@ export function ArenaSocialArea({ matchmaking }: ArenaSocialAreaProps) {
   ) {
     clearErro();
     setStatusMsg("");
-    matchmaking.enviarConvite(amigoId, amigoNome, slug, nome);
+    setStatusErro("");
+    const res = await matchmaking.enviarConvite(amigoId, amigoNome, slug, nome);
+    if (!res.success) {
+      setStatusErro(res.error);
+      return;
+    }
     setStatusMsg(`Convite enviado para ${amigoNome}!`);
   }
 
@@ -102,10 +108,15 @@ export function ArenaSocialArea({ matchmaking }: ArenaSocialAreaProps) {
           onDesafiar={handleDesafiar}
           conviteEnviadoPara={matchmaking.conviteEnviado?.para_id ?? null}
           loading={loading}
+          desafiarDisabled={!matchmaking.conectado}
         />
       </div>
 
-      {statusMsg && (
+      {statusErro && (
+        <p className="text-center text-sm text-red-400">{statusErro}</p>
+      )}
+
+      {statusMsg && !statusErro && (
         <p className="text-center text-sm text-accent">{statusMsg}</p>
       )}
 
@@ -119,7 +130,7 @@ export function ArenaSocialArea({ matchmaking }: ArenaSocialAreaProps) {
             ...
           </p>
           <p className="text-xs text-muted mt-1">
-            O amigo tem 15 segundos para aceitar
+            O amigo tem 30 segundos para aceitar
           </p>
         </Card>
       )}

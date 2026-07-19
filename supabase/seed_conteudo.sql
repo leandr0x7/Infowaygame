@@ -27,7 +27,7 @@ UPDATE trilhas SET ativo = false WHERE slug = 'informatica-basica';
 INSERT INTO trilhas (id, slug, nome, descricao, icone, ordem, ilustracao, ativo) VALUES
   ('a1a1a1a1-0000-4000-8000-000000000001', 'ipd', 'Introdução ao Processamento de Dados', 'Fundamentos da informática: hardware, software, componentes do PC e periféricos.', 'cpu', 1, '🖥️', true),
   ('a1a1a1a1-0000-4000-8000-000000000002', 'windows-11', 'Windows 11', 'O sistema operacional mais usado: janelas, arquivos, configurações, e-mail e nuvem.', 'app-window', 2, '🪟', true),
-  ('a1a1a1a1-0000-4000-8000-000000000003', 'seguranca-digital', 'Segurança Digital', 'Inteligência artificial, golpes na internet, engenharia social e malware.', 'shield', 3, '🔒', true),
+  ('a1a1a1a1-0000-4000-8000-000000000003', 'seguranca-digital', 'Introdução à segurança digital', 'Inteligência artificial, golpes na internet, engenharia social e malware.', 'shield', 3, '🔒', true),
   ('a1a1a1a1-0000-4000-8000-000000000004', 'word', 'Microsoft Word', 'Edição e formatação de textos, layout de páginas, tabelas e trabalhos acadêmicos.', 'file-text', 4, '📝', true),
   ('a1a1a1a1-0000-4000-8000-000000000005', 'excel', 'Microsoft Excel', 'Planilhas eletrônicas: fórmulas, funções, gráficos e a poderosa função SE.', 'table', 5, '📊', true),
   ('a1a1a1a1-0000-4000-8000-000000000006', 'powerpoint', 'Microsoft PowerPoint', 'Apresentações de slides com formas, transições, animações e hiperlinks.', 'presentation', 6, '📽️', true),

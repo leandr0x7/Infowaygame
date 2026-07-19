@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { Dumbbell, Swords, Trophy, type AppIcon } from "@/lib/icons/game";
+import { PatenteIcon } from "@/components/gamification/PatenteIcon";
+import { getPatente } from "@/lib/gamification/patentes";
 import { springBounce } from "@/lib/motion/presets";
 
 export type ModoArena = "competicao" | "treino" | "duelo";
@@ -20,6 +22,8 @@ interface ModoConfig {
   iconRing: string;
   iconColor: string;
   dotActive: string;
+  /** Usa ícone da patente do jogador no lugar do ícone fixo. */
+  usePatenteIcon?: boolean;
 }
 
 const MODOS: ModoConfig[] = [
@@ -35,6 +39,7 @@ const MODOS: ModoConfig[] = [
     iconRing: "bg-yellow-400/25 ring-2 ring-yellow-400/50",
     iconColor: "text-yellow-400",
     dotActive: "bg-yellow-400 shadow-[0_0_10px_rgba(234,179,8,0.8)]",
+    usePatenteIcon: true,
   },
   {
     key: "treino",
@@ -67,10 +72,17 @@ const MODOS: ModoConfig[] = [
 interface ArenaModeSelectorProps {
   /** Rota ativa (ex.: na hub, nenhuma) */
   activeModo?: ModoArena | null;
+  pontosTemporada?: number;
+  isTop3Global?: boolean;
 }
 
-export function ArenaModeSelector({ activeModo = null }: ArenaModeSelectorProps) {
+export function ArenaModeSelector({
+  activeModo = null,
+  pontosTemporada = 0,
+  isTop3Global = false,
+}: ArenaModeSelectorProps) {
   const pathname = usePathname();
+  const patente = getPatente(pontosTemporada, isTop3Global);
 
   return (
     <div className="space-y-3">
@@ -115,9 +127,17 @@ export function ArenaModeSelector({ activeModo = null }: ArenaModeSelectorProps)
                       ? { duration: 2, repeat: Infinity, ease: "easeInOut" }
                       : undefined
                   }
-                  className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl ${m.iconRing}`}
+                  className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl ${
+                    m.usePatenteIcon
+                      ? `border-2 ${patente.borderClass} ${patente.cardClass}`
+                      : m.iconRing
+                  }`}
                 >
-                  <Icon size={32} className={m.iconColor} strokeWidth={2.25} />
+                  {m.usePatenteIcon ? (
+                    <PatenteIcon patente={patente} size="lg" />
+                  ) : (
+                    <Icon size={32} className={m.iconColor} strokeWidth={2.25} />
+                  )}
                 </motion.div>
 
                 <div className="min-w-0 flex-1">

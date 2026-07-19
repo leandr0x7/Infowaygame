@@ -15,7 +15,7 @@ export interface TrilhaDueloOption {
 export const TRILHAS_DUELO_ESSENCIAIS: TrilhaDueloOption[] = [
   { slug: "ipd", nome: "IPD", icone: "🖥️" },
   { slug: "windows", nome: "Windows 11", icone: "🪟" },
-  { slug: "seguranca_informacao", nome: "Segurança Digital", icone: "🔒" },
+  { slug: "seguranca_informacao", nome: "Introdução à segurança digital", icone: "🔒" },
   { slug: "word", nome: "Microsoft Word", icone: "📝" },
   { slug: "excel", nome: "Microsoft Excel", icone: "📊" },
   { slug: "powerpoint", nome: "PowerPoint", icone: "📽️" },

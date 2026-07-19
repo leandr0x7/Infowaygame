@@ -37,22 +37,32 @@ export async function fetchAtividadeComStatus(
     fetchAtividades(supabase),
     supabase
       .from("atividade_respostas")
-      .select("id, atividade_id")
+      .select("id, atividade_id, concluida_em")
       .eq("profile_id", userId),
   ]);
 
   if (respostasRes.error) throw respostasRes.error;
 
   const concluidas = new Map(
-    (respostasRes.data ?? []).map((r) => [r.atividade_id, r.id as string])
+    (respostasRes.data ?? []).map((r) => [
+      r.atividade_id as string,
+      {
+        id: r.id as string,
+        concluida_em: r.concluida_em as string,
+      },
+    ])
   );
 
-  const comStatus: AtividadeComStatus[] = atividades.map((a) => ({
-    ...a,
-    concluida: concluidas.has(a.id),
-    resposta_id: concluidas.get(a.id),
-    total_questoes: a.questoes?.length ?? 0,
-  }));
+  const comStatus: AtividadeComStatus[] = atividades.map((a) => {
+    const resp = concluidas.get(a.id);
+    return {
+      ...a,
+      concluida: Boolean(resp),
+      resposta_id: resp?.id,
+      concluida_em: resp?.concluida_em ?? null,
+      total_questoes: a.questoes?.length ?? 0,
+    };
+  });
 
   return calcularDisponibilidadeAtividades(comStatus);
 }
@@ -170,17 +180,45 @@ export async function submitAtividadeResposta(
   atividadeId: string,
   respostas: Record<string, string>
 ) {
+  // RPC com enforcement de 7 dias no servidor (não altera concluida_em em reenvio).
+  const { data: rpcData, error: rpcError } = await supabase.rpc(
+    "enviar_atividade_resposta",
+    {
+      p_atividade_id: atividadeId,
+      p_respostas: respostas,
+    }
+  );
+
+  if (!rpcError) {
+    return rpcData;
+  }
+
+  // Fallback local se a migration ainda não foi aplicada
+  if (!/enviar_atividade_resposta|Could not find|PGRST202/i.test(rpcError.message)) {
+    throw rpcError;
+  }
+
+  const existing = await fetchRespostaAtividade(supabase, userId, atividadeId);
+
+  if (existing) {
+    const { data, error } = await supabase
+      .from("atividade_respostas")
+      .update({ respostas_json: respostas })
+      .eq("id", existing.id)
+      .select()
+      .single();
+    if (error) throw error;
+    return data;
+  }
+
   const { data, error } = await supabase
     .from("atividade_respostas")
-    .upsert(
-      {
-        profile_id: userId,
-        atividade_id: atividadeId,
-        respostas_json: respostas,
-        concluida_em: new Date().toISOString(),
-      },
-      { onConflict: "profile_id,atividade_id" }
-    )
+    .insert({
+      profile_id: userId,
+      atividade_id: atividadeId,
+      respostas_json: respostas,
+      concluida_em: new Date().toISOString(),
+    })
     .select()
     .single();
 

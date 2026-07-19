@@ -13,6 +13,7 @@ import type { QuizAnswerPayload } from "@/components/quiz/QuizQuestionRenderer";
 import { FeedbackCard } from "@/components/quiz/FeedbackCard";
 import { ArenaTreinoResult } from "@/components/arena/ArenaTreinoResult";
 import { ArenaBackLink } from "@/components/arena/ArenaHub";
+import type { ArenaReviewItem } from "@/components/arena/ArenaRoundReview";
 import type { ArenaQuestao, Dificuldade, Questao } from "@/types/database";
 import { TOTAL_QUESTOES_TREINO, type FaseArena } from "@/components/arena/arena-shared";
 
@@ -29,12 +30,20 @@ const NIVEIS: {
   { key: "misto", label: "Misto", desc: "Tudo junto", icon: Trophy, cor: "text-accent" },
 ];
 
+function textoCorretaTreino(q: ArenaQuestao): string | null {
+  const corretas = (q.alternativas ?? [])
+    .filter((a) => a.correta)
+    .map((a) => a.texto);
+  return corretas.length > 0 ? corretas.join(" · ") : null;
+}
+
 export function ArenaTreinoGame() {
   const supabase = createClient();
   const router = useRouter();
   const { unlocked: fase1Ok } = useFase1Unlock();
 
   const acertosRef = useRef(0);
+  const historicoRef = useRef<ArenaReviewItem[]>([]);
 
   const [fase, setFase] = useState<FaseArena>("menu");
   const [questoesTreino, setQuestoesTreino] = useState<ArenaQuestao[]>([]);
@@ -48,11 +57,14 @@ export function ArenaTreinoGame() {
     acertos: number;
     total: number;
   } | null>(null);
+  const [historicoRodada, setHistoricoRodada] = useState<ArenaReviewItem[]>([]);
 
   const [feedbackCorreta, setFeedbackCorreta] = useState(false);
 
   const resetJogo = useCallback(() => {
     acertosRef.current = 0;
+    historicoRef.current = [];
+    setHistoricoRodada([]);
     setIndex(0);
     setAcertos(0);
     setSelectedId(null);
@@ -93,6 +105,18 @@ export function ArenaTreinoGame() {
     setShowResult(true);
     const ok = alt?.correta ?? false;
     setFeedbackCorreta(ok);
+    if (q) {
+      historicoRef.current = [
+        ...historicoRef.current,
+        {
+          ordem: index + 1,
+          enunciado: q.enunciado,
+          correta: ok,
+          respostaCorreta: textoCorretaTreino(q),
+          explicacao: q.explicacao,
+        },
+      ];
+    }
     if (ok) {
       acertosRef.current += 1;
       setAcertos(acertosRef.current);
@@ -105,6 +129,19 @@ export function ArenaTreinoGame() {
     setFeedbackCorreta(payload.correta);
     if (payload.kind === "lacuna" && payload.alternativaId) {
       setSelectedId(payload.alternativaId);
+    }
+    const q = questoesTreino[index];
+    if (q) {
+      historicoRef.current = [
+        ...historicoRef.current,
+        {
+          ordem: index + 1,
+          enunciado: q.enunciado,
+          correta: payload.correta,
+          respostaCorreta: textoCorretaTreino(q),
+          explicacao: q.explicacao,
+        },
+      ];
     }
     if (payload.correta) {
       acertosRef.current += 1;
@@ -120,6 +157,7 @@ export function ArenaTreinoGame() {
       return;
     }
 
+    setHistoricoRodada([...historicoRef.current]);
     setResultadoTreino({
       acertos: acertosRef.current,
       total: questoesTreino.length,
@@ -141,6 +179,7 @@ export function ArenaTreinoGame() {
         <ArenaTreinoResult
           acertos={resultadoTreino.acertos}
           total={resultadoTreino.total}
+          review={historicoRodada}
           onContinue={voltarMenu}
         />
       </div>

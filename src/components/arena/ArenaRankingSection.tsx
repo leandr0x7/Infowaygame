@@ -1,11 +1,13 @@
 "use client";
 
 import { createClient } from "@/lib/supabase/client";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { Crown, ThumbsUp, Calendar } from "@/lib/icons/game";
+import { Crown, ThumbsUp } from "@/lib/icons/game";
 import { useArenaLeaderboard } from "@/hooks/useArenaLeaderboard";
+import type { ArenaLeaderboardEntry } from "@/hooks/useArenaLeaderboard";
 import { useArenaRanking } from "@/hooks/useArenaRanking";
+import { useAmigos } from "@/hooks/useAmigos";
 import type { RankingScope } from "@/hooks/useLeaderboard";
 import { ArenaLeaderboardList } from "@/components/ranking/ArenaLeaderboardList";
 import { Card } from "@/components/ui/Card";
@@ -14,16 +16,19 @@ import { PatentesRankingTable } from "@/components/gamification/PatentesRankingT
 import { getPatente } from "@/lib/gamification/patentes";
 import type { Profile, Turma } from "@/types/database";
 
-type RankingTab = RankingScope | "patentes";
+type RankingTab = RankingScope | "patentes" | "amigos";
 
 const SCOPE_TABS: { key: RankingTab; label: string }[] = [
   { key: "global", label: "Global" },
   { key: "turma", label: "Minha turma" },
+  { key: "amigos", label: "Amigos" },
   { key: "patentes", label: "Patentes" },
 ];
 
 export function ArenaRankingSection() {
   const [userId, setUserId] = useState<string>();
+  const [meuUsername, setMeuUsername] = useState("");
+  const [meuAvatar, setMeuAvatar] = useState<string | null>(null);
   const [tab, setTab] = useState<RankingTab>("global");
   const [hasTurma, setHasTurma] = useState(false);
   const [meuAlunoIds, setMeuAlunoIds] = useState<Set<string>>(new Set());
@@ -36,6 +41,7 @@ export function ArenaRankingSection() {
     myPosition: myArenaPosition,
   } = useArenaLeaderboard(userId, scope);
   const { data: arenaMeta, loading: arenaMetaLoading } = useArenaRanking();
+  const { amigos, loading: amigosLoading } = useAmigos();
 
   useEffect(() => {
     async function load() {
@@ -47,9 +53,14 @@ export function ArenaRankingSection() {
 
       const { data: profile } = await supabase
         .from("profiles")
-        .select("dia_semana, turno, professor_nome, turma_id")
+        .select("dia_semana, turno, professor_nome, turma_id, username, avatar_url")
         .eq("id", user.id)
         .maybeSingle();
+
+      if (profile) {
+        setMeuUsername(profile.username ?? "");
+        setMeuAvatar(profile.avatar_url ?? null);
+      }
 
       let turma: Turma | null = null;
       if (profile?.turma_id) {
@@ -80,25 +91,61 @@ export function ArenaRankingSection() {
     load();
   }, [supabase]);
 
-  const isTopArena = myArenaPosition?.posicao === 1;
-  const temporada = arenaMeta?.temporada;
-  const diasRestantes = temporada?.dias_restantes ?? 0;
-  const scopeLabel = tab === "global" ? "Global" : "Minha turma";
+  const amigosEntries: ArenaLeaderboardEntry[] = useMemo(() => {
+    const rows: ArenaLeaderboardEntry[] = amigos.map((a) => ({
+      posicao: 0,
+      profile_id: a.id,
+      username: a.username,
+      display_name: a.display_name,
+      avatar_url: a.avatar_url,
+      pontos_temporada: a.pontos_temporada,
+      patente_slug: null,
+      eu: false,
+    }));
+
+    if (userId) {
+      rows.push({
+        posicao: 0,
+        profile_id: userId,
+        username: meuUsername,
+        display_name: meuUsername,
+        avatar_url: meuAvatar,
+        pontos_temporada: arenaMeta?.pontos_temporada ?? 0,
+        patente_slug: null,
+        eu: true,
+      });
+    }
+
+    rows.sort((a, b) => b.pontos_temporada - a.pontos_temporada);
+    return rows.map((r, i) => ({ ...r, posicao: i + 1 }));
+  }, [amigos, userId, meuUsername, meuAvatar, arenaMeta?.pontos_temporada]);
+
+  const scopeLabel =
+    tab === "global" ? "Global" : tab === "turma" ? "Minha turma" : "Amigos";
   const patenteAtual = getPatente(
     arenaMeta?.pontos_temporada ?? 0,
     (arenaMeta?.posicao ?? 99) <= 3
   );
+
+  const listEntries = tab === "amigos" ? amigosEntries : arenaEntries;
+  const listLoading =
+    tab === "amigos"
+      ? amigosLoading || arenaMetaLoading
+      : arenaMetaLoading || arenaLoading;
+  const myAmigosPosition = amigosEntries.find((e) => e.profile_id === userId);
+  const myPositionCard =
+    tab === "amigos" ? myAmigosPosition : myArenaPosition;
 
   return (
     <section id="ranking" className="space-y-4 scroll-mt-4">
       <div>
         <h2 className="text-lg font-bold">Ranking Arena</h2>
         <p className="text-sm text-muted">
-          Pontos de Arena (PA) — global, turma e tabela de patentes.
+          Pontos de Arena (PA) — global, patentes, amigos e turma.
         </p>
       </div>
 
-      <div className="flex rounded-xl bg-surface-elevated border border-surface-border p-1">
+      <div className="flex rounded-xl bg-surface-elevated border border-surface-border p-1 overflow-x-auto">
         {SCOPE_TABS.map((item) => {
           const disabled = item.key === "turma" && !hasTurma;
           const active = tab === item.key;
@@ -108,7 +155,7 @@ export function ArenaRankingSection() {
               type="button"
               disabled={disabled}
               onClick={() => setTab(item.key)}
-              className={`flex flex-1 items-center justify-center rounded-lg py-2 text-sm font-semibold transition-colors ${
+              className={`flex flex-1 min-w-[4.5rem] items-center justify-center rounded-lg py-2 px-1 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${
                 active
                   ? "bg-accent text-white"
                   : disabled
@@ -135,43 +182,36 @@ export function ArenaRankingSection() {
             </p>
           )}
 
-          {temporada && (
-            <Card className="flex items-center gap-3 py-3 px-4 bg-surface-elevated">
-              <Calendar size={20} className="text-accent shrink-0" />
-              <div className="text-sm">
-                <p className="font-semibold">Temporada {temporada.slug}</p>
-                <p className="text-muted text-xs">
-                  {diasRestantes === 0
-                    ? "Último dia da temporada"
-                    : `${diasRestantes} dia${diasRestantes !== 1 ? "s" : ""} restante${diasRestantes !== 1 ? "s" : ""}`}
-                </p>
-              </div>
-            </Card>
-          )}
-
-          {myArenaPosition && (
+          {myPositionCard && (
             <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
               <Card
                 className={`text-center py-6 ${
-                  isTopArena ? "border-yellow-400/50 bg-yellow-400/10" : ""
+                  myPositionCard.posicao === 1
+                    ? "border-yellow-400/50 bg-yellow-400/10"
+                    : ""
                 }`}
               >
-                {isTopArena ? (
+                {myPositionCard.posicao === 1 ? (
                   <Crown size={48} className="mx-auto text-yellow-400 mb-3" />
                 ) : (
                   <ThumbsUp size={48} className="mx-auto text-accent mb-3" />
                 )}
                 <h3 className="text-lg font-bold mb-1">
-                  {isTopArena ? "Você lidera a Arena! 👑" : "Continue competindo!"}
+                  {myPositionCard.posicao === 1
+                    ? tab === "amigos"
+                      ? "Você lidera entre amigos! 👑"
+                      : "Você lidera a Arena! 👑"
+                    : "Continue competindo!"}
                 </h3>
                 <p className="text-sm text-muted">
                   Você está em{" "}
-                  <span className="text-accent font-bold">#{myArenaPosition.posicao}</span> de{" "}
-                  {arenaEntries.length} com{" "}
+                  <span className="text-accent font-bold">#{myPositionCard.posicao}</span> de{" "}
+                  {listEntries.length} com{" "}
                   <span className="text-accent font-bold">
-                    {myArenaPosition.pontos_temporada} PA
+                    {myPositionCard.pontos_temporada} PA
                   </span>
                   {tab === "turma" && <span className="text-muted"> na sua turma</span>}
+                  {tab === "amigos" && <span className="text-muted"> entre amigos</span>}
                 </p>
               </Card>
             </motion.div>
@@ -179,11 +219,11 @@ export function ArenaRankingSection() {
 
           <Card className="p-2">
             <p className="px-2 py-2 text-xs font-semibold uppercase tracking-wide text-muted">
-              {scopeLabel} — Arena acumulativa (PA)
+              {scopeLabel} — Pontos de Arena (PA)
             </p>
-            {arenaMetaLoading || arenaLoading ? (
+            {listLoading ? (
               <p className="text-center text-muted py-8">Carregando...</p>
-            ) : !arenaMeta?.ativa ? (
+            ) : !arenaMeta?.ativa && tab !== "amigos" ? (
               <p className="text-center text-muted py-8">
                 Nenhuma temporada Arena ativa no momento.
               </p>
@@ -191,13 +231,19 @@ export function ArenaRankingSection() {
               <p className="text-center text-muted py-8">
                 Vincule sua turma no cadastro para ver o ranking da sua turma.
               </p>
-            ) : arenaEntries.length === 0 ? (
+            ) : tab === "amigos" && amigos.length === 0 && !userId ? (
               <p className="text-center text-muted py-8">
-                Nenhum aluno encontrado neste ranking.
+                Adicione amigos para comparar pontos aqui.
+              </p>
+            ) : listEntries.length === 0 ? (
+              <p className="text-center text-muted py-8">
+                {tab === "amigos"
+                  ? "Adicione amigos para ver o ranking entre vocês."
+                  : "Nenhum aluno encontrado neste ranking."}
               </p>
             ) : (
               <ArenaLeaderboardList
-                entries={arenaEntries}
+                entries={listEntries}
                 currentUserId={userId}
                 meuAlunoIds={meuAlunoIds.size > 0 ? meuAlunoIds : undefined}
               />

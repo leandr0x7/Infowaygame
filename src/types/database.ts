@@ -259,6 +259,12 @@ export interface AtividadeComStatus extends Atividade {
   disponivel?: boolean;
   resposta_id?: string;
   total_questoes?: number;
+  /** Timestamp de conclusão desta atividade (para cooldown da próxima). */
+  concluida_em?: string | null;
+  /** Quando a atividade fica liberada (após 7 dias da anterior). */
+  liberada_em?: string | null;
+  /** Dias restantes até liberar (null = anterior não concluída). */
+  dias_restantes?: number | null;
 }
 
 export interface LicaoComProgresso extends Licao {

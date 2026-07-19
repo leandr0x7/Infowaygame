@@ -83,7 +83,7 @@ WHERE trilha_slug = 'aprendendo-pc';
 INSERT INTO modo_computador_assuntos (id, slug, trilha_slug, nome, descricao, icone, ordem) VALUES
   ('c1c1c1c1-0000-4000-8000-000000000001', 'ipd', 'ipd', 'Introdução à Informática', 'Pratique conceitos básicos de hardware e software no simulador.', '💻', 0),
   ('c1c1c1c1-0000-4000-8000-000000000002', 'windows', 'windows', 'Windows e Teclado', 'Simule o Windows 11 e o teclado virtual no celular.', '🖥️', 1),
-  ('c1c1c1c1-0000-4000-8000-000000000003', 'seguranca_informacao', 'seguranca_informacao', 'Segurança da Informação', 'Pratique boas práticas de segurança no ambiente simulado.', '🔒', 2),
+  ('c1c1c1c1-0000-4000-8000-000000000003', 'seguranca_informacao', 'seguranca_informacao', 'Introdução à segurança digital', 'Pratique boas práticas de segurança no ambiente simulado.', '🔒', 2),
   ('c1c1c1c1-0000-4000-8000-000000000004', 'word', 'word', 'Microsoft Word', 'Pratique formatação e atalhos do Word.', '📝', 3),
   ('c1c1c1c1-0000-4000-8000-000000000005', 'excel', 'excel', 'Microsoft Excel', 'Pratique planilhas e atalhos do Excel.', '📊', 4),
   ('c1c1c1c1-0000-4000-8000-000000000006', 'powerpoint', 'powerpoint', 'Microsoft PowerPoint', 'Pratique apresentações e atalhos do PowerPoint.', '📽️', 5),

@@ -5,16 +5,22 @@ import { motion } from "framer-motion";
 import { Target, CheckCircle2 } from "@/lib/icons/game";
 import { Button } from "@/components/ui/Button";
 import { useSounds } from "@/contexts/SoundsContext";
+import {
+  ArenaRoundReview,
+  type ArenaReviewItem,
+} from "@/components/arena/ArenaRoundReview";
 
 interface ArenaTreinoResultProps {
   acertos: number;
   total: number;
+  review?: ArenaReviewItem[];
   onContinue: () => void;
 }
 
 export function ArenaTreinoResult({
   acertos,
   total,
+  review = [],
   onContinue,
 }: ArenaTreinoResultProps) {
   const { playComplete } = useSounds();
@@ -51,6 +57,8 @@ export function ArenaTreinoResult({
           <div className="text-[10px] uppercase text-muted">Acertos ({percent}%)</div>
         </div>
       </div>
+
+      {review.length > 0 && <ArenaRoundReview items={review} />}
 
       <Button variant="duolingo" size="lg" fullWidth onClick={onContinue}>
         Voltar à Arena

@@ -96,15 +96,16 @@ export function PatenteIcon({
     const px = Math.round(base * scale);
     return (
       <span
-        className={`relative inline-flex shrink-0 items-center justify-center ${className}`}
-        style={{ width: px, height: px }}
+        className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden ${className}`}
+        style={{ width: px, height: px, maxWidth: px, maxHeight: px }}
       >
         <Image
           src={imageSrc}
           alt={patente.nome}
           width={px}
           height={px}
-          className="object-contain"
+          className="pointer-events-none object-contain"
+          style={{ width: px, height: px, maxWidth: px, maxHeight: px }}
           unoptimized
         />
       </span>
