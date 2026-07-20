@@ -31,8 +31,8 @@ export function TopStatsBar({
 }: TopStatsBarProps) {
   const { enabled, toggle } = useSounds();
   const flames = streakFlameState(streak, ultimoDiaAtivo, ultimoGapDias);
-  const orangeLit = streak > 0 && flames.state !== "inactive";
-  const blueLit = flames.diasSemEntrar > 0;
+  const orangeLit = flames.showOrange;
+  const blueLit = flames.showBlue;
   const isTop3 = posicaoArena !== null && posicaoArena <= 3;
   const patente = getPatente(pontosArena, isTop3);
 
@@ -48,48 +48,49 @@ export function TopStatsBar({
           className="flex items-center gap-1.5 rounded-full bg-surface-elevated border border-surface-border px-2.5 py-1.5"
           title={flames.message}
         >
-          <div className="flex items-center gap-0.5">
-            <motion.div
-              animate={
-                orangeLit
-                  ? { scale: [flames.orangeScale, flames.orangeScale * 1.1, flames.orangeScale] }
-                  : { scale: flames.orangeScale * 0.85 }
-              }
-              transition={{ duration: 1.2, repeat: Infinity }}
-            >
-              <Flame
-                size={14}
-                className={orangeLit ? "text-orange-400" : "text-muted/50"}
-                fill={orangeLit ? "#f97316" : "none"}
+          {blueLit ? (
+            <div className="flex items-center gap-0.5">
+              <motion.div
+                animate={{
+                  scale: [flames.blueScale, flames.blueScale * 1.15, flames.blueScale],
+                }}
+                transition={{ duration: 1, repeat: Infinity }}
+              >
+                <Flame size={14} className="text-sky-400" fill="#38bdf8" />
+              </motion.div>
+              <AnimatedCounter
+                value={flames.diasSemEntrar}
+                className="text-sm font-bold min-w-[0.75rem] text-sky-400"
               />
-            </motion.div>
-            <AnimatedCounter
-              value={streak}
-              className={`text-sm font-bold ${orangeLit ? "text-orange-400" : ""}`}
-            />
-          </div>
-          <div className="flex items-center gap-0.5">
-            <motion.div
-              animate={
-                blueLit
-                  ? { scale: [flames.blueScale, flames.blueScale * 1.15, flames.blueScale] }
-                  : { scale: flames.blueScale * 0.85 }
-              }
-              transition={{ duration: 1, repeat: Infinity }}
-            >
-              <Flame
-                size={11}
-                className={blueLit ? "text-sky-400" : "text-muted/40"}
-                fill={blueLit ? "#38bdf8" : "none"}
+            </div>
+          ) : (
+            <div className="flex items-center gap-0.5">
+              <motion.div
+                animate={
+                  orangeLit
+                    ? {
+                        scale: [
+                          flames.orangeScale,
+                          flames.orangeScale * 1.1,
+                          flames.orangeScale,
+                        ],
+                      }
+                    : { scale: flames.orangeScale * 0.85 }
+                }
+                transition={{ duration: 1.2, repeat: Infinity }}
+              >
+                <Flame
+                  size={14}
+                  className={orangeLit ? "text-orange-400" : "text-muted/50"}
+                  fill={orangeLit ? "#f97316" : "none"}
+                />
+              </motion.div>
+              <AnimatedCounter
+                value={orangeLit ? streak : 0}
+                className={`text-sm font-bold ${orangeLit ? "text-orange-400" : "text-muted/40"}`}
               />
-            </motion.div>
-            <AnimatedCounter
-              value={flames.diasSemEntrar}
-              className={`text-sm font-bold min-w-[0.75rem] ${
-                blueLit ? "text-sky-400" : "text-muted/40"
-              }`}
-            />
-          </div>
+            </div>
+          )}
         </div>
       </div>
 

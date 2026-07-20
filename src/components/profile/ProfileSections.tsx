@@ -26,7 +26,7 @@ import { Card } from "@/components/ui/Card";
 import { staggerContainer, bounceIn, fadeInUp, feedbackSpring } from "@/lib/motion/presets";
 import type { Profile, Streak, ProgressoTrilha, Badge } from "@/types/database";
 import type { TurmaDisplayInfo } from "@/lib/data/turma";
-import { diasStreakAtivos } from "@/lib/gamification/streak";
+import { diasStreakAtivos, streakFlameState } from "@/lib/gamification/streak";
 import { profileDisplayName } from "@/lib/profile/display-name";
 import { OnlineStatusDot } from "@/components/social/OnlineStatusDot";
 import { onlineStatusLabel } from "@/lib/presence/online";
@@ -336,6 +336,16 @@ export function StatsGrid({
   isTop3Global = false,
 }: StatsGridProps) {
   const patente = getPatente(pontosArena, isTop3Global);
+  const flames = streakFlameState(
+    streak?.dias_consecutivos ?? streak?.semanas_consecutivas ?? 0,
+    streak?.ultimo_dia_ativo,
+    streak?.ultimo_gap_dias ?? 0
+  );
+  const ofensivaCount = flames.showBlue
+    ? flames.diasSemEntrar
+    : flames.showOrange
+      ? diasStreakAtivos(streak)
+      : 0;
 
   return (
     <motion.div
@@ -346,9 +356,35 @@ export function StatsGrid({
     >
       <motion.div variants={bounceIn}>
         <Card className="flex flex-col items-center py-3 text-center">
-          <Flame size={20} className="text-orange-400 mb-1" />
-          <span className="text-lg font-bold">{diasStreakAtivos(streak)}</span>
-          <span className="text-[10px] text-muted uppercase">Foguinho</span>
+          <Flame
+            size={20}
+            className={`mb-1 ${
+              flames.showBlue
+                ? "text-sky-400"
+                : flames.showOrange
+                  ? "text-orange-400"
+                  : "text-muted"
+            }`}
+            fill={
+              flames.showBlue
+                ? "#38bdf8"
+                : flames.showOrange
+                  ? "#f97316"
+                  : "none"
+            }
+          />
+          <span
+            className={`text-lg font-bold ${
+              flames.showBlue
+                ? "text-sky-400"
+                : flames.showOrange
+                  ? "text-orange-400"
+                  : ""
+            }`}
+          >
+            {ofensivaCount}
+          </span>
+          <span className="text-[10px] text-muted uppercase">Ofensiva</span>
         </Card>
       </motion.div>
       <motion.div variants={bounceIn}>

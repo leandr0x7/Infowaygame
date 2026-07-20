@@ -4,6 +4,17 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-07-20] — Ofensiva: laranja diária + azul só após quebra
+
+- **O que foi alterado:**
+  - Migration `20260809_ofensiva_laranja_azul_simples.sql` (já no remoto): `sincronizar_ofensiva` zera laranja se `ultimo_dia_ativo < ontem` e grava `ultimo_gap_dias`; `atualizar_streak` só conta partida real (`p_apenas_entrada` não conta), continua sequência se jogou ontem, senão reinicia em 1 e **zera o azul**.
+  - Client `streak.ts`: azul só com gap ≥ 2; laranja só se jogou hoje/ontem; azul escondido enquanto laranja está ativa.
+  - UI: `AppShell` sincroniza ao abrir; header/perfil/Aprender mostram só laranja **ou** azul; Treino passa a chamar `atualizar_streak` ao terminar a rodada.
+- **Por que foi alterado:** A ofensiva antiga misturava entrada no app, gap persistente e contagens inconsistentes. Nova regra: qualquer partida no dia = foguinho laranja; falhar um dia perde a sequência; dias sem jogar = foguinho azul (visível ao abrir a conta, antes de jogar); jogar de novo zera o azul.
+- **Impacto no Sistema:** Entrar no app sozinho não conta ofensiva. Azul some ao jogar qualquer modo (trilha, arena, duelo, treino, computador). Sem env vars novas.
+
+---
+
 ## [2026-07-18] — Super Painel Dev (MVP)
 
 - **O que foi alterado:** Painel exclusivo em `/painel` para `leandrostfj@gmail.com` (hub + Alunos + Atividades + Códigos/QR). Login desse e-mail cai no Super Painel, com atalhos Professor / Jogo. Migrations `20260807`/`20260808`: `is_painel_dev`, audit log, liberações, marcar atividades concluidas, códigos `bonus_pontos` + `resgatar_codigo_painel`. Página `/resgatar?c=`. API `DELETE` Auth opcional.

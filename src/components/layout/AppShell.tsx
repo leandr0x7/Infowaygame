@@ -45,6 +45,9 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
       return;
     }
 
+    // Zera ofensiva laranja se perdeu dia(s); calcula azul antes de exibir
+    await supabase.rpc("sincronizar_ofensiva");
+
     const [{ data: profile }, { data: streakRow }, { data: arenaRaw }] = await Promise.all([
       supabase.from("profiles").select("xp_total").eq("id", user.id).maybeSingle(),
       supabase
@@ -63,6 +66,7 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
         streakRow as {
           dias_consecutivos?: number;
           semanas_consecutivas?: number;
+          ultimo_dia_ativo?: string | null;
         } | null
       )
     );

@@ -68,6 +68,8 @@ export default function PerfilPage() {
       if (cancelled) return;
       setUserId(user.id);
 
+      await supabase.rpc("sincronizar_ofensiva");
+
       const { data: p, error: profileError } = await supabase
         .from("profiles")
         .select("*")

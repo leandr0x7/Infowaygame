@@ -163,6 +163,17 @@ export function ArenaTreinoGame() {
       total: questoesTreino.length,
     });
     setFase("fim");
+    void (async () => {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      if (!user) return;
+      await supabase.rpc("atualizar_streak", {
+        p_profile_id: user.id,
+        p_apenas_entrada: false,
+      });
+      window.dispatchEvent(new Event("profile-stats-changed"));
+    })();
   }
 
   function voltarMenu() {

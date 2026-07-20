@@ -27,15 +27,19 @@ function TrilhasContent() {
 
   useEffect(() => {
     const supabase = createClient();
-    supabase.auth.getUser().then(({ data: { user } }) => {
+    void (async () => {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
       if (!user) return;
-      supabase
+      await supabase.rpc("sincronizar_ofensiva");
+      const { data } = await supabase
         .from("streaks")
         .select("*")
         .eq("profile_id", user.id)
-        .maybeSingle()
-        .then(({ data }) => setStreak(data as Streak | null));
-    });
+        .maybeSingle();
+      setStreak(data as Streak | null);
+    })();
   }, []);
 
   const { home, loading, pathLoading, error } = useLearnHome(activeSlug);
