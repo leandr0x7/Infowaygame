@@ -4,6 +4,14 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-07-20] — Fix build Vercel: p_resposta_json null
+
+- **O que foi alterado:** `buildArenaRpcParams` em `arena-answer.ts` passa a retornar `p_resposta_json: Record<string, unknown>` sempre (`null` → `{}`), alinhado ao tipo exigido por `SalaCustomGame` / `responder_sala_custom`.
+- **Por que foi alterado:** O build na Vercel falhava no typecheck (`null` não assignable a `Record<string, unknown>`).
+- **Impacto no Sistema:** Só tipagem/normalização do payload; comportamento RPC inalterado para múltipla escolha (`{}`).
+
+---
+
 ## [2026-07-20] — Ofensiva: laranja diária + azul só após quebra
 
 - **O que foi alterado:**

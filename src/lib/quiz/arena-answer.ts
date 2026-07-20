@@ -32,7 +32,11 @@ export function validateArenaAnswer(
 export function buildTimeoutRpcParams(
   questao: QuestaoCompetitiva,
   tempoMs: number
-) {
+): {
+  p_alternativa_id: string;
+  p_tempo_ms: number;
+  p_resposta_json: Record<string, unknown>;
+} {
   const maxMs = (questao.tempo_max_seg ?? 25) * 1000;
   return {
     p_alternativa_id:
@@ -46,7 +50,11 @@ export function buildArenaRpcParams(
   questao: QuestaoCompetitiva,
   resposta: ArenaAnswerInput,
   tempoMs: number
-) {
+): {
+  p_alternativa_id: string;
+  p_tempo_ms: number;
+  p_resposta_json: Record<string, unknown>;
+} {
   const respostaJson = buildRespostaJson(
     {
       tipo: questao.tipo as QuestaoTipo,
@@ -65,6 +73,6 @@ export function buildArenaRpcParams(
   return {
     p_alternativa_id: alternativaId,
     p_tempo_ms: tempoMs,
-    p_resposta_json: respostaJson,
+    p_resposta_json: respostaJson ?? {},
   };
 }
