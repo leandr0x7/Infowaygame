@@ -63,6 +63,9 @@ export default async function PainelDevLayout({
             <Link href="/painel/codigos" className="hover:text-accent">
               Códigos
             </Link>
+            <Link href="/gestor" className="hover:text-accent">
+              Gestor
+            </Link>
             <a href="/auth/signout" className="text-muted hover:text-foreground">
               Sair
             </a>

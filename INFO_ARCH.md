@@ -125,6 +125,7 @@ VALUES
 - **NUNCA** misture dados das tabelas de `atividades` com o fluxo da Arena/Duelo.
 - **NUNCA** mude a estrutura das rotas sem garantir que o middleware/proxy valide se o usuário está logado no Supabase.
 - Ao criar queries de sorteio na Arena (`arena_questoes`), aplique o filtro `WHERE trilha_slug != 'informatica_avancada'` por padrão, a menos que o parâmetro do usuário explicitamente autorize a trilha avançada.
+- **Moedas / loja:** saldo em `profiles.moedas`; coleta via conquistas (`coletar_moedas_conquista`); gastos em `loja_itens` (restaurar ofensiva, tags, molduras). Não misturar com Atividades.
 
 ## 📏 6. DIRETRIZ DE ESCALA DE CONTEÚDO (META: 100 LIÇÕES)
 - Cada uma das 7 trilhas essenciais deve evoluir progressivamente até atingir a meta de **100 lições**.

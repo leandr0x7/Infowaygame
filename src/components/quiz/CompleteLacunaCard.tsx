@@ -15,6 +15,8 @@ const LACUNA_MARKER = "_____";
 interface CompleteLacunaCardProps {
   questao: Questao;
   showResult?: boolean;
+  /** Resultado oficial (pai/servidor) — evita UI vermelha quando o feedback já confirmou acerto. */
+  resultCorrect?: boolean;
   disabled?: boolean;
   onAnswer: (correta: boolean, payload: { texto?: string; alternativaId?: string }) => void;
 }
@@ -22,6 +24,7 @@ interface CompleteLacunaCardProps {
 export function CompleteLacunaCard({
   questao,
   showResult,
+  resultCorrect,
   disabled,
   onAnswer,
 }: CompleteLacunaCardProps) {
@@ -41,25 +44,33 @@ export function CompleteLacunaCard({
   const respostaTexto =
     texto || opcoes.find((o) => o.id === pickedId)?.texto || "";
 
-  const correta =
-    showResult &&
-    validateQuestaoResposta(questao, {
-      texto: respostaTexto,
-      alternativaId: pickedId,
-    });
+  const localCorreta = validateQuestaoResposta(questao, {
+    texto: respostaTexto,
+    alternativaId: pickedId,
+  });
 
-  const incorreta = showResult && respostaTexto.length > 0 && !correta;
+  const isCorrect =
+    resultCorrect !== undefined ? resultCorrect : localCorreta;
+
+  const hasCorrect = Boolean(showResult && isCorrect);
+  const hasWrong = Boolean(showResult && !isCorrect && respostaTexto.length > 0);
 
   useEffect(() => {
-    if (!showResult || !respostaTexto) {
+    setTexto("");
+    setPickedId(null);
+    resultPlayedRef.current = false;
+  }, [questao.id]);
+
+  useEffect(() => {
+    if (!showResult) {
       resultPlayedRef.current = false;
       return;
     }
     if (resultPlayedRef.current) return;
     resultPlayedRef.current = true;
-    if (correta) playCorrect();
+    if (isCorrect) playCorrect();
     else playIncorrect();
-  }, [showResult, respostaTexto, correta, playCorrect, playIncorrect]);
+  }, [showResult, isCorrect, playCorrect, playIncorrect]);
 
   function confirmar() {
     if (disabled || showResult) return;
@@ -78,12 +89,12 @@ export function CompleteLacunaCard({
   }
 
   return (
-    <motion.div variants={shakeError} animate={incorreta ? "shake" : undefined}>
+    <motion.div variants={shakeError} animate={hasWrong ? "shake" : undefined}>
       <Card
         className={`space-y-4 transition-colors duration-300 ${
-          correta
+          hasCorrect
             ? "ring-2 ring-[#58cc02]/50 bg-[#58cc02]/5"
-            : incorreta
+            : hasWrong
               ? "ring-2 ring-red-500/50 bg-red-500/5"
               : ""
         }`}
@@ -95,7 +106,7 @@ export function CompleteLacunaCard({
               <span
                 className={`mx-1 inline-block min-w-[5rem] border-b-2 px-1 font-bold ${
                   showResult
-                    ? correta
+                    ? isCorrect
                       ? "border-[#58cc02] text-[#58cc02]"
                       : "border-red-500 text-red-400"
                     : "border-accent text-accent"
@@ -112,26 +123,41 @@ export function CompleteLacunaCard({
 
         {opcoes.length > 0 && (
           <div className="flex flex-wrap gap-2">
-            {opcoes.map((op) => (
-              <button
-                key={op.id}
-                type="button"
-                disabled={disabled || showResult}
-                onClick={() => escolherPalavra(op.id, op.texto)}
-                className={`rounded-xl border-2 px-3 py-2 text-sm font-medium transition-colors ${
-                  pickedId === op.id
-                    ? "border-accent bg-accent/15 text-accent"
-                    : "border-surface-border bg-surface-elevated hover:border-accent/40"
-                }`}
-              >
-                {op.texto}
-              </button>
-            ))}
+            {opcoes.map((op) => {
+              const selected = pickedId === op.id;
+              let chip =
+                "border-surface-border bg-surface-elevated hover:border-accent/40";
+              if (showResult) {
+                if (selected && isCorrect) {
+                  chip = "border-[#58cc02] bg-[#58cc02]/15 text-[#58cc02]";
+                } else if (selected && !isCorrect) {
+                  chip = "border-red-500 bg-red-500/10 text-red-400";
+                } else if (op.correta) {
+                  chip = "border-[#58cc02]/50 bg-[#58cc02]/10 text-[#58cc02]";
+                }
+              } else if (selected) {
+                chip = "border-accent bg-accent/15 text-accent";
+              }
+              return (
+                <button
+                  key={op.id}
+                  type="button"
+                  disabled={disabled || showResult}
+                  onClick={() => escolherPalavra(op.id, op.texto)}
+                  className={`rounded-xl border-2 px-3 py-2 text-sm font-medium transition-colors ${chip}`}
+                >
+                  {op.texto}
+                </button>
+              );
+            })}
           </div>
         )}
 
         <div className="space-y-2">
-          <label className="text-xs font-medium text-muted" htmlFor={`lacuna-${questao.id}`}>
+          <label
+            className="text-xs font-medium text-muted"
+            htmlFor={`lacuna-${questao.id}`}
+          >
             Ou digite a resposta
           </label>
           <input
@@ -143,7 +169,13 @@ export function CompleteLacunaCard({
               setTexto(e.target.value);
               setPickedId(null);
             }}
-            className="w-full rounded-xl border-2 border-surface-border bg-surface-elevated px-4 py-3 text-base focus:border-accent focus:outline-none"
+            className={`w-full rounded-xl border-2 bg-surface-elevated px-4 py-3 text-base focus:outline-none ${
+              showResult
+                ? isCorrect
+                  ? "border-[#58cc02] text-[#58cc02]"
+                  : "border-red-500 text-red-400"
+                : "border-surface-border focus:border-accent"
+            }`}
             placeholder="Digite o termo correto"
           />
         </div>

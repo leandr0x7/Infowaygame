@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Card } from "@/components/ui/Card";
+import { PainelMetricasPanel } from "@/components/painel/PainelMetricasPanel";
 
 const MODULES = [
   {
@@ -36,23 +37,31 @@ const MODULES = [
 
 export default function PainelHubPage() {
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div>
         <h2 className="text-xl font-bold">Hub do desenvolvedor</h2>
         <p className="text-sm text-muted mt-1">
-          Operações administrativas com auditoria. Coordenador e professores
-          usam os painéis deles — este é só seu.
+          Monitoramento do sistema e operações administrativas. Coordenador e
+          professores usam os painéis deles — este é só seu.
         </p>
       </div>
-      <div className="grid gap-3 sm:grid-cols-2">
-        {MODULES.map((m) => (
-          <Link key={m.href} href={m.href}>
-            <Card className="h-full transition hover:border-accent/40">
-              <h3 className="font-bold">{m.title}</h3>
-              <p className="mt-1 text-xs text-muted">{m.desc}</p>
-            </Card>
-          </Link>
-        ))}
+
+      <PainelMetricasPanel />
+
+      <div>
+        <h3 className="mb-3 text-sm font-bold text-muted uppercase tracking-wide">
+          Módulos
+        </h3>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {MODULES.map((m) => (
+            <Link key={m.href} href={m.href}>
+              <Card className="h-full transition hover:border-accent/40">
+                <h3 className="font-bold">{m.title}</h3>
+                <p className="mt-1 text-xs text-muted">{m.desc}</p>
+              </Card>
+            </Link>
+          ))}
+        </div>
       </div>
     </div>
   );

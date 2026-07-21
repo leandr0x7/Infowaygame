@@ -1,0 +1,11 @@
+{
+  "name": "tokyo-revengers-avatars",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Avatares de Tokyo Revengers para Infoway Pro",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts"
+  }
+}

@@ -1,0 +1,144 @@
+-- Fix: record "q" is not assigned yet em iniciar_arena_competitiva
+-- Causa: FOR q IN SELECT ... FROM questoes q  (PL variável q conflita com alias da tabela)
+
+CREATE OR REPLACE FUNCTION public.iniciar_arena_competitiva()
+RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO 'public'
+AS $$
+DECLARE
+  v_uid UUID;
+  v_temp arena_temporadas;
+  v_ranking arena_ranking;
+  v_partida_id UUID;
+  v_hoje INT;
+  v_q RECORD;
+  v_ordem INT := 0;
+  v_questoes JSONB := '[]'::jsonb;
+  v_tempo INT;
+  v_redes_count INT;
+BEGIN
+  v_uid := auth.uid();
+  IF v_uid IS NULL THEN RAISE EXCEPTION 'Não autenticado'; END IF;
+
+  SELECT * INTO v_temp FROM arena_temporada_ativa();
+  IF NOT FOUND THEN RAISE EXCEPTION 'Nenhuma temporada ativa'; END IF;
+
+  PERFORM arena_encerrar_partidas_competitivas_stale(v_uid);
+
+  v_hoje := arena_partidas_hoje_count(v_uid);
+  IF v_hoje >= 3 THEN
+    RAISE EXCEPTION 'Limite diário de 3 rodadas competitivas atingido';
+  END IF;
+
+  IF EXISTS (
+    SELECT 1 FROM arena_partidas
+    WHERE profile_id = v_uid AND finalizada_em IS NULL AND modo = 'competitivo'
+  ) THEN
+    RAISE EXCEPTION 'Você já tem uma partida em andamento';
+  END IF;
+
+  SELECT count(*) INTO v_redes_count
+  FROM questoes rq
+  WHERE rq.quiz_id = ANY (arena_quiz_ids_redes())
+    AND rq.tipo::text = ANY (arena_tipos_questao())
+    AND rq.dificuldade IN ('basico', 'intermediario', 'avancado')
+    AND EXISTS (SELECT 1 FROM alternativas a WHERE a.questao_id = rq.id);
+
+  IF v_redes_count < 1 THEN
+    RAISE EXCEPTION 'Não há perguntas de redes disponíveis para a competição';
+  END IF;
+
+  v_ranking := arena_garantir_ranking(v_uid);
+
+  INSERT INTO arena_partidas (profile_id, temporada_id, modo, questoes_total)
+  VALUES (v_uid, v_temp.id, 'competitivo', 8)
+  RETURNING id INTO v_partida_id;
+
+  -- 7 questões gerais (sem redes / sem avançada)
+  FOR v_q IN
+    SELECT * FROM arena_questoes(NULL, 7, false)
+  LOOP
+    v_ordem := v_ordem + 1;
+    v_tempo := arena_tempo_max_seg(v_q.dificuldade::text, v_q.tipo::text);
+
+    INSERT INTO arena_questoes_partida (partida_id, questao_id, ordem, dificuldade, tempo_max_seg)
+    VALUES (v_partida_id, v_q.id, v_ordem, v_q.dificuldade, v_tempo);
+
+    v_questoes := v_questoes || jsonb_build_array(jsonb_build_object(
+      'ordem', v_ordem,
+      'id', v_q.id,
+      'enunciado', v_q.enunciado,
+      'tipo', v_q.tipo,
+      'explicacao', v_q.explicacao,
+      'ilustracao', v_q.ilustracao,
+      'dificuldade', v_q.dificuldade,
+      'tempo_max_seg', v_tempo,
+      'alternativas', (
+        SELECT coalesce(jsonb_agg(jsonb_build_object(
+          'id', a.id, 'texto', a.texto, 'ordem', a.ordem
+        ) ORDER BY a.ordem), '[]'::jsonb)
+        FROM alternativas a WHERE a.questao_id = v_q.id
+      )
+    ));
+  END LOOP;
+
+  IF v_ordem < 7 THEN
+    RAISE EXCEPTION 'Não há perguntas suficientes para competir';
+  END IF;
+
+  -- 1 questão de redes como última (alias rq ≠ variável de loop)
+  FOR v_q IN
+    SELECT
+      rq.id,
+      rq.enunciado,
+      rq.tipo,
+      rq.explicacao,
+      rq.ilustracao,
+      rq.dificuldade
+    FROM questoes rq
+    WHERE rq.quiz_id = ANY (arena_quiz_ids_redes())
+      AND rq.tipo::text = ANY (arena_tipos_questao())
+      AND rq.dificuldade IN ('basico', 'intermediario', 'avancado')
+      AND EXISTS (SELECT 1 FROM alternativas a WHERE a.questao_id = rq.id)
+    ORDER BY random()
+    LIMIT 1
+  LOOP
+    v_ordem := v_ordem + 1;
+    v_tempo := arena_tempo_max_seg(v_q.dificuldade::text, v_q.tipo::text);
+
+    INSERT INTO arena_questoes_partida (partida_id, questao_id, ordem, dificuldade, tempo_max_seg)
+    VALUES (v_partida_id, v_q.id, v_ordem, v_q.dificuldade, v_tempo);
+
+    v_questoes := v_questoes || jsonb_build_array(jsonb_build_object(
+      'ordem', v_ordem,
+      'id', v_q.id,
+      'enunciado', v_q.enunciado,
+      'tipo', v_q.tipo,
+      'explicacao', v_q.explicacao,
+      'ilustracao', v_q.ilustracao,
+      'dificuldade', v_q.dificuldade,
+      'tempo_max_seg', v_tempo,
+      'alternativas', (
+        SELECT coalesce(jsonb_agg(jsonb_build_object(
+          'id', a.id, 'texto', a.texto, 'ordem', a.ordem
+        ) ORDER BY a.ordem), '[]'::jsonb)
+        FROM alternativas a WHERE a.questao_id = v_q.id
+      )
+    ));
+  END LOOP;
+
+  IF v_ordem <> 8 THEN
+    RAISE EXCEPTION 'Não foi possível montar a rodada competitiva';
+  END IF;
+
+  UPDATE arena_partidas SET questoes_total = v_ordem WHERE id = v_partida_id;
+
+  RETURN jsonb_build_object(
+    'partida_id', v_partida_id,
+    'temporada_slug', v_temp.slug,
+    'questoes', v_questoes
+  );
+END;
+$$;

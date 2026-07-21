@@ -25,6 +25,8 @@ export interface Patente {
   cardClass: string;
   badgeClass: string;
   iconClass: string;
+  /** RGB sem alpha — usado em glows CSS (`rgba(var(--arena-patente-rgb), …)`). */
+  glowRgb: string;
 }
 
 const FAMILIA_STYLES: Record<
@@ -38,6 +40,7 @@ const FAMILIA_STYLES: Record<
     cardClass: "bg-amber-950/20",
     badgeClass: "",
     iconClass: "text-amber-700",
+    glowRgb: "180, 83, 9",
   },
   prata: {
     emoji: "🥈",
@@ -46,6 +49,7 @@ const FAMILIA_STYLES: Record<
     cardClass: "bg-gradient-to-br from-slate-800/30 to-surface-elevated",
     badgeClass: "shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]",
     iconClass: "text-slate-300",
+    glowRgb: "148, 163, 184",
   },
   ouro: {
     emoji: "🥇",
@@ -54,6 +58,7 @@ const FAMILIA_STYLES: Record<
     cardClass: "bg-gradient-to-br from-yellow-500/10 to-surface-elevated",
     badgeClass: "ring-1 ring-yellow-500/30",
     iconClass: "text-yellow-400",
+    glowRgb: "234, 179, 8",
   },
   platina: {
     emoji: "💠",
@@ -62,6 +67,7 @@ const FAMILIA_STYLES: Record<
     cardClass: "bg-gradient-to-br from-cyan-500/15 via-teal-500/10 to-surface-elevated",
     badgeClass: "shadow-[0_0_12px_rgba(45,212,191,0.25)]",
     iconClass: "text-cyan-300",
+    glowRgb: "45, 212, 191",
   },
   diamante: {
     emoji: "💎",
@@ -71,6 +77,7 @@ const FAMILIA_STYLES: Record<
       "bg-gradient-to-br from-violet-400/10 via-white/5 to-cyan-400/10 backdrop-blur-sm",
     badgeClass: "backdrop-blur-md bg-white/5",
     iconClass: "text-violet-200",
+    glowRgb: "167, 139, 250",
   },
   mestre: {
     emoji: "🔥",
@@ -79,6 +86,7 @@ const FAMILIA_STYLES: Record<
     cardClass: "bg-gradient-to-br from-orange-500/15 to-red-500/10",
     badgeClass: "patente-mestre",
     iconClass: "text-orange-300",
+    glowRgb: "251, 146, 60",
   },
   elite: {
     emoji: "⚡",
@@ -87,6 +95,7 @@ const FAMILIA_STYLES: Record<
     cardClass: "bg-gradient-to-br from-fuchsia-500/15 via-violet-500/10 to-surface-elevated",
     badgeClass: "patente-elite",
     iconClass: "text-fuchsia-300",
+    glowRgb: "232, 121, 249",
   },
 };
 
@@ -157,6 +166,7 @@ export const DESAFIANTE: Patente = {
   cardClass: "bg-gradient-to-br from-red-600/20 via-amber-500/15 to-surface-elevated",
   badgeClass: "patente-desafiante",
   iconClass: "text-amber-200",
+  glowRgb: "239, 68, 68",
 };
 
 export const PATENTES: Patente[] = [...NIVEL_PATENTES, DESAFIANTE];

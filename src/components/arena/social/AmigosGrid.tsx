@@ -11,7 +11,7 @@ import { buildAmigosChatUrl } from "@/lib/social/chat-url";
 import { Card } from "@/components/ui/Card";
 import { getPatente } from "@/lib/gamification/patentes";
 import { PatenteIcon } from "@/components/gamification/PatenteIcon";
-import { isRemoteAvatarUrl } from "@/lib/avatars";
+import { AVATAR_FACE_CLASS, isRemoteAvatarUrl } from "@/lib/avatars";
 import { trilhasDueloDisponiveis } from "@/types/arena-duelo";
 import { useFase1Unlock } from "@/hooks/useFase1Unlock";
 import type { AmigoComRanking, TrilhaDueloSlug } from "@/types/arena-duelo";
@@ -196,7 +196,7 @@ export function AmigosGrid({
                   src={amigo.avatar_url}
                   alt=""
                   fill
-                  className="object-cover"
+                  className={AVATAR_FACE_CLASS}
                   unoptimized={isRemoteAvatarUrl(amigo.avatar_url)}
                 />
               </div>

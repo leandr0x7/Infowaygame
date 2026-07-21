@@ -54,7 +54,7 @@ export function SalaCustomPanel({
           <span>
             <span className="block font-bold text-sm">Sala personalizada</span>
             <span className="block text-xs text-muted">
-              Criar ou entrar com ID e senha
+              Times ou todos contra todos — ID e senha
             </span>
           </span>
         </span>
@@ -69,7 +69,7 @@ export function SalaCustomPanel({
         <div>
           <h2 className="font-bold text-lg">Sala personalizada</h2>
           <p className="text-xs text-muted mt-0.5">
-            1×1, 2×2 ou 3×3 — ID e senha
+            1×1, 2×2, 3×3 ou todos contra todos
           </p>
         </div>
         <button
@@ -116,7 +116,7 @@ export function SalaCustomPanel({
         >
           <div>
             <label className="text-xs font-medium text-muted">Formato</label>
-            <div className="mt-1.5 grid grid-cols-3 gap-2">
+            <div className="mt-1.5 grid grid-cols-2 gap-2">
               {SALA_CUSTOM_FORMATOS.map((f) => (
                 <button
                   key={f.id}
@@ -130,11 +130,17 @@ export function SalaCustomPanel({
                 >
                   {f.label}
                   <span className="block text-[10px] font-normal opacity-80">
-                    {f.capacidade} jogadores
+                    {f.descricao}
                   </span>
                 </button>
               ))}
             </div>
+            {formato === "ffa" && (
+              <p className="mt-2 text-[11px] text-muted leading-snug">
+                Quem tiver o ID e a senha entra. O dono inicia quando quiser
+                (mínimo 2 jogadores). Vence quem fizer mais pontos.
+              </p>
+            )}
           </div>
 
           <div>

@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Flame } from "@/lib/icons/game";
 import { StreakFlame } from "@/components/rewards/StreakFlame";
+import { LOJA_BLOQUEADA } from "@/lib/config/features";
 import { bounceIn } from "@/lib/motion/presets";
 import { streakFlameState } from "@/lib/gamification/streak";
 
@@ -11,6 +13,7 @@ interface AprenderStreakCardProps {
   estudouHoje: boolean;
   ultimoDiaAtivo?: string | null;
   ultimoGapDias?: number;
+  ofensivaPerdidaDias?: number;
 }
 
 export function AprenderStreakCard({
@@ -18,6 +21,7 @@ export function AprenderStreakCard({
   estudouHoje,
   ultimoDiaAtivo = null,
   ultimoGapDias = 0,
+  ofensivaPerdidaDias = 0,
 }: AprenderStreakCardProps) {
   const flames = streakFlameState(
     diasConsecutivos,
@@ -26,6 +30,7 @@ export function AprenderStreakCard({
   );
   const lit = flames.showOrange;
   const blue = flames.showBlue;
+  const podeRecuperar = blue && ofensivaPerdidaDias > 0;
 
   return (
     <motion.div
@@ -34,70 +39,76 @@ export function AprenderStreakCard({
       animate="visible"
       role="status"
       aria-live="polite"
+      className="mb-2"
     >
       <div
-        className={`flex items-center gap-3 rounded-xl border-l-4 px-3.5 py-3 pointer-events-none select-none ${
+        className={`rounded-lg px-3 py-2.5 ${
           lit
-            ? "border-l-orange-400 border border-orange-400/25 bg-orange-500/10"
+            ? "pointer-events-none select-none bg-orange-500/[0.08] ring-1 ring-inset ring-orange-400/25"
             : blue
-              ? "border-l-sky-400 border border-sky-400/25 bg-sky-500/10"
-              : "border-l-muted border border-surface-border bg-surface-elevated/80"
+              ? "bg-sky-500/[0.08] ring-1 ring-inset ring-sky-400/25"
+              : "pointer-events-none select-none bg-surface-elevated/40 ring-1 ring-inset ring-surface-border/60"
         }`}
       >
-        <div className="shrink-0" aria-hidden>
-          {lit || blue ? (
-            <StreakFlame
-              streak={diasConsecutivos}
-              ultimoDiaAtivo={ultimoDiaAtivo}
-              ultimoGapDias={ultimoGapDias}
-              size="md"
-              showMessage={false}
-            />
-          ) : (
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-surface-border/50">
-              <Flame size={20} className="text-muted" />
-            </div>
-          )}
-        </div>
-        <div className="min-w-0 flex-1">
-          <p className="font-semibold text-sm leading-snug">
-            {estudouHoje
-              ? "Ofensiva acesa hoje"
-              : lit
-                ? "Mantenha a ofensiva acesa"
-                : blue
-                  ? "Ofensiva apagada"
-                  : "Comece sua ofensiva"}
-          </p>
-          <p className="text-xs text-muted mt-0.5">
-            {lit ? (
-              <>
-                <span className="font-semibold text-orange-400">
-                  {diasConsecutivos}
-                </span>{" "}
-                {diasConsecutivos === 1 ? "dia" : "dias"} seguidos jogando
-              </>
-            ) : blue ? (
-              <>
-                <span className="font-semibold text-sky-400">
-                  {flames.diasSemEntrar}
-                </span>{" "}
-                {flames.diasSemEntrar === 1 ? "dia" : "dias"} sem jogar
-              </>
+        <div className="flex items-center gap-2.5">
+          <div className="shrink-0 scale-90 origin-left" aria-hidden>
+            {lit || blue ? (
+              <StreakFlame
+                streak={diasConsecutivos}
+                ultimoDiaAtivo={ultimoDiaAtivo}
+                ultimoGapDias={ultimoGapDias}
+                size="sm"
+                showMessage={false}
+                showCounts
+              />
             ) : (
-              "Jogue qualquer partida hoje para acender a ofensiva."
+              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-surface-border/40">
+                <Flame size={16} className="text-muted/70" />
+              </div>
             )}
-          </p>
-          {!estudouHoje && lit && (
-            <p className="text-[11px] text-orange-400/90 mt-1 font-medium">
-              Jogue hoje para não perder a sequência.
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-muted/80">
+              Ofensiva
             </p>
-          )}
-          {blue && (
-            <p className="text-[11px] text-sky-400/90 mt-1 font-medium">
-              Jogue para reacender o foguinho laranja.
+            <p className="text-sm font-medium leading-snug text-foreground/90">
+              {estudouHoje
+                ? "Acesa hoje"
+                : lit
+                  ? "Mantenha acesa — jogue hoje"
+                  : blue
+                    ? `${flames.diasSemEntrar} ${flames.diasSemEntrar === 1 ? "dia" : "dias"} sem jogar`
+                    : "Jogue hoje para acender"}
             </p>
-          )}
+            {lit && (
+              <p className="mt-0.5 text-[11px] text-orange-400/90">
+                {diasConsecutivos}{" "}
+                {diasConsecutivos === 1 ? "dia" : "dias"} seguidos
+              </p>
+            )}
+            {blue && (
+              <p className="mt-0.5 text-[11px] text-sky-400/90">
+                {podeRecuperar
+                  ? LOJA_BLOQUEADA
+                    ? "Recuperação na loja em breve"
+                    : `Você pode recuperar ${ofensivaPerdidaDias} dias na loja`
+                  : "Jogue para reacender o foguinho laranja"}
+              </p>
+            )}
+            {podeRecuperar && !LOJA_BLOQUEADA && (
+              <Link
+                href="/loja"
+                className="mt-1.5 inline-flex rounded-full bg-yellow-400/15 border border-yellow-400/40 px-2.5 py-1 text-[11px] font-bold text-yellow-300 pointer-events-auto"
+              >
+                Recuperar com moedas
+              </Link>
+            )}
+            {podeRecuperar && LOJA_BLOQUEADA && (
+              <span className="mt-1.5 inline-flex rounded-full bg-surface-border/40 border border-surface-border px-2.5 py-1 text-[11px] font-bold text-muted pointer-events-none">
+                Loja indisponível
+              </span>
+            )}
+          </div>
         </div>
       </div>
     </motion.div>

@@ -7,7 +7,6 @@ import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { ArenaModeSelector } from "@/components/arena/ArenaModeSelector";
 import { ArenaLeagueHeader } from "@/components/arena/ArenaLeagueHeader";
 import { ArenaRankingSection } from "@/components/arena/ArenaRankingSection";
-import { PatentesInfoModal } from "@/components/gamification/PatentesInfoModal";
 import { useArenaRanking } from "@/hooks/useArenaRanking";
 
 export function ArenaHub() {
@@ -28,15 +27,7 @@ export function ArenaHub() {
         </p>
       </div>
 
-      <div className="relative">
-        <div className="absolute right-3 top-3 z-10">
-          <PatentesInfoModal
-            pontosAtuais={pontos}
-            isTop3Global={isTop3}
-          />
-        </div>
-        <ArenaLeagueHeader ranking={ranking} loading={rankingLoading} />
-      </div>
+      <ArenaLeagueHeader ranking={ranking} loading={rankingLoading} />
 
       <ArenaModeSelector
         pontosTemporada={pontos}

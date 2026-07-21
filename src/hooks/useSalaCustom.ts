@@ -233,8 +233,13 @@ export function useSalaCustom() {
       aguardando?: boolean;
       cancelado?: boolean;
       ja_finalizado?: boolean;
+      modo?: "ffa" | "times";
     };
-    return { ...raw, formato: sala.formato };
+    return {
+      ...raw,
+      formato: sala.formato,
+      modo: raw.modo ?? (sala.formato === "ffa" ? "ffa" : "times"),
+    };
   }, [supabase, sala]);
 
   const reset = useCallback(() => {

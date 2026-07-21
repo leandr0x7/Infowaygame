@@ -2,7 +2,11 @@
 
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import type { SalaCustomPayload, SalaCustomTime } from "@/types/sala-custom";
+import {
+  isSalaCustomFfa,
+  type SalaCustomPayload,
+  type SalaCustomTime,
+} from "@/types/sala-custom";
 
 interface SalaCustomLobbyProps {
   sala: SalaCustomPayload;
@@ -23,14 +27,17 @@ export function SalaCustomLobby({
   onSair,
   onTrocarTime,
 }: SalaCustomLobbyProps) {
+  const ffa = isSalaCustomFfa(sala.formato);
   const timeA = sala.membros.filter((m) => m.time === "A");
   const timeB = sala.membros.filter((m) => m.time === "B");
   const cheio = sala.membros.length >= sala.capacidade;
   const porTime = sala.capacidade / 2;
   const podeIrA =
-    sala.meu_time !== "A" && timeA.length < porTime && !loading;
+    !ffa && sala.meu_time !== "A" && timeA.length < porTime && !loading;
   const podeIrB =
-    sala.meu_time !== "B" && timeB.length < porTime && !loading;
+    !ffa && sala.meu_time !== "B" && timeB.length < porTime && !loading;
+  const podeIniciarFfa = sala.membros.length >= 2;
+  const podeIniciar = ffa ? podeIniciarFfa : cheio;
 
   async function copiar(texto: string) {
     try {
@@ -76,79 +83,106 @@ export function SalaCustomLobby({
           </div>
         )}
         <p className="text-xs text-muted">
-          Formato {sala.formato} · {sala.membros.length}/{sala.capacidade}{" "}
-          jogadores · assunto {sala.trilha_slug}
+          {ffa ? "Todos contra todos" : `Formato ${sala.formato}`} ·{" "}
+          {sala.membros.length}
+          {ffa ? `/${sala.capacidade}` : `/${sala.capacidade}`} jogadores ·{" "}
+          {sala.trilha_slug}
         </p>
       </Card>
 
-      <div className="grid grid-cols-2 gap-3">
-        <button
-          type="button"
-          disabled={!podeIrA && sala.meu_time !== "A"}
-          onClick={() => {
-            if (podeIrA) void onTrocarTime("A");
-          }}
-          className={`rounded-2xl border p-3 space-y-2 text-left transition-colors ${
-            sala.meu_time === "A"
-              ? "border-sky-400/60 bg-sky-400/10"
-              : podeIrA
-                ? "border-surface-border bg-surface-elevated hover:border-sky-400/50 cursor-pointer"
-                : "border-surface-border bg-surface-elevated opacity-60"
-          }`}
-          aria-label="Ir para o Time A"
-        >
-          <p className="text-xs font-bold text-sky-400">
-            Time A ({timeA.length}/{porTime})
-            {sala.meu_time === "A" ? " · você" : ""}
+      {ffa ? (
+        <Card className="space-y-2">
+          <p className="text-xs font-bold text-accent">
+            Jogadores ({sala.membros.length})
           </p>
-          {timeA.map((m) => (
-            <p key={m.profile_id} className="text-sm truncate">
-              {m.display_name}
-              {m.profile_id === sala.host_id ? " · host" : ""}
+          <ul className="space-y-1.5">
+            {sala.membros.map((m) => (
+              <li
+                key={m.profile_id}
+                className="flex items-center justify-between gap-2 text-sm"
+              >
+                <span className="truncate font-medium">
+                  {m.display_name}
+                  {m.profile_id === sala.host_id ? " · dono" : ""}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="text-[11px] text-muted pt-1">
+            Compartilhe o ID e a senha. O dono inicia quando houver pelo menos 2
+            pessoas.
+          </p>
+        </Card>
+      ) : (
+        <div className="grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            disabled={!podeIrA && sala.meu_time !== "A"}
+            onClick={() => {
+              if (podeIrA) void onTrocarTime("A");
+            }}
+            className={`rounded-2xl border p-3 space-y-2 text-left transition-colors ${
+              sala.meu_time === "A"
+                ? "border-sky-400/60 bg-sky-400/10"
+                : podeIrA
+                  ? "border-surface-border bg-surface-elevated hover:border-sky-400/50 cursor-pointer"
+                  : "border-surface-border bg-surface-elevated opacity-60"
+            }`}
+            aria-label="Ir para o Time A"
+          >
+            <p className="text-xs font-bold text-sky-400">
+              Time A ({timeA.length}/{porTime})
+              {sala.meu_time === "A" ? " · você" : ""}
             </p>
-          ))}
-          {Array.from({ length: Math.max(0, porTime - timeA.length) }).map(
-            (_, i) => (
-              <p key={`a-empty-${i}`} className="text-sm text-muted">
-                Aguardando…
+            {timeA.map((m) => (
+              <p key={m.profile_id} className="text-sm truncate">
+                {m.display_name}
+                {m.profile_id === sala.host_id ? " · host" : ""}
               </p>
-            )
-          )}
-        </button>
+            ))}
+            {Array.from({ length: Math.max(0, porTime - timeA.length) }).map(
+              (_, i) => (
+                <p key={`a-empty-${i}`} className="text-sm text-muted">
+                  Aguardando…
+                </p>
+              )
+            )}
+          </button>
 
-        <button
-          type="button"
-          disabled={!podeIrB && sala.meu_time !== "B"}
-          onClick={() => {
-            if (podeIrB) void onTrocarTime("B");
-          }}
-          className={`rounded-2xl border p-3 space-y-2 text-left transition-colors ${
-            sala.meu_time === "B"
-              ? "border-rose-400/60 bg-rose-400/10"
-              : podeIrB
-                ? "border-surface-border bg-surface-elevated hover:border-rose-400/50 cursor-pointer"
-                : "border-surface-border bg-surface-elevated opacity-60"
-          }`}
-          aria-label="Ir para o Time B"
-        >
-          <p className="text-xs font-bold text-rose-400">
-            Time B ({timeB.length}/{porTime})
-            {sala.meu_time === "B" ? " · você" : ""}
-          </p>
-          {timeB.map((m) => (
-            <p key={m.profile_id} className="text-sm truncate">
-              {m.display_name}
+          <button
+            type="button"
+            disabled={!podeIrB && sala.meu_time !== "B"}
+            onClick={() => {
+              if (podeIrB) void onTrocarTime("B");
+            }}
+            className={`rounded-2xl border p-3 space-y-2 text-left transition-colors ${
+              sala.meu_time === "B"
+                ? "border-rose-400/60 bg-rose-400/10"
+                : podeIrB
+                  ? "border-surface-border bg-surface-elevated hover:border-rose-400/50 cursor-pointer"
+                  : "border-surface-border bg-surface-elevated opacity-60"
+            }`}
+            aria-label="Ir para o Time B"
+          >
+            <p className="text-xs font-bold text-rose-400">
+              Time B ({timeB.length}/{porTime})
+              {sala.meu_time === "B" ? " · você" : ""}
             </p>
-          ))}
-          {Array.from({ length: Math.max(0, porTime - timeB.length) }).map(
-            (_, i) => (
-              <p key={`b-empty-${i}`} className="text-sm text-muted">
-                Aguardando…
+            {timeB.map((m) => (
+              <p key={m.profile_id} className="text-sm truncate">
+                {m.display_name}
               </p>
-            )
-          )}
-        </button>
-      </div>
+            ))}
+            {Array.from({ length: Math.max(0, porTime - timeB.length) }).map(
+              (_, i) => (
+                <p key={`b-empty-${i}`} className="text-sm text-muted">
+                  Aguardando…
+                </p>
+              )
+            )}
+          </button>
+        </div>
+      )}
 
       {erro && <p className="text-sm text-red-400">{erro}</p>}
 
@@ -157,14 +191,16 @@ export function SalaCustomLobby({
           fullWidth
           size="lg"
           variant="duolingo"
-          disabled={!cheio || loading}
+          disabled={!podeIniciar || loading}
           onClick={onIniciar}
         >
           {loading
             ? "Iniciando..."
-            : cheio
+            : podeIniciar
               ? "Iniciar partida"
-              : `Aguardando jogadores (${sala.membros.length}/${sala.capacidade})`}
+              : ffa
+                ? `Aguardando jogadores (${sala.membros.length}/2 mín.)`
+                : `Aguardando jogadores (${sala.membros.length}/${sala.capacidade})`}
         </Button>
       ) : (
         <p className="text-center text-sm text-muted py-2">

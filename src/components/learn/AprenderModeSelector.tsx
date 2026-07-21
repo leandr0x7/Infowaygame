@@ -23,6 +23,8 @@ interface ModoConfig {
   iconColor: string;
   dotActive: string;
   locked?: boolean;
+  /** Destaque forte no hub (ação principal disponível) */
+  featured?: boolean;
 }
 
 const MODOS: ModoConfig[] = [
@@ -33,10 +35,11 @@ const MODOS: ModoConfig[] = [
     subtitle: "7 trilhas + Informática Avançada · progresso sequencial",
     icon: GraduationCap,
     glowClass: "arena-mode-glow-green",
-    gradient: "from-[#58cc02]/25 via-emerald-600/10 to-surface-elevated",
-    iconRing: "bg-[#58cc02]/20 ring-2 ring-[#58cc02]/45",
+    gradient: "from-[#58cc02]/35 via-emerald-500/15 to-surface-elevated",
+    iconRing: "bg-[#58cc02]/25 ring-2 ring-[#58cc02]/60",
     iconColor: "text-[#58cc02]",
     dotActive: "bg-[#58cc02] shadow-[0_0_10px_rgba(88,204,2,0.8)]",
+    featured: true,
   },
   {
     key: "computador",
@@ -46,9 +49,9 @@ const MODOS: ModoConfig[] = [
     badge: "Em breve",
     icon: Monitor,
     glowClass: "arena-mode-glow-duel",
-    gradient: "from-sky-500/25 via-indigo-600/10 to-surface-elevated",
-    iconRing: "bg-sky-500/20 ring-2 ring-sky-400/50",
-    iconColor: "text-sky-400",
+    gradient: "from-sky-500/15 via-indigo-600/5 to-surface-elevated",
+    iconRing: "bg-sky-500/10 ring-1 ring-sky-400/25",
+    iconColor: "text-sky-400/70",
     dotActive: "bg-sky-400 shadow-[0_0_10px_rgba(56,189,248,0.8)]",
     locked: true,
   },
@@ -60,6 +63,7 @@ interface AprenderModeSelectorProps {
 
 export function AprenderModeSelector({ activeModo = null }: AprenderModeSelectorProps) {
   const pathname = usePathname();
+  const onHub = pathname === "/aprender";
 
   return (
     <div className="space-y-3">
@@ -70,21 +74,30 @@ export function AprenderModeSelector({ activeModo = null }: AprenderModeSelector
           (activeModo === m.key ||
             pathname === m.href ||
             pathname.startsWith(`${m.href}/`));
+        const featured = Boolean(m.featured && !m.locked && (active || onHub));
 
         const cardClass = `relative block w-full overflow-hidden rounded-2xl border-2 p-4 text-left transition-all duration-300 bg-gradient-to-br ${m.gradient} ${
           m.locked
-            ? "border-surface-border/60 opacity-55 cursor-not-allowed"
-            : active
-              ? `border-transparent ${m.glowClass} scale-[1.02]`
-              : "border-surface-border/80 opacity-85 hover:opacity-100 hover:border-surface-border"
+            ? "border-dashed border-surface-border/50 opacity-50 grayscale-[0.35] cursor-not-allowed"
+            : featured
+              ? `border-[#58cc02]/70 ${m.glowClass} shadow-[0_8px_28px_-8px_rgba(88,204,2,0.55)] scale-[1.01]`
+              : active
+                ? `border-transparent ${m.glowClass} scale-[1.02]`
+                : "border-surface-border hover:border-[#58cc02]/40 hover:shadow-md"
         }`;
 
         const content = (
           <div className="relative flex items-center gap-4">
             <motion.div
-              animate={active ? { scale: [1, 1.06, 1] } : { scale: 1 }}
+              animate={
+                featured
+                  ? { scale: [1, 1.07, 1] }
+                  : active
+                    ? { scale: [1, 1.06, 1] }
+                    : { scale: 1 }
+              }
               transition={
-                active
+                featured || active
                   ? { duration: 2, repeat: Infinity, ease: "easeInOut" }
                   : undefined
               }
@@ -99,12 +112,23 @@ export function AprenderModeSelector({ activeModo = null }: AprenderModeSelector
 
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-lg font-bold tracking-tight">{m.label}</span>
+                <span
+                  className={`text-lg font-bold tracking-tight ${
+                    featured ? "text-foreground" : m.locked ? "text-muted" : ""
+                  }`}
+                >
+                  {m.label}
+                </span>
+                {featured && (
+                  <span className="rounded-full bg-[#58cc02] px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-[#0f1a08]">
+                    Abrir
+                  </span>
+                )}
                 {m.badge && (
                   <span
                     className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
                       m.locked
-                        ? "bg-amber-500/20 text-amber-300"
+                        ? "bg-surface-border/50 text-muted"
                         : active
                           ? "bg-white/15 text-foreground"
                           : "bg-surface-border/60 text-muted"
@@ -114,12 +138,18 @@ export function AprenderModeSelector({ activeModo = null }: AprenderModeSelector
                   </span>
                 )}
               </div>
-              <p className="mt-0.5 text-xs text-muted leading-snug">{m.subtitle}</p>
+              <p
+                className={`mt-0.5 text-xs leading-snug ${
+                  featured ? "text-foreground/70" : "text-muted"
+                }`}
+              >
+                {m.subtitle}
+              </p>
             </div>
 
             <div
               className={`h-3 w-3 shrink-0 rounded-full transition-all ${
-                active ? m.dotActive : "bg-surface-border"
+                featured || active ? m.dotActive : "bg-surface-border"
               }`}
             />
           </div>

@@ -202,6 +202,9 @@ function QuizRunner({
                 onSelectAlternativa={session.handleSelect}
                 onStructuredAnswer={session.handleStructuredAnswer}
                 showResult={session.showResult}
+                resultCorrect={
+                  session.showResult ? (session.lastCorrect ?? undefined) : undefined
+                }
               />
             </motion.div>
           )}

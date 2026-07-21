@@ -1,0 +1,76 @@
+﻿# Dependencies
+node_modules/
+.pnp/
+.yarn/
+.pnpm-store/
+
+# Build / output
+.next/
+out/
+dist/
+build/
+.build/
+.turbo/
+.vercel/
+*.tsbuildinfo
+
+# Git (já gerenciado pelo VCS; evita reindexação pesada)
+.git/
+
+# Test / coverage
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+
+# Caches
+.cache/
+.parcel-cache/
+.eslintcache/
+*.eslintcache
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+logs/
+
+# Env / secrets (não indexar)
+.env
+.env.*
+!.env.example
+
+# OS / IDE junk
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Large / binary media (vídeo, áudio, arquivos pesados)
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.mp3
+*.wav
+*.flac
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+*.iso
+*.dmg
+*.psd
+*.ai
+*.sketch
+
+# Maps / sourcemaps gerados
+*.map
+
+# Supabase local / temp
+supabase/.temp/
+supabase/.branches/

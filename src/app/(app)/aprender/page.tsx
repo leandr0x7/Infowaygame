@@ -54,7 +54,7 @@ function AprenderHubContent() {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <div>
         <h1 className="text-xl font-bold">Aprender</h1>
         <p className="text-sm text-muted mt-1">
@@ -67,9 +67,15 @@ function AprenderHubContent() {
         estudouHoje={estudouHoje(streak?.ultimo_dia_ativo)}
         ultimoDiaAtivo={streak?.ultimo_dia_ativo}
         ultimoGapDias={streak?.ultimo_gap_dias ?? 0}
+        ofensivaPerdidaDias={streak?.ofensiva_perdida_dias ?? 0}
       />
 
-      <AprenderModeSelector />
+      <div className="space-y-2">
+        <p className="text-[11px] font-semibold uppercase tracking-wide text-muted px-0.5">
+          Modos
+        </p>
+        <AprenderModeSelector />
+      </div>
     </div>
   );
 }

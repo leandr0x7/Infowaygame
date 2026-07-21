@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { Crown, Medal } from "lucide-react";
 import { getPatente, DESAFIANTE_MIN_PA } from "@/lib/gamification/patentes";
 import { bounceIn, staggerContainer } from "@/lib/motion/presets";
-import { isRemoteAvatarUrl } from "@/lib/avatars";
+import { AVATAR_FACE_CLASS, isRemoteAvatarUrl } from "@/lib/avatars";
 import { profilePublicName } from "@/lib/profile/display-name";
 import { PatenteIcon } from "@/components/gamification/PatenteIcon";
 import { PatenteTrigger } from "@/components/gamification/PatenteTrigger";
@@ -35,7 +35,7 @@ function EntryAvatar({ entry }: { entry: ArenaLeaderboardEntry }) {
           src={entry.avatar_url}
           alt=""
           fill
-          className="object-cover"
+          className={AVATAR_FACE_CLASS}
           unoptimized={isRemoteAvatarUrl(entry.avatar_url)}
         />
       </div>

@@ -1,0 +1,11 @@
+{
+  "name": "seven-deadly-sins-avatars",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Avatares de Nanatsu no Taizai / Seven Deadly Sins para Infoway Pro",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts"
+  }
+}

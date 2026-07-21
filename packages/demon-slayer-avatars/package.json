@@ -1,0 +1,11 @@
+{
+  "name": "demon-slayer-avatars",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Avatares de Demon Slayer / Kimetsu no Yaiba para Infoway Pro",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts"
+  }
+}

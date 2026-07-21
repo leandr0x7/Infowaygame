@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { MessageCircle } from "@/lib/icons/game";
 import { Card } from "@/components/ui/Card";
-import { isRemoteAvatarUrl } from "@/lib/avatars";
+import { AVATAR_FACE_CLASS, isRemoteAvatarUrl } from "@/lib/avatars";
 import { profilePublicName } from "@/lib/profile/display-name";
 import type { ConversaAmigo } from "@/hooks/useConversasAmigos";
 
@@ -83,7 +83,7 @@ export function ConversasList({
                   src={c.avatar_url}
                   alt=""
                   fill
-                  className="object-cover"
+                  className={AVATAR_FACE_CLASS}
                   unoptimized={isRemoteAvatarUrl(c.avatar_url)}
                 />
               </div>

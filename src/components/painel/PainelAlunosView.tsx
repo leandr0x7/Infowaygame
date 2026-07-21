@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -19,9 +19,37 @@ import {
   type PainelTurma,
 } from "@/lib/data/painel";
 
+const TURNO_LEGADO: Record<string, string> = {
+  manha: "08:00",
+  tarde: "14:00",
+  noite: "19:30",
+};
+
+function normalizeTurno(turno: string | null | undefined, dia: string): string {
+  const raw = turno?.trim() || "08:00";
+  const mapped = TURNO_LEGADO[raw.toLowerCase()] ?? raw;
+  const opts = horariosParaDia(dia);
+  return opts.includes(mapped) ? mapped : opts[0] ?? "08:00";
+}
+
+function normalizeProfessor(nome: string | null | undefined): string {
+  if (nome && (PROFESSORES_CADASTRO as readonly string[]).includes(nome)) {
+    return nome;
+  }
+  return PROFESSORES_CADASTRO[0];
+}
+
+function normalizeDia(dia: string | null | undefined): string {
+  if (dia && (DIAS_CADASTRO as readonly string[]).includes(dia as (typeof DIAS_CADASTRO)[number])) {
+    return dia;
+  }
+  return "Seg";
+}
+
 export function PainelAlunosView() {
-  const supabase = createClient();
+  const supabase = useMemo(() => createClient(), []);
   const [busca, setBusca] = useState("");
+  const [buscaDebounced, setBuscaDebounced] = useState("");
   const [turmaId, setTurmaId] = useState("");
   const [turmas, setTurmas] = useState<PainelTurma[]>([]);
   const [alunos, setAlunos] = useState<PainelAluno[]>([]);
@@ -31,6 +59,7 @@ export function PainelAlunosView() {
   const [edit, setEdit] = useState<PainelAluno | null>(null);
   const [confirmUser, setConfirmUser] = useState("");
   const [saving, setSaving] = useState(false);
+  const editPanelRef = useRef<HTMLDivElement>(null);
 
   const [displayName, setDisplayName] = useState("");
   const [nomeCompleto, setNomeCompleto] = useState("");
@@ -38,37 +67,48 @@ export function PainelAlunosView() {
   const [dia, setDia] = useState("Seg");
   const [turno, setTurno] = useState("08:00");
 
+  useEffect(() => {
+    const t = window.setTimeout(() => setBuscaDebounced(busca), 300);
+    return () => window.clearTimeout(t);
+  }, [busca]);
+
   const carregar = useCallback(async () => {
     setLoading(true);
     setErro("");
     try {
       const [a, t] = await Promise.all([
         painelListarAlunos(supabase, {
-          busca: busca || undefined,
+          busca: buscaDebounced || undefined,
           turmaId: turmaId || null,
         }),
         painelListarTurmas(supabase),
       ]);
-      setAlunos(a);
-      setTurmas(t);
+      setAlunos(Array.isArray(a) ? a : []);
+      setTurmas(Array.isArray(t) ? t : []);
     } catch (e) {
       setErro(e instanceof Error ? e.message : "Falha ao listar alunos");
     } finally {
       setLoading(false);
     }
-  }, [supabase, busca, turmaId]);
+  }, [supabase, buscaDebounced, turmaId]);
 
   useEffect(() => {
     void carregar();
   }, [carregar]);
 
+  useEffect(() => {
+    if (!edit) return;
+    editPanelRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [edit]);
+
   function abrirEdit(a: PainelAluno) {
+    const d = normalizeDia(a.dia_semana);
     setEdit(a);
     setDisplayName(a.display_name ?? "");
     setNomeCompleto(a.nome_completo ?? "");
-    setProfessor(a.professor_nome ?? PROFESSORES_CADASTRO[0]);
-    setDia(a.dia_semana ?? "Seg");
-    setTurno(a.turno ?? "08:00");
+    setProfessor(normalizeProfessor(a.professor_nome));
+    setDia(d);
+    setTurno(normalizeTurno(a.turno, d));
     setConfirmUser("");
     setMsg("");
     setErro("");
@@ -171,7 +211,7 @@ export function PainelAlunosView() {
         </Button>
       </Card>
 
-      {erro && <p className="text-sm text-red-400">{erro}</p>}
+      {erro && !edit && <p className="text-sm text-red-400">{erro}</p>}
       {msg && <p className="text-sm text-[#58cc02]">{msg}</p>}
 
       {loading ? (
@@ -190,7 +230,12 @@ export function PainelAlunosView() {
                   {a.dia_semana ?? "—"} {a.turno ?? ""}
                 </p>
               </div>
-              <Button type="button" size="sm" variant="outline" onClick={() => abrirEdit(a)}>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={() => abrirEdit(a)}
+              >
                 Editar
               </Button>
             </Card>
@@ -202,103 +247,124 @@ export function PainelAlunosView() {
       )}
 
       {edit && (
-        <Card className="space-y-3 border-accent/30">
-          <h3 className="font-bold">Editar @{edit.username}</h3>
-          <label className="block text-xs">
-            Nome de exibição
-            <input
-              className="mt-1 w-full rounded-lg border border-surface-border bg-background px-3 py-2 text-sm"
-              value={displayName}
-              onChange={(e) => setDisplayName(e.target.value)}
-            />
-          </label>
-          <label className="block text-xs">
-            Nome completo
-            <input
-              className="mt-1 w-full rounded-lg border border-surface-border bg-background px-3 py-2 text-sm"
-              value={nomeCompleto}
-              onChange={(e) => setNomeCompleto(e.target.value)}
-            />
-          </label>
-          <div className="grid gap-2 sm:grid-cols-3">
-            <label className="text-xs">
-              Professor
-              <select
-                className="mt-1 w-full rounded-lg border border-surface-border bg-background px-3 py-2 text-sm"
-                value={professor}
-                onChange={(e) => setProfessor(e.target.value)}
-              >
-                {PROFESSORES_CADASTRO.map((p) => (
-                  <option key={p} value={p}>
-                    {p}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="text-xs">
-              Dia
-              <select
-                className="mt-1 w-full rounded-lg border border-surface-border bg-background px-3 py-2 text-sm"
-                value={dia}
-                onChange={(e) => setDia(e.target.value)}
-              >
-                {DIAS_CADASTRO.map((d) => (
-                  <option key={d} value={d}>
-                    {d}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="text-xs">
-              Horário
-              <select
-                className="mt-1 w-full rounded-lg border border-surface-border bg-background px-3 py-2 text-sm"
-                value={turno}
-                onChange={(e) => setTurno(e.target.value)}
-              >
-                {horarios.map((h) => (
-                  <option key={h} value={h}>
-                    {labelHorarioCadastro(h)}
-                  </option>
-                ))}
-              </select>
-            </label>
+        <div
+          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/60 p-4 pt-10 sm:pt-16"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="painel-edit-aluno-title"
+          onClick={() => !saving && setEdit(null)}
+        >
+          <div
+            ref={editPanelRef}
+            className="w-full max-w-lg"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <Card className="space-y-3 border-accent/30 shadow-xl">
+              <h3 id="painel-edit-aluno-title" className="font-bold">
+                Editar @{edit.username}
+              </h3>
+              {erro && <p className="text-sm text-red-400">{erro}</p>}
+              <label className="block text-xs">
+                Nome de exibição
+                <input
+                  className="mt-1 w-full rounded-lg border border-surface-border bg-background px-3 py-2 text-sm"
+                  value={displayName}
+                  onChange={(e) => setDisplayName(e.target.value)}
+                />
+              </label>
+              <label className="block text-xs">
+                Nome completo
+                <input
+                  className="mt-1 w-full rounded-lg border border-surface-border bg-background px-3 py-2 text-sm"
+                  value={nomeCompleto}
+                  onChange={(e) => setNomeCompleto(e.target.value)}
+                />
+              </label>
+              <div className="grid gap-2 sm:grid-cols-3">
+                <label className="text-xs">
+                  Professor
+                  <select
+                    className="mt-1 w-full rounded-lg border border-surface-border bg-background px-3 py-2 text-sm"
+                    value={professor}
+                    onChange={(e) => setProfessor(e.target.value)}
+                  >
+                    {PROFESSORES_CADASTRO.map((p) => (
+                      <option key={p} value={p}>
+                        {p}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="text-xs">
+                  Dia
+                  <select
+                    className="mt-1 w-full rounded-lg border border-surface-border bg-background px-3 py-2 text-sm"
+                    value={dia}
+                    onChange={(e) => {
+                      const next = e.target.value;
+                      setDia(next);
+                      setTurno((prev) => normalizeTurno(prev, next));
+                    }}
+                  >
+                    {DIAS_CADASTRO.map((d) => (
+                      <option key={d} value={d}>
+                        {d}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="text-xs">
+                  Horário
+                  <select
+                    className="mt-1 w-full rounded-lg border border-surface-border bg-background px-3 py-2 text-sm"
+                    value={turno}
+                    onChange={(e) => setTurno(e.target.value)}
+                  >
+                    {horarios.map((h) => (
+                      <option key={h} value={h}>
+                        {labelHorarioCadastro(h)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <Button type="button" onClick={() => void salvar()} disabled={saving}>
+                  Salvar
+                </Button>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onClick={() => setEdit(null)}
+                  disabled={saving}
+                >
+                  Cancelar
+                </Button>
+              </div>
+              <div className="border-t border-surface-border pt-3 space-y-2">
+                <p className="text-xs text-red-400 font-semibold">Zona de exclusão</p>
+                <p className="text-[11px] text-muted">
+                  Digite <strong>{edit.username}</strong> para confirmar.
+                </p>
+                <input
+                  className="w-full rounded-lg border border-red-500/40 bg-background px-3 py-2 text-sm"
+                  value={confirmUser}
+                  onChange={(e) => setConfirmUser(e.target.value)}
+                  placeholder={edit.username}
+                />
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="border-red-500/50 text-red-400"
+                  disabled={saving}
+                  onClick={() => void apagar()}
+                >
+                  Apagar aluno
+                </Button>
+              </div>
+            </Card>
           </div>
-          <div className="flex flex-wrap gap-2">
-            <Button type="button" onClick={() => void salvar()} disabled={saving}>
-              Salvar
-            </Button>
-            <Button
-              type="button"
-              variant="ghost"
-              onClick={() => setEdit(null)}
-              disabled={saving}
-            >
-              Cancelar
-            </Button>
-          </div>
-          <div className="border-t border-surface-border pt-3 space-y-2">
-            <p className="text-xs text-red-400 font-semibold">Zona de exclusão</p>
-            <p className="text-[11px] text-muted">
-              Digite <strong>{edit.username}</strong> para confirmar.
-            </p>
-            <input
-              className="w-full rounded-lg border border-red-500/40 bg-background px-3 py-2 text-sm"
-              value={confirmUser}
-              onChange={(e) => setConfirmUser(e.target.value)}
-              placeholder={edit.username}
-            />
-            <Button
-              type="button"
-              variant="outline"
-              className="border-red-500/50 text-red-400"
-              disabled={saving}
-              onClick={() => void apagar()}
-            >
-              Apagar aluno
-            </Button>
-          </div>
-        </Card>
+        </div>
       )}
     </div>
   );

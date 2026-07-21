@@ -1,0 +1,11 @@
+{
+  "name": "mushoku-tensei-avatars",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Avatares de Mushoku Tensei para Infoway Pro",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts"
+  }
+}

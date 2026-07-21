@@ -32,6 +32,9 @@ export interface Profile {
   professor_nome?: string | null;
   curso?: string | null;
   xp_total: number;
+  moedas?: number;
+  tag_equipada_id?: string | null;
+  moldura_equipada_id?: string | null;
   codigo_aluno?: string | null;
   liga_arena_id?: string | null;
   last_seen_at?: string | null;
@@ -47,6 +50,7 @@ export interface Streak {
   ultimo_dia_ativo?: string | null;
   recorde_dias?: number;
   ultimo_gap_dias?: number;
+  ofensiva_perdida_dias?: number;
 }
 
 export interface Badge {
@@ -55,6 +59,7 @@ export interface Badge {
   nome: string;
   icone: string;
   criterio: { tipo?: string; valor?: number } | Record<string, unknown>;
+  recompensa_moedas?: number;
   created_at?: string;
 }
 
@@ -63,7 +68,43 @@ export interface BadgeUsuario {
   profile_id: string;
   badge_id: string;
   desbloqueado_em: string;
+  moedas_coletadas?: boolean;
   badge?: Badge;
+}
+
+export type LojaItemTipo = "consumivel" | "tag" | "moldura";
+
+export interface LojaItem {
+  id: string;
+  slug: string;
+  nome: string;
+  descricao: string;
+  tipo: LojaItemTipo;
+  preco_moedas: number;
+  payload: {
+    texto?: string;
+    tone?: string;
+    cssClass?: string;
+    efeito?: string;
+  } & Record<string, unknown>;
+  ordem?: number;
+}
+
+export interface LojaCompra {
+  item_id: string;
+  comprado_em: string;
+  consumido_em?: string | null;
+  slug?: string;
+  tipo?: LojaItemTipo;
+}
+
+export interface LojaPayload {
+  moedas: number;
+  tag_equipada_id: string | null;
+  moldura_equipada_id: string | null;
+  ofensiva_perdida_dias: number;
+  itens: LojaItem[];
+  compras: LojaCompra[];
 }
 
 export interface Trilha {

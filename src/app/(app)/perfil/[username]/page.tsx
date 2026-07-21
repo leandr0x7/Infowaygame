@@ -33,6 +33,9 @@ export default function PerfilPublicoPage() {
   const [trilhas, setTrilhas] = useState<ProgressoTrilha[]>([]);
   const [badges, setBadges] = useState<BadgeDisplay[]>([]);
   const [badgesTotal, setBadgesTotal] = useState(0);
+  const [tagTexto, setTagTexto] = useState<string | null>(null);
+  const [tagTone, setTagTone] = useState<string | null>(null);
+  const [molduraCss, setMolduraCss] = useState<string | null>(null);
   const [turma, setTurma] = useState<Turma | null>(null);
   const [pontosArena, setPontosArena] = useState(0);
   const [posicaoArena, setPosicaoArena] = useState<number | null>(null);
@@ -82,6 +85,28 @@ export default function PerfilPublicoPage() {
       setProfile(typed);
       setLastSeenAt(typed.last_seen_at ?? null);
       setOnline(isOnlineLastSeen(typed.last_seen_at));
+
+      const ids = [typed.tag_equipada_id, typed.moldura_equipada_id].filter(
+        Boolean
+      ) as string[];
+      if (ids.length > 0) {
+        const { data: cos } = await supabase
+          .from("loja_itens")
+          .select("id, tipo, payload")
+          .in("id", ids);
+        const rows =
+          (cos as { id: string; tipo: string; payload: Record<string, unknown> }[] | null) ??
+          [];
+        const tag = rows.find((r) => r.tipo === "tag");
+        const moldura = rows.find((r) => r.tipo === "moldura");
+        setTagTexto((tag?.payload?.texto as string) ?? null);
+        setTagTone((tag?.payload?.tone as string) ?? null);
+        setMolduraCss((moldura?.payload?.cssClass as string) ?? null);
+      } else {
+        setTagTexto(null);
+        setTagTone(null);
+        setMolduraCss(null);
+      }
 
       const [{ data: s }, { data: trilhasRpc }, { data: tempAtiva }, badgesList] =
         await Promise.all([
@@ -213,6 +238,9 @@ export default function PerfilPublicoPage() {
         lastSeenAt={lastSeenAt}
         pontosArena={pontosArena}
         isTop3Global={(posicaoArena ?? 99) <= 3}
+        tagTexto={tagTexto}
+        tagTone={tagTone}
+        molduraCssClass={molduraCss}
       />
       {profile.codigo_aluno && (
         <CodigoAlunoCard codigo={profile.codigo_aluno} isOwn={false} />

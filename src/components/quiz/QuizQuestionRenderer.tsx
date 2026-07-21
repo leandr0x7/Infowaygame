@@ -35,6 +35,7 @@ export function QuizQuestionRenderer({
         <CompleteLacunaCard
           questao={questao}
           showResult={showResult}
+          resultCorrect={resultCorrect}
           disabled={disabled}
           onAnswer={(correta, payload) =>
             onStructuredAnswer({
@@ -52,6 +53,7 @@ export function QuizQuestionRenderer({
         <OrdenacaoBlocosCard
           questao={questao}
           showResult={showResult}
+          resultCorrect={resultCorrect}
           disabled={disabled}
           onAnswer={(correta, payload) =>
             onStructuredAnswer({

@@ -13,6 +13,7 @@ import type { Alternativa, Questao } from "@/types/database";
 interface OrdenacaoBlocosCardProps {
   questao: Questao;
   showResult?: boolean;
+  resultCorrect?: boolean;
   disabled?: boolean;
   onAnswer: (correta: boolean, payload: { ordemIds: string[] }) => void;
 }
@@ -20,6 +21,7 @@ interface OrdenacaoBlocosCardProps {
 export function OrdenacaoBlocosCard({
   questao,
   showResult,
+  resultCorrect,
   disabled,
   onAnswer,
 }: OrdenacaoBlocosCardProps) {
@@ -34,13 +36,15 @@ export function OrdenacaoBlocosCard({
   const [ordenados, setOrdenados] = useState<Alternativa[]>([]);
   const disponiveis = pool.filter((a) => !ordenados.some((o) => o.id === a.id));
 
-  const correta =
-    showResult &&
-    validateQuestaoResposta(questao, {
-      ordemIds: ordenados.map((a) => a.id),
-    });
+  const localCorreta = validateQuestaoResposta(questao, {
+    ordemIds: ordenados.map((a) => a.id),
+  });
 
-  const incorreta = showResult && ordenados.length > 0 && !correta;
+  const isCorrect =
+    resultCorrect !== undefined ? resultCorrect : localCorreta;
+
+  const hasCorrect = Boolean(showResult && isCorrect);
+  const hasWrong = Boolean(showResult && !isCorrect && ordenados.length > 0);
 
   useEffect(() => {
     setOrdenados([]);
@@ -53,9 +57,9 @@ export function OrdenacaoBlocosCard({
     }
     if (resultPlayedRef.current) return;
     resultPlayedRef.current = true;
-    if (correta) playCorrect();
+    if (isCorrect) playCorrect();
     else playIncorrect();
-  }, [showResult, ordenados.length, correta, playCorrect, playIncorrect]);
+  }, [showResult, ordenados.length, isCorrect, playCorrect, playIncorrect]);
 
   function adicionar(alt: Alternativa) {
     if (disabled || showResult) return;
@@ -77,12 +81,12 @@ export function OrdenacaoBlocosCard({
   }
 
   return (
-    <motion.div variants={shakeError} animate={incorreta ? "shake" : undefined}>
+    <motion.div variants={shakeError} animate={hasWrong ? "shake" : undefined}>
       <Card
         className={`space-y-4 transition-colors duration-300 ${
-          correta
+          hasCorrect
             ? "ring-2 ring-[#58cc02]/50 bg-[#58cc02]/5"
-            : incorreta
+            : hasWrong
               ? "ring-2 ring-red-500/50 bg-red-500/5"
               : ""
         }`}

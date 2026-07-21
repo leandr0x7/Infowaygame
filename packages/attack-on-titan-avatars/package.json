@@ -1,0 +1,11 @@
+{
+  "name": "attack-on-titan-avatars",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Avatares de Attack on Titan para Infoway Pro",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts"
+  }
+}

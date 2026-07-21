@@ -1,0 +1,11 @@
+{
+  "name": "blue-lock-avatars",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Avatares de Blue Lock para Infoway Pro",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts"
+  }
+}

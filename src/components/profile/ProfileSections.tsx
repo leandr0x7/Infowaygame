@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { isRemoteAvatarUrl } from "@/lib/avatars";
+import { AVATAR_FACE_CLASS, isRemoteAvatarUrl } from "@/lib/avatars";
 import { motion } from "framer-motion";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import {
@@ -62,41 +62,93 @@ interface ProfileHeaderProps {
   /** PA da temporada ativa — exibe ícone estático de patente (public/patentes). */
   pontosArena?: number;
   isTop3Global?: boolean;
+  tagTexto?: string | null;
+  tagTone?: string | null;
+  molduraCssClass?: string | null;
+}
+
+function tagToneClass(tone?: string | null) {
+  switch (tone) {
+    case "gold":
+      return "bg-yellow-400/20 text-yellow-300 border-yellow-400/40";
+    case "green":
+      return "bg-[#58cc02]/20 text-[#58cc02] border-[#58cc02]/40";
+    case "rose":
+      return "bg-rose-400/20 text-rose-300 border-rose-400/40";
+    case "orange":
+      return "bg-orange-400/20 text-orange-300 border-orange-400/40";
+    default:
+      return "bg-accent/15 text-accent border-accent/40";
+  }
 }
 
 function ProfileAvatar({
   profile,
   size = 96,
+  molduraCssClass,
+  showTeacherBadge = false,
 }: {
   profile: Profile;
   size?: number;
+  molduraCssClass?: string | null;
+  showTeacherBadge?: boolean;
 }) {
   const name = profileDisplayName(profile);
   const initial = name.charAt(0).toUpperCase();
+  const frame = molduraCssClass?.trim() || "border-2 border-accent/40";
+  const badgeSize = Math.max(26, Math.round(size * 0.28));
+
+  const teacherBadge = showTeacherBadge ? (
+    <span
+      className="absolute z-10 flex items-center justify-center rounded-full border-2 border-[#8b6914] shadow-[0_2px_6px_rgba(139,105,20,0.5),inset_0_1px_0_rgba(255,255,255,0.5)]"
+      style={{
+        width: badgeSize,
+        height: badgeSize,
+        left: -2,
+        bottom: 2,
+        backgroundImage:
+          "radial-gradient(circle at 30% 25%, #fff6b0 0%, #ffd54a 35%, #d4a017 70%, #8b6914 100%)",
+      }}
+      title="Professor"
+      aria-label="Professor"
+    >
+      <span
+        className="font-black leading-none text-[#5c3d0a] drop-shadow-[0_1px_0_rgba(255,255,255,0.35)]"
+        style={{ fontSize: badgeSize * 0.5 }}
+      >
+        P
+      </span>
+    </span>
+  ) : null;
 
   if (profile.avatar_url) {
     return (
-      <div
-        className="relative rounded-full overflow-hidden border-2 border-accent/40 bg-surface-elevated"
-        style={{ width: size, height: size }}
-      >
-        <Image
-          src={profile.avatar_url}
-          alt={name}
-          fill
-          className="object-cover"
-          unoptimized={isRemoteAvatarUrl(profile.avatar_url)}
-        />
+      <div className="relative" style={{ width: size, height: size }}>
+        <div
+          className={`relative h-full w-full overflow-hidden rounded-full bg-surface-elevated ${frame}`}
+        >
+          <Image
+            src={profile.avatar_url}
+            alt={name}
+            fill
+            className={AVATAR_FACE_CLASS}
+            unoptimized={isRemoteAvatarUrl(profile.avatar_url)}
+          />
+        </div>
+        {teacherBadge}
       </div>
     );
   }
 
   return (
-    <div
-      className="rounded-full bg-gradient-to-br from-accent to-accent/50 flex items-center justify-center font-bold"
-      style={{ width: size, height: size, fontSize: size * 0.35 }}
-    >
-      {initial}
+    <div className="relative" style={{ width: size, height: size }}>
+      <div
+        className={`flex h-full w-full items-center justify-center rounded-full bg-gradient-to-br from-accent to-accent/50 font-bold ${frame}`}
+        style={{ fontSize: size * 0.35 }}
+      >
+        {initial}
+      </div>
+      {teacherBadge}
     </div>
   );
 }
@@ -110,8 +162,13 @@ export function ProfileHeader({
   lastSeenAt = null,
   pontosArena,
   isTop3Global = false,
+  tagTexto = null,
+  tagTone = null,
+  molduraCssClass = null,
 }: ProfileHeaderProps) {
   const showPresence = !isOwn && online !== null;
+  const isTeacher =
+    profile.role === "teacher" || profile.role === "admin";
   const patente =
     pontosArena != null ? getPatente(pontosArena, isTop3Global) : null;
 
@@ -144,9 +201,13 @@ export function ProfileHeader({
         transition={{ type: "spring", stiffness: 300, damping: 18 }}
         className="relative"
       >
-        <ProfileAvatar profile={profile} />
+        <ProfileAvatar
+          profile={profile}
+          molduraCssClass={molduraCssClass}
+          showTeacherBadge={isTeacher}
+        />
         {showPresence && (
-          <span className="absolute bottom-0 right-0 ring-2 ring-background rounded-full">
+          <span className="absolute bottom-0 right-0 rounded-full ring-2 ring-background">
             <OnlineStatusDot online={online ?? false} size="md" />
           </span>
         )}
@@ -154,6 +215,13 @@ export function ProfileHeader({
       <div className="text-center">
         <h1 className="text-xl font-bold">{profileDisplayName(profile)}</h1>
         <p className="text-muted text-sm">@{profile.username}</p>
+        {tagTexto && (
+          <span
+            className={`mt-1.5 inline-flex rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${tagToneClass(tagTone)}`}
+          >
+            {tagTexto}
+          </span>
+        )}
         {showPresence && (
           <p className="text-xs mt-1 text-muted">
             {onlineStatusLabel(lastSeenAt)}
@@ -480,6 +548,8 @@ export function CertList({ trilhas }: CertListProps) {
 export type BadgeDisplay = Badge & {
   desbloqueado: boolean;
   desbloqueado_em?: string | null;
+  moedas_coletadas?: boolean;
+  recompensa_moedas?: number;
 };
 
 function badgeUnlockTime(b: BadgeDisplay): number {
@@ -518,11 +588,23 @@ interface BadgesListProps {
   badges: BadgeDisplay[];
   /** Total no catálogo (inclui bloqueadas não carregadas). */
   totalCount?: number;
+  isOwn?: boolean;
+  onColetar?: (badgeId: string) => void | Promise<void>;
+  onColetarTodas?: () => void | Promise<void>;
+  coletando?: boolean;
 }
 
-export function BadgesList({ badges, totalCount }: BadgesListProps) {
+export function BadgesList({
+  badges,
+  totalCount,
+  isOwn = false,
+  onColetar,
+  onColetarTodas,
+  coletando = false,
+}: BadgesListProps) {
   const [expanded, setExpanded] = useState(false);
   const desbloqueadas = badges.filter((b) => b.desbloqueado);
+  const pendentes = desbloqueadas.filter((b) => !b.moedas_coletadas);
   const total = totalCount ?? badges.length;
   const canCollapse = desbloqueadas.length > COLLAPSED_BADGE_LIMIT;
   const visible =
@@ -547,6 +629,18 @@ export function BadgesList({ badges, totalCount }: BadgesListProps) {
         Mostrando só as medalhas que você já desbloqueou. Continue jogando para
         conquistar as demais.
       </p>
+      {isOwn && pendentes.length > 0 && onColetarTodas && (
+        <button
+          type="button"
+          disabled={coletando}
+          onClick={() => void onColetarTodas()}
+          className="mb-3 w-full rounded-xl bg-yellow-400/15 border border-yellow-400/40 px-3 py-2.5 text-sm font-bold text-yellow-300 hover:bg-yellow-400/25 disabled:opacity-60"
+        >
+          {coletando
+            ? "Coletando…"
+            : `Coletar todas (${pendentes.length}) · +${pendentes.reduce((s, b) => s + (b.recompensa_moedas ?? 0), 0)} moedas`}
+        </button>
+      )}
       {desbloqueadas.length === 0 ? (
         <Card className="py-6 text-center">
           <p className="text-sm text-muted">
@@ -560,21 +654,41 @@ export function BadgesList({ badges, totalCount }: BadgesListProps) {
       ) : (
         <>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {visible.map((b) => (
-              <motion.div key={b.id} variants={fadeInUp} layout>
-                <Card className="flex flex-col items-center gap-2 py-4 text-center border-accent/40 bg-accent/5">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full border border-accent/50 bg-accent/15 text-accent">
-                    <BadgeIcon icone={b.icone} />
-                  </div>
-                  <p className="text-sm font-semibold leading-snug px-1">{b.nome}</p>
-                  {b.desbloqueado_em && (
-                    <p className="text-[10px] text-muted">
-                      {new Date(b.desbloqueado_em).toLocaleDateString("pt-BR")}
+            {visible.map((b) => {
+              const podeColetar =
+                isOwn && !b.moedas_coletadas && Boolean(onColetar);
+              return (
+                <motion.div key={b.id} variants={fadeInUp} layout>
+                  <Card
+                    className={`flex flex-col items-center gap-2 py-4 text-center border-accent/40 bg-accent/5 ${
+                      podeColetar ? "ring-1 ring-yellow-400/35" : ""
+                    }`}
+                  >
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full border border-accent/50 bg-accent/15 text-accent">
+                      <BadgeIcon icone={b.icone} />
+                    </div>
+                    <p className="text-sm font-semibold leading-snug px-1">
+                      {b.nome}
                     </p>
-                  )}
-                </Card>
-              </motion.div>
-            ))}
+                    {b.desbloqueado_em && (
+                      <p className="text-[10px] text-muted">
+                        {new Date(b.desbloqueado_em).toLocaleDateString("pt-BR")}
+                      </p>
+                    )}
+                    {podeColetar ? (
+                      <button
+                        type="button"
+                        disabled={coletando}
+                        onClick={() => void onColetar?.(b.id)}
+                        className="mt-1 rounded-full bg-yellow-400 px-3 py-1 text-[11px] font-black text-[#1a1400] disabled:opacity-60"
+                      >
+                        Coletar +{b.recompensa_moedas ?? 10}
+                      </button>
+                    ) : null}
+                  </Card>
+                </motion.div>
+              );
+            })}
           </div>
           {canCollapse && (
             <button

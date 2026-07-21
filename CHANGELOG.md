@@ -4,6 +4,194 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-07-21] — Lacuna: feedback verde no acerto
+
+- **O que foi alterado:** `CompleteLacunaCard` / `OrdenacaoBlocosCard` passam a usar `resultCorrect` do pai (igual múltipla escolha); chips/input/lacuna ficam verdes no acerto. Quiz lesson passa `lastCorrect`. Normalização de texto na validação ignora acentos.
+- **Por que foi alterado:** Ao acertar lacuna, o Feedback confirmava certo mas a UI da questão ficava vermelha (revalidação local divergente).
+- **Impacto no Sistema:** Só frontend do quiz/arena.
+
+---
+
+## [2026-07-21] — Avatares P&B trocados por arte colorida do anime
+
+- **O que foi alterado:** Packs com retratos de mangá/P&B substituídos por designs coloridos do anime:
+  - `tokyo-revengers-avatars` (todos `(Manga)` → `(Anime)`)
+  - `blue-lock-avatars` (retratos mangá → S2 / anime design)
+  - `attack-on-titan-avatars` (`character_image` mangá → `(Anime) character image`)
+  - `seven-deadly-sins-avatars` (painéis/4KOA P&B → Season 3 / anime design)
+- **Por que foi alterado:** Vários avatares apareciam como desenho preto e branco no seletor/perfil.
+- **Impacto no Sistema:** Só URLs nos packages. Quem já salvou URL antiga precisa reescolher o avatar.
+
+---
+
+## [2026-07-21] — Badge professor dourado, foco no rosto e Coraline sem concept art
+
+- **O que foi alterado:**
+  - Removido o texto “Conta de professor” do perfil; emblema **P** virou selo dourado no avatar.
+  - `AVATAR_FACE_CLASS` (`object-cover object-top`) nos círculos de avatar (perfil, picker, ranking, amigos, conversas).
+  - Coraline: Other Mother e Bobinsky trocados de concept art (Shane Prigmore) por stills do filme.
+- **Por que foi alterado:** Pedido de UI; avatares em círculo precisam do rosto; concept art parecia “desenho em papel”.
+- **Impacto no Sistema:** Só frontend/URLs. Quem já tinha salvado as URLs antigas de Coraline precisa reescolher o avatar.
+
+---
+
+## [2026-07-21] — Fix BOM no package attack-on-titan-avatars
+
+- **O que foi alterado:** Removido UTF-8 BOM de `packages/attack-on-titan-avatars/package.json`, `characters.ts` e `index.ts`.
+- **Por que foi alterado:** Next/Turbopack falhava com `package.json is not parseable: expected value at line 1 column 1`.
+- **Impacto no Sistema:** Só encoding dos arquivos do pack. Reiniciar ou hot-reload do `npm run dev` se o erro persistir no browser.
+
+---
+
+## [2026-07-21] — Loja temporariamente bloqueada (visível)
+
+- **O que foi alterado:**
+  - `src/lib/config/features.ts` — flag `LOJA_BLOQUEADA = true`.
+  - `src/components/loja/LojaLockedNotice.tsx` — tela “Loja temporariamente indisponível” (padrão visual do Computador Online).
+  - `src/app/(app)/loja/page.tsx` — early return com notice quando a flag está ativa (sem carregar RPC da loja).
+  - `TopStatsBar.tsx` — ícone Loja permanece visível, muted + overlay de cadeado; clique abre a tela bloqueada.
+  - `AprenderStreakCard.tsx` — CTA “Recuperar com moedas” substituído por badge “Loja indisponível” enquanto bloqueada.
+- **Por que foi alterado:** Pedido de produto — manter a loja visível no UI, mas inacessível temporariamente.
+- **Impacto no Sistema:** Só frontend. Para reativar: `LOJA_BLOQUEADA = false` em `src/lib/config/features.ts`. Sem migration.
+
+---
+
+## [2026-07-21] — Bibliotecas de avatares por franquia (14 packs)
+
+- **O que foi alterado:**
+  - Novos packages em `packages/*-avatars/`: `attack-on-titan`, `jujutsu-kaisen`, `blue-lock`, `bleach`, `one-piece`, `tokyo-revengers`, `teen-wolf`, `demon-slayer`, `coraline`, `mushoku-tensei`, `seirei-gensouki`, `seven-deadly-sins`, `my-hero-academia`, `fnaf` (cada um com `characters.ts` + `index.ts` + `package.json`; URLs remotas Fandom CDN).
+  - `package.json` — dependências `file:packages/...` para os 14 packs.
+  - `AvatarPicker.tsx` — categorias (Anime / Séries·Filmes / Games / Estilos) + select de franquia (em vez de dezenas de tabs).
+  - `next.config.ts` — `remotePatterns` de `static.wikia.nocookie.net` ampliado para `/**`.
+- **Por que foi alterado:** Expandir o seletor de avatar do perfil com franquias pedidas, sem imagens locais pesadas e sem UI inutilizável de muitas abas.
+- **Impacto no Sistema:** Rodar `npm install` para linkar os novos packages locais. Avatares continuam só com URLs remotas; `isRemoteAvatarUrl` já cobre Wikia. Sem migration.
+
+---
+
+## [2026-07-21] — Ajustes UI Arena hub e loja no header
+
+- **O que foi alterado:**
+  - `ArenaHub.tsx` — removido o botão circular (`PatentesInfoModal`) sobreposto ao card “Sua temporada”.
+  - `ArenaModeSelector.tsx` — anel/círculo do ícone de patente em Competição passa a usar `--arena-patente-rgb` / `glowRgb` (mesma cor do glow do card).
+  - `TopStatsBar.tsx` — ícone da loja: `LockedChest` → Lucide `Store`, com label “Loja” a partir de `sm`; link `/loja` mantido; moedas à esquerda.
+- **Por que foi alterado:** Pedidos de produto — limpar o overlay de info de patentes, unificar a cor do círculo da patente com o glow da Competição, e tornar o atalho da loja mais reconhecível.
+- **Impacto no Sistema:** Só frontend. Tabela de patentes continua acessível pela aba Patentes do ranking em `/pratica`. Sem migration.
+
+---
+
+## [2026-07-21] — Glow da Competição na cor da patente
+
+- **O que foi alterado:**
+  - `patentes.ts` — campo `glowRgb` por família (Bronze→Elite) e Desafiante.
+  - `globals.css` — animação `arena-glow-patente` / classe `.arena-mode-glow-patente` via CSS var `--arena-patente-rgb`.
+  - `ArenaModeSelector` — botão Competição usa a cor da patente atual no glow, borda, gradiente e ponto ativo (Treino/Duelo inalterados).
+- **Por que foi alterado:** Pedido de produto — as luzes ao redor de Competição devem brilhar na cor da patente do aluno.
+- **Impacto no Sistema:** Só frontend. Fonte: `getPatente(pontosTemporada, isTop3Global)` já passado pelo `ArenaHub`. Sem migration.
+
+---
+
+## [2026-07-21] — Editar alunos, loja no header, gestor p/ dev, Arena em destaque
+
+- **O que foi alterado:**
+  - `PainelAlunosView` — edição abre em modal (antes o form ficava abaixo da lista e parecia “não fazer nada”); normaliza dia/turno/professor; debounce na busca.
+  - `TopStatsBar` — saldo com ícone `Coins` à esquerda; atalho da loja (`LockedChest` → `/loja`) à direita.
+  - `canAccessGestorPanel` + migration `20260817_gestor_allow_painel_dev.sql` (`is_gestor_educacao` inclui `is_painel_dev`); link Gestor no layout do Super Painel.
+  - `ArenaModeSelector` — botões com o mesmo destaque forte de Trilhas (glow, sombra, badge “Abrir” no hub).
+- **Por que foi alterado:** Corrigir fluxo de edição no painel, reposicionar moedas/loja, liberar `/gestor` para a conta dev e reforçar CTAs da Arena.
+- **Impacto no Sistema:** Rodar/aplicar a migration no Supabase (já aplicada em `erwpykvdhqckdmtfjizw`). Conta `leandrostfj@gmail.com` passa a carregar RPCs do gestor.
+
+---
+
+## [2026-07-21] — Fix painel_metricas (enum user_role)
+
+- **O que foi alterado:** RPC `painel_metricas()` — contagem de gestores usa só `admin`; `outros` compara via `role::text` (sem literais inválidos no enum).
+- **Por que foi alterado:** `user_role` só tem `student`/`teacher`/`admin`; literais `gestor`/`coordinator` geravam `invalid input value for enum` e a UI mostrava “Falha ao carregar métricas”.
+- **Impacto no Sistema:** Migration `20260816_painel_metricas_fix_roles.sql`. Recarregar `/painel`.
+
+---
+
+## [2026-07-21] — Badge P de professor no avatar
+
+- **O que foi alterado:** `ProfileHeader` / `ProfileAvatar` — selo **P** (azul) à esquerda inferior do avatar para `role` teacher/admin; label “Conta de professor”.
+- **Por que foi alterado:** Identificar contas de professor de forma visual, no estilo de verificado.
+- **Impacto no Sistema:** Só UI de perfil. Sem migration.
+
+---
+
+## [2026-07-21] — Métricas de monitoramento no Super Painel Dev
+
+- **O que foi alterado:** RPC `painel_metricas()` (só contagens); UI `PainelMetricasPanel` no hub `/painel` com refresh 30s — presença, contas, turmas, engajamento, conteúdo, economia/loja.
+- **Por que foi alterado:** Monitorar uso do sistema em tempo quase real sem listar perfis (leve).
+- **Impacto no Sistema:** Migration `20260815_painel_metricas.sql`. Acesso só `is_painel_dev()`. Sem listagem de usuários nas métricas.
+
+---
+
+## [2026-07-21] — Padrão completo nas 21 questões novas do PDF
+
+- **O que foi alterado:** Migration `20260814_variantes_completas_21_pdf.sql` — **+42 variantes** (ME/lacuna/blocos faltantes) para cada uma das 21 questões `c7c7…`.
+- **Por que foi alterado:** Completar o padrão pedagógico 3 formatos nas questões novas aproveitadas do PDF.
+- **Impacto no Sistema:** Cada uma das 21 passa a ter origem + 2 variantes. Revisão espaçada. Sem mudança de UI.
+
+---
+
+## [2026-07-21] — Aproveitamento PDF: 21 novas + 25 variantes
+
+- **O que foi alterado:** Migration `20260813_seed_pdf_aproveitamento_46.sql` — **21 questões novas** (IPD/Windows/Word/Excel/PPT/Segurança/Workspace) + **25 variantes** (`complete_lacuna` / `ordenacao_blocos`) ligadas a questões já existentes; alternativas e `variante_alternativas`.
+- **Por que foi alterado:** Cruzamento com `perguntas para o jogo.pdf` — aproveitar o que não repetia e virar os 25 de mesmo tema em outros formatos pedagógicos.
+- **Impacto no Sistema:** Novas entram no Aprender (quizzes das lições). Variantes entram na revisão espaçada. Rodar a migration no projeto Supabase (já aplicada em `erwpykvdhqckdmtfjizw`). Sem mudança de UI.
+
+---
+
+## [2026-07-21] — Loja no topo (direita), fora do menu inferior
+
+- **O que foi alterado:** Removido “Abrir loja” do perfil; Loja saiu do `BottomNav`; chip de moedas (`/loja`) ficou à direita no `TopStatsBar`.
+- **Por que foi alterado:** Liberar espaço no menu inferior para clãs; loja é utilitário (saldo + compra), não destino principal.
+- **Impacto no Sistema:** Acesso à loja pelo chip **M** no header. Sem migration.
+
+---
+
+## [2026-07-21] — Fix moedas: coletar conquistas antigas + saldo só do dono
+
+- **O que foi alterado:** `badges_usuario.moedas_coletadas` resetado para `false` (conquistas já desbloqueadas voltam a mostrar Coletar). Removido saldo de moedas do header do perfil; loja só no perfil próprio; sem label “Moedas coletadas”.
+- **Por que foi alterado:** Migration tinha marcado tudo como já resgatado sem crédito; e moedas no perfil confundiam com perfil público.
+- **Impacto no Sistema:** Jogadores podem coletar moedas das conquistas que já tinham. Saldo continua no header global (chip M) e em `/loja`.
+
+---
+
+- **O que foi alterado:**
+  - Migrations `20260812_moedas_loja.sql` + `20260812b_moedas_loja_rpcs.sql`: `profiles.moedas`, `badges.recompensa_moedas`, `badges_usuario.moedas_coletadas`, `streaks.ofensiva_perdida_dias`, tabelas `loja_itens`/`loja_compras`, RPCs `coletar_*`, `obter_loja`, `comprar_item_loja`, `equipar`/`desequipar`; sync de ofensiva guarda dias perdidos.
+  - UI: coletar moedas nas conquistas do perfil; `/loja` (consumíveis/tags/molduras); saldo no header; moldura/tag no perfil; atalho “Recuperar com moedas” na ofensiva azul.
+- **Por que foi alterado:** Economia de moedas via conquistas + gastar em recuperar ofensiva e cosméticos de perfil (MVP sem vidas nas lições).
+- **Impacto no Sistema:** Conquistas já desbloqueadas ficam marcadas como coletadas (sem crédito retroativo). Novas conquistas liberam coletar. Sem misturar com `atividades`.
+
+---
+
+## [2026-07-21] — Aprender: destaque Trilhas + ofensiva menos “botão”
+
+- **O que foi alterado:** `AprenderModeSelector` — Trilhas com borda/glow verde, badge “Abrir” e sem opacity de desativado; Computador mais apagado (dashed/grayscale). `AprenderStreakCard` virou banner compacto (ring inset, sem card CTA). Hub com mais espaço e rótulo “Modos”.
+- **Por que foi alterado:** Trilhas parecia desativada; ofensiva se confundia com os botões de modo.
+- **Impacto no Sistema:** Só UI em `/aprender`.
+
+---
+
+## [2026-07-21] — Fix rodada competitiva: record "q" is not assigned yet
+
+- **O que foi alterado:** `iniciar_arena_competitiva` — variável de loop renomeada para `v_q` e alias da tabela `questoes` para `rq` (migration `20260811_fix_iniciar_arena_q_record.sql`).
+- **Por que foi alterado:** Em PL/pgSQL, `FOR q IN SELECT q.id FROM questoes q` faz o Postgres confundir a variável do loop com o alias da tabela e estourar `record "q" is not assigned yet` ao montar a 8ª questão (redes).
+- **Impacto no Sistema:** Só a RPC de início da Competição. Já aplicado no Supabase remoto.
+
+---
+
+## [2026-07-20] — Sala personalizada: todos contra todos (FFA)
+
+- **O que foi alterado:**
+  - Migration `20260810_sala_custom_ffa.sql`: formato `ffa` (capacidade 20), coluna `vencedor_profile_id`; RPCs `criar`/`entrar`/`iniciar`/`sair`/`finalizar`/`trocar_time` atualizadas.
+  - UI: opção **Todos** no painel; lobby com lista única; host inicia com ≥2; resultado com ranking individual.
+- **Por que foi alterado:** Permitir sala aberta a quantos quiserem (até 20), sem times, com o dono controlando o início.
+- **Impacto no Sistema:** Modos 1×1/2×2/3×3 inalterados. Em FFA, sair no meio da partida não cancela a sala para os outros. Sem PA da Arena.
+
+---
+
 ## [2026-07-20] — Fix build Vercel: p_resposta_json null
 
 - **O que foi alterado:** `buildArenaRpcParams` em `arena-answer.ts` passa a retornar `p_resposta_json: Record<string, unknown>` sempre (`null` → `{}`), alinhado ao tipo exigido por `SalaCustomGame` / `responder_sala_custom`.

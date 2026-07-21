@@ -13,7 +13,11 @@ export interface RespostaAlunoInput {
 }
 
 function normalizeTexto(value: string): string {
-  return value.trim().toLowerCase();
+  return value
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "");
 }
 
 /** Valida resposta no cliente (quiz, treino arena). */

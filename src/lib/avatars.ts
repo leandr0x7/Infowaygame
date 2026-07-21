@@ -6,3 +6,9 @@ export function isRemoteAvatarUrl(url: string): boolean {
     url.includes("fandom.com")
   );
 }
+
+/**
+ * Crop para círculo de perfil: prioriza a parte de cima (rosto)
+ * em retratos de corpo inteiro.
+ */
+export const AVATAR_FACE_CLASS = "object-cover object-top";

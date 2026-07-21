@@ -23,6 +23,7 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
   const { isActive: arenaFocusActive } = useArenaFocus();
 
   const [xp, setXp] = useState(0);
+  const [moedas, setMoedas] = useState(0);
   const [streak, setStreak] = useState(0);
   const [ultimoDiaAtivo, setUltimoDiaAtivo] = useState<string | null>(null);
   const [ultimoGapDias, setUltimoGapDias] = useState(0);
@@ -37,6 +38,7 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
     } = await supabase.auth.getUser();
     if (!user) {
       setXp(0);
+      setMoedas(0);
       setStreak(0);
       setUltimoDiaAtivo(null);
       setUltimoGapDias(0);
@@ -49,7 +51,7 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
     await supabase.rpc("sincronizar_ofensiva");
 
     const [{ data: profile }, { data: streakRow }, { data: arenaRaw }] = await Promise.all([
-      supabase.from("profiles").select("xp_total").eq("id", user.id).maybeSingle(),
+      supabase.from("profiles").select("xp_total, moedas").eq("id", user.id).maybeSingle(),
       supabase
         .from("streaks")
         .select(
@@ -61,6 +63,7 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
     ]);
 
     setXp(profile?.xp_total ?? 0);
+    setMoedas(profile?.moedas ?? 0);
     setStreak(
       diasStreakAtivos(
         streakRow as {
@@ -98,6 +101,7 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
         void loadStats();
       } else {
         setXp(0);
+        setMoedas(0);
         setStreak(0);
         setUltimoDiaAtivo(null);
         setUltimoGapDias(0);
@@ -134,6 +138,7 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
           <header className={`top-stats-bar-slot ${hideChrome ? "hidden" : ""}`}>
             <TopStatsBar
               xp={xp}
+              moedas={moedas}
               streak={streak}
               ultimoDiaAtivo={ultimoDiaAtivo}
               ultimoGapDias={ultimoGapDias}

@@ -21,7 +21,12 @@ import {
 import { ProfileFriendsSection } from "@/components/profile/ProfileFriendsSection";
 import type { Profile, Streak, ProgressoTrilha, Turma } from "@/types/database";
 import { buildTurmaDisplayInfo } from "@/lib/data/turma";
-import { fetchBadgesForProfile } from "@/lib/data/badges";
+import {
+  fetchBadgesForProfile,
+  coletarMoedasConquista,
+  coletarTodasMoedasConquistas,
+} from "@/lib/data/badges";
+import type { LojaItem } from "@/types/database";
 
 export default function PerfilPage() {
   const router = useRouter();
@@ -31,6 +36,10 @@ export default function PerfilPage() {
   const [trilhas, setTrilhas] = useState<ProgressoTrilha[]>([]);
   const [badges, setBadges] = useState<BadgeDisplay[]>([]);
   const [badgesTotal, setBadgesTotal] = useState(0);
+  const [coletando, setColetando] = useState(false);
+  const [tagTexto, setTagTexto] = useState<string | null>(null);
+  const [tagTone, setTagTone] = useState<string | null>(null);
+  const [molduraCss, setMolduraCss] = useState<string | null>(null);
   const [turmaData, setTurmaData] = useState<Turma | null>(null);
   const [pontosArena, setPontosArena] = useState(0);
   const [posicaoArena, setPosicaoArena] = useState<number | null>(null);
@@ -47,6 +56,70 @@ export default function PerfilPage() {
 
   const handleAvatarChange = useCallback((url: string) => {
     setProfile((p) => (p ? { ...p, avatar_url: url } : p));
+  }, []);
+
+  const refreshCosmetics = useCallback(
+    async (p: Profile, supabase: ReturnType<typeof createClient>) => {
+      const ids = [p.tag_equipada_id, p.moldura_equipada_id].filter(
+        Boolean
+      ) as string[];
+      if (ids.length === 0) {
+        setTagTexto(null);
+        setTagTone(null);
+        setMolduraCss(null);
+        return;
+      }
+      const { data } = await supabase
+        .from("loja_itens")
+        .select("id, tipo, payload")
+        .in("id", ids);
+      const rows = (data as Pick<LojaItem, "id" | "tipo" | "payload">[] | null) ?? [];
+      const tag = rows.find((r) => r.tipo === "tag");
+      const moldura = rows.find((r) => r.tipo === "moldura");
+      setTagTexto((tag?.payload?.texto as string) ?? null);
+      setTagTone((tag?.payload?.tone as string) ?? null);
+      setMolduraCss((moldura?.payload?.cssClass as string) ?? null);
+    },
+    []
+  );
+
+  const handleColetar = useCallback(
+    async (badgeId: string) => {
+      const supabase = createClient();
+      setColetando(true);
+      try {
+        const res = await coletarMoedasConquista(supabase, badgeId);
+        setBadges((prev) =>
+          prev.map((b) =>
+            b.id === badgeId ? { ...b, moedas_coletadas: true } : b
+          )
+        );
+        setProfile((p) => (p ? { ...p, moedas: res.moedas } : p));
+        window.dispatchEvent(new Event("profile-stats-changed"));
+      } catch (e) {
+        console.error("[perfil] coletar moedas:", e);
+      } finally {
+        setColetando(false);
+      }
+    },
+    []
+  );
+
+  const handleColetarTodas = useCallback(async () => {
+    const supabase = createClient();
+    setColetando(true);
+    try {
+      const res = await coletarTodasMoedasConquistas(supabase);
+      setBadges((prev) =>
+        prev.map((b) => ({ ...b, moedas_coletadas: true }))
+      );
+      setProfile((p) => (p ? { ...p, moedas: res.moedas } : p));
+      window.dispatchEvent(new Event("profile-stats-changed"));
+    } catch (e) {
+      console.error("[perfil] coletar todas:", e);
+    } finally {
+      setColetando(false);
+    }
   }, []);
 
   useEffect(() => {
@@ -154,6 +227,7 @@ export default function PerfilPage() {
       setTurmaData(turma);
       setPontosArena(pa);
       setPosicaoArena(posicao);
+      if (p) await refreshCosmetics(p as Profile, supabase);
       setLoading(false);
     }
 
@@ -174,7 +248,7 @@ export default function PerfilPage() {
       cancelled = true;
       subscription.unsubscribe();
     };
-  }, [router, reloadKey]);
+  }, [router, reloadKey, refreshCosmetics]);
 
   if (loadError) {
     return (
@@ -339,6 +413,9 @@ export default function PerfilPage() {
         onAvatarChange={handleAvatarChange}
         pontosArena={pontosArena}
         isTop3Global={(posicaoArena ?? 99) <= 3}
+        tagTexto={tagTexto}
+        tagTone={tagTone}
+        molduraCssClass={molduraCss}
       />
       {profile.codigo_aluno && (
         <CodigoAlunoCard codigo={profile.codigo_aluno} isOwn />
@@ -357,7 +434,14 @@ export default function PerfilPage() {
         isTop3Global={(posicaoArena ?? 99) <= 3}
       />
       <CertList trilhas={trilhas} />
-      <BadgesList badges={badges} totalCount={badgesTotal} />
+      <BadgesList
+        badges={badges}
+        totalCount={badgesTotal}
+        isOwn
+        coletando={coletando}
+        onColetar={handleColetar}
+        onColetarTodas={handleColetarTodas}
+      />
     </div>
   );
 }

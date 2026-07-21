@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Card } from "@/components/ui/Card";
-import { isRemoteAvatarUrl } from "@/lib/avatars";
+import { AVATAR_FACE_CLASS, isRemoteAvatarUrl } from "@/lib/avatars";
 import { profilePublicName } from "@/lib/profile/display-name";
 import type { ArenaRankingState } from "@/hooks/useArenaRanking";
 
@@ -49,7 +49,7 @@ export function ArenaLeaderboardPreview({
                         src={e.avatar_url}
                         alt=""
                         fill
-                        className="object-cover"
+                        className={AVATAR_FACE_CLASS}
                         unoptimized={isRemoteAvatarUrl(e.avatar_url)}
                       />
                     </div>

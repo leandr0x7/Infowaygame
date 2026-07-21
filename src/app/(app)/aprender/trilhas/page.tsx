@@ -94,6 +94,7 @@ function TrilhasContent() {
           estudouHoje={estudouHoje(streak?.ultimo_dia_ativo)}
           ultimoDiaAtivo={streak?.ultimo_dia_ativo}
           ultimoGapDias={streak?.ultimo_gap_dias ?? 0}
+          ofensivaPerdidaDias={streak?.ofensiva_perdida_dias ?? 0}
         />
         <TrilhaList trilhas={trilhas} onSelect={selectTrilha} />
       </div>
@@ -109,6 +110,7 @@ function TrilhasContent() {
           estudouHoje={estudouHoje(streak?.ultimo_dia_ativo)}
           ultimoDiaAtivo={streak?.ultimo_dia_ativo}
           ultimoGapDias={streak?.ultimo_gap_dias ?? 0}
+          ofensivaPerdidaDias={streak?.ofensiva_perdida_dias ?? 0}
         />
         <button
           type="button"
@@ -150,6 +152,7 @@ function TrilhasContent() {
         estudouHoje={estudouHoje(streak?.ultimo_dia_ativo)}
         ultimoDiaAtivo={streak?.ultimo_dia_ativo}
         ultimoGapDias={streak?.ultimo_gap_dias ?? 0}
+        ofensivaPerdidaDias={streak?.ofensiva_perdida_dias ?? 0}
       />
       <TrilhaPathView data={ativa} onExit={exitTrilha} />
     </div>

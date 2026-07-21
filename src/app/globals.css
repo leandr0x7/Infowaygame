@@ -213,6 +213,22 @@ body {
   animation: patente-desafiante-fire 1.5s ease-in-out infinite;
 }
 
+/* Glow da Competição — cor via --arena-patente-rgb (família da patente atual) */
+@keyframes arena-glow-patente {
+  0%, 100% {
+    box-shadow:
+      0 0 16px rgba(var(--arena-patente-rgb), 0.35),
+      0 0 32px rgba(var(--arena-patente-rgb), 0.12),
+      inset 0 0 0 1px rgba(var(--arena-patente-rgb), 0.45);
+  }
+  50% {
+    box-shadow:
+      0 0 28px rgba(var(--arena-patente-rgb), 0.55),
+      0 0 48px rgba(var(--arena-patente-rgb), 0.2),
+      inset 0 0 0 1px rgba(var(--arena-patente-rgb), 0.65);
+  }
+}
+
 @keyframes arena-glow-gold {
   0%, 100% {
     box-shadow:
@@ -261,6 +277,11 @@ body {
 @keyframes arena-shimmer {
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
+}
+
+.arena-mode-glow-patente {
+  animation: arena-glow-patente 2.5s ease-in-out infinite;
+  border-color: rgba(var(--arena-patente-rgb), 0.7);
 }
 
 .arena-mode-glow-gold {

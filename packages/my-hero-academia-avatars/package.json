@@ -1,0 +1,11 @@
+{
+  "name": "my-hero-academia-avatars",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Avatares de Boku no Hero Academia para Infoway Pro",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts"
+  }
+}

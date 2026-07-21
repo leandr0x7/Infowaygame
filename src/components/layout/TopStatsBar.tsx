@@ -1,11 +1,14 @@
 "use client";
 
-import { Flame, Volume2, VolumeX } from "@/lib/icons/game";
+import Link from "next/link";
+import { Store } from "lucide-react";
+import { Coins, Flame, Lock, Volume2, VolumeX } from "@/lib/icons/game";
 import { useSounds } from "@/contexts/SoundsContext";
 import { motion } from "framer-motion";
 import { formatXp } from "@/lib/gamification/xp";
 import { streakFlameState } from "@/lib/gamification/streak";
 import { getPatente } from "@/lib/gamification/patentes";
+import { LOJA_BLOQUEADA } from "@/lib/config/features";
 import { PatenteIcon } from "@/components/gamification/PatenteIcon";
 import { PatenteTrigger } from "@/components/gamification/PatenteTrigger";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
@@ -14,6 +17,7 @@ import { ProfessorPanelLink } from "@/components/layout/ProfessorPanelLink";
 
 interface TopStatsBarProps {
   xp: number;
+  moedas?: number;
   streak: number;
   ultimoDiaAtivo?: string | null;
   ultimoGapDias?: number;
@@ -23,6 +27,7 @@ interface TopStatsBarProps {
 
 export function TopStatsBar({
   xp,
+  moedas = 0,
   streak,
   ultimoDiaAtivo = null,
   ultimoGapDias = 0,
@@ -38,14 +43,27 @@ export function TopStatsBar({
 
   return (
     <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-3">
-      <div className="flex min-w-0 items-center gap-2">
-        <motion.div className="flex items-center gap-1.5 rounded-full bg-surface-elevated border border-surface-border px-3 py-1.5">
+      <div className="flex min-w-0 items-center gap-1.5 overflow-x-auto scrollbar-none">
+        <motion.div className="flex shrink-0 items-center gap-1.5 rounded-full bg-surface-elevated border border-surface-border px-2.5 py-1.5">
           <span className="text-[10px] font-black tracking-wide text-accent">XP</span>
           <AnimatedCounter value={xp} format={formatXp} className="text-sm font-bold" pulseOnChange />
         </motion.div>
 
         <div
-          className="flex items-center gap-1.5 rounded-full bg-surface-elevated border border-surface-border px-2.5 py-1.5"
+          className="flex shrink-0 items-center gap-1 rounded-full border border-yellow-400/35 bg-yellow-400/10 px-2.5 py-1.5"
+          title="Moedas"
+          aria-label={`${moedas} moedas`}
+        >
+          <Coins size={14} className="text-yellow-300" />
+          <AnimatedCounter
+            value={moedas}
+            className="text-sm font-bold text-yellow-300 tabular-nums"
+            pulseOnChange
+          />
+        </div>
+
+        <div
+          className="flex shrink-0 items-center gap-1.5 rounded-full bg-surface-elevated border border-surface-border px-2.5 py-1.5"
           title={flames.message}
         >
           {blueLit ? (
@@ -104,7 +122,35 @@ export function TopStatsBar({
         </PatenteTrigger>
       </div>
 
-      <div className="flex items-center justify-end gap-2">
+      <div className="flex items-center justify-end gap-1.5 sm:gap-2">
+        <Link
+          href="/loja"
+          className={
+            LOJA_BLOQUEADA
+              ? "relative inline-flex items-center gap-1 rounded-full px-2 py-1.5 text-muted/70 opacity-70 transition-colors hover:bg-surface-elevated"
+              : "inline-flex items-center gap-1 rounded-full px-2 py-1.5 text-yellow-300 transition-colors hover:bg-yellow-400/10 hover:text-yellow-200"
+          }
+          title={
+            LOJA_BLOQUEADA ? "Loja temporariamente indisponível" : "Loja"
+          }
+          aria-label={
+            LOJA_BLOQUEADA
+              ? "Loja temporariamente indisponível"
+              : "Abrir loja"
+          }
+        >
+          <span className="relative inline-flex">
+            <Store size={18} strokeWidth={2.25} />
+            {LOJA_BLOQUEADA && (
+              <Lock
+                size={10}
+                className="absolute -bottom-0.5 -right-0.5 text-muted"
+                aria-hidden
+              />
+            )}
+          </span>
+          <span className="hidden text-xs font-bold sm:inline">Loja</span>
+        </Link>
         <ProfessorPanelLink />
         <button
           type="button"

@@ -1,0 +1,11 @@
+{
+  "name": "seirei-gensouki-avatars",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Avatares de Seirei Gensouki para Infoway Pro",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts"
+  }
+}

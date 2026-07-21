@@ -7,7 +7,7 @@ import { UserPlus, UserCheck, Clock, MessageCircle } from "@/lib/icons/game";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { buildAmigosChatUrl } from "@/lib/social/chat-url";
 import { createClient } from "@/lib/supabase/client";
-import { isRemoteAvatarUrl } from "@/lib/avatars";
+import { AVATAR_FACE_CLASS, isRemoteAvatarUrl } from "@/lib/avatars";
 import { profilePublicName } from "@/lib/profile/display-name";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -57,7 +57,7 @@ function FriendAvatar({
         src={friend.avatar_url}
         alt=""
         fill
-        className="object-cover"
+        className={AVATAR_FACE_CLASS}
         unoptimized={isRemoteAvatarUrl(friend.avatar_url)}
       />
     </div>

@@ -43,6 +43,64 @@ export type PainelCodigo = {
   created_at: string;
 };
 
+export type PainelMetricas = {
+  gerado_em: string;
+  presenca: {
+    online_agora: number;
+    ativos_1h: number;
+    ativos_24h: number;
+    ativos_7d: number;
+    nunca_vistos: number;
+  };
+  contas: {
+    total: number;
+    alunos: number;
+    professores: number;
+    gestores: number;
+    outros: number;
+    cadastrados_hoje: number;
+    cadastrados_7d: number;
+    cadastrados_30d: number;
+  };
+  turmas: {
+    total: number;
+    com_alunos: number;
+    alunos_sem_turma: number;
+  };
+  conteudo: {
+    questoes: number;
+    variantes: number;
+    trilhas: number;
+    licoes: number;
+    atividades: number;
+  };
+  engajamento: {
+    quizzes_hoje: number;
+    quizzes_7d: number;
+    arena_partidas_hoje: number;
+    arena_partidas_7d: number;
+    duelos_abertos: number;
+    ofensiva_ativa: number;
+  };
+  economia: {
+    moedas_em_circulacao: number;
+    media_moedas_aluno: number;
+    codigos_ativos: number;
+    resgates_codigos_7d: number;
+  };
+  loja: {
+    itens: number;
+    compras_total: number;
+    compras_7d: number;
+  };
+};
+
+export async function painelMetricas(supabase: SupabaseClient) {
+  const { data, error } = await supabase.rpc("painel_metricas");
+  if (error) throw error;
+  return data as PainelMetricas;
+}
+
 export async function painelListarAlunos(
   supabase: SupabaseClient,
   opts?: { busca?: string; turmaId?: string | null }

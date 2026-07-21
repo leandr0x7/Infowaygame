@@ -31,12 +31,7 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "static.wikia.nocookie.net",
-        pathname: "/naruto/**",
-      },
-      {
-        protocol: "https",
-        hostname: "static.wikia.nocookie.net",
-        pathname: "/marvelcinematicuniverse/**",
+        pathname: "/**",
       },
     ],
   },
