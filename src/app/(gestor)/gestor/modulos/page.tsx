@@ -17,7 +17,9 @@ export default async function GestorModulosPage({
       <div>
         <h2 className="text-2xl font-bold">Módulos</h2>
         <p className="text-sm text-muted mt-1">
-          Percentual de atividades com entrega por módulo, turma e professor.
+          As 7 trilhas essenciais e suas atividades. Veja quais turmas estão
+          entregando por módulo e por atividade — sem acesso ao conteúdo das
+          questões.
         </p>
       </div>
       <GestorModulosView data={data} />

@@ -4,6 +4,34 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-07-22] — Menu lateral mobile + Gestor/Professor reorganizados por módulo (7 trilhas)
+
+- **O que foi alterado:**
+  - **Menu lateral (mobile + desktop):** novo `src/components/admin/PanelSidebarLayout.tsx` — sidebar fixa no desktop e drawer (hambúrguer) no mobile, com item ativo destacado. Aplicado em `src/app/(gestor)/gestor/layout.tsx`, `src/app/(admin)/professor/layout.tsx` e `src/app/(painel)/painel/layout.tsx` (substituindo os `<nav>` horizontais que quebravam em várias linhas no celular).
+  - **Gestor — "módulo" agora = uma das 7 trilhas essenciais (Fase 1, INFO_ARCH.md §1):**
+    - Migration `supabase/migrations/20260722_gestor_modulos_atividades_fase1.sql` reescreve a RPC `gestor_painel_atividades`: filtra `trilhas.slug` pelas 7 trilhas (`ipd, windows, seguranca_informacao, word, excel, powerpoint, workspace`), agrupando por trilha em vez do submódulo temático fino; adiciona a chave `modulos_atividades` (módulo → atividade → turmas que entregaram, com contagem de alunos), sem nunca expor `enunciado`/questões.
+    - `src/lib/data/gestor-painel.ts`: novos tipos `GestorModuloAtividades`, `GestorModuloAtividade`, `GestorAtividadeTurmaEntrega`; `GestorPainelData.modulos_atividades`.
+    - `src/components/gestor/GestorModulosView.tsx` reescrito: lista os 7 módulos → atividades → (expansível) turmas entregando, sem qualquer questão/enunciado.
+  - **Professor — nova visão "Por módulo" com questões e respostas dos alunos:**
+    - `src/lib/data/professor-atividades.ts`: `fetchAtividadesPorModuloProfessor` monta módulo (trilha) → atividade → questão (`atividade_questoes.enunciado`) → respostas dos alunos do professor (via `atividade_respostas`), filtrado pelas 7 trilhas (`FASE1_TRILHA_SLUGS`).
+    - Novo `src/components/professor/ProfessorModulosAtividadesView.tsx` (accordion módulo → atividade → questão com respostas) e `src/components/professor/ProfessorAtividadesTabs.tsx` (abas "Por turma" / "Por módulo").
+    - `src/app/(admin)/professor/atividades/page.tsx` passa a carregar os dois formatos e renderizar `ProfessorAtividadesTabs`.
+- **Por que foi alterado:** Os painéis não tinham navegação usável no celular (links quebravam em várias linhas). O agrupamento de atividades por submódulo temático (até 20 grupos) não refletia as 7 trilhas do produto, e o Gestor precisava enxergar cobertura por atividade (não só por módulo) sem nunca ver o conteúdo das questões — enquanto o Professor precisava de uma forma de navegar pelas atividades com as perguntas e respostas dos alunos, sem depender de já ter uma entrega selecionada.
+- **Impacto no Sistema:** Migration `20260722_gestor_modulos_atividades_fase1.sql` já aplicada ao projeto Supabase (`erwpykvdhqckdmtfjizw`) via MCP. Sem novas variáveis de ambiente. Não altera RLS (Professor já lia `atividade_respostas`/`atividades`/`atividade_questoes` via `is_teacher_or_admin()`). Atividades system continua isolado do fluxo Arena/Duelo (nenhuma tabela `questoes`/`alternativas` da Arena foi tocada).
+
+---
+
+## [2026-07-21] — Duelo: pontuação com bônus por tempo
+
+- **O que foi alterado:**
+  - Nova RPC `arena_calc_pontos_duelo` — base **8/12/18** + até **+6** por velocidade; erro **−4/−3/−2**.
+  - `responder_duelo` e `responder_sala_custom` passam a usar essa fórmula (Competição segue em `arena_calc_pontos` 2/3/5).
+  - Preview no duelo: `calcDueloPontos` + texto “base + bônus por tempo”.
+- **Por que foi alterado:** Se ambos acertavam tudo, empatavam sempre; o tempo precisa desempatar.
+- **Impacto no Sistema:** Migration `20260818_duelo_pontos_por_tempo.sql` (já aplicada). Ranking da temporada da Competição não muda.
+
+---
+
 ## [2026-07-21] — Lacuna: feedback verde no acerto
 
 - **O que foi alterado:** `CompleteLacunaCard` / `OrdenacaoBlocosCard` passam a usar `resultCorrect` do pai (igual múltipla escolha); chips/input/lacuna ficam verdes no acerto. Quiz lesson passa `lastCorrect`. Normalização de texto na validação ignora acentos.

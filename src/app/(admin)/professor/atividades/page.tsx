@@ -1,6 +1,9 @@
 import { createClient } from "@/lib/supabase/server";
-import { fetchEntregasProfessor } from "@/lib/data/professor-atividades";
-import { ProfessorAtividadesView } from "@/components/professor/ProfessorAtividadesView";
+import {
+  fetchAtividadesPorModuloProfessor,
+  fetchEntregasProfessor,
+} from "@/lib/data/professor-atividades";
+import { ProfessorAtividadesTabs } from "@/components/professor/ProfessorAtividadesTabs";
 
 export default async function ProfessorAtividadesPage() {
   const supabase = await createClient();
@@ -16,20 +19,24 @@ export default async function ProfessorAtividadesPage() {
     .single();
 
   const professorNome = teacherProfile?.display_name ?? "";
-  const turmas = professorNome
-    ? await fetchEntregasProfessor(supabase, professorNome)
-    : [];
+  const [turmas, modulos] = professorNome
+    ? await Promise.all([
+        fetchEntregasProfessor(supabase, professorNome),
+        fetchAtividadesPorModuloProfessor(supabase, professorNome),
+      ])
+    : [[], []];
 
   return (
     <div className="space-y-6">
       <div>
         <h2 className="text-xl font-bold">Entregas de atividades</h2>
         <p className="text-sm text-muted mt-1">
-          Respostas dos alunos agrupadas por turma (professor, dia e horário).
+          Veja as respostas por turma ou navegue por módulo (as 7 trilhas
+          essenciais) → atividade → questão, com as respostas dos alunos.
         </p>
       </div>
 
-      <ProfessorAtividadesView turmas={turmas} />
+      <ProfessorAtividadesTabs turmas={turmas} modulos={modulos} />
     </div>
   );
 }

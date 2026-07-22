@@ -1,8 +1,15 @@
-import Link from "next/link";
-import { Gamepad2 } from "@/lib/icons/game";
 import { redirect } from "next/navigation";
+import {
+  LayoutDashboard,
+  ClipboardList,
+  Users2,
+  BookOpen,
+  Sparkles,
+  Gamepad2,
+} from "lucide-react";
 import { createClient, getSessionUser } from "@/lib/supabase/server";
 import { canAccessProfessorPanel, isSuperAdminEmail } from "@/lib/auth/super-admin";
+import { PanelSidebarLayout, type PanelNavItem } from "@/components/admin/PanelSidebarLayout";
 import { BackLink } from "@/components/ui/BackLink";
 
 export default async function AdminLayout({
@@ -16,7 +23,7 @@ export default async function AdminLayout({
   const supabase = await createClient();
   const { data: profile } = await supabase
     .from("profiles")
-    .select("role")
+    .select("role, display_name")
     .eq("id", user.id)
     .single();
 
@@ -26,44 +33,36 @@ export default async function AdminLayout({
 
   const isDev = isSuperAdminEmail(user.email);
 
+  const items: PanelNavItem[] = [
+    { href: "/professor", label: "Painel", icon: LayoutDashboard, exact: true },
+    { href: "/professor/atividades", label: "Atividades", icon: ClipboardList },
+    { href: "/professor/turmas", label: "Turmas", icon: Users2 },
+    { href: "/professor/questoes", label: "Perguntas", icon: BookOpen },
+  ];
+
+  if (isDev) {
+    items.unshift({
+      href: "/painel",
+      label: "Super Painel",
+      icon: Sparkles,
+      highlight: true,
+    });
+  }
+
   return (
-    <div className="min-h-screen bg-background">
-      <header className="border-b border-surface-border px-4 py-4 max-w-2xl mx-auto flex items-center justify-between">
-        <h1 className="font-bold text-accent">Área do Professor</h1>
-        <nav className="flex gap-4 text-sm">
-          {isDev && (
-            <Link href="/painel" className="font-semibold text-accent hover:text-accent/80">
-              Super Painel
-            </Link>
-          )}
-          <Link href="/professor" className="hover:text-accent">
-            Painel
-          </Link>
-          <Link
-            href="/professor/atividades"
-            className="font-semibold text-accent hover:text-accent/80"
-          >
-            Atividades
-          </Link>
-          <Link href="/professor/turmas" className="hover:text-accent">
-            Turmas
-          </Link>
-          <Link href="/professor/questoes" className="hover:text-accent">
-            Perguntas
-          </Link>
-          <Link
-            href="/aprender"
-            className="inline-flex items-center gap-1.5 text-muted hover:text-foreground"
-          >
-            <Gamepad2 size={16} />
-            Ir para o jogo
-          </Link>
-        </nav>
-      </header>
-      <main className="max-w-4xl mx-auto px-4 py-6 space-y-4">
+    <PanelSidebarLayout
+      brand="InfoPlay"
+      title="Área do Professor"
+      subtitle={profile?.display_name ?? user.email ?? undefined}
+      items={items}
+      footerItems={[
+        { href: "/aprender", label: "Ir para o jogo", icon: Gamepad2 },
+      ]}
+    >
+      <div className="space-y-4">
         <BackLink href="/aprender" label="Voltar ao jogo" />
         {children}
-      </main>
-    </div>
+      </div>
+    </PanelSidebarLayout>
   );
 }

@@ -39,10 +39,38 @@ export interface GestorPainelResumo {
   total_entregas: number;
 }
 
+/** Turma que entregou uma atividade específica (sem enunciados/questões). */
+export interface GestorAtividadeTurmaEntrega {
+  turma_key: string;
+  label: string;
+  alunos_responderam: number;
+  total_alunos: number;
+}
+
+/** Atividade de um módulo (trilha), com o status de entrega por turma. */
+export interface GestorModuloAtividade {
+  atividade_id: string;
+  titulo: string;
+  aula_numero: number | null;
+  turmas_entregando_count: number;
+  turmas_total: number;
+  turmas_entregando: GestorAtividadeTurmaEntrega[];
+}
+
+/** Módulo = uma das 7 trilhas essenciais (Fase 1), com suas atividades. */
+export interface GestorModuloAtividades {
+  modulo_id: string;
+  titulo: string;
+  atividades_total: number;
+  atividades: GestorModuloAtividade[];
+}
+
 export interface GestorPainelData {
   resumo: GestorPainelResumo;
   professores: string[];
   turmas: GestorTurmaStats[];
+  /** Módulo (trilha) → atividade → turmas entregando. Nunca inclui enunciados/questões. */
+  modulos_atividades: GestorModuloAtividades[];
 }
 
 const EMPTY: GestorPainelData = {
@@ -57,6 +85,7 @@ const EMPTY: GestorPainelData = {
   },
   professores: [],
   turmas: [],
+  modulos_atividades: [],
 };
 
 export async function fetchGestorPainelAtividades(
@@ -75,5 +104,8 @@ export async function fetchGestorPainelAtividades(
     resumo: { ...EMPTY.resumo, ...(payload.resumo ?? {}) },
     professores: Array.isArray(payload.professores) ? payload.professores : [],
     turmas: Array.isArray(payload.turmas) ? payload.turmas : [],
+    modulos_atividades: Array.isArray(payload.modulos_atividades)
+      ? payload.modulos_atividades
+      : [],
   };
 }

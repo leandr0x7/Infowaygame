@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Swords } from "@/lib/icons/game";
 import { createClient } from "@/lib/supabase/client";
-import { calcArenaPontos } from "@/lib/gamification/arena-scoring";
+import { calcDueloPontos, arenaTempoMaxSeg } from "@/lib/gamification/arena-scoring";
 import { dueloOponente } from "@/hooks/useArenaMatchmaking";
 import { useArenaMatchmakingContext } from "@/contexts/ArenaMatchmakingContext";
 import { useDueloWait } from "@/hooks/useDueloWait";
@@ -504,7 +504,9 @@ export function ArenaDueloGame() {
     const progress = ((index + 1) / total) * 100;
 
     if (qComp) {
-      const previewPontos = calcArenaPontos(qComp.dificuldade, true);
+      const previewPontos = calcDueloPontos(qComp.dificuldade, true, {
+        tempoMaxSeg: qComp.tempo_max_seg ?? arenaTempoMaxSeg(qComp.dificuldade, qComp.tipo),
+      });
 
       return (
         <ArenaFocusShell active>
@@ -573,7 +575,10 @@ export function ArenaDueloGame() {
 
           {!showResult && (
             <p className="text-center text-xs text-muted">
-              Até {previewPontos} pts se acertar agora
+              Até {previewPontos} pts se acertar rápido
+              <span className="block text-[10px] text-muted/80">
+                Base da questão + bônus por tempo
+              </span>
             </p>
           )}
 

@@ -1,60 +1,85 @@
 "use client";
 
-import { useMemo } from "react";
+import { useState } from "react";
+import { ChevronDown, ChevronRight, Layers } from "lucide-react";
 import { Card } from "@/components/ui/Card";
-import type { GestorPainelData } from "@/lib/data/gestor-painel";
+import type {
+  GestorModuloAtividade,
+  GestorPainelData,
+} from "@/lib/data/gestor-painel";
+
+function CoverageBar({ value }: { value: number }) {
+  const clamped = Math.max(0, Math.min(100, value));
+  const tone = clamped >= 60 ? "bg-emerald-500" : clamped > 0 ? "bg-amber-500" : "bg-surface-border";
+  return (
+    <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-border">
+      <div className={`h-full rounded-full ${tone} transition-all`} style={{ width: `${clamped}%` }} />
+    </div>
+  );
+}
+
+function AtividadeRow({ atividade }: { atividade: GestorModuloAtividade }) {
+  const [open, setOpen] = useState(false);
+  const pct =
+    atividade.turmas_total > 0
+      ? Math.round((atividade.turmas_entregando_count / atividade.turmas_total) * 1000) / 10
+      : 0;
+
+  return (
+    <li className="py-2.5">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        disabled={atividade.turmas_entregando_count === 0}
+        className="flex w-full items-center gap-2 text-left disabled:cursor-default"
+      >
+        {atividade.turmas_entregando_count > 0 ? (
+          open ? (
+            <ChevronDown size={14} className="text-accent shrink-0" />
+          ) : (
+            <ChevronRight size={14} className="text-muted shrink-0" />
+          )
+        ) : (
+          <span className="w-3.5 shrink-0" />
+        )}
+        <div className="min-w-0 flex-1 space-y-1">
+          <div className="flex items-center justify-between gap-2 text-sm">
+            <span className="truncate font-medium">{atividade.titulo}</span>
+            <span className="shrink-0 tabular-nums text-xs text-muted">
+              {atividade.turmas_entregando_count}/{atividade.turmas_total} turmas · {pct}%
+            </span>
+          </div>
+          <CoverageBar value={pct} />
+        </div>
+      </button>
+
+      {open && atividade.turmas_entregando.length > 0 && (
+        <ul className="mt-2 ml-5 space-y-1 border-l border-surface-border pl-3">
+          {atividade.turmas_entregando.map((t) => (
+            <li
+              key={t.turma_key}
+              className="flex items-center justify-between gap-2 text-xs text-muted"
+            >
+              <span className="truncate">{t.label}</span>
+              <span className="shrink-0 tabular-nums">
+                {t.alunos_responderam}/{t.total_alunos} alunos
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </li>
+  );
+}
 
 interface GestorModulosViewProps {
   data: GestorPainelData;
 }
 
 export function GestorModulosView({ data }: GestorModulosViewProps) {
-  const porModulo = useMemo(() => {
-    const map = new Map<
-      string,
-      {
-        titulo: string;
-        atividades_total: number;
-        turmas: {
-          label: string;
-          professor_nome: string | null;
-          pct_enviadas: number;
-          atividades_com_entrega: number;
-          alunos_responderam: number;
-          total_alunos: number;
-        }[];
-      }
-    >();
+  const modulos = data.modulos_atividades;
 
-    for (const turma of data.turmas) {
-      for (const m of turma.modulos) {
-        const existing = map.get(m.modulo_id);
-        const row = {
-          label: turma.label,
-          professor_nome: turma.professor_nome,
-          pct_enviadas: Number(m.pct_enviadas),
-          atividades_com_entrega: m.atividades_com_entrega,
-          alunos_responderam: m.alunos_responderam,
-          total_alunos: m.total_alunos,
-        };
-        if (existing) {
-          existing.turmas.push(row);
-        } else {
-          map.set(m.modulo_id, {
-            titulo: m.titulo,
-            atividades_total: m.atividades_total,
-            turmas: [row],
-          });
-        }
-      }
-    }
-
-    return [...map.values()].sort((a, b) =>
-      a.titulo.localeCompare(b.titulo, "pt-BR")
-    );
-  }, [data.turmas]);
-
-  if (porModulo.length === 0) {
+  if (modulos.length === 0) {
     return (
       <Card className="p-6 text-center text-sm text-muted">
         Ainda não há módulos com atividades ativas para exibir.
@@ -64,48 +89,38 @@ export function GestorModulosView({ data }: GestorModulosViewProps) {
 
   return (
     <div className="space-y-4">
-      {porModulo.map((modulo) => {
-        const mediaPct =
-          modulo.turmas.length > 0
-            ? Math.round(
-                (modulo.turmas.reduce((s, t) => s + t.pct_enviadas, 0) /
-                  modulo.turmas.length) *
-                  10
-              ) / 10
-            : 0;
+      {modulos.map((modulo) => {
+        const atividadesEntregando = modulo.atividades.filter(
+          (a) => a.turmas_entregando_count > 0
+        ).length;
 
         return (
-          <Card key={modulo.titulo} className="p-4 space-y-3">
+          <Card key={modulo.modulo_id} className="p-4 space-y-3">
             <div className="flex items-start justify-between gap-3">
-              <div>
-                <h3 className="font-semibold">{modulo.titulo}</h3>
-                <p className="text-xs text-muted mt-0.5">
-                  {modulo.atividades_total} atividades no módulo · média{" "}
-                  {mediaPct}% de cobertura entre turmas
-                </p>
+              <div className="flex items-start gap-2 min-w-0">
+                <Layers size={16} className="text-accent shrink-0 mt-0.5" />
+                <div className="min-w-0">
+                  <h3 className="font-semibold">{modulo.titulo}</h3>
+                  <p className="text-xs text-muted mt-0.5">
+                    {modulo.atividades_total}{" "}
+                    {modulo.atividades_total === 1 ? "atividade" : "atividades"} no
+                    módulo · {atividadesEntregando} com entrega
+                  </p>
+                </div>
               </div>
             </div>
 
-            <ul className="divide-y divide-surface-border border-t border-surface-border">
-              {modulo.turmas.map((t) => (
-                <li
-                  key={`${modulo.titulo}-${t.label}`}
-                  className="flex items-center justify-between gap-3 py-2.5 text-sm"
-                >
-                  <div className="min-w-0">
-                    <p className="truncate font-medium">{t.label}</p>
-                    <p className="text-xs text-muted">
-                      {t.alunos_responderam} de {t.total_alunos} alunos ·{" "}
-                      {t.atividades_com_entrega}/{modulo.atividades_total}{" "}
-                      atividades
-                    </p>
-                  </div>
-                  <span className="shrink-0 tabular-nums font-bold text-accent">
-                    {t.pct_enviadas}%
-                  </span>
-                </li>
-              ))}
-            </ul>
+            {modulo.atividades.length === 0 ? (
+              <p className="text-xs text-muted">
+                Nenhuma atividade cadastrada neste módulo ainda.
+              </p>
+            ) : (
+              <ul className="divide-y divide-surface-border border-t border-surface-border">
+                {modulo.atividades.map((atividade) => (
+                  <AtividadeRow key={atividade.atividade_id} atividade={atividade} />
+                ))}
+              </ul>
+            )}
           </Card>
         );
       })}

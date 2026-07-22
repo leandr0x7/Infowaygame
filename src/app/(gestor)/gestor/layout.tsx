@@ -1,7 +1,8 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
+import { LayoutDashboard, Layers, Users2, GraduationCap } from "lucide-react";
 import { createClient, getSessionUser } from "@/lib/supabase/server";
 import { canAccessGestorPanel } from "@/lib/auth/gestor-educacao";
+import { PanelSidebarLayout } from "@/components/admin/PanelSidebarLayout";
 
 export default async function GestorLayout({
   children,
@@ -23,40 +24,18 @@ export default async function GestorLayout({
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="border-b border-surface-border">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-wide text-accent">
-              InfoPlay
-            </p>
-            <h1 className="font-bold text-lg leading-tight">
-              Gestor de Educação
-            </h1>
-          </div>
-          <nav className="flex flex-wrap items-center gap-3 text-sm">
-            <Link href="/gestor" className="hover:text-accent">
-              Painel
-            </Link>
-            <Link href="/gestor/turmas" className="hover:text-accent">
-              Turmas
-            </Link>
-            <Link href="/gestor/modulos" className="hover:text-accent">
-              Módulos
-            </Link>
-            <Link href="/gestor/professores" className="hover:text-accent">
-              Professores
-            </Link>
-            <a
-              href="/auth/signout"
-              className="text-muted hover:text-foreground"
-            >
-              Sair
-            </a>
-          </nav>
-        </div>
-      </header>
-      <main className="mx-auto max-w-5xl px-4 py-6">{children}</main>
-    </div>
+    <PanelSidebarLayout
+      brand="InfoPlay"
+      title="Gestor de Educação"
+      subtitle={profile?.display_name ?? user.email ?? undefined}
+      items={[
+        { href: "/gestor", label: "Painel", icon: LayoutDashboard, exact: true },
+        { href: "/gestor/turmas", label: "Turmas", icon: Users2 },
+        { href: "/gestor/modulos", label: "Módulos", icon: Layers },
+        { href: "/gestor/professores", label: "Professores", icon: GraduationCap },
+      ]}
+    >
+      {children}
+    </PanelSidebarLayout>
   );
 }
