@@ -1,0 +1,92 @@
+{
+  "usable": 45,
+  "totalRows": 135,
+  "byTipo": {
+    "multipla_escolha": 45,
+    "complete_lacuna": 45,
+    "ordenacao_blocos": 45
+  },
+  "byCat": {
+    "IPD": 4,
+    "EXCEL": 1,
+    "WORD": 35,
+    "WORKSPACE": 1,
+    "TECLADO": 2,
+    "SEGURANCA": 2
+  },
+  "bySlug": {
+    "ipd": 6,
+    "excel": 1,
+    "word": 35,
+    "workspace": 1,
+    "seguranca_informacao": 2
+  },
+  "wordQuestionConcepts": 35,
+  "wordRows": 105,
+  "other": [
+    {
+      "n": 2,
+      "cat": "IPD",
+      "slug": "ipd"
+    },
+    {
+      "n": 3,
+      "cat": "EXCEL",
+      "slug": "excel"
+    },
+    {
+      "n": 4,
+      "cat": "IPD",
+      "slug": "ipd"
+    },
+    {
+      "n": 5,
+      "cat": "IPD",
+      "slug": "ipd"
+    },
+    {
+      "n": 8,
+      "cat": "WORKSPACE",
+      "slug": "workspace"
+    },
+    {
+      "n": 19,
+      "cat": "TECLADO",
+      "slug": "ipd"
+    },
+    {
+      "n": 20,
+      "cat": "TECLADO",
+      "slug": "ipd"
+    },
+    {
+      "n": 57,
+      "cat": "SEGURANCA",
+      "slug": "seguranca_informacao"
+    },
+    {
+      "n": 58,
+      "cat": "SEGURANCA",
+      "slug": "seguranca_informacao"
+    },
+    {
+      "n": 79,
+      "cat": "IPD",
+      "slug": "ipd"
+    }
+  ],
+  "byQuiz": {
+    "a4a4a4a4-0000-4000-8000-000000000001": 12,
+    "a4a4a4a4-0000-4000-8000-000000000028": 3,
+    "a4a4a4a4-0000-4000-8000-000000000021": 15,
+    "a4a4a4a4-0000-4000-8000-000000000041": 3,
+    "a4a4a4a4-0000-4000-8000-000000000022": 24,
+    "a4a4a4a4-0000-4000-8000-000000000023": 15,
+    "a4a4a4a4-0000-4000-8000-000000000005": 6,
+    "a4a4a4a4-0000-4000-8000-000000000025": 3,
+    "a4a4a4a4-0000-4000-8000-000000000026": 42,
+    "a4a4a4a4-0000-4000-8000-000000000024": 6,
+    "a4a4a4a4-0000-4000-8000-000000000020": 6
+  },
+  "migration": "C:\\Users\\leandro\\Documents\\jogo infowayduolingo\\supabase\\migrations\\20260723_seed_rayane_45x3_trilhas.sql"
+}

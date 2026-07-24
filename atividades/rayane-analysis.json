@@ -1,0 +1,1355 @@
+{
+  "summary": {
+    "totalInPdf": 81,
+    "uniqueNumbers": 80,
+    "byCategory": {
+      "IA+IoT": 2,
+      "Other": 19,
+      "Word": 30,
+      "IoT": 19,
+      "IA": 11
+    },
+    "excludedIaIot": 32,
+    "keptAfterExclude": 49,
+    "internalDuplicates": 2,
+    "uniqueAfterExclude": 47
+  },
+  "all": [
+    {
+      "num": 1,
+      "enunciado": "Recursos de IA e IoT podem ser utilizados em ambientes hospitalares, industriais, domésticos, entre outros",
+      "enunciadoNorm": "recursos de ia e iot podem ser utilizados em ambientes hospitalares, industriais, domesticos, entre outros",
+      "category": "IA+IoT",
+      "subject": "IA e IoT"
+    },
+    {
+      "num": 2,
+      "enunciado": "O britânico Alan Turing é considerado o pai da computação, qual o nome da máquina que ele construiu durante a segunda guerra mundial?",
+      "enunciadoNorm": "o britanico alan turing e considerado o pai da computacao, qual o nome da maquina que ele construiu durante a segunda guerra mundial?",
+      "category": "Other",
+      "subject": "IPD / História"
+    },
+    {
+      "num": 3,
+      "enunciado": "A primeira versão do Excel estava presente no Macintosh, computador pessoal da Apple",
+      "enunciadoNorm": "a primeira versao do excel estava presente no macintosh, computador pessoal da apple",
+      "category": "Other",
+      "subject": "Excel / História"
+    },
+    {
+      "num": 4,
+      "enunciado": "A britânica Ada Lovelace foi a primeira pessoa a programar na história",
+      "enunciadoNorm": "a britanica ada lovelace foi a primeira pessoa a programar na historia",
+      "category": "Other",
+      "subject": "IPD / História"
+    },
+    {
+      "num": 5,
+      "enunciado": "Linguagens de programação de alto nível (como Python, Java ou C++) são conhecidas assim pois se aproximam muito da linguagem humana, enquanto linguagens de programação de baixo nível (Assembly) estão próximas da linguagem de máquina, ou seja, da linguagem binária do computador.",
+      "enunciadoNorm": "linguagens de programacao de alto nivel (como python, java ou c++) sao conhecidas assim pois se aproximam muito da linguagem humana, enquanto linguagens de programacao de baixo nivel (assembly) estao proximas da linguagem de maquina, ou seja, da linguagem binaria do computador.",
+      "category": "Other",
+      "subject": "IPD / História"
+    },
+    {
+      "num": 6,
+      "enunciado": "LibreWriter, LibreCalc e LibreImpress são alternativas gratuitas aos tradicionais programas do Pacote Office (Word, Excel, PowerPoint)",
+      "enunciadoNorm": "librewriter, librecalc e libreimpress sao alternativas gratuitas aos tradicionais programas do pacote office (word, excel, powerpoint)",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 7,
+      "enunciado": "Arduino é uma placa muito utilizada em projetos de IoT",
+      "enunciadoNorm": "arduino e uma placa muito utilizada em projetos de iot",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 8,
+      "enunciado": "O Google possui programas que podem ser utilizados como alternativas aos programas de escritório da Microsoft, assinale a alternativa que contém os programas Google em questão.",
+      "enunciadoNorm": "o google possui programas que podem ser utilizados como alternativas aos programas de escritorio da microsoft, assinale a alternativa que contem os programas google em questao.",
+      "category": "Other",
+      "subject": "Outros"
+    },
+    {
+      "num": 9,
+      "enunciado": "IA e IoT significam, respectivamente: Inteligência Artificial e Internet das Coisas",
+      "enunciadoNorm": "ia e iot significam, respectivamente: inteligencia artificial e internet das coisas",
+      "category": "IA+IoT",
+      "subject": "IA e IoT"
+    },
+    {
+      "num": 10,
+      "enunciado": "Ao utilizar a ferramenta maiúsculas e minúsculas no Word é possível alterar textos que já foram inseridos no documento",
+      "enunciadoNorm": "ao utilizar a ferramenta maiusculas e minusculas no word e possivel alterar textos que ja foram inseridos no documento",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 11,
+      "enunciado": "Qual o nome da ferramenta responsável por limpar a formatação no Word e por qual figura ela é representada?",
+      "enunciadoNorm": "qual o nome da ferramenta responsavel por limpar a formatacao no word e por qual figura ela e representada?",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 12,
+      "enunciado": "Em qual guia é possível mudar a cor da página no Word?",
+      "enunciadoNorm": "em qual guia e possivel mudar a cor da pagina no word?",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 13,
+      "enunciado": "Qual das alternativas abaixo apresenta nomes de guias que fazem parte do Word?",
+      "enunciadoNorm": "qual das alternativas abaixo apresenta nomes de guias que fazem parte do word?",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 14,
+      "enunciado": "Um chatbot é um software programado para simular conversas humanas, seja por texto ou voz. Ele permite que usuários interajam com sistemas digitais para obter informações, tirar dúvidas ou resolver problemas de forma automatizada. Todos os chatbots utilizam IA.",
+      "enunciadoNorm": "um chatbot e um software programado para simular conversas humanas, seja por texto ou voz. ele permite que usuarios interajam com sistemas digitais para obter informacoes, tirar duvidas ou resolver problemas de forma automatizada. todos os chatbots utilizam ia.",
+      "category": "IA",
+      "subject": "Inteligência Artificial"
+    },
+    {
+      "num": 14,
+      "enunciado": "Um chatbot é um software programado para simular conversas humanas, seja por texto ou voz. Ele permite que usuários interajam com sistemas digitais para obter informações, tirar dúvidas ou resolver problemas de forma automatizada. Todos os chatbots utilizam IA.",
+      "enunciadoNorm": "um chatbot e um software programado para simular conversas humanas, seja por texto ou voz. ele permite que usuarios interajam com sistemas digitais para obter informacoes, tirar duvidas ou resolver problemas de forma automatizada. todos os chatbots utilizam ia.",
+      "category": "IA",
+      "subject": "Inteligência Artificial"
+    },
+    {
+      "num": 15,
+      "enunciado": "O deep learning (ou aprendizado profundo) é uma subcategoria do aprendizado de máquina ( machine learning ) baseada em redes neurais artificiais com múltiplas camadas. Ele permite que computadores processem dados, reconheçam padrões complexos e tomem decisões de forma autônoma, aprendendo com grandes volumes de informações.",
+      "enunciadoNorm": "o deep learning (ou aprendizado profundo) e uma subcategoria do aprendizado de maquina ( machine learning ) baseada em redes neurais artificiais com multiplas camadas. ele permite que computadores processem dados, reconhecam padroes complexos e tomem decisoes de forma autonoma, aprendendo com grandes volumes de informacoes.",
+      "category": "IA",
+      "subject": "Inteligência Artificial"
+    },
+    {
+      "num": 16,
+      "enunciado": "A NVIDIA Jetson Nano é muito utilizada no desenvolvimento de projetos IoT quando há a exigência de Inteligência Artificial (IA) e Visão Computacional , como câmeras inteligentes e robótica.",
+      "enunciadoNorm": "a nvidia jetson nano e muito utilizada no desenvolvimento de projetos iot quando ha a exigencia de inteligencia artificial (ia) e visao computacional , como cameras inteligentes e robotica.",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 17,
+      "enunciado": "Para deixar um texto em negrito, utiliza-se o atalho:",
+      "enunciadoNorm": "para deixar um texto em negrito, utiliza-se o atalho:",
+      "category": "Other",
+      "subject": "Outros"
+    },
+    {
+      "num": 18,
+      "enunciado": "Na maioria dos programas de edição de texto qual o atalho utilizado para deixar um texto em negrito?",
+      "enunciadoNorm": "na maioria dos programas de edicao de texto qual o atalho utilizado para deixar um texto em negrito?",
+      "category": "Other",
+      "subject": "Teclado / Edição de texto"
+    },
+    {
+      "num": 19,
+      "enunciado": "A tecla Enter é utilizada principalmente para:",
+      "enunciadoNorm": "a tecla enter e utilizada principalmente para:",
+      "category": "Other",
+      "subject": "Teclado / Atalhos"
+    },
+    {
+      "num": 20,
+      "enunciado": "A tecla Delete (Del) geralmente exclui:",
+      "enunciadoNorm": "a tecla delete (del) geralmente exclui:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 21,
+      "enunciado": "Uma tabela no Word é formada por:",
+      "enunciadoNorm": "uma tabela no word e formada por:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 22,
+      "enunciado": "No Word, a opção Novo documento serve para:",
+      "enunciadoNorm": "no word, a opcao novo documento serve para:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 23,
+      "enunciado": "O recurso Realce do Texto é utilizado para:",
+      "enunciadoNorm": "o recurso realce do texto e utilizado para:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 24,
+      "enunciado": "A opção Quebra de Página serve para:",
+      "enunciadoNorm": "a opcao quebra de pagina serve para:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 25,
+      "enunciado": "No Microsoft Word, a função Localizar e Substituir permite:",
+      "enunciadoNorm": "no microsoft word, a funcao localizar e substituir permite:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 26,
+      "enunciado": "Sobre a função Controlar Alterações, é correto afirmar que:",
+      "enunciadoNorm": "sobre a funcao controlar alteracoes, e correto afirmar que:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 27,
+      "enunciado": "No Word, a Área de Transferência permite:",
+      "enunciadoNorm": "no word, a area de transferencia permite:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 28,
+      "enunciado": "A opção Em frente ao texto, aplicada a uma imagem, permite que:",
+      "enunciadoNorm": "a opcao em frente ao texto, aplicada a uma imagem, permite que:",
+      "category": "Other",
+      "subject": "Outros"
+    },
+    {
+      "num": 29,
+      "enunciado": "Ao proteger um documento com senha, o usuário pode:",
+      "enunciadoNorm": "ao proteger um documento com senha, o usuario pode:",
+      "category": "Other",
+      "subject": "Outros"
+    },
+    {
+      "num": 30,
+      "enunciado": "No Microsoft Word, a opção “Diferente na primeira página”, aplicada ao cabeçalho e rodapé, permite:",
+      "enunciadoNorm": "no microsoft word, a opcao “diferente na primeira pagina”, aplicada ao cabecalho e rodape, permite:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 31,
+      "enunciado": "Para que um sumário automático seja atualizado corretamente após alterações no documento, é necessário:",
+      "enunciadoNorm": "para que um sumario automatico seja atualizado corretamente apos alteracoes no documento, e necessario:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 32,
+      "enunciado": "Para que um sumário automático seja atualizado corretamente após alterações no documento, é necessário:",
+      "enunciadoNorm": "para que um sumario automatico seja atualizado corretamente apos alteracoes no documento, e necessario:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 33,
+      "enunciado": "O recurso “Inspecionar Documento” pode ajudar a:",
+      "enunciadoNorm": "o recurso “inspecionar documento” pode ajudar a:",
+      "category": "Other",
+      "subject": "Outros"
+    },
+    {
+      "num": 34,
+      "enunciado": "As propriedades do documento podem conter informações como:",
+      "enunciadoNorm": "as propriedades do documento podem conter informacoes como:",
+      "category": "Other",
+      "subject": "Outros"
+    },
+    {
+      "num": 35,
+      "enunciado": "A opção “Ignorar Tudo” durante a verificação ortográfica geralmente indica que:",
+      "enunciadoNorm": "a opcao “ignorar tudo” durante a verificacao ortografica geralmente indica que:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 36,
+      "enunciado": "A opção “Ignorar Tudo” durante a verificação ortográfica geralmente indica que:",
+      "enunciadoNorm": "a opcao “ignorar tudo” durante a verificacao ortografica geralmente indica que:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 37,
+      "enunciado": "O recurso Referências Cruzadas permite:",
+      "enunciadoNorm": "o recurso referencias cruzadas permite:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 38,
+      "enunciado": "No Microsoft Word, o recurso Painel de Navegação permite:",
+      "enunciadoNorm": "no microsoft word, o recurso painel de navegacao permite:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 39,
+      "enunciado": "Com as marcas de formatação ativadas, o símbolo ¶ representa:",
+      "enunciadoNorm": "com as marcas de formatacao ativadas, o simbolo ¶ representa:",
+      "category": "Other",
+      "subject": "Outros"
+    },
+    {
+      "num": 40,
+      "enunciado": "O uso da tecla Tab no início de um parágrafo pode:",
+      "enunciadoNorm": "o uso da tecla tab no inicio de um paragrafo pode:",
+      "category": "Other",
+      "subject": "Teclado / Atalhos"
+    },
+    {
+      "num": 41,
+      "enunciado": "A opção Kerning no Word está relacionada:",
+      "enunciadoNorm": "a opcao kerning no word esta relacionada:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 42,
+      "enunciado": "Em um documento com várias seções, a opção “Vincular ao Anterior” em um cabeçalho significa que:",
+      "enunciadoNorm": "em um documento com varias secoes, a opcao “vincular ao anterior” em um cabecalho significa que:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 43,
+      "enunciado": "No recurso Controlar Alterações, a opção de aceitar uma alteração:",
+      "enunciadoNorm": "no recurso controlar alteracoes, a opcao de aceitar uma alteracao:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 44,
+      "enunciado": "A função Comparar Documentos permite:",
+      "enunciadoNorm": "a funcao comparar documentos permite:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 45,
+      "enunciado": "O Microsoft Word é muito utilizado em praticamente qualquer ambiente que precise criar, editar e organizar documentos de texto. Os principais lugares são: escritório, órgãos públicos, empresas, escolas, universidades e hospitais.",
+      "enunciadoNorm": "o microsoft word e muito utilizado em praticamente qualquer ambiente que precise criar, editar e organizar documentos de texto. os principais lugares sao: escritorio, orgaos publicos, empresas, escolas, universidades e hospitais.",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 46,
+      "enunciado": "O Word é o software mais popular de edição de texto para Computadores Pessoais.",
+      "enunciadoNorm": "o word e o software mais popular de edicao de texto para computadores pessoais.",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 47,
+      "enunciado": "A extensão padrão dos documentos atuais do Word é:",
+      "enunciadoNorm": "a extensao padrao dos documentos atuais do word e:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 48,
+      "enunciado": "O recurso de verificação ortográfica ajuda a:",
+      "enunciadoNorm": "o recurso de verificacao ortografica ajuda a:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 49,
+      "enunciado": "No Word, a opção “Modo de Exibição Protegido” pode ser utilizada para:",
+      "enunciadoNorm": "no word, a opcao “modo de exibicao protegido” pode ser utilizada para:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 50,
+      "enunciado": "No Word, o comando “Atualizar Campo” pode ser utilizado para:",
+      "enunciadoNorm": "no word, o comando “atualizar campo” pode ser utilizado para:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 51,
+      "enunciado": "Qual dos seguintes exemplos representa um dispositivo de IoT?",
+      "enunciadoNorm": "qual dos seguintes exemplos representa um dispositivo de iot?",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 52,
+      "enunciado": "Algumas das marcas mais indicadas quando se trata de aparelhos inteligentes são: Amazon, LG, Samsung, Intelbras e TP-Link",
+      "enunciadoNorm": "algumas das marcas mais indicadas quando se trata de aparelhos inteligentes sao: amazon, lg, samsung, intelbras e tp-link",
+      "category": "Other",
+      "subject": "Outros"
+    },
+    {
+      "num": 53,
+      "enunciado": "Em uma arquitetura básica de IoT, os sensores têm como função principal:",
+      "enunciadoNorm": "em uma arquitetura basica de iot, os sensores tem como funcao principal:",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 54,
+      "enunciado": "Em um sistema IoT, os atuadores são componentes que:",
+      "enunciadoNorm": "em um sistema iot, os atuadores sao componentes que:",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 55,
+      "enunciado": "Qual situação representa corretamente o funcionamento de um sistema IoT?",
+      "enunciadoNorm": "qual situacao representa corretamente o funcionamento de um sistema iot?",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 56,
+      "enunciado": "O protocolo MQTT é bastante utilizado em IoT porque:",
+      "enunciadoNorm": "o protocolo mqtt e bastante utilizado em iot porque:",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 57,
+      "enunciado": "O princípio da integridade busca garantir que:",
+      "enunciadoNorm": "o principio da integridade busca garantir que:",
+      "category": "Other",
+      "subject": "Segurança da Informação"
+    },
+    {
+      "num": 58,
+      "enunciado": "O princípio da disponibilidade significa que:",
+      "enunciadoNorm": "o principio da disponibilidade significa que:",
+      "category": "Other",
+      "subject": "Segurança da Informação"
+    },
+    {
+      "num": 59,
+      "enunciado": "Em IoT, a interoperabilidade significa:",
+      "enunciadoNorm": "em iot, a interoperabilidade significa:",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 60,
+      "enunciado": "O firmware de um dispositivo IoT é:",
+      "enunciadoNorm": "o firmware de um dispositivo iot e:",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 61,
+      "enunciado": "A segurança de dispositivos IoT é uma preocupação porque:",
+      "enunciadoNorm": "a seguranca de dispositivos iot e uma preocupacao porque:",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 62,
+      "enunciado": "Um dispositivo IoT que mede a temperatura de uma sala e envia os dados para um servidor está realizando principalmente:",
+      "enunciadoNorm": "um dispositivo iot que mede a temperatura de uma sala e envia os dados para um servidor esta realizando principalmente:",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 63,
+      "enunciado": "Em uma arquitetura IoT, o chamado Edge Computing tem como característica:",
+      "enunciadoNorm": "em uma arquitetura iot, o chamado edge computing tem como caracteristica:",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 64,
+      "enunciado": "Em uma residência inteligente, um sensor de presença pode ser utilizado para:",
+      "enunciadoNorm": "em uma residencia inteligente, um sensor de presenca pode ser utilizado para:",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 65,
+      "enunciado": "Qual tecnologia é frequentemente utilizada para conectar dispositivos IoT de curto alcance?",
+      "enunciadoNorm": "qual tecnologia e frequentemente utilizada para conectar dispositivos iot de curto alcance?",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 66,
+      "enunciado": "Uma característica importante do Bluetooth Low Energy (BLE) é:",
+      "enunciadoNorm": "uma caracteristica importante do bluetooth low energy (ble) e:",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 67,
+      "enunciado": "A tecnologia LoRaWAN é especialmente adequada para:",
+      "enunciadoNorm": "a tecnologia lorawan e especialmente adequada para:",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 68,
+      "enunciado": "Qual alternativa apresenta corretamente a relação entre sensor e atuador?",
+      "enunciadoNorm": "qual alternativa apresenta corretamente a relacao entre sensor e atuador?",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 69,
+      "enunciado": "Uma geladeira inteligente que identifica a quantidade de alimentos e envia notificações ao usuário é um exemplo de:",
+      "enunciadoNorm": "uma geladeira inteligente que identifica a quantidade de alimentos e envia notificacoes ao usuario e um exemplo de:",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 70,
+      "enunciado": "Em uma arquitetura IoT, a principal vantagem do Edge Computing em relação ao processamento exclusivamente em nuvem é:",
+      "enunciadoNorm": "em uma arquitetura iot, a principal vantagem do edge computing em relacao ao processamento exclusivamente em nuvem e:",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 71,
+      "enunciado": "O que caracteriza principalmente um sistema de Inteligência Artificial?",
+      "enunciadoNorm": "o que caracteriza principalmente um sistema de inteligencia artificial?",
+      "category": "IA",
+      "subject": "Inteligência Artificial"
+    },
+    {
+      "num": 72,
+      "enunciado": "No aprendizado supervisionado, o algoritmo geralmente é treinado com:",
+      "enunciadoNorm": "no aprendizado supervisionado, o algoritmo geralmente e treinado com:",
+      "category": "IA",
+      "subject": "Inteligência Artificial"
+    },
+    {
+      "num": 73,
+      "enunciado": "O que é um algoritmo?",
+      "enunciadoNorm": "o que e um algoritmo?",
+      "category": "Other",
+      "subject": "Outros"
+    },
+    {
+      "num": 74,
+      "enunciado": "O que é uma rede neural artificial?",
+      "enunciadoNorm": "o que e uma rede neural artificial?",
+      "category": "IA",
+      "subject": "Inteligência Artificial"
+    },
+    {
+      "num": 75,
+      "enunciado": "O processamento de linguagem natural (PLN) está relacionado à capacidade de computadores:",
+      "enunciadoNorm": "o processamento de linguagem natural (pln) esta relacionado a capacidade de computadores:",
+      "category": "IA",
+      "subject": "Inteligência Artificial"
+    },
+    {
+      "num": 76,
+      "enunciado": "Qual das alternativas é um exemplo de aplicação de PLN?",
+      "enunciadoNorm": "qual das alternativas e um exemplo de aplicacao de pln?",
+      "category": "IA",
+      "subject": "Inteligência Artificial"
+    },
+    {
+      "num": 77,
+      "enunciado": "O reconhecimento facial é uma aplicação de IA relacionada principalmente à:",
+      "enunciadoNorm": "o reconhecimento facial e uma aplicacao de ia relacionada principalmente a:",
+      "category": "IA",
+      "subject": "Inteligência Artificial"
+    },
+    {
+      "num": 78,
+      "enunciado": "A visão computacional é um ramo da Inteligência Artificial que permite às máquinas \"enxergar\" e interpretar imagens ou vídeos. Ela utiliza algoritmos para extrair informações visuais, reconhecer padrões e tomar decisões",
+      "enunciadoNorm": "a visao computacional e um ramo da inteligencia artificial que permite as maquinas \"enxergar\" e interpretar imagens ou videos. ela utiliza algoritmos para extrair informacoes visuais, reconhecer padroes e tomar decisoes",
+      "category": "IA",
+      "subject": "Inteligência Artificial"
+    },
+    {
+      "num": 79,
+      "enunciado": "A IBM (International Business Machines Corporation) é uma das maiores e mais antigas empresas de tecnologia do mundo. O primeiro computador pessoal (PC) da marca foi o IBM PC 5150, lançado em 12 de agosto de 1981.",
+      "enunciadoNorm": "a ibm (international business machines corporation) e uma das maiores e mais antigas empresas de tecnologia do mundo. o primeiro computador pessoal (pc) da marca foi o ibm pc 5150, lancado em 12 de agosto de 1981.",
+      "category": "Other",
+      "subject": "IPD / História"
+    },
+    {
+      "num": 80,
+      "enunciado": "O aprendizado de máquina é conhecido em inglês como:",
+      "enunciadoNorm": "o aprendizado de maquina e conhecido em ingles como:",
+      "category": "IA",
+      "subject": "Inteligência Artificial"
+    }
+  ],
+  "excluded": [
+    {
+      "num": 1,
+      "enunciado": "Recursos de IA e IoT podem ser utilizados em ambientes hospitalares, industriais, domésticos, entre outros",
+      "enunciadoNorm": "recursos de ia e iot podem ser utilizados em ambientes hospitalares, industriais, domesticos, entre outros",
+      "category": "IA+IoT",
+      "subject": "IA e IoT"
+    },
+    {
+      "num": 7,
+      "enunciado": "Arduino é uma placa muito utilizada em projetos de IoT",
+      "enunciadoNorm": "arduino e uma placa muito utilizada em projetos de iot",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 9,
+      "enunciado": "IA e IoT significam, respectivamente: Inteligência Artificial e Internet das Coisas",
+      "enunciadoNorm": "ia e iot significam, respectivamente: inteligencia artificial e internet das coisas",
+      "category": "IA+IoT",
+      "subject": "IA e IoT"
+    },
+    {
+      "num": 14,
+      "enunciado": "Um chatbot é um software programado para simular conversas humanas, seja por texto ou voz. Ele permite que usuários interajam com sistemas digitais para obter informações, tirar dúvidas ou resolver problemas de forma automatizada. Todos os chatbots utilizam IA.",
+      "enunciadoNorm": "um chatbot e um software programado para simular conversas humanas, seja por texto ou voz. ele permite que usuarios interajam com sistemas digitais para obter informacoes, tirar duvidas ou resolver problemas de forma automatizada. todos os chatbots utilizam ia.",
+      "category": "IA",
+      "subject": "Inteligência Artificial"
+    },
+    {
+      "num": 14,
+      "enunciado": "Um chatbot é um software programado para simular conversas humanas, seja por texto ou voz. Ele permite que usuários interajam com sistemas digitais para obter informações, tirar dúvidas ou resolver problemas de forma automatizada. Todos os chatbots utilizam IA.",
+      "enunciadoNorm": "um chatbot e um software programado para simular conversas humanas, seja por texto ou voz. ele permite que usuarios interajam com sistemas digitais para obter informacoes, tirar duvidas ou resolver problemas de forma automatizada. todos os chatbots utilizam ia.",
+      "category": "IA",
+      "subject": "Inteligência Artificial"
+    },
+    {
+      "num": 15,
+      "enunciado": "O deep learning (ou aprendizado profundo) é uma subcategoria do aprendizado de máquina ( machine learning ) baseada em redes neurais artificiais com múltiplas camadas. Ele permite que computadores processem dados, reconheçam padrões complexos e tomem decisões de forma autônoma, aprendendo com grandes volumes de informações.",
+      "enunciadoNorm": "o deep learning (ou aprendizado profundo) e uma subcategoria do aprendizado de maquina ( machine learning ) baseada em redes neurais artificiais com multiplas camadas. ele permite que computadores processem dados, reconhecam padroes complexos e tomem decisoes de forma autonoma, aprendendo com grandes volumes de informacoes.",
+      "category": "IA",
+      "subject": "Inteligência Artificial"
+    },
+    {
+      "num": 16,
+      "enunciado": "A NVIDIA Jetson Nano é muito utilizada no desenvolvimento de projetos IoT quando há a exigência de Inteligência Artificial (IA) e Visão Computacional , como câmeras inteligentes e robótica.",
+      "enunciadoNorm": "a nvidia jetson nano e muito utilizada no desenvolvimento de projetos iot quando ha a exigencia de inteligencia artificial (ia) e visao computacional , como cameras inteligentes e robotica.",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 51,
+      "enunciado": "Qual dos seguintes exemplos representa um dispositivo de IoT?",
+      "enunciadoNorm": "qual dos seguintes exemplos representa um dispositivo de iot?",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 53,
+      "enunciado": "Em uma arquitetura básica de IoT, os sensores têm como função principal:",
+      "enunciadoNorm": "em uma arquitetura basica de iot, os sensores tem como funcao principal:",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 54,
+      "enunciado": "Em um sistema IoT, os atuadores são componentes que:",
+      "enunciadoNorm": "em um sistema iot, os atuadores sao componentes que:",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 55,
+      "enunciado": "Qual situação representa corretamente o funcionamento de um sistema IoT?",
+      "enunciadoNorm": "qual situacao representa corretamente o funcionamento de um sistema iot?",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 56,
+      "enunciado": "O protocolo MQTT é bastante utilizado em IoT porque:",
+      "enunciadoNorm": "o protocolo mqtt e bastante utilizado em iot porque:",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 59,
+      "enunciado": "Em IoT, a interoperabilidade significa:",
+      "enunciadoNorm": "em iot, a interoperabilidade significa:",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 60,
+      "enunciado": "O firmware de um dispositivo IoT é:",
+      "enunciadoNorm": "o firmware de um dispositivo iot e:",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 61,
+      "enunciado": "A segurança de dispositivos IoT é uma preocupação porque:",
+      "enunciadoNorm": "a seguranca de dispositivos iot e uma preocupacao porque:",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 62,
+      "enunciado": "Um dispositivo IoT que mede a temperatura de uma sala e envia os dados para um servidor está realizando principalmente:",
+      "enunciadoNorm": "um dispositivo iot que mede a temperatura de uma sala e envia os dados para um servidor esta realizando principalmente:",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 63,
+      "enunciado": "Em uma arquitetura IoT, o chamado Edge Computing tem como característica:",
+      "enunciadoNorm": "em uma arquitetura iot, o chamado edge computing tem como caracteristica:",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 64,
+      "enunciado": "Em uma residência inteligente, um sensor de presença pode ser utilizado para:",
+      "enunciadoNorm": "em uma residencia inteligente, um sensor de presenca pode ser utilizado para:",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 65,
+      "enunciado": "Qual tecnologia é frequentemente utilizada para conectar dispositivos IoT de curto alcance?",
+      "enunciadoNorm": "qual tecnologia e frequentemente utilizada para conectar dispositivos iot de curto alcance?",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 66,
+      "enunciado": "Uma característica importante do Bluetooth Low Energy (BLE) é:",
+      "enunciadoNorm": "uma caracteristica importante do bluetooth low energy (ble) e:",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 67,
+      "enunciado": "A tecnologia LoRaWAN é especialmente adequada para:",
+      "enunciadoNorm": "a tecnologia lorawan e especialmente adequada para:",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 68,
+      "enunciado": "Qual alternativa apresenta corretamente a relação entre sensor e atuador?",
+      "enunciadoNorm": "qual alternativa apresenta corretamente a relacao entre sensor e atuador?",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 69,
+      "enunciado": "Uma geladeira inteligente que identifica a quantidade de alimentos e envia notificações ao usuário é um exemplo de:",
+      "enunciadoNorm": "uma geladeira inteligente que identifica a quantidade de alimentos e envia notificacoes ao usuario e um exemplo de:",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 70,
+      "enunciado": "Em uma arquitetura IoT, a principal vantagem do Edge Computing em relação ao processamento exclusivamente em nuvem é:",
+      "enunciadoNorm": "em uma arquitetura iot, a principal vantagem do edge computing em relacao ao processamento exclusivamente em nuvem e:",
+      "category": "IoT",
+      "subject": "IoT"
+    },
+    {
+      "num": 71,
+      "enunciado": "O que caracteriza principalmente um sistema de Inteligência Artificial?",
+      "enunciadoNorm": "o que caracteriza principalmente um sistema de inteligencia artificial?",
+      "category": "IA",
+      "subject": "Inteligência Artificial"
+    },
+    {
+      "num": 72,
+      "enunciado": "No aprendizado supervisionado, o algoritmo geralmente é treinado com:",
+      "enunciadoNorm": "no aprendizado supervisionado, o algoritmo geralmente e treinado com:",
+      "category": "IA",
+      "subject": "Inteligência Artificial"
+    },
+    {
+      "num": 74,
+      "enunciado": "O que é uma rede neural artificial?",
+      "enunciadoNorm": "o que e uma rede neural artificial?",
+      "category": "IA",
+      "subject": "Inteligência Artificial"
+    },
+    {
+      "num": 75,
+      "enunciado": "O processamento de linguagem natural (PLN) está relacionado à capacidade de computadores:",
+      "enunciadoNorm": "o processamento de linguagem natural (pln) esta relacionado a capacidade de computadores:",
+      "category": "IA",
+      "subject": "Inteligência Artificial"
+    },
+    {
+      "num": 76,
+      "enunciado": "Qual das alternativas é um exemplo de aplicação de PLN?",
+      "enunciadoNorm": "qual das alternativas e um exemplo de aplicacao de pln?",
+      "category": "IA",
+      "subject": "Inteligência Artificial"
+    },
+    {
+      "num": 77,
+      "enunciado": "O reconhecimento facial é uma aplicação de IA relacionada principalmente à:",
+      "enunciadoNorm": "o reconhecimento facial e uma aplicacao de ia relacionada principalmente a:",
+      "category": "IA",
+      "subject": "Inteligência Artificial"
+    },
+    {
+      "num": 78,
+      "enunciado": "A visão computacional é um ramo da Inteligência Artificial que permite às máquinas \"enxergar\" e interpretar imagens ou vídeos. Ela utiliza algoritmos para extrair informações visuais, reconhecer padrões e tomar decisões",
+      "enunciadoNorm": "a visao computacional e um ramo da inteligencia artificial que permite as maquinas \"enxergar\" e interpretar imagens ou videos. ela utiliza algoritmos para extrair informacoes visuais, reconhecer padroes e tomar decisoes",
+      "category": "IA",
+      "subject": "Inteligência Artificial"
+    },
+    {
+      "num": 80,
+      "enunciado": "O aprendizado de máquina é conhecido em inglês como:",
+      "enunciadoNorm": "o aprendizado de maquina e conhecido em ingles como:",
+      "category": "IA",
+      "subject": "Inteligência Artificial"
+    }
+  ],
+  "internalDupes": [
+    {
+      "num": 32,
+      "enunciado": "Para que um sumário automático seja atualizado corretamente após alterações no documento, é necessário:",
+      "enunciadoNorm": "para que um sumario automatico seja atualizado corretamente apos alteracoes no documento, e necessario:",
+      "category": "Word",
+      "subject": "Microsoft Word",
+      "duplicateOf": 31
+    },
+    {
+      "num": 36,
+      "enunciado": "A opção “Ignorar Tudo” durante a verificação ortográfica geralmente indica que:",
+      "enunciadoNorm": "a opcao “ignorar tudo” durante a verificacao ortografica geralmente indica que:",
+      "category": "Word",
+      "subject": "Microsoft Word",
+      "duplicateOf": 35
+    }
+  ],
+  "uniqueKept": [
+    {
+      "num": 2,
+      "enunciado": "O britânico Alan Turing é considerado o pai da computação, qual o nome da máquina que ele construiu durante a segunda guerra mundial?",
+      "enunciadoNorm": "o britanico alan turing e considerado o pai da computacao, qual o nome da maquina que ele construiu durante a segunda guerra mundial?",
+      "category": "Other",
+      "subject": "IPD / História"
+    },
+    {
+      "num": 3,
+      "enunciado": "A primeira versão do Excel estava presente no Macintosh, computador pessoal da Apple",
+      "enunciadoNorm": "a primeira versao do excel estava presente no macintosh, computador pessoal da apple",
+      "category": "Other",
+      "subject": "Excel / História"
+    },
+    {
+      "num": 4,
+      "enunciado": "A britânica Ada Lovelace foi a primeira pessoa a programar na história",
+      "enunciadoNorm": "a britanica ada lovelace foi a primeira pessoa a programar na historia",
+      "category": "Other",
+      "subject": "IPD / História"
+    },
+    {
+      "num": 5,
+      "enunciado": "Linguagens de programação de alto nível (como Python, Java ou C++) são conhecidas assim pois se aproximam muito da linguagem humana, enquanto linguagens de programação de baixo nível (Assembly) estão próximas da linguagem de máquina, ou seja, da linguagem binária do computador.",
+      "enunciadoNorm": "linguagens de programacao de alto nivel (como python, java ou c++) sao conhecidas assim pois se aproximam muito da linguagem humana, enquanto linguagens de programacao de baixo nivel (assembly) estao proximas da linguagem de maquina, ou seja, da linguagem binaria do computador.",
+      "category": "Other",
+      "subject": "IPD / História"
+    },
+    {
+      "num": 6,
+      "enunciado": "LibreWriter, LibreCalc e LibreImpress são alternativas gratuitas aos tradicionais programas do Pacote Office (Word, Excel, PowerPoint)",
+      "enunciadoNorm": "librewriter, librecalc e libreimpress sao alternativas gratuitas aos tradicionais programas do pacote office (word, excel, powerpoint)",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 8,
+      "enunciado": "O Google possui programas que podem ser utilizados como alternativas aos programas de escritório da Microsoft, assinale a alternativa que contém os programas Google em questão.",
+      "enunciadoNorm": "o google possui programas que podem ser utilizados como alternativas aos programas de escritorio da microsoft, assinale a alternativa que contem os programas google em questao.",
+      "category": "Other",
+      "subject": "Outros"
+    },
+    {
+      "num": 10,
+      "enunciado": "Ao utilizar a ferramenta maiúsculas e minúsculas no Word é possível alterar textos que já foram inseridos no documento",
+      "enunciadoNorm": "ao utilizar a ferramenta maiusculas e minusculas no word e possivel alterar textos que ja foram inseridos no documento",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 11,
+      "enunciado": "Qual o nome da ferramenta responsável por limpar a formatação no Word e por qual figura ela é representada?",
+      "enunciadoNorm": "qual o nome da ferramenta responsavel por limpar a formatacao no word e por qual figura ela e representada?",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 12,
+      "enunciado": "Em qual guia é possível mudar a cor da página no Word?",
+      "enunciadoNorm": "em qual guia e possivel mudar a cor da pagina no word?",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 13,
+      "enunciado": "Qual das alternativas abaixo apresenta nomes de guias que fazem parte do Word?",
+      "enunciadoNorm": "qual das alternativas abaixo apresenta nomes de guias que fazem parte do word?",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 17,
+      "enunciado": "Para deixar um texto em negrito, utiliza-se o atalho:",
+      "enunciadoNorm": "para deixar um texto em negrito, utiliza-se o atalho:",
+      "category": "Other",
+      "subject": "Outros"
+    },
+    {
+      "num": 18,
+      "enunciado": "Na maioria dos programas de edição de texto qual o atalho utilizado para deixar um texto em negrito?",
+      "enunciadoNorm": "na maioria dos programas de edicao de texto qual o atalho utilizado para deixar um texto em negrito?",
+      "category": "Other",
+      "subject": "Teclado / Edição de texto"
+    },
+    {
+      "num": 19,
+      "enunciado": "A tecla Enter é utilizada principalmente para:",
+      "enunciadoNorm": "a tecla enter e utilizada principalmente para:",
+      "category": "Other",
+      "subject": "Teclado / Atalhos"
+    },
+    {
+      "num": 20,
+      "enunciado": "A tecla Delete (Del) geralmente exclui:",
+      "enunciadoNorm": "a tecla delete (del) geralmente exclui:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 21,
+      "enunciado": "Uma tabela no Word é formada por:",
+      "enunciadoNorm": "uma tabela no word e formada por:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 22,
+      "enunciado": "No Word, a opção Novo documento serve para:",
+      "enunciadoNorm": "no word, a opcao novo documento serve para:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 23,
+      "enunciado": "O recurso Realce do Texto é utilizado para:",
+      "enunciadoNorm": "o recurso realce do texto e utilizado para:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 24,
+      "enunciado": "A opção Quebra de Página serve para:",
+      "enunciadoNorm": "a opcao quebra de pagina serve para:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 25,
+      "enunciado": "No Microsoft Word, a função Localizar e Substituir permite:",
+      "enunciadoNorm": "no microsoft word, a funcao localizar e substituir permite:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 26,
+      "enunciado": "Sobre a função Controlar Alterações, é correto afirmar que:",
+      "enunciadoNorm": "sobre a funcao controlar alteracoes, e correto afirmar que:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 27,
+      "enunciado": "No Word, a Área de Transferência permite:",
+      "enunciadoNorm": "no word, a area de transferencia permite:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 28,
+      "enunciado": "A opção Em frente ao texto, aplicada a uma imagem, permite que:",
+      "enunciadoNorm": "a opcao em frente ao texto, aplicada a uma imagem, permite que:",
+      "category": "Other",
+      "subject": "Outros"
+    },
+    {
+      "num": 29,
+      "enunciado": "Ao proteger um documento com senha, o usuário pode:",
+      "enunciadoNorm": "ao proteger um documento com senha, o usuario pode:",
+      "category": "Other",
+      "subject": "Outros"
+    },
+    {
+      "num": 30,
+      "enunciado": "No Microsoft Word, a opção “Diferente na primeira página”, aplicada ao cabeçalho e rodapé, permite:",
+      "enunciadoNorm": "no microsoft word, a opcao “diferente na primeira pagina”, aplicada ao cabecalho e rodape, permite:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 31,
+      "enunciado": "Para que um sumário automático seja atualizado corretamente após alterações no documento, é necessário:",
+      "enunciadoNorm": "para que um sumario automatico seja atualizado corretamente apos alteracoes no documento, e necessario:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 33,
+      "enunciado": "O recurso “Inspecionar Documento” pode ajudar a:",
+      "enunciadoNorm": "o recurso “inspecionar documento” pode ajudar a:",
+      "category": "Other",
+      "subject": "Outros"
+    },
+    {
+      "num": 34,
+      "enunciado": "As propriedades do documento podem conter informações como:",
+      "enunciadoNorm": "as propriedades do documento podem conter informacoes como:",
+      "category": "Other",
+      "subject": "Outros"
+    },
+    {
+      "num": 35,
+      "enunciado": "A opção “Ignorar Tudo” durante a verificação ortográfica geralmente indica que:",
+      "enunciadoNorm": "a opcao “ignorar tudo” durante a verificacao ortografica geralmente indica que:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 37,
+      "enunciado": "O recurso Referências Cruzadas permite:",
+      "enunciadoNorm": "o recurso referencias cruzadas permite:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 38,
+      "enunciado": "No Microsoft Word, o recurso Painel de Navegação permite:",
+      "enunciadoNorm": "no microsoft word, o recurso painel de navegacao permite:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 39,
+      "enunciado": "Com as marcas de formatação ativadas, o símbolo ¶ representa:",
+      "enunciadoNorm": "com as marcas de formatacao ativadas, o simbolo ¶ representa:",
+      "category": "Other",
+      "subject": "Outros"
+    },
+    {
+      "num": 40,
+      "enunciado": "O uso da tecla Tab no início de um parágrafo pode:",
+      "enunciadoNorm": "o uso da tecla tab no inicio de um paragrafo pode:",
+      "category": "Other",
+      "subject": "Teclado / Atalhos"
+    },
+    {
+      "num": 41,
+      "enunciado": "A opção Kerning no Word está relacionada:",
+      "enunciadoNorm": "a opcao kerning no word esta relacionada:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 42,
+      "enunciado": "Em um documento com várias seções, a opção “Vincular ao Anterior” em um cabeçalho significa que:",
+      "enunciadoNorm": "em um documento com varias secoes, a opcao “vincular ao anterior” em um cabecalho significa que:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 43,
+      "enunciado": "No recurso Controlar Alterações, a opção de aceitar uma alteração:",
+      "enunciadoNorm": "no recurso controlar alteracoes, a opcao de aceitar uma alteracao:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 44,
+      "enunciado": "A função Comparar Documentos permite:",
+      "enunciadoNorm": "a funcao comparar documentos permite:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 45,
+      "enunciado": "O Microsoft Word é muito utilizado em praticamente qualquer ambiente que precise criar, editar e organizar documentos de texto. Os principais lugares são: escritório, órgãos públicos, empresas, escolas, universidades e hospitais.",
+      "enunciadoNorm": "o microsoft word e muito utilizado em praticamente qualquer ambiente que precise criar, editar e organizar documentos de texto. os principais lugares sao: escritorio, orgaos publicos, empresas, escolas, universidades e hospitais.",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 46,
+      "enunciado": "O Word é o software mais popular de edição de texto para Computadores Pessoais.",
+      "enunciadoNorm": "o word e o software mais popular de edicao de texto para computadores pessoais.",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 47,
+      "enunciado": "A extensão padrão dos documentos atuais do Word é:",
+      "enunciadoNorm": "a extensao padrao dos documentos atuais do word e:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 48,
+      "enunciado": "O recurso de verificação ortográfica ajuda a:",
+      "enunciadoNorm": "o recurso de verificacao ortografica ajuda a:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 49,
+      "enunciado": "No Word, a opção “Modo de Exibição Protegido” pode ser utilizada para:",
+      "enunciadoNorm": "no word, a opcao “modo de exibicao protegido” pode ser utilizada para:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 50,
+      "enunciado": "No Word, o comando “Atualizar Campo” pode ser utilizado para:",
+      "enunciadoNorm": "no word, o comando “atualizar campo” pode ser utilizado para:",
+      "category": "Word",
+      "subject": "Microsoft Word"
+    },
+    {
+      "num": 52,
+      "enunciado": "Algumas das marcas mais indicadas quando se trata de aparelhos inteligentes são: Amazon, LG, Samsung, Intelbras e TP-Link",
+      "enunciadoNorm": "algumas das marcas mais indicadas quando se trata de aparelhos inteligentes sao: amazon, lg, samsung, intelbras e tp-link",
+      "category": "Other",
+      "subject": "Outros"
+    },
+    {
+      "num": 57,
+      "enunciado": "O princípio da integridade busca garantir que:",
+      "enunciadoNorm": "o principio da integridade busca garantir que:",
+      "category": "Other",
+      "subject": "Segurança da Informação"
+    },
+    {
+      "num": 58,
+      "enunciado": "O princípio da disponibilidade significa que:",
+      "enunciadoNorm": "o principio da disponibilidade significa que:",
+      "category": "Other",
+      "subject": "Segurança da Informação"
+    },
+    {
+      "num": 73,
+      "enunciado": "O que é um algoritmo?",
+      "enunciadoNorm": "o que e um algoritmo?",
+      "category": "Other",
+      "subject": "Outros"
+    },
+    {
+      "num": 79,
+      "enunciado": "A IBM (International Business Machines Corporation) é uma das maiores e mais antigas empresas de tecnologia do mundo. O primeiro computador pessoal (PC) da marca foi o IBM PC 5150, lançado em 12 de agosto de 1981.",
+      "enunciadoNorm": "a ibm (international business machines corporation) e uma das maiores e mais antigas empresas de tecnologia do mundo. o primeiro computador pessoal (pc) da marca foi o ibm pc 5150, lancado em 12 de agosto de 1981.",
+      "category": "Other",
+      "subject": "IPD / História"
+    }
+  ],
+  "reservedIaIot": [
+    {
+      "num": 1,
+      "category": "IA+IoT",
+      "subject": "IA e IoT",
+      "enunciado": "Recursos de IA e IoT podem ser utilizados em ambientes hospitalares, industriais, domésticos, entre outros"
+    },
+    {
+      "num": 7,
+      "category": "IoT",
+      "subject": "IoT",
+      "enunciado": "Arduino é uma placa muito utilizada em projetos de IoT"
+    },
+    {
+      "num": 9,
+      "category": "IA+IoT",
+      "subject": "IA e IoT",
+      "enunciado": "IA e IoT significam, respectivamente: Inteligência Artificial e Internet das Coisas"
+    },
+    {
+      "num": 14,
+      "category": "IA",
+      "subject": "Inteligência Artificial",
+      "enunciado": "Um chatbot é um software programado para simular conversas humanas, seja por texto ou voz. Ele permite que usuários interajam com sistemas digitais para obter informações, tirar dúvidas ou resolver problemas de forma automatizada. Todos os chatbots utilizam IA."
+    },
+    {
+      "num": 14,
+      "category": "IA",
+      "subject": "Inteligência Artificial",
+      "enunciado": "Um chatbot é um software programado para simular conversas humanas, seja por texto ou voz. Ele permite que usuários interajam com sistemas digitais para obter informações, tirar dúvidas ou resolver problemas de forma automatizada. Todos os chatbots utilizam IA."
+    },
+    {
+      "num": 15,
+      "category": "IA",
+      "subject": "Inteligência Artificial",
+      "enunciado": "O deep learning (ou aprendizado profundo) é uma subcategoria do aprendizado de máquina ( machine learning ) baseada em redes neurais artificiais com múltiplas camadas. Ele permite que computadores processem dados, reconheçam padrões complexos e tomem decisões de forma autônoma, aprendendo com grandes volumes de informações."
+    },
+    {
+      "num": 16,
+      "category": "IoT",
+      "subject": "IoT",
+      "enunciado": "A NVIDIA Jetson Nano é muito utilizada no desenvolvimento de projetos IoT quando há a exigência de Inteligência Artificial (IA) e Visão Computacional , como câmeras inteligentes e robótica."
+    },
+    {
+      "num": 51,
+      "category": "IoT",
+      "subject": "IoT",
+      "enunciado": "Qual dos seguintes exemplos representa um dispositivo de IoT?"
+    },
+    {
+      "num": 53,
+      "category": "IoT",
+      "subject": "IoT",
+      "enunciado": "Em uma arquitetura básica de IoT, os sensores têm como função principal:"
+    },
+    {
+      "num": 54,
+      "category": "IoT",
+      "subject": "IoT",
+      "enunciado": "Em um sistema IoT, os atuadores são componentes que:"
+    },
+    {
+      "num": 55,
+      "category": "IoT",
+      "subject": "IoT",
+      "enunciado": "Qual situação representa corretamente o funcionamento de um sistema IoT?"
+    },
+    {
+      "num": 56,
+      "category": "IoT",
+      "subject": "IoT",
+      "enunciado": "O protocolo MQTT é bastante utilizado em IoT porque:"
+    },
+    {
+      "num": 59,
+      "category": "IoT",
+      "subject": "IoT",
+      "enunciado": "Em IoT, a interoperabilidade significa:"
+    },
+    {
+      "num": 60,
+      "category": "IoT",
+      "subject": "IoT",
+      "enunciado": "O firmware de um dispositivo IoT é:"
+    },
+    {
+      "num": 61,
+      "category": "IoT",
+      "subject": "IoT",
+      "enunciado": "A segurança de dispositivos IoT é uma preocupação porque:"
+    },
+    {
+      "num": 62,
+      "category": "IoT",
+      "subject": "IoT",
+      "enunciado": "Um dispositivo IoT que mede a temperatura de uma sala e envia os dados para um servidor está realizando principalmente:"
+    },
+    {
+      "num": 63,
+      "category": "IoT",
+      "subject": "IoT",
+      "enunciado": "Em uma arquitetura IoT, o chamado Edge Computing tem como característica:"
+    },
+    {
+      "num": 64,
+      "category": "IoT",
+      "subject": "IoT",
+      "enunciado": "Em uma residência inteligente, um sensor de presença pode ser utilizado para:"
+    },
+    {
+      "num": 65,
+      "category": "IoT",
+      "subject": "IoT",
+      "enunciado": "Qual tecnologia é frequentemente utilizada para conectar dispositivos IoT de curto alcance?"
+    },
+    {
+      "num": 66,
+      "category": "IoT",
+      "subject": "IoT",
+      "enunciado": "Uma característica importante do Bluetooth Low Energy (BLE) é:"
+    },
+    {
+      "num": 67,
+      "category": "IoT",
+      "subject": "IoT",
+      "enunciado": "A tecnologia LoRaWAN é especialmente adequada para:"
+    },
+    {
+      "num": 68,
+      "category": "IoT",
+      "subject": "IoT",
+      "enunciado": "Qual alternativa apresenta corretamente a relação entre sensor e atuador?"
+    },
+    {
+      "num": 69,
+      "category": "IoT",
+      "subject": "IoT",
+      "enunciado": "Uma geladeira inteligente que identifica a quantidade de alimentos e envia notificações ao usuário é um exemplo de:"
+    },
+    {
+      "num": 70,
+      "category": "IoT",
+      "subject": "IoT",
+      "enunciado": "Em uma arquitetura IoT, a principal vantagem do Edge Computing em relação ao processamento exclusivamente em nuvem é:"
+    },
+    {
+      "num": 71,
+      "category": "IA",
+      "subject": "Inteligência Artificial",
+      "enunciado": "O que caracteriza principalmente um sistema de Inteligência Artificial?"
+    },
+    {
+      "num": 72,
+      "category": "IA",
+      "subject": "Inteligência Artificial",
+      "enunciado": "No aprendizado supervisionado, o algoritmo geralmente é treinado com:"
+    },
+    {
+      "num": 74,
+      "category": "IA",
+      "subject": "Inteligência Artificial",
+      "enunciado": "O que é uma rede neural artificial?"
+    },
+    {
+      "num": 75,
+      "category": "IA",
+      "subject": "Inteligência Artificial",
+      "enunciado": "O processamento de linguagem natural (PLN) está relacionado à capacidade de computadores:"
+    },
+    {
+      "num": 76,
+      "category": "IA",
+      "subject": "Inteligência Artificial",
+      "enunciado": "Qual das alternativas é um exemplo de aplicação de PLN?"
+    },
+    {
+      "num": 77,
+      "category": "IA",
+      "subject": "Inteligência Artificial",
+      "enunciado": "O reconhecimento facial é uma aplicação de IA relacionada principalmente à:"
+    },
+    {
+      "num": 78,
+      "category": "IA",
+      "subject": "Inteligência Artificial",
+      "enunciado": "A visão computacional é um ramo da Inteligência Artificial que permite às máquinas \"enxergar\" e interpretar imagens ou vídeos. Ela utiliza algoritmos para extrair informações visuais, reconhecer padrões e tomar decisões"
+    },
+    {
+      "num": 80,
+      "category": "IA",
+      "subject": "Inteligência Artificial",
+      "enunciado": "O aprendizado de máquina é conhecido em inglês como:"
+    }
+  ]
+}

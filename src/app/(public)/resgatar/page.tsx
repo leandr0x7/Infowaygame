@@ -18,7 +18,8 @@ function ResgatarInner() {
     "idle"
   );
   const [mensagem, setMensagem] = useState("");
-  const [pontos, setPontos] = useState(0);
+  const [valor, setValor] = useState(0);
+  const [tipo, setTipo] = useState<string>("bonus_pontos");
 
   useEffect(() => {
     if (!codigo) return;
@@ -44,7 +45,8 @@ function ResgatarInner() {
       try {
         const res = await resgatarCodigoPainel(supabase, codigo);
         if (cancelled) return;
-        setPontos(res.pontos);
+        setValor(res.pontos);
+        setTipo(res.tipo ?? "bonus_pontos");
         setMensagem(res.mensagem);
         setStatus("ok");
         try {
@@ -65,6 +67,8 @@ function ResgatarInner() {
     };
   }, [codigo, router]);
 
+  const isMoedas = tipo === "bonus_moedas";
+
   if (!codigo) {
     return (
       <Card className="mx-auto mt-16 max-w-md space-y-3 text-center">
@@ -82,9 +86,14 @@ function ResgatarInner() {
         <>
           <h1 className="text-xl font-bold text-[#58cc02]">Código resgatado!</h1>
           <p className="text-sm">{mensagem}</p>
-          <p className="text-2xl font-black text-accent">+{pontos} PA</p>
-          <Button fullWidth onClick={() => router.push("/pratica")}>
-            Ver Arena
+          <p className="text-2xl font-black text-accent">
+            +{valor} {isMoedas ? "moedas" : "PA"}
+          </p>
+          <Button
+            fullWidth
+            onClick={() => router.push(isMoedas ? "/perfil" : "/pratica")}
+          >
+            {isMoedas ? "Ver perfil" : "Ver Arena"}
           </Button>
         </>
       ) : (

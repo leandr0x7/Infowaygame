@@ -7,9 +7,13 @@ import { Input } from "@/components/ui/Input";
 import { Card } from "@/components/ui/Card";
 import { questaoSchema } from "@/lib/validators/auth";
 import type { QuestaoTipo } from "@/types/database";
-import type { AtividadeCheckinResumo, AlunoCheckins } from "@/lib/data/turma-checkins";
+import type {
+  AtividadeCheckinResumo,
+  AlunoCheckins,
+} from "@/lib/data/turma-checkins";
 import { profilePublicName } from "@/lib/profile/display-name";
 import { ChevronDown, ChevronRight, Check, Minus } from "lucide-react";
+import Link from "next/link";
 
 interface QuestionFormProps {
   quizzes: { id: string; label: string }[];
@@ -22,6 +26,7 @@ const TIPOS_PROFESSOR: { value: QuestaoTipo; label: string }[] = [
   { value: "verdadeiro_falso", label: "Verdadeiro ou Falso" },
   { value: "complete_lacuna", label: "Completar lacuna (_____)" },
   { value: "ordenacao_blocos", label: "Ordenação de blocos" },
+  { value: "resposta_digitada", label: "Digitar resposta (sem chips)" },
 ];
 
 export function QuestionForm({
@@ -59,6 +64,9 @@ export function QuestionForm({
         { texto: "", correta: true },
         { texto: "", correta: true },
       ]);
+    } else if (tipo === "resposta_digitada") {
+      setDificuldade("basico");
+      setAlternativas([{ texto: "", correta: true }]);
     } else if (alternativas.length < 2) {
       setAlternativas([
         { texto: "", correta: true },
@@ -91,6 +99,14 @@ export function QuestionForm({
     if (tipo === "complete_lacuna" && !enunciado.includes("_____")) {
       setMessage('Inclua "_____" no enunciado para a lacuna.');
       return;
+    }
+
+    if (tipo === "resposta_digitada") {
+      const gabaritos = alternativas.filter((a) => a.texto.trim() && a.correta);
+      if (gabaritos.length < 1) {
+        setMessage("Informe ao menos um gabarito correto (não aparece na tela).");
+        return;
+      }
     }
 
     const parsed = questaoSchema.safeParse({
@@ -272,6 +288,42 @@ export function QuestionForm({
               + Bloco
             </Button>
           </div>
+        ) : tipo === "resposta_digitada" ? (
+          <div className="space-y-2">
+            <p className="text-xs text-muted">
+              Gabarito(s) aceitos — o aluno só digita; nada disso aparece na tela.
+              Use só em dificuldade básica.
+            </p>
+            {alternativas.map((alt, i) => (
+              <Input
+                key={i}
+                value={alt.texto}
+                onChange={(e) =>
+                  setAlternativas((prev) =>
+                    prev.map((a, j) =>
+                      j === i
+                        ? { texto: e.target.value, correta: true }
+                        : a
+                    )
+                  )
+                }
+                placeholder={i === 0 ? "Gabarito principal" : "Sinônimo aceito"}
+              />
+            ))}
+            <Button
+              type="button"
+              variant="secondary"
+              className="text-xs"
+              onClick={() =>
+                setAlternativas((prev) => [
+                  ...prev,
+                  { texto: "", correta: true },
+                ])
+              }
+            >
+              + Sinônimo
+            </Button>
+          </div>
         ) : (
           <>
             {tipo === "complete_lacuna" && (
@@ -323,22 +375,36 @@ export function QuestionForm({
 }
 
 interface TurmaManagerProps {
-  turmas: { id: string; nome: string; ano_letivo: string }[];
+  turmas: {
+    id: string;
+    nome: string;
+    ano_letivo: string;
+    professor_id?: string | null;
+  }[];
   codes: { id: string; turma_id: string; code: string; uses_count: number; max_uses: number }[];
   alunosPorTurma: Record<string, { id: string; display_name: string; username: string }[]>;
   atividades?: AtividadeCheckinResumo[];
   checkinsPorAluno?: Record<string, AlunoCheckins>;
+  /** @deprecated use canCreateTurma / canDeleteTurma */
   isSuperAdmin?: boolean;
+  canCreateTurma?: boolean;
+  canDeleteTurma?: boolean;
+  currentUserId?: string | null;
+  /** Prefixo de rota para link "Detalhado" por aluno (ex.: /painel/detalhado). */
+  detalhadoBasePath?: string | null;
 }
 
 function AlunoCheckinsBar({
   aluno,
   atividades,
   checkins,
+  detalhadoHref,
 }: {
   aluno: { id: string; username: string };
   atividades: AtividadeCheckinResumo[];
   checkins?: AlunoCheckins;
+  /** Link opcional para progresso detalhado (módulo → atividade → questões). */
+  detalhadoHref?: string;
 }) {
   const entregues = checkins?.entregues ?? 0;
   const total = checkins?.total ?? atividades.length;
@@ -348,8 +414,19 @@ function AlunoCheckinsBar({
     <li className="border border-surface-border/60 rounded-lg p-2 space-y-2">
       <div className="flex justify-between gap-2 items-center">
         <span className="text-sm font-semibold">{profilePublicName(aluno)}</span>
-        <span className="text-xs text-muted tabular-nums">
-          {entregues}/{total} atividades
+        <span className="flex items-center gap-2 shrink-0">
+          <span className="text-xs text-muted tabular-nums">
+            {entregues}/{total} atividades
+          </span>
+          {detalhadoHref ? (
+            <Link
+              href={detalhadoHref}
+              className="text-[10px] text-accent hover:underline"
+              onClick={(e) => e.stopPropagation()}
+            >
+              Detalhado
+            </Link>
+          ) : null}
         </span>
       </div>
       <div className="h-1.5 rounded-full bg-surface-border overflow-hidden">
@@ -390,7 +467,13 @@ export function TurmaManager({
   atividades = [],
   checkinsPorAluno = {},
   isSuperAdmin = false,
+  canCreateTurma,
+  canDeleteTurma,
+  currentUserId = null,
+  detalhadoBasePath = null,
 }: TurmaManagerProps) {
+  const allowCreate = canCreateTurma ?? isSuperAdmin ?? true;
+  const allowDelete = canDeleteTurma ?? isSuperAdmin ?? false;
   const [nome, setNome] = useState("");
   const [message, setMessage] = useState("");
   const [deletingId, setDeletingId] = useState<string | null>(null);
@@ -438,21 +521,29 @@ export function TurmaManager({
     window.location.reload();
   }
 
+  function turmaCanBeDeleted(turma: { professor_id?: string | null }) {
+    if (!allowDelete) return false;
+    if (!currentUserId) return allowDelete;
+    return !turma.professor_id || turma.professor_id === currentUserId;
+  }
+
   return (
     <div className="space-y-6">
-      <Card>
-        <h2 className="text-lg font-bold mb-4">Nova Turma</h2>
-        <form onSubmit={createTurma} className="flex gap-2">
-          <Input
-            value={nome}
-            onChange={(e) => setNome(e.target.value)}
-            placeholder="Nome da turma"
-            required
-          />
-          <Button type="submit">Criar</Button>
-        </form>
-        {message && <p className="text-sm text-green-400 mt-2">{message}</p>}
-      </Card>
+      {allowCreate && (
+        <Card>
+          <h2 className="text-lg font-bold mb-4">Nova Turma</h2>
+          <form onSubmit={createTurma} className="flex gap-2">
+            <Input
+              value={nome}
+              onChange={(e) => setNome(e.target.value)}
+              placeholder="Nome da turma"
+              required
+            />
+            <Button type="submit">Criar</Button>
+          </form>
+          {message && <p className="text-sm text-green-400 mt-2">{message}</p>}
+        </Card>
+      )}
       <Card>
         <h2 className="text-lg font-bold mb-4">Turmas e Códigos</h2>
         <div className="space-y-2">
@@ -485,14 +576,16 @@ export function TurmaManager({
 
                 {expanded && (
                   <div className="px-3 pb-3 border-t border-surface-border pt-3 space-y-3">
-                    <button
-                      type="button"
-                      onClick={() => deleteTurma(t.id, t.nome)}
-                      disabled={deletingId === t.id}
-                      className="text-xs text-red-400 hover:text-red-300 disabled:opacity-50"
-                    >
-                      {deletingId === t.id ? "Excluindo..." : "Excluir turma"}
-                    </button>
+                    {turmaCanBeDeleted(t) && (
+                      <button
+                        type="button"
+                        onClick={() => deleteTurma(t.id, t.nome)}
+                        disabled={deletingId === t.id}
+                        className="text-xs text-red-400 hover:text-red-300 disabled:opacity-50"
+                      >
+                        {deletingId === t.id ? "Excluindo..." : "Excluir turma"}
+                      </button>
+                    )}
                     {turmaCodes.map((c) => (
                       <p key={c.id} className="text-sm">
                         Código: <span className="text-accent font-mono">{c.code}</span>{" "}
@@ -513,6 +606,11 @@ export function TurmaManager({
                               aluno={a}
                               atividades={atividades}
                               checkins={checkinsPorAluno[a.id]}
+                              detalhadoHref={
+                                detalhadoBasePath
+                                  ? `${detalhadoBasePath}/${a.id}`
+                                  : undefined
+                              }
                             />
                           ))}
                         </ul>

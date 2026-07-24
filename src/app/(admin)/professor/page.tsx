@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { Radio, BookOpen, Users, ClipboardList } from "@/lib/icons/game";
+import { Radio, Users, ClipboardList } from "@/lib/icons/game";
 import { Card } from "@/components/ui/Card";
-import { ProfessorRankingSection } from "@/components/professor/ProfessorRankingSection";
 import { ProfessorAtividadesView } from "@/components/professor/ProfessorAtividadesView";
 import { createClient, getSessionUser } from "@/lib/supabase/server";
 import { fetchEntregasProfessor } from "@/lib/data/professor-atividades";
@@ -26,7 +25,7 @@ export default async function ProfessorDashboardPage() {
       <div>
         <h2 className="text-2xl font-bold">Painel do Professor</h2>
         <p className="text-sm text-muted mt-1">
-          Acompanhe entregas dos alunos, gerencie turmas e questões.
+          Acompanhe entregas dos seus alunos e gerencie suas turmas.
         </p>
       </div>
 
@@ -50,30 +49,16 @@ export default async function ProfessorDashboardPage() {
         <ProfessorAtividadesView turmas={turmas} />
       </section>
 
-      <section className="grid gap-3 sm:grid-cols-2">
+      <section className="grid gap-3 sm:grid-cols-1 max-w-md">
         <Link href="/professor/turmas">
           <Card className="flex items-start gap-3 p-4 hover:border-accent/50 transition-colors h-full">
             <div className="h-10 w-10 rounded-xl bg-accent/10 flex items-center justify-center shrink-0">
               <Users size={20} className="text-accent" />
             </div>
             <div>
-              <p className="font-semibold">Turmas</p>
+              <p className="font-semibold">Minhas turmas</p>
               <p className="text-sm text-muted">
-                Visualizar turmas e alunos matriculados
-              </p>
-            </div>
-          </Card>
-        </Link>
-
-        <Link href="/professor/questoes">
-          <Card className="flex items-start gap-3 p-4 hover:border-accent/50 transition-colors h-full">
-            <div className="h-10 w-10 rounded-xl bg-accent/10 flex items-center justify-center shrink-0">
-              <BookOpen size={20} className="text-accent" />
-            </div>
-            <div>
-              <p className="font-semibold">Perguntas</p>
-              <p className="text-sm text-muted">
-                Criar e editar questões dos quizzes
+                Ver suas turmas, alunos matriculados e criar nova turma
               </p>
             </div>
           </Card>
@@ -109,15 +94,13 @@ export default async function ProfessorDashboardPage() {
                 </li>
                 <li className="flex items-center gap-2">
                   <Users size={14} />
-                  Ranking e estatísticas em tempo real
+                  Estatísticas em tempo real da turma
                 </li>
               </ul>
             </div>
           </div>
         </Card>
       </section>
-
-      <ProfessorRankingSection />
     </div>
   );
 }

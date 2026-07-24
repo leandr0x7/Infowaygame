@@ -1,0 +1,272 @@
+[
+  {
+    "n": 2,
+    "enunciado": "O britânico Alan Turing é considerado o pai da computação, qual o nome da máquina que ele construiu durante a segunda guerra mundial?",
+    "cat": "IPD",
+    "key": "o britanico alan turing e considerado o pai da computacao, qual o nome da maquina que ele construiu durante a segunda guerra mundial?"
+  },
+  {
+    "n": 3,
+    "enunciado": "A primeira versão do Excel estava presente no Macintosh, computador pessoal da Apple",
+    "cat": "EXCEL",
+    "key": "a primeira versao do excel estava presente no macintosh, computador pessoal da apple"
+  },
+  {
+    "n": 4,
+    "enunciado": "A britânica Ada Lovelace foi a primeira pessoa a programar na história",
+    "cat": "IPD",
+    "key": "a britanica ada lovelace foi a primeira pessoa a programar na historia"
+  },
+  {
+    "n": 5,
+    "enunciado": "Linguagens de programação de alto nível (como Python, Java ou C++) são conhecidas assim pois se aproximam muito da linguagem humana, enquanto linguagens de programação de baixo nível (Assembly) estão próximas da linguagem de máquina, ou seja, da linguagem binária do computador.",
+    "cat": "IPD",
+    "key": "linguagens de programacao de alto nivel (como python, java ou c++) sao conhecidas assim pois se aproximam muito da linguagem humana, enquanto linguagens de programacao de baixo nivel (assembly) estao proximas da linguagem de maquina, ou seja, da linguagem binaria do computador."
+  },
+  {
+    "n": 6,
+    "enunciado": "LibreWriter, LibreCalc e LibreImpress são alternativas gratuitas aos tradicionais programas do Pacote Office (Word, Excel, PowerPoint)",
+    "cat": "WORD",
+    "key": "librewriter, librecalc e libreimpress sao alternativas gratuitas aos tradicionais programas do pacote office (word, excel, powerpoint)"
+  },
+  {
+    "n": 8,
+    "enunciado": "O Google possui programas que podem ser utilizados como alternativas aos programas de escritório da Microsoft, assinale a alternativa que contém os programas Google em questão.",
+    "cat": "WORKSPACE",
+    "key": "o google possui programas que podem ser utilizados como alternativas aos programas de escritorio da microsoft, assinale a alternativa que contem os programas google em questao."
+  },
+  {
+    "n": 10,
+    "enunciado": "Ao utilizar a ferramenta maiúsculas e minúsculas no Word é possível alterar textos que já foram inseridos no documento",
+    "cat": "WORD",
+    "key": "ao utilizar a ferramenta maiusculas e minusculas no word e possivel alterar textos que ja foram inseridos no documento"
+  },
+  {
+    "n": 11,
+    "enunciado": "Qual o nome da ferramenta responsável por limpar a formatação no Word e por qual figura ela é representada?",
+    "cat": "WORD",
+    "key": "qual o nome da ferramenta responsavel por limpar a formatacao no word e por qual figura ela e representada?"
+  },
+  {
+    "n": 12,
+    "enunciado": "Em qual guia é possível mudar a cor da página no Word?",
+    "cat": "WORD",
+    "key": "em qual guia e possivel mudar a cor da pagina no word?"
+  },
+  {
+    "n": 13,
+    "enunciado": "Qual das alternativas abaixo apresenta nomes de guias que fazem parte do Word?",
+    "cat": "WORD",
+    "key": "qual das alternativas abaixo apresenta nomes de guias que fazem parte do word?"
+  },
+  {
+    "n": 17,
+    "enunciado": "Para deixar um texto em negrito, utiliza-se o atalho:",
+    "cat": "WORD",
+    "key": "para deixar um texto em negrito, utiliza-se o atalho:"
+  },
+  {
+    "n": 18,
+    "enunciado": "Na maioria dos programas de edição de texto qual o atalho utilizado para deixar um texto em negrito?",
+    "cat": "WORD",
+    "key": "na maioria dos programas de edicao de texto qual o atalho utilizado para deixar um texto em negrito?"
+  },
+  {
+    "n": 19,
+    "enunciado": "A tecla Enter é utilizada principalmente para:",
+    "cat": "TECLADO",
+    "key": "a tecla enter e utilizada principalmente para:"
+  },
+  {
+    "n": 20,
+    "enunciado": "A tecla Delete (Del) geralmente exclui:",
+    "cat": "TECLADO",
+    "key": "a tecla delete (del) geralmente exclui:"
+  },
+  {
+    "n": 21,
+    "enunciado": "Uma tabela no Word é formada por:",
+    "cat": "WORD",
+    "key": "uma tabela no word e formada por:"
+  },
+  {
+    "n": 22,
+    "enunciado": "No Word, a opção Novo documento serve para:",
+    "cat": "WORD",
+    "key": "no word, a opcao novo documento serve para:"
+  },
+  {
+    "n": 23,
+    "enunciado": "O recurso Realce do Texto é utilizado para:",
+    "cat": "WORD",
+    "key": "o recurso realce do texto e utilizado para:"
+  },
+  {
+    "n": 24,
+    "enunciado": "A opção Quebra de Página serve para:",
+    "cat": "WORD",
+    "key": "a opcao quebra de pagina serve para:"
+  },
+  {
+    "n": 25,
+    "enunciado": "No Microsoft Word, a função Localizar e Substituir permite:",
+    "cat": "WORD",
+    "key": "no microsoft word, a funcao localizar e substituir permite:"
+  },
+  {
+    "n": 26,
+    "enunciado": "Sobre a função Controlar Alterações, é correto afirmar que:",
+    "cat": "WORD",
+    "key": "sobre a funcao controlar alteracoes, e correto afirmar que:"
+  },
+  {
+    "n": 27,
+    "enunciado": "No Word, a Área de Transferência permite:",
+    "cat": "WORD",
+    "key": "no word, a area de transferencia permite:"
+  },
+  {
+    "n": 28,
+    "enunciado": "A opção Em frente ao texto, aplicada a uma imagem, permite que:",
+    "cat": "WORD",
+    "key": "a opcao em frente ao texto, aplicada a uma imagem, permite que:"
+  },
+  {
+    "n": 29,
+    "enunciado": "Ao proteger um documento com senha, o usuário pode:",
+    "cat": "WORD",
+    "key": "ao proteger um documento com senha, o usuario pode:"
+  },
+  {
+    "n": 30,
+    "enunciado": "No Microsoft Word, a opção “Diferente na primeira página”, aplicada ao cabeçalho e rodapé, permite:",
+    "cat": "WORD",
+    "key": "no microsoft word, a opcao “diferente na primeira pagina”, aplicada ao cabecalho e rodape, permite:"
+  },
+  {
+    "n": 31,
+    "enunciado": "Para que um sumário automático seja atualizado corretamente após alterações no documento, é necessário:",
+    "cat": "WORD",
+    "key": "para que um sumario automatico seja atualizado corretamente apos alteracoes no documento, e necessario:"
+  },
+  {
+    "n": 33,
+    "enunciado": "O recurso “Inspecionar Documento” pode ajudar a:",
+    "cat": "WORD",
+    "key": "o recurso “inspecionar documento” pode ajudar a:"
+  },
+  {
+    "n": 34,
+    "enunciado": "As propriedades do documento podem conter informações como:",
+    "cat": "WORD",
+    "key": "as propriedades do documento podem conter informacoes como:"
+  },
+  {
+    "n": 35,
+    "enunciado": "A opção “Ignorar Tudo” durante a verificação ortográfica geralmente indica que:",
+    "cat": "WORD",
+    "key": "a opcao “ignorar tudo” durante a verificacao ortografica geralmente indica que:"
+  },
+  {
+    "n": 37,
+    "enunciado": "O recurso Referências Cruzadas permite:",
+    "cat": "WORD",
+    "key": "o recurso referencias cruzadas permite:"
+  },
+  {
+    "n": 38,
+    "enunciado": "No Microsoft Word, o recurso Painel de Navegação permite:",
+    "cat": "WORD",
+    "key": "no microsoft word, o recurso painel de navegacao permite:"
+  },
+  {
+    "n": 39,
+    "enunciado": "Com as marcas de formatação ativadas, o símbolo ¶ representa:",
+    "cat": "WORD",
+    "key": "com as marcas de formatacao ativadas, o simbolo ¶ representa:"
+  },
+  {
+    "n": 40,
+    "enunciado": "O uso da tecla Tab no início de um parágrafo pode:",
+    "cat": "WORD",
+    "key": "o uso da tecla tab no inicio de um paragrafo pode:"
+  },
+  {
+    "n": 41,
+    "enunciado": "A opção Kerning no Word está relacionada:",
+    "cat": "WORD",
+    "key": "a opcao kerning no word esta relacionada:"
+  },
+  {
+    "n": 42,
+    "enunciado": "Em um documento com várias seções, a opção “Vincular ao Anterior” em um cabeçalho significa que:",
+    "cat": "WORD",
+    "key": "em um documento com varias secoes, a opcao “vincular ao anterior” em um cabecalho significa que:"
+  },
+  {
+    "n": 43,
+    "enunciado": "No recurso Controlar Alterações, a opção de aceitar uma alteração:",
+    "cat": "WORD",
+    "key": "no recurso controlar alteracoes, a opcao de aceitar uma alteracao:"
+  },
+  {
+    "n": 44,
+    "enunciado": "A função Comparar Documentos permite:",
+    "cat": "WORD",
+    "key": "a funcao comparar documentos permite:"
+  },
+  {
+    "n": 45,
+    "enunciado": "O Microsoft Word é muito utilizado em praticamente qualquer ambiente que precise criar, editar e organizar documentos de texto. Os principais lugares são: escritório, órgãos públicos, empresas, escolas, universidades e hospitais.",
+    "cat": "WORD",
+    "key": "o microsoft word e muito utilizado em praticamente qualquer ambiente que precise criar, editar e organizar documentos de texto. os principais lugares sao: escritorio, orgaos publicos, empresas, escolas, universidades e hospitais."
+  },
+  {
+    "n": 46,
+    "enunciado": "O Word é o software mais popular de edição de texto para Computadores Pessoais.",
+    "cat": "WORD",
+    "key": "o word e o software mais popular de edicao de texto para computadores pessoais."
+  },
+  {
+    "n": 47,
+    "enunciado": "A extensão padrão dos documentos atuais do Word é:",
+    "cat": "WORD",
+    "key": "a extensao padrao dos documentos atuais do word e:"
+  },
+  {
+    "n": 48,
+    "enunciado": "O recurso de verificação ortográfica ajuda a:",
+    "cat": "WORD",
+    "key": "o recurso de verificacao ortografica ajuda a:"
+  },
+  {
+    "n": 49,
+    "enunciado": "No Word, a opção “Modo de Exibição Protegido” pode ser utilizada para:",
+    "cat": "WORD",
+    "key": "no word, a opcao “modo de exibicao protegido” pode ser utilizada para:"
+  },
+  {
+    "n": 50,
+    "enunciado": "No Word, o comando “Atualizar Campo” pode ser utilizado para:",
+    "cat": "WORD",
+    "key": "no word, o comando “atualizar campo” pode ser utilizado para:"
+  },
+  {
+    "n": 57,
+    "enunciado": "O princípio da integridade busca garantir que:",
+    "cat": "SEGURANCA",
+    "key": "o principio da integridade busca garantir que:"
+  },
+  {
+    "n": 58,
+    "enunciado": "O princípio da disponibilidade significa que:",
+    "cat": "SEGURANCA",
+    "key": "o principio da disponibilidade significa que:"
+  },
+  {
+    "n": 79,
+    "enunciado": "A IBM (International Business Machines Corporation) é uma das maiores e mais antigas empresas de tecnologia do mundo. O primeiro computador pessoal (PC) da marca foi o IBM PC 5150, lançado em 12 de agosto de 1981.",
+    "cat": "IPD",
+    "key": "a ibm (international business machines corporation) e uma das maiores e mais antigas empresas de tecnologia do mundo. o primeiro computador pessoal (pc) da marca foi o ibm pc 5150, lancado em 12 de agosto de 1981."
+  }
+]

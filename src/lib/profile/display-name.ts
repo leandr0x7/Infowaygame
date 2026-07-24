@@ -11,12 +11,12 @@ export function profileDisplayName(profile: {
   return profile.username?.trim() || "Aluno";
 }
 
-/** Nome público em ranking, arena, amigos e jogos — só @username. */
+/** Nome público em ranking, arena, amigos e jogos — username sem @. */
 export function profilePublicName(profile: {
   username?: string | null;
   display_name?: string | null;
 }): string {
-  const user = profile.username?.trim();
-  if (user) return `@${user}`;
-  return profile.display_name?.trim() || "Aluno";
+  const user = profile.username?.trim().replace(/^@+/, "");
+  if (user) return user;
+  return profile.display_name?.trim().replace(/^@+/, "") || "Aluno";
 }

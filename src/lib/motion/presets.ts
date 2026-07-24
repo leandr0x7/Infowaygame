@@ -83,8 +83,14 @@ export const squashStretch = {
 
 export const chestWiggle: Variants = {
   wiggle: {
-    rotate: [-4, 4, -4, 4, -2, 2, 0],
-    transition: { duration: 0.6, repeat: Infinity, repeatDelay: 0.8 },
+    rotate: [-3, 3, -4, 4, -2, 2, 0],
+    y: [0, -3, 0, -2, 0],
+    transition: {
+      duration: 1.1,
+      repeat: Infinity,
+      repeatDelay: 1.1,
+      ease: "easeInOut",
+    },
   },
 };
 

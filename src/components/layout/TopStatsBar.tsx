@@ -14,6 +14,7 @@ import { PatenteTrigger } from "@/components/gamification/PatenteTrigger";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { ProfessorPanelLink } from "@/components/layout/ProfessorPanelLink";
+import { MoedaInfoBadge } from "@/components/gamification/MoedaInfoBadge";
 
 interface TopStatsBarProps {
   xp: number;
@@ -49,18 +50,17 @@ export function TopStatsBar({
           <AnimatedCounter value={xp} format={formatXp} className="text-sm font-bold" pulseOnChange />
         </motion.div>
 
-        <div
-          className="flex shrink-0 items-center gap-1 rounded-full border border-yellow-400/35 bg-yellow-400/10 px-2.5 py-1.5"
-          title="Moedas"
-          aria-label={`${moedas} moedas`}
+        <MoedaInfoBadge
+          className="shrink-0 rounded-full border border-yellow-400/35 bg-yellow-400/10 px-2.5 py-1.5"
+          labelSide="bottom"
         >
-          <Coins size={14} className="text-yellow-300" />
+          <Coins size={18} className="shrink-0" />
           <AnimatedCounter
             value={moedas}
             className="text-sm font-bold text-yellow-300 tabular-nums"
             pulseOnChange
           />
-        </div>
+        </MoedaInfoBadge>
 
         <div
           className="flex shrink-0 items-center gap-1.5 rounded-full bg-surface-elevated border border-surface-border px-2.5 py-1.5"

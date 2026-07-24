@@ -3,6 +3,8 @@ import type { Badge } from "@/types/database";
 import type { BadgeDisplay } from "@/components/profile/ProfileSections";
 
 export type BadgesProfilePayload = {
+  /** Catálogo completo com flag `desbloqueado` por badge. */
+  all: BadgeDisplay[];
   unlocked: BadgeDisplay[];
   unlockedCount: number;
   totalCount: number;
@@ -10,24 +12,26 @@ export type BadgesProfilePayload = {
 };
 
 /**
- * Carrega apenas conquistas desbloqueadas + contagem total do catálogo.
+ * Carrega catálogo completo de conquistas + estado de desbloqueio do perfil.
  */
 export async function fetchBadgesForProfile(
   supabase: SupabaseClient,
   profileId: string
 ): Promise<BadgesProfilePayload> {
-  const [{ count: totalCount }, { data: unlockedRows }] = await Promise.all([
-    supabase.from("badges").select("*", { count: "exact", head: true }),
-    supabase
-      .from("badges_usuario")
-      .select(
-        "badge_id, desbloqueado_em, moedas_coletadas, badges(id, slug, nome, icone, criterio, recompensa_moedas, created_at)"
-      )
-      .eq("profile_id", profileId)
-      .order("desbloqueado_em", { ascending: false }),
-  ]);
+  const [{ count: totalCount }, { data: catalogRows }, { data: unlockedRows }] =
+    await Promise.all([
+      supabase.from("badges").select("*", { count: "exact", head: true }),
+      supabase.from("badges").select("*").order("created_at", { ascending: true }),
+      supabase
+        .from("badges_usuario")
+        .select(
+          "badge_id, desbloqueado_em, moedas_coletadas, badges(id, slug, nome, icone, criterio, recompensa_moedas, created_at)"
+        )
+        .eq("profile_id", profileId)
+        .order("desbloqueado_em", { ascending: false }),
+    ]);
 
-  const unlocked: BadgeDisplay[] = [];
+  const unlockedById = new Map<string, BadgeDisplay>();
   let pendentesColetar = 0;
   for (const row of (unlockedRows as
     | {
@@ -41,7 +45,7 @@ export async function fetchBadgesForProfile(
     if (!badge) continue;
     const coletada = Boolean(row.moedas_coletadas);
     if (!coletada) pendentesColetar += 1;
-    unlocked.push({
+    unlockedById.set(badge.id, {
       ...badge,
       desbloqueado: true,
       desbloqueado_em: row.desbloqueado_em,
@@ -50,10 +54,26 @@ export async function fetchBadgesForProfile(
     });
   }
 
+  const catalog = (catalogRows as Badge[] | null) ?? [];
+  const all: BadgeDisplay[] = catalog.map((badge) => {
+    const unlocked = unlockedById.get(badge.id);
+    if (unlocked) return unlocked;
+    return {
+      ...badge,
+      desbloqueado: false,
+      desbloqueado_em: null,
+      moedas_coletadas: false,
+      recompensa_moedas: badge.recompensa_moedas ?? 10,
+    };
+  });
+
+  const unlocked = all.filter((b) => b.desbloqueado);
+
   return {
+    all,
     unlocked,
     unlockedCount: unlocked.length,
-    totalCount: totalCount ?? 0,
+    totalCount: totalCount ?? catalog.length,
     pendentesColetar,
   };
 }

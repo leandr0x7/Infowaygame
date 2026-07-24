@@ -202,6 +202,7 @@ export async function fetchLearnPathData(
           .from("licoes")
           .select("*, quizzes(id)")
           .in("modulo_id", moduloIds)
+          .eq("ativo", true)
           .order("ordem")
       : { data: [], error: null };
 

@@ -36,6 +36,7 @@ const questaoTipoEnum = z.enum([
   "verdadeiro_falso",
   "complete_lacuna",
   "ordenacao_blocos",
+  "resposta_digitada",
   "pratica_windows",
 ]);
 

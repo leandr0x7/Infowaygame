@@ -10,6 +10,10 @@ import { AVATAR_FACE_CLASS, isRemoteAvatarUrl } from "@/lib/avatars";
 import { profilePublicName } from "@/lib/profile/display-name";
 import { PatenteIcon } from "@/components/gamification/PatenteIcon";
 import { PatenteTrigger } from "@/components/gamification/PatenteTrigger";
+import {
+  isTeacherAccount,
+  TeacherVerifiedBadge,
+} from "@/components/profile/TeacherVerifiedBadge";
 import type { ArenaLeaderboardEntry } from "@/hooks/useArenaLeaderboard";
 
 interface ArenaRankRowProps {
@@ -81,13 +85,16 @@ function ArenaRankRow({ entry, isCurrentUser, isMeuAluno, podium }: ArenaRankRow
       </span>
       <EntryAvatar entry={entry} />
       <div className="flex-1 min-w-0">
-        <p className="font-semibold truncate">
-          {profilePublicName(entry)}
+        <p className="flex items-center gap-1 font-semibold min-w-0">
+          <span className="truncate">{profilePublicName(entry)}</span>
+          {isTeacherAccount(entry.role) ? (
+            <TeacherVerifiedBadge size={16} />
+          ) : null}
           {isCurrentUser && (
-            <span className="text-xs text-accent ml-1">(você)</span>
+            <span className="text-xs text-accent shrink-0">(você)</span>
           )}
           {isMeuAluno && !isCurrentUser && (
-            <span className="text-xs text-yellow-400 ml-1">Seu aluno</span>
+            <span className="text-xs text-yellow-400 shrink-0">Seu aluno</span>
           )}
         </p>
         <PatenteTrigger

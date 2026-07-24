@@ -6,6 +6,7 @@ export type QuestaoTipo =
   | "verdadeiro_falso"
   | "complete_lacuna"
   | "ordenacao_blocos"
+  | "resposta_digitada"
   | "pratica_windows";
 export type Dificuldade = "basico" | "intermediario" | "avancado";
 export type TipoNotificacao =
@@ -14,6 +15,7 @@ export type TipoNotificacao =
   | "ultrapassagem"
   | "subiu_ranking"
   | "conquista"
+  | "conquista_moedas"
   | "generica"
   | "pedido_amizade"
   | "desafio_duelo";
@@ -134,6 +136,8 @@ export interface Licao {
   tipo: LicaoTipo;
   ordem: number;
   ilustracao?: string | null;
+  /** false = suspensa (ex.: Prática Simulador até o simulador ficar pronto) */
+  ativo?: boolean;
 }
 
 export interface Quiz {
@@ -322,6 +326,8 @@ export interface QuizResult {
   acertos: number;
   total: number;
   nota: number;
+  /** Duração da tentativa (ms), calculada no cliente ou via iniciado_em/finalizado_em. */
+  tempo_ms?: number;
   already_finished?: boolean;
   ofensiva_contou?: boolean;
   dias_consecutivos?: number;

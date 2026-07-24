@@ -171,7 +171,7 @@ export default function PerfilPublicoPage() {
           profile_id: typed.id,
         }))
       );
-      setBadges(badgesList.unlocked);
+      setBadges(badgesList.all);
       setBadgesTotal(badgesList.totalCount);
       setTurma(turmaRow);
       setPontosArena(pa);

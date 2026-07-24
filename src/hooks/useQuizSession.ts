@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { clearLearnCache } from "@/lib/data/learn-cache";
@@ -37,8 +37,28 @@ export function useQuizSession(
     resume?.tentativaId ?? null
   );
   const [loading, setLoading] = useState(false);
+  const startedAtRef = useRef<number>(Date.now());
   const router = useRouter();
   const supabase = createClient();
+
+  useEffect(() => {
+    const tid = resume?.tentativaId;
+    if (!tid) return;
+    let cancelled = false;
+    void (async () => {
+      const { data } = await supabase
+        .from("tentativas_quiz")
+        .select("iniciado_em")
+        .eq("id", tid)
+        .maybeSingle();
+      if (cancelled || !data?.iniciado_em) return;
+      const ts = new Date(data.iniciado_em).getTime();
+      if (!Number.isNaN(ts)) startedAtRef.current = ts;
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [resume?.tentativaId, supabase]);
 
   const questaoAtual = questoes[currentIndex];
   const isLast = currentIndex === questoes.length - 1;
@@ -164,7 +184,7 @@ export function useQuizSession(
           if (result.already_finished && result.total == null) {
             const { data: tentativa } = await supabase
               .from("tentativas_quiz")
-              .select("acertos, total, xp_ganho")
+              .select("acertos, total, xp_ganho, iniciado_em, finalizado_em")
               .eq("id", tid)
               .single();
             if (tentativa) {
@@ -174,8 +194,35 @@ export function useQuizSession(
                 total: tentativa.total ?? questoes.length,
                 xp_ganho: tentativa.xp_ganho ?? result.xp_ganho,
               };
+              if (tentativa.iniciado_em && tentativa.finalizado_em) {
+                const a = new Date(tentativa.iniciado_em).getTime();
+                const b = new Date(tentativa.finalizado_em).getTime();
+                if (!Number.isNaN(a) && !Number.isNaN(b) && b >= a) {
+                  result.tempo_ms = b - a;
+                }
+              }
             }
           }
+
+          if (result.tempo_ms == null) {
+            const { data: times } = await supabase
+              .from("tentativas_quiz")
+              .select("iniciado_em, finalizado_em")
+              .eq("id", tid)
+              .maybeSingle();
+            if (times?.iniciado_em && times?.finalizado_em) {
+              const a = new Date(times.iniciado_em).getTime();
+              const b = new Date(times.finalizado_em).getTime();
+              if (!Number.isNaN(a) && !Number.isNaN(b) && b >= a) {
+                result.tempo_ms = b - a;
+              }
+            }
+          }
+
+          if (result.tempo_ms == null) {
+            result.tempo_ms = Math.max(0, Date.now() - startedAtRef.current);
+          }
+
           setQuizResult(result);
           setFinished(true);
           window.dispatchEvent(new CustomEvent("profile-stats-changed"));

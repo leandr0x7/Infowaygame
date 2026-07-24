@@ -1,0 +1,563 @@
+{
+  "lessons": 29,
+  "clusters": 35,
+  "spacingOk": 35,
+  "spacingBad": 0,
+  "badOrds": 9,
+  "digitar": 12,
+  "titles": [
+    "Conhecendo o Word",
+    "Interface e visualização",
+    "Documentos e arquivos",
+    "Formatação de texto I",
+    "Formatação de texto II",
+    "Estilos e atalhos I",
+    "Estilos e atalhos II",
+    "Parágrafo e tipografia I",
+    "Parágrafo e tipografia II",
+    "Revisão rápida — módulo 1",
+    "Página e layout I",
+    "Página e layout II",
+    "Estrutura do documento I",
+    "Estrutura do documento II",
+    "Elementos visuais I",
+    "Elementos visuais II",
+    "Tabelas e dados",
+    "Modelos e padrões",
+    "Ferramentas de edição",
+    "Revisão rápida — módulo 2",
+    "Revisão e segurança I",
+    "Revisão e segurança II",
+    "Referências e navegação I",
+    "Referências e navegação II",
+    "Colaboração no documento",
+    "Verificação e proteção",
+    "Campos e atualização",
+    "Consolidação",
+    "Desafio Final: Word e ABNT"
+  ],
+  "slots": [
+    {
+      "title": "Conhecendo o Word",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000021",
+      "tipos": [
+        "multipla_escolha",
+        "multipla_escolha",
+        "multipla_escolha",
+        "multipla_escolha",
+        "multipla_escolha"
+      ],
+      "ids": [
+        "e8e8e8e8-0000-4000-8000-000000200061",
+        "e8e8e8e8-0000-4000-8000-000000200101",
+        "e8e8e8e8-0000-4000-8000-000000200111",
+        "e8e8e8e8-0000-4000-8000-000000200121",
+        "e8e8e8e8-0000-4000-8000-000000200131"
+      ]
+    },
+    {
+      "title": "Interface e visualização",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000022",
+      "tipos": [
+        "multipla_escolha",
+        "multipla_escolha",
+        "multipla_escolha",
+        "multipla_escolha",
+        "multipla_escolha"
+      ],
+      "ids": [
+        "e8e8e8e8-0000-4000-8000-000000200171",
+        "e8e8e8e8-0000-4000-8000-000000200181",
+        "e8e8e8e8-0000-4000-8000-000000200211",
+        "e8e8e8e8-0000-4000-8000-000000200221",
+        "e8e8e8e8-0000-4000-8000-000000200231"
+      ]
+    },
+    {
+      "title": "Documentos e arquivos",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000023",
+      "tipos": [
+        "multipla_escolha",
+        "multipla_escolha",
+        "multipla_escolha",
+        "multipla_escolha",
+        "multipla_escolha"
+      ],
+      "ids": [
+        "e8e8e8e8-0000-4000-8000-000000200241",
+        "e8e8e8e8-0000-4000-8000-000000200251",
+        "e8e8e8e8-0000-4000-8000-000000200261",
+        "e8e8e8e8-0000-4000-8000-000000200271",
+        "e8e8e8e8-0000-4000-8000-000000200281"
+      ]
+    },
+    {
+      "title": "Formatação de texto I",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000024",
+      "tipos": [
+        "complete_lacuna",
+        "complete_lacuna",
+        "complete_lacuna",
+        "complete_lacuna",
+        "complete_lacuna"
+      ],
+      "ids": [
+        "e8e8e8e8-0000-4000-8000-000000200062",
+        "e8e8e8e8-0000-4000-8000-000000200102",
+        "e8e8e8e8-0000-4000-8000-000000200112",
+        "e8e8e8e8-0000-4000-8000-000000200122",
+        "e8e8e8e8-0000-4000-8000-000000200132"
+      ]
+    },
+    {
+      "title": "Formatação de texto II",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000025",
+      "tipos": [
+        "complete_lacuna",
+        "complete_lacuna",
+        "complete_lacuna",
+        "complete_lacuna",
+        "complete_lacuna"
+      ],
+      "ids": [
+        "e8e8e8e8-0000-4000-8000-000000200172",
+        "e8e8e8e8-0000-4000-8000-000000200182",
+        "e8e8e8e8-0000-4000-8000-000000200212",
+        "e8e8e8e8-0000-4000-8000-000000200222",
+        "e8e8e8e8-0000-4000-8000-000000200232"
+      ]
+    },
+    {
+      "title": "Estilos e atalhos I",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000026",
+      "tipos": [
+        "complete_lacuna",
+        "complete_lacuna",
+        "complete_lacuna",
+        "complete_lacuna",
+        "complete_lacuna"
+      ],
+      "ids": [
+        "e8e8e8e8-0000-4000-8000-000000200242",
+        "e8e8e8e8-0000-4000-8000-000000200252",
+        "e8e8e8e8-0000-4000-8000-000000200262",
+        "e8e8e8e8-0000-4000-8000-000000200272",
+        "e8e8e8e8-0000-4000-8000-000000200282"
+      ]
+    },
+    {
+      "title": "Estilos e atalhos II",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000027",
+      "tipos": [
+        "ordenacao_blocos",
+        "ordenacao_blocos",
+        "ordenacao_blocos",
+        "ordenacao_blocos",
+        "ordenacao_blocos"
+      ],
+      "ids": [
+        "e8e8e8e8-0000-4000-8000-000000200063",
+        "e8e8e8e8-0000-4000-8000-000000200103",
+        "e8e8e8e8-0000-4000-8000-000000200113",
+        "e8e8e8e8-0000-4000-8000-000000200123",
+        "e8e8e8e8-0000-4000-8000-000000200133"
+      ]
+    },
+    {
+      "title": "Parágrafo e tipografia I",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000400",
+      "tipos": [
+        "ordenacao_blocos",
+        "ordenacao_blocos",
+        "ordenacao_blocos",
+        "ordenacao_blocos",
+        "ordenacao_blocos"
+      ],
+      "ids": [
+        "e8e8e8e8-0000-4000-8000-000000200173",
+        "e8e8e8e8-0000-4000-8000-000000200183",
+        "e8e8e8e8-0000-4000-8000-000000200213",
+        "e8e8e8e8-0000-4000-8000-000000200223",
+        "e8e8e8e8-0000-4000-8000-000000200233"
+      ]
+    },
+    {
+      "title": "Parágrafo e tipografia II",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000401",
+      "tipos": [
+        "ordenacao_blocos",
+        "ordenacao_blocos",
+        "ordenacao_blocos",
+        "ordenacao_blocos",
+        "ordenacao_blocos"
+      ],
+      "ids": [
+        "e8e8e8e8-0000-4000-8000-000000200243",
+        "e8e8e8e8-0000-4000-8000-000000200253",
+        "e8e8e8e8-0000-4000-8000-000000200263",
+        "e8e8e8e8-0000-4000-8000-000000200273",
+        "e8e8e8e8-0000-4000-8000-000000200283"
+      ]
+    },
+    {
+      "title": "Revisão rápida — módulo 1",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000402",
+      "tipos": [
+        "multipla_escolha",
+        "multipla_escolha",
+        "multipla_escolha",
+        "multipla_escolha",
+        "multipla_escolha"
+      ],
+      "ids": [
+        "e8e8e8e8-0000-4000-8000-000000200291",
+        "e8e8e8e8-0000-4000-8000-000000200301",
+        "e8e8e8e8-0000-4000-8000-000000200311",
+        "e8e8e8e8-0000-4000-8000-000000200331",
+        "e8e8e8e8-0000-4000-8000-000000200341"
+      ]
+    },
+    {
+      "title": "Página e layout I",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000403",
+      "tipos": [
+        "multipla_escolha",
+        "multipla_escolha",
+        "multipla_escolha",
+        "multipla_escolha",
+        "multipla_escolha"
+      ],
+      "ids": [
+        "e8e8e8e8-0000-4000-8000-000000200351",
+        "e8e8e8e8-0000-4000-8000-000000200371",
+        "e8e8e8e8-0000-4000-8000-000000200381",
+        "e8e8e8e8-0000-4000-8000-000000200391",
+        "e8e8e8e8-0000-4000-8000-000000200401"
+      ]
+    },
+    {
+      "title": "Página e layout II",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000404",
+      "tipos": [
+        "multipla_escolha",
+        "multipla_escolha",
+        "multipla_escolha",
+        "multipla_escolha",
+        "multipla_escolha"
+      ],
+      "ids": [
+        "e8e8e8e8-0000-4000-8000-000000200411",
+        "e8e8e8e8-0000-4000-8000-000000200421",
+        "e8e8e8e8-0000-4000-8000-000000200431",
+        "e8e8e8e8-0000-4000-8000-000000200441",
+        "e8e8e8e8-0000-4000-8000-000000200451"
+      ]
+    },
+    {
+      "title": "Estrutura do documento I",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000405",
+      "tipos": [
+        "complete_lacuna",
+        "complete_lacuna",
+        "complete_lacuna",
+        "complete_lacuna",
+        "complete_lacuna"
+      ],
+      "ids": [
+        "e8e8e8e8-0000-4000-8000-000000200292",
+        "e8e8e8e8-0000-4000-8000-000000200302",
+        "e8e8e8e8-0000-4000-8000-000000200312",
+        "e8e8e8e8-0000-4000-8000-000000200332",
+        "e8e8e8e8-0000-4000-8000-000000200342"
+      ]
+    },
+    {
+      "title": "Estrutura do documento II",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000406",
+      "tipos": [
+        "complete_lacuna",
+        "complete_lacuna",
+        "complete_lacuna",
+        "complete_lacuna",
+        "complete_lacuna"
+      ],
+      "ids": [
+        "e8e8e8e8-0000-4000-8000-000000200352",
+        "e8e8e8e8-0000-4000-8000-000000200372",
+        "e8e8e8e8-0000-4000-8000-000000200382",
+        "e8e8e8e8-0000-4000-8000-000000200392",
+        "e8e8e8e8-0000-4000-8000-000000200402"
+      ]
+    },
+    {
+      "title": "Elementos visuais I",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000407",
+      "tipos": [
+        "complete_lacuna",
+        "complete_lacuna",
+        "complete_lacuna",
+        "complete_lacuna",
+        "complete_lacuna"
+      ],
+      "ids": [
+        "e8e8e8e8-0000-4000-8000-000000200412",
+        "e8e8e8e8-0000-4000-8000-000000200422",
+        "e8e8e8e8-0000-4000-8000-000000200432",
+        "e8e8e8e8-0000-4000-8000-000000200442",
+        "e8e8e8e8-0000-4000-8000-000000200452"
+      ]
+    },
+    {
+      "title": "Elementos visuais II",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000408",
+      "tipos": [
+        "ordenacao_blocos",
+        "ordenacao_blocos",
+        "ordenacao_blocos",
+        "ordenacao_blocos",
+        "ordenacao_blocos"
+      ],
+      "ids": [
+        "e8e8e8e8-0000-4000-8000-000000200293",
+        "e8e8e8e8-0000-4000-8000-000000200303",
+        "e8e8e8e8-0000-4000-8000-000000200313",
+        "e8e8e8e8-0000-4000-8000-000000200333",
+        "e8e8e8e8-0000-4000-8000-000000200343"
+      ]
+    },
+    {
+      "title": "Tabelas e dados",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000409",
+      "tipos": [
+        "ordenacao_blocos",
+        "ordenacao_blocos",
+        "ordenacao_blocos",
+        "ordenacao_blocos",
+        "ordenacao_blocos"
+      ],
+      "ids": [
+        "e8e8e8e8-0000-4000-8000-000000200353",
+        "e8e8e8e8-0000-4000-8000-000000200373",
+        "e8e8e8e8-0000-4000-8000-000000200383",
+        "e8e8e8e8-0000-4000-8000-000000200393",
+        "e8e8e8e8-0000-4000-8000-000000200403"
+      ]
+    },
+    {
+      "title": "Modelos e padrões",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000410",
+      "tipos": [
+        "ordenacao_blocos",
+        "ordenacao_blocos",
+        "ordenacao_blocos",
+        "ordenacao_blocos",
+        "ordenacao_blocos"
+      ],
+      "ids": [
+        "e8e8e8e8-0000-4000-8000-000000200413",
+        "e8e8e8e8-0000-4000-8000-000000200423",
+        "e8e8e8e8-0000-4000-8000-000000200433",
+        "e8e8e8e8-0000-4000-8000-000000200443",
+        "e8e8e8e8-0000-4000-8000-000000200453"
+      ]
+    },
+    {
+      "title": "Ferramentas de edição",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000411",
+      "tipos": [
+        "multipla_escolha",
+        "multipla_escolha",
+        "multipla_escolha",
+        "multipla_escolha",
+        "multipla_escolha"
+      ],
+      "ids": [
+        "e8e8e8e8-0000-4000-8000-000000200461",
+        "e8e8e8e8-0000-4000-8000-000000200471",
+        "e8e8e8e8-0000-4000-8000-000000200481",
+        "e8e8e8e8-0000-4000-8000-000000200491",
+        "e8e8e8e8-0000-4000-8000-000000200501"
+      ]
+    },
+    {
+      "title": "Revisão rápida — módulo 2",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000412",
+      "tipos": [
+        "multipla_escolha",
+        "verdadeiro_falso",
+        "multipla_escolha",
+        "verdadeiro_falso",
+        "multipla_escolha"
+      ],
+      "ids": [
+        "a5a5a5a5-0000-4000-8000-000000000107",
+        "a5a5a5a5-0000-4000-8000-000000000108",
+        "a5a5a5a5-0000-4000-8000-000000000109",
+        "a5a5a5a5-0000-4000-8000-000000000110",
+        "a5a5a5a5-0000-4000-8000-000000000111"
+      ]
+    },
+    {
+      "title": "Revisão e segurança I",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000413",
+      "tipos": [
+        "complete_lacuna",
+        "multipla_escolha",
+        "multipla_escolha",
+        "verdadeiro_falso",
+        "multipla_escolha"
+      ],
+      "ids": [
+        "c7c7c7c7-0000-4000-8000-000000000007",
+        "c7c7c7c7-0000-4000-8000-000000000008",
+        "a5a5a5a5-0000-4000-8000-000000000112",
+        "a5a5a5a5-0000-4000-8000-000000000113",
+        "a5a5a5a5-0000-4000-8000-000000000114"
+      ]
+    },
+    {
+      "title": "Revisão e segurança II",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000414",
+      "tipos": [
+        "complete_lacuna",
+        "complete_lacuna",
+        "complete_lacuna",
+        "complete_lacuna",
+        "complete_lacuna"
+      ],
+      "ids": [
+        "e8e8e8e8-0000-4000-8000-000000200462",
+        "e8e8e8e8-0000-4000-8000-000000200472",
+        "e8e8e8e8-0000-4000-8000-000000200482",
+        "e8e8e8e8-0000-4000-8000-000000200492",
+        "e8e8e8e8-0000-4000-8000-000000200502"
+      ]
+    },
+    {
+      "title": "Referências e navegação I",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000415",
+      "tipos": [
+        "verdadeiro_falso",
+        "multipla_escolha",
+        "multipla_escolha",
+        "verdadeiro_falso",
+        "multipla_escolha"
+      ],
+      "ids": [
+        "a5a5a5a5-0000-4000-8000-000000000115",
+        "a5a5a5a5-0000-4000-8000-000000000116",
+        "a5a5a5a5-0000-4000-8000-000000000117",
+        "a5a5a5a5-0000-4000-8000-000000000118",
+        "a5a5a5a5-0000-4000-8000-000000000119"
+      ]
+    },
+    {
+      "title": "Referências e navegação II",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000416",
+      "tipos": [
+        "multipla_escolha",
+        "verdadeiro_falso",
+        "multipla_escolha",
+        "verdadeiro_falso",
+        "multipla_escolha"
+      ],
+      "ids": [
+        "a5a5a5a5-0000-4000-8000-000000000120",
+        "a5a5a5a5-0000-4000-8000-000000000121",
+        "a5a5a5a5-0000-4000-8000-000000000122",
+        "a5a5a5a5-0000-4000-8000-000000000123",
+        "a5a5a5a5-0000-4000-8000-000000000124"
+      ]
+    },
+    {
+      "title": "Colaboração no documento",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000417",
+      "tipos": [
+        "ordenacao_blocos",
+        "ordenacao_blocos",
+        "ordenacao_blocos",
+        "ordenacao_blocos",
+        "ordenacao_blocos"
+      ],
+      "ids": [
+        "e8e8e8e8-0000-4000-8000-000000200463",
+        "e8e8e8e8-0000-4000-8000-000000200473",
+        "e8e8e8e8-0000-4000-8000-000000200483",
+        "e8e8e8e8-0000-4000-8000-000000200493",
+        "e8e8e8e8-0000-4000-8000-000000200503"
+      ]
+    },
+    {
+      "title": "Verificação e proteção",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000418",
+      "tipos": [
+        "multipla_escolha",
+        "verdadeiro_falso",
+        "multipla_escolha",
+        "verdadeiro_falso",
+        "multipla_escolha"
+      ],
+      "ids": [
+        "a5a5a5a5-0000-4000-8000-000000000125",
+        "a5a5a5a5-0000-4000-8000-000000000126",
+        "a5a5a5a5-0000-4000-8000-000000000127",
+        "a5a5a5a5-0000-4000-8000-000000000128",
+        "a5a5a5a5-0000-4000-8000-000000000129"
+      ]
+    },
+    {
+      "title": "Campos e atualização",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000419",
+      "tipos": [
+        "multipla_escolha",
+        "verdadeiro_falso",
+        "multipla_escolha",
+        "verdadeiro_falso",
+        "multipla_escolha"
+      ],
+      "ids": [
+        "a5a5a5a5-0000-4000-8000-000000000130",
+        "a5a5a5a5-0000-4000-8000-000000000131",
+        "a5a5a5a5-0000-4000-8000-000000000132",
+        "a5a5a5a5-0000-4000-8000-000000000133",
+        "a5a5a5a5-0000-4000-8000-000000000134"
+      ]
+    },
+    {
+      "title": "Consolidação",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000420",
+      "tipos": [
+        "multipla_escolha",
+        "verdadeiro_falso",
+        "complete_lacuna",
+        "multipla_escolha",
+        "verdadeiro_falso"
+      ],
+      "ids": [
+        "a5a5a5a5-0000-4000-8000-000000000135",
+        "a5a5a5a5-0000-4000-8000-000000000136",
+        "c7c7c7c7-0000-4000-8000-000000000009",
+        "a5a5a5a5-0000-4000-8000-000000000137",
+        "a5a5a5a5-0000-4000-8000-000000000138"
+      ]
+    },
+    {
+      "title": "Desafio Final: Word e ABNT",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000421",
+      "tipos": [
+        "multipla_escolha",
+        "verdadeiro_falso",
+        "multipla_escolha",
+        "verdadeiro_falso",
+        "multipla_escolha"
+      ],
+      "ids": [
+        "a5a5a5a5-0000-4000-8000-000000000139",
+        "a5a5a5a5-0000-4000-8000-000000000140",
+        "a5a5a5a5-0000-4000-8000-000000000141",
+        "a5a5a5a5-0000-4000-8000-000000000142",
+        "a5a5a5a5-0000-4000-8000-000000000143"
+      ]
+    }
+  ]
+}

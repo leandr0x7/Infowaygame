@@ -1,13 +1,4 @@
 import { redirect } from "next/navigation";
-import {
-  LayoutDashboard,
-  Users2,
-  ClipboardList,
-  KeyRound,
-  ShieldCheck,
-  GraduationCap,
-  Gamepad2,
-} from "lucide-react";
 import { createClient, getSessionUser } from "@/lib/supabase/server";
 import { canAccessPainelDev } from "@/lib/auth/painel-dev";
 import { PanelSidebarLayout } from "@/components/admin/PanelSidebarLayout";
@@ -38,14 +29,17 @@ export default async function PainelDevLayout({
       subtitle={profile?.display_name ?? user.email ?? undefined}
       badge="Painel Dev"
       items={[
-        { href: "/painel", label: "Hub", icon: LayoutDashboard, exact: true },
-        { href: "/painel/alunos", label: "Alunos", icon: Users2 },
-        { href: "/painel/atividades", label: "Atividades", icon: ClipboardList },
-        { href: "/painel/codigos", label: "Códigos", icon: KeyRound },
-        { href: "/gestor", label: "Gestor", icon: ShieldCheck },
-        { href: "/professor", label: "Professor", icon: GraduationCap },
+        { href: "/painel", label: "Hub", icon: "dashboard", exact: true },
+        { href: "/painel/turmas", label: "Turmas", icon: "users" },
+        { href: "/painel/alunos", label: "Alunos", icon: "users" },
+        { href: "/painel/detalhado", label: "Detalhado", icon: "layers" },
+        { href: "/painel/atividades", label: "Atividades", icon: "clipboard" },
+        { href: "/painel/questoes", label: "Perguntas", icon: "book" },
+        { href: "/painel/codigos", label: "Códigos", icon: "key" },
+        { href: "/gestor", label: "Gestor", icon: "shield" },
+        { href: "/professor", label: "Professor", icon: "graduation" },
       ]}
-      footerItems={[{ href: "/aprender", label: "Ir para o jogo", icon: Gamepad2 }]}
+      footerItems={[{ href: "/aprender", label: "Ir para o jogo", icon: "gamepad" }]}
     >
       {children}
     </PanelSidebarLayout>

@@ -222,6 +222,7 @@ export async function painelCriarCodigo(
   opts: {
     codigo: string;
     pontos: number;
+    tipo?: "bonus_pontos" | "bonus_moedas";
     mensagemSucesso?: string;
     mensagemLogin?: string;
     maxUsos?: number | null;
@@ -230,6 +231,7 @@ export async function painelCriarCodigo(
   const { data, error } = await supabase.rpc("painel_criar_codigo", {
     p_codigo: opts.codigo,
     p_pontos: opts.pontos,
+    p_tipo: opts.tipo ?? "bonus_pontos",
     p_mensagem_sucesso: opts.mensagemSucesso ?? undefined,
     p_mensagem_login: opts.mensagemLogin ?? null,
     p_max_usos: opts.maxUsos ?? null,
@@ -255,7 +257,9 @@ export async function resgatarCodigoPainel(
   if (error) throw error;
   return data as {
     ok: boolean;
+    tipo?: string;
     pontos: number;
+    moedas?: number;
     mensagem: string;
     mensagem_login: string | null;
   };

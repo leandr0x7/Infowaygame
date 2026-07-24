@@ -29,6 +29,7 @@ export function ArenaRankingSection() {
   const [userId, setUserId] = useState<string>();
   const [meuUsername, setMeuUsername] = useState("");
   const [meuAvatar, setMeuAvatar] = useState<string | null>(null);
+  const [meuRole, setMeuRole] = useState<string | null>(null);
   const [tab, setTab] = useState<RankingTab>("global");
   const [hasTurma, setHasTurma] = useState(false);
   const [meuAlunoIds, setMeuAlunoIds] = useState<Set<string>>(new Set());
@@ -53,13 +54,14 @@ export function ArenaRankingSection() {
 
       const { data: profile } = await supabase
         .from("profiles")
-        .select("dia_semana, turno, professor_nome, turma_id, username, avatar_url")
+        .select("dia_semana, turno, professor_nome, turma_id, username, avatar_url, role")
         .eq("id", user.id)
         .maybeSingle();
 
       if (profile) {
         setMeuUsername(profile.username ?? "");
         setMeuAvatar(profile.avatar_url ?? null);
+        setMeuRole(profile.role ?? null);
       }
 
       let turma: Turma | null = null;
@@ -101,6 +103,7 @@ export function ArenaRankingSection() {
       pontos_temporada: a.pontos_temporada,
       patente_slug: null,
       eu: false,
+      role: a.role ?? null,
     }));
 
     if (userId) {
@@ -113,12 +116,13 @@ export function ArenaRankingSection() {
         pontos_temporada: arenaMeta?.pontos_temporada ?? 0,
         patente_slug: null,
         eu: true,
+        role: meuRole,
       });
     }
 
     rows.sort((a, b) => b.pontos_temporada - a.pontos_temporada);
     return rows.map((r, i) => ({ ...r, posicao: i + 1 }));
-  }, [amigos, userId, meuUsername, meuAvatar, arenaMeta?.pontos_temporada]);
+  }, [amigos, userId, meuUsername, meuAvatar, meuRole, arenaMeta?.pontos_temporada]);
 
   const scopeLabel =
     tab === "global" ? "Global" : tab === "turma" ? "Minha turma" : "Amigos";

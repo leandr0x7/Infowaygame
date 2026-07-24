@@ -4,9 +4,19 @@ import { PainelMetricasPanel } from "@/components/painel/PainelMetricasPanel";
 
 const MODULES = [
   {
+    href: "/painel/turmas",
+    title: "Turmas + checklist",
+    desc: "Todas as turmas, filtro por professor/turma e entregas por aluno.",
+  },
+  {
     href: "/painel/alunos",
     title: "Alunos",
     desc: "Buscar, editar nome/turma/professor ou apagar conta.",
+  },
+  {
+    href: "/painel/detalhado",
+    title: "Detalhado",
+    desc: "Progresso por aluno: módulo → atividade → questões respondidas.",
   },
   {
     href: "/painel/atividades",
@@ -14,9 +24,14 @@ const MODULES = [
     desc: "Liberar intervalo e marcar como realizadas (lançamento meio do ano).",
   },
   {
+    href: "/painel/questoes",
+    title: "Perguntas / Quizzes",
+    desc: "Criar e editar questões do banco (Arena/Aprender).",
+  },
+  {
     href: "/painel/codigos",
     title: "Códigos / QR",
-    desc: "Gerar códigos de bônus de pontos na Arena.",
+    desc: "Pontos Arena, códigos de moedas e placeholder QR de prêmios.",
   },
   {
     href: "/professor",

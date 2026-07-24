@@ -4,6 +4,306 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-07-24] — Painel: progresso detalhado de atividades por aluno
+
+- **O que foi alterado:**
+  - Nova rota `/painel/detalhado` + `/painel/detalhado/[alunoId]` com árvore real `módulos → atividades → questões`.
+  - Data layer `src/lib/data/painel-detalhado.ts` (`listAlunosParaDetalhado`, `fetchDetalheAluno`) usando `atividade_respostas.respostas_json` por id de questão.
+  - UI: `PainelDetalhadoAlunosList.tsx`, `PainelDetalhadoAlunoView.tsx`; nav/hub do Super Painel com item/card **Detalhado**.
+  - Turmas: checklist voltou a chips planos (`turma-checkins.ts` / `AlunoCheckinsBar`); link opcional “Detalhado” no painel de turmas.
+- **Por que foi alterado:** O agrupamento por módulo em Turmas confundia; o detalhe módulo/atividade/questão precisa de página própria, só de Atividades (não Arena).
+- **Impacto no Sistema:** Sem migration. Acesso restrito ao Painel Dev (mesmo layout). Gestor/professor de turmas mantêm overview plano; detalhe fino só em `/painel/detalhado`.
+
+---
+
+## [2026-07-24] — Painel: alunos por turma e check-ins por módulo
+
+- **O que foi alterado:**
+  - `PainelAlunosView.tsx`: lista de alunos agrupada por turma (cabeçalho professor · dia · horário).
+  - `turma-checkins.ts`: carrega `modulo`/`trilha` das atividades; helper `groupAtividadesCheckinByModulo`.
+  - `AlunoCheckinsBar` (`AdminForms.tsx`): chips de check-in separados por módulo (com trilha no subtítulo).
+- **Por que foi alterado:** Facilitar leitura no painel — alunos por turma e progresso de atividades por módulo.
+- **Impacto no Sistema:** UI do painel/gestor/professor em turmas-checklist; sem migration.
+
+---
+
+## [2026-07-24] — Ajuste: critérios de `ordenacao_blocos`
+
+- **O que foi alterado:** `INFO_ARCH.md` e `.cursorrules` — ordenação válida também para ordem temporal, velocidade/prioridade, funções/sintaxe (não só passo a passo); continua proibida ordem arbitrária.
+- **Por que foi alterado:** Feedback pedagógico: ordenar “quem vem primeiro”, magnitudes e pedaços de função faz sentido além de procedimentos de menu.
+- **Impacto no Sistema:** Só documentação/regras para seeds futuros; conteúdo Word no banco não foi revertido automaticamente.
+
+---
+
+## [2026-07-24] — Pedagogia: `resposta_digitada` + Word espaçado
+
+- **O que foi alterado:**
+  - [`INFO_ARCH.md`](INFO_ARCH.md) + [`.cursorrules`](.cursorrules): revisão espaçada (≥3 lições entre variantes), títulos amplos, distratores controversos, `ordenacao_blocos` só procedural, tipo `resposta_digitada` (só básico, sem chips).
+  - Migrations: `20260724_resposta_digitada.sql` (enum + `arena_tipos_questao` + `questao_resposta_correta`) e `20260724_word_pedagogia_espacada.sql` (redistribuição Word + qualidade); helpers `scripts/_word_pedagogia_reorg.cjs` / `_word_pedagogia_compact.cjs`.
+  - Frontend: `RespostaDigitadaCard.tsx`, wire em `QuizQuestionRenderer`, `validate-answer.ts`, `AdminForms`, types/validators/`professor-questoes`.
+  - Word: 35 clusters com espaçamento ≥3; títulos amplos; 9 ordenações frágeis → digitar; piloto ~21 `resposta_digitada`; amostra de distratores reforçada. Continua **29×5**.
+- **Por que foi alterado:** Variantes coladas e ordenações sem passo a passo deixavam o Aprender repetitivo/fácil; faltava modalidade só digitação para termos básicos.
+- **Impacto no Sistema:** Arena/Duelo aceitam `resposta_digitada`. Pool `trilha_slug=word` inalterado em quantidade. Outras trilhas ainda não receberam o mesmo tratamento pedagógico.
+
+---
+
+## [2026-07-23] — Reorganizar Fase 1 (exceto Word): lições × 5 questões
+
+- **O que foi alterado:**
+  - Migration canônica `supabase/migrations/20260723_reorg_fase1_licoes_5q.sql` (+ helper `scripts/_reorg_fase1_licoes_5q.mjs`); aplicada no projeto `erwpykvdhqckdmtfjizw` (partes remotas: `reorg_fase1_licoes_5q`, `reorg_fase1_windows_5q`, `reorg_fase1_seguranca_5q`, `reorg_fase1_excel_licoes_5q`, `reorg_fase1_powerpoint_licoes_5q`, `reorg_fase1_workspace_licoes_5q`).
+  - Redistribui questões ativas (sem apagar) em lições com **exatamente 5** Q (`ordem` 0–4):
+    - `ipd` 16→**21** (105 Q ativas; 1 em Reserva)
+    - `windows` 9→**9** (45 Q; 3 `pratica_windows` ficam na lição `Prática: Menu e Desktop` com `ativo=false`)
+    - `seguranca_informacao` 6→**8** (40 Q; 3 em Reserva — trio disponibilidade)
+    - `excel` 7→**8** (40 Q; 1 em Reserva)
+    - `powerpoint` 5→**5** (25 Q; 4 em Reserva)
+    - `workspace` 4→**5** (25 Q; 4 em Reserva)
+  - **Word não alterado** (já 29×5).
+  - Lições inativas `Reserva (reorg 5q)` (`900–904`) guardam remainders sem criar lição “magra”; Arena/Duelo seguem via `trilha_slug`.
+  - Progresso: novas lições `locked`; desbloqueia próxima após `completed` mais avançada; 1ª lição de cada trilha preservada.
+  - Simuladores `Prática Simulador%` permanecem `ativo=false` (sem novas Qs neles).
+- **Por que foi alterado:** INFO_ARCH §6 exige 5 questões por lição no Aprender; completar o padrão já aplicado em Word nas demais trilhas da Fase 1.
+- **Impacto no Sistema:** Totais `trilha_slug` inalterados (Arena/Duelo/Treino). Lições ativas do Aprender passam a ter sempre 5 Q. Remainders ficam só em Reserva inativa (ou prática Windows inativa).
+
+---
+
+## [2026-07-23] — Reorganizar Word: 29 lições × 5 questões
+
+- **O que foi alterado:**
+  - Migration `supabase/migrations/20260723_reorg_word_licoes_5q.sql` (aplicada no projeto `erwpykvdhqckdmtfjizw`): redistribui as **145** questões ativas da trilha `word` em **29** lições com **exatamente 5** questões cada (`ordem` 0–4).
+  - Reusa lições/quizzes `021–027`; cria `400–421` (lições + quizzes).
+  - 3 módulos temáticos: Interface e Primeiros Passos (10), Layout e Estrutura (10), Recursos Avançados e ABNT (9, com boss final).
+  - Progresso: novas lições entram `locked` para quem já tem progresso Word; desbloqueia a próxima ativa após a `completed` mais avançada.
+  - Helper `scripts/_reorg_word_lessons.mjs` (geração/consulta da fatia linear).
+  - **Não** apaga questões; simuladores `Prática Simulador%` permanecem `ativo = false` (4 Qs inativas).
+- **Por que foi alterado:** INFO_ARCH §6 exige 5 questões por lição no Aprender; Word estava com poucas lições “inchadas” (ex.: 48 Qs numa única). Maximiza a trilha e prepara escala até ~100 lições.
+- **Impacto no Sistema:** Arena/Duelo/Treino seguem com **~149** questões `trilha_slug='word'` (145 ativas + 4 do simulador). Alunos mid-trail: 1ª lição (`021`) preservada; quem já concluiu a antiga 1ª continua com a próxima `available`. Outras trilhas (Excel, PPT, etc.) ainda têm densidade alta e precisam do mesmo tratamento depois.
+
+---
+
+## [2026-07-23] — Suspender práticas com simulador nas trilhas
+
+- **O que foi alterado:**
+  - Coluna `licoes.ativo` (default `true`); **16** lições `Prática Simulador%` com `ativo = false` (IPD, Segurança, Word, Excel, PowerPoint, Workspace).
+  - View `progresso_trilhas`, RPC `get_progresso_trilhas_aluno` e `finalizar_quiz` ignoram/pulam lições inativas.
+  - `learn-core.ts` só lista lições `ativo = true`.
+  - Migration `supabase/migrations/20260723_suspender_praticas_simulador.sql`; alunos parados no simulador são desbloqueados para a próxima lição ativa.
+- **Por que foi alterado:** Simulador ainda não está pronto — não deve aparecer nem travar o progresso das trilhas.
+- **Impacto no Sistema:** Modo Computador Online já estava bloqueado na UI. Para reativar: `UPDATE licoes SET ativo = true WHERE titulo ILIKE 'Prática Simulador%'`.
+
+---
+
+## [2026-07-23] — Seed Rayane 45×3 (trilhas Word + correlatas)
+
+- **O que foi alterado:**
+  - Migration `supabase/migrations/20260723_seed_rayane_45x3_trilhas.sql`: **135** novas `questoes` (45 conceitos × 3 formas: `multipla_escolha` → `complete_lacuna` → `ordenacao_blocos`) + **479** `alternativas`.
+  - **35** conceitos WORD → trilha `word` (**105** linhas), distribuídas em: Conhecendo o Word; Fontes/Estilos; Configurar Página; Colunas/Bordas; Tabelas; Modelos/Acadêmico.
+  - **10** não-Word no destino correto: IPD (4+2 teclado em Periféricos), Excel (1), Workspace (1), Segurança (2) → **30** linhas.
+  - Helper `atividades/_seed_rayane_word.js` (gera o SQL a partir de `_rayane_usable.json` + `rayane-extracted.txt`); relatório `atividades/_rayane_seed_report.json`.
+  - IA/IoT permanece fora (reservado em `rayane-ia-iot-reservado.md`).
+- **Por que foi alterado:** Aproveitar as 45 questões usáveis do PDF Rayane com evolução pedagógica completa, priorizando a trilha Word sem forçar IPD/Excel/Workspace/Segurança nela.
+- **Impacto no Sistema:** Conteúdo já aplicado no Supabase `erwpykvdhqckdmtfjizw` (execute_sql + marker migration `seed_rayane_45x3_trilhas`). Arena/Duelo/Treino passam a poder sortear as novas questões das 7 trilhas. Lições Word ficam com mais de 5 questões (mesmo padrão de seeds PDF anteriores). Sem colunas novas; sem misturar com `atividades`.
+
+---
+
+## [2026-07-23] — Painéis: códigos moedas, restrições professor, turmas/checklist
+
+- **O que foi alterado:**
+  - Migration `20260723_painel_codigos_moedas_gestor.sql`: tipo `bonus_moedas` em `painel_codigos`; RPCs `painel_criar_codigo` (parâmetro `p_tipo`), `painel_listar_codigos`, `resgatar_codigo_painel` (credita `profiles.moedas`); helper `painel_pode_gerir_codigos()` (Dev + Gestor).
+  - `PainelCodigosView`: abas Pontos Arena, Códigos de moedas e placeholder **Muito em breve** (QR prêmios); rotas `/painel/codigos` e `/gestor/codigos`.
+  - Professor: removidos ranking Arena (`ProfessorRankingSection`), nav/card de Perguntas; `/professor/questoes` redireciona; turmas filtradas só do professor + criar turma própria.
+  - Dev/Gestor: `/painel/questoes`, `/gestor/questoes` (edição de quizzes); `/painel/turmas`, `/gestor/turmas/checklist` com filtro por turma/professor e checklist `atividade_respostas` por aluno (`AdminTurmasChecklistView`, `loadTurmasChecklistData`).
+  - `/resgatar`: exibe moedas ou PA conforme tipo do código.
+- **Por que foi alterado:** Separar operações escolares (atividades/turmas) de Arena/quiz editing; centralizar gestão de conteúdo no Dev/Gestor; habilitar códigos resgatáveis de moedas sem misturar com tabelas Arena.
+- **Impacto no Sistema:** Rodar migration no Supabase (`painel_codigos_moedas_gestor`). Gestor cria só códigos de moedas; Dev cria Arena + moedas. Professores não editam questões nem veem ranking Arena.
+
+---
+
+## [2026-07-23] — Sidebar recolhível e footer do Gestor
+
+- **O que foi alterado:** `PanelSidebarLayout` ganhou botão para recolher a sidebar no desktop (preferência em `localStorage` `infoplay-panel-sidebar-collapsed`) e barra com hambúrguer para reabrir; footer do layout `gestor` passa a incluir "Ir para o jogo" para todos e "Super Painel" para conta painel-dev.
+- **Por que foi alterado:** Liberar espaço horizontal nos painéis admin e alinhar navegação do Gestor com Professor/Painel Dev (jogo + Super Painel para dev).
+- **Impacto no Sistema:** Apenas UI client-side nos painéis que usam `PanelSidebarLayout`; sem migration.
+
+---
+
+## [2026-07-23] — Reserva IA/IoT do PDF Rayane (Kids)
+
+- **O que foi alterado:** `atividades/rayane-ia-iot-reservado.md` com questões de IA/IoT do PDF Rayane; artefatos de análise `_rayane_*.json` (não importados no banco).
+- **Por que foi alterado:** Separar conteúdo Kids; contar o que pode entrar nas trilhas sem duplicata.
+- **Impacto no Sistema:** Nenhum no runtime — só arquivos em `atividades/`.
+
+---
+
+## [2026-07-23] — Fix: ícones do sidebar sem passar função Server→Client
+
+- **O que foi alterado:** `PanelSidebarLayout` usa chaves de ícone (`"dashboard"`, `"clipboard"`, …) resolvidas no client; layouts professor/gestor/painel deixam de passar componentes Lucide.
+- **Por que foi alterado:** Erro Next.js “Functions cannot be passed directly to Client Components” em `/professor` (ClipboardList, Sparkles, Gamepad2, etc.).
+- **Impacto no Sistema:** Só painéis admin; visual dos ícones permanece igual.
+
+---
+
+## [2026-07-23] — Links Google Drive no Material digital
+
+- **O que foi alterado:**
+  - `src/lib/atividades/materiais-drive.ts`: mapa `MATERIAIS_DRIVE_URLS` (7 trilhas Fase 1) + lista `MATERIAIS_DIGITAIS` para a UI.
+  - `src/app/(app)/atividades/material/page.tsx`: consome o config central; links abrem pasta do Drive em nova aba.
+- **Por que foi alterado:** Disponibilizar apostilas e materiais de apoio por assunto nas 7 trilhas essenciais, conforme pastas compartilhadas no Google Drive.
+- **Impacto no Sistema:** Apenas frontend; sem migration. Atualizar URLs futuras em `MATERIAIS_DRIVE_URLS` por slug.
+
+---
+
+## [2026-07-23] — Notificações de conquistas e moedas pendentes
+
+- **O que foi alterado:**
+  - Migration `20260723_notificacoes_conquistas_moedas.sql`: enum `conquista_moedas`; funções `notificar_moedas_conquistas_pendentes`, `limpar_notificacoes_conquista_moedas`, `sincronizar_notificacoes_conquistas`; `conceder_badges` enriquecido (payload com deep link + hint de moedas); `coletar_moedas_conquista` / `coletar_todas_moedas_conquistas` limpam lembretes ao coletar.
+  - `TipoNotificacao` + `NotificacaoTypeIcon` (`conquista` → Medal, `conquista_moedas` → Coins).
+  - `/notificacoes`: clique e botão "Ver conquistas" levam a `/perfil#conquistas`.
+  - `BadgesList` com `id="conquistas"` e `scroll-mt-24` para âncora.
+  - `AppShell` chama `sincronizar_notificacoes_conquistas` no carregamento (junto com `sincronizar_ofensiva`).
+- **Por que foi alterado:** Avisar o aluno quando desbloqueia badge e lembrar moedas não coletadas em conquistas (`moedas_coletadas = false`), no sino e na lista — padrão server-side como demais notificações.
+- **Impacto no Sistema:** Rodar migration no Supabase (`erwpykvdhqckdmtfjizw` já aplicada via MCP). Lembrete `conquista_moedas` no máximo 1×/24 h; suprimido por 2 h após desbloqueio recente. Coletar moedas remove lembretes pendentes.
+
+---
+
+## [2026-07-23] — Novo ícone de moeda dourada
+
+- **O que foi alterado:** `public/icons/moeda.png` sobrescrito com arte de moeda dourada (fundo preto removido via sharp, trim, 152×160px PNG com alpha).
+- **Por que foi alterado:** Atualizar visual da moeda no app sem alterar código React.
+- **Impacto no Sistema:** Só asset; `MOEDA_ICON_SRC` (`/icons/moeda.png`) e componente `Coins` inalterados — TopStatsBar, Loja e conquistas refletem o novo ícone automaticamente.
+
+---
+
+## [2026-07-23] — Ícones de jogo nas notificações
+
+- **O que foi alterado:**
+  - Novo `NotificacaoTypeIcon` mapeia cada `TipoNotificacao` para ícones de `@/lib/icons/game`.
+  - Página `/notificacoes` deixa de exibir emojis do campo `icone` e usa ícones tipados na lista.
+  - Toasts (`StreakAlertToast`, `PedidoAmizadeToast`) e botão Recusar da lista passam a usar `CrossMark` em vez de Lucide `X`.
+- **Por que foi alterado:** Unificar a UI de notificações com o visual de jogo já adotado em Arena, amigos, ofensiva e conquistas.
+- **Impacto no Sistema:** Só UI; backend e campo `icone` no banco permanecem inalterados.
+
+---
+
+## [2026-07-23] — Conquistas: desbloqueadas vs bloqueadas no perfil
+
+- **O que foi alterado:**
+  - `fetchBadgesForProfile` em `badges.ts` passa a carregar o catálogo completo de `badges` e mesclar com `badges_usuario`, retornando `all` com `desbloqueado: true/false`.
+  - `BadgesList` em `ProfileSections.tsx` exibe seções **Desbloqueadas** (cor, anel accent, coleta de moedas só para `isOwn`) e **A desbloquear** (grayscale, opacidade reduzida, cadeado e rótulo "Bloqueada", sem valores de moeda).
+  - Páginas `perfil/page.tsx` e `perfil/[username]/page.tsx` passam `badgesList.all` em vez de só desbloqueadas.
+- **Por que foi alterado:** Antes só apareciam conquistas já alcançadas — as pendentes nem eram listadas, então não havia contraste visual entre feito e a fazer.
+- **Impacto no Sistema:** Só UI + leitura de dados no perfil; sem migration. Visitantes veem bloqueadas/desbloqueadas sem moedas; dono mantém coleta individual e "Coletar todas".
+
+---
+
+- **O que foi alterado:** `BadgesList` em `ProfileSections.tsx` — valores `+{recompensa_moedas}` e ícone `Coins` nos cards só aparecem quando `isOwn`; perfil público (`perfil/[username]`) já omitia `isOwn` (default `false`).
+- **Por que foi alterado:** Recompensas em moedas são informação privada do dono da conta; visitantes devem ver apenas nome, ícone e data de desbloqueio.
+- **Impacto no Sistema:** Só UI da seção Conquistas; coleta individual e barra "Coletar todas" continuam restritas ao dono.
+
+---
+
+## [2026-07-23] — Ajustes UI: moeda, selo professor e conquistas
+
+- **O que foi alterado:**
+  - Novo `MoedaInfoBadge` — clique no chip de moedas da `TopStatsBar` exibe "Info moeda".
+  - `ProfileSections`: selo verificado no avatar menor; removido ao lado do nome no cabeçalho.
+  - `BadgesList` (Conquistas): layout horizontal por linha, botão de resgate à direita, ícone `Coins` nos valores e botões de coleta.
+- **Por que foi alterado:** Melhorar clareza da moeda no topo, reduzir redundância do selo professor no perfil e tornar a seção de conquistas mais legível em telas estreitas.
+- **Impacto no Sistema:** Só UI; ranking/amigos mantêm o selo professor inalterado.
+
+---
+
+## [2026-07-23] — Ícone hexagonal de moedas
+
+- **O que foi alterado:**
+  - Asset `public/icons/moeda.png` (hexágono ouro/ciano, fundo transparente).
+  - `Coins` em `game.tsx` passa a usar esse asset; TopStatsBar e Loja atualizados.
+- **Por que foi alterado:** Pedido de ícone customizado para moedas.
+- **Impacto no Sistema:** Só UI de saldo/preço.
+
+---
+
+## [2026-07-23] — Splash de entrada InfoPlay
+
+- **O que foi alterado:**
+  - Asset `public/logo-infoplay.png` (símbolo circular, fundo transparente).
+  - `SplashScreen` / `EntrySplash` — zoom → giro 360° → zoom de entrada; uma vez por sessão.
+  - Integrado em `src/app/(app)/layout.tsx`.
+- **Por que foi alterado:** Pedido de animação de entrada no jogo.
+- **Impacto no Sistema:** Só UI do app autenticado; não afeta auth/painéis.
+
+---
+
+## [2026-07-23] — Nomes públicos sem @ nas listas
+
+- **O que foi alterado:** `profilePublicName` deixa de prefixar `@`; `LeaderboardList` idem.
+- **Por que foi alterado:** Pedido — nomes no ranking/amigos sem arroba.
+- **Impacto no Sistema:** Ranking, amigos, chat e demais usos de `profilePublicName`.
+
+---
+
+## [2026-07-23] — Selo professor no ranking/amigos + clique “Professor”
+
+- **O que foi alterado:**
+  - Asset `public/badges/verificado-professor.png` (P dourado brilhante, fundo transparente).
+  - Novo `TeacherVerifiedBadge` — clique mostra a palavra **Professor** (sem navegar).
+  - Selo só para `role === 'teacher'` (conta criada como professor).
+  - Exibido no perfil (nome + avatar), ranking Arena e lista de amigos.
+  - Migration `20260723_teacher_role_ranking_amigos.sql`: `listar_ranking_arena` e `listar_amigos` passam a incluir `role`.
+- **Por que foi alterado:** Pedido de verificado visível ao lado do nome e identificação ao clicar.
+- **Impacto no Sistema:** Migration aplicada no Supabase `erwpykvdhqckdmtfjizw`.
+
+---
+
+## [2026-07-23] — Troca temporária do selo professor
+
+- **O que foi alterado:** `public/badges/verificado-professor.png` substituído pelo P mecânico/dourado enviado (fundo transparente).
+- **Por que foi alterado:** Pedido de troca momentânea do verificado.
+- **Impacto no Sistema:** Só asset; UI do perfil inalterada.
+
+---
+
+## [2026-07-23] — Selo professor sem círculo/fundo
+
+- **O que foi alterado:** `verificado-professor.png` com fundo transparente; UI do badge sem `rounded-full`/borda/anel — só o ícone P.
+- **Por que foi alterado:** Pedido de verificado limpo, sem círculo ao redor.
+- **Impacto no Sistema:** Só asset + CSS do perfil.
+
+---
+
+## [2026-07-23] — Selo verificado de professor (ícone P dourado)
+
+- **O que foi alterado:**
+  - Asset `public/badges/verificado-professor.png` (ícone P ouro/ciano).
+  - `ProfileSections.tsx` — miniatura no avatar do professor e ao lado do nome (substitui o “P” CSS genérico).
+- **Por que foi alterado:** Pedido de badge visual de conta professor verificada.
+- **Impacto no Sistema:** Só UI de perfil; aparece para `role === teacher` ou `admin`.
+
+---
+
+## [2026-07-23] — Trilha: tempo, mensagens de velocidade e barra só com progresso
+
+- **O que foi alterado:**
+  - `src/lib/quiz/speed-messages.ts` — faixas Relâmpago / Raio / Que veloz! / Rápido (média por pergunta; mín. 60% de acerto).
+  - `useQuizSession` + `QuizResult.tempo_ms` — duração da tentativa (`iniciado_em`/`finalizado_em` ou fallback no cliente).
+  - `RewardScreen` — card de tempo + banner animado de velocidade; stats sem contagem `acertos/total` no card.
+  - `quiz/[licaoId]/page.tsx` — remove `1 / 5` no topo; permanece só a barrinha (e “revisão” se houver).
+- **Por que foi alterado:** Pedido de feedback de ritmo na trilha (5 perguntas/sessão) e UI mais limpa no progresso.
+- **Impacto no Sistema:** Só frontend do quiz de trilha; sem migration.
+
+---
+
+## [2026-07-23] — Celebração de trilha: baú, confete e selo Gabaritou
+
+- **O que foi alterado:**
+  - `Confetti.tsx` — queda com gravidade + formas (chip/diamante/spark), paleta InfoPlay (sem burst radial genérico).
+  - `TreasureChest.tsx` — baú com ripas/fecho/faixa metálica; fases shake → abrir → burst de partículas/XP.
+  - `RewardScreen.tsx` — remove troféu genérico + “Perfeito! 🎉”; selo **Gabaritou / 100%** no acerto total; títulos sem emoji.
+- **Por que foi alterado:** Pedido de UI — celebração da trilha estava genérica e animação básica.
+- **Impacto no Sistema:** Só frontend de recompensa do quiz/trilha.
+
+---
+
 ## [2026-07-22] — Menu lateral mobile + Gestor/Professor reorganizados por módulo (7 trilhas)
 
 - **O que foi alterado:**

@@ -15,6 +15,7 @@ export interface AlunoCheckins {
   porAtividade: Record<string, boolean>;
 }
 
+/** Checklist plano de atividades ativas + entregas por aluno (sem árvore de módulos). */
 export async function fetchTurmaCheckinsData(
   supabase: SupabaseClient,
   alunoIds: string[]
@@ -24,7 +25,12 @@ export async function fetchTurmaCheckinsData(
 }> {
   const { data: atividadesRaw } = await supabase
     .from("atividades")
-    .select("id, titulo, ordem_global, questoes:atividade_questoes(id)")
+    .select(
+      `
+      id, titulo, ordem_global,
+      questoes:atividade_questoes(id)
+    `
+    )
     .eq("ativo", true)
     .order("ordem_global", { ascending: true });
 

@@ -35,7 +35,8 @@ export function validateQuestaoResposta(
       return alt?.correta ?? false;
     }
 
-    case "complete_lacuna": {
+    case "complete_lacuna":
+    case "resposta_digitada": {
       const texto =
         resposta.texto ??
         alts.find((a) => a.id === resposta.alternativaId)?.texto ??
@@ -73,7 +74,10 @@ export function buildRespostaJson(
   questao: QuestaoRespostaInput,
   resposta: RespostaAlunoInput
 ): Record<string, unknown> | null {
-  if (questao.tipo === "complete_lacuna") {
+  if (
+    questao.tipo === "complete_lacuna" ||
+    questao.tipo === "resposta_digitada"
+  ) {
     const texto =
       resposta.texto ??
       questao.alternativas?.find((a) => a.id === resposta.alternativaId)?.texto;

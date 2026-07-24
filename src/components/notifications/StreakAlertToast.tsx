@@ -1,8 +1,7 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { Flame } from "@/lib/icons/game";
-import { X } from "lucide-react";
+import { CrossMark, Flame } from "@/lib/icons/game";
 import { elasticPopIn } from "@/lib/motion/presets";
 
 interface StreakAlertToastProps {
@@ -48,7 +47,7 @@ export function StreakAlertToast({
               className="rounded-lg p-1 text-muted hover:text-foreground"
               aria-label="Fechar"
             >
-              <X size={16} />
+              <CrossMark size={16} />
             </button>
           </div>
         </motion.div>

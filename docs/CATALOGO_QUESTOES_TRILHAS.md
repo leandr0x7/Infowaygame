@@ -2,7 +2,7 @@
 
 Gerado em **2026-07-08** a partir de `supabase/seed_conteudo.sql` (Fase 1) + export Supabase da trilha `informatica_avancada` (estrutura: trilha → módulo → lição → questão → alternativas).
 
-> **Legenda:** ✅ = alternativa correta. Tipos: `multipla_escolha`, `verdadeiro_falso`, `complete_lacuna`, `ordenacao_blocos`, `pratica_windows`.
+> **Legenda:** ✅ = alternativa correta. Tipos: `multipla_escolha`, `verdadeiro_falso`, `complete_lacuna`, `ordenacao_blocos`, `resposta_digitada`, `pratica_windows`.
 
 ## Resumo
 

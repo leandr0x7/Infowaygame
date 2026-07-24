@@ -3,12 +3,55 @@
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import {
+  BookOpen,
+  ChevronLeft,
+  ClipboardList,
+  Gamepad2,
+  GraduationCap,
+  KeyRound,
+  Layers,
+  LayoutDashboard,
+  Menu,
+  ShieldCheck,
+  Sparkles,
+  Users2,
+  X,
+  type LucideIcon,
+} from "lucide-react";
+
+const SIDEBAR_COLLAPSED_KEY = "infoplay-panel-sidebar-collapsed";
+
+/** Chaves serializáveis — layouts Server não podem passar componentes Lucide. */
+export type PanelNavIconKey =
+  | "dashboard"
+  | "clipboard"
+  | "users"
+  | "book"
+  | "sparkles"
+  | "gamepad"
+  | "layers"
+  | "graduation"
+  | "key"
+  | "shield";
+
+const PANEL_ICONS: Record<PanelNavIconKey, LucideIcon> = {
+  dashboard: LayoutDashboard,
+  clipboard: ClipboardList,
+  users: Users2,
+  book: BookOpen,
+  sparkles: Sparkles,
+  gamepad: Gamepad2,
+  layers: Layers,
+  graduation: GraduationCap,
+  key: KeyRound,
+  shield: ShieldCheck,
+};
 
 export interface PanelNavItem {
   href: string;
   label: string;
-  icon?: (props: { size?: number; className?: string }) => ReactNode;
+  icon?: PanelNavIconKey;
   /** Marca visualmente o item como destaque (ex.: Super Painel). */
   highlight?: boolean;
   exact?: boolean;
@@ -45,7 +88,22 @@ export function PanelSidebarLayout({
 }: PanelSidebarLayoutProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   const [lastPathname, setLastPathname] = useState(pathname);
+
+  useEffect(() => {
+    if (localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === "true") {
+      setCollapsed(true);
+    }
+  }, []);
+
+  function toggleCollapsed() {
+    setCollapsed((prev) => {
+      const next = !prev;
+      localStorage.setItem(SIDEBAR_COLLAPSED_KEY, String(next));
+      return next;
+    });
+  }
 
   // Fecha o drawer automaticamente ao navegar para outra rota. Ajuste de
   // estado durante a renderização (não em efeito) evita re-renders em cascata.
@@ -87,7 +145,7 @@ export function PanelSidebarLayout({
       <nav className="flex-1 overflow-y-auto px-3 py-2 space-y-1">
         {items.map((item) => {
           const active = isActive(item);
-          const Icon = item.icon;
+          const Icon = item.icon ? PANEL_ICONS[item.icon] : null;
           return (
             <Link
               key={item.href}
@@ -109,12 +167,16 @@ export function PanelSidebarLayout({
 
       <div className="border-t border-surface-border px-3 py-3 space-y-1">
         {footerItems?.map((item) => {
-          const Icon = item.icon;
+          const Icon = item.icon ? PANEL_ICONS[item.icon] : null;
           return (
             <Link
               key={item.href}
               href={item.href}
-              className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted hover:bg-surface-border/60 hover:text-foreground transition-colors"
+              className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
+                item.highlight
+                  ? "text-accent hover:bg-accent/10"
+                  : "text-muted hover:bg-surface-border/60 hover:text-foreground"
+              }`}
             >
               {Icon && <Icon size={18} className="shrink-0" />}
               <span className="truncate">{item.label}</span>
@@ -160,26 +222,46 @@ export function PanelSidebarLayout({
         />
       )}
 
-      {/* Sidebar: drawer no mobile, fixa no desktop */}
+      {/* Sidebar: drawer no mobile, fixa no desktop (recolhível) */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col border-r border-surface-border bg-surface-elevated transition-transform duration-200 md:sticky md:top-0 md:z-auto md:h-screen md:w-64 md:max-w-none md:shrink-0 md:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col border-r border-surface-border bg-surface-elevated transition-transform duration-200 md:sticky md:top-0 md:z-auto md:h-screen md:w-64 md:max-w-none md:shrink-0 ${
           open ? "translate-x-0" : "-translate-x-full"
-        }`}
+        } ${collapsed ? "md:hidden" : "md:translate-x-0"}`}
       >
-        <div className="flex items-center justify-end px-3 pt-3 md:hidden">
+        <div className="flex items-center justify-end px-3 pt-3">
           <button
             type="button"
             onClick={() => setOpen(false)}
             aria-label="Fechar menu"
-            className="rounded-lg p-2 text-muted hover:bg-surface-border/60 hover:text-foreground"
+            className="rounded-lg p-2 text-muted hover:bg-surface-border/60 hover:text-foreground md:hidden"
           >
             <X size={20} />
+          </button>
+          <button
+            type="button"
+            onClick={toggleCollapsed}
+            aria-label="Recolher menu"
+            className="hidden rounded-lg p-2 text-muted hover:bg-surface-border/60 hover:text-foreground md:inline-flex"
+          >
+            <ChevronLeft size={20} />
           </button>
         </div>
         <div className="flex flex-1 flex-col overflow-y-auto">{navContent}</div>
       </aside>
 
       <main className="flex-1 min-w-0">
+        {collapsed && (
+          <div className="sticky top-0 z-20 hidden border-b border-surface-border bg-background px-4 py-3 md:block">
+            <button
+              type="button"
+              onClick={toggleCollapsed}
+              aria-label="Abrir menu"
+              className="rounded-lg p-2 -ml-2 text-foreground hover:bg-surface-elevated"
+            >
+              <Menu size={22} />
+            </button>
+          </div>
+        )}
         <div className="mx-auto max-w-5xl px-4 py-6">{children}</div>
       </main>
     </div>

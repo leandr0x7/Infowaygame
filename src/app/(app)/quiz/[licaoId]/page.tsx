@@ -108,6 +108,7 @@ function QuizRunner({
         streak={session.quizResult.dias_consecutivos ?? streak}
         showFlame={Boolean(session.quizResult.ofensiva_contou)}
         revisao={Boolean(session.quizResult.revisao)}
+        tempoMs={session.quizResult.tempo_ms}
         onContinue={session.handleContinue}
       />
     );
@@ -146,12 +147,13 @@ function QuizRunner({
         confirmLeave={quizEmAndamento}
         confirmMessage="Tem certeza? Seu progresso nesta lição fica salvo, mas você sairá da tentativa atual."
       />
-      <div className="flex items-center justify-between">
-        <span className="text-sm text-muted">
-          {session.currentIndex + 1} / {session.total}
-          {isReview ? " · revisão" : ""}
-        </span>
-        <div className="h-2.5 flex-1 mx-4 rounded-full bg-surface-border overflow-hidden">
+      <div className="flex items-center gap-3">
+        {isReview ? (
+          <span className="shrink-0 text-xs font-medium uppercase tracking-wide text-muted">
+            revisão
+          </span>
+        ) : null}
+        <div className="h-2.5 flex-1 rounded-full bg-surface-border overflow-hidden">
           <motion.div
             className={`h-full rounded-full ${
               flashProgress ? "bg-white animate-progress-flash" : "bg-accent"

@@ -49,23 +49,49 @@ Os alunos podem escolher por qual assunto querem navegar dentro destas 7 trilhas
 
 ## 3. Padrão de evolução pedagógica (variantes de questões)
 
-Para fixação profunda, o banco armazena a mesma competência técnica em três formatos de dificuldade progressiva usando as tabelas `questoes` e `questao_variantes`.
+Para fixação profunda, a mesma competência técnica pode existir em formatos progressivos (`questoes` e, quando couber, `questao_variantes`).
 
 ### Formato 1: Múltipla escolha / VF (`multipla_escolha` / `verdadeiro_falso`)
 
-- **Objetivo:** Reconhecimento visual básico.
+- **Objetivo:** Reconhecimento e discriminação.
 - **Estrutura:** Pergunta direta com 4 alternativas (apenas 1 correta).
+- **Distratores:** 3 falsas **plausíveis e controversas** (erros comuns reais). Proibido absurdo óbvio ou enunciado que já entrega a resposta.
 
 ### Formato 2: Completar lacuna (`complete_lacuna`)
 
-- **Objetivo:** Lembrança de termos e sintaxe exata.
-- **Estrutura:** O enunciado contém a marcação `_____`. A tabela de alternativas guarda os termos de preenchimento, onde o correto deve bater exatamente com o que o aluno digitar ou selecionar do bloco.
+- **Objetivo:** Lembrança de termos e sintaxe com apoio visual.
+- **Estrutura:** O enunciado contém `_____`. A UI pode mostrar chips + campo “digite”. Alternativas guardam termos; o correto deve bater com o digitado/selecionado.
 
 ### Formato 3: Ordenação de blocos (`ordenacao_blocos`)
 
-- **Objetivo:** Construção lógica (perfeito para fórmulas de Excel ou caminhos do Windows).
-- **Estrutura:** A tabela `alternativas` armazena os pedaços da resposta e o campo `ordem` (inteiro) dita a sequência exata.
-  - *Exemplo:* `[=SOMASE(]` (ordem 1), `[A1:A10;]` (ordem 2), `[">50") ]` (ordem 3).
+- **Objetivo:** Montar uma sequência em que a **ordem importa de verdade**.
+- **Quando usar (válido):**
+  - Passo a passo / procedimento (menu → comando → resultado; fórmula montada).
+  - Ordem temporal ou hierárquica (“quem vem primeiro”, gerações, camadas).
+  - Ordem de velocidade / magnitude / prioridade (mais rápido → mais lento, etc.).
+  - Funções e sintaxe (pedaços de fórmula/caminho que só fecham numa ordem).
+- **Quando NÃO usar:** se **qualquer** ordenação dos blocos for igualmente correta ou a ordem for arbitrária (lista de exemplos sem relação). Nesse caso → MC / lacuna / digitar.
+- **Estrutura:** `alternativas` com pedaços e `ordem` (inteiro) da sequência correta.
+  - *Exemplo:* `[=SOMASE(]` → `[A1:A10;]` → `[">50") ]`.
+
+### Formato 4: Resposta digitada (`resposta_digitada`)
+
+- **Objetivo:** Evocar o termo/atalho **sem** chips nem alternativas na tela (só input).
+- **Uso:** Somente `dificuldade = basico` (respostas curtas: `Ctrl+B`, `negrito`, `Writer`, etc.).
+- **Gabarito:** Uma ou mais alternativas com `correta = true` (sinônimos aceitos); a UI **não** as exibe.
+- **Não** substitui lacuna intermediária/avançada.
+
+### Revisão espaçada (obrigatório ao seedar variantes)
+
+- O trio pedagógico continua válido, mas **proibido** colocar 2+ formas do **mesmo conceito** na mesma lição ou em lições consecutivas.
+- Distância mínima: **≥ 3 lições** (ou módulo seguinte) entre variantes do mesmo conceito.
+- Primeira exposição: preferir `multipla_escolha` ou `resposta_digitada` (se básico). Formas seguintes = **revisão** mais à frente na trilha.
+
+### Títulos de lição
+
+- Títulos **amplos** (ex.: “Formatação de texto”, “Página e layout”).
+- **Proibido** micro-tópico que force cluster (“Atalhos de negrito e realce”).
+- Cada lição ativa: **exatamente 5 questões**, misturando assuntos do módulo.
 
 ---
 
@@ -89,6 +115,8 @@ VALUES
   1
 );
 ```
+
+> Nota: no schema real a FK de lição passa por `quiz_id` → `quizzes` → `licoes`; `tipo` é a coluna enum `questao_tipo`.
 
 ### Tabela `alternativas`
 
@@ -126,6 +154,7 @@ VALUES
 - **NUNCA** mude a estrutura das rotas sem garantir que o middleware/proxy valide se o usuário está logado no Supabase.
 - Ao criar queries de sorteio na Arena (`arena_questoes`), aplique o filtro `WHERE trilha_slug != 'informatica_avancada'` por padrão, a menos que o parâmetro do usuário explicitamente autorize a trilha avançada.
 - **Moedas / loja:** saldo em `profiles.moedas`; coleta via conquistas (`coletar_moedas_conquista`); gastos em `loja_itens` (restaurar ofensiva, tags, molduras). Não misturar com Atividades.
+- Ao seedar conteúdo: respeitar §3 (espaçamento de variantes, títulos amplos, distratores, ordenação só procedural, `resposta_digitada` só em básico).
 
 ## 📏 6. DIRETRIZ DE ESCALA DE CONTEÚDO (META: 100 LIÇÕES)
 - Cada uma das 7 trilhas essenciais deve evoluir progressivamente até atingir a meta de **100 lições**.

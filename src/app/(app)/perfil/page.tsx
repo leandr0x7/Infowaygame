@@ -222,7 +222,7 @@ export default function PerfilPage() {
           profile_id: user.id,
         }))
       );
-      setBadges(badgesList.unlocked);
+      setBadges(badgesList.all);
       setBadgesTotal(badgesList.totalCount);
       setTurmaData(turma);
       setPontosArena(pa);

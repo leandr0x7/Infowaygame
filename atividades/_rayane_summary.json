@@ -1,0 +1,24 @@
+{
+  "pdfTotalUniqueNums": 80,
+  "excludedIaIot": 33,
+  "keptAfterExclude": 45,
+  "collisionsWithTrails": 0,
+  "usableWithoutDuplicate": 45,
+  "usableByCat": {
+    "IPD": 4,
+    "EXCEL": 1,
+    "WORD": 35,
+    "WORKSPACE": 1,
+    "TECLADO": 2,
+    "SEGURANCA": 2
+  },
+  "keptByCat": {
+    "IPD": 4,
+    "EXCEL": 1,
+    "WORD": 35,
+    "WORKSPACE": 1,
+    "TECLADO": 2,
+    "SEGURANCA": 2
+  },
+  "collisions": []
+}

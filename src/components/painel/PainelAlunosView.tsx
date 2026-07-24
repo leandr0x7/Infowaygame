@@ -172,6 +172,37 @@ export function PainelAlunosView() {
 
   const horarios = horariosParaDia(dia);
 
+  const turmasById = useMemo(() => {
+    const map = new Map<string, PainelTurma>();
+    for (const t of turmas) map.set(t.id, t);
+    return map;
+  }, [turmas]);
+
+  const alunosPorTurma = useMemo(() => {
+    type Grupo = { key: string; label: string; alunos: PainelAluno[] };
+    const groups = new Map<string, Grupo>();
+
+    for (const a of alunos) {
+      const key = a.turma_id ?? "__sem_turma__";
+      let g = groups.get(key);
+      if (!g) {
+        const t = a.turma_id ? turmasById.get(a.turma_id) : null;
+        const label = t
+          ? `${t.professor_nome} · ${t.dia_semana} · ${t.turno}`
+          : a.turma_id
+            ? `${a.professor_nome ?? "Turma"} · ${a.dia_semana ?? "—"} · ${a.turno ?? ""}`
+            : "Sem turma";
+        g = { key, label, alunos: [] };
+        groups.set(key, g);
+      }
+      g.alunos.push(a);
+    }
+
+    return [...groups.values()].sort((a, b) =>
+      a.label.localeCompare(b.label, "pt-BR")
+    );
+  }, [alunos, turmasById]);
+
   return (
     <div className="space-y-4">
       <div>
@@ -217,28 +248,47 @@ export function PainelAlunosView() {
       {loading ? (
         <p className="text-sm text-muted">Carregando…</p>
       ) : (
-        <div className="space-y-2">
-          {alunos.map((a) => (
-            <Card
-              key={a.id}
-              className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
-            >
-              <div className="min-w-0">
-                <p className="font-semibold truncate">{a.display_name}</p>
-                <p className="text-xs text-muted truncate">
-                  @{a.username} · {a.professor_nome ?? "—"} ·{" "}
-                  {a.dia_semana ?? "—"} {a.turno ?? ""}
-                </p>
+        <div className="space-y-4">
+          {alunosPorTurma.map((grupo) => (
+            <div key={grupo.key} className="space-y-2">
+              <div className="flex items-baseline justify-between gap-2 px-0.5">
+                <h3 className="text-sm font-bold text-foreground">
+                  {grupo.label}
+                </h3>
+                <span className="text-[11px] text-muted tabular-nums">
+                  {grupo.alunos.length}{" "}
+                  {grupo.alunos.length === 1 ? "aluno" : "alunos"}
+                </span>
               </div>
-              <Button
-                type="button"
-                size="sm"
-                variant="outline"
-                onClick={() => abrirEdit(a)}
-              >
-                Editar
-              </Button>
-            </Card>
+              {grupo.alunos.map((a) => (
+                <Card
+                  key={a.id}
+                  className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
+                >
+                  <div className="min-w-0">
+                    <p className="font-semibold truncate">{a.display_name}</p>
+                    <p className="text-xs text-muted truncate">
+                      @{a.username}
+                      {turmaId ? (
+                        <>
+                          {" "}
+                          · {a.professor_nome ?? "—"} · {a.dia_semana ?? "—"}{" "}
+                          {a.turno ?? ""}
+                        </>
+                      ) : null}
+                    </p>
+                  </div>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => abrirEdit(a)}
+                  >
+                    Editar
+                  </Button>
+                </Card>
+              ))}
+            </div>
           ))}
           {alunos.length === 0 && (
             <p className="text-sm text-muted">Nenhum aluno encontrado.</p>

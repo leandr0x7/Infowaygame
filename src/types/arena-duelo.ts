@@ -76,6 +76,8 @@ export interface AmigoComRanking {
   avatar_url: string | null;
   username: string;
   codigo_aluno: string | null;
+  /** student | teacher | admin — selo só para teacher */
+  role?: string | null;
   liga_nome: string;
   liga_slug: string;
   pontos_temporada: number;

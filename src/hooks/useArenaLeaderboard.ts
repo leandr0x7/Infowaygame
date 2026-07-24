@@ -14,6 +14,8 @@ export interface ArenaLeaderboardEntry {
   pontos_temporada: number;
   patente_slug: string | null;
   eu: boolean;
+  /** student | teacher | admin — selo verificado só para teacher */
+  role?: string | null;
 }
 
 function parseLeaderboard(data: unknown): ArenaLeaderboardEntry[] {

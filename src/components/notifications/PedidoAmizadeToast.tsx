@@ -3,8 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { UserPlus } from "@/lib/icons/game";
-import { X } from "lucide-react";
+import { CrossMark, UserPlus } from "@/lib/icons/game";
 import type { Notificacao } from "@/types/database";
 
 interface PedidoAmizadeToastProps {
@@ -68,7 +67,7 @@ export function PedidoAmizadeToast({
               onDismiss();
             }}
           >
-            <X size={14} />
+            <CrossMark size={14} />
           </button>
         </motion.div>
       )}

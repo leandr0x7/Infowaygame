@@ -4,9 +4,13 @@ Critical rules to enforce automatically:
 
 1. Never mix `atividades` logic with Arena/Duelo systems.
 2. `informatica_avancada` must remain locked and excluded from global Arena matches by default.
-3. Keep the 3-step pedagogical evolution pattern (`multipla_escolha` → `complete_lacuna` → `ordenacao_blocos`) when creating variants.
-4. Always use exact column names and matching structures specified in the model section of `INFO_ARCH.md`.
-5. Ao concluir alterações estruturais, acrescente uma entrada datada ao `CHANGELOG.md` na raiz do projeto.
+3. When creating variants of the same concept, keep the pedagogical forms (`multipla_escolha` → `complete_lacuna` → `ordenacao_blocos`, and `resposta_digitada` when basic) but **never** place 2+ forms of the same concept in the same lesson or consecutive lessons — space them ≥ 3 lessons apart (spaced review).
+4. Lesson titles must be broad thematic labels, never micro-topics that cluster lookalike questions.
+5. `ordenacao_blocos` when order truly matters (steps, who-comes-first, speed/priority, formula/function pieces). If any shuffle is equally correct → MC / lacuna / digitar instead.
+6. `multipla_escolha` needs 3 plausible controversial distractors (common mistakes), never obvious junk.
+7. `resposta_digitada` = type-in only (no chips); only `dificuldade = basico` with short answers.
+8. Always use exact column names and matching structures specified in the model section of `INFO_ARCH.md`.
+9. Ao concluir alterações estruturais, acrescente uma entrada datada ao `CHANGELOG.md` na raiz do projeto.
 
 ### 📜 AUTOMATIC CHANGELOG ENFORCEMENT
 Before finalizing ANY task, code generation, refactoring, or database migration, you MUST automatically append a new entry to the `CHANGELOG.md` file at the root.

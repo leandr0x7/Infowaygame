@@ -1,15 +1,10 @@
 import { redirect } from "next/navigation";
-import {
-  LayoutDashboard,
-  ClipboardList,
-  Users2,
-  BookOpen,
-  Sparkles,
-  Gamepad2,
-} from "lucide-react";
 import { createClient, getSessionUser } from "@/lib/supabase/server";
 import { canAccessProfessorPanel, isSuperAdminEmail } from "@/lib/auth/super-admin";
-import { PanelSidebarLayout, type PanelNavItem } from "@/components/admin/PanelSidebarLayout";
+import {
+  PanelSidebarLayout,
+  type PanelNavItem,
+} from "@/components/admin/PanelSidebarLayout";
 import { BackLink } from "@/components/ui/BackLink";
 
 export default async function AdminLayout({
@@ -34,17 +29,16 @@ export default async function AdminLayout({
   const isDev = isSuperAdminEmail(user.email);
 
   const items: PanelNavItem[] = [
-    { href: "/professor", label: "Painel", icon: LayoutDashboard, exact: true },
-    { href: "/professor/atividades", label: "Atividades", icon: ClipboardList },
-    { href: "/professor/turmas", label: "Turmas", icon: Users2 },
-    { href: "/professor/questoes", label: "Perguntas", icon: BookOpen },
+    { href: "/professor", label: "Painel", icon: "dashboard", exact: true },
+    { href: "/professor/atividades", label: "Atividades", icon: "clipboard" },
+    { href: "/professor/turmas", label: "Turmas", icon: "users" },
   ];
 
   if (isDev) {
     items.unshift({
       href: "/painel",
       label: "Super Painel",
-      icon: Sparkles,
+      icon: "sparkles",
       highlight: true,
     });
   }
@@ -56,7 +50,7 @@ export default async function AdminLayout({
       subtitle={profile?.display_name ?? user.email ?? undefined}
       items={items}
       footerItems={[
-        { href: "/aprender", label: "Ir para o jogo", icon: Gamepad2 },
+        { href: "/aprender", label: "Ir para o jogo", icon: "gamepad" },
       ]}
     >
       <div className="space-y-4">

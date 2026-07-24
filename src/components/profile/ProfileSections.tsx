@@ -6,6 +6,7 @@ import { AVATAR_FACE_CLASS, isRemoteAvatarUrl } from "@/lib/avatars";
 import { motion } from "framer-motion";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import {
+  Coins,
   Flame,
   Zap,
   Award,
@@ -14,6 +15,7 @@ import {
   Star,
   Trophy,
   Medal,
+  Lock,
   type AppIcon,
 } from "@/lib/icons/game";
 import { formatXp } from "@/lib/gamification/xp";
@@ -30,9 +32,12 @@ import { diasStreakAtivos, streakFlameState } from "@/lib/gamification/streak";
 import { profileDisplayName } from "@/lib/profile/display-name";
 import { OnlineStatusDot } from "@/components/social/OnlineStatusDot";
 import { onlineStatusLabel } from "@/lib/presence/online";
+import {
+  isTeacherAccount,
+  TeacherVerifiedBadge,
+} from "@/components/profile/TeacherVerifiedBadge";
 
 const COLLAPSED_BADGE_LIMIT = 6;
-
 const BADGE_ICONS: Record<string, AppIcon> = {
   star: Star,
   flame: Flame,
@@ -96,28 +101,17 @@ function ProfileAvatar({
   const name = profileDisplayName(profile);
   const initial = name.charAt(0).toUpperCase();
   const frame = molduraCssClass?.trim() || "border-2 border-accent/40";
-  const badgeSize = Math.max(26, Math.round(size * 0.28));
+  const badgeSize = Math.max(22, Math.round(size * 0.26));
 
   const teacherBadge = showTeacherBadge ? (
     <span
-      className="absolute z-10 flex items-center justify-center rounded-full border-2 border-[#8b6914] shadow-[0_2px_6px_rgba(139,105,20,0.5),inset_0_1px_0_rgba(255,255,255,0.5)]"
+      className="absolute z-10"
       style={{
-        width: badgeSize,
-        height: badgeSize,
-        left: -2,
-        bottom: 2,
-        backgroundImage:
-          "radial-gradient(circle at 30% 25%, #fff6b0 0%, #ffd54a 35%, #d4a017 70%, #8b6914 100%)",
+        left: -6,
+        bottom: -2,
       }}
-      title="Professor"
-      aria-label="Professor"
     >
-      <span
-        className="font-black leading-none text-[#5c3d0a] drop-shadow-[0_1px_0_rgba(255,255,255,0.35)]"
-        style={{ fontSize: badgeSize * 0.5 }}
-      >
-        P
-      </span>
+      <TeacherVerifiedBadge size={badgeSize} labelSide="top" />
     </span>
   ) : null;
 
@@ -167,8 +161,7 @@ export function ProfileHeader({
   molduraCssClass = null,
 }: ProfileHeaderProps) {
   const showPresence = !isOwn && online !== null;
-  const isTeacher =
-    profile.role === "teacher" || profile.role === "admin";
+  const isTeacher = isTeacherAccount(profile.role);
   const patente =
     pontosArena != null ? getPatente(pontosArena, isTop3Global) : null;
 
@@ -586,12 +579,80 @@ function selectCollapsedBadges(unlocked: BadgeDisplay[]): BadgeDisplay[] {
 
 interface BadgesListProps {
   badges: BadgeDisplay[];
-  /** Total no catálogo (inclui bloqueadas não carregadas). */
+  /** Total no catálogo (fallback quando `badges` já inclui bloqueadas). */
   totalCount?: number;
   isOwn?: boolean;
   onColetar?: (badgeId: string) => void | Promise<void>;
   onColetarTodas?: () => void | Promise<void>;
   coletando?: boolean;
+}
+
+function UnlockedBadgeRow({
+  badge: b,
+  isOwn,
+  coletando,
+  onColetar,
+}: {
+  badge: BadgeDisplay;
+  isOwn: boolean;
+  coletando: boolean;
+  onColetar?: (badgeId: string) => void | Promise<void>;
+}) {
+  const podeColetar = isOwn && !b.moedas_coletadas && Boolean(onColetar);
+
+  return (
+    <Card
+      className={`flex flex-row items-center gap-3 px-3 py-3 sm:gap-4 sm:px-4 border-accent/40 bg-accent/5 ring-1 ring-accent/25 ${
+        podeColetar ? "ring-yellow-400/35" : ""
+      }`}
+    >
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-accent/50 bg-accent/15 text-accent sm:h-12 sm:w-12">
+        <BadgeIcon icone={b.icone} />
+      </div>
+      <div className="min-w-0 flex-1 text-left">
+        <p className="text-sm font-semibold leading-snug">{b.nome}</p>
+        {b.desbloqueado_em && (
+          <p className="text-[10px] text-muted">
+            {new Date(b.desbloqueado_em).toLocaleDateString("pt-BR")}
+          </p>
+        )}
+        {isOwn && !podeColetar && (b.recompensa_moedas ?? 0) > 0 && (
+          <span className="mt-0.5 inline-flex items-center gap-1 text-[10px] font-bold text-yellow-300/80">
+            <Coins size={12} className="shrink-0" />
+            +{b.recompensa_moedas}
+          </span>
+        )}
+      </div>
+      {podeColetar ? (
+        <button
+          type="button"
+          disabled={coletando}
+          onClick={() => void onColetar?.(b.id)}
+          className="inline-flex shrink-0 items-center gap-1 rounded-full bg-yellow-400 px-3 py-1.5 text-[11px] font-black text-[#1a1400] disabled:opacity-60"
+        >
+          <Coins size={14} className="shrink-0" />
+          +{b.recompensa_moedas ?? 10}
+        </button>
+      ) : null}
+    </Card>
+  );
+}
+
+function LockedBadgeRow({ badge: b }: { badge: BadgeDisplay }) {
+  return (
+    <Card className="flex flex-row items-center gap-3 px-3 py-3 sm:gap-4 sm:px-4 border-surface-border/80 bg-surface/40 opacity-70">
+      <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-surface-border bg-surface-elevated text-muted grayscale sm:h-12 sm:w-12">
+        <BadgeIcon icone={b.icone} className="opacity-40" />
+        <span className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full border border-surface-border bg-surface-elevated">
+          <Lock size={10} className="text-muted" />
+        </span>
+      </div>
+      <div className="min-w-0 flex-1 text-left">
+        <p className="text-sm font-medium leading-snug text-muted">{b.nome}</p>
+        <p className="text-[10px] text-muted/70">Bloqueada</p>
+      </div>
+    </Card>
+  );
 }
 
 export function BadgesList({
@@ -604,20 +665,22 @@ export function BadgesList({
 }: BadgesListProps) {
   const [expanded, setExpanded] = useState(false);
   const desbloqueadas = badges.filter((b) => b.desbloqueado);
+  const bloqueadas = badges.filter((b) => !b.desbloqueado);
   const pendentes = desbloqueadas.filter((b) => !b.moedas_coletadas);
   const total = totalCount ?? badges.length;
   const canCollapse = desbloqueadas.length > COLLAPSED_BADGE_LIMIT;
-  const visible =
+  const visibleUnlocked =
     expanded || !canCollapse
       ? desbloqueadas
       : selectCollapsedBadges(desbloqueadas);
 
   return (
     <motion.div
+      id="conquistas"
       initial="hidden"
       animate="visible"
       variants={staggerContainer}
-      className="mt-8"
+      className="mt-8 scroll-mt-24"
     >
       <div className="mb-3 flex items-end justify-between gap-2">
         <h2 className="text-lg font-bold">Conquistas</h2>
@@ -625,90 +688,91 @@ export function BadgesList({
           {desbloqueadas.length}/{total}
         </span>
       </div>
-      <p className="text-xs text-muted mb-3">
-        Mostrando só as medalhas que você já desbloqueou. Continue jogando para
-        conquistar as demais.
-      </p>
       {isOwn && pendentes.length > 0 && onColetarTodas && (
-        <button
-          type="button"
-          disabled={coletando}
-          onClick={() => void onColetarTodas()}
-          className="mb-3 w-full rounded-xl bg-yellow-400/15 border border-yellow-400/40 px-3 py-2.5 text-sm font-bold text-yellow-300 hover:bg-yellow-400/25 disabled:opacity-60"
-        >
-          {coletando
-            ? "Coletando…"
-            : `Coletar todas (${pendentes.length}) · +${pendentes.reduce((s, b) => s + (b.recompensa_moedas ?? 0), 0)} moedas`}
-        </button>
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-yellow-400/40 bg-yellow-400/10 px-3 py-2.5">
+          <span className="inline-flex items-center gap-1.5 text-sm font-bold text-yellow-300">
+            <Coins size={16} className="shrink-0" />
+            +{pendentes.reduce((s, b) => s + (b.recompensa_moedas ?? 0), 0)} moedas
+          </span>
+          <button
+            type="button"
+            disabled={coletando}
+            onClick={() => void onColetarTodas()}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-yellow-400 px-3 py-1.5 text-xs font-black text-[#1a1400] hover:bg-yellow-300 disabled:opacity-60"
+          >
+            <Coins size={14} className="shrink-0" />
+            {coletando ? "Coletando…" : `Coletar todas (${pendentes.length})`}
+          </button>
+        </div>
       )}
-      {desbloqueadas.length === 0 ? (
+      {desbloqueadas.length === 0 && bloqueadas.length === 0 ? (
         <Card className="py-6 text-center">
           <p className="text-sm text-muted">
-            Nenhuma conquista ainda. Complete lições, ofensiva e Arena para
-            desbloquear!
-          </p>
-          <p className="text-[10px] text-muted mt-2 tabular-nums">
-            {total} conquistas disponíveis no jogo
+            Nenhuma conquista disponível no momento.
           </p>
         </Card>
       ) : (
         <>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {visible.map((b) => {
-              const podeColetar =
-                isOwn && !b.moedas_coletadas && Boolean(onColetar);
-              return (
-                <motion.div key={b.id} variants={fadeInUp} layout>
-                  <Card
-                    className={`flex flex-col items-center gap-2 py-4 text-center border-accent/40 bg-accent/5 ${
-                      podeColetar ? "ring-1 ring-yellow-400/35" : ""
-                    }`}
-                  >
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full border border-accent/50 bg-accent/15 text-accent">
-                      <BadgeIcon icone={b.icone} />
-                    </div>
-                    <p className="text-sm font-semibold leading-snug px-1">
-                      {b.nome}
-                    </p>
-                    {b.desbloqueado_em && (
-                      <p className="text-[10px] text-muted">
-                        {new Date(b.desbloqueado_em).toLocaleDateString("pt-BR")}
-                      </p>
-                    )}
-                    {podeColetar ? (
-                      <button
-                        type="button"
-                        disabled={coletando}
-                        onClick={() => void onColetar?.(b.id)}
-                        className="mt-1 rounded-full bg-yellow-400 px-3 py-1 text-[11px] font-black text-[#1a1400] disabled:opacity-60"
-                      >
-                        Coletar +{b.recompensa_moedas ?? 10}
-                      </button>
-                    ) : null}
-                  </Card>
-                </motion.div>
-              );
-            })}
-          </div>
-          {canCollapse && (
-            <button
-              type="button"
-              onClick={() => setExpanded((e) => !e)}
-              className="mt-4 mx-auto flex items-center gap-1.5 text-sm font-medium text-accent"
-              aria-expanded={expanded}
-            >
-              {expanded ? (
-                <>
-                  Ver menos
-                  <ChevronUp size={16} />
-                </>
-              ) : (
-                <>
-                  Ver conquistas
-                  <ChevronDown size={16} />
-                </>
+          {desbloqueadas.length > 0 && (
+            <div className="mb-4">
+              <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-accent/90">
+                Desbloqueadas
+              </p>
+              <div className="flex flex-col gap-2">
+                {visibleUnlocked.map((b) => (
+                  <motion.div key={b.id} variants={fadeInUp} layout>
+                    <UnlockedBadgeRow
+                      badge={b}
+                      isOwn={isOwn}
+                      coletando={coletando}
+                      onColetar={onColetar}
+                    />
+                  </motion.div>
+                ))}
+              </div>
+              {canCollapse && (
+                <button
+                  type="button"
+                  onClick={() => setExpanded((e) => !e)}
+                  className="mt-3 mx-auto flex items-center gap-1.5 text-sm font-medium text-accent"
+                  aria-expanded={expanded}
+                >
+                  {expanded ? (
+                    <>
+                      Ver menos
+                      <ChevronUp size={16} />
+                    </>
+                  ) : (
+                    <>
+                      Ver todas desbloqueadas
+                      <ChevronDown size={16} />
+                    </>
+                  )}
+                </button>
               )}
-            </button>
+            </div>
+          )}
+          {desbloqueadas.length === 0 && (
+            <Card className="mb-4 py-5 text-center">
+              <p className="text-sm text-muted">
+                Nenhuma conquista ainda. Complete lições, ofensiva e Arena para
+                desbloquear!
+              </p>
+            </Card>
+          )}
+          {bloqueadas.length > 0 && (
+            <div>
+              <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-muted">
+                A desbloquear
+              </p>
+              <div className="flex flex-col gap-2">
+                {bloqueadas.map((b) => (
+                  <motion.div key={b.id} variants={fadeInUp} layout>
+                    <LockedBadgeRow badge={b} />
+                  </motion.div>
+                ))}
+              </div>
+            </div>
           )}
         </>
       )}

@@ -2,6 +2,7 @@
 
 import { AuthGuard } from "@/components/auth/AuthGuard";
 import { AppShell } from "@/components/layout/AppShell";
+import { EntrySplash } from "@/components/layout/SplashScreen";
 
 export default function AppLayout({
   children,
@@ -9,8 +10,11 @@ export default function AppLayout({
   children: React.ReactNode;
 }) {
   return (
-    <AppShell>
-      <AuthGuard>{children}</AuthGuard>
-    </AppShell>
+    <>
+      <EntrySplash />
+      <AppShell>
+        <AuthGuard>{children}</AuthGuard>
+      </AppShell>
+    </>
   );
 }

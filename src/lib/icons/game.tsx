@@ -7,6 +7,7 @@
  */
 import type { CSSProperties, ReactElement } from "react";
 import type { IconType } from "react-icons";
+import Image from "next/image";
 import {
   GiArcheryTarget,
   GiBackwardTime,
@@ -66,7 +67,6 @@ import {
   GiTrashCan,
   GiTreasureMap,
   GiTrophyCup,
-  GiTwoCoins,
   GiWeightLiftingUp,
 } from "react-icons/gi";
 
@@ -183,7 +183,37 @@ export const Pencil = wrap(GiPencil, "Pencil");
 export const Trash2 = wrap(GiTrashCan, "Trash2");
 export const History = wrap(GiBackwardTime, "History");
 export const ArrowLeft = wrap(GiReturnArrow, "ArrowLeft");
-export const Coins = wrap(GiTwoCoins, "Coins");
+
+/** Moeda hexagonal InfoPlay (`public/icons/moeda.png`). */
+export const MOEDA_ICON_SRC = "/icons/moeda.png";
+
+export const Coins: GameIconComponent = function Coins({
+  size = 24,
+  className,
+  title,
+  style,
+  fillOpacity,
+  ...rest
+}) {
+  const px = typeof size === "string" ? Number.parseInt(size, 10) || 24 : size;
+  return (
+    <Image
+      src={MOEDA_ICON_SRC}
+      alt={title ?? "Moeda"}
+      width={px}
+      height={px}
+      className={`inline-block shrink-0 object-contain ${className ?? ""}`}
+      style={{
+        ...style,
+        ...(fillOpacity != null ? { opacity: fillOpacity } : null),
+      }}
+      unoptimized
+      aria-hidden={rest["aria-hidden"]}
+      aria-label={rest["aria-label"]}
+    />
+  );
+};
+
 export const TreasureMap = wrap(GiTreasureMap, "TreasureMap");
 export const BookCover = wrap(GiBookCover, "BookCover");
 export const Circle = wrap(GiRoundStar, "Circle");

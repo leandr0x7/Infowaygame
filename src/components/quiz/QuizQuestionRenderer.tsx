@@ -4,6 +4,7 @@ import type { Questao } from "@/types/database";
 import { QuestionCard } from "@/components/quiz/QuestionCard";
 import { CompleteLacunaCard } from "@/components/quiz/CompleteLacunaCard";
 import { OrdenacaoBlocosCard } from "@/components/quiz/OrdenacaoBlocosCard";
+import { RespostaDigitadaCard } from "@/components/quiz/RespostaDigitadaCard";
 
 export type QuizAnswerPayload =
   | { kind: "alternativa"; alternativaId: string; correta: boolean }
@@ -43,6 +44,23 @@ export function QuizQuestionRenderer({
               correta,
               texto: payload.texto,
               alternativaId: payload.alternativaId,
+            })
+          }
+        />
+      );
+
+    case "resposta_digitada":
+      return (
+        <RespostaDigitadaCard
+          questao={questao}
+          showResult={showResult}
+          resultCorrect={resultCorrect}
+          disabled={disabled}
+          onAnswer={(correta, payload) =>
+            onStructuredAnswer({
+              kind: "lacuna",
+              correta,
+              texto: payload.texto,
             })
           }
         />
@@ -92,5 +110,9 @@ export function QuizQuestionRenderer({
 }
 
 export function isStructuredQuestaoTipo(tipo: Questao["tipo"]): boolean {
-  return tipo === "complete_lacuna" || tipo === "ordenacao_blocos";
+  return (
+    tipo === "complete_lacuna" ||
+    tipo === "ordenacao_blocos" ||
+    tipo === "resposta_digitada"
+  );
 }

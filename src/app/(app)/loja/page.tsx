@@ -14,6 +14,7 @@ import {
   fetchLoja,
 } from "@/lib/data/loja";
 import type { LojaItem, LojaPayload } from "@/types/database";
+import { Coins } from "@/lib/icons/game";
 
 type Tab = "consumivel" | "tag" | "moldura";
 
@@ -154,9 +155,10 @@ function LojaPageContent() {
           <p className="text-[10px] uppercase text-muted font-bold tracking-wide">
             Seu saldo
           </p>
-          <p className="text-2xl font-black text-yellow-300 tabular-nums">
+          <p className="flex items-center gap-2 text-2xl font-black text-yellow-300 tabular-nums">
+            <Coins size={28} className="shrink-0" />
             {loja?.moedas ?? 0}
-            <span className="ml-1 text-sm font-semibold text-yellow-300/80">
+            <span className="text-sm font-semibold text-yellow-300/80">
               moedas
             </span>
           </p>
@@ -217,7 +219,8 @@ function LojaPageContent() {
                     />
                   )}
                 </div>
-                <p className="text-sm font-black text-yellow-300 tabular-nums shrink-0">
+                <p className="flex items-center gap-1 text-sm font-black text-yellow-300 tabular-nums shrink-0">
+                  <Coins size={18} className="shrink-0" />
                   {item.preco_moedas}
                 </p>
               </div>

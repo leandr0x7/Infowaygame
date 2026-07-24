@@ -1,0 +1,170 @@
+[
+  {
+    "n": 1,
+    "enunciado": "Recursos de IA e IoT podem ser utilizados em ambientes hospitalares, industriais, domésticos, entre outros",
+    "cat": "IA_IOT",
+    "key": "recursos de ia e iot podem ser utilizados em ambientes hospitalares, industriais, domesticos, entre outros"
+  },
+  {
+    "n": 7,
+    "enunciado": "Arduino é uma placa muito utilizada em projetos de IoT",
+    "cat": "IOT",
+    "key": "arduino e uma placa muito utilizada em projetos de iot"
+  },
+  {
+    "n": 9,
+    "enunciado": "IA e IoT significam, respectivamente: Inteligência Artificial e Internet das Coisas",
+    "cat": "IA_IOT",
+    "key": "ia e iot significam, respectivamente: inteligencia artificial e internet das coisas"
+  },
+  {
+    "n": 14,
+    "enunciado": "Um chatbot é um software programado para simular conversas humanas, seja por texto ou voz. Ele permite que usuários interajam com sistemas digitais para obter informações, tirar dúvidas ou resolver problemas de forma automatizada. Todos os chatbots utilizam IA.",
+    "cat": "IA",
+    "key": "um chatbot e um software programado para simular conversas humanas, seja por texto ou voz. ele permite que usuarios interajam com sistemas digitais para obter informacoes, tirar duvidas ou resolver problemas de forma automatizada. todos os chatbots utilizam ia."
+  },
+  {
+    "n": 15,
+    "enunciado": "O deep learning (ou aprendizado profundo) é uma subcategoria do aprendizado de máquina (machine learning) baseada em redes neurais artificiais com múltiplas camadas. Ele permite que computadores processem dados, reconheçam padrões complexos e tomem decisões de forma autônoma, aprendendo com grandes volumes de informações.",
+    "cat": "IA",
+    "key": "o deep learning (ou aprendizado profundo) e uma subcategoria do aprendizado de maquina (machine learning) baseada em redes neurais artificiais com multiplas camadas. ele permite que computadores processem dados, reconhecam padroes complexos e tomem decisoes de forma autonoma, aprendendo com grandes volumes de informacoes."
+  },
+  {
+    "n": 16,
+    "enunciado": "A NVIDIA Jetson Nano é muito utilizada no desenvolvimento de projetos IoT quando há a exigência de Inteligência Artificial (IA) e Visão Computacional, como câmeras inteligentes e robótica.",
+    "cat": "IA_IOT",
+    "key": "a nvidia jetson nano e muito utilizada no desenvolvimento de projetos iot quando ha a exigencia de inteligencia artificial (ia) e visao computacional, como cameras inteligentes e robotica."
+  },
+  {
+    "n": 51,
+    "enunciado": "Qual dos seguintes exemplos representa um dispositivo de IoT?",
+    "cat": "IOT",
+    "key": "qual dos seguintes exemplos representa um dispositivo de iot?"
+  },
+  {
+    "n": 53,
+    "enunciado": "Em uma arquitetura básica de IoT, os sensores têm como função principal:",
+    "cat": "IOT",
+    "key": "em uma arquitetura basica de iot, os sensores tem como funcao principal:"
+  },
+  {
+    "n": 54,
+    "enunciado": "Em um sistema IoT, os atuadores são componentes que:",
+    "cat": "IOT",
+    "key": "em um sistema iot, os atuadores sao componentes que:"
+  },
+  {
+    "n": 55,
+    "enunciado": "Qual situação representa corretamente o funcionamento de um sistema IoT?",
+    "cat": "IOT",
+    "key": "qual situacao representa corretamente o funcionamento de um sistema iot?"
+  },
+  {
+    "n": 56,
+    "enunciado": "O protocolo MQTT é bastante utilizado em IoT porque:",
+    "cat": "IOT",
+    "key": "o protocolo mqtt e bastante utilizado em iot porque:"
+  },
+  {
+    "n": 59,
+    "enunciado": "Em IoT, a interoperabilidade significa:",
+    "cat": "IOT",
+    "key": "em iot, a interoperabilidade significa:"
+  },
+  {
+    "n": 60,
+    "enunciado": "O firmware de um dispositivo IoT é:",
+    "cat": "IOT",
+    "key": "o firmware de um dispositivo iot e:"
+  },
+  {
+    "n": 61,
+    "enunciado": "A segurança de dispositivos IoT é uma preocupação porque:",
+    "cat": "IOT",
+    "key": "a seguranca de dispositivos iot e uma preocupacao porque:"
+  },
+  {
+    "n": 62,
+    "enunciado": "Um dispositivo IoT que mede a temperatura de uma sala e envia os dados para um servidor está realizando principalmente:",
+    "cat": "IOT",
+    "key": "um dispositivo iot que mede a temperatura de uma sala e envia os dados para um servidor esta realizando principalmente:"
+  },
+  {
+    "n": 63,
+    "enunciado": "Em uma arquitetura IoT, o chamado Edge Computing tem como característica:",
+    "cat": "IOT",
+    "key": "em uma arquitetura iot, o chamado edge computing tem como caracteristica:"
+  },
+  {
+    "n": 64,
+    "enunciado": "Em uma residência inteligente, um sensor de presença pode ser utilizado para:",
+    "cat": "IOT",
+    "key": "em uma residencia inteligente, um sensor de presenca pode ser utilizado para:"
+  },
+  {
+    "n": 65,
+    "enunciado": "Qual tecnologia é frequentemente utilizada para conectar dispositivos IoT de curto alcance?",
+    "cat": "IOT",
+    "key": "qual tecnologia e frequentemente utilizada para conectar dispositivos iot de curto alcance?"
+  },
+  {
+    "n": 66,
+    "enunciado": "Uma característica importante do Bluetooth Low Energy (BLE) é:",
+    "cat": "IOT",
+    "key": "uma caracteristica importante do bluetooth low energy (ble) e:"
+  },
+  {
+    "n": 67,
+    "enunciado": "A tecnologia LoRaWAN é especialmente adequada para:",
+    "cat": "IOT",
+    "key": "a tecnologia lorawan e especialmente adequada para:"
+  },
+  {
+    "n": 68,
+    "enunciado": "Qual alternativa apresenta corretamente a relação entre sensor e atuador?",
+    "cat": "IOT",
+    "key": "qual alternativa apresenta corretamente a relacao entre sensor e atuador?"
+  },
+  {
+    "n": 70,
+    "enunciado": "Em uma arquitetura IoT, a principal vantagem do Edge Computing em relação ao processamento exclusivamente em nuvem é:",
+    "cat": "IOT",
+    "key": "em uma arquitetura iot, a principal vantagem do edge computing em relacao ao processamento exclusivamente em nuvem e:"
+  },
+  {
+    "n": 71,
+    "enunciado": "O que caracteriza principalmente um sistema de Inteligência Artificial?",
+    "cat": "IA",
+    "key": "o que caracteriza principalmente um sistema de inteligencia artificial?"
+  },
+  {
+    "n": 75,
+    "enunciado": "O processamento de linguagem natural (PLN) está relacionado à capacidade de computadores:",
+    "cat": "IA",
+    "key": "o processamento de linguagem natural (pln) esta relacionado a capacidade de computadores:"
+  },
+  {
+    "n": 76,
+    "enunciado": "Qual das alternativas é um exemplo de aplicação de PLN?",
+    "cat": "IA",
+    "key": "qual das alternativas e um exemplo de aplicacao de pln?"
+  },
+  {
+    "n": 77,
+    "enunciado": "O reconhecimento facial é uma aplicação de IA relacionada principalmente à:",
+    "cat": "IA",
+    "key": "o reconhecimento facial e uma aplicacao de ia relacionada principalmente a:"
+  },
+  {
+    "n": 78,
+    "enunciado": "A visão computacional é um ramo da Inteligência Artificial que permite às máquinas \"enxergar\" e interpretar imagens ou vídeos. Ela utiliza algoritmos para extrair informações visuais, reconhecer padrões e tomar decisões",
+    "cat": "IA",
+    "key": "a visao computacional e um ramo da inteligencia artificial que permite as maquinas \"enxergar\" e interpretar imagens ou videos. ela utiliza algoritmos para extrair informacoes visuais, reconhecer padroes e tomar decisoes"
+  },
+  {
+    "n": 80,
+    "enunciado": "O aprendizado de máquina é conhecido em inglês como:",
+    "cat": "IA",
+    "key": "o aprendizado de maquina e conhecido em ingles como:"
+  }
+]

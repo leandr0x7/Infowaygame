@@ -28,7 +28,10 @@ export default async function GestorTurmasPage({
         <h2 className="text-2xl font-bold">Turmas</h2>
         <p className="text-sm text-muted mt-1">
           Todas as turmas com alunos matriculados e status de entrega de
-          atividades.
+          atividades.{" "}
+          <Link href="/gestor/turmas/checklist" className="text-accent hover:underline">
+            Ver checklist detalhado por aluno →
+          </Link>
         </p>
       </div>
 

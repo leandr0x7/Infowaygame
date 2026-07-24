@@ -18,6 +18,10 @@ import type { AmigoComRanking, TrilhaDueloSlug } from "@/types/arena-duelo";
 import { profilePublicName } from "@/lib/profile/display-name";
 import { feedbackSpring } from "@/lib/motion/presets";
 import { OnlineStatusDot } from "@/components/social/OnlineStatusDot";
+import {
+  isTeacherAccount,
+  TeacherVerifiedBadge,
+} from "@/components/profile/TeacherVerifiedBadge";
 
 interface DesafiarPopoverProps {
   amigo: AmigoComRanking;
@@ -206,8 +210,11 @@ export function AmigosGrid({
               </div>
             )}
             <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5 min-w-0">
                 <p className="font-semibold truncate">{profilePublicName(amigo)}</p>
+                {isTeacherAccount(amigo.role) ? (
+                  <TeacherVerifiedBadge size={16} />
+                ) : null}
                 <OnlineStatusDot online={amigo.online} />
               </div>
               <p className={`text-xs ${patente.textClass}`}>Patente {patente.nome}</p>

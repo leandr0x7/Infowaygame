@@ -70,7 +70,7 @@ export function RankRow({
               <span className="text-xs text-accent ml-1">(você)</span>
             )}
           </p>
-          <p className="text-xs text-muted">@{entry.username}</p>
+          <p className="text-xs text-muted">{entry.username}</p>
         </div>
         <span className="text-sm font-bold text-accent shrink-0">
           {formatXp(entry.xp_semana)} XP

@@ -49,6 +49,7 @@ export function labelTipoQuestao(tipo: QuestaoTipo): string {
     verdadeiro_falso: "V/F",
     complete_lacuna: "Completar lacuna",
     ordenacao_blocos: "Ordenar blocos",
+    resposta_digitada: "Digitar resposta",
     pratica_windows: "Prática Windows",
   };
   return labels[tipo] ?? tipo;
