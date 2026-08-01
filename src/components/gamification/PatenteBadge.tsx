@@ -29,7 +29,7 @@ export function PatenteBadge({
 
   const inner = (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-semibold ${textSize} ${patente.textClass} ${patente.borderClass} ${patente.badgeClass} ${className}`}
+      className={`inline-flex items-center gap-1.5 font-semibold ${textSize} ${patente.textClass} ${className}`}
     >
       <PatenteIcon patente={patente} size={size} />
       <span>Patente {patente.nome}</span>

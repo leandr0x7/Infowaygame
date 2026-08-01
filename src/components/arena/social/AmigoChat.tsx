@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/client";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { profilePublicName } from "@/lib/profile/display-name";
+import { censurarTextoChat } from "@/lib/social/chat-filter";
 import type { AmigoComRanking } from "@/types/arena-duelo";
 
 interface Mensagem {
@@ -210,12 +211,13 @@ export function AmigoChat({
     if (!currentUserId || !amigoId || !texto.trim() || enviando) return;
 
     const trimmed = texto.trim();
+    const censurado = censurarTextoChat(trimmed);
     const tempId = `pending-${crypto.randomUUID()}`;
     const optimistic: Mensagem = {
       id: tempId,
       remetente_id: currentUserId,
       destinatario_id: amigoId,
-      texto: trimmed,
+      texto: censurado,
       created_at: new Date().toISOString(),
       pending: true,
     };
@@ -228,30 +230,38 @@ export function AmigoChat({
     setTexto("");
     setEnviando(true);
 
-    const { data, error } = await supabase
-      .from("mensagens_amigos")
-      .insert({
-        remetente_id: currentUserId,
-        destinatario_id: amigoId,
-        texto: trimmed,
-      })
-      .select("id, remetente_id, destinatario_id, texto, created_at")
-      .single();
+    try {
+      const res = await fetch("/api/chat/mensagem", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          destinatario_id: amigoId,
+          texto: trimmed,
+        }),
+      });
 
-    if (error) {
+      const payload = (await res.json()) as {
+        mensagem?: Mensagem;
+        error?: string;
+      };
+
+      if (!res.ok || !payload.mensagem) {
+        throw new Error(payload.error ?? "Não foi possível enviar.");
+      }
+
+      setMensagensByAmigo((prev) => ({
+        ...prev,
+        [amigoId]: appendMensagem(
+          (prev[amigoId] ?? []).filter((m) => m.id !== tempId),
+          payload.mensagem!
+        ),
+      }));
+    } catch {
       setMensagensByAmigo((prev) => ({
         ...prev,
         [amigoId]: (prev[amigoId] ?? []).filter((m) => m.id !== tempId),
       }));
       setTexto(trimmed);
-    } else if (data) {
-      setMensagensByAmigo((prev) => ({
-        ...prev,
-        [amigoId]: appendMensagem(
-          (prev[amigoId] ?? []).filter((m) => m.id !== tempId),
-          data as Mensagem
-        ),
-      }));
     }
 
     setEnviando(false);
@@ -343,7 +353,7 @@ export function AmigoChat({
                       : "bg-surface-elevated border border-surface-border"
                   }`}
                 >
-                  {m.texto}
+                  {censurarTextoChat(m.texto)}
                 </span>
               </div>
             );

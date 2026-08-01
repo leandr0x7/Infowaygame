@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { createClient, getSessionUser } from "@/lib/supabase/server";
 import { canAccessPainelDev } from "@/lib/auth/painel-dev";
 import { PanelSidebarLayout } from "@/components/admin/PanelSidebarLayout";
+import { PanelHubBackLink } from "@/components/admin/PanelHubBackLink";
 
 export default async function PainelDevLayout({
   children,
@@ -41,7 +42,10 @@ export default async function PainelDevLayout({
       ]}
       footerItems={[{ href: "/aprender", label: "Ir para o jogo", icon: "gamepad" }]}
     >
-      {children}
+      <div className="space-y-4">
+        <PanelHubBackLink hubHref="/painel" label="Voltar ao painel" />
+        {children}
+      </div>
     </PanelSidebarLayout>
   );
 }

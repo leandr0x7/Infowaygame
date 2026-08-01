@@ -4,6 +4,69 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-07-31] — Teste: remover borda do badge de patente
+
+- **O que foi alterado:** `PatenteBadge` sem `rounded-full` / `border` / classes de brilho no chip (só ícone + “Patente Nome”).
+- **Por que foi alterado:** Teste visual na Arena — a borda circular em volta do ícone e do nome (ex.: Desafiante) atrapalhava a leitura.
+- **Impacto no Sistema:** Só UI; fácil reverter. Card externo da liga (`ArenaLeagueHeader`) mantém a borda do card.
+
+---
+
+## [2026-07-31] — Mobile: topo compacto + menu ⋯
+
+- **O que foi alterado:** `TopStatsBar` no mobile mostra só XP / moedas / ofensiva / patente + botão **⋯**; Loja, Notificações, Sons e Painel professor abrem em bottom sheet. Desktop mantém ações inline. `ProfessorPanelLink` ganhou variant `menu`.
+- **Por que foi alterado:** No celular a barra superior quebrava com muitos chips/botões; navegação principal continua na bottom nav.
+- **Impacto no Sistema:** Só UI do AppShell; sem migration. Badge de não lidas aparece no ⋯.
+
+---
+
+## [2026-07-27] — Professor: rótulos ATV no checklist
+
+- **O que foi alterado:** Labels do checklist e do feed recente de `Aula N` para `ATV N` (hub, detalhe do aluno e `aula_label` em `professor-alunos-checklist.ts`).
+- **Por que foi alterado:** Alinhar a nomenclatura à linguagem de atividades do InfoPlay.
+- **Impacto no Sistema:** Só UI/texto; sem migration.
+
+---
+
+## [2026-07-27] — Professor: checklist com recentes + separação por matéria
+
+- **O que foi alterado:**
+  - Hub `/professor`: seção **Atividades enviadas recentemente** acima do checklist (aluno, aula/matéria, turma, tempo relativo); filtro de turma também aplica ao feed.
+  - Checklist horizontal e detalhe do aluno: colunas/listas agrupadas por trilha (IPD, Windows, Word…), com barra vertical/horizontal entre matérias e numeração de aula por matéria.
+  - `turma-checkins.ts` passa a carregar `modulo`/`trilha` e ordenar por trilha → módulo → `ordem_global`.
+  - `professor-alunos-checklist.ts`: `gruposPorMateria`, `fetchAtividadesEnviadasRecentemente`, labels curtos de matéria.
+  - UI: `ProfessorAlunosChecklistHub`, `ProfessorAlunoChecklistDetailView`, `professor/page.tsx`.
+- **Por que foi alterado:** Professor precisa ver entregas recentes de uma olhada e distinguir visualmente as matérias no grid de aulas (barra como divisor de coluna).
+- **Impacto no Sistema:** Sem migration. Continua só `atividade_respostas` / atividades ativas (sem Arena). Feed limitado a ~12 entregas das turmas do professor.
+
+---
+
+## [2026-07-27] — Professor: checklist de alunos por turma + voltar ao painel
+
+- **O que foi alterado:**
+  - `PanelHubBackLink` nos layouts professor/gestor/painel — "Voltar" vai ao hub (`/professor`, `/gestor`, `/painel`), não ao jogo; footer mantém "Ir para o jogo".
+  - Removido `BackLink` "Voltar ao jogo" → `/aprender` do layout do professor.
+  - Hub `/professor` redesenhado: checklist de atividades com filtro por turma, grid Aluno × Aula N (✓/✗), barra de progresso %.
+  - Nova rota `/professor/alunos/[alunoId]` com checklist detalhado do aluno.
+  - Data layer `src/lib/data/professor-alunos-checklist.ts` (reusa `loadTurmasChecklistData` / `atividade_respostas`, sem Arena).
+  - Componentes `ProfessorAlunosChecklistHub`, `ProfessorAlunoChecklistDetailView`.
+- **Por que foi alterado:** Botão voltar dos painéis não deve expulsar para o jogo; professor precisa ver progresso de atividades dos seus alunos agrupado por turma, no estilo do mock de checklist.
+- **Impacto no Sistema:** Sem migration. Professores só veem alunos das turmas vinculadas (`professor_id` / `professor_nome`). Marcar atividades em lote continua no Painel Dev (`/painel/atividades`).
+
+---
+
+## [2026-07-27] — Chat: censura de palavras ofensivas (estilo jogos)
+
+- **O que foi alterado:**
+  - Dependência `profanity-guard` (PT-BR + EN, zero deps, detecção de leetspeak).
+  - `src/lib/social/chat-filter.ts` — `censurarTextoChat` substitui termos por `*`.
+  - `POST /api/chat/mensagem` — censura no servidor antes de gravar em `mensagens_amigos`.
+  - `AmigoChat.tsx` — preview censurado na tela + envio via API (não insert direto).
+- **Por que foi alterado:** Ambiente escolar/jogo — palavras inadequadas devem aparecer censuradas (como Roblox/Minecraft), não cruas no chat entre alunos.
+- **Impacto no Sistema:** Rodar `npm install`. Sem migration. Mensagens antigas também são censuradas na exibição. Lista customizável via `addWords`/`whitelist` em `chat-filter.ts`.
+
+---
+
 ## [2026-07-24] — Painel: progresso detalhado de atividades por aluno
 
 - **O que foi alterado:**

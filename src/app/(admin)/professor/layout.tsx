@@ -5,7 +5,7 @@ import {
   PanelSidebarLayout,
   type PanelNavItem,
 } from "@/components/admin/PanelSidebarLayout";
-import { BackLink } from "@/components/ui/BackLink";
+import { PanelHubBackLink } from "@/components/admin/PanelHubBackLink";
 
 export default async function AdminLayout({
   children,
@@ -54,7 +54,7 @@ export default async function AdminLayout({
       ]}
     >
       <div className="space-y-4">
-        <BackLink href="/aprender" label="Voltar ao jogo" />
+        <PanelHubBackLink hubHref="/professor" label="Voltar ao painel" />
         {children}
       </div>
     </PanelSidebarLayout>

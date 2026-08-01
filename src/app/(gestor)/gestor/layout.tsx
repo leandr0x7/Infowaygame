@@ -6,6 +6,7 @@ import {
   PanelSidebarLayout,
   type PanelNavItem,
 } from "@/components/admin/PanelSidebarLayout";
+import { PanelHubBackLink } from "@/components/admin/PanelHubBackLink";
 
 export default async function GestorLayout({
   children,
@@ -57,7 +58,10 @@ export default async function GestorLayout({
       ]}
       footerItems={footerItems}
     >
-      {children}
+      <div className="space-y-4">
+        <PanelHubBackLink hubHref="/gestor" label="Voltar ao painel" />
+        {children}
+      </div>
     </PanelSidebarLayout>
   );
 }
