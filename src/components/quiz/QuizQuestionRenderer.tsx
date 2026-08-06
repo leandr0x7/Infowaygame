@@ -5,11 +5,13 @@ import { QuestionCard } from "@/components/quiz/QuestionCard";
 import { CompleteLacunaCard } from "@/components/quiz/CompleteLacunaCard";
 import { OrdenacaoBlocosCard } from "@/components/quiz/OrdenacaoBlocosCard";
 import { RespostaDigitadaCard } from "@/components/quiz/RespostaDigitadaCard";
+import { MultiplaSelecaoCard } from "@/components/quiz/MultiplaSelecaoCard";
 
 export type QuizAnswerPayload =
   | { kind: "alternativa"; alternativaId: string; correta: boolean }
   | { kind: "lacuna"; texto?: string; alternativaId?: string; correta: boolean }
-  | { kind: "ordenacao"; ordemIds: string[]; correta: boolean };
+  | { kind: "ordenacao"; ordemIds: string[]; correta: boolean }
+  | { kind: "selecao"; alternativaIds: string[]; correta: boolean };
 
 interface QuizQuestionRendererProps {
   questao: Questao;
@@ -83,6 +85,23 @@ export function QuizQuestionRenderer({
         />
       );
 
+    case "multipla_selecao":
+      return (
+        <MultiplaSelecaoCard
+          questao={questao}
+          showResult={showResult}
+          resultCorrect={resultCorrect}
+          disabled={disabled}
+          onAnswer={(correta, payload) =>
+            onStructuredAnswer({
+              kind: "selecao",
+              correta,
+              alternativaIds: payload.alternativaIds,
+            })
+          }
+        />
+      );
+
     case "multipla_escolha":
     case "verdadeiro_falso":
       return (
@@ -113,6 +132,7 @@ export function isStructuredQuestaoTipo(tipo: Questao["tipo"]): boolean {
   return (
     tipo === "complete_lacuna" ||
     tipo === "ordenacao_blocos" ||
-    tipo === "resposta_digitada"
+    tipo === "resposta_digitada" ||
+    tipo === "multipla_selecao"
   );
 }

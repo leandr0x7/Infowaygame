@@ -1,0 +1,144 @@
+{
+  "generated": "2026-08-06",
+  "fixes": {
+    "soma_indices": [
+      1,
+      3,
+      4
+    ],
+    "hiperlink_word_slug": "word"
+  },
+  "checkbox_by_trilha": {
+    "ipd": 15,
+    "windows": 15,
+    "word": 16,
+    "excel": 15
+  },
+  "variants_count": 19,
+  "counts_by_tipo": {
+    "multipla_selecao": 61,
+    "verdadeiro_falso": 3,
+    "complete_lacuna": 2,
+    "resposta_digitada": 10,
+    "multipla_escolha": 3,
+    "ordenacao_blocos": 1
+  },
+  "lessons": [
+    {
+      "slug": "ipd",
+      "titulo": "Hardware e periféricos",
+      "ordem": 0,
+      "kind": "checkbox",
+      "n": 5
+    },
+    {
+      "slug": "ipd",
+      "titulo": "CPU, memória e atalhos",
+      "ordem": 1,
+      "kind": "checkbox",
+      "n": 5
+    },
+    {
+      "slug": "ipd",
+      "titulo": "Processador e teclas",
+      "ordem": 2,
+      "kind": "checkbox",
+      "n": 5
+    },
+    {
+      "slug": "windows",
+      "titulo": "Interface e arquivos",
+      "ordem": 0,
+      "kind": "checkbox",
+      "n": 5
+    },
+    {
+      "slug": "windows",
+      "titulo": "Sistema e atalhos",
+      "ordem": 1,
+      "kind": "checkbox",
+      "n": 5
+    },
+    {
+      "slug": "windows",
+      "titulo": "Contas e produtividade",
+      "ordem": 2,
+      "kind": "checkbox",
+      "n": 5
+    },
+    {
+      "slug": "word",
+      "titulo": "Editor e formatação",
+      "ordem": 0,
+      "kind": "checkbox",
+      "n": 5
+    },
+    {
+      "slug": "word",
+      "titulo": "Página e layout",
+      "ordem": 1,
+      "kind": "checkbox",
+      "n": 5
+    },
+    {
+      "slug": "word",
+      "titulo": "Documentos e hiperlinks",
+      "ordem": 2,
+      "kind": "checkbox",
+      "n": 5
+    },
+    {
+      "slug": "word",
+      "titulo": "Revisão Word (checkbox + reforço)",
+      "ordem": 3,
+      "kind": "checkbox",
+      "n": 5
+    },
+    {
+      "slug": "excel",
+      "titulo": "Células e fórmulas",
+      "ordem": 0,
+      "kind": "checkbox",
+      "n": 5
+    },
+    {
+      "slug": "excel",
+      "titulo": "SOMA e intervalos",
+      "ordem": 1,
+      "kind": "checkbox",
+      "n": 5
+    },
+    {
+      "slug": "excel",
+      "titulo": "Funções e formatação",
+      "ordem": 2,
+      "kind": "checkbox",
+      "n": 5
+    },
+    {
+      "slug": "ipd",
+      "titulo": "Revisão rápida: termos e atalhos",
+      "ordem": 5,
+      "kind": "variant",
+      "n": 5
+    },
+    {
+      "slug": "windows",
+      "titulo": "Revisão: bloqueio e áreas virtuais",
+      "ordem": 5,
+      "kind": "variant",
+      "n": 5
+    },
+    {
+      "slug": "excel",
+      "titulo": "Revisão: fórmulas, Mesclar e SE",
+      "ordem": 5,
+      "kind": "variant",
+      "n": 5
+    }
+  ],
+  "migration": "supabase/migrations/20260819_seed_checkbox_61qcb.sql",
+  "depends_on": "20260807_multipla_selecao.sql",
+  "remote_applied": false,
+  "note": "Supabase MCP auth timed out — apply 20260807 + 20260819 remotely when authenticated."
+}

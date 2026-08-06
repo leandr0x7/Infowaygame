@@ -199,6 +199,7 @@ export function ArenaCompeticaoGame() {
       alternativaId?: string;
       texto?: string;
       ordemIds?: string[];
+      alternativaIds?: string[];
     },
     isTimeout = false
   ) {
@@ -277,6 +278,8 @@ export function ArenaCompeticaoGame() {
       });
     } else if (payload.kind === "ordenacao") {
       await submitCompeticaoAnswer({ ordemIds: payload.ordemIds });
+    } else if (payload.kind === "selecao") {
+      await submitCompeticaoAnswer({ alternativaIds: payload.alternativaIds });
     }
   }
 

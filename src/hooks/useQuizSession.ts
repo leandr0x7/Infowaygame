@@ -146,6 +146,9 @@ export function useQuizSession(
     } else if (payload.kind === "ordenacao") {
       answerKey = payload.ordemIds.join(",");
       alternativaId = null;
+    } else if (payload.kind === "selecao") {
+      answerKey = [...payload.alternativaIds].sort().join(",");
+      alternativaId = payload.alternativaIds[0] ?? null;
     }
 
     await persistResposta(payload.correta, alternativaId);

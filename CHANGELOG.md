@@ -4,6 +4,26 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-08-06] — Seed 61QCB checkbox + variantes espaçadas
+
+- **O que foi alterado:**
+  - `atividades/_checkbox_61_parsed.json`: gabarito SOMA corrigido para opções **1, 3 e 4**; questão “hiperlinks no Word” movida de `windows` → `word`.
+  - Migration `supabase/migrations/20260819_seed_checkbox_61qcb.sql`: 61 `multipla_selecao` + 19 variantes (VF/lacuna/digitada/MC/ordenação) em novos módulos/lições (5q) nas trilhas ipd/windows/word/excel.
+  - Gerador `scripts/gen_checkbox_61_seed.js` e relatório `atividades/_checkbox_61_seed_report.json`.
+- **Por que foi alterado:** Ingestão do PDF 61QCB com checkbox nativo; revisão espaçada (≥3 lições) sem saturar conceitos já cobertos; corrigir dois erros de conteúdo do material.
+- **Impacto no Sistema:** Aplicar no Supabase, nesta ordem: `20260807_multipla_selecao.sql` (enum) → `20260819_seed_checkbox_61qcb.sql`. MCP remote auth falhou nesta sessão — migrations locais prontas. Contagens: ipd 15 / windows 15 / word 16 / excel 15 checkbox; +19 variantes.
+
+## [2026-08-06] — Modalidade `multipla_selecao` (checkbox)
+
+- **O que foi alterado:**
+  - Migration `supabase/migrations/20260807_multipla_selecao.sql`: enum `questao_tipo` + `multipla_selecao`; `questao_resposta_correta` compara conjunto exato via `alternativa_ids`; `arena_tipos_questao` e tempo 32s.
+  - UI `MultiplaSelecaoCard` (marcar várias + Enviar); wired em quiz/Arena/duelo/sala.
+  - Validação cliente `validate-answer.ts`; admin `QuestionForm` com checkboxes de gabarito; tipos/labels/INFO_ARCH/`.cursorrules`.
+- **Por que foi alterado:** Preparar o ambiente para questões em que o aluno precisa marcar mais de uma alternativa correta antes de enviar.
+- **Impacto no Sistema:** Aplicar a migration no Supabase. Ainda sem seed de conteúdo — só infraestrutura. Gabarito exige ≥2 alternativas `correta = true`.
+
+---
+
 ## [2026-07-31] — Teste: remover borda do badge de patente
 
 - **O que foi alterado:** `PatenteBadge` sem `rounded-full` / `border` / classes de brilho no chip (só ícone + “Patente Nome”).

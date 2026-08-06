@@ -1,0 +1,1361 @@
+[
+  {
+    "slug": "ipd",
+    "enunciado": "Sobre hardware e software, marque as alternativas corretas.",
+    "alts": [
+      "Hardware corresponde às partes físicas do computador.",
+      "Hardware é formado pelos programas instalados no computador.",
+      "Software corresponde aos programas e sistemas do computador.",
+      "Software é o nome dado aos componentes físicos."
+    ],
+    "indices": [
+      1,
+      3
+    ],
+    "corretas": [
+      "Hardware corresponde às partes físicas do computador.",
+      "Software corresponde aos programas e sistemas do computador."
+    ],
+    "incorretas": [
+      "Hardware é formado pelos programas instalados no computador.",
+      "Software é o nome dado aos componentes físicos."
+    ]
+  },
+  {
+    "slug": "ipd",
+    "enunciado": "Quais dispositivos podem ser utilizados para selecionar itens na tela?",
+    "alts": [
+      "Impressora.",
+      "Mouse.",
+      "Touchpad.",
+      "Estabilizador."
+    ],
+    "indices": [
+      2,
+      3
+    ],
+    "corretas": [
+      "Mouse.",
+      "Touchpad."
+    ],
+    "incorretas": [
+      "Impressora.",
+      "Estabilizador."
+    ]
+  },
+  {
+    "slug": "ipd",
+    "enunciado": "Sobre a organização do teclado, marque as alternativas corretas.",
+    "alts": [
+      "O teclado pode ser dividido em cinco partes principais.",
+      "O teclado pode ser dividido em três partes principais.",
+      "Uma das partes é o teclado numérico.",
+      "O teclado possui apenas uma única seção."
+    ],
+    "indices": [
+      2,
+      3
+    ],
+    "corretas": [
+      "O teclado pode ser dividido em três partes principais.",
+      "Uma das partes é o teclado numérico."
+    ],
+    "incorretas": [
+      "O teclado pode ser dividido em cinco partes principais.",
+      "O teclado possui apenas uma única seção."
+    ]
+  },
+  {
+    "slug": "ipd",
+    "enunciado": "Sobre os botões do mouse, marque as alternativas corretas.",
+    "alts": [
+      "O botão direito é o padrão para abrir arquivos.",
+      "O botão esquerdo é usado para selecionar itens.",
+      "O botão esquerdo também é usado para abrir arquivos com duplo clique.",
+      "O botão direito substitui completamente o esquerdo."
+    ],
+    "indices": [
+      2,
+      3
+    ],
+    "corretas": [
+      "O botão esquerdo é usado para selecionar itens.",
+      "O botão esquerdo também é usado para abrir arquivos com duplo clique."
+    ],
+    "incorretas": [
+      "O botão direito é o padrão para abrir arquivos.",
+      "O botão direito substitui completamente o esquerdo."
+    ]
+  },
+  {
+    "slug": "ipd",
+    "enunciado": "Sobre a placa-mãe, marque as alternativas corretas.",
+    "alts": [
+      "É um periférico de entrada.",
+      "É responsável apenas pelo armazenamento de arquivos.",
+      "É a principal placa do computador.",
+      "Nela são conectados os principais componentes do computador."
+    ],
+    "indices": [
+      3,
+      4
+    ],
+    "corretas": [
+      "É a principal placa do computador.",
+      "Nela são conectados os principais componentes do computador."
+    ],
+    "incorretas": [
+      "É um periférico de entrada.",
+      "É responsável apenas pelo armazenamento de arquivos."
+    ]
+  },
+  {
+    "slug": "ipd",
+    "enunciado": "Quais dos dispositivos abaixo são periféricos de entrada?",
+    "alts": [
+      "Monitor.",
+      "Impressora.",
+      "Teclado.",
+      "Mouse."
+    ],
+    "indices": [
+      3,
+      4
+    ],
+    "corretas": [
+      "Teclado.",
+      "Mouse."
+    ],
+    "incorretas": [
+      "Monitor.",
+      "Impressora."
+    ]
+  },
+  {
+    "slug": "ipd",
+    "enunciado": "Sobre a CPU, marque as alternativas corretas.",
+    "alts": [
+      "CPU é um periférico de entrada.",
+      "CPU significa Central Processing Unit .",
+      "CPU é um programa do sistema operacional.",
+      "CPU é uma peça do hardware do computador."
+    ],
+    "indices": [
+      2,
+      4
+    ],
+    "corretas": [
+      "CPU significa Central Processing Unit .",
+      "CPU é uma peça do hardware do computador."
+    ],
+    "incorretas": [
+      "CPU é um periférico de entrada.",
+      "CPU é um programa do sistema operacional."
+    ]
+  },
+  {
+    "slug": "ipd",
+    "enunciado": "Sobre a tecla SHIFT, marque as alternativas corretas.",
+    "alts": [
+      "Serve para desligar o computador rapidamente.",
+      "Permite acessar os caracteres superiores das teclas.",
+      "É utilizada para abrir o Explorador de Arquivos.",
+      "Permite digitar letras maiúsculas enquanto estiver pressionada."
+    ],
+    "indices": [
+      2,
+      4
+    ],
+    "corretas": [
+      "Permite acessar os caracteres superiores das teclas.",
+      "Permite digitar letras maiúsculas enquanto estiver pressionada."
+    ],
+    "incorretas": [
+      "Serve para desligar o computador rapidamente.",
+      "É utilizada para abrir o Explorador de Arquivos."
+    ]
+  },
+  {
+    "slug": "ipd",
+    "enunciado": "Sobre os tipos de usuários em sistemas operacionais, marque as alternativas corretas.",
+    "alts": [
+      "Gamer.",
+      "Administrador.",
+      "Técnico.",
+      "Usuário comum."
+    ],
+    "indices": [
+      2,
+      4
+    ],
+    "corretas": [
+      "Administrador.",
+      "Usuário comum."
+    ],
+    "incorretas": [
+      "Gamer.",
+      "Técnico."
+    ]
+  },
+  {
+    "slug": "ipd",
+    "enunciado": "Sobre os dispositivos de proteção elétrica, marque as alternativas corretas.",
+    "alts": [
+      "Melhoram a qualidade da imagem do monitor.",
+      "Ajudam a proteger o computador contra variações de energia.",
+      "Aumentam a velocidade da internet.",
+      "Podem reduzir os riscos de danos causados pela rede elétrica."
+    ],
+    "indices": [
+      2,
+      4
+    ],
+    "corretas": [
+      "Ajudam a proteger o computador contra variações de energia.",
+      "Podem reduzir os riscos de danos causados pela rede elétrica."
+    ],
+    "incorretas": [
+      "Melhoram a qualidade da imagem do monitor.",
+      "Aumentam a velocidade da internet."
+    ]
+  },
+  {
+    "slug": "ipd",
+    "enunciado": "Sobre o atalho Windows + E, marque as alternativas corretas.",
+    "alts": [
+      "Fecha todos os programas abertos.",
+      "Abre o Gerenciador de Tarefas.",
+      "É um atalho para acessar o Explorador de Arquivos.",
+      "Agiliza na hora de abrir o Explorador de Arquivos."
+    ],
+    "indices": [
+      3,
+      4
+    ],
+    "corretas": [
+      "É um atalho para acessar o Explorador de Arquivos.",
+      "Agiliza na hora de abrir o Explorador de Arquivos."
+    ],
+    "incorretas": [
+      "Fecha todos os programas abertos.",
+      "Abre o Gerenciador de Tarefas."
+    ]
+  },
+  {
+    "slug": "ipd",
+    "enunciado": "Sobre o processador (CPU), marque as alternativas corretas.",
+    "alts": [
+      "Armazena arquivos permanentemente.",
+      "Coordena a execução das instruções dos programas.",
+      "Exibe imagens diretamente no monitor.",
+      "Executa cálculos e processa dados."
+    ],
+    "indices": [
+      2,
+      4
+    ],
+    "corretas": [
+      "Coordena a execução das instruções dos programas.",
+      "Executa cálculos e processa dados."
+    ],
+    "incorretas": [
+      "Armazena arquivos permanentemente.",
+      "Exibe imagens diretamente no monitor."
+    ]
+  },
+  {
+    "slug": "ipd",
+    "enunciado": "Sobre a memória cache, marque as alternativas corretas.",
+    "alts": [
+      "Substitui completamente a memória RAM.",
+      "É utilizada apenas para armazenar fotos e vídeos.",
+      "Armazena temporariamente dados acessados com frequência pelo processador.",
+      "É uma memória muito rápida."
+    ],
+    "indices": [
+      3,
+      4
+    ],
+    "corretas": [
+      "Armazena temporariamente dados acessados com frequência pelo processador.",
+      "É uma memória muito rápida."
+    ],
+    "incorretas": [
+      "Substitui completamente a memória RAM.",
+      "É utilizada apenas para armazenar fotos e vídeos."
+    ]
+  },
+  {
+    "slug": "ipd",
+    "enunciado": "Sobre o atalho ALT + ENTER, marque as alternativas corretas.",
+    "alts": [
+      "Cria uma nova pasta.",
+      "Exibe as propriedades de um item selecionado.",
+      "Exclui permanentemente o item selecionado.",
+      "Permite visualizar informações como tamanho, tipo e localização do arquivo."
+    ],
+    "indices": [
+      2,
+      4
+    ],
+    "corretas": [
+      "Exibe as propriedades de um item selecionado.",
+      "Permite visualizar informações como tamanho, tipo e localização do arquivo."
+    ],
+    "incorretas": [
+      "Cria uma nova pasta.",
+      "Exclui permanentemente o item selecionado."
+    ]
+  },
+  {
+    "slug": "ipd",
+    "enunciado": "Sobre a tecla F2, marque as alternativas corretas.",
+    "alts": [
+      "É utilizada para desligar o computador.",
+      "É uma tecla de função do teclado.",
+      "É utilizada para renomear um arquivo ou pasta selecionado.",
+      "Serve para abrir o menu Iniciar."
+    ],
+    "indices": [
+      2,
+      3
+    ],
+    "corretas": [
+      "É uma tecla de função do teclado.",
+      "É utilizada para renomear um arquivo ou pasta selecionado."
+    ],
+    "incorretas": [
+      "É utilizada para desligar o computador.",
+      "Serve para abrir o menu Iniciar."
+    ]
+  },
+  {
+    "slug": "windows",
+    "enunciado": "Sobre o Menu Iniciar do Windows 11, marque as alternativas corretas.",
+    "alts": [
+      "Fica oculto por padrão e só aparece após reiniciar o computador.",
+      "Pode ser reposicionado para a esquerda nas configurações do Windows.",
+      "É exibido centralizado na Barra de Tarefas por padrão.",
+      "Só pode ser aberto com o mouse."
+    ],
+    "indices": [
+      2,
+      3
+    ],
+    "corretas": [
+      "Pode ser reposicionado para a esquerda nas configurações do Windows.",
+      "É exibido centralizado na Barra de Tarefas por padrão."
+    ],
+    "incorretas": [
+      "Fica oculto por padrão e só aparece após reiniciar o computador.",
+      "Só pode ser aberto com o mouse."
+    ]
+  },
+  {
+    "slug": "windows",
+    "enunciado": "Sobre o Microsoft Edge, marque as alternativas corretas.",
+    "alts": [
+      "É utilizado para navegar na internet.",
+      "É um editor de imagens desenvolvido pela Microsoft.",
+      "Gerencia os componentes internos do computador.",
+      "Já vem instalado no Windows."
+    ],
+    "indices": [
+      1,
+      4
+    ],
+    "corretas": [
+      "É utilizado para navegar na internet.",
+      "Já vem instalado no Windows."
+    ],
+    "incorretas": [
+      "É um editor de imagens desenvolvido pela Microsoft.",
+      "Gerencia os componentes internos do computador."
+    ]
+  },
+  {
+    "slug": "windows",
+    "enunciado": "Sobre a exclusão de arquivos, marque as alternativas corretas.",
+    "alts": [
+      "A Lixeira armazena arquivos excluídos temporariamente.",
+      "Todo arquivo apagado desaparece definitivamente.",
+      "É possível restaurar arquivos que ainda estão na Lixeira.",
+      "A Lixeira serve para guardar programas instalados."
+    ],
+    "indices": [
+      1,
+      3
+    ],
+    "corretas": [
+      "A Lixeira armazena arquivos excluídos temporariamente.",
+      "É possível restaurar arquivos que ainda estão na Lixeira."
+    ],
+    "incorretas": [
+      "Todo arquivo apagado desaparece definitivamente.",
+      "A Lixeira serve para guardar programas instalados."
+    ]
+  },
+  {
+    "slug": "windows",
+    "enunciado": "Sobre o Painel de Controle, marque as alternativas corretas.",
+    "alts": [
+      "Permite configurar usuários do sistema.",
+      "Serve apenas para acessar a internet.",
+      "Permite desinstalar programas.",
+      "É utilizado exclusivamente para editar imagens."
+    ],
+    "indices": [
+      1,
+      3
+    ],
+    "corretas": [
+      "Permite configurar usuários do sistema.",
+      "Permite desinstalar programas."
+    ],
+    "incorretas": [
+      "Serve apenas para acessar a internet.",
+      "É utilizado exclusivamente para editar imagens."
+    ]
+  },
+  {
+    "slug": "windows",
+    "enunciado": "Sobre o Windows 11, marque as alternativas corretas.",
+    "alts": [
+      "Foi lançado oficialmente em 2021.",
+      "É um sistema operacional da Microsoft.",
+      "Substituiu o Windows 7 diretamente em todos os computadores.",
+      "É utilizado para gerenciar os recursos do computador."
+    ],
+    "indices": [
+      1,
+      2,
+      4
+    ],
+    "corretas": [
+      "Foi lançado oficialmente em 2021.",
+      "É um sistema operacional da Microsoft.",
+      "É utilizado para gerenciar os recursos do computador."
+    ],
+    "incorretas": [
+      "Substituiu o Windows 7 diretamente em todos os computadores."
+    ]
+  },
+  {
+    "slug": "windows",
+    "enunciado": "Sobre o Gerenciador de Tarefas, marque as alternativas corretas.",
+    "alts": [
+      "O atalho Ctrl + Shift + Esc abre o Gerenciador de Tarefas.",
+      "É possível visualizar processos em execução.",
+      "É aberto apenas pelo Painel de Controle.",
+      "É utilizado para editar imagens."
+    ],
+    "indices": [
+      1,
+      2
+    ],
+    "corretas": [
+      "O atalho Ctrl + Shift + Esc abre o Gerenciador de Tarefas.",
+      "É possível visualizar processos em execução."
+    ],
+    "incorretas": [
+      "É aberto apenas pelo Painel de Controle.",
+      "É utilizado para editar imagens."
+    ]
+  },
+  {
+    "slug": "windows",
+    "enunciado": "Sobre o atalho Win + L, marque as alternativas corretas.",
+    "alts": [
+      "Abre o Explorador de Arquivos.",
+      "Bloqueia o computador.",
+      "Ajuda a proteger o computador quando o usuário se afasta.",
+      "Desliga o computador imediatamente."
+    ],
+    "indices": [
+      2,
+      3
+    ],
+    "corretas": [
+      "Bloqueia o computador.",
+      "Ajuda a proteger o computador quando o usuário se afasta."
+    ],
+    "incorretas": [
+      "Abre o Explorador de Arquivos.",
+      "Desliga o computador imediatamente."
+    ]
+  },
+  {
+    "slug": "windows",
+    "enunciado": "Sobre a computação em nuvem, marque as alternativas corretas.",
+    "alts": [
+      "Permite acessar arquivos pela internet em diferentes dispositivos.",
+      "Funciona apenas em computadores sem internet.",
+      "É utilizada por serviços como OneDrive.",
+      "Substitui completamente o HD do computador."
+    ],
+    "indices": [
+      1,
+      3
+    ],
+    "corretas": [
+      "Permite acessar arquivos pela internet em diferentes dispositivos.",
+      "É utilizada por serviços como OneDrive."
+    ],
+    "incorretas": [
+      "Funciona apenas em computadores sem internet.",
+      "Substitui completamente o HD do computador."
+    ]
+  },
+  {
+    "slug": "windows",
+    "enunciado": "Sobre arquivos .png e .jpeg, marque as alternativas corretas.",
+    "alts": [
+      "São formatos de vídeo.",
+      "São formatos de imagem.",
+      "Podem armazenar fotografias.",
+      "São utilizados apenas para planilhas."
+    ],
+    "indices": [
+      2,
+      3
+    ],
+    "corretas": [
+      "São formatos de imagem.",
+      "Podem armazenar fotografias."
+    ],
+    "incorretas": [
+      "São formatos de vídeo.",
+      "São utilizados apenas para planilhas."
+    ]
+  },
+  {
+    "slug": "windows",
+    "enunciado": "Sobre os botões das janelas, marque as alternativas corretas.",
+    "alts": [
+      "O botão Fechar minimiza a janela.",
+      "O botão Restaurar exclui a janela.",
+      "O botão Minimizar envia a janela para a barra de tarefas.",
+      "O botão Maximizar amplia a janela."
+    ],
+    "indices": [
+      3,
+      4
+    ],
+    "corretas": [
+      "O botão Minimizar envia a janela para a barra de tarefas.",
+      "O botão Maximizar amplia a janela."
+    ],
+    "incorretas": [
+      "O botão Fechar minimiza a janela.",
+      "O botão Restaurar exclui a janela."
+    ]
+  },
+  {
+    "slug": "windows",
+    "enunciado": "Sobre o atalho Ctrl + Z, marque as alternativas corretas.",
+    "alts": [
+      "É utilizado para copiar arquivos.",
+      "Desfaz a última ação realizada.",
+      "Funciona em diversos programas.",
+      "Reinicia o computador."
+    ],
+    "indices": [
+      2,
+      3
+    ],
+    "corretas": [
+      "Desfaz a última ação realizada.",
+      "Funciona em diversos programas."
+    ],
+    "incorretas": [
+      "É utilizado para copiar arquivos.",
+      "Reinicia o computador."
+    ]
+  },
+  {
+    "slug": "windows",
+    "enunciado": "Sobre Software Livre, marque as alternativas corretas.",
+    "alts": [
+      "Pode ser estudado e modificado pelos usuários, conforme sua licença.",
+      "É obrigatório ser pago.",
+      "Pode ser copiado e redistribuído conforme sua licença.",
+      "Só funciona em sistemas Linux."
+    ],
+    "indices": [
+      1,
+      3
+    ],
+    "corretas": [
+      "Pode ser estudado e modificado pelos usuários, conforme sua licença.",
+      "Pode ser copiado e redistribuído conforme sua licença."
+    ],
+    "incorretas": [
+      "É obrigatório ser pago.",
+      "Só funciona em sistemas Linux."
+    ]
+  },
+  {
+    "slug": "windows",
+    "enunciado": "Sobre áreas de trabalho virtuais, marque as alternativas corretas.",
+    "alts": [
+      "O atalho Win + Ctrl + D cria uma nova área de trabalho virtual.",
+      "Excluem automaticamente os programas abertos.",
+      "Ajudam a organizar diferentes tarefas.",
+      "Existem apenas no Windows XP."
+    ],
+    "indices": [
+      1,
+      3
+    ],
+    "corretas": [
+      "O atalho Win + Ctrl + D cria uma nova área de trabalho virtual.",
+      "Ajudam a organizar diferentes tarefas."
+    ],
+    "incorretas": [
+      "Excluem automaticamente os programas abertos.",
+      "Existem apenas no Windows XP."
+    ]
+  },
+  {
+    "slug": "windows",
+    "enunciado": "Sobre o atalho Shift + Delete, marque as alternativas corretas.",
+    "alts": [
+      "Exclui o arquivo sem enviá-lo para a Lixeira.",
+      "Renomeia o arquivo selecionado.",
+      "Pode dificultar a recuperação do arquivo.",
+      "Abre as propriedades do arquivo."
+    ],
+    "indices": [
+      1,
+      3
+    ],
+    "corretas": [
+      "Exclui o arquivo sem enviá-lo para a Lixeira.",
+      "Pode dificultar a recuperação do arquivo."
+    ],
+    "incorretas": [
+      "Renomeia o arquivo selecionado.",
+      "Abre as propriedades do arquivo."
+    ]
+  },
+  {
+    "slug": "windows",
+    "enunciado": "Sobre a conta Administrador, marque as alternativas corretas.",
+    "alts": [
+      "Possui permissões totais sobre o sistema.",
+      "Tem menos permissões que um usuário comum.",
+      "Pode instalar e remover programas.",
+      "Só pode acessar arquivos de texto."
+    ],
+    "indices": [
+      1,
+      3
+    ],
+    "corretas": [
+      "Possui permissões totais sobre o sistema.",
+      "Pode instalar e remover programas."
+    ],
+    "incorretas": [
+      "Tem menos permissões que um usuário comum.",
+      "Só pode acessar arquivos de texto."
+    ]
+  },
+  {
+    "slug": "word",
+    "enunciado": "Sobre os hiperlinks no Word, marque as alternativas corretas.",
+    "alts": [
+      "Podem direcionar o usuário para uma página da internet.",
+      "Permitem criar links para endereços de e-mail.",
+      "São utilizados apenas para alterar a cor do texto.",
+      "Também podem levar a outra parte do mesmo documento."
+    ],
+    "indices": [
+      1,
+      2,
+      4
+    ],
+    "corretas": [
+      "Podem direcionar o usuário para uma página da internet.",
+      "Permitem criar links para endereços de e-mail.",
+      "Também podem levar a outra parte do mesmo documento."
+    ],
+    "incorretas": [
+      "São utilizados apenas para alterar a cor do texto."
+    ]
+  },
+  {
+    "slug": "word",
+    "enunciado": "Sobre o Microsoft Word, marque as alternativas corretas.",
+    "alts": [
+      "O Microsoft Word é um editor de textos.",
+      "Permite criar cartas, currículos e documentos.",
+      "É utilizado principalmente para criar planilhas eletrônicas.",
+      "Possui ferramentas de formatação de texto."
+    ],
+    "indices": [
+      1,
+      2,
+      4
+    ],
+    "corretas": [
+      "O Microsoft Word é um editor de textos.",
+      "Permite criar cartas, currículos e documentos.",
+      "Possui ferramentas de formatação de texto."
+    ],
+    "incorretas": [
+      "É utilizado principalmente para criar planilhas eletrônicas."
+    ]
+  },
+  {
+    "slug": "word",
+    "enunciado": "Sobre a guia Página Inicial, marque as alternativas corretas.",
+    "alts": [
+      "Permite alterar o tipo da fonte.",
+      "É utilizada para inserir gráficos estatísticos automaticamente.",
+      "Permite alterar o tamanho da fonte.",
+      "Contém opções básicas de formatação de texto."
+    ],
+    "indices": [
+      1,
+      3,
+      4
+    ],
+    "corretas": [
+      "Permite alterar o tipo da fonte.",
+      "Permite alterar o tamanho da fonte.",
+      "Contém opções básicas de formatação de texto."
+    ],
+    "incorretas": [
+      "É utilizada para inserir gráficos estatísticos automaticamente."
+    ]
+  },
+  {
+    "slug": "word",
+    "enunciado": "Sobre o Zoom do Word, marque as alternativas corretas.",
+    "alts": [
+      "O Zoom altera apenas a visualização do documento.",
+      "Aumenta ou diminui o tamanho com que a página é exibida.",
+      "Modifica permanentemente o tamanho da fonte do texto.",
+      "Pode facilitar a leitura de documentos."
+    ],
+    "indices": [
+      1,
+      2,
+      4
+    ],
+    "corretas": [
+      "O Zoom altera apenas a visualização do documento.",
+      "Aumenta ou diminui o tamanho com que a página é exibida.",
+      "Pode facilitar a leitura de documentos."
+    ],
+    "incorretas": [
+      "Modifica permanentemente o tamanho da fonte do texto."
+    ]
+  },
+  {
+    "slug": "word",
+    "enunciado": "Sobre os modelos do Word, marque as alternativas corretas.",
+    "alts": [
+      "O Word oferece modelos prontos para currículos.",
+      "Os modelos ajudam na criação de documentos com aparência profissional.",
+      "Os modelos existem apenas na versão para celular.",
+      "É possível editar um modelo depois de escolhê-lo."
+    ],
+    "indices": [
+      1,
+      2,
+      4
+    ],
+    "corretas": [
+      "O Word oferece modelos prontos para currículos.",
+      "Os modelos ajudam na criação de documentos com aparência profissional.",
+      "É possível editar um modelo depois de escolhê-lo."
+    ],
+    "incorretas": [
+      "Os modelos existem apenas na versão para celular."
+    ]
+  },
+  {
+    "slug": "word",
+    "enunciado": "Sobre o alinhamento de textos, marque as alternativas corretas.",
+    "alts": [
+      "Um título pode ser centralizado utilizando o alinhamento de parágrafo.",
+      "O alinhamento central posiciona o texto no meio da linha.",
+      "O alinhamento central apaga os recuos do documento.",
+      "O alinhamento central altera automaticamente a cor da fonte."
+    ],
+    "indices": [
+      1,
+      2
+    ],
+    "corretas": [
+      "Um título pode ser centralizado utilizando o alinhamento de parágrafo.",
+      "O alinhamento central posiciona o texto no meio da linha."
+    ],
+    "incorretas": [
+      "O alinhamento central apaga os recuos do documento.",
+      "O alinhamento central altera automaticamente a cor da fonte."
+    ]
+  },
+  {
+    "slug": "word",
+    "enunciado": "Sobre o comando =RAND(), marque as alternativas corretas.",
+    "alts": [
+      "O comando =RAND() gera texto de exemplo no Word.",
+      "É útil para testar formatações do documento.",
+      "O comando =RAND() cria gráficos automaticamente.",
+      "O comando =RAND() é utilizado apenas no Excel."
+    ],
+    "indices": [
+      1,
+      2
+    ],
+    "corretas": [
+      "O comando =RAND() gera texto de exemplo no Word.",
+      "É útil para testar formatações do documento."
+    ],
+    "incorretas": [
+      "O comando =RAND() cria gráficos automaticamente.",
+      "O comando =RAND() é utilizado apenas no Excel."
+    ]
+  },
+  {
+    "slug": "word",
+    "enunciado": "Sobre a orientação Paisagem, marque as alternativas corretas.",
+    "alts": [
+      "Deixa a página na posição horizontal.",
+      "É útil para tabelas e imagens largas.",
+      "É a orientação padrão de todos os documentos do Word.",
+      "Pode ser alterada na configuração da página."
+    ],
+    "indices": [
+      1,
+      2,
+      4
+    ],
+    "corretas": [
+      "Deixa a página na posição horizontal.",
+      "É útil para tabelas e imagens largas.",
+      "Pode ser alterada na configuração da página."
+    ],
+    "incorretas": [
+      "É a orientação padrão de todos os documentos do Word."
+    ]
+  },
+  {
+    "slug": "word",
+    "enunciado": "Sobre as margens, marque as alternativas corretas.",
+    "alts": [
+      "As margens são os espaços em branco ao redor do texto.",
+      "Podem ser personalizadas pelo usuário.",
+      "São utilizadas apenas para inserir imagens.",
+      "Não podem ser modificadas após criar o documento."
+    ],
+    "indices": [
+      1,
+      2
+    ],
+    "corretas": [
+      "As margens são os espaços em branco ao redor do texto.",
+      "Podem ser personalizadas pelo usuário."
+    ],
+    "incorretas": [
+      "São utilizadas apenas para inserir imagens.",
+      "Não podem ser modificadas após criar o documento."
+    ]
+  },
+  {
+    "slug": "word",
+    "enunciado": "Sobre o Cabeçalho, marque as alternativas corretas.",
+    "alts": [
+      "O cabeçalho aparece na parte superior das páginas.",
+      "Pode conter informações repetidas em todas as páginas.",
+      "O cabeçalho serve apenas para inserir imagens.",
+      "É comum inserir títulos ou logotipos no cabeçalho."
+    ],
+    "indices": [
+      1,
+      2,
+      4
+    ],
+    "corretas": [
+      "O cabeçalho aparece na parte superior das páginas.",
+      "Pode conter informações repetidas em todas as páginas.",
+      "É comum inserir títulos ou logotipos no cabeçalho."
+    ],
+    "incorretas": [
+      "O cabeçalho serve apenas para inserir imagens."
+    ]
+  },
+  {
+    "slug": "word",
+    "enunciado": "Sobre hiperlinks, marque as alternativas corretas.",
+    "alts": [
+      "Podem abrir páginas da internet.",
+      "Podem direcionar para um endereço de e-mail.",
+      "Servem apenas para alterar a cor do texto.",
+      "Também podem direcionar para outro ponto do documento."
+    ],
+    "indices": [
+      1,
+      2,
+      4
+    ],
+    "corretas": [
+      "Podem abrir páginas da internet.",
+      "Podem direcionar para um endereço de e-mail.",
+      "Também podem direcionar para outro ponto do documento."
+    ],
+    "incorretas": [
+      "Servem apenas para alterar a cor do texto."
+    ]
+  },
+  {
+    "slug": "word",
+    "enunciado": "Sobre a letra capitular, marque as alternativas corretas.",
+    "alts": [
+      "É uma letra ampliada no início de um parágrafo.",
+      "É utilizada principalmente para destacar o começo de capítulos.",
+      "Serve para criar listas numeradas automaticamente.",
+      "É um recurso de formatação do Word."
+    ],
+    "indices": [
+      1,
+      2,
+      4
+    ],
+    "corretas": [
+      "É uma letra ampliada no início de um parágrafo.",
+      "É utilizada principalmente para destacar o começo de capítulos.",
+      "É um recurso de formatação do Word."
+    ],
+    "incorretas": [
+      "Serve para criar listas numeradas automaticamente."
+    ]
+  },
+  {
+    "slug": "word",
+    "enunciado": "Sobre as colunas no Word, marque as alternativas corretas.",
+    "alts": [
+      "O Word permite dividir o texto em colunas.",
+      "Esse recurso pode ser utilizado em jornais e boletins.",
+      "O recurso de colunas só existe no PowerPoint.",
+      "O uso de colunas impede a impressão do documento."
+    ],
+    "indices": [
+      1,
+      2
+    ],
+    "corretas": [
+      "O Word permite dividir o texto em colunas.",
+      "Esse recurso pode ser utilizado em jornais e boletins."
+    ],
+    "incorretas": [
+      "O recurso de colunas só existe no PowerPoint.",
+      "O uso de colunas impede a impressão do documento."
+    ]
+  },
+  {
+    "slug": "word",
+    "enunciado": "Sobre o Sumário Automático, marque as alternativas corretas.",
+    "alts": [
+      "Está disponível na guia Referências .",
+      "Utiliza os estilos de título para organizar o sumário.",
+      "Está localizado na guia Layout .",
+      "Pode ser atualizado quando o documento sofrer alterações."
+    ],
+    "indices": [
+      1,
+      2,
+      4
+    ],
+    "corretas": [
+      "Está disponível na guia Referências .",
+      "Utiliza os estilos de título para organizar o sumário.",
+      "Pode ser atualizado quando o documento sofrer alterações."
+    ],
+    "incorretas": [
+      "Está localizado na guia Layout ."
+    ]
+  },
+  {
+    "slug": "word",
+    "enunciado": "Sobre a proteção de documentos, marque as alternativas corretas.",
+    "alts": [
+      "O Word permite proteger documentos com senha.",
+      "A proteção é configurada nas opções de proteção/segurança do arquivo.",
+      "Documentos protegidos nunca mais poderão ser editados.",
+      "A proteção ajuda a restringir acessos não autorizados."
+    ],
+    "indices": [
+      1,
+      2,
+      4
+    ],
+    "corretas": [
+      "O Word permite proteger documentos com senha.",
+      "A proteção é configurada nas opções de proteção/segurança do arquivo.",
+      "A proteção ajuda a restringir acessos não autorizados."
+    ],
+    "incorretas": [
+      "Documentos protegidos nunca mais poderão ser editados."
+    ]
+  },
+  {
+    "slug": "word",
+    "enunciado": "Sobre editores de texto, marque as alternativas corretas.",
+    "alts": [
+      "O LibreOffice Writer é uma alternativa gratuita ao Microsoft Word.",
+      "O Google Docs permite criar e editar documentos de texto.",
+      "O Google Docs funciona exclusivamente sem internet.",
+      "Ambos são alternativas ao Microsoft Word."
+    ],
+    "indices": [
+      1,
+      2,
+      4
+    ],
+    "corretas": [
+      "O LibreOffice Writer é uma alternativa gratuita ao Microsoft Word.",
+      "O Google Docs permite criar e editar documentos de texto.",
+      "Ambos são alternativas ao Microsoft Word."
+    ],
+    "incorretas": [
+      "O Google Docs funciona exclusivamente sem internet."
+    ]
+  },
+  {
+    "slug": "excel",
+    "enunciado": "Sobre as células do Excel, marque as alternativas corretas.",
+    "alts": [
+      "Uma célula é formada pelo encontro entre uma linha e uma coluna.",
+      "Uma planilha do Excel é composta por várias células organizadas.",
+      "O nome da planilha representa uma célula específica.",
+      "As células possuem endereços como A1, B2 e C5."
+    ],
+    "indices": [
+      1,
+      2,
+      4
+    ],
+    "corretas": [
+      "Uma célula é formada pelo encontro entre uma linha e uma coluna.",
+      "Uma planilha do Excel é composta por várias células organizadas.",
+      "As células possuem endereços como A1, B2 e C5."
+    ],
+    "incorretas": [
+      "O nome da planilha representa uma célula específica."
+    ]
+  },
+  {
+    "slug": "excel",
+    "enunciado": "Sobre as fórmulas no Excel, marque as alternativas corretas.",
+    "alts": [
+      "O sinal de igual (=) indica que uma fórmula será calculada.",
+      "Fórmulas podem realizar operações matemáticas e cálculos.",
+      "Toda fórmula deve começar com o símbolo de porcentagem (%).",
+      "O Excel não permite criar fórmulas personalizadas."
+    ],
+    "indices": [
+      1,
+      2
+    ],
+    "corretas": [
+      "O sinal de igual (=) indica que uma fórmula será calculada.",
+      "Fórmulas podem realizar operações matemáticas e cálculos."
+    ],
+    "incorretas": [
+      "Toda fórmula deve começar com o símbolo de porcentagem (%).",
+      "O Excel não permite criar fórmulas personalizadas."
+    ]
+  },
+  {
+    "slug": "excel",
+    "enunciado": "Sobre a identificação das colunas no Excel, marque as alternativas corretas.",
+    "alts": [
+      "As colunas são identificadas por letras.",
+      "Depois da coluna Z, aparecem colunas como AA e AB.",
+      "As colunas são identificadas por números.",
+      "Cada coluna possui uma identificação única dentro da planilha."
+    ],
+    "indices": [
+      1,
+      2,
+      4
+    ],
+    "corretas": [
+      "As colunas são identificadas por letras.",
+      "Depois da coluna Z, aparecem colunas como AA e AB.",
+      "Cada coluna possui uma identificação única dentro da planilha."
+    ],
+    "incorretas": [
+      "As colunas são identificadas por números."
+    ]
+  },
+  {
+    "slug": "excel",
+    "enunciado": "Sobre a função SOMA(), marque as alternativas corretas.",
+    "alts": [
+      "A função SOMA pode adicionar valores de várias células.",
+      "A função =MÉDIA() é usada para somar intervalos.",
+      "É possível utilizar SOMA em um intervalo de células.",
+      "A função SOMA retorna o total dos valores informados."
+    ],
+    "indices": [
+      1,
+      3,
+      4
+    ],
+    "corretas": [
+      "A função SOMA pode adicionar valores de várias células.",
+      "É possível utilizar SOMA em um intervalo de células.",
+      "A função SOMA retorna o total dos valores informados."
+    ],
+    "incorretas": [
+      "A função =MÉDIA() é usada para somar intervalos."
+    ]
+  },
+  {
+    "slug": "excel",
+    "enunciado": "Sobre as linhas do Excel, marque as alternativas corretas.",
+    "alts": [
+      "As linhas são identificadas por letras.",
+      "As linhas são identificadas por números.",
+      "A linha 1 aparece antes da linha 2 em uma planilha.",
+      "As linhas não podem ser adicionadas em uma planilha existente."
+    ],
+    "indices": [
+      2,
+      3
+    ],
+    "corretas": [
+      "As linhas são identificadas por números.",
+      "A linha 1 aparece antes da linha 2 em uma planilha."
+    ],
+    "incorretas": [
+      "As linhas são identificadas por letras.",
+      "As linhas não podem ser adicionadas em uma planilha existente."
+    ]
+  },
+  {
+    "slug": "excel",
+    "enunciado": "Sobre o intervalo na função =SOMA(A1:A10), marque as alternativas corretas.",
+    "alts": [
+      "O símbolo \":\" representa um intervalo entre células.",
+      "A fórmula soma apenas as células A1 e A10.",
+      "O intervalo inclui as células entre A1 e A10.",
+      "O símbolo \":\" significa multiplicação."
+    ],
+    "indices": [
+      1,
+      3
+    ],
+    "corretas": [
+      "O símbolo \":\" representa um intervalo entre células.",
+      "O intervalo inclui as células entre A1 e A10."
+    ],
+    "incorretas": [
+      "A fórmula soma apenas as células A1 e A10.",
+      "O símbolo \":\" significa multiplicação."
+    ]
+  },
+  {
+    "slug": "excel",
+    "enunciado": "Sobre a função MÁXIMO(), marque as alternativas corretas.",
+    "alts": [
+      "Retorna o menor valor encontrado em uma lista.",
+      "Retorna o maior valor entre os valores informados.",
+      "Pode ser utilizada para encontrar o maior número de um conjunto.",
+      "Substitui a função SOMA() em qualquer situação."
+    ],
+    "indices": [
+      2,
+      3
+    ],
+    "corretas": [
+      "Retorna o maior valor entre os valores informados.",
+      "Pode ser utilizada para encontrar o maior número de um conjunto."
+    ],
+    "incorretas": [
+      "Retorna o menor valor encontrado em uma lista.",
+      "Substitui a função SOMA() em qualquer situação."
+    ]
+  },
+  {
+    "slug": "excel",
+    "enunciado": "Sobre operadores matemáticos no Excel, marque as alternativas corretas.",
+    "alts": [
+      "O símbolo \"*\" representa a multiplicação.",
+      "O símbolo \"+\" representa soma.",
+      "A letra \"x\" é utilizada como operador padrão de multiplicação.",
+      "O símbolo \"/\" representa divisão."
+    ],
+    "indices": [
+      1,
+      2,
+      4
+    ],
+    "corretas": [
+      "O símbolo \"*\" representa a multiplicação.",
+      "O símbolo \"+\" representa soma.",
+      "O símbolo \"/\" representa divisão."
+    ],
+    "incorretas": [
+      "A letra \"x\" é utilizada como operador padrão de multiplicação."
+    ]
+  },
+  {
+    "slug": "excel",
+    "enunciado": "Sobre o uso do ponto e vírgula (;) nas fórmulas, marque as alternativas corretas.",
+    "alts": [
+      "Separa argumentos dentro de uma função.",
+      "Representa uma operação de divisão.",
+      "Permite informar diferentes valores ou condições em uma função.",
+      "É utilizado apenas em fórmulas matemáticas simples."
+    ],
+    "indices": [
+      1,
+      3
+    ],
+    "corretas": [
+      "Separa argumentos dentro de uma função.",
+      "Permite informar diferentes valores ou condições em uma função."
+    ],
+    "incorretas": [
+      "Representa uma operação de divisão.",
+      "É utilizado apenas em fórmulas matemáticas simples."
+    ]
+  },
+  {
+    "slug": "excel",
+    "enunciado": "Sobre a função MÉDIA(), marque as alternativas corretas.",
+    "alts": [
+      "Calcula a média dos valores informados.",
+      "Realiza a soma dos valores sem dividir pela quantidade de itens.",
+      "Divide a soma dos valores pela quantidade de elementos.",
+      "Retorna sempre o maior valor encontrado."
+    ],
+    "indices": [
+      1,
+      3
+    ],
+    "corretas": [
+      "Calcula a média dos valores informados.",
+      "Divide a soma dos valores pela quantidade de elementos."
+    ],
+    "incorretas": [
+      "Realiza a soma dos valores sem dividir pela quantidade de itens.",
+      "Retorna sempre o maior valor encontrado."
+    ]
+  },
+  {
+    "slug": "excel",
+    "enunciado": "Sobre a função SE(), marque as alternativas corretas.",
+    "alts": [
+      "Permite criar condições dentro de uma fórmula.",
+      "A estrutura correta é =SE(teste_lógico; valor_se_verdadeiro; valor_se_falso).",
+      "É usada exclusivamente para somar valores.",
+      "Não permite resultados diferentes dependendo da condição."
+    ],
+    "indices": [
+      1,
+      2
+    ],
+    "corretas": [
+      "Permite criar condições dentro de uma fórmula.",
+      "A estrutura correta é =SE(teste_lógico; valor_se_verdadeiro; valor_se_falso)."
+    ],
+    "incorretas": [
+      "É usada exclusivamente para somar valores.",
+      "Não permite resultados diferentes dependendo da condição."
+    ]
+  },
+  {
+    "slug": "excel",
+    "enunciado": "Sobre a função CONT.SE(), marque as alternativas corretas.",
+    "alts": [
+      "Conta quantas células atendem a um determinado critério.",
+      "É utilizada para contar ocorrências de valores em uma lista.",
+      "Serve apenas para criar gráficos.",
+      "Substitui a função SOMA em cálculos de total."
+    ],
+    "indices": [
+      1,
+      2
+    ],
+    "corretas": [
+      "Conta quantas células atendem a um determinado critério.",
+      "É utilizada para contar ocorrências de valores em uma lista."
+    ],
+    "incorretas": [
+      "Serve apenas para criar gráficos.",
+      "Substitui a função SOMA em cálculos de total."
+    ]
+  },
+  {
+    "slug": "excel",
+    "enunciado": "Sobre a função SOMASE(), marque as alternativas corretas.",
+    "alts": [
+      "Realiza uma soma baseada em uma condição.",
+      "Soma todos os valores de uma planilha sem critérios.",
+      "Pode ser usada para somar valores que atendem a uma regra específica.",
+      "Serve exclusivamente para contar células."
+    ],
+    "indices": [
+      1,
+      3
+    ],
+    "corretas": [
+      "Realiza uma soma baseada em uma condição.",
+      "Pode ser usada para somar valores que atendem a uma regra específica."
+    ],
+    "incorretas": [
+      "Soma todos os valores de uma planilha sem critérios.",
+      "Serve exclusivamente para contar células."
+    ]
+  },
+  {
+    "slug": "excel",
+    "enunciado": "Sobre a Formatação Condicional, marque as alternativas corretas.",
+    "alts": [
+      "Pode alterar a aparência das células conforme seus valores.",
+      "É usada para criar senhas de proteção na planilha.",
+      "Permite destacar informações importantes automaticamente.",
+      "Apaga dados que não atendem a uma regra."
+    ],
+    "indices": [
+      1,
+      3
+    ],
+    "corretas": [
+      "Pode alterar a aparência das células conforme seus valores.",
+      "Permite destacar informações importantes automaticamente."
+    ],
+    "incorretas": [
+      "É usada para criar senhas de proteção na planilha.",
+      "Apaga dados que não atendem a uma regra."
+    ]
+  },
+  {
+    "slug": "excel",
+    "enunciado": "Sobre o comando Mesclar e Centralizar, marque as alternativas corretas.",
+    "alts": [
+      "Junta duas ou mais células em uma única célula.",
+      "É utilizado para criar funções matemáticas.",
+      "Pode centralizar o conteúdo da célula resultante.",
+      "Serve para bloquear uma planilha."
+    ],
+    "indices": [
+      1,
+      3
+    ],
+    "corretas": [
+      "Junta duas ou mais células em uma única célula.",
+      "Pode centralizar o conteúdo da célula resultante."
+    ],
+    "incorretas": [
+      "É utilizado para criar funções matemáticas.",
+      "Serve para bloquear uma planilha."
+    ]
+  }
+]

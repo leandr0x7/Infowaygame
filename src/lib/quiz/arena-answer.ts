@@ -10,6 +10,7 @@ export interface ArenaAnswerInput {
   alternativaId?: string;
   texto?: string;
   ordemIds?: string[];
+  alternativaIds?: string[];
 }
 
 export function validateArenaAnswer(

@@ -123,7 +123,7 @@ export function SalaCustomGame({
   }, [fase, questoes.length, refreshSala]);
 
   async function submitAnswer(
-    answer: { alternativaId?: string; texto?: string; ordemIds?: string[] },
+    answer: { alternativaId?: string; texto?: string; ordemIds?: string[]; alternativaIds?: string[] },
     isTimeout = false
   ) {
     if (showResult || loading || fase !== "jogando") return;
@@ -315,6 +315,8 @@ export function SalaCustomGame({
               });
             } else if (payload.kind === "ordenacao") {
               void submitAnswer({ ordemIds: payload.ordemIds });
+            } else if (payload.kind === "selecao") {
+              void submitAnswer({ alternativaIds: payload.alternativaIds });
             }
           }}
           showResult={showResult}

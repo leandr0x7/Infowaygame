@@ -24,6 +24,7 @@ interface QuestionFormProps {
 const TIPOS_PROFESSOR: { value: QuestaoTipo; label: string }[] = [
   { value: "multipla_escolha", label: "Múltipla escolha" },
   { value: "verdadeiro_falso", label: "Verdadeiro ou Falso" },
+  { value: "multipla_selecao", label: "Checkbox (várias corretas)" },
   { value: "complete_lacuna", label: "Completar lacuna (_____)" },
   { value: "ordenacao_blocos", label: "Ordenação de blocos" },
   { value: "resposta_digitada", label: "Digitar resposta (sem chips)" },
@@ -67,6 +68,13 @@ export function QuestionForm({
     } else if (tipo === "resposta_digitada") {
       setDificuldade("basico");
       setAlternativas([{ texto: "", correta: true }]);
+    } else if (tipo === "multipla_selecao") {
+      setAlternativas([
+        { texto: "", correta: true },
+        { texto: "", correta: true },
+        { texto: "", correta: false },
+        { texto: "", correta: false },
+      ]);
     } else if (alternativas.length < 2) {
       setAlternativas([
         { texto: "", correta: true },
@@ -105,6 +113,19 @@ export function QuestionForm({
       const gabaritos = alternativas.filter((a) => a.texto.trim() && a.correta);
       if (gabaritos.length < 1) {
         setMessage("Informe ao menos um gabarito correto (não aparece na tela).");
+        return;
+      }
+    }
+
+    if (tipo === "multipla_selecao") {
+      const corretas = alternativas.filter((a) => a.texto.trim() && a.correta);
+      const total = alternativas.filter((a) => a.texto.trim()).length;
+      if (corretas.length < 2) {
+        setMessage("Checkbox exige ao menos 2 alternativas corretas.");
+        return;
+      }
+      if (total < 3) {
+        setMessage("Inclua ao menos 3 alternativas (2+ corretas e distractores).");
         return;
       }
     }
@@ -322,6 +343,53 @@ export function QuestionForm({
               }
             >
               + Sinônimo
+            </Button>
+          </div>
+        ) : tipo === "multipla_selecao" ? (
+          <div className="space-y-2">
+            <p className="text-xs text-muted">
+              Marque os quadradinhos das alternativas corretas (mín. 2). O aluno
+              precisa acertar o conjunto exato.
+            </p>
+            {alternativas.map((alt, i) => (
+              <div key={i} className="flex gap-2 items-center">
+                <input
+                  type="checkbox"
+                  checked={alt.correta}
+                  onChange={() =>
+                    setAlternativas((prev) =>
+                      prev.map((a, j) =>
+                        j === i ? { ...a, correta: !a.correta } : a
+                      )
+                    )
+                  }
+                  aria-label={`Alternativa ${i + 1} correta`}
+                />
+                <Input
+                  value={alt.texto}
+                  onChange={(e) =>
+                    setAlternativas((prev) =>
+                      prev.map((a, j) =>
+                        j === i ? { ...a, texto: e.target.value } : a
+                      )
+                    )
+                  }
+                  placeholder={`Alternativa ${i + 1}`}
+                />
+              </div>
+            ))}
+            <Button
+              type="button"
+              variant="secondary"
+              className="text-xs"
+              onClick={() =>
+                setAlternativas((prev) => [
+                  ...prev,
+                  { texto: "", correta: false },
+                ])
+              }
+            >
+              + Alternativa
             </Button>
           </div>
         ) : (

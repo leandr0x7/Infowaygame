@@ -11,8 +11,9 @@ export const ARENA_TEMPO_MAX: Record<Dificuldade, number> = {
   avancado: 30,
 };
 
-/** Tempo extra para ordenação de blocos (mais interação). */
+/** Tempo extra para ordenação de blocos / checkbox multi-seleção. */
 export const ARENA_TEMPO_ORDENACAO_BLOCOS = 32;
+export const ARENA_TEMPO_MULTIPLA_SELECAO = 32;
 
 /** Espelha `arena_tempo_max_seg(dificuldade, tipo)` no Postgres. */
 export function arenaTempoMaxSeg(
@@ -20,6 +21,7 @@ export function arenaTempoMaxSeg(
   tipo?: QuestaoTipo | string | null
 ): number {
   if (tipo === "ordenacao_blocos") return ARENA_TEMPO_ORDENACAO_BLOCOS;
+  if (tipo === "multipla_selecao") return ARENA_TEMPO_MULTIPLA_SELECAO;
   return ARENA_TEMPO_MAX[dificuldade] ?? 25;
 }
 

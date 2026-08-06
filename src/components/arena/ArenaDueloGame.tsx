@@ -202,6 +202,7 @@ export function ArenaDueloGame() {
       alternativaId?: string;
       texto?: string;
       ordemIds?: string[];
+      alternativaIds?: string[];
     },
     isTimeout = false
   ) {
@@ -280,6 +281,8 @@ export function ArenaDueloGame() {
       });
     } else if (payload.kind === "ordenacao") {
       await submitDueloAnswer({ ordemIds: payload.ordemIds });
+    } else if (payload.kind === "selecao") {
+      await submitDueloAnswer({ alternativaIds: payload.alternativaIds });
     }
   }
 

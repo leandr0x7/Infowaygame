@@ -7,6 +7,7 @@ export type QuestaoTipo =
   | "complete_lacuna"
   | "ordenacao_blocos"
   | "resposta_digitada"
+  | "multipla_selecao"
   | "pratica_windows";
 export type Dificuldade = "basico" | "intermediario" | "avancado";
 export type TipoNotificacao =

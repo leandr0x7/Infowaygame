@@ -81,6 +81,15 @@ Para fixação profunda, a mesma competência técnica pode existir em formatos 
 - **Gabarito:** Uma ou mais alternativas com `correta = true` (sinônimos aceitos); a UI **não** as exibe.
 - **Não** substitui lacuna intermediária/avançada.
 
+### Formato 5: Múltipla seleção / checkbox (`multipla_selecao`)
+
+- **Objetivo:** Discriminar **várias** respostas corretas ao mesmo tempo (não basta uma).
+- **Estrutura:** 3+ alternativas; **≥ 2** com `correta = true`; o aluno marca checkboxes e toca **Enviar**.
+- **Correção:** conjunto **exato** — todas as corretas marcadas e nenhuma incorreta.
+- **Distratores:** erros comuns plausíveis (mesma qualidade da MC).
+- **UI:** `MultiplaSelecaoCard`; payload JSON `{ "alternativa_ids": ["…"] }`.
+- **Arena:** incluída em `arena_tipos_questao()`; tempo máximo 32s.
+
 ### Revisão espaçada (obrigatório ao seedar variantes)
 
 - O trio pedagógico continua válido, mas **proibido** colocar 2+ formas do **mesmo conceito** na mesma lição ou em lições consecutivas.

@@ -50,6 +50,7 @@ export function labelTipoQuestao(tipo: QuestaoTipo): string {
     complete_lacuna: "Completar lacuna",
     ordenacao_blocos: "Ordenar blocos",
     resposta_digitada: "Digitar resposta",
+    multipla_selecao: "Checkbox (várias)",
     pratica_windows: "Prática Windows",
   };
   return labels[tipo] ?? tipo;

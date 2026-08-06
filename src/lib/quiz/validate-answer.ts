@@ -10,6 +10,8 @@ export interface RespostaAlunoInput {
   alternativaId?: string | null;
   texto?: string;
   ordemIds?: string[];
+  /** IDs marcados em multipla_selecao (checkbox). */
+  alternativaIds?: string[];
 }
 
 function normalizeTexto(value: string): string {
@@ -18,6 +20,13 @@ function normalizeTexto(value: string): string {
     .toLowerCase()
     .normalize("NFD")
     .replace(/\p{M}/gu, "");
+}
+
+function sameIdSet(a: string[], b: string[]): boolean {
+  if (a.length !== b.length) return false;
+  const sa = [...a].sort();
+  const sb = [...b].sort();
+  return sa.every((id, i) => id === sb[i]);
 }
 
 /** Valida resposta no cliente (quiz, treino arena). */
@@ -62,6 +71,14 @@ export function validateQuestaoResposta(
       return expected.every((alt, i) => alt.id === ids[i]);
     }
 
+    case "multipla_selecao": {
+      const ids = resposta.alternativaIds ?? [];
+      if (ids.length === 0) return false;
+      const gabarito = alts.filter((a) => a.correta).map((a) => a.id);
+      if (gabarito.length < 2) return false;
+      return sameIdSet(ids, gabarito);
+    }
+
     case "pratica_windows":
       return false;
 
@@ -85,6 +102,9 @@ export function buildRespostaJson(
   }
   if (questao.tipo === "ordenacao_blocos" && resposta.ordemIds?.length) {
     return { ordem_ids: resposta.ordemIds };
+  }
+  if (questao.tipo === "multipla_selecao" && resposta.alternativaIds?.length) {
+    return { alternativa_ids: [...resposta.alternativaIds].sort() };
   }
   return null;
 }
