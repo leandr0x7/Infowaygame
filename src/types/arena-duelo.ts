@@ -2,8 +2,43 @@ import {
   INFORMATICA_AVANCADA_SLUG,
   type Fase1TrilhaSlug,
 } from "@/lib/quiz/fase1-slugs";
+import type { Dificuldade } from "@/types/database";
 
 export type TrilhaDueloSlug = Fase1TrilhaSlug | typeof INFORMATICA_AVANCADA_SLUG;
+
+export type DueloDificuldade = Dificuldade;
+/** Filtro do desafio: nível fixo ou misto aleatório */
+export type DueloNivelFiltro = DueloDificuldade | "aleatorio";
+
+export const DUELO_NIVEIS: {
+  key: DueloNivelFiltro;
+  label: string;
+  desc: string;
+}[] = [
+  { key: "basico", label: "Básico", desc: "Perguntas introdutórias" },
+  { key: "intermediario", label: "Intermediário", desc: "Exige atenção" },
+  { key: "avancado", label: "Avançado", desc: "Mais desafiador" },
+  {
+    key: "aleatorio",
+    label: "Aleatório",
+    desc: "Mistura básico, intermediário e avançado",
+  },
+];
+
+export function labelDueloDificuldade(
+  d: DueloNivelFiltro | DueloDificuldade | null | undefined
+): string {
+  if (!d || d === "aleatorio") return "Aleatório";
+  return DUELO_NIVEIS.find((n) => n.key === d)?.label ?? d;
+}
+
+/** Valor enviado ao RPC criar_duelo (NULL = misto). */
+export function dificuldadeRpcParam(
+  d: DueloNivelFiltro | null | undefined
+): string | null {
+  if (!d || d === "aleatorio") return null;
+  return d;
+}
 
 export interface TrilhaDueloOption {
   slug: TrilhaDueloSlug;
@@ -47,9 +82,17 @@ export interface ConvitePayload {
   para_nome?: string;
   trilha_slug: TrilhaDueloSlug;
   trilha_nome: string;
+  /** Nível das perguntas do duelo (filtro estrito ou aleatório). */
+  dificuldade: DueloNivelFiltro;
   expira_em: number;
   /** Pedido de revanche após um duelo concluído */
   revanche?: boolean;
+}
+
+export interface ConviteCanceladoPayload {
+  convite_id: string;
+  de_id: string;
+  para_id: string;
 }
 
 export interface ConviteRecusadoPayload {
@@ -95,4 +138,6 @@ export interface DueloResultData {
   sou_vencedor: boolean;
   oponente_nome?: string;
   oponente_id?: string;
+  /** Oponente abandonou / sala cancelada */
+  cancelado?: boolean;
 }

@@ -4,6 +4,216 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-08-14] — Tutorial por área (primeira visita)
+
+- **O que foi alterado:** Guia modal na 1ª visita de cada área (`AreaTourHost` + `AreaTourModal`); conteúdo em `tour-areas.ts`; progresso em `localStorage` (`infoplay-area-tours-v1`). Botão **Pular** bloqueado **15s** com aviso para não pular; **Avançar** sempre livre. Áreas: Aprender, Trilhas, Arena (+ Competição/Treino/Duelo/Ranking), Atividades (+ material/lista), Amigos, Perfil, Loja, Notificações.
+- **Por que foi alterado:** Orientar alunos novos sobre o propósito e o uso de cada seção sem deixá-los perdidos.
+- **Impacto no Sistema:** Só client-side. Para refazer um guia: limpar a chave `infoplay-area-tours-v1` no navegador (ou `resetAllAreaTours()`).
+
+## [2026-08-14] — Arena: 40s para ordenação e enunciados longos
+
+
+- **O que foi alterado:** Migration `20260829_arena_tempo_enunciado_longo_ordenacao.sql` (`arena_enunciado_linhas` / `arena_enunciado_e_grande`; `arena_tempo_max_seg` → 40s em `ordenacao_blocos` e enunciados com >3 linhas). UI de `OrdenacaoBlocosCard` com selo “Ordenar” e instruções claras. Espelho em `arena-scoring.ts` + `INFO_ARCH.md`.
+- **Por que foi alterado:** Enunciados longos e ordenação pediam mais tempo de leitura/montagem.
+- **Impacto no Sistema:** Novas partidas (Competição/Duelo/Sala) já usam 40s. Partidas em andamento mantêm o `tempo_max_seg` gravado.
+
+## [2026-08-14] — Migration remota: duelo_convites + finalizar cancelado
+
+
+- **O que foi alterado:** Aplicada via MCP `duelo_convites_e_finalizar_cancelado` no projeto `erwpykvdhqckdmtfjizw` (tabela `duelo_convites`, RPCs de convite, `criar_duelo` com `p_convite_id`, `finalizar_duelo` trata `cancelado`).
+- **Por que foi alterado:** Remediações da auditoria ainda não estavam no banco remoto.
+- **Impacto no Sistema:** Convites de duelo passam a ter fonte de verdade no servidor. Reiniciar o app / testar Desafiar amigo.
+
+## [2026-08-14] — MCP Supabase do projeto
+
+- **O que foi alterado:** `.cursor/mcp.json` aponta para o MCP hospedado do projeto `erwpykvdhqckdmtfjizw`. Credenciais de app (`NEXT_PUBLIC_SUPABASE_*`) ficam em `.env.local` (gitignored).
+- **Por que foi alterado:** Conectar o Cursor ao Supabase InfoPlay via MCP.
+- **Impacto no Sistema:** No Cursor: Settings → MCP → autenticar no Supabase (OAuth). A chave anon **não** autentica o MCP; ela serve só ao cliente Next.js.
+
+## [2026-08-14] — Auditoria 100 usuários: remediações (Computador Online segue bloqueado)
+
+- **O que foi alterado:**
+  - Migration `supabase/migrations/20260828_duelo_convites_e_finalizar_cancelado.sql`: tabela `duelo_convites`, RPCs `registrar_convite_duelo` / `cancelar_convite_duelo` / `recusar_convite_duelo`; `criar_duelo` com `p_convite_id` idempotente; `finalizar_duelo` responde `cancelado` sem ficar preso em espera.
+  - Duelo: botão “Sair da espera”, `pagehide` → `abandonar_duelo`, submit com lock anti-duplo, não inventa ranking se `finalizar_duelo` falhar.
+  - Matchmaking: TTL de convite **entrante e sainte** pausa juntos; convite persistido no servidor antes do broadcast.
+  - `ArenaTimer`: `onExpire` via ref (não reinicia o cronômetro a cada re-render).
+  - Cadastro aluno: redeem falho após Auth → `needsCompletarCadastro` (não 400 opaco).
+  - Trilhas: erro de `finalizar_quiz` visível com “Tentar de novo”.
+  - Arena `multipla_selecao`: gabarito pós-resposta usa `resultCorrect` do servidor (sem flags `correta` nas alternativas).
+  - Sala custom: `pagehide` abandona countdown/jogo/espera.
+- **Por que foi alterado:** Remediações da auditoria de escala (~100 usuários); Computador Online permanece bloqueado por decisão explícita.
+- **Impacto no Sistema:** **Aplicar a migration `20260828_…` no Supabase** antes de duelar — sem ela, `registrar_convite_duelo` falha ao desafiar amigo.
+
+## [2026-08-14] — Avatares: Jasper, Charlotte e O Coisa transformado
+
+- **O que foi alterado:** Henry Danger — Jasper (`Hero-jasper-s5.png`) e Charlotte (`Charlotte.png`); Quarteto Fantástico — O Coisa com a imagem MCU transformado (`Thing_Infobox.png`).
+- **Por que foi alterado:** Pedido para trocar Jasper/Charlotte e usar o Coisa em forma rochosa.
+- **Impacto no Sistema:** Recarregar o seletor de avatar.
+
+## [2026-08-14] — Avatares só em live-action (sem desenho)
+
+- **O que foi alterado:** Percy Jackson passou da ilustração Viria para o elenco da série Disney+; Jovens Titãs para fotos da série *Titans*; Família Addams para o elenco de *Wandinha*; O Coisa deixou de ser HQ. Removidos Red John (carinha desenhada) e Hora da Aventura do picker (a série é desenho).
+- **Por que foi alterado:** Pedido explícito para não usar avatares em modo desenho.
+- **Impacto no Sistema:** Recarregar o seletor de avatar.
+
+## [2026-08-14] — Avatares das franquias: fotos reais dos personagens
+
+- **O que foi alterado:** Removidos os fallbacks Dicebear genéricos. Os 10 pacotes passam a usar a foto de infobox da wiki de cada personagem (Fandom) — Patrick Jane, Robin/Estelar/Ravena, Harry/Hermione, Percy/Annabeth, Carly/Sam, Phoebe/Max, Kid Danger/Captain Man, Wandinha/Mortícia, Finn/Jake, Mr. Fantastic etc. Rony Weasley recolocado; O Coisa e Rei Gelado via Wikimedia quando a wiki falhou.
+- **Por que foi alterado:** Os avatares anteriores não tinham nada a ver com as franquias (bonecos genéricos).
+- **Impacto no Sistema:** Recarregar o picker de avatar. Quem já salvou um Dicebear antigo precisa escolher de novo.
+
+## [2026-08-13] — Duelo: velocidade + nível aleatório + avatares
+
+- **O que foi alterado:**
+  - Pontuação por velocidade já existia no RPC (`arena_calc_pontos_duelo`); a UI de duelo/sala agora **soma todos os pontos** (incluindo erro/timeout) e deixa claro o bônus por tempo.
+  - Nível **Aleatório** no desafio de amigo e na revanche; `criar_duelo` recebe `NULL` nesse caso (misto).
+  - Sala personalizada: escolha Básico / Intermediário / Avançado / Aleatório; migration `20260827_sala_custom_dificuldade.sql` (coluna `sala_custom.dificuldade` + RPCs).
+  - Avatares das 10 franquias novas: URLs Fandom corrigidas onde possível; fallback Dicebear; picker com `referrerPolicy="no-referrer"` para carregar CDN.
+- **Por que foi alterado:** Pedido de scoring por velocidade, níveis na sala/duelo e imagens quebradas (paths 404 no Fandom).
+- **Impacto no Sistema:** Migration já aplicada no remoto InfoPlay; ambientes locais precisam rodar `20260827_sala_custom_dificuldade.sql`.
+
+## [2026-08-13] — Cadastro em etapas + duelo refresh/reenvio + avatares
+
+- **O que foi alterado:**
+  - Cadastro aluno: `StudentCadastroWizard` (Código → Turma → Conta) ligado em `AuthForms.tsx` no lugar do formulário único.
+  - Duelo/amigos: botão **Atualizar página** em `ArenaSocialArea`; após **3s** (`CONVITE_REENVIO_MS`) libera novo convite (`podeReenviarConvite`); `reconectarLobby` remonta o canal Realtime; novo envio cancela o anterior.
+  - Avatares: deps no `package.json` raiz + franchises no `AvatarPicker` (Séries): O Mentalista, Jovens Titãs, Harry Potter, Percy Jackson, iCarly, The Thundermans, Henry Danger, Família Addams, Hora da Aventura, Quarteto Fantástico (pacotes sob `packages/*-avatars`).
+- **Por que foi alterado:** Cadastro longo demais numa tela; convite de duelo às vezes travava sem sair/entrar; expandir catálogo de avatares pedido.
+- **Impacto no Sistema:** Rodar `npm install` para linkar os novos pacotes locais. Sem migration.
+
+## [2026-08-13] — Pacotes de avatares (9 franchises)
+
+- **O que foi alterado:** Criados 9 pacotes sob `packages/` no padrão `mentalist-avatars` (`package.json` + `characters.ts` + `index.ts`): `teen-titans-avatars`, `harry-potter-avatars`, `percy-jackson-avatars`, `icarly-avatars`, `thundermans-avatars`, `henry-danger-avatars`, `addams-family-avatars`, `adventure-time-avatars`, `fantastic-four-avatars`. URLs via Fandom CDN; getters `get*Avatar` / `is*AvatarUrl`.
+- **Por que foi alterado:** Expandir o catálogo de avatares por franchise, sem alterar `AvatarPicker` nem o `package.json` raiz (wiring pelo parent).
+- **Impacto no Sistema:** Pacotes prontos para consumo; ainda não wired no picker/root.
+
+## [2026-08-13] — Remoção de contas de alunos (pedido operacional)
+
+- **O que foi alterado:** Removidos do remoto (`auth.users` + `profiles` e dados em cascata) os usernames: `beatriz_ss`, `bia_ty`, `catarina007`, `isabela_c` (Isabela Campos), `leandroz71`, `leandrox77`.
+- **Por que foi alterado:** Solicitação explícita para retirar essas contas do banco.
+- **Impacto no Sistema:** Progresso, arena, amizades e demais FKs com `ON DELETE CASCADE` desses profiles foram limpos junto.
+
+## [2026-08-13] — Seed Hebert Google Workspace (PDF) + variantes
+
+- **O que foi alterado:**
+  - Migrations `supabase/migrations/20260826_seed_hebert_workspace.sql` e `20260826_hebert_workspace_variantes.sql`; geradores `scripts/gen_hebert_workspace_{seed,variantes}.mjs`.
+  - Módulo **4. Workspace na prática (Hebert)** (`a2a2…700`): **8×5 = 40** questões (`c9c9…` / alts `d2d2…`) + **24** variantes (`e5e5…` / `e4e4…`, `semanas_apos` 2/3) — Drive/permissões, Gmail, Calendar, Forms→Sheets, Admin.
+  - Aplicado no remoto InfoPlay via MCP.
+- **Por que foi alterado:** Ampliar a trilha `workspace` (~33 qs) com Gmail operacional, Calendar e admin, sem adiar o lote de 40.
+- **Impacto no Sistema:** Trilha `workspace` passa a **73** questões. Variantes entram na revisão espaçada.
+
+## [2026-08-13] — Seed Hebert PowerPoint (PDF) + variantes (sem adiar o lote)
+
+- **O que foi alterado:**
+  - Migrations `supabase/migrations/20260825_seed_hebert_powerpoint.sql` e `20260825_hebert_powerpoint_variantes.sql`; geradores `scripts/gen_hebert_ppt_{seed,variantes}.mjs`.
+  - As 23 páginas antes em **adiar** entraram no seed (atalhos Ctrl, hiperlink/tema/timing, etc.); fora só clones literais **57≡56** e **106≡105** (+ eco 99 já coberto pelo Mestre).
+  - Aplicado via MCP: módulo **4. PowerPoint na prática (Hebert)** (`a2a2…690`) — **20×5 = 100** questões (`b7b7…` / alts `b6b6…`) + **24** variantes (`b5b5…` / `b4b4…`, `semanas_apos` 2/3).
+- **Por que foi alterado:** Incluir o PDF inteiro (pedido: não adiar as 23) e fechar revisão espaçada com variantes em outros formatos.
+- **Impacto no Sistema:** Trilha `powerpoint` passa a **132** questões. Rodar/aplicar as migrations `20260825_*` se outro ambiente precisar do mesmo lote.
+
+## [2026-08-13] — Seed Hebert Excel (PDF) + variantes espaçadas
+
+- **O que foi alterado:**
+  - Migration `supabase/migrations/20260824_seed_hebert_excel.sql`: módulo **5. Excel na prática (Hebert)** — **15×5 = 75 questões** (`c6c6…` / alts `c5c5…`).
+  - Migration `supabase/migrations/20260824_hebert_excel_variantes.sql`: **24** variantes (`a7a7…` / `a6a6…`) com `semanas_apos` 2/3.
+  - Geradores `scripts/gen_hebert_excel_*.mjs`; overlaps saturados adiados (célula, =, MÉDIA, MÁXIMO, contas triviais).
+  - Aplicado no remoto InfoPlay (módulo `a2a2…680`).
+- **Por que foi alterado:** Ampliar Excel com $, SE/E/OU, CONT.SE/SOMASES, filtro, erros e MÉDIASE, sem clonar fundamentos já no banco.
+- **Impacto no Sistema:** Trilha `excel` ganha módulo Hebert (ordem 4). Variantes entram na revisão espaçada.
+
+## [2026-08-13] — Apply remoto: seed Hebert Word + variantes
+
+- **O que foi alterado:**
+  - Aplicados via Supabase MCP (`execute_sql`) os lotes `atividades/_hebert_word_mod.sql`, `_hebert_word_qs_1–3.sql`, `_hebert_word_alts_1–4.sql`, `_hebert_word_var.sql`.
+  - Módulo **5. Word na prática (Hebert)** (`a2a2…670`) na trilha Word: 15 lições, 75 questões (`d7d7…`), 233 alternativas (`d6d6…`), 24 variantes (`e7e7…`) + 80 `variante_alternativas` (`e6e6…`).
+- **Por que foi alterado:** Materializar no banco remoto InfoPlay o conteúdo Hebert Word já preparado localmente (incluindo revisão por variantes).
+- **Impacto no Sistema:** Verificação: qs=75, alts=233, vars=24, licoes=15, módulo presente. Migrations locais `20260823_seed_hebert_word.sql` / `20260823_hebert_word_variantes.sql` espelham o mesmo conteúdo.
+
+## [2026-08-13] — Seed Hebert Segurança (PDF IPD) + variantes espaçadas
+
+- **O que foi alterado:**
+  - Migration `supabase/migrations/20260822_seed_hebert_seguranca.sql`: módulo **4. Segurança digital (Hebert)** na trilha `seguranca_informacao` — **15 lições × 5 = 75 questões** (`f8f8…` / alts `f9f9…`) a partir de `QUESTÕES IPD.pdf` (conteúdo = segurança, não IPD).
+  - Migration `supabase/migrations/20260822_hebert_seguranca_variantes.sql`: **24** `questao_variantes` (`b8b8…`) + **74** `variante_alternativas` (`b9b9…`) em outros formatos (lacuna / digitada / VF / MC) com `semanas_apos` 2 ou 3.
+  - Geradores `scripts/gen_hebert_seguranca_seed.mjs`, `scripts/gen_hebert_seguranca_variantes.mjs`; inventário/decisões já em `atividades/_hebert_ipd_*`.
+  - Aplicado no remoto InfoPlay (módulo `a2a2…640`, lições `650–664`).
+- **Por que foi alterado:** Colocar o lote Hebert de segurança na trilha correta, com formas pedagógicas e pares do mesmo conceito espaçados ≥3 lições; variantes para revisão por tempo (como no Windows).
+- **Impacto no Sistema:** Trilha `seguranca_informacao` passa a ter o módulo Hebert (ordem 3). Variantes entram em `revisoes_pendentes` via `agendar_revisoes_tentativa`. Páginas 38 e 72 do PDF foram omitidas (redundantes) para fechar múltiplo de 5.
+
+## [2026-08-13] — Variantes Hebert Windows (outros formatos + revisão por tempo)
+
+- **O que foi alterado:**
+  - Migration `supabase/migrations/20260821_hebert_windows_variantes.sql`: **24** `questao_variantes` + **84** `variante_alternativas` reescrevendo conceitos Hebert (lacuna / digitada / VF / MC).
+  - Gerador `scripts/gen_hebert_windows_variantes.mjs`; relatório `atividades/_hebert_windows_variantes_report.json`.
+  - Aplicado no remoto InfoPlay (`hebert_windows_variantes`).
+- **Por que foi alterado:** Mesmo conceito em outro modelo; entra na revisão espaçada via `semanas_apos` (2≈14 dias, 3≈21 dias) quando o aluno acerta a origem no Aprender.
+- **Impacto no Sistema:** 60 questões Hebert no caminho + 24 variantes no fluxo `revisoes_pendentes` / `agendar_revisoes_tentativa`. Não cria lições novas.
+
+## [2026-08-13] — Apply remoto: Hebert Q+A, checkbox 61QCB, RPCs duelo/IPD/purge
+
+- **O que foi alterado:**
+  - Seeds remotos via Supabase MCP: `seed_hebert_windows_questoes` (só `INSERT questoes` de `_chunk_hebert_1.sql`), `seed_hebert_windows_alternativas` (`_chunk_hebert_2.sql`), checkbox 61QCB em partes (`seed_checkbox_61qcb_*` a partir de `_chunk_checkbox_full.sql`).
+  - RPCs: `duelo_dificuldade_filtro`, `ipd_duelo_sem_avancado` (apply + `execute_sql` por colisão de version), `purge_demo_e_ranking_professor`.
+- **Por que foi alterado:** Materializar no DB remoto o conteúdo já preparado em arquivos locais e alinhar filtros de Duelo/Treino + purge demo.
+- **Impacto no Sistema:** Verificação esperada: `multipla_selecao` no enum; Hebert 60 qs / 218 alts; 61 `multipla_selecao`; módulo Hebert `a2a2…630` presente.
+
+## [2026-08-13] — Seed checkbox 61QCB (questões + alternativas)
+
+- **O que foi alterado:** Aplicados via Supabase MCP os lotes `atividades/_cbq1.sql`–`_cbq3.sql` e `_cba1.sql`–`_cba4.sql` (migrations `seed_checkbox_61qcb_qs_*` / `seed_checkbox_61qcb_alts_*`; `_cbq3` e `_cba3` via `execute_sql` por colisão de `schema_migrations`).
+- **Por que foi alterado:** Completar o seed de questões `multipla_selecao` (61QCB) e alternativas associadas no banco remoto.
+- **Impacto no Sistema:** Verificação: `multipla_selecao` no enum; 61 questões checkbox; 80 IDs `c8c8c8c8%`; 298 alts `c9c9c9c9%`. Hebert permanece (60 qs / 218 alts).
+
+## [2026-08-13] — Seed Hebert Windows (PDF) — só trilha windows
+
+- **O que foi alterado:**
+  - Migration `supabase/migrations/20260820_seed_hebert_windows.sql`: módulo **5. Windows na prática (Hebert)** — **12 lições × 5 = 60 questões** (`windows`) a partir de `QUESTÕES WINDOWS.pdf`.
+  - Inventário/decisões: `atividades/_hebert_windows_*.json|md|txt`; gerador `scripts/gen_hebert_windows_seed.mjs`.
+  - Fila segurança (Firewall, Defender, Hello, BitLocker, UAC p.48–49/64–67) em `atividades/_hebert_windows_fila_seguranca.json` — **não** seedada aqui.
+- **Por que foi alterado:** Aproveitar material do Hebert sem saturar conceitos já cobertos; MC A–E viraram 4 opções; pares Snap/monitores/energia/arrastar espaçados ≥3 lições.
+- **Impacto no Sistema:** Aplicar a migration no Supabase. Segurança fica para seed futuro em `seguranca_informacao`. Itens adiados (Secure Boot, NTFS efetivas, netstat) e saturados (Win+E, Task Manager clone, etc.) fora deste lote.
+
+## [2026-08-12] — Checklist professor: nomes longos não engolem as ATVs
+
+- **O que foi alterado:** `ProfessorAlunosChecklistHub` — coluna Aluno com largura máxima (~7.5–9rem); nome quebra em até 2 linhas (`line-clamp-2` + `break-words`); `@username` continua truncado; título completo no hover.
+- **Por que foi alterado:** Nomes grandes empurravam o checklist da direita e apertavam as colunas de atividades.
+- **Impacto no Sistema:** Só UI do hub do professor; sem migration.
+
+## [2026-08-12] — IPD: tirar Turing/Ada/prog do jogo e do duelo
+
+- **O que foi alterado:**
+  - Migration `supabase/migrations/20260812_ipd_duelo_sem_avancado.sql`: apaga questões Turing / Ada / Python-Java-Assembly (e “programador”); desativa lições Turing/Ada.
+  - Corrige `arena_quiz_ids_redes()` (pós-reorg: quizzes `500–504` + módulo Redes).
+  - Novo `arena_quiz_ids_fora_duelo()` + filtro de enunciado: Duelo/Treino **não** sorteiam redes, armazenamento técnico nem programação no IPD.
+  - `arena_questoes` e `arena_questoes_por_trilha` atualizados (Competição continua podendo usar redes só na última via `iniciar_arena_competitiva`).
+- **Por que foi alterado:** Aluno do IPD básico via questões de redes/manutenção/programação no desafio entre amigos — conteúdo que ainda não aprenderam; após a reorg o filtro antigo de redes apontava para quizzes errados.
+- **Impacto no Sistema:** Aplicar a migration no Supabase. Se faltar pergunta no nível escolhido do duelo IPD, o RPC já retorna erro claro.
+
+## [2026-08-12] — Remover demos + ranking “Meus alunos” (professor)
+
+- **O que foi alterado:**
+  - Migration `supabase/migrations/20260812_purge_demo_e_ranking_professor.sql`: apaga contas `demo_aluno*` / `@demo.infoway.local` / UUIDs `c1000000-…`, remove turmas demo `b1000000-…` vazias, dropa `seed_infoway_demo_alunos()`.
+  - `listar_ranking_arena('turma')` para teacher/admin lista alunos via `listar_alunos_do_professor`.
+  - UI `ArenaRankingSection`: aba **Meus alunos** (em vez de Minha turma) para professor/admin; aba liberada sem precisar de `turma_id` no perfil.
+- **Por que foi alterado:** Tirar contas fictícias do ranking/jogo; professor enxerga ranking dos próprios alunos.
+- **Impacto no Sistema:** Aplicar a migration no Supabase (SQL Editor ou CLI). Contas reais não entram no critério de purge. Não rode mais `seed_demo_alunos.sql`.
+
+## [2026-08-12] — Duelo: nível das perguntas + cancelar convite
+
+- **O que foi alterado:**
+  - Migration `supabase/migrations/20260812_duelo_dificuldade_filtro.sql`: `arena_questoes_por_trilha` e `criar_duelo` aceitam `p_dificuldade` (básico/intermediário/avançado) e sorteiam só questões daquele nível.
+  - UI Desafiar (assunto → nível); convite/revanche levam `dificuldade`; modal do desafiado mostra o nível.
+  - Botão **Cancelar envio** após mandar desafio (card do amigo, área social, revanche) — broadcast `convite_cancelado` fecha o modal do oponente e limpa o estado local.
+- **Por que foi alterado:** Permitir calibrar a dificuldade do duelo entre amigos; evitar ficar preso em “aguardando” quando o convite buga e só volta com F5.
+- **Impacto no Sistema:** Aplicar a migration no Supabase. Sem nível suficiente no assunto, `criar_duelo` retorna erro claro. Sala custom continua mista (sem filtro de nível).
+
+## [2026-08-12] — Ícone PWA = logo circular da entrada
+
+- **O que foi alterado:**
+  - `public/icon-192x192.png`, `public/icon-512x512.png` regenerados a partir de `public/logo-infoplay.png` (logo que gira no splash).
+  - Novos `public/icon-maskable-512x512.png` (zona segura ~80%) e `public/apple-touch-icon.png` (180×180).
+  - `public/manifest.json` com `purpose: any` / `maskable`; `src/app/layout.tsx` aponta Apple Touch para o novo asset.
+- **Por que foi alterado:** O app instalável usava ícones antigos/pesados; o usuário pediu a mesma logo circular da entrada do jogo.
+- **Impacto no Sistema:** Só assets + metadata PWA. Em instalação já feita, pode ser preciso desinstalar/reinstalar ou limpar cache para o SO atualizar o ícone.
+
 ## [2026-08-06] — Seed 61QCB checkbox + variantes espaçadas
 
 - **O que foi alterado:**

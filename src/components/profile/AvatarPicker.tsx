@@ -22,6 +22,15 @@ import { SEIREI_GENSOUKI_AVATARS } from "seirei-gensouki-avatars";
 import { SEVEN_DEADLY_SINS_AVATARS } from "seven-deadly-sins-avatars";
 import { MY_HERO_ACADEMIA_AVATARS } from "my-hero-academia-avatars";
 import { FNAF_AVATARS } from "fnaf-avatars";
+import { MENTALIST_AVATARS } from "mentalist-avatars";
+import { TEEN_TITANS_AVATARS } from "teen-titans-avatars";
+import { HARRY_POTTER_AVATARS } from "harry-potter-avatars";
+import { PERCY_JACKSON_AVATARS } from "percy-jackson-avatars";
+import { ICARLY_AVATARS } from "icarly-avatars";
+import { THUNDERMANS_AVATARS } from "thundermans-avatars";
+import { HENRY_DANGER_AVATARS } from "henry-danger-avatars";
+import { ADDAMS_FAMILY_AVATARS } from "addams-family-avatars";
+import { FANTASTIC_FOUR_AVATARS } from "fantastic-four-avatars";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 
@@ -156,12 +165,84 @@ const SERIES_FRANCHISES: FranchiseDef[] = [
     characters: AVENGERS_AVATARS,
   },
   {
+    id: "fantastic-four",
+    label: "Quarteto Fantástico",
+    accent: "blue",
+    activeClass: "border-blue-400 ring-2 ring-blue-400/40 bg-blue-500/10",
+    checkClass: "bg-blue-500/30",
+    characters: FANTASTIC_FOUR_AVATARS,
+  },
+  {
+    id: "teen-titans",
+    label: "Jovens Titãs",
+    accent: "purple",
+    activeClass: "border-purple-400 ring-2 ring-purple-400/40 bg-purple-500/10",
+    checkClass: "bg-purple-500/30",
+    characters: TEEN_TITANS_AVATARS,
+  },
+  {
     id: "teen-wolf",
     label: "Teen Wolf",
     accent: "lime",
     activeClass: "border-lime-400 ring-2 ring-lime-400/40 bg-lime-500/10",
     checkClass: "bg-lime-500/30",
     characters: TEEN_WOLF_AVATARS,
+  },
+  {
+    id: "mentalist",
+    label: "O Mentalista",
+    accent: "red",
+    activeClass: "border-red-400 ring-2 ring-red-400/40 bg-red-500/10",
+    checkClass: "bg-red-500/30",
+    characters: MENTALIST_AVATARS,
+  },
+  {
+    id: "harry-potter",
+    label: "Harry Potter",
+    accent: "amber",
+    activeClass: "border-amber-400 ring-2 ring-amber-400/40 bg-amber-500/10",
+    checkClass: "bg-amber-500/30",
+    characters: HARRY_POTTER_AVATARS,
+  },
+  {
+    id: "percy-jackson",
+    label: "Percy Jackson",
+    accent: "cyan",
+    activeClass: "border-cyan-400 ring-2 ring-cyan-400/40 bg-cyan-500/10",
+    checkClass: "bg-cyan-500/30",
+    characters: PERCY_JACKSON_AVATARS,
+  },
+  {
+    id: "icarly",
+    label: "iCarly",
+    accent: "pink",
+    activeClass: "border-pink-400 ring-2 ring-pink-400/40 bg-pink-500/10",
+    checkClass: "bg-pink-500/30",
+    characters: ICARLY_AVATARS,
+  },
+  {
+    id: "thundermans",
+    label: "The Thundermans",
+    accent: "yellow",
+    activeClass: "border-yellow-400 ring-2 ring-yellow-400/40 bg-yellow-500/10",
+    checkClass: "bg-yellow-500/30",
+    characters: THUNDERMANS_AVATARS,
+  },
+  {
+    id: "henry-danger",
+    label: "Henry Danger",
+    accent: "red",
+    activeClass: "border-red-400 ring-2 ring-red-400/40 bg-red-500/10",
+    checkClass: "bg-red-500/30",
+    characters: HENRY_DANGER_AVATARS,
+  },
+  {
+    id: "addams-family",
+    label: "Família Addams",
+    accent: "violet",
+    activeClass: "border-violet-400 ring-2 ring-violet-400/40 bg-violet-500/10",
+    checkClass: "bg-violet-500/30",
+    characters: ADDAMS_FAMILY_AVATARS,
   },
   {
     id: "coraline",
@@ -356,12 +437,12 @@ export function AvatarPicker({ currentUrl, onSaved }: AvatarPickerProps) {
                 }`}
               >
                 <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-surface-elevated">
-                  <Image
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
                     src={char.url}
                     alt={char.name}
-                    fill
-                    className={AVATAR_FACE_CLASS}
-                    unoptimized
+                    referrerPolicy="no-referrer"
+                    className={`absolute inset-0 h-full w-full ${AVATAR_FACE_CLASS}`}
                   />
                   {active && (
                     <span

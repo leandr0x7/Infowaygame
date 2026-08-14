@@ -27,7 +27,12 @@ import { SalaCustomLobby } from "@/components/arena/sala-custom/SalaCustomLobby"
 import { SalaCustomGame } from "@/components/arena/sala-custom/SalaCustomGame";
 import { useSalaCustom } from "@/hooks/useSalaCustom";
 import type { Questao } from "@/types/database";
-import type { DueloAceitoPayload, DueloResultData, TrilhaDueloSlug } from "@/types/arena-duelo";
+import type {
+  DueloAceitoPayload,
+  DueloNivelFiltro,
+  DueloResultData,
+  TrilhaDueloSlug,
+} from "@/types/arena-duelo";
 import type { FaseArena, QuestaoCompetitiva } from "@/components/arena/arena-shared";
 import { ArenaTimer } from "@/components/arena/ArenaTimer";
 
@@ -43,6 +48,14 @@ export function ArenaDueloGame() {
   const questaoInicioRef = useRef(0);
   const timerKeyRef = useRef(0);
   const timeoutAdvanceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const submitInFlightRef = useRef(false);
+  const advancingRef = useRef(false);
+  const salaDueloIdRef = useRef<string | null>(null);
+  const saindoRef = useRef(false);
+  const faseRef = useRef<FaseDueloUi>("menu");
+  const showResultRef = useRef(false);
+  const loadingRef = useRef(false);
+  const aguardandoOponenteRef = useRef(false);
 
   const [fase, setFase] = useState<FaseDueloUi>("menu");
   const [questoesComp, setQuestoesComp] = useState<QuestaoCompetitiva[]>([]);
@@ -72,6 +85,30 @@ export function ArenaDueloGame() {
   const [saindo, setSaindo] = useState(false);
 
   const focusActive = fase === "countdown" || fase === "jogando";
+
+  useEffect(() => {
+    faseRef.current = fase;
+  }, [fase]);
+
+  useEffect(() => {
+    salaDueloIdRef.current = salaDueloId;
+  }, [salaDueloId]);
+
+  useEffect(() => {
+    saindoRef.current = saindo;
+  }, [saindo]);
+
+  useEffect(() => {
+    showResultRef.current = showResult;
+  }, [showResult]);
+
+  useEffect(() => {
+    loadingRef.current = loading;
+  }, [loading]);
+
+  useEffect(() => {
+    aguardandoOponenteRef.current = aguardandoOponente;
+  }, [aguardandoOponente]);
 
   // Quando o host inicia, todos no lobby entram na partida
   useEffect(() => {
@@ -206,7 +243,10 @@ export function ArenaDueloGame() {
     },
     isTimeout = false
   ) {
-    if (showResult || !salaDueloId) return;
+    if (showResultRef.current || loadingRef.current || submitInFlightRef.current || !salaDueloId) {
+      return;
+    }
+    submitInFlightRef.current = true;
     setTimerRunning(false);
 
     const q = questoesComp[index];
@@ -224,8 +264,14 @@ export function ArenaDueloGame() {
       ...rpcParams,
     });
     setLoading(false);
+    submitInFlightRef.current = false;
 
     if (error) {
+      const msg = error.message?.toLowerCase() ?? "";
+      if (msg.includes("já respondida") || msg.includes("ja respondida")) {
+        setShowResult(true);
+        return;
+      }
       setErro("Erro ao registrar resposta. Tente novamente.");
       setTimerRunning(true);
       return;
@@ -253,14 +299,14 @@ export function ArenaDueloGame() {
     setFeedbackCorreta(res.correta);
     setFeedbackExplicacao(
       res.timeout
-        ? "Tempo esgotado — 0 pontos nesta questão."
+        ? `Tempo esgotado — ${res.pontos} pts nesta questão.`
         : res.explicacao
     );
     setUltimosPontos(res.pontos);
     if (res.correta) {
       acertosRef.current += 1;
-      setPontosRodada((p) => p + res.pontos);
     }
+    setPontosRodada((p) => p + res.pontos);
     setShowResult(true);
 
     if (timeoutAdvanceRef.current) clearTimeout(timeoutAdvanceRef.current);
@@ -287,61 +333,75 @@ export function ArenaDueloGame() {
   }
 
   async function proximaDuelo() {
+    if (advancingRef.current) return;
+    advancingRef.current = true;
     if (timeoutAdvanceRef.current) {
       clearTimeout(timeoutAdvanceRef.current);
       timeoutAdvanceRef.current = null;
     }
-    const total = questoesComp.length;
-    if (index < total - 1) {
-      setIndex((i) => i + 1);
-      setSelectedId(null);
-      setShowResult(false);
-      timerKeyRef.current += 1;
-      questaoInicioRef.current = Date.now();
-      setTimerRunning(true);
-      return;
-    }
-
-    if (!salaDueloId) return;
-    setHistoricoRodada([...historicoRef.current]);
-    setFase("fim");
-    setLoading(true);
-
-    const { data, error } = await supabase.rpc("finalizar_duelo", {
-      p_sala_id: salaDueloId,
-    });
-    setLoading(false);
-
-    if (!error && data) {
-      const res = data as DueloResultData & { aguardando?: boolean };
-      if (res.aguardando) {
-        setAguardandoOponente(true);
-        setDueloWaitStats({
-          meusPontos: res.meus_pontos ?? pontosRodada,
-          acertos: res.acertos ?? acertosRef.current,
-          total: res.total ?? total,
-        });
+    try {
+      const total = questoesComp.length;
+      if (index < total - 1) {
+        setIndex((i) => i + 1);
+        setSelectedId(null);
+        setShowResult(false);
+        timerKeyRef.current += 1;
+        questaoInicioRef.current = Date.now();
+        setTimerRunning(true);
         return;
       }
-      setResultadoDuelo({ ...res, oponente_nome: oponenteDueloNome, oponente_id: oponenteDueloId ?? undefined });
-    } else {
-      setSaveWarning("Não foi possível salvar o resultado do duelo.");
-      setResultadoDuelo({
-        vencedor_id: null,
-        empate: pontosRodada === 0,
-        meus_pontos: pontosRodada,
-        oponente_pontos: 0,
-        acertos: acertosRef.current,
-        total,
-        sou_vencedor: false,
-        oponente_nome: oponenteDueloNome,
-        oponente_id: oponenteDueloId ?? undefined,
+
+      if (!salaDueloId) return;
+      setHistoricoRodada([...historicoRef.current]);
+      setFase("fim");
+      setLoading(true);
+
+      const { data, error } = await supabase.rpc("finalizar_duelo", {
+        p_sala_id: salaDueloId,
       });
+      setLoading(false);
+
+      if (!error && data) {
+        const res = data as DueloResultData & {
+          aguardando?: boolean;
+          cancelado?: boolean;
+        };
+        if (res.aguardando) {
+          setAguardandoOponente(true);
+          setDueloWaitStats({
+            meusPontos: res.meus_pontos ?? pontosRodada,
+            acertos: res.acertos ?? acertosRef.current,
+            total: res.total ?? total,
+          });
+          return;
+        }
+        setResultadoDuelo({
+          ...res,
+          oponente_nome: oponenteDueloNome,
+          oponente_id: oponenteDueloId ?? undefined,
+        });
+      } else {
+        setSaveWarning(
+          "Não foi possível salvar o resultado do duelo. Toque em tentar de novo."
+        );
+        setAguardandoOponente(false);
+        setResultadoDuelo(null);
+        setErro("Falha ao finalizar o duelo. Tente novamente.");
+      }
+    } finally {
+      advancingRef.current = false;
     }
   }
 
   function handleTimerExpire() {
-    if (showResult || fase !== "jogando" || loading) return;
+    if (
+      showResultRef.current ||
+      loadingRef.current ||
+      submitInFlightRef.current ||
+      faseRef.current !== "jogando"
+    ) {
+      return;
+    }
     void submitDueloAnswer({}, true);
   }
 
@@ -363,10 +423,28 @@ export function ArenaDueloGame() {
     setFase("menu");
     setResultadoDuelo(null);
     setSaveWarning("");
+    setAguardandoOponente(false);
     resetJogo();
     matchmaking.limparSala();
     router.refresh();
   }, [salaDueloId, saindo, supabase, resetJogo, matchmaking, router]);
+
+  useEffect(() => {
+    const abandonarSeNecessario = () => {
+      const id = salaDueloIdRef.current;
+      const f = faseRef.current;
+      if (!id || saindoRef.current) return;
+      if (f === "countdown" || f === "jogando" || aguardandoOponenteRef.current) {
+        void supabase.rpc("abandonar_duelo", { p_sala_id: id });
+      }
+    };
+
+    const handlePageHide = () => abandonarSeNecessario();
+    window.addEventListener("pagehide", handlePageHide);
+    return () => {
+      window.removeEventListener("pagehide", handlePageHide);
+    };
+  }, [supabase]);
 
   useArenaFocusSession(focusActive, sairDoDuelo);
 
@@ -381,7 +459,11 @@ export function ArenaDueloGame() {
     router.refresh();
   }
 
-  function pedirRevanche(slug: TrilhaDueloSlug, nome: string) {
+  function pedirRevanche(
+    slug: TrilhaDueloSlug,
+    nome: string,
+    dificuldade: DueloNivelFiltro
+  ) {
     if (!oponenteDueloId) return;
     void (async () => {
       const res = await matchmaking.enviarConvite(
@@ -389,6 +471,7 @@ export function ArenaDueloGame() {
         oponenteDueloNome,
         slug,
         nome,
+        dificuldade,
         { revanche: true }
       );
       if (!res.success) {
@@ -474,6 +557,9 @@ export function ArenaDueloGame() {
         meusPontos={dueloWaitStats.meusPontos}
         acertos={dueloWaitStats.acertos}
         total={dueloWaitStats.total}
+        onSair={sairDoDuelo}
+        saindo={saindo}
+        mensagem={erro || null}
       />
     );
   }
@@ -494,9 +580,34 @@ export function ArenaDueloGame() {
             matchmaking.conviteEnviado?.para_id === oponenteDueloId &&
             matchmaking.conviteEnviado?.revanche === true
           }
+          onCancelarConvite={matchmaking.cancelarConviteEnviado}
           conviteRecusado={matchmaking.conviteRecusado}
           conviteRecusadoNome={matchmaking.conviteRecusadoNome}
         />
+      </div>
+    );
+  }
+
+  if (fase === "fim" && saveWarning) {
+    return (
+      <div className="space-y-4 py-8 text-center">
+        <ArenaBackLink />
+        <p className="text-sm text-yellow-400">{saveWarning}</p>
+        {erro ? <p className="text-sm text-red-400">{erro}</p> : null}
+        <Button
+          type="button"
+          onClick={() => {
+            setErro("");
+            setSaveWarning("");
+            void proximaDuelo();
+          }}
+          disabled={loading}
+        >
+          {loading ? "Tentando…" : "Tentar finalizar de novo"}
+        </Button>
+        <Button type="button" variant="ghost" onClick={() => void sairDoDuelo()}>
+          Sair do duelo
+        </Button>
       </div>
     );
   }
@@ -508,7 +619,7 @@ export function ArenaDueloGame() {
 
     if (qComp) {
       const previewPontos = calcDueloPontos(qComp.dificuldade, true, {
-        tempoMaxSeg: qComp.tempo_max_seg ?? arenaTempoMaxSeg(qComp.dificuldade, qComp.tipo),
+        tempoMaxSeg: qComp.tempo_max_seg ?? arenaTempoMaxSeg(qComp.dificuldade, qComp.tipo, qComp.enunciado),
       });
 
       return (
@@ -596,9 +707,19 @@ export function ArenaDueloGame() {
                   isCorrect={feedbackCorreta}
                   explicacao={feedbackExplicacao}
                 />
-                {ultimosPontos > 0 && (
-                  <p className="text-center text-accent font-bold">
-                    +{ultimosPontos} pontos
+                {ultimosPontos !== 0 && (
+                  <p
+                    className={`text-center font-bold ${
+                      ultimosPontos > 0 ? "text-accent" : "text-red-400"
+                    }`}
+                  >
+                    {ultimosPontos > 0 ? "+" : ""}
+                    {ultimosPontos} pontos
+                    {feedbackCorreta ? (
+                      <span className="block text-[10px] font-medium text-muted">
+                        Inclui bônus por velocidade
+                      </span>
+                    ) : null}
                   </p>
                 )}
                 <Button
@@ -637,8 +758,13 @@ export function ArenaDueloGame() {
       <SalaCustomPanel
         loading={salaCustom.loading}
         erro={salaCustom.erro}
-        onCriar={async (formato, trilha, senha) => {
-          const payload = await salaCustom.criar(formato, trilha, senha);
+        onCriar={async (formato, trilha, senha, dificuldade) => {
+          const payload = await salaCustom.criar(
+            formato,
+            trilha,
+            senha,
+            dificuldade
+          );
           if (payload) setFase("sala_lobby");
         }}
         onEntrar={async (codigo, senha) => {

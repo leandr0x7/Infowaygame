@@ -104,7 +104,14 @@ export function MultiplaSelecaoCard({
               "border-surface-border hover:border-accent/50 bg-surface-elevated border-b-surface-border/60";
 
             if (showResult) {
-              if (alt.correta) {
+              if (resultCorrect !== undefined) {
+                // Arena: alternativas vêm sem flag `correta` — só destaca a seleção pelo resultado do servidor
+                if (isSelected) {
+                  style = isCorrect
+                    ? "border-[#58cc02] border-b-[#46a302] bg-[#58cc02]/10"
+                    : "border-red-500 border-b-red-700 bg-red-500/10";
+                }
+              } else if (alt.correta) {
                 style = "border-[#58cc02] border-b-[#46a302] bg-[#58cc02]/10";
               } else if (isSelected) {
                 style = "border-red-500 border-b-red-700 bg-red-500/10";

@@ -232,7 +232,12 @@ function QuizRunner({
               isCorrect={isCorrect}
               explicacao={questao.explicacao}
             />
-            <div className="px-4">
+            <div className="px-4 space-y-2">
+              {session.finishError ? (
+                <p className="text-center text-sm text-red-400">
+                  {session.finishError}
+                </p>
+              ) : null}
               <Button
                 variant="duolingo"
                 fullWidth
@@ -245,9 +250,11 @@ function QuizRunner({
               >
                 {session.loading
                   ? "Finalizando..."
-                  : session.isLast
-                    ? "Ver resultado"
-                    : "Continuar"}
+                  : session.finishError
+                    ? "Tentar de novo"
+                    : session.isLast
+                      ? "Ver resultado"
+                      : "Continuar"}
               </Button>
             </div>
           </motion.div>

@@ -87,6 +87,17 @@ export function SalaCustomLobby({
           {sala.membros.length}
           {ffa ? `/${sala.capacidade}` : `/${sala.capacidade}`} jogadores ·{" "}
           {sala.trilha_slug}
+          {sala.dificuldade
+            ? ` · ${
+                sala.dificuldade === "aleatorio"
+                  ? "Aleatório"
+                  : sala.dificuldade === "basico"
+                    ? "Básico"
+                    : sala.dificuldade === "avancado"
+                      ? "Avançado"
+                      : "Intermediário"
+              }`
+            : ""}
         </p>
       </Card>
 

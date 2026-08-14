@@ -7,6 +7,7 @@ import type {
   SalaCustomPayload,
   SalaCustomResultData,
 } from "@/types/sala-custom";
+import type { DueloNivelFiltro } from "@/types/arena-duelo";
 
 function rpcErrorMessage(err: { message?: string } | null, fallback: string) {
   const raw = err?.message ?? "";
@@ -84,13 +85,19 @@ export function useSalaCustom() {
   useEffect(() => () => unsubscribe(), [unsubscribe]);
 
   const criar = useCallback(
-    async (formato: SalaCustomFormato, trilhaSlug: string, senha: string) => {
+    async (
+      formato: SalaCustomFormato,
+      trilhaSlug: string,
+      senha: string,
+      dificuldade: DueloNivelFiltro = "aleatorio"
+    ) => {
       setLoading(true);
       setErro("");
       const { data, error } = await supabase.rpc("criar_sala_custom", {
         p_formato: formato,
         p_trilha_slug: trilhaSlug,
         p_senha: senha,
+        p_dificuldade: dificuldade === "aleatorio" ? null : dificuldade,
       });
       setLoading(false);
       if (error || !data) {

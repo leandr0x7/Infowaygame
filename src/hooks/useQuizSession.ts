@@ -37,6 +37,7 @@ export function useQuizSession(
     resume?.tentativaId ?? null
   );
   const [loading, setLoading] = useState(false);
+  const [finishError, setFinishError] = useState<string | null>(null);
   const startedAtRef = useRef<number>(Date.now());
   const router = useRouter();
   const supabase = createClient();
@@ -169,16 +170,22 @@ export function useQuizSession(
   async function handleNext() {
     if (isLast) {
       setLoading(true);
+      setFinishError(null);
       try {
         const tid = await startTentativa();
-        if (!tid) return;
+        if (!tid) {
+          setFinishError("Não foi possível iniciar a tentativa. Tente de novo.");
+          return;
+        }
 
         const { data, error } = await supabase.rpc("finalizar_quiz", {
           p_tentativa_id: tid,
         });
 
         if (error) {
-          console.error("[finalizar_quiz]", error.message);
+          setFinishError(
+            error.message || "Não foi possível finalizar o quiz. Tente de novo."
+          );
           return;
         }
 
@@ -260,6 +267,7 @@ export function useQuizSession(
     finished,
     quizResult,
     loading,
+    finishError,
     isLast,
     isPractice,
     total: questoes.length,

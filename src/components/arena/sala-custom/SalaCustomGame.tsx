@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { QuizQuestionRenderer } from "@/components/quiz/QuizQuestionRenderer";
 import type { QuizAnswerPayload } from "@/components/quiz/QuizQuestionRenderer";
+import { calcDueloPontos, arenaTempoMaxSeg } from "@/lib/gamification/arena-scoring";
 import { FeedbackCard } from "@/components/quiz/FeedbackCard";
 import { buildArenaRpcParams, buildTimeoutRpcParams } from "@/lib/quiz/arena-answer";
 import { ArenaDueloCountdown } from "@/components/arena/ArenaDueloCountdown";
@@ -97,6 +98,34 @@ export function SalaCustomGame({
     setSaindo(false);
   }, [saindo, onAbandonar]);
 
+  const abandonarRef = useRef(abandonar);
+  const faseSalaRef = useRef(fase);
+  const saindoSalaRef = useRef(saindo);
+
+  useEffect(() => {
+    abandonarRef.current = abandonar;
+  }, [abandonar]);
+  useEffect(() => {
+    faseSalaRef.current = fase;
+  }, [fase]);
+  useEffect(() => {
+    saindoSalaRef.current = saindo;
+  }, [saindo]);
+
+  useEffect(() => {
+    const abandonarSeNecessario = () => {
+      if (saindoSalaRef.current) return;
+      const f = faseSalaRef.current;
+      if (f !== "countdown" && f !== "jogando" && f !== "aguardando") return;
+      void abandonarRef.current();
+    };
+    const handlePageHide = () => abandonarSeNecessario();
+    window.addEventListener("pagehide", handlePageHide);
+    return () => {
+      window.removeEventListener("pagehide", handlePageHide);
+    };
+  }, []);
+
   useArenaFocusSession(focusActive, abandonar);
 
   useEffect(() => {
@@ -153,13 +182,13 @@ export function SalaCustomGame({
     setFeedbackCorreta(res.correta);
     setFeedbackExplicacao(
       res.timeout
-        ? "Tempo esgotado — 0 pontos nesta questão."
+        ? `Tempo esgotado — ${res.pontos} pts nesta questão.`
         : res.explicacao
     );
     if (res.correta) {
       acertosRef.current += 1;
-      setPontosRodada((p) => p + res.pontos);
     }
+    setPontosRodada((p) => p + res.pontos);
     setShowResult(true);
 
     if (timeoutAdvanceRef.current) clearTimeout(timeoutAdvanceRef.current);
@@ -323,6 +352,19 @@ export function SalaCustomGame({
           resultCorrect={showResult ? feedbackCorreta : undefined}
           disabled={loading}
         />
+        {!showResult && (
+          <p className="text-center text-xs text-muted">
+            Até{" "}
+            {calcDueloPontos(q.dificuldade, true, {
+              tempoMaxSeg:
+                q.tempo_max_seg ?? arenaTempoMaxSeg(q.dificuldade, q.tipo, q.enunciado),
+            })}{" "}
+            pts se acertar rápido
+            <span className="block text-[10px] text-muted/80">
+              Base da questão + bônus por velocidade
+            </span>
+          </p>
+        )}
         <AnimatePresence>
           {showResult && (
             <motion.div

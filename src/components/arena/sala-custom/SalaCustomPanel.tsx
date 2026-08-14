@@ -6,12 +6,16 @@ import { ChevronDown } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { useFase1Unlock } from "@/hooks/useFase1Unlock";
-import { trilhasDueloDisponiveis } from "@/types/arena-duelo";
+import {
+  DUELO_NIVEIS,
+  trilhasDueloDisponiveis,
+  type DueloNivelFiltro,
+  type TrilhaDueloSlug,
+} from "@/types/arena-duelo";
 import {
   SALA_CUSTOM_FORMATOS,
   type SalaCustomFormato,
 } from "@/types/sala-custom";
-import type { TrilhaDueloSlug } from "@/types/arena-duelo";
 
 interface SalaCustomPanelProps {
   loading?: boolean;
@@ -19,7 +23,8 @@ interface SalaCustomPanelProps {
   onCriar: (
     formato: SalaCustomFormato,
     trilha: TrilhaDueloSlug,
-    senha: string
+    senha: string,
+    dificuldade: DueloNivelFiltro
   ) => void | Promise<unknown>;
   onEntrar: (codigo: string, senha: string) => void | Promise<unknown>;
 }
@@ -34,6 +39,7 @@ export function SalaCustomPanel({
   const [tab, setTab] = useState<"criar" | "entrar">("criar");
   const [formato, setFormato] = useState<SalaCustomFormato>("1x1");
   const [trilha, setTrilha] = useState<TrilhaDueloSlug>("ipd");
+  const [dificuldade, setDificuldade] = useState<DueloNivelFiltro>("aleatorio");
   const [senha, setSenha] = useState("");
   const [codigo, setCodigo] = useState("");
   const [senhaEntrar, setSenhaEntrar] = useState("");
@@ -111,7 +117,7 @@ export function SalaCustomPanel({
           className="space-y-3"
           onSubmit={(e) => {
             e.preventDefault();
-            void onCriar(formato, trilha, senha);
+            void onCriar(formato, trilha, senha, dificuldade);
           }}
         >
           <div>
@@ -156,6 +162,29 @@ export function SalaCustomPanel({
                 </option>
               ))}
             </select>
+          </div>
+
+          <div>
+            <label className="text-xs font-medium text-muted">Nível</label>
+            <div className="mt-1.5 grid grid-cols-2 gap-2">
+              {DUELO_NIVEIS.map((n) => (
+                <button
+                  key={n.key}
+                  type="button"
+                  onClick={() => setDificuldade(n.key)}
+                  className={`rounded-xl border py-2.5 px-2 text-left transition-colors ${
+                    dificuldade === n.key
+                      ? "border-accent bg-accent/15 text-accent"
+                      : "border-surface-border bg-background text-muted"
+                  }`}
+                >
+                  <span className="block text-sm font-bold">{n.label}</span>
+                  <span className="block text-[10px] font-normal opacity-80 leading-snug">
+                    {n.desc}
+                  </span>
+                </button>
+              ))}
+            </div>
           </div>
 
           <div>

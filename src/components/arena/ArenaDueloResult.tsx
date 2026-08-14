@@ -6,7 +6,12 @@ import { Swords, Trophy, Minus, RotateCcw } from "@/lib/icons/game";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { feedbackSpring } from "@/lib/motion/presets";
-import { trilhasDueloDisponiveis } from "@/types/arena-duelo";
+import {
+  DUELO_NIVEIS,
+  trilhasDueloDisponiveis,
+  type DueloNivelFiltro,
+  type TrilhaDueloOption,
+} from "@/types/arena-duelo";
 import { useFase1Unlock } from "@/hooks/useFase1Unlock";
 import type { DueloResultData, TrilhaDueloSlug } from "@/types/arena-duelo";
 import {
@@ -17,9 +22,14 @@ import {
 interface ArenaDueloResultProps {
   result: DueloResultData;
   onContinue: () => void;
-  onRevanche?: (slug: TrilhaDueloSlug, nome: string) => void;
+  onRevanche?: (
+    slug: TrilhaDueloSlug,
+    nome: string,
+    dificuldade: DueloNivelFiltro
+  ) => void;
   review?: ArenaReviewItem[];
   conviteEnviado?: boolean;
+  onCancelarConvite?: () => void | Promise<void>;
   conviteRecusado?: boolean;
   conviteRecusadoNome?: string | null;
 }
@@ -30,19 +40,23 @@ export function ArenaDueloResult({
   onRevanche,
   review = [],
   conviteEnviado,
+  onCancelarConvite,
   conviteRecusado,
   conviteRecusadoNome,
 }: ArenaDueloResultProps) {
-  const [escolhendoModulo, setEscolhendoModulo] = useState(false);
+  const [passo, setPasso] = useState<"idle" | "assunto" | "nivel">("idle");
+  const [trilhaSel, setTrilhaSel] = useState<TrilhaDueloOption | null>(null);
   const { unlocked: fase1Ok } = useFase1Unlock();
   const trilhas = trilhasDueloDisponiveis(fase1Ok);
   const podeRevanche = Boolean(onRevanche && result.oponente_id);
 
-  const titulo = result.empate
-    ? "Empate!"
-    : result.sou_vencedor
-      ? "Você venceu!"
-      : "Duelo encerrado";
+  const titulo = result.cancelado
+    ? "Oponente saiu"
+    : result.empate
+      ? "Empate!"
+      : result.sou_vencedor
+        ? "Você venceu!"
+        : "Duelo encerrado";
 
   return (
     <motion.div
@@ -93,14 +107,23 @@ export function ArenaDueloResult({
       </p>
 
       {conviteEnviado && (
-        <Card className="border-accent/30 bg-accent/5 py-3 text-center">
+        <Card className="space-y-3 border-accent/30 bg-accent/5 py-3 text-center">
           <p className="text-sm font-medium text-accent">
             Revanche enviada
             {result.oponente_nome ? ` para ${result.oponente_nome}` : ""}!
           </p>
-          <p className="mt-1 text-xs text-muted">
+          <p className="text-xs text-muted">
             Aguardando o oponente aceitar (30s)…
           </p>
+          {onCancelarConvite && (
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => void onCancelarConvite()}
+            >
+              Cancelar envio
+            </Button>
+          )}
         </Card>
       )}
 
@@ -120,7 +143,7 @@ export function ArenaDueloResult({
       )}
 
       <AnimatePresence>
-        {escolhendoModulo && podeRevanche && (
+        {passo !== "idle" && podeRevanche && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
@@ -129,29 +152,62 @@ export function ArenaDueloResult({
           >
             <Card className="space-y-2 p-3">
               <p className="px-1 text-xs font-medium text-muted">
-                Escolha o módulo da revanche
+                {passo === "assunto"
+                  ? "Escolha o módulo da revanche"
+                  : `Nível · ${trilhaSel?.nome ?? ""}`}
               </p>
-              <div className="grid max-h-52 grid-cols-1 gap-1 overflow-y-auto">
-                {trilhas.map((t) => (
+              {passo === "assunto" ? (
+                <div className="grid max-h-52 grid-cols-1 gap-1 overflow-y-auto">
+                  {trilhas.map((t) => (
+                    <button
+                      key={t.slug}
+                      type="button"
+                      onClick={() => {
+                        setTrilhaSel(t);
+                        setPasso("nivel");
+                      }}
+                      className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm hover:bg-accent/10"
+                    >
+                      <span>{t.icone}</span>
+                      <span className="font-medium">{t.nome}</span>
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 gap-1">
                   <button
-                    key={t.slug}
                     type="button"
-                    onClick={() => {
-                      onRevanche?.(t.slug, t.nome);
-                      setEscolhendoModulo(false);
-                    }}
-                    className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm hover:bg-accent/10"
+                    onClick={() => setPasso("assunto")}
+                    className="px-1 text-left text-xs font-medium text-accent"
                   >
-                    <span>{t.icone}</span>
-                    <span className="font-medium">{t.nome}</span>
+                    ← Trocar módulo
                   </button>
-                ))}
-              </div>
+                  {DUELO_NIVEIS.map((n) => (
+                    <button
+                      key={n.key}
+                      type="button"
+                      onClick={() => {
+                        if (!trilhaSel) return;
+                        onRevanche?.(trilhaSel.slug, trilhaSel.nome, n.key);
+                        setPasso("idle");
+                        setTrilhaSel(null);
+                      }}
+                      className="flex flex-col items-start rounded-lg px-3 py-2.5 text-left hover:bg-accent/10"
+                    >
+                      <span className="text-sm font-medium">{n.label}</span>
+                      <span className="text-xs text-muted">{n.desc}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
               <Button
                 fullWidth
                 size="sm"
                 variant="ghost"
-                onClick={() => setEscolhendoModulo(false)}
+                onClick={() => {
+                  setPasso("idle");
+                  setTrilhaSel(null);
+                }}
               >
                 Cancelar
               </Button>
@@ -163,13 +219,13 @@ export function ArenaDueloResult({
       {review.length > 0 && <ArenaRoundReview items={review} />}
 
       <div className="flex flex-col gap-3">
-        {podeRevanche && !escolhendoModulo && (
+        {podeRevanche && passo === "idle" && (
           <Button
             fullWidth
             size="lg"
             variant="duolingo"
             disabled={conviteEnviado}
-            onClick={() => setEscolhendoModulo(true)}
+            onClick={() => setPasso("assunto")}
           >
             <span className="inline-flex items-center justify-center gap-2">
               <RotateCcw size={18} />

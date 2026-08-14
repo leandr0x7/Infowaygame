@@ -4,12 +4,16 @@ import { motion } from "framer-motion";
 import { Swords } from "@/lib/icons/game";
 import { Loader2 } from "lucide-react";
 import { Card } from "@/components/ui/Card";
+import { Button } from "@/components/ui/Button";
 
 interface ArenaDueloWaitingProps {
   oponenteNome: string;
   meusPontos: number;
   acertos: number;
   total: number;
+  onSair?: () => void | Promise<void>;
+  saindo?: boolean;
+  mensagem?: string | null;
 }
 
 export function ArenaDueloWaiting({
@@ -17,6 +21,9 @@ export function ArenaDueloWaiting({
   meusPontos,
   acertos,
   total,
+  onSair,
+  saindo,
+  mensagem,
 }: ArenaDueloWaitingProps) {
   return (
     <motion.div
@@ -37,6 +44,9 @@ export function ArenaDueloWaiting({
           <span className="font-semibold text-foreground">{oponenteNome}</span>{" "}
           concluir as questões.
         </p>
+        {mensagem ? (
+          <p className="text-sm text-yellow-400">{mensagem}</p>
+        ) : null}
       </div>
       <Card className="py-4 px-6 inline-block mx-auto">
         <p className="text-xs text-muted mb-1">Sua pontuação</p>
@@ -45,6 +55,17 @@ export function ArenaDueloWaiting({
           {acertos}/{total} acertos
         </p>
       </Card>
+      {onSair ? (
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          disabled={saindo}
+          onClick={() => void onSair()}
+        >
+          {saindo ? "Saindo…" : "Sair da espera"}
+        </Button>
+      ) : null}
     </motion.div>
   );
 }

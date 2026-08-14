@@ -205,7 +205,7 @@ export function ProfessorAlunosChecklistHub({
                     <tr className="border-b border-surface-border bg-surface-elevated/80 text-left text-[11px] uppercase tracking-wide text-muted">
                       <th
                         rowSpan={2}
-                        className="px-4 py-3 font-semibold sticky left-0 bg-surface-elevated z-10 align-bottom"
+                        className="w-[7.5rem] max-w-[7.5rem] px-2 py-3 font-semibold sticky left-0 bg-surface-elevated z-10 align-bottom sm:w-36 sm:max-w-[9rem] sm:px-3"
                       >
                         Aluno
                       </th>
@@ -257,22 +257,23 @@ export function ProfessorAlunosChecklistHub({
                         key={aluno.id}
                         className="hover:bg-surface-border/30 transition-colors"
                       >
-                        <td className="px-4 py-3 sticky left-0 bg-background z-10">
+                        <td className="w-[7.5rem] max-w-[7.5rem] px-2 py-3 sticky left-0 bg-background z-10 sm:w-36 sm:max-w-[9rem] sm:px-3">
                           <Link
                             href={`/professor/alunos/${aluno.id}`}
-                            className="flex items-center gap-3 min-w-0 group"
+                            className="flex items-start gap-2 min-w-0 group"
+                            title={`${alunoNome(aluno)} (@${aluno.username})`}
                           >
                             <span
-                              className="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent/15 text-sm font-bold text-accent"
+                              className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-accent/15 text-xs font-bold text-accent sm:size-9 sm:text-sm"
                               aria-hidden
                             >
                               {initialLetter(aluno)}
                             </span>
-                            <span className="min-w-0">
-                              <span className="block font-semibold truncate group-hover:text-accent transition-colors">
+                            <span className="min-w-0 flex-1">
+                              <span className="block font-semibold leading-snug break-words [overflow-wrap:anywhere] line-clamp-2 group-hover:text-accent transition-colors">
                                 {alunoNome(aluno)}
                               </span>
-                              <span className="block text-[11px] text-muted truncate">
+                              <span className="block text-[10px] text-muted truncate">
                                 @{aluno.username}
                               </span>
                             </span>

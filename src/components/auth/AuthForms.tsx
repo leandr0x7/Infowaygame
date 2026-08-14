@@ -36,6 +36,7 @@ import type { AuthRole } from "@/components/auth/RolePicker";
 import { redirectAfterLogin } from "@/lib/auth/redirect-after-login";
 import { formatApiErrorMessage, formatSignupApiError } from "@/lib/supabase/http-error";
 import { SignupErrorBanner } from "@/components/auth/SignupErrorBanner";
+import { StudentCadastroWizard } from "@/components/auth/StudentCadastroWizard";
 import { toUserTurmaSelectionError } from "@/lib/auth/signup-user-errors";
 import {
   allocateUniqueUsername,
@@ -520,7 +521,7 @@ export function CadastroForm({
   }
 
   return (
-    <StudentCadastroForm
+    <StudentCadastroWizard
       supabaseUrl={supabaseUrl}
       supabaseAnonKey={supabaseAnonKey}
     />
@@ -984,6 +985,18 @@ function StudentCadastroForm({ supabaseUrl, supabaseAnonKey }: SupabaseConfig) {
       setErrorTitle(title);
       setError(message);
       setLoading(false);
+      return;
+    }
+
+    if (signupData.needsCompletarCadastro) {
+      setErrorTitle("Conta criada — falta a turma");
+      setError(
+        typeof signupData.message === "string"
+          ? signupData.message
+          : "Sua conta foi criada, mas a turma não foi vinculada. Faça login e complete o cadastro."
+      );
+      setLoading(false);
+      router.push("/login?role=student&completar=1");
       return;
     }
 

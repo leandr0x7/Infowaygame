@@ -1,0 +1,9 @@
+{
+  "name": "harry-potter-avatars",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Avatares Harry Potter para Infoway Pro",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": { ".": "./index.ts" }
+}

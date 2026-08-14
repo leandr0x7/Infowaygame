@@ -2,11 +2,14 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { RotateCcw } from "@/lib/icons/game";
 import { Card } from "@/components/ui/Card";
+import { Button } from "@/components/ui/Button";
 import { AmigoBuscaInput } from "./AmigoBuscaInput";
 import { AmigosGrid } from "./AmigosGrid";
 import { useAmigos } from "@/hooks/useAmigos";
-import type { TrilhaDueloSlug } from "@/types/arena-duelo";
+import { labelDueloDificuldade } from "@/types/arena-duelo";
+import type { DueloNivelFiltro, TrilhaDueloSlug } from "@/types/arena-duelo";
 import type { useArenaMatchmaking } from "@/hooks/useArenaMatchmaking";
 
 type MatchmakingApi = ReturnType<typeof useArenaMatchmaking>;
@@ -28,17 +31,25 @@ export function ArenaSocialArea({ matchmaking }: ArenaSocialAreaProps) {
 
   const [statusMsg, setStatusMsg] = useState("");
   const [statusErro, setStatusErro] = useState("");
+  const [atualizando, setAtualizando] = useState(false);
 
   async function handleDesafiar(
     amigoId: string,
     amigoNome: string,
     slug: TrilhaDueloSlug,
-    nome: string
+    nome: string,
+    dificuldade: DueloNivelFiltro
   ) {
     clearErro();
     setStatusMsg("");
     setStatusErro("");
-    const res = await matchmaking.enviarConvite(amigoId, amigoNome, slug, nome);
+    const res = await matchmaking.enviarConvite(
+      amigoId,
+      amigoNome,
+      slug,
+      nome,
+      dificuldade
+    );
     if (!res.success) {
       setStatusErro(res.error);
       return;
@@ -46,9 +57,32 @@ export function ArenaSocialArea({ matchmaking }: ArenaSocialAreaProps) {
     setStatusMsg(`Convite enviado para ${amigoNome}!`);
   }
 
+  function handleAtualizarPagina() {
+    setAtualizando(true);
+    matchmaking.reconectarLobby();
+    // Hard reload: desbloqueia UI / Realtime quando o lobby “trava”.
+    window.location.reload();
+  }
+
   return (
     <div className="space-y-6">
       <Card className="space-y-4">
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-xs text-muted">
+            Se o desafio travar, atualize a página ou aguarde 3s para enviar de novo.
+          </p>
+          <Button
+            type="button"
+            size="sm"
+            variant="ghost"
+            disabled={atualizando}
+            onClick={handleAtualizarPagina}
+            className="shrink-0 gap-1.5"
+          >
+            <RotateCcw size={14} className={atualizando ? "animate-spin" : undefined} />
+            Atualizar
+          </Button>
+        </div>
         <AmigoBuscaInput
           onSolicitar={async (codigo) => {
             clearErro();
@@ -97,16 +131,31 @@ export function ArenaSocialArea({ matchmaking }: ArenaSocialAreaProps) {
       )}
 
       <div className="space-y-3">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
           <h3 className="text-sm font-bold">Seus amigos</h3>
-          {!matchmaking.conectado && (
-            <span className="text-[10px] text-muted">Conectando...</span>
-          )}
+          <div className="flex items-center gap-2">
+            {!matchmaking.conectado && (
+              <span className="text-[10px] text-muted">Conectando...</span>
+            )}
+            <Button
+              type="button"
+              size="sm"
+              variant="ghost"
+              disabled={atualizando}
+              onClick={handleAtualizarPagina}
+              className="gap-1.5 text-xs"
+            >
+              <RotateCcw size={12} className={atualizando ? "animate-spin" : undefined} />
+              Atualizar
+            </Button>
+          </div>
         </div>
         <AmigosGrid
           amigos={amigos}
           onDesafiar={handleDesafiar}
           conviteEnviadoPara={matchmaking.conviteEnviado?.para_id ?? null}
+          podeReenviarConvite={matchmaking.podeReenviarConvite}
+          onCancelarConvite={matchmaking.cancelarConviteEnviado}
           loading={loading}
           desafiarDisabled={!matchmaking.conectado}
         />
@@ -116,22 +165,46 @@ export function ArenaSocialArea({ matchmaking }: ArenaSocialAreaProps) {
         <p className="text-center text-sm text-red-400">{statusErro}</p>
       )}
 
-      {statusMsg && !statusErro && (
+      {statusMsg && !statusErro && !matchmaking.conviteEnviado && (
         <p className="text-center text-sm text-accent">{statusMsg}</p>
       )}
 
       {matchmaking.conviteEnviado && (
-        <Card className="text-center py-4 border-accent/30 bg-accent/5">
+        <Card className="space-y-3 py-4 text-center border-accent/30 bg-accent/5">
           <p className="text-sm">
             Aguardando{" "}
             <span className="font-bold">
               {matchmaking.conviteEnviado.trilha_nome}
             </span>
-            ...
+            {" · "}
+            <span className="font-semibold text-accent">
+              {labelDueloDificuldade(matchmaking.conviteEnviado.dificuldade)}
+            </span>
           </p>
-          <p className="text-xs text-muted mt-1">
-            O amigo tem 30 segundos para aceitar
+          <p className="text-xs text-muted">
+            {matchmaking.podeReenviarConvite
+              ? "Você já pode enviar outro convite (o anterior ainda vale até o amigo responder)."
+              : "O amigo tem 30 segundos para aceitar · em 3s você pode enviar de novo"}
           </p>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => void matchmaking.cancelarConviteEnviado()}
+            >
+              Cancelar envio
+            </Button>
+            <Button
+              size="sm"
+              variant="ghost"
+              disabled={atualizando}
+              onClick={handleAtualizarPagina}
+              className="gap-1.5"
+            >
+              <RotateCcw size={14} className={atualizando ? "animate-spin" : undefined} />
+              Atualizar página
+            </Button>
+          </div>
         </Card>
       )}
     </div>

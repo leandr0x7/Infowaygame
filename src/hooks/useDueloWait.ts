@@ -18,9 +18,22 @@ interface DueloStatusPayload {
 }
 
 function toResult(
-  data: DueloStatusPayload,
+  data: DueloStatusPayload & { cancelado?: boolean },
   oponenteNome: string
 ): DueloResultData {
+  if (data.cancelado) {
+    return {
+      vencedor_id: null,
+      empate: true,
+      meus_pontos: data.meus_pontos ?? 0,
+      oponente_pontos: data.oponente_pontos ?? 0,
+      acertos: data.acertos ?? 0,
+      total: data.total ?? 0,
+      sou_vencedor: false,
+      oponente_nome: oponenteNome,
+      cancelado: true,
+    };
+  }
   return {
     vencedor_id: data.vencedor_id ?? null,
     empate: data.empate ?? data.vencedor_id === null,
@@ -56,7 +69,10 @@ export function useDueloWait(
 
     if (error || !data) return;
 
-    const payload = data as DueloStatusPayload & { aguardando?: boolean };
+    const payload = data as DueloStatusPayload & {
+      aguardando?: boolean;
+      cancelado?: boolean;
+    };
     if (payload.aguardando) return;
 
     onResultRef.current(toResult(payload, oponenteNome));

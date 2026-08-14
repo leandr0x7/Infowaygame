@@ -1,4 +1,4 @@
-import type { TrilhaDueloSlug } from "@/types/arena-duelo";
+import type { TrilhaDueloSlug, DueloNivelFiltro } from "@/types/arena-duelo";
 import type { QuestaoCompetitiva } from "@/components/arena/arena-shared";
 
 export type SalaCustomFormato = "1x1" | "2x2" | "3x3" | "ffa";
@@ -22,6 +22,8 @@ export interface SalaCustomPayload {
   formato: SalaCustomFormato;
   capacidade: number;
   trilha_slug: TrilhaDueloSlug | string;
+  /** Nível escolhido no lobby; `aleatorio` = misto */
+  dificuldade?: DueloNivelFiltro | string | null;
   host_id: string;
   status: SalaCustomStatus;
   vencedor_time: SalaCustomTime | null;

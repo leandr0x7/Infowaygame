@@ -33,6 +33,11 @@ const nextConfig: NextConfig = {
         hostname: "static.wikia.nocookie.net",
         pathname: "/**",
       },
+      {
+        protocol: "https",
+        hostname: "upload.wikimedia.org",
+        pathname: "/**",
+      },
     ],
   },
 };

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Timer } from "@/lib/icons/game";
 
@@ -13,9 +13,16 @@ interface ArenaTimerProps {
 
 export function ArenaTimer({ maxSeg, running, onExpire, resetKey }: ArenaTimerProps) {
   const [elapsed, setElapsed] = useState(0);
+  const onExpireRef = useRef(onExpire);
+  const expiredRef = useRef(false);
+
+  useEffect(() => {
+    onExpireRef.current = onExpire;
+  }, [onExpire]);
 
   useEffect(() => {
     setElapsed(0);
+    expiredRef.current = false;
   }, [resetKey]);
 
   useEffect(() => {
@@ -24,13 +31,14 @@ export function ArenaTimer({ maxSeg, running, onExpire, resetKey }: ArenaTimerPr
     const id = setInterval(() => {
       const ms = Date.now() - start;
       setElapsed(ms);
-      if (ms >= maxSeg * 1000) {
+      if (ms >= maxSeg * 1000 && !expiredRef.current) {
+        expiredRef.current = true;
         clearInterval(id);
-        onExpire();
+        onExpireRef.current();
       }
     }, 50);
     return () => clearInterval(id);
-  }, [running, maxSeg, onExpire, resetKey]);
+  }, [running, maxSeg, resetKey]);
 
   const remaining = Math.max(0, maxSeg - elapsed / 1000);
   const pct = (remaining / maxSeg) * 100;

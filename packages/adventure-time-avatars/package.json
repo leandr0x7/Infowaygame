@@ -1,0 +1,9 @@
+{
+  "name": "adventure-time-avatars",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Avatares Hora da Aventura para Infoway Pro",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": { ".": "./index.ts" }
+}

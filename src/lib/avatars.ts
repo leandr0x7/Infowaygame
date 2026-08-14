@@ -3,7 +3,8 @@ export function isRemoteAvatarUrl(url: string): boolean {
   return (
     url.includes("dicebear.com") ||
     url.includes("wikia.nocookie.net") ||
-    url.includes("fandom.com")
+    url.includes("fandom.com") ||
+    url.includes("upload.wikimedia.org")
   );
 }
 

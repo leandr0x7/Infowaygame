@@ -12,7 +12,12 @@ import { Card } from "@/components/ui/Card";
 import { getPatente } from "@/lib/gamification/patentes";
 import { PatenteIcon } from "@/components/gamification/PatenteIcon";
 import { AVATAR_FACE_CLASS, isRemoteAvatarUrl } from "@/lib/avatars";
-import { trilhasDueloDisponiveis } from "@/types/arena-duelo";
+import {
+  DUELO_NIVEIS,
+  trilhasDueloDisponiveis,
+  type DueloNivelFiltro,
+  type TrilhaDueloOption,
+} from "@/types/arena-duelo";
 import { useFase1Unlock } from "@/hooks/useFase1Unlock";
 import type { AmigoComRanking, TrilhaDueloSlug } from "@/types/arena-duelo";
 import { profilePublicName } from "@/lib/profile/display-name";
@@ -29,7 +34,8 @@ interface DesafiarPopoverProps {
     amigoId: string,
     amigoNome: string,
     slug: TrilhaDueloSlug,
-    nome: string
+    nome: string,
+    dificuldade: DueloNivelFiltro
   ) => void | Promise<void>;
   disabled?: boolean;
 }
@@ -37,6 +43,8 @@ interface DesafiarPopoverProps {
 export function DesafiarPopover({ amigo, onDesafiar, disabled }: DesafiarPopoverProps) {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [passo, setPasso] = useState<"assunto" | "nivel">("assunto");
+  const [trilhaSel, setTrilhaSel] = useState<TrilhaDueloOption | null>(null);
   const { unlocked: fase1Ok } = useFase1Unlock();
   const trilhas = trilhasDueloDisponiveis(fase1Ok);
   const amigoNome = profilePublicName(amigo);
@@ -54,12 +62,22 @@ export function DesafiarPopover({ amigo, onDesafiar, disabled }: DesafiarPopover
     };
   }, [open]);
 
+  function fechar() {
+    setOpen(false);
+    setPasso("assunto");
+    setTrilhaSel(null);
+  }
+
   return (
     <>
       <button
         type="button"
         disabled={disabled}
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          setPasso("assunto");
+          setTrilhaSel(null);
+          setOpen(true);
+        }}
         className="flex w-full items-center justify-center gap-1.5 rounded-lg bg-accent/15 border border-accent/40 py-2 text-sm font-semibold text-accent hover:bg-accent/25 disabled:opacity-50"
       >
         <Swords size={14} />
@@ -79,7 +97,7 @@ export function DesafiarPopover({ amigo, onDesafiar, disabled }: DesafiarPopover
                 <button
                   type="button"
                   className="absolute inset-0 bg-black/50"
-                  onClick={() => setOpen(false)}
+                  onClick={fechar}
                   aria-label="Fechar"
                 />
                 <motion.div
@@ -99,15 +117,19 @@ export function DesafiarPopover({ amigo, onDesafiar, disabled }: DesafiarPopover
                         id="desafiar-assunto-title"
                         className="text-base font-bold text-foreground"
                       >
-                        Escolha o assunto
+                        {passo === "assunto"
+                          ? "Escolha o assunto"
+                          : "Escolha o nível"}
                       </p>
                       <p className="mt-0.5 text-sm text-muted truncate">
-                        Duelo com {amigoNome}
+                        {passo === "assunto"
+                          ? `Duelo com ${amigoNome}`
+                          : `${trilhaSel?.icone ?? ""} ${trilhaSel?.nome ?? ""} · ${amigoNome}`}
                       </p>
                     </div>
                     <button
                       type="button"
-                      onClick={() => setOpen(false)}
+                      onClick={fechar}
                       className="shrink-0 rounded-full p-1.5 text-muted hover:bg-background hover:text-foreground"
                       aria-label="Fechar"
                     >
@@ -115,24 +137,61 @@ export function DesafiarPopover({ amigo, onDesafiar, disabled }: DesafiarPopover
                     </button>
                   </div>
                   <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-6 sm:pb-4">
-                    <div className="grid grid-cols-1 gap-1">
-                      {trilhas.map((t) => (
+                    {passo === "assunto" ? (
+                      <div className="grid grid-cols-1 gap-1">
+                        {trilhas.map((t) => (
+                          <button
+                            key={t.slug}
+                            type="button"
+                            onClick={() => {
+                              setTrilhaSel(t);
+                              setPasso("nivel");
+                            }}
+                            className="flex min-h-12 items-center gap-3 rounded-xl px-3 py-3 text-left text-sm hover:bg-accent/10 active:bg-accent/15"
+                          >
+                            <span className="shrink-0 text-lg leading-none">
+                              {t.icone}
+                            </span>
+                            <span className="min-w-0 flex-1 font-medium leading-snug break-words">
+                              {t.nome}
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="space-y-2">
                         <button
-                          key={t.slug}
                           type="button"
-                          onClick={() => {
-                            onDesafiar(amigo.id, amigoNome, t.slug, t.nome);
-                            setOpen(false);
-                          }}
-                          className="flex min-h-12 items-center gap-3 rounded-xl px-3 py-3 text-left text-sm hover:bg-accent/10 active:bg-accent/15"
+                          onClick={() => setPasso("assunto")}
+                          className="px-1 text-xs font-medium text-accent"
                         >
-                          <span className="shrink-0 text-lg leading-none">{t.icone}</span>
-                          <span className="min-w-0 flex-1 font-medium leading-snug break-words">
-                            {t.nome}
-                          </span>
+                          ← Trocar assunto
                         </button>
-                      ))}
-                    </div>
+                        <div className="grid grid-cols-1 gap-1">
+                          {DUELO_NIVEIS.map((n) => (
+                            <button
+                              key={n.key}
+                              type="button"
+                              onClick={() => {
+                                if (!trilhaSel) return;
+                                void onDesafiar(
+                                  amigo.id,
+                                  amigoNome,
+                                  trilhaSel.slug,
+                                  trilhaSel.nome,
+                                  n.key
+                                );
+                                fechar();
+                              }}
+                              className="flex min-h-12 flex-col items-start justify-center gap-0.5 rounded-xl px-3 py-3 text-left hover:bg-accent/10 active:bg-accent/15"
+                            >
+                              <span className="text-sm font-semibold">{n.label}</span>
+                              <span className="text-xs text-muted">{n.desc}</span>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </motion.div>
               </motion.div>
@@ -150,9 +209,13 @@ interface AmigosGridProps {
     amigoId: string,
     amigoNome: string,
     slug: TrilhaDueloSlug,
-    nome: string
+    nome: string,
+    dificuldade: DueloNivelFiltro
   ) => void | Promise<void>;
   conviteEnviadoPara?: string | null;
+  /** Após ~3s, Desafiar volta a ficar clicável mesmo com convite pendente */
+  podeReenviarConvite?: boolean;
+  onCancelarConvite?: () => void | Promise<void>;
   loading?: boolean;
   /** Desabilita Desafiar (ex.: lobby Realtime ainda conectando) */
   desafiarDisabled?: boolean;
@@ -162,6 +225,8 @@ export function AmigosGrid({
   amigos,
   onDesafiar,
   conviteEnviadoPara,
+  podeReenviarConvite,
+  onCancelarConvite,
   loading,
   desafiarDisabled,
 }: AmigosGridProps) {
@@ -184,6 +249,9 @@ export function AmigosGrid({
       {amigos.map((amigo) => {
         const patente = getPatente(amigo.pontos_temporada);
         const initial = (amigo.username || "A").charAt(0).toUpperCase();
+        const aguardando = conviteEnviadoPara === amigo.id;
+        const bloquearDesafiar =
+          desafiarDisabled || (aguardando && !podeReenviarConvite);
 
         return (
         <Card
@@ -237,13 +305,26 @@ export function AmigosGrid({
             <DesafiarPopover
               amigo={amigo}
               onDesafiar={onDesafiar}
-              disabled={
-                desafiarDisabled || conviteEnviadoPara === amigo.id
-              }
+              disabled={bloquearDesafiar}
             />
           </div>
-          {conviteEnviadoPara === amigo.id && (
-            <p className="text-center text-xs text-accent">Convite enviado...</p>
+          {aguardando && (
+            <div className="flex flex-col items-center gap-2">
+              <p className="text-center text-xs text-accent">
+                {podeReenviarConvite
+                  ? "Pode enviar outro convite"
+                  : "Convite enviado..."}
+              </p>
+              {onCancelarConvite && (
+                <button
+                  type="button"
+                  onClick={() => void onCancelarConvite()}
+                  className="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-1.5 text-xs font-semibold text-red-400 hover:bg-red-500/20"
+                >
+                  Cancelar envio
+                </button>
+              )}
+            </div>
           )}
         </Card>
         );

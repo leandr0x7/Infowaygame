@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Swords } from "@/lib/icons/game";
 import { Button } from "@/components/ui/Button";
 import { feedbackSpring } from "@/lib/motion/presets";
+import { labelDueloDificuldade } from "@/types/arena-duelo";
 import type { ConvitePayload } from "@/types/arena-duelo";
 
 interface ConviteDueloModalProps {
@@ -68,6 +69,15 @@ export function ConviteDueloModal({
                 <span className="font-semibold text-foreground">{convite.de_nome}</span>{" "}
                 {convite.revanche ? "quer revanche em" : "quer duelar em"}{" "}
                 <span className="font-semibold text-accent">{convite.trilha_nome}</span>
+                {convite.dificuldade ? (
+                  <>
+                    {" "}
+                    ·{" "}
+                    <span className="font-semibold text-foreground">
+                      {labelDueloDificuldade(convite.dificuldade)}
+                    </span>
+                  </>
+                ) : null}
               </p>
               <p className="text-xs text-muted tabular-nums">
                 Expira em {segundos}s

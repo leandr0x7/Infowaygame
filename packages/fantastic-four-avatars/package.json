@@ -1,0 +1,9 @@
+{
+  "name": "fantastic-four-avatars",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Avatares Quarteto Fantástico para Infoway Pro",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": { ".": "./index.ts" }
+}

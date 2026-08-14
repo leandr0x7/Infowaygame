@@ -1,0 +1,9 @@
+{
+  "name": "percy-jackson-avatars",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Avatares Percy Jackson para Infoway Pro",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": { ".": "./index.ts" }
+}

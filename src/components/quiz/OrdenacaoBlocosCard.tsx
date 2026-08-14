@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { ListOrdered } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { useSounds } from "@/contexts/SoundsContext";
@@ -91,15 +92,37 @@ export function OrdenacaoBlocosCard({
               : ""
         }`}
       >
-        <p className="text-lg font-semibold leading-snug">{questao.enunciado}</p>
-        <p className="text-xs text-muted">
-          Toque nos blocos na ordem correta ({ordenados.length}/{pool.length})
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-lg border border-accent/40 bg-accent/10 px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-accent">
+            <ListOrdered size={14} aria-hidden />
+            Ordenar
+          </span>
+          <span className="text-xs text-muted">
+            A sequência importa — do 1º ao último
+          </span>
+        </div>
+
+        <p className="text-lg font-semibold leading-snug whitespace-pre-wrap">
+          {questao.enunciado}
         </p>
 
+        <div className="rounded-xl border border-surface-border bg-surface-elevated/60 px-3 py-2 space-y-1">
+          <p className="text-sm font-medium text-foreground">
+            Monte a ordem correta
+          </p>
+          <p className="text-xs text-muted leading-relaxed">
+            Toque nos blocos abaixo na ordem certa (passo 1 → 2 → 3…). Toque de
+            novo na sequência para remover. ({ordenados.length}/{pool.length})
+          </p>
+        </div>
+
         <div className="min-h-[3rem] rounded-xl border-2 border-dashed border-accent/40 bg-accent/5 p-3 space-y-2">
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-accent/80">
+            Sua ordem
+          </p>
           {ordenados.length === 0 ? (
             <p className="text-center text-sm text-muted py-2">
-              Sua sequência aparece aqui
+              1º · 2º · 3º… — toque nos blocos para montar
             </p>
           ) : (
             ordenados.map((alt, i) => (
@@ -110,25 +133,32 @@ export function OrdenacaoBlocosCard({
                 onClick={() => remover(i)}
                 className="flex w-full items-center gap-2 rounded-lg border border-accent/30 bg-surface-elevated px-3 py-2 text-left text-sm font-medium"
               >
-                <span className="text-xs font-bold text-accent w-5">{i + 1}.</span>
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-accent/15 text-xs font-bold text-accent">
+                  {i + 1}º
+                </span>
                 <span className="flex-1">{alt.texto}</span>
               </button>
             ))
           )}
         </div>
 
-        <div className="flex flex-wrap gap-2">
-          {disponiveis.map((alt) => (
-            <button
-              key={alt.id}
-              type="button"
-              disabled={disabled || showResult}
-              onClick={() => adicionar(alt)}
-              className="rounded-xl border-2 border-surface-border bg-surface-elevated px-3 py-2 text-sm font-medium hover:border-accent/40"
-            >
-              {alt.texto}
-            </button>
-          ))}
+        <div className="space-y-2">
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">
+            Blocos para ordenar
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {disponiveis.map((alt) => (
+              <button
+                key={alt.id}
+                type="button"
+                disabled={disabled || showResult}
+                onClick={() => adicionar(alt)}
+                className="rounded-xl border-2 border-surface-border bg-surface-elevated px-3 py-2 text-sm font-medium hover:border-accent/40"
+              >
+                {alt.texto}
+              </button>
+            ))}
+          </div>
         </div>
 
         {!showResult && (

@@ -502,13 +502,15 @@ export async function POST(request: Request) {
       userMessage: redeemResult.error,
       serviceRoleConfigured: Boolean(SUPABASE_SERVICE_ROLE_KEY),
     });
-    return NextResponse.json(
-      signupError(
-        toUserRedeemError(redeemResult.error ?? "Erro ao vincular turma"),
-        "Erro ao vincular turma"
+    // Conta Auth já existe — não devolver 400 opaco; cliente completa cadastro depois.
+    return NextResponse.json({
+      success: true,
+      needsCompletarCadastro: true,
+      needsEmailConfirmation: parsed.emailConfirmationPending,
+      message: toUserRedeemError(
+        redeemResult.error ?? "Erro ao vincular turma"
       ),
-      { status: 400 }
-    );
+    });
   }
 
   void sendWelcomeEmail({

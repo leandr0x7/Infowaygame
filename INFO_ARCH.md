@@ -45,6 +45,13 @@ Os alunos podem escolher por qual assunto querem navegar dentro destas 7 trilhas
 - **XP:** Concedido na primeira conclusão de cada sessão via RPC `finalizar_sessao_computador` (fonte `modo_computador`).
 - **Prática avançada:** `configuracao_pratica` aceita `noVisualHints`, `contextImage`, `practiceKind: "typing"` com `expectedText`, e atalhos sem `highlightKeys`. Imagens em `public/simulador/`.
 
+### Tutoriais por área (primeira visita)
+
+- Na **primeira visita** de cada área do aluno, abrir um guia modal (`AreaTourHost`).
+- Conteúdo: para que serve a área + como usar (`src/lib/onboarding/tour-areas.ts`).
+- **Avançar** sempre disponível; **Pular** bloqueado por **15 segundos**, com aviso para não pular e não ficar perdido.
+- Progresso em `localStorage` (`infoplay-area-tours-v1`). Não exibir durante foco de partida da Arena.
+
 ---
 
 ## 3. Padrão de evolução pedagógica (variantes de questões)
@@ -73,6 +80,14 @@ Para fixação profunda, a mesma competência técnica pode existir em formatos 
 - **Quando NÃO usar:** se **qualquer** ordenação dos blocos for igualmente correta ou a ordem for arbitrária (lista de exemplos sem relação). Nesse caso → MC / lacuna / digitar.
 - **Estrutura:** `alternativas` com pedaços e `ordem` (inteiro) da sequência correta.
   - *Exemplo:* `[=SOMASE(]` → `[A1:A10;]` → `[">50") ]`.
+- **UI:** selo **Ordenar**, instrução “Monte a ordem correta” (1º → 2º → 3º), área “Sua ordem” vs “Blocos para ordenar”.
+- **Tempo Arena:** **40 segundos** (`arena_tempo_max_seg`).
+
+### Enunciados longos (regra de tempo Arena)
+
+- **Definição:** enunciado com **mais de 3 linhas** — `max(linhas por \\n, ceil(length/48)) > 3` (soft-wrap mobile ~48 chars).
+- **Tempo:** **40 segundos** em Competição / Duelo / Sala (mesmo valor da ordenação).
+- Helper SQL: `arena_enunciado_e_grande(enunciado)`; JS: `arenaEnunciadoEGrande`.
 
 ### Formato 4: Resposta digitada (`resposta_digitada`)
 
@@ -88,7 +103,7 @@ Para fixação profunda, a mesma competência técnica pode existir em formatos 
 - **Correção:** conjunto **exato** — todas as corretas marcadas e nenhuma incorreta.
 - **Distratores:** erros comuns plausíveis (mesma qualidade da MC).
 - **UI:** `MultiplaSelecaoCard`; payload JSON `{ "alternativa_ids": ["…"] }`.
-- **Arena:** incluída em `arena_tipos_questao()`; tempo máximo 32s.
+- **Arena:** incluída em `arena_tipos_questao()`; tempo máximo 32s (40s se enunciado grande).
 
 ### Revisão espaçada (obrigatório ao seedar variantes)
 

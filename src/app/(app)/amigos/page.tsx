@@ -449,20 +449,33 @@ export default function AmigosPage() {
 
           <div className="space-y-3">
 
-            <h2 className="text-sm font-bold">Sua lista ({amigos.length})</h2>
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-sm font-bold">Sua lista ({amigos.length})</h2>
+              <button
+                type="button"
+                onClick={() => {
+                  matchmaking.reconectarLobby();
+                  window.location.reload();
+                }}
+                className="text-xs font-semibold text-accent px-2 py-1 rounded-lg border border-surface-border hover:bg-surface-elevated"
+              >
+                Atualizar página
+              </button>
+            </div>
 
             <AmigosGrid
 
               amigos={amigos}
 
-              onDesafiar={async (id, nome, slug: TrilhaDueloSlug, trilhaNome) => {
+              onDesafiar={async (id, nome, slug: TrilhaDueloSlug, trilhaNome, dificuldade) => {
                 clearErro();
                 setStatusMsg("");
                 const res = await matchmaking.enviarConvite(
                   id,
                   nome,
                   slug,
-                  trilhaNome
+                  trilhaNome,
+                  dificuldade
                 );
                 if (!res.success) {
                   setStatusMsg(res.error);
@@ -473,6 +486,10 @@ export default function AmigosPage() {
               }}
 
               conviteEnviadoPara={matchmaking.conviteEnviado?.para_id ?? null}
+
+              podeReenviarConvite={matchmaking.podeReenviarConvite}
+
+              onCancelarConvite={matchmaking.cancelarConviteEnviado}
 
               desafiarDisabled={!matchmaking.conectado}
 

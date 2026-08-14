@@ -18,13 +18,6 @@ import type { Profile, Turma } from "@/types/database";
 
 type RankingTab = RankingScope | "patentes" | "amigos";
 
-const SCOPE_TABS: { key: RankingTab; label: string }[] = [
-  { key: "global", label: "Global" },
-  { key: "turma", label: "Minha turma" },
-  { key: "amigos", label: "Amigos" },
-  { key: "patentes", label: "Patentes" },
-];
-
 export function ArenaRankingSection() {
   const [userId, setUserId] = useState<string>();
   const [meuUsername, setMeuUsername] = useState("");
@@ -34,6 +27,17 @@ export function ArenaRankingSection() {
   const [hasTurma, setHasTurma] = useState(false);
   const [meuAlunoIds, setMeuAlunoIds] = useState<Set<string>>(new Set());
   const supabase = createClient();
+
+  const isProfessor =
+    meuRole === "teacher" || meuRole === "admin";
+  const turmaTabLabel = isProfessor ? "Meus alunos" : "Minha turma";
+
+  const scopeTabs: { key: RankingTab; label: string }[] = [
+    { key: "global", label: "Global" },
+    { key: "turma", label: turmaTabLabel },
+    { key: "amigos", label: "Amigos" },
+    { key: "patentes", label: "Patentes" },
+  ];
 
   const scope: RankingScope = tab === "turma" ? "turma" : "global";
   const {
@@ -76,13 +80,7 @@ export function ArenaRankingSection() {
 
       setHasTurma(hasTurmaIdentity(profile as Profile, turma));
 
-      const { data: roleRow } = await supabase
-        .from("profiles")
-        .select("role")
-        .eq("id", user.id)
-        .maybeSingle();
-
-      if (roleRow?.role === "teacher" || roleRow?.role === "admin") {
+      if (profile?.role === "teacher" || profile?.role === "admin") {
         const { data: alunos } = await supabase.rpc("listar_alunos_do_professor");
         const ids = Array.isArray(alunos)
           ? alunos.filter((id): id is string => typeof id === "string")
@@ -125,7 +123,11 @@ export function ArenaRankingSection() {
   }, [amigos, userId, meuUsername, meuAvatar, meuRole, arenaMeta?.pontos_temporada]);
 
   const scopeLabel =
-    tab === "global" ? "Global" : tab === "turma" ? "Minha turma" : "Amigos";
+    tab === "global"
+      ? "Global"
+      : tab === "turma"
+        ? turmaTabLabel
+        : "Amigos";
   const patenteAtual = getPatente(
     arenaMeta?.pontos_temporada ?? 0,
     (arenaMeta?.posicao ?? 99) <= 3
@@ -140,18 +142,21 @@ export function ArenaRankingSection() {
   const myPositionCard =
     tab === "amigos" ? myAmigosPosition : myArenaPosition;
 
+  const turmaTabDisponivel = isProfessor || hasTurma;
+
   return (
     <section id="ranking" className="space-y-4 scroll-mt-4">
       <div>
         <h2 className="text-lg font-bold">Ranking Arena</h2>
         <p className="text-sm text-muted">
-          Pontos de Arena (PA) — global, patentes, amigos e turma.
+          Pontos de Arena (PA) — global, patentes, amigos
+          {isProfessor ? " e seus alunos" : " e turma"}.
         </p>
       </div>
 
       <div className="flex rounded-xl bg-surface-elevated border border-surface-border p-1 overflow-x-auto">
-        {SCOPE_TABS.map((item) => {
-          const disabled = item.key === "turma" && !hasTurma;
+        {scopeTabs.map((item) => {
+          const disabled = item.key === "turma" && !turmaTabDisponivel;
           const active = tab === item.key;
           return (
             <button
@@ -180,7 +185,7 @@ export function ArenaRankingSection() {
         />
       ) : (
         <>
-          {tab === "turma" && !hasTurma && (
+          {tab === "turma" && !turmaTabDisponivel && (
             <p className="text-sm text-muted text-center">
               Você ainda não tem turma vinculada. O ranking global está disponível.
             </p>
@@ -214,7 +219,11 @@ export function ArenaRankingSection() {
                   <span className="text-accent font-bold">
                     {myPositionCard.pontos_temporada} PA
                   </span>
-                  {tab === "turma" && <span className="text-muted"> na sua turma</span>}
+                  {tab === "turma" && (
+                    <span className="text-muted">
+                      {isProfessor ? " entre seus alunos" : " na sua turma"}
+                    </span>
+                  )}
                   {tab === "amigos" && <span className="text-muted"> entre amigos</span>}
                 </p>
               </Card>
@@ -231,7 +240,7 @@ export function ArenaRankingSection() {
               <p className="text-center text-muted py-8">
                 Nenhuma temporada Arena ativa no momento.
               </p>
-            ) : tab === "turma" && !hasTurma ? (
+            ) : tab === "turma" && !turmaTabDisponivel ? (
               <p className="text-center text-muted py-8">
                 Vincule sua turma no cadastro para ver o ranking da sua turma.
               </p>
@@ -243,7 +252,9 @@ export function ArenaRankingSection() {
               <p className="text-center text-muted py-8">
                 {tab === "amigos"
                   ? "Adicione amigos para ver o ranking entre vocês."
-                  : "Nenhum aluno encontrado neste ranking."}
+                  : isProfessor && tab === "turma"
+                    ? "Nenhum aluno vinculado ao seu nome ainda."
+                    : "Nenhum aluno encontrado neste ranking."}
               </p>
             ) : (
               <ArenaLeaderboardList

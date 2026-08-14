@@ -1,5 +1,6 @@
 -- Seed: 25 alunos demo + turmas variadas (dia / turno / professor) + PA Arena
--- Seg–Sex: turno noite (19:30) | Sáb: turno manhã (08:00)
+-- DEPRECATED (2026-08-12): não executar em produção.
+-- Contas demo foram removidas por 20260812_purge_demo_e_ranking_professor.sql
 -- Senha padrão dos alunos demo: Demo@2026
 -- Idempotente: ignora e-mails já existentes
 

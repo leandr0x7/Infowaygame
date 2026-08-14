@@ -3,7 +3,7 @@ import type { Dificuldade, QuestaoTipo } from "@/types/database";
 /**
  * Tempo máximo por dificuldade (cronômetro Arena).
  * Espelha `arena_tempo_max_seg` no Postgres — base 25s; difícil 30s.
- * Ordenação de blocos usa 32s via `arenaTempoMaxSeg`.
+ * Ordenação e enunciados longos (>3 linhas) → 40s.
  */
 export const ARENA_TEMPO_MAX: Record<Dificuldade, number> = {
   basico: 25,
@@ -11,16 +11,40 @@ export const ARENA_TEMPO_MAX: Record<Dificuldade, number> = {
   avancado: 30,
 };
 
-/** Tempo extra para ordenação de blocos / checkbox multi-seleção. */
-export const ARENA_TEMPO_ORDENACAO_BLOCOS = 32;
+/** Ordenação de blocos e enunciados grandes (>3 linhas). */
+export const ARENA_TEMPO_ORDENACAO_BLOCOS = 40;
+export const ARENA_TEMPO_ENUNCIADO_GRANDE = 40;
 export const ARENA_TEMPO_MULTIPLA_SELECAO = 32;
 
-/** Espelha `arena_tempo_max_seg(dificuldade, tipo)` no Postgres. */
+/** ~48 chars/linha no soft-wrap mobile do enunciado (espelha SQL). */
+export const ARENA_ENUNCIADO_CHARS_POR_LINHA = 48;
+
+/** Conta linhas (\\n) e soft-wrap; “grande” = mais de 3 linhas. */
+export function arenaEnunciadoLinhas(enunciado: string | null | undefined): number {
+  const text = (enunciado ?? "").trim();
+  if (!text) return 1;
+  const byNewline = text.split(/\r?\n/).length;
+  const byWrap = Math.max(
+    1,
+    Math.ceil(text.length / ARENA_ENUNCIADO_CHARS_POR_LINHA)
+  );
+  return Math.max(byNewline, byWrap);
+}
+
+export function arenaEnunciadoEGrande(
+  enunciado: string | null | undefined
+): boolean {
+  return arenaEnunciadoLinhas(enunciado) > 3;
+}
+
+/** Espelha `arena_tempo_max_seg(dificuldade, tipo, enunciado)` no Postgres. */
 export function arenaTempoMaxSeg(
   dificuldade: Dificuldade,
-  tipo?: QuestaoTipo | string | null
+  tipo?: QuestaoTipo | string | null,
+  enunciado?: string | null
 ): number {
   if (tipo === "ordenacao_blocos") return ARENA_TEMPO_ORDENACAO_BLOCOS;
+  if (arenaEnunciadoEGrande(enunciado)) return ARENA_TEMPO_ENUNCIADO_GRANDE;
   if (tipo === "multipla_selecao") return ARENA_TEMPO_MULTIPLA_SELECAO;
   return ARENA_TEMPO_MAX[dificuldade] ?? 25;
 }
