@@ -4,7 +4,14 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-08-14] — Ícone circular Infoway (favicon + PWA)
+
+- **O que foi alterado:** Nova logo branca em fundo preto aplicada como círculo em `public/icon-192x192.png`, `icon-512x512.png`, `favicon.png` / `favicon.ico`, `apple-touch-icon.png` e `icon-maskable-512x512.png`. Script `scripts/gen_app_icons.js`. Metadata em `src/app/layout.tsx`.
+- **Por que foi alterado:** Pedido para usar a logo Infoway como ícone do navegador e do app instalado, em formato circular.
+- **Impacto no Sistema:** Hard refresh / reinstalar o PWA para ver o ícone novo (cache agressivo de favicon).
+
 ## [2026-08-14] — Tutorial por área (primeira visita)
+
 
 - **O que foi alterado:** Guia modal na 1ª visita de cada área (`AreaTourHost` + `AreaTourModal`); conteúdo em `tour-areas.ts`; progresso em `localStorage` (`infoplay-area-tours-v1`). Botão **Pular** bloqueado **15s** com aviso para não pular; **Avançar** sempre livre. Áreas: Aprender, Trilhas, Arena (+ Competição/Treino/Duelo/Ranking), Atividades (+ material/lista), Amigos, Perfil, Loja, Notificações.
 - **Por que foi alterado:** Orientar alunos novos sobre o propósito e o uso de cada seção sem deixá-los perdidos.
