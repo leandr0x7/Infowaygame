@@ -1,0 +1,1581 @@
+{
+  "1": {
+    "enunciado": "Básico",
+    "alts": [],
+    "capa": true
+  },
+  "2": {
+    "enunciado": "No Microsoft Word, o recurso utilizado para deixar um trecho de texto com aparência mais espessa é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Itálico"
+      },
+      {
+        "letter": "B",
+        "text": "Sublinhado"
+      },
+      {
+        "letter": "C",
+        "text": "Negrito"
+      },
+      {
+        "letter": "D",
+        "text": "Tachado"
+      },
+      {
+        "letter": "E",
+        "text": "Sobrescrito"
+      }
+    ]
+  },
+  "3": {
+    "enunciado": "No Microsoft Word, o atalho Ctrl + B , em sua configuração padrão, pode ser utilizado para aplicar ou remover o efeito de negrito no texto selecionado.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "4": {
+    "enunciado": "No Word, o alinhamento que distribui o texto de modo que as margens esquerda e direita do parágrafo fiquem, em regra, alinhadas é denominado alinhamento __________.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "centralizado"
+      },
+      {
+        "letter": "B",
+        "text": "justificado"
+      },
+      {
+        "letter": "C",
+        "text": "à esquerda"
+      },
+      {
+        "letter": "D",
+        "text": "à direita"
+      }
+    ]
+  },
+  "5": {
+    "enunciado": "Um usuário deseja inserir uma nova página no documento sem precisar pressionar repetidamente a tecla Enter . O recurso mais apropriado é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Quebra de página"
+      },
+      {
+        "letter": "B",
+        "text": "Recuo especial"
+      },
+      {
+        "letter": "C",
+        "text": "Espaçamento entre linhas"
+      },
+      {
+        "letter": "D",
+        "text": "Colunas"
+      },
+      {
+        "letter": "E",
+        "text": "Marcador"
+      }
+    ]
+  },
+  "6": {
+    "enunciado": "A tecla Enter , quando pressionada ao final de um parágrafo no Word, cria necessariamente uma quebra de página.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "7": {
+    "enunciado": "No Word, a função principal do recurso Localizar é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Alterar a orientação da página."
+      },
+      {
+        "letter": "B",
+        "text": "Procurar determinado conteúdo dentro do documento."
+      },
+      {
+        "letter": "C",
+        "text": "Inserir uma tabela automaticamente."
+      },
+      {
+        "letter": "D",
+        "text": "Corrigir todas as palavras do documento."
+      },
+      {
+        "letter": "E",
+        "text": "Criar um novo documento."
+      }
+    ]
+  },
+  "8": {
+    "enunciado": "O recurso Localizar e Substituir permite procurar uma determinada sequência de caracteres e substituí - la por outra.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "9": {
+    "enunciado": "O atalho geralmente utilizado no Word para selecionar todo o conteúdo do documento é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Ctrl + S"
+      },
+      {
+        "letter": "B",
+        "text": "Ctrl + T"
+      },
+      {
+        "letter": "C",
+        "text": "Ctrl + A"
+      },
+      {
+        "letter": "D",
+        "text": "Ctrl + E E ) Ctrl + D"
+      }
+    ]
+  },
+  "10": {
+    "enunciado": "Qual dos seguintes recursos permite criar uma lista com símbolos posicionados antes dos itens?",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Marcadores"
+      },
+      {
+        "letter": "B",
+        "text": "Colunas"
+      },
+      {
+        "letter": "C",
+        "text": "Tabulação"
+      },
+      {
+        "letter": "D",
+        "text": "Cabeçalho"
+      },
+      {
+        "letter": "E",
+        "text": "Comentários"
+      }
+    ]
+  },
+  "11": {
+    "enunciado": "No Word, uma lista numerada é necessariamente limitada aos números de 1 a 10.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "12": {
+    "enunciado": "Para inserir uma tabela no Word, o usuário pode utilizar o comando correspondente localizado, normalmente, na guia:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Revisão"
+      },
+      {
+        "letter": "B",
+        "text": "Inserir"
+      },
+      {
+        "letter": "C",
+        "text": "Exibir"
+      },
+      {
+        "letter": "D",
+        "text": "Referências"
+      },
+      {
+        "letter": "E",
+        "text": "Layout"
+      }
+    ]
+  },
+  "13": {
+    "enunciado": "Uma tabela inserida no Word pode possuir diferentes quantidades de linhas e colunas.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "14": {
+    "enunciado": "O recurso utilizado para colocar uma informação repetidamente na parte superior das páginas de um documento é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Rodapé"
+      },
+      {
+        "letter": "B",
+        "text": "Cabeçalho"
+      },
+      {
+        "letter": "C",
+        "text": "Nota de rodapé"
+      },
+      {
+        "letter": "D",
+        "text": "Legenda"
+      },
+      {
+        "letter": "E",
+        "text": "Margem superior"
+      }
+    ]
+  },
+  "15": {
+    "enunciado": "A informação inserida na região inferior das páginas de um documento por meio do recurso específico do Word é denominada __________.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "cabeçalho"
+      },
+      {
+        "letter": "B",
+        "text": "título"
+      },
+      {
+        "letter": "C",
+        "text": "rodapé"
+      },
+      {
+        "letter": "D",
+        "text": "legenda"
+      },
+      {
+        "letter": "E",
+        "text": "margem"
+      }
+    ]
+  },
+  "16": {
+    "enunciado": "O cabeçalho e o rodapé podem conter elementos como texto, números de página e imagens.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "17": {
+    "enunciado": "Um usuário deseja desfazer a última ação realizada no Word. O atalho mais apropriado é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Ctrl + Z"
+      },
+      {
+        "letter": "B",
+        "text": "Ctrl + Y"
+      },
+      {
+        "letter": "C",
+        "text": "Ctrl + X"
+      },
+      {
+        "letter": "D",
+        "text": "Ctrl + W"
+      },
+      {
+        "letter": "E",
+        "text": "Ctrl + U"
+      }
+    ]
+  },
+  "18": {
+    "enunciado": "O comando Refazer pode ser utilizado para reaplicar uma ação que tenha sido anteriormente desfeita, desde que a operação ainda esteja disponível no histórico de ações.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "19": {
+    "enunciado": "Assinale a alternativa que apresenta uma extensão normalmente associada ao formato padrão moderno de documentos do Microsoft Word.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": ". xlsx"
+      },
+      {
+        "letter": "B",
+        "text": ". pptx"
+      },
+      {
+        "letter": "C",
+        "text": ". docx"
+      },
+      {
+        "letter": "D",
+        "text": ". accdb"
+      },
+      {
+        "letter": "E",
+        "text": ". txt"
+      }
+    ]
+  },
+  "20": {
+    "enunciado": "Um arquivo com extensão . docx é, em regra, um documento do Microsoft Word baseado no formato Office Open XML.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "21": {
+    "enunciado": "No Word, o recurso Zoom permite:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "aumentar ou diminuir a visualização do documento na tela."
+      },
+      {
+        "letter": "B",
+        "text": "aumentar permanentemente o tamanho da fonte."
+      },
+      {
+        "letter": "C",
+        "text": "alterar a resolução do monitor."
+      },
+      {
+        "letter": "D",
+        "text": "aumentar o tamanho do arquivo."
+      },
+      {
+        "letter": "E",
+        "text": "modificar as margens automaticamente."
+      }
+    ]
+  },
+  "22": {
+    "enunciado": "Alterar o nível de zoom de um documento no Word modifica necessariamente o tamanho da fonte impressa.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "23": {
+    "enunciado": "A orientação de página denominada Paisagem caracteriza - se por:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "utilizar exclusivamente papel A4."
+      },
+      {
+        "letter": "B",
+        "text": "apresentar a página em disposição horizontal."
+      },
+      {
+        "letter": "C",
+        "text": "eliminar as margens laterais."
+      },
+      {
+        "letter": "D",
+        "text": "utilizar obrigatoriamente duas colunas."
+      },
+      {
+        "letter": "E",
+        "text": "impedir a impressão do documento."
+      }
+    ]
+  },
+  "24": {
+    "enunciado": "( ) Colar ( ) Desfazer ( ) Copiar ( ) Recortar Relacione o atalho à sua função:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "3 – 4 – 1 – 2"
+      },
+      {
+        "letter": "B",
+        "text": "4 – 3 – 2 – 1"
+      },
+      {
+        "letter": "C",
+        "text": "3 – 1 – 4 – 2"
+      },
+      {
+        "letter": "D",
+        "text": "2 – 4 – 1 – 3"
+      },
+      {
+        "letter": "E",
+        "text": "1 – 2 – 3 – 4 1. Ctrl + C 2. Ctrl + X 3. Ctrl + V 4. Ctrl + Z"
+      }
+    ]
+  },
+  "25": {
+    "enunciado": "Ao utilizar o comando de impressão do Word, é possível selecionar determinadas páginas do documento em vez de necessariamente imprimir todas.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "26": {
+    "enunciado": "INTERMEDIARIO",
+    "alts": [],
+    "capa": true
+  },
+  "27": {
+    "enunciado": "No Microsoft Word, a utilização de estilos apresenta como uma de suas principais vantagens:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "impedir alterações no documento."
+      },
+      {
+        "letter": "B",
+        "text": "aplicar conjuntos predefinidos de formatação de maneira consistente."
+      },
+      {
+        "letter": "C",
+        "text": "substituir automaticamente todas as imagens."
+      },
+      {
+        "letter": "D",
+        "text": "converter documentos em planilhas."
+      },
+      {
+        "letter": "E",
+        "text": "eliminar a necessidade de parágrafos."
+      }
+    ]
+  },
+  "28": {
+    "enunciado": "A aplicação consistente de estilos de título pode facilitar a criação automática de um sumário no Word.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "29": {
+    "enunciado": "Para criar um sumário automático de forma adequada, é especialmente importante que os títulos do documento estejam estruturados utilizando __________.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "comentários"
+      },
+      {
+        "letter": "B",
+        "text": "estilos de título"
+      },
+      {
+        "letter": "C",
+        "text": "marcas d'água"
+      },
+      {
+        "letter": "D",
+        "text": "notas de rodapé"
+      },
+      {
+        "letter": "E",
+        "text": "caixas de texto"
+      }
+    ]
+  },
+  "30": {
+    "enunciado": "Considere um documento com títulos formatados adequadamente como Título 1 , Título 2 e Título 3 . Nesse contexto, o Word pode utilizar essa estrutura para:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "gerar automaticamente uma estrutura hierárquica no sumário."
+      },
+      {
+        "letter": "B",
+        "text": "converter o documento em apresentação."
+      },
+      {
+        "letter": "C",
+        "text": "bloquear a edição dos títulos."
+      },
+      {
+        "letter": "D",
+        "text": "remover a numeração das páginas."
+      },
+      {
+        "letter": "E",
+        "text": "criar automaticamente uma planilha."
+      }
+    ]
+  },
+  "31": {
+    "enunciado": "A simples aplicação manual de negrito e aumento do tamanho da fonte em um texto faz com que o Word necessariamente o reconheça como um título estrutural para fins de sumário automático.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "32": {
+    "enunciado": "A quebra de seção é especialmente útil quando se deseja:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "inserir caracteres especiais."
+      },
+      {
+        "letter": "B",
+        "text": "aplicar configurações diferentes a partes distintas do documento."
+      },
+      {
+        "letter": "C",
+        "text": "excluir todos os parágrafos."
+      },
+      {
+        "letter": "D",
+        "text": "corrigir erros ortográficos."
+      },
+      {
+        "letter": "E",
+        "text": "alterar somente a cor da fonte."
+      }
+    ]
+  },
+  "33": {
+    "enunciado": "Diferentes seções de um mesmo documento podem possuir configurações distintas de orientação de página.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "34": {
+    "enunciado": "Um documento possui dez páginas. O usuário deseja que apenas uma determinada página fique em orientação paisagem, mantendo as demais em retrato. Uma solução apropriada envolve:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "utilizar uma quebra de seção antes e depois da página desejada."
+      },
+      {
+        "letter": "B",
+        "text": "alterar apenas o zoom da página."
+      },
+      {
+        "letter": "C",
+        "text": "inserir uma quebra de linha."
+      },
+      {
+        "letter": "D",
+        "text": "modificar o tamanho da fonte."
+      },
+      {
+        "letter": "E",
+        "text": "inserir um comentário."
+      }
+    ]
+  },
+  "35": {
+    "enunciado": "Uma quebra de página e uma quebra de seção possuem exatamente a mesma finalidade no Word.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "36": {
+    "enunciado": "No Word, a opção Controlar Alterações é utilizada principalmente para:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "acompanhar modificações realizadas no documento."
+      },
+      {
+        "letter": "B",
+        "text": "aumentar a resolução das imagens."
+      },
+      {
+        "letter": "C",
+        "text": "corrigir automaticamente todas as fórmulas."
+      },
+      {
+        "letter": "D",
+        "text": "converter texto em tabela."
+      },
+      {
+        "letter": "E",
+        "text": "eliminar comentários."
+      }
+    ]
+  },
+  "37": {
+    "enunciado": "Com o recurso Controlar Alterações ativado, modificações realizadas no documento podem ser registradas para posterior análise e aceitação ou rejeição.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "38": {
+    "enunciado": "Os comentários no Word são particularmente úteis para:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "fazer observações ou sugestões relacionadas ao conteúdo sem necessariamente alterar diretamente o texto principal."
+      },
+      {
+        "letter": "B",
+        "text": "alterar a orientação do papel."
+      },
+      {
+        "letter": "C",
+        "text": "substituir o recurso de cabeçalho."
+      },
+      {
+        "letter": "D",
+        "text": "criar automaticamente gráficos."
+      },
+      {
+        "letter": "E",
+        "text": "bloquear o teclado."
+      }
+    ]
+  },
+  "39": {
+    "enunciado": "Excluir um comentário é necessariamente equivalente a rejeitar uma alteração registrada pelo recurso Controlar Alterações.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "40": {
+    "enunciado": "No Word, o recurso Pincel de Formatação permite:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "copiar a formatação de um trecho e aplicá - la em outro."
+      },
+      {
+        "letter": "B",
+        "text": "copiar somente imagens."
+      },
+      {
+        "letter": "C",
+        "text": "apagar a formatação do documento inteiro."
+      },
+      {
+        "letter": "D",
+        "text": "transformar texto em imagem."
+      },
+      {
+        "letter": "E",
+        "text": "inserir uma tabela."
+      }
+    ]
+  },
+  "41": {
+    "enunciado": "O Pincel de Formatação pode ser utilizado para transferir características de formatação, como fonte, tamanho e estilo, para outro conteúdo.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "42": {
+    "enunciado": "Em um documento longo, o recurso Navegação pode ser particularmente útil para:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "localizar e percorrer títulos e conteúdo do documento."
+      },
+      {
+        "letter": "B",
+        "text": "substituir o sistema operacional."
+      },
+      {
+        "letter": "C",
+        "text": "criar automaticamente um arquivo PDF sem qualquer comando."
+      },
+      {
+        "letter": "D",
+        "text": "alterar a memória RAM."
+      },
+      {
+        "letter": "E",
+        "text": "editar arquivos de áudio."
+      }
+    ]
+  },
+  "43": {
+    "enunciado": "A ferramenta do Word que permite examinar possíveis problemas relacionados à ortografia e à gramática é denominada __________.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Mala Direta"
+      },
+      {
+        "letter": "B",
+        "text": "Editor"
+      },
+      {
+        "letter": "C",
+        "text": "WordArt"
+      },
+      {
+        "letter": "D",
+        "text": "Navegação"
+      },
+      {
+        "letter": "E",
+        "text": "AutoTexto"
+      }
+    ]
+  },
+  "44": {
+    "enunciado": "A correção ortográfica automática do Word garante que todo erro de conteúdo, contexto ou informação factual existente no documento será identificado.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "45": {
+    "enunciado": "A Mala Direta é um recurso especialmente adequado quando se deseja:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "criar documentos personalizados a partir de uma estrutura comum e dados variáveis."
+      },
+      {
+        "letter": "B",
+        "text": "criar somente desenhos vetoriais."
+      },
+      {
+        "letter": "C",
+        "text": "alterar o sistema de arquivos."
+      },
+      {
+        "letter": "D",
+        "text": "controlar a velocidade do processador."
+      },
+      {
+        "letter": "E",
+        "text": "compactar o documento."
+      }
+    ]
+  },
+  "46": {
+    "enunciado": "Em uma mala direta, é possível utilizar uma fonte de dados contendo informações variáveis, como nomes e endereços, para gerar documentos personalizados.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "47": {
+    "enunciado": "Considere uma tabela no Word. O recurso utilizado para unir duas ou mais células adjacentes é denominado:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Dividir células"
+      },
+      {
+        "letter": "B",
+        "text": "Mesclar células"
+      },
+      {
+        "letter": "C",
+        "text": "Distribuir linhas"
+      },
+      {
+        "letter": "D",
+        "text": "AutoAjuste"
+      },
+      {
+        "letter": "E",
+        "text": "Converter texto"
+      }
+    ]
+  },
+  "48": {
+    "enunciado": "Ao mesclar células de uma tabela, duas ou mais células selecionadas podem ser transformadas em uma única célula.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "49": {
+    "enunciado": "Um usuário deseja transformar um conjunto de dados separados por tabulações em uma tabela do Word. Um recurso apropriado para essa tarefa é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Converter texto em tabela."
+      },
+      {
+        "letter": "B",
+        "text": "Controlar Alterações."
+      },
+      {
+        "letter": "C",
+        "text": "Mala Direta."
+      },
+      {
+        "letter": "D",
+        "text": "Quebra de seção."
+      },
+      {
+        "letter": "E",
+        "text": "WordArt ."
+      }
+    ]
+  },
+  "50": {
+    "enunciado": "No Word, uma nota de rodapé normalmente aparece:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "no início do documento."
+      },
+      {
+        "letter": "B",
+        "text": "na margem superior."
+      },
+      {
+        "letter": "C",
+        "text": "na parte inferior da página correspondente."
+      },
+      {
+        "letter": "D",
+        "text": "exclusivamente na última página."
+      },
+      {
+        "letter": "E",
+        "text": "dentro do cabeçalho."
+      }
+    ]
+  },
+  "51": {
+    "enunciado": "Notas de rodapé e notas de fim possuem, entre outras diferenças, a localização em que suas informações são apresentadas no documento.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "52": {
+    "enunciado": "O recurso Quebra automática de texto , aplicado a uma imagem, está relacionado:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "à maneira como o texto se posiciona em relação ao objeto."
+      },
+      {
+        "letter": "B",
+        "text": "à correção ortográfica."
+      },
+      {
+        "letter": "C",
+        "text": "à criação de índices."
+      },
+      {
+        "letter": "D",
+        "text": "ao controle de versões."
+      },
+      {
+        "letter": "E",
+        "text": "à alteração do idioma do documento."
+      }
+    ]
+  },
+  "53": {
+    "enunciado": "Uma imagem inserida no Word pode ser configurada para que o texto fique ao seu redor, dependendo da opção de disposição escolhida.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "54": {
+    "enunciado": "Em relação às margens de um documento, assinale a alternativa correta.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Definem exclusivamente o tamanho da fonte."
+      },
+      {
+        "letter": "B",
+        "text": "Determinam espaços entre o conteúdo e as extremidades da página."
+      },
+      {
+        "letter": "C",
+        "text": "Controlam exclusivamente o espaçamento entre linhas."
+      },
+      {
+        "letter": "D",
+        "text": "Não interferem na área disponível para o texto."
+      },
+      {
+        "letter": "E",
+        "text": "Só podem ser alteradas antes da digitação."
+      }
+    ]
+  },
+  "55": {
+    "enunciado": "A utilização de seções permite que determinadas configurações de cabeçalho e rodapé sejam diferenciadas entre partes do documento, conforme a configuração de vínculo entre seções.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "56": {
+    "enunciado": "AVANÇADO",
+    "alts": [],
+    "capa": true
+  },
+  "57": {
+    "enunciado": "Em um documento extenso, um usuário deseja numerar capítulos automaticamente, mantendo a hierarquia entre capítulos, seções e subseções. A combinação mais adequada é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Negrito + tabulação manual."
+      },
+      {
+        "letter": "B",
+        "text": "Estilos de título + lista multinível."
+      },
+      {
+        "letter": "C",
+        "text": "WordArt + quebra de página."
+      },
+      {
+        "letter": "D",
+        "text": "Marcadores + comentários."
+      },
+      {
+        "letter": "E",
+        "text": "Caixa de texto + sublinhado."
+      }
+    ]
+  },
+  "58": {
+    "enunciado": "A utilização de uma lista multinível associada aos estilos de título pode permitir a numeração hierárquica de títulos de maneira estruturada.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "59": {
+    "enunciado": "Considere um documento com três seções. O usuário deseja que a segunda seção possua cabeçalho diferente da primeira, mas percebe que a alteração realizada na segunda também modifica a primeira. Uma possível causa é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "o recurso Zoom estar desativado."
+      },
+      {
+        "letter": "B",
+        "text": "as seções estarem vinculadas aos cabeçalhos anteriores."
+      },
+      {
+        "letter": "C",
+        "text": "a fonte utilizada ser incompatível."
+      },
+      {
+        "letter": "D",
+        "text": "o documento estar no modo de leitura."
+      },
+      {
+        "letter": "E",
+        "text": "a orientação da página estar em retrato."
+      }
+    ]
+  },
+  "60": {
+    "enunciado": "Para obter cabeçalhos independentes entre determinadas seções, pode ser necessário desativar a opção que vincula o cabeçalho ao anterior.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "61": {
+    "enunciado": "Um usuário precisa inserir uma página em orientação paisagem no meio de um documento predominantemente em retrato. Qual estrutura oferece maior controle sobre essa alteração?",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Quebras de parágrafo."
+      },
+      {
+        "letter": "B",
+        "text": "Quebras de seção."
+      },
+      {
+        "letter": "C",
+        "text": "Quebras de linha."
+      },
+      {
+        "letter": "D",
+        "text": "Tabulações."
+      },
+      {
+        "letter": "E",
+        "text": "Marcadores."
+      }
+    ]
+  },
+  "62": {
+    "enunciado": "Uma quebra de seção pode permitir que propriedades de layout, como orientação e configuração de página, sejam aplicadas de maneira diferente em partes do documento.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "63": {
+    "enunciado": "Considere que um documento contém títulos corretamente estruturados com estilos de título. Após inserir novos títulos, o sumário existente não apresenta automaticamente essas novas entradas. Uma ação apropriada é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "atualizar o sumário."
+      },
+      {
+        "letter": "B",
+        "text": "excluir todos os estilos."
+      },
+      {
+        "letter": "C",
+        "text": "converter o documento em texto simples."
+      },
+      {
+        "letter": "D",
+        "text": "alterar o zoom."
+      },
+      {
+        "letter": "E",
+        "text": "inserir uma quebra de página."
+      }
+    ]
+  },
+  "64": {
+    "enunciado": "Um sumário automático baseado em estilos de título pode precisar ser atualizado depois que títulos ou páginas do documento são modificados.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "65": {
+    "enunciado": "Em um documento acadêmico, deseja - se criar uma lista automática de figuras acompanhada das respectivas páginas. Para isso, é fundamental utilizar:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "comentários."
+      },
+      {
+        "letter": "B",
+        "text": "legendas nas figuras."
+      },
+      {
+        "letter": "C",
+        "text": "marcadores manuais."
+      },
+      {
+        "letter": "D",
+        "text": "caixas de texto."
+      },
+      {
+        "letter": "E",
+        "text": "notas de rodapé."
+      }
+    ]
+  },
+  "66": {
+    "enunciado": "A inserção de legendas estruturadas nas figuras pode ser utilizada pelo Word como base para a criação de um índice ou lista de ilustrações.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "67": {
+    "enunciado": "Em relação aos campos do Word, assinale a alternativa que melhor descreve sua finalidade.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "São elementos que podem inserir ou atualizar informações dinamicamente no documento."
+      },
+      {
+        "letter": "B",
+        "text": "Servem exclusivamente para armazenar imagens."
+      },
+      {
+        "letter": "C",
+        "text": "São utilizados apenas para configurar margens."
+      },
+      {
+        "letter": "D",
+        "text": "Funcionam somente em tabelas."
+      },
+      {
+        "letter": "E",
+        "text": "Impedem a atualização automática de informações."
+      }
+    ]
+  },
+  "68": {
+    "enunciado": "Campos do Word podem ser utilizados em recursos como numeração de páginas, referências e outras informações que podem ser atualizadas conforme o documento é alterado.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "69": {
+    "enunciado": "Em um documento extenso, uma referência cruzada pode ser utilizada para:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "criar uma referência dinâmica a elementos do próprio documento, como títulos, tabelas ou figuras."
+      },
+      {
+        "letter": "B",
+        "text": "substituir o sistema de impressão."
+      },
+      {
+        "letter": "C",
+        "text": "converter texto em áudio."
+      },
+      {
+        "letter": "D",
+        "text": "modificar a extensão do arquivo."
+      },
+      {
+        "letter": "E",
+        "text": "remover todas as quebras de seção."
+      }
+    ]
+  },
+  "70": {
+    "enunciado": "Uma referência cruzada pode ser atualizada quando o elemento ao qual ela se refere sofre alterações estruturais no documento.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "71": {
+    "enunciado": "Em relação à proteção de documentos no Word, assinale a alternativa correta.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Toda proteção aplicada ao documento utiliza necessariamente criptografia completa."
+      },
+      {
+        "letter": "B",
+        "text": "O Word possui recursos que permitem restringir determinados tipos de edição."
+      },
+      {
+        "letter": "C",
+        "text": "Um documento protegido jamais poderá ser visualizado."
+      },
+      {
+        "letter": "D",
+        "text": "A proteção elimina automaticamente todos os metadados."
+      },
+      {
+        "letter": "E",
+        "text": "A proteção impede qualquer forma de impressão."
+      }
+    ]
+  },
+  "72": {
+    "enunciado": "Restringir a edição de um documento não deve ser confundido, necessariamente, com criptografar o arquivo para impedir seu acesso sem senha.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "73": {
+    "enunciado": "Um documento contém alterações feitas por vários revisores. Para analisar sistematicamente as modificações antes de incorporá - las ao documento final, o recurso mais apropriado é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Controlar Alterações."
+      },
+      {
+        "letter": "B",
+        "text": "WordArt ."
+      },
+      {
+        "letter": "C",
+        "text": "AutoCorreção ."
+      },
+      {
+        "letter": "D",
+        "text": "Colunas."
+      },
+      {
+        "letter": "E",
+        "text": "Zoom."
+      }
+    ]
+  },
+  "74": {
+    "enunciado": "Quando o recurso Controlar Alterações está ativo, aceitar uma alteração e rejeitar uma alteração são operações distintas e podem produzir resultados diferentes no texto final.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "75": {
+    "enunciado": "Considere uma mala direta utilizada para gerar cartas individualizadas para centenas de destinatários. Se o campo que contém o nome do destinatário estiver corretamente associado à fonte de dados, o Word poderá:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "inserir automaticamente o valor correspondente em cada documento gerado."
+      },
+      {
+        "letter": "B",
+        "text": "alterar automaticamente o sistema operacional."
+      },
+      {
+        "letter": "C",
+        "text": "transformar todos os nomes em imagens."
+      },
+      {
+        "letter": "D",
+        "text": "impedir qualquer personalização."
+      },
+      {
+        "letter": "E",
+        "text": "eliminar a fonte de dados."
+      }
+    ]
+  },
+  "76": {
+    "enunciado": "Considere as etapas conceituais de uma Mala Direta: 1. Inserir campos de mesclagem. 2. Selecionar ou criar a fonte de dados. 3. Definir o documento principal. 4. Concluir a mesclagem. Assinale a sequência mais adequada:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "3 – 2 – 1 – 4"
+      },
+      {
+        "letter": "B",
+        "text": "1 – 3 – 2 – 4"
+      },
+      {
+        "letter": "C",
+        "text": "2 – 1 – 3 – 4"
+      },
+      {
+        "letter": "D",
+        "text": "4 – 3 – 2 – 1"
+      },
+      {
+        "letter": "E",
+        "text": "3 – 1 – 4 – 2"
+      }
+    ]
+  },
+  "77": {
+    "enunciado": "Um usuário copia texto de uma página da Internet e o cola em um documento do Word. O conteúdo apresenta diversas fontes, cores e tamanhos diferentes. Para aplicar a formatação do documento de destino ao conteúdo colado, uma alternativa apropriada é utilizar:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "uma opção de colagem que mantenha somente o texto."
+      },
+      {
+        "letter": "B",
+        "text": "WordArt ."
+      },
+      {
+        "letter": "C",
+        "text": "Controle de Alterações."
+      },
+      {
+        "letter": "D",
+        "text": "Mala Direta."
+      },
+      {
+        "letter": "E",
+        "text": "Quebra de seção."
+      }
+    ]
+  },
+  "78": {
+    "enunciado": "As opções de colagem do Word podem determinar se a formatação original do conteúdo copiado será mantida, combinada ou descartada, conforme a situação.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "79": {
+    "enunciado": "Em um documento contendo diferentes capítulos, um usuário deseja garantir que cada capítulo comece em uma nova página e, ao mesmo tempo, manter uma estrutura que permita reorganizar o conteúdo sem depender de múltiplos pressionamentos da tecla Enter . A solução mais adequada é utilizar:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "quebras de página ou configurações de parágrafo apropriadas, em vez de linhas vazias repetidas."
+      },
+      {
+        "letter": "B",
+        "text": "dezenas de espaços."
+      },
+      {
+        "letter": "C",
+        "text": "múltiplas tabulações."
+      },
+      {
+        "letter": "D",
+        "text": "somente o alinhamento justificado."
+      },
+      {
+        "letter": "E",
+        "text": "somente o zoom."
+      }
+    ]
+  },
+  "80": {
+    "enunciado": "Em documentos profissionais extensos, utilizar repetidamente a tecla Enter para criar espaços verticais é uma prática estruturalmente mais adequada do que utilizar recursos próprios de parágrafo, paginação e quebra de seção.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "81": {
+    "enunciado": "No Word, o recurso AutoTexto é utilizado para:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Criar entradas reutilizáveis."
+      },
+      {
+        "letter": "B",
+        "text": "Controlar alterações."
+      },
+      {
+        "letter": "C",
+        "text": "Proteger imagens."
+      },
+      {
+        "letter": "D",
+        "text": "Criar planilhas."
+      }
+    ]
+  },
+  "82": {
+    "enunciado": "No Word, o recurso Hifenização permite:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Dividir palavras automaticamente no final das linhas."
+      },
+      {
+        "letter": "B",
+        "text": "Corrigir fórmulas matemáticas."
+      },
+      {
+        "letter": "C",
+        "text": "Criar índices remissivos."
+      },
+      {
+        "letter": "D",
+        "text": "Bloquear parágrafos."
+      }
+    ]
+  },
+  "83": {
+    "enunciado": "No Word, o recurso Dicionário de Sinônimos pode sugerir palavras de significado semelhante para um termo selecionado.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  }
+}

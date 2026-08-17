@@ -1,0 +1,1391 @@
+{
+  "migration": "supabase/migrations/20260823_seed_hebert_word.sql",
+  "total_questoes": 75,
+  "licoes": 15,
+  "pageToQid": {
+    "3": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000016",
+      "qSeq": 16,
+      "tipo": "verdadeiro_falso",
+      "lesson": 3
+    },
+    "4": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000017",
+      "qSeq": 17,
+      "tipo": "complete_lacuna",
+      "lesson": 3
+    },
+    "5": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000001",
+      "qSeq": 1,
+      "tipo": "multipla_escolha",
+      "lesson": 0
+    },
+    "6": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000002",
+      "qSeq": 2,
+      "tipo": "verdadeiro_falso",
+      "lesson": 0
+    },
+    "7": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000006",
+      "qSeq": 6,
+      "tipo": "multipla_escolha",
+      "lesson": 1
+    },
+    "8": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000007",
+      "qSeq": 7,
+      "tipo": "verdadeiro_falso",
+      "lesson": 1
+    },
+    "9": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000003",
+      "qSeq": 3,
+      "tipo": "multipla_escolha",
+      "lesson": 0
+    },
+    "10": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000004",
+      "qSeq": 4,
+      "tipo": "multipla_escolha",
+      "lesson": 0
+    },
+    "11": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000005",
+      "qSeq": 5,
+      "tipo": "verdadeiro_falso",
+      "lesson": 0
+    },
+    "12": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000008",
+      "qSeq": 8,
+      "tipo": "multipla_escolha",
+      "lesson": 1
+    },
+    "14": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000009",
+      "qSeq": 9,
+      "tipo": "multipla_escolha",
+      "lesson": 1
+    },
+    "15": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000010",
+      "qSeq": 10,
+      "tipo": "complete_lacuna",
+      "lesson": 1
+    },
+    "16": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000011",
+      "qSeq": 11,
+      "tipo": "verdadeiro_falso",
+      "lesson": 2
+    },
+    "17": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000012",
+      "qSeq": 12,
+      "tipo": "multipla_escolha",
+      "lesson": 2
+    },
+    "18": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000013",
+      "qSeq": 13,
+      "tipo": "verdadeiro_falso",
+      "lesson": 2
+    },
+    "19": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000014",
+      "qSeq": 14,
+      "tipo": "multipla_escolha",
+      "lesson": 2
+    },
+    "20": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000015",
+      "qSeq": 15,
+      "tipo": "verdadeiro_falso",
+      "lesson": 2
+    },
+    "21": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000018",
+      "qSeq": 18,
+      "tipo": "multipla_escolha",
+      "lesson": 3
+    },
+    "23": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000019",
+      "qSeq": 19,
+      "tipo": "multipla_escolha",
+      "lesson": 3
+    },
+    "24": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000020",
+      "qSeq": 20,
+      "tipo": "ordenacao_blocos",
+      "lesson": 3
+    },
+    "25": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000021",
+      "qSeq": 21,
+      "tipo": "verdadeiro_falso",
+      "lesson": 4
+    },
+    "27": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000022",
+      "qSeq": 22,
+      "tipo": "multipla_escolha",
+      "lesson": 4
+    },
+    "28": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000023",
+      "qSeq": 23,
+      "tipo": "verdadeiro_falso",
+      "lesson": 4
+    },
+    "29": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000024",
+      "qSeq": 24,
+      "tipo": "complete_lacuna",
+      "lesson": 4
+    },
+    "30": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000025",
+      "qSeq": 25,
+      "tipo": "multipla_escolha",
+      "lesson": 4
+    },
+    "31": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000026",
+      "qSeq": 26,
+      "tipo": "verdadeiro_falso",
+      "lesson": 5
+    },
+    "32": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000027",
+      "qSeq": 27,
+      "tipo": "multipla_escolha",
+      "lesson": 5
+    },
+    "33": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000028",
+      "qSeq": 28,
+      "tipo": "verdadeiro_falso",
+      "lesson": 5
+    },
+    "34": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000029",
+      "qSeq": 29,
+      "tipo": "multipla_escolha",
+      "lesson": 5
+    },
+    "35": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000030",
+      "qSeq": 30,
+      "tipo": "verdadeiro_falso",
+      "lesson": 5
+    },
+    "36": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000031",
+      "qSeq": 31,
+      "tipo": "multipla_escolha",
+      "lesson": 6
+    },
+    "37": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000032",
+      "qSeq": 32,
+      "tipo": "verdadeiro_falso",
+      "lesson": 6
+    },
+    "38": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000033",
+      "qSeq": 33,
+      "tipo": "multipla_escolha",
+      "lesson": 6
+    },
+    "39": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000034",
+      "qSeq": 34,
+      "tipo": "verdadeiro_falso",
+      "lesson": 6
+    },
+    "40": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000035",
+      "qSeq": 35,
+      "tipo": "multipla_escolha",
+      "lesson": 6
+    },
+    "41": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000036",
+      "qSeq": 36,
+      "tipo": "verdadeiro_falso",
+      "lesson": 7
+    },
+    "42": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000037",
+      "qSeq": 37,
+      "tipo": "multipla_escolha",
+      "lesson": 7
+    },
+    "43": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000038",
+      "qSeq": 38,
+      "tipo": "complete_lacuna",
+      "lesson": 7
+    },
+    "44": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000039",
+      "qSeq": 39,
+      "tipo": "verdadeiro_falso",
+      "lesson": 7
+    },
+    "45": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000040",
+      "qSeq": 40,
+      "tipo": "multipla_escolha",
+      "lesson": 7
+    },
+    "46": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000041",
+      "qSeq": 41,
+      "tipo": "verdadeiro_falso",
+      "lesson": 8
+    },
+    "47": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000042",
+      "qSeq": 42,
+      "tipo": "complete_lacuna",
+      "lesson": 8
+    },
+    "48": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000043",
+      "qSeq": 43,
+      "tipo": "verdadeiro_falso",
+      "lesson": 8
+    },
+    "49": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000044",
+      "qSeq": 44,
+      "tipo": "multipla_escolha",
+      "lesson": 8
+    },
+    "50": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000045",
+      "qSeq": 45,
+      "tipo": "multipla_escolha",
+      "lesson": 8
+    },
+    "51": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000046",
+      "qSeq": 46,
+      "tipo": "verdadeiro_falso",
+      "lesson": 9
+    },
+    "52": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000047",
+      "qSeq": 47,
+      "tipo": "multipla_escolha",
+      "lesson": 9
+    },
+    "53": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000048",
+      "qSeq": 48,
+      "tipo": "verdadeiro_falso",
+      "lesson": 9
+    },
+    "54": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000049",
+      "qSeq": 49,
+      "tipo": "multipla_escolha",
+      "lesson": 9
+    },
+    "55": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000050",
+      "qSeq": 50,
+      "tipo": "verdadeiro_falso",
+      "lesson": 9
+    },
+    "57": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000051",
+      "qSeq": 51,
+      "tipo": "multipla_escolha",
+      "lesson": 10
+    },
+    "58": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000052",
+      "qSeq": 52,
+      "tipo": "verdadeiro_falso",
+      "lesson": 10
+    },
+    "59": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000053",
+      "qSeq": 53,
+      "tipo": "multipla_escolha",
+      "lesson": 10
+    },
+    "60": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000054",
+      "qSeq": 54,
+      "tipo": "verdadeiro_falso",
+      "lesson": 10
+    },
+    "62": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000055",
+      "qSeq": 55,
+      "tipo": "verdadeiro_falso",
+      "lesson": 10
+    },
+    "64": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000056",
+      "qSeq": 56,
+      "tipo": "verdadeiro_falso",
+      "lesson": 11
+    },
+    "65": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000057",
+      "qSeq": 57,
+      "tipo": "multipla_escolha",
+      "lesson": 11
+    },
+    "66": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000058",
+      "qSeq": 58,
+      "tipo": "verdadeiro_falso",
+      "lesson": 11
+    },
+    "67": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000059",
+      "qSeq": 59,
+      "tipo": "multipla_escolha",
+      "lesson": 11
+    },
+    "68": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000060",
+      "qSeq": 60,
+      "tipo": "verdadeiro_falso",
+      "lesson": 11
+    },
+    "69": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000061",
+      "qSeq": 61,
+      "tipo": "multipla_escolha",
+      "lesson": 12
+    },
+    "70": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000062",
+      "qSeq": 62,
+      "tipo": "verdadeiro_falso",
+      "lesson": 12
+    },
+    "71": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000063",
+      "qSeq": 63,
+      "tipo": "multipla_escolha",
+      "lesson": 12
+    },
+    "72": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000064",
+      "qSeq": 64,
+      "tipo": "verdadeiro_falso",
+      "lesson": 12
+    },
+    "73": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000065",
+      "qSeq": 65,
+      "tipo": "multipla_escolha",
+      "lesson": 12
+    },
+    "74": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000066",
+      "qSeq": 66,
+      "tipo": "verdadeiro_falso",
+      "lesson": 13
+    },
+    "75": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000067",
+      "qSeq": 67,
+      "tipo": "multipla_escolha",
+      "lesson": 13
+    },
+    "76": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000068",
+      "qSeq": 68,
+      "tipo": "ordenacao_blocos",
+      "lesson": 13
+    },
+    "77": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000069",
+      "qSeq": 69,
+      "tipo": "multipla_escolha",
+      "lesson": 13
+    },
+    "78": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000070",
+      "qSeq": 70,
+      "tipo": "verdadeiro_falso",
+      "lesson": 13
+    },
+    "79": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000071",
+      "qSeq": 71,
+      "tipo": "multipla_escolha",
+      "lesson": 14
+    },
+    "80": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000072",
+      "qSeq": 72,
+      "tipo": "verdadeiro_falso",
+      "lesson": 14
+    },
+    "81": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000073",
+      "qSeq": 73,
+      "tipo": "multipla_escolha",
+      "lesson": 14
+    },
+    "82": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000074",
+      "qSeq": 74,
+      "tipo": "multipla_escolha",
+      "lesson": 14
+    },
+    "83": {
+      "qid": "d7d7d7d7-0000-4000-8000-000000000075",
+      "qSeq": 75,
+      "tipo": "verdadeiro_falso",
+      "lesson": 14
+    }
+  },
+  "lessons": [
+    {
+      "titulo": "Páginas, seleção e listas",
+      "pages": [
+        5,
+        6,
+        9,
+        10,
+        11
+      ],
+      "qids": [
+        "d7d7d7d7-0000-4000-8000-000000000001",
+        "d7d7d7d7-0000-4000-8000-000000000002",
+        "d7d7d7d7-0000-4000-8000-000000000003",
+        "d7d7d7d7-0000-4000-8000-000000000004",
+        "d7d7d7d7-0000-4000-8000-000000000005"
+      ]
+    },
+    {
+      "titulo": "Localizar, tabelas e cabeçalho",
+      "pages": [
+        7,
+        8,
+        12,
+        14,
+        15
+      ],
+      "qids": [
+        "d7d7d7d7-0000-4000-8000-000000000006",
+        "d7d7d7d7-0000-4000-8000-000000000007",
+        "d7d7d7d7-0000-4000-8000-000000000008",
+        "d7d7d7d7-0000-4000-8000-000000000009",
+        "d7d7d7d7-0000-4000-8000-000000000010"
+      ]
+    },
+    {
+      "titulo": "Rodapé, desfazer e arquivos",
+      "pages": [
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "qids": [
+        "d7d7d7d7-0000-4000-8000-000000000011",
+        "d7d7d7d7-0000-4000-8000-000000000012",
+        "d7d7d7d7-0000-4000-8000-000000000013",
+        "d7d7d7d7-0000-4000-8000-000000000014",
+        "d7d7d7d7-0000-4000-8000-000000000015"
+      ]
+    },
+    {
+      "titulo": "Formatação, zoom e atalhos",
+      "pages": [
+        3,
+        4,
+        21,
+        23,
+        24
+      ],
+      "qids": [
+        "d7d7d7d7-0000-4000-8000-000000000016",
+        "d7d7d7d7-0000-4000-8000-000000000017",
+        "d7d7d7d7-0000-4000-8000-000000000018",
+        "d7d7d7d7-0000-4000-8000-000000000019",
+        "d7d7d7d7-0000-4000-8000-000000000020"
+      ]
+    },
+    {
+      "titulo": "Impressão e estilos",
+      "pages": [
+        25,
+        27,
+        28,
+        29,
+        30
+      ],
+      "qids": [
+        "d7d7d7d7-0000-4000-8000-000000000021",
+        "d7d7d7d7-0000-4000-8000-000000000022",
+        "d7d7d7d7-0000-4000-8000-000000000023",
+        "d7d7d7d7-0000-4000-8000-000000000024",
+        "d7d7d7d7-0000-4000-8000-000000000025"
+      ]
+    },
+    {
+      "titulo": "Títulos, seções e orientação",
+      "pages": [
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "qids": [
+        "d7d7d7d7-0000-4000-8000-000000000026",
+        "d7d7d7d7-0000-4000-8000-000000000027",
+        "d7d7d7d7-0000-4000-8000-000000000028",
+        "d7d7d7d7-0000-4000-8000-000000000029",
+        "d7d7d7d7-0000-4000-8000-000000000030"
+      ]
+    },
+    {
+      "titulo": "Revisão e comentários",
+      "pages": [
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "qids": [
+        "d7d7d7d7-0000-4000-8000-000000000031",
+        "d7d7d7d7-0000-4000-8000-000000000032",
+        "d7d7d7d7-0000-4000-8000-000000000033",
+        "d7d7d7d7-0000-4000-8000-000000000034",
+        "d7d7d7d7-0000-4000-8000-000000000035"
+      ]
+    },
+    {
+      "titulo": "Pincel, navegação e ortografia",
+      "pages": [
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "qids": [
+        "d7d7d7d7-0000-4000-8000-000000000036",
+        "d7d7d7d7-0000-4000-8000-000000000037",
+        "d7d7d7d7-0000-4000-8000-000000000038",
+        "d7d7d7d7-0000-4000-8000-000000000039",
+        "d7d7d7d7-0000-4000-8000-000000000040"
+      ]
+    },
+    {
+      "titulo": "Mala direta e células",
+      "pages": [
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "qids": [
+        "d7d7d7d7-0000-4000-8000-000000000041",
+        "d7d7d7d7-0000-4000-8000-000000000042",
+        "d7d7d7d7-0000-4000-8000-000000000043",
+        "d7d7d7d7-0000-4000-8000-000000000044",
+        "d7d7d7d7-0000-4000-8000-000000000045"
+      ]
+    },
+    {
+      "titulo": "Notas, imagens e margens",
+      "pages": [
+        51,
+        52,
+        53,
+        54,
+        55
+      ],
+      "qids": [
+        "d7d7d7d7-0000-4000-8000-000000000046",
+        "d7d7d7d7-0000-4000-8000-000000000047",
+        "d7d7d7d7-0000-4000-8000-000000000048",
+        "d7d7d7d7-0000-4000-8000-000000000049",
+        "d7d7d7d7-0000-4000-8000-000000000050"
+      ]
+    },
+    {
+      "titulo": "Numeração e cabeçalhos por seção",
+      "pages": [
+        57,
+        58,
+        59,
+        60,
+        62
+      ],
+      "qids": [
+        "d7d7d7d7-0000-4000-8000-000000000051",
+        "d7d7d7d7-0000-4000-8000-000000000052",
+        "d7d7d7d7-0000-4000-8000-000000000053",
+        "d7d7d7d7-0000-4000-8000-000000000054",
+        "d7d7d7d7-0000-4000-8000-000000000055"
+      ]
+    },
+    {
+      "titulo": "Sumário, legendas e campos",
+      "pages": [
+        64,
+        65,
+        66,
+        67,
+        68
+      ],
+      "qids": [
+        "d7d7d7d7-0000-4000-8000-000000000056",
+        "d7d7d7d7-0000-4000-8000-000000000057",
+        "d7d7d7d7-0000-4000-8000-000000000058",
+        "d7d7d7d7-0000-4000-8000-000000000059",
+        "d7d7d7d7-0000-4000-8000-000000000060"
+      ]
+    },
+    {
+      "titulo": "Referências e proteção",
+      "pages": [
+        69,
+        70,
+        71,
+        72,
+        73
+      ],
+      "qids": [
+        "d7d7d7d7-0000-4000-8000-000000000061",
+        "d7d7d7d7-0000-4000-8000-000000000062",
+        "d7d7d7d7-0000-4000-8000-000000000063",
+        "d7d7d7d7-0000-4000-8000-000000000064",
+        "d7d7d7d7-0000-4000-8000-000000000065"
+      ]
+    },
+    {
+      "titulo": "Mesclagem e colagem",
+      "pages": [
+        74,
+        75,
+        76,
+        77,
+        78
+      ],
+      "qids": [
+        "d7d7d7d7-0000-4000-8000-000000000066",
+        "d7d7d7d7-0000-4000-8000-000000000067",
+        "d7d7d7d7-0000-4000-8000-000000000068",
+        "d7d7d7d7-0000-4000-8000-000000000069",
+        "d7d7d7d7-0000-4000-8000-000000000070"
+      ]
+    },
+    {
+      "titulo": "Estrutura, AutoTexto e idioma",
+      "pages": [
+        79,
+        80,
+        81,
+        82,
+        83
+      ],
+      "qids": [
+        "d7d7d7d7-0000-4000-8000-000000000071",
+        "d7d7d7d7-0000-4000-8000-000000000072",
+        "d7d7d7d7-0000-4000-8000-000000000073",
+        "d7d7d7d7-0000-4000-8000-000000000074",
+        "d7d7d7d7-0000-4000-8000-000000000075"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "page": 5,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000001",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Quebra de página vs Enter",
+      "lesson": "Páginas, seleção e listas",
+      "lessonIdx": 0
+    },
+    {
+      "page": 6,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000002",
+      "tipo": "verdadeiro_falso",
+      "dif": "basico",
+      "conceito": "Enter ≠ quebra de página",
+      "lesson": "Páginas, seleção e listas",
+      "lessonIdx": 0
+    },
+    {
+      "page": 9,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000003",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Ctrl+A selecionar tudo",
+      "lesson": "Páginas, seleção e listas",
+      "lessonIdx": 0
+    },
+    {
+      "page": 10,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000004",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Lista com marcadores",
+      "lesson": "Páginas, seleção e listas",
+      "lessonIdx": 0
+    },
+    {
+      "page": 11,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000005",
+      "tipo": "verdadeiro_falso",
+      "dif": "basico",
+      "conceito": "Lista numerada sem limite 1–10",
+      "lesson": "Páginas, seleção e listas",
+      "lessonIdx": 0
+    },
+    {
+      "page": 7,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000006",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Localizar",
+      "lesson": "Localizar, tabelas e cabeçalho",
+      "lessonIdx": 1
+    },
+    {
+      "page": 8,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000007",
+      "tipo": "verdadeiro_falso",
+      "dif": "basico",
+      "conceito": "Localizar e Substituir",
+      "lesson": "Localizar, tabelas e cabeçalho",
+      "lessonIdx": 1
+    },
+    {
+      "page": 12,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000008",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Inserir tabela (guia Inserir)",
+      "lesson": "Localizar, tabelas e cabeçalho",
+      "lessonIdx": 1
+    },
+    {
+      "page": 14,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000009",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Cabeçalho",
+      "lesson": "Localizar, tabelas e cabeçalho",
+      "lessonIdx": 1
+    },
+    {
+      "page": 15,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000010",
+      "tipo": "complete_lacuna",
+      "dif": "basico",
+      "conceito": "Rodapé",
+      "lesson": "Localizar, tabelas e cabeçalho",
+      "lessonIdx": 1
+    },
+    {
+      "page": 16,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000011",
+      "tipo": "verdadeiro_falso",
+      "dif": "basico",
+      "conceito": "Cabeçalho/rodapé: conteúdo possível",
+      "lesson": "Rodapé, desfazer e arquivos",
+      "lessonIdx": 2
+    },
+    {
+      "page": 17,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000012",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Ctrl+Z desfazer",
+      "lesson": "Rodapé, desfazer e arquivos",
+      "lessonIdx": 2
+    },
+    {
+      "page": 18,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000013",
+      "tipo": "verdadeiro_falso",
+      "dif": "basico",
+      "conceito": "Refazer após desfazer",
+      "lesson": "Rodapé, desfazer e arquivos",
+      "lessonIdx": 2
+    },
+    {
+      "page": 19,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000014",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Extensão .docx",
+      "lesson": "Rodapé, desfazer e arquivos",
+      "lessonIdx": 2
+    },
+    {
+      "page": 20,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000015",
+      "tipo": "verdadeiro_falso",
+      "dif": "basico",
+      "conceito": ".docx = Office Open XML",
+      "lesson": "Rodapé, desfazer e arquivos",
+      "lessonIdx": 2
+    },
+    {
+      "page": 3,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000016",
+      "tipo": "verdadeiro_falso",
+      "dif": "basico",
+      "conceito": "Ctrl+B negrito",
+      "lesson": "Formatação, zoom e atalhos",
+      "lessonIdx": 3
+    },
+    {
+      "page": 4,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000017",
+      "tipo": "complete_lacuna",
+      "dif": "basico",
+      "conceito": "Alinhamento justificado",
+      "lesson": "Formatação, zoom e atalhos",
+      "lessonIdx": 3
+    },
+    {
+      "page": 21,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000018",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Zoom = visualização",
+      "lesson": "Formatação, zoom e atalhos",
+      "lessonIdx": 3
+    },
+    {
+      "page": 23,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000019",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Orientação Paisagem",
+      "lesson": "Formatação, zoom e atalhos",
+      "lessonIdx": 3
+    },
+    {
+      "page": 24,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000020",
+      "tipo": "ordenacao_blocos",
+      "dif": "basico",
+      "conceito": "Atalhos C/X/V/Z (relacionar)",
+      "lesson": "Formatação, zoom e atalhos",
+      "lessonIdx": 3
+    },
+    {
+      "page": 25,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000021",
+      "tipo": "verdadeiro_falso",
+      "dif": "basico",
+      "conceito": "Imprimir páginas selecionadas",
+      "lesson": "Impressão e estilos",
+      "lessonIdx": 4
+    },
+    {
+      "page": 27,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000022",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Vantagem dos estilos",
+      "lesson": "Impressão e estilos",
+      "lessonIdx": 4
+    },
+    {
+      "page": 28,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000023",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "Estilos → sumário automático",
+      "lesson": "Impressão e estilos",
+      "lessonIdx": 4
+    },
+    {
+      "page": 29,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000024",
+      "tipo": "complete_lacuna",
+      "dif": "intermediario",
+      "conceito": "Sumário precisa estilos de título",
+      "lesson": "Impressão e estilos",
+      "lessonIdx": 4
+    },
+    {
+      "page": 30,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000025",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Título 1/2/3 → hierarquia/sumário",
+      "lesson": "Impressão e estilos",
+      "lessonIdx": 4
+    },
+    {
+      "page": 31,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000026",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "Negrito manual ≠ estilo Título",
+      "lesson": "Títulos, seções e orientação",
+      "lessonIdx": 5
+    },
+    {
+      "page": 32,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000027",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Quebra de seção (quando usar)",
+      "lesson": "Títulos, seções e orientação",
+      "lessonIdx": 5
+    },
+    {
+      "page": 33,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000028",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "Seções com orientações distintas",
+      "lesson": "Títulos, seções e orientação",
+      "lessonIdx": 5
+    },
+    {
+      "page": 34,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000029",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Uma página paisagem no meio",
+      "lesson": "Títulos, seções e orientação",
+      "lessonIdx": 5
+    },
+    {
+      "page": 35,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000030",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "Quebra página ≠ quebra seção",
+      "lesson": "Títulos, seções e orientação",
+      "lessonIdx": 5
+    },
+    {
+      "page": 36,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000031",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Controlar Alterações",
+      "lesson": "Revisão e comentários",
+      "lessonIdx": 6
+    },
+    {
+      "page": 37,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000032",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "Controlar Alterações registra mods",
+      "lesson": "Revisão e comentários",
+      "lessonIdx": 6
+    },
+    {
+      "page": 38,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000033",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Comentários",
+      "lesson": "Revisão e comentários",
+      "lessonIdx": 6
+    },
+    {
+      "page": 39,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000034",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "Comentário ≠ rejeitar alteração",
+      "lesson": "Revisão e comentários",
+      "lessonIdx": 6
+    },
+    {
+      "page": 40,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000035",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Pincel de Formatação",
+      "lesson": "Revisão e comentários",
+      "lessonIdx": 6
+    },
+    {
+      "page": 41,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000036",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "Pincel copia formatação",
+      "lesson": "Pincel, navegação e ortografia",
+      "lessonIdx": 7
+    },
+    {
+      "page": 42,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000037",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Painel de Navegação",
+      "lesson": "Pincel, navegação e ortografia",
+      "lessonIdx": 7
+    },
+    {
+      "page": 43,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000038",
+      "tipo": "complete_lacuna",
+      "dif": "intermediario",
+      "conceito": "Verificação ortográfica/Editor",
+      "lesson": "Pincel, navegação e ortografia",
+      "lessonIdx": 7
+    },
+    {
+      "page": 44,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000039",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "Ortografia ≠ erro factual",
+      "lesson": "Pincel, navegação e ortografia",
+      "lessonIdx": 7
+    },
+    {
+      "page": 45,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000040",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Mala Direta (uso)",
+      "lesson": "Pincel, navegação e ortografia",
+      "lessonIdx": 7
+    },
+    {
+      "page": 46,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000041",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "Mala Direta + fonte de dados",
+      "lesson": "Mala direta e células",
+      "lessonIdx": 8
+    },
+    {
+      "page": 47,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000042",
+      "tipo": "complete_lacuna",
+      "dif": "intermediario",
+      "conceito": "Mesclar células",
+      "lesson": "Mala direta e células",
+      "lessonIdx": 8
+    },
+    {
+      "page": 48,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000043",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "Mesclar células → uma célula",
+      "lesson": "Mala direta e células",
+      "lessonIdx": 8
+    },
+    {
+      "page": 49,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000044",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Converter texto em tabela",
+      "lesson": "Mala direta e células",
+      "lessonIdx": 8
+    },
+    {
+      "page": 50,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000045",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Nota de rodapé (posição)",
+      "lesson": "Mala direta e células",
+      "lessonIdx": 8
+    },
+    {
+      "page": 51,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000046",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "Nota rodapé vs nota de fim",
+      "lesson": "Notas, imagens e margens",
+      "lessonIdx": 9
+    },
+    {
+      "page": 52,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000047",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Quebra automática de texto (imagem)",
+      "lesson": "Notas, imagens e margens",
+      "lessonIdx": 9
+    },
+    {
+      "page": 53,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000048",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "Texto ao redor da imagem",
+      "lesson": "Notas, imagens e margens",
+      "lessonIdx": 9
+    },
+    {
+      "page": 54,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000049",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Margens do documento",
+      "lesson": "Notas, imagens e margens",
+      "lessonIdx": 9
+    },
+    {
+      "page": 55,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000050",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "Seções → cabeçalho/rodapé distintos",
+      "lesson": "Notas, imagens e margens",
+      "lessonIdx": 9
+    },
+    {
+      "page": 57,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000051",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Estilos + lista multinível",
+      "lesson": "Numeração e cabeçalhos por seção",
+      "lessonIdx": 10
+    },
+    {
+      "page": 58,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000052",
+      "tipo": "verdadeiro_falso",
+      "dif": "avancado",
+      "conceito": "Lista multinível + estilos",
+      "lesson": "Numeração e cabeçalhos por seção",
+      "lessonIdx": 10
+    },
+    {
+      "page": 59,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000053",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Cabeçalho vinculado ao anterior",
+      "lesson": "Numeração e cabeçalhos por seção",
+      "lessonIdx": 10
+    },
+    {
+      "page": 60,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000054",
+      "tipo": "verdadeiro_falso",
+      "dif": "avancado",
+      "conceito": "Desvincular cabeçalho",
+      "lesson": "Numeração e cabeçalhos por seção",
+      "lessonIdx": 10
+    },
+    {
+      "page": 62,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000055",
+      "tipo": "verdadeiro_falso",
+      "dif": "avancado",
+      "conceito": "Quebra de seção e layout",
+      "lesson": "Numeração e cabeçalhos por seção",
+      "lessonIdx": 10
+    },
+    {
+      "page": 64,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000056",
+      "tipo": "verdadeiro_falso",
+      "dif": "avancado",
+      "conceito": "Sumário precisa atualizar",
+      "lesson": "Sumário, legendas e campos",
+      "lessonIdx": 11
+    },
+    {
+      "page": 65,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000057",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Legendas → lista de figuras",
+      "lesson": "Sumário, legendas e campos",
+      "lessonIdx": 11
+    },
+    {
+      "page": 66,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000058",
+      "tipo": "verdadeiro_falso",
+      "dif": "avancado",
+      "conceito": "Legendas estruturam índice de figuras",
+      "lesson": "Sumário, legendas e campos",
+      "lessonIdx": 11
+    },
+    {
+      "page": 67,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000059",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Campos do Word",
+      "lesson": "Sumário, legendas e campos",
+      "lessonIdx": 11
+    },
+    {
+      "page": 68,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000060",
+      "tipo": "verdadeiro_falso",
+      "dif": "avancado",
+      "conceito": "Campos atualizáveis",
+      "lesson": "Sumário, legendas e campos",
+      "lessonIdx": 11
+    },
+    {
+      "page": 69,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000061",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Referência cruzada",
+      "lesson": "Referências e proteção",
+      "lessonIdx": 12
+    },
+    {
+      "page": 70,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000062",
+      "tipo": "verdadeiro_falso",
+      "dif": "avancado",
+      "conceito": "Referência cruzada atualiza",
+      "lesson": "Referências e proteção",
+      "lessonIdx": 12
+    },
+    {
+      "page": 71,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000063",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Proteção / restringir edição",
+      "lesson": "Referências e proteção",
+      "lessonIdx": 12
+    },
+    {
+      "page": 72,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000064",
+      "tipo": "verdadeiro_falso",
+      "dif": "avancado",
+      "conceito": "Restringir edição ≠ criptografar",
+      "lesson": "Referências e proteção",
+      "lessonIdx": 12
+    },
+    {
+      "page": 73,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000065",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Revisar com Controlar Alterações",
+      "lesson": "Referências e proteção",
+      "lessonIdx": 12
+    },
+    {
+      "page": 74,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000066",
+      "tipo": "verdadeiro_falso",
+      "dif": "avancado",
+      "conceito": "Aceitar ≠ rejeitar alteração",
+      "lesson": "Mesclagem e colagem",
+      "lessonIdx": 13
+    },
+    {
+      "page": 75,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000067",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Campo de mesclagem na mala direta",
+      "lesson": "Mesclagem e colagem",
+      "lessonIdx": 13
+    },
+    {
+      "page": 76,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000068",
+      "tipo": "ordenacao_blocos",
+      "dif": "avancado",
+      "conceito": "Etapas da Mala Direta",
+      "lesson": "Mesclagem e colagem",
+      "lessonIdx": 13
+    },
+    {
+      "page": 77,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000069",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Colar só texto / limpar formatação",
+      "lesson": "Mesclagem e colagem",
+      "lessonIdx": 13
+    },
+    {
+      "page": 78,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000070",
+      "tipo": "verdadeiro_falso",
+      "dif": "avancado",
+      "conceito": "Opções de colagem e formatação",
+      "lesson": "Mesclagem e colagem",
+      "lessonIdx": 13
+    },
+    {
+      "page": 79,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000071",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Capítulo em nova página (estrutura)",
+      "lesson": "Estrutura, AutoTexto e idioma",
+      "lessonIdx": 14
+    },
+    {
+      "page": 80,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000072",
+      "tipo": "verdadeiro_falso",
+      "dif": "avancado",
+      "conceito": "Enter repetido ≠ boa estrutura",
+      "lesson": "Estrutura, AutoTexto e idioma",
+      "lessonIdx": 14
+    },
+    {
+      "page": 81,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000073",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "AutoTexto",
+      "lesson": "Estrutura, AutoTexto e idioma",
+      "lessonIdx": 14
+    },
+    {
+      "page": 82,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000074",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Hifenização",
+      "lesson": "Estrutura, AutoTexto e idioma",
+      "lessonIdx": 14
+    },
+    {
+      "page": 83,
+      "qid": "d7d7d7d7-0000-4000-8000-000000000075",
+      "tipo": "verdadeiro_falso",
+      "dif": "avancado",
+      "conceito": "Dicionário de sinônimos",
+      "lesson": "Estrutura, AutoTexto e idioma",
+      "lessonIdx": 14
+    }
+  ]
+}

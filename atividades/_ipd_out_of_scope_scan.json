@@ -1,0 +1,337 @@
+{
+  "total": 91,
+  "counts": {
+    "redes": 34,
+    "manutencao_tecnica": 7,
+    "programacao": 5,
+    "ok_basico": 45
+  },
+  "redes": [
+    {
+      "id": "a5a5a5a5-0000-4000-8000-000000002202",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000212",
+      "enunciado": "Um endereço IPv4 é formado por 32 bits, geralmente escrito em quatro grupos decimais (ex.: 192.168.1.1).",
+      "tipo": "verdadeiro_falso",
+      "file": "supabase/seed_conteudo.sql"
+    },
+    {
+      "id": "a5a5a5a5-0000-4000-8000-000000002204",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000212",
+      "enunciado": "Qual é a principal vantagem do IPv6 sobre o IPv4?",
+      "tipo": "multipla_escolha",
+      "file": "supabase/seed_conteudo.sql"
+    },
+    {
+      "id": "a5a5a5a5-0000-4000-8000-000000002205",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000212",
+      "enunciado": "Ordene o caminho simplificado de um pacote de dados na Internet entre dois computadores distantes:",
+      "tipo": "ordenacao_blocos",
+      "file": "supabase/seed_conteudo.sql"
+    },
+    {
+      "id": "a5a5a5a5-0000-4000-8000-000000002206",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000213",
+      "enunciado": "Qual é a função principal do modem em uma conexão residencial?",
+      "tipo": "multipla_escolha",
+      "file": "supabase/seed_conteudo.sql"
+    },
+    {
+      "id": "a5a5a5a5-0000-4000-8000-000000002207",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000213",
+      "enunciado": "O roteador distribui a conexão de internet para vários dispositivos na rede local e gerencia o tráfego entre eles.",
+      "tipo": "verdadeiro_falso",
+      "file": "supabase/seed_conteudo.sql"
+    },
+    {
+      "id": "a5a5a5a5-0000-4000-8000-000000002208",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000213",
+      "enunciado": "Cabos de rede Ethernet com par trançado usam o conector padrão chamado _____.",
+      "tipo": "complete_lacuna",
+      "file": "supabase/seed_conteudo.sql"
+    },
+    {
+      "id": "a5a5a5a5-0000-4000-8000-000000002209",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000213",
+      "enunciado": "Comparando fibra óptica e cabo de cobre (par trançado), qual afirmação está correta?",
+      "tipo": "multipla_escolha",
+      "file": "supabase/seed_conteudo.sql"
+    },
+    {
+      "id": "a5a5a5a5-0000-4000-8000-000000002210",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000213",
+      "enunciado": "Ordene o fluxo da internet desde a operadora até o seu notebook conectado por Wi-Fi:",
+      "tipo": "ordenacao_blocos",
+      "file": "supabase/seed_conteudo.sql"
+    },
+    {
+      "id": "a5a5a5a5-0000-4000-8000-000000002211",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000214",
+      "enunciado": "Em uma casa com paredes grossas, qual banda Wi-Fi costuma alcançar cômodos mais distantes do roteador?",
+      "tipo": "multipla_escolha",
+      "file": "supabase/seed_conteudo.sql"
+    },
+    {
+      "id": "a5a5a5a5-0000-4000-8000-000000002212",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000214",
+      "enunciado": "A banda de 5 GHz tende a sofrer menos interferência de micro-ondas e Bluetooth do que a de 2,4 GHz.",
+      "tipo": "verdadeiro_falso",
+      "file": "supabase/seed_conteudo.sql"
+    },
+    {
+      "id": "a5a5a5a5-0000-4000-8000-000000002213",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000214",
+      "enunciado": "Para streaming em 4K perto do roteador, prefira a banda de _____ GHz pela maior velocidade disponível.",
+      "tipo": "complete_lacuna",
+      "file": "supabase/seed_conteudo.sql"
+    },
+    {
+      "id": "a5a5a5a5-0000-4000-8000-000000002214",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000214",
+      "enunciado": "Por que o Wi-Fi 2,4 GHz é mais lento que o 5 GHz na mesma distância próxima ao roteador?",
+      "tipo": "multipla_escolha",
+      "file": "supabase/seed_conteudo.sql"
+    },
+    {
+      "id": "a5a5a5a5-0000-4000-8000-000000002215",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000214",
+      "enunciado": "Ordene os passos para diagnosticar Wi-Fi lento em casa:",
+      "tipo": "ordenacao_blocos",
+      "file": "supabase/seed_conteudo.sql"
+    },
+    {
+      "id": "a5a5a5a5-0000-4000-8000-000000002216",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000215",
+      "enunciado": "Qual é a função principal do serviço DNS?",
+      "tipo": "multipla_escolha",
+      "file": "supabase/seed_conteudo.sql"
+    },
+    {
+      "id": "a5a5a5a5-0000-4000-8000-000000002217",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000215",
+      "enunciado": "Ao digitar uma URL no navegador, o DNS é consultado para descobrir o endereço IP do servidor daquele site.",
+      "tipo": "verdadeiro_falso",
+      "file": "supabase/seed_conteudo.sql"
+    },
+    {
+      "id": "a5a5a5a5-0000-4000-8000-000000002218",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000215",
+      "enunciado": "O DNS converte nomes de domínio em endereços _____, que identificam servidores na rede.",
+      "tipo": "complete_lacuna",
+      "file": "supabase/seed_conteudo.sql"
+    },
+    {
+      "id": "a5a5a5a5-0000-4000-8000-000000002219",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000215",
+      "enunciado": "Um site específico não abre, mas outros sites funcionam normalmente. Qual causa relacionada a DNS é mais provável?",
+      "tipo": "multipla_escolha",
+      "file": "supabase/seed_conteudo.sql"
+    },
+    {
+      "id": "a5a5a5a5-0000-4000-8000-000000002220",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000215",
+      "enunciado": "Ordene as etapas de resolução DNS ao acessar www.exemplo.com.br:",
+      "tipo": "ordenacao_blocos",
+      "file": "supabase/seed_conteudo.sql"
+    },
+    {
+      "id": "a5a5a5a5-0000-4000-8000-000000002223",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000216",
+      "enunciado": "Um aluno afirma: \"Modem e roteador são sempre a mesma coisa — basta um aparelho para tudo\". Essa afirmação é:",
+      "tipo": "multipla_escolha",
+      "file": "supabase/seed_conteudo.sql"
+    },
+    {
+      "id": "a5a5a5a5-0000-4000-8000-000000002224",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000216",
+      "enunciado": "O IP público identifica seu roteador na Internet, enquanto endereços 192.168.x.x são privados e não roteáveis globalmente.",
+      "tipo": "verdadeiro_falso",
+      "file": "supabase/seed_conteudo.sql"
+    },
+    {
+      "id": "e8e8e8e8-0000-4000-8000-000000200791",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000001",
+      "enunciado": "A IBM (International Business Machines Corporation) é uma das maiores e mais antigas empresas de tecnologia do mundo. O primeiro computador pessoal (PC) da marca foi o IBM PC 5150, lançado em 12 de agosto de 1981.",
+      "tipo": "multipla_escolha",
+      "file": "supabase/migrations/20260723_seed_rayane_45x3_trilhas.sql"
+    },
+    {
+      "id": "c8c8c8c8-0000-4000-8000-000000000001",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000610",
+      "enunciado": "Sobre hardware e software, marque as alternativas corretas.",
+      "tipo": "multipla_selecao",
+      "file": "supabase/migrations/20260819_seed_checkbox_61qcb.sql"
+    },
+    {
+      "id": "c8c8c8c8-0000-4000-8000-000000000003",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000610",
+      "enunciado": "Sobre a organização do teclado, marque as alternativas corretas.",
+      "tipo": "multipla_selecao",
+      "file": "supabase/migrations/20260819_seed_checkbox_61qcb.sql"
+    },
+    {
+      "id": "c8c8c8c8-0000-4000-8000-000000000004",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000610",
+      "enunciado": "Sobre os botões do mouse, marque as alternativas corretas.",
+      "tipo": "multipla_selecao",
+      "file": "supabase/migrations/20260819_seed_checkbox_61qcb.sql"
+    },
+    {
+      "id": "c8c8c8c8-0000-4000-8000-000000000005",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000610",
+      "enunciado": "Sobre a placa-mãe, marque as alternativas corretas.",
+      "tipo": "multipla_selecao",
+      "file": "supabase/migrations/20260819_seed_checkbox_61qcb.sql"
+    },
+    {
+      "id": "c8c8c8c8-0000-4000-8000-000000000007",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000611",
+      "enunciado": "Sobre a CPU, marque as alternativas corretas.",
+      "tipo": "multipla_selecao",
+      "file": "supabase/migrations/20260819_seed_checkbox_61qcb.sql"
+    },
+    {
+      "id": "c8c8c8c8-0000-4000-8000-000000000008",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000611",
+      "enunciado": "Sobre a tecla SHIFT, marque as alternativas corretas.",
+      "tipo": "multipla_selecao",
+      "file": "supabase/migrations/20260819_seed_checkbox_61qcb.sql"
+    },
+    {
+      "id": "c8c8c8c8-0000-4000-8000-000000000009",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000611",
+      "enunciado": "Sobre os tipos de usuários em sistemas operacionais, marque as alternativas corretas.",
+      "tipo": "multipla_selecao",
+      "file": "supabase/migrations/20260819_seed_checkbox_61qcb.sql"
+    },
+    {
+      "id": "c8c8c8c8-0000-4000-8000-000000000010",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000611",
+      "enunciado": "Sobre os dispositivos de proteção elétrica, marque as alternativas corretas.",
+      "tipo": "multipla_selecao",
+      "file": "supabase/migrations/20260819_seed_checkbox_61qcb.sql"
+    },
+    {
+      "id": "c8c8c8c8-0000-4000-8000-000000000011",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000612",
+      "enunciado": "Sobre o atalho Windows + E, marque as alternativas corretas.",
+      "tipo": "multipla_selecao",
+      "file": "supabase/migrations/20260819_seed_checkbox_61qcb.sql"
+    },
+    {
+      "id": "c8c8c8c8-0000-4000-8000-000000000012",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000612",
+      "enunciado": "Sobre o processador (CPU), marque as alternativas corretas.",
+      "tipo": "multipla_selecao",
+      "file": "supabase/migrations/20260819_seed_checkbox_61qcb.sql"
+    },
+    {
+      "id": "c8c8c8c8-0000-4000-8000-000000000013",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000612",
+      "enunciado": "Sobre a memória cache, marque as alternativas corretas.",
+      "tipo": "multipla_selecao",
+      "file": "supabase/migrations/20260819_seed_checkbox_61qcb.sql"
+    },
+    {
+      "id": "c8c8c8c8-0000-4000-8000-000000000014",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000612",
+      "enunciado": "Sobre o atalho ALT + ENTER, marque as alternativas corretas.",
+      "tipo": "multipla_selecao",
+      "file": "supabase/migrations/20260819_seed_checkbox_61qcb.sql"
+    },
+    {
+      "id": "c8c8c8c8-0000-4000-8000-000000000015",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000612",
+      "enunciado": "Sobre a tecla F2, marque as alternativas corretas.",
+      "tipo": "multipla_selecao",
+      "file": "supabase/migrations/20260819_seed_checkbox_61qcb.sql"
+    }
+  ],
+  "manutencao_tecnica": [
+    {
+      "id": "a5a5a5a5-0000-4000-8000-000000002108",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000208",
+      "enunciado": "Um SSD conectado via NVMe costuma ser _____ que um SSD SATA, pois usa o barramento PCIe com maior largura de banda.",
+      "tipo": "complete_lacuna",
+      "file": "supabase/seed_conteudo.sql"
+    },
+    {
+      "id": "a5a5a5a5-0000-4000-8000-000000002117",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000210",
+      "enunciado": "O NTFS, padrão em discos do Windows, permite armazenar arquivos individuais maiores que 4 GB.",
+      "tipo": "verdadeiro_falso",
+      "file": "supabase/seed_conteudo.sql"
+    },
+    {
+      "id": "a5a5a5a5-0000-4000-8000-000000002118",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000210",
+      "enunciado": "No sistema FAT32, o tamanho máximo de um único arquivo é de _____ GB.",
+      "tipo": "complete_lacuna",
+      "file": "supabase/seed_conteudo.sql"
+    },
+    {
+      "id": "a5a5a5a5-0000-4000-8000-000000002120",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000210",
+      "enunciado": "Ordene os passos para formatar um pen drive no Windows 11:",
+      "tipo": "ordenacao_blocos",
+      "file": "supabase/seed_conteudo.sql"
+    },
+    {
+      "id": "a5a5a5a5-0000-4000-8000-000000002123",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000211",
+      "enunciado": "Um técnico diz que \"trocar a RAM de 8 GB para 16 GB vai acelerar a abertura de programas já instalados no SSD\". Essa afirmação é:",
+      "tipo": "multipla_escolha",
+      "file": "supabase/seed_conteudo.sql"
+    },
+    {
+      "id": "a5a5a5a5-0000-4000-8000-000000002124",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000211",
+      "enunciado": "Formatar um pen drive apaga todos os dados e recria a estrutura do sistema de arquivos na unidade.",
+      "tipo": "verdadeiro_falso",
+      "file": "supabase/seed_conteudo.sql"
+    },
+    {
+      "id": "c8c8c8c8-0000-4000-8000-000000008009",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000623",
+      "enunciado": "Para que serve principalmente a memória cache da CPU?",
+      "tipo": "multipla_escolha",
+      "file": "supabase/migrations/20260819_seed_checkbox_61qcb.sql"
+    }
+  ],
+  "programacao": [
+    {
+      "id": "e8e8e8e8-0000-4000-8000-000000200021",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000001",
+      "enunciado": "O britânico Alan Turing é considerado o pai da computação, qual o nome da máquina que ele construiu durante a segunda guerra mundial?",
+      "tipo": "multipla_escolha",
+      "file": "supabase/migrations/20260723_seed_rayane_45x3_trilhas.sql"
+    },
+    {
+      "id": "e8e8e8e8-0000-4000-8000-000000200022",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000001",
+      "enunciado": "A máquina construída por Alan Turing na 2ª Guerra chama-se _____.",
+      "tipo": "complete_lacuna",
+      "file": "supabase/migrations/20260723_seed_rayane_45x3_trilhas.sql"
+    },
+    {
+      "id": "e8e8e8e8-0000-4000-8000-000000200041",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000001",
+      "enunciado": "A britânica Ada Lovelace foi a primeira pessoa a programar na história",
+      "tipo": "multipla_escolha",
+      "file": "supabase/migrations/20260723_seed_rayane_45x3_trilhas.sql"
+    },
+    {
+      "id": "e8e8e8e8-0000-4000-8000-000000200051",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000001",
+      "enunciado": "Linguagens de programação de alto nível (como Python, Java ou C++) são conhecidas assim pois se aproximam muito da linguagem humana, enquanto linguagens de programação de baixo nível (Assembly) estão próximas da linguagem de máquina, ou seja, da linguagem binária do computador.",
+      "tipo": "multipla_escolha",
+      "file": "supabase/migrations/20260723_seed_rayane_45x3_trilhas.sql"
+    },
+    {
+      "id": "e8e8e8e8-0000-4000-8000-000000200052",
+      "quiz": "a4a4a4a4-0000-4000-8000-000000000001",
+      "enunciado": "Linguagens de _____ nível (ex.: Python) se aproximam da linguagem humana.",
+      "tipo": "complete_lacuna",
+      "file": "supabase/migrations/20260723_seed_rayane_45x3_trilhas.sql"
+    }
+  ]
+}

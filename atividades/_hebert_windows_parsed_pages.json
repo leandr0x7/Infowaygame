@@ -1,0 +1,1931 @@
+{
+  "2": {
+    "enunciado": "No Windows 10 e no Windows 11, o usuário pode utilizar o mouse para selecionar um arquivo e, em seguida, pressionar a tecla Delete para enviá - lo à Lixeira, quando aplicável.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Verdadeiro"
+      },
+      {
+        "letter": "B",
+        "text": "Falso"
+      }
+    ]
+  },
+  "3": {
+    "enunciado": "No Windows, quando uma janela está maximizada e o usuário deseja restaurá - la para um tamanho menor, mantendo - a aberta, deve utilizar o botão:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Fechar."
+      },
+      {
+        "letter": "B",
+        "text": "Minimizar."
+      },
+      {
+        "letter": "C",
+        "text": "Restaurar."
+      },
+      {
+        "letter": "D",
+        "text": "Suspender."
+      },
+      {
+        "letter": "E",
+        "text": "Bloquear."
+      }
+    ]
+  },
+  "4": {
+    "enunciado": "No Windows, a combinação de teclas Windows + ______ abre a Central de Ações/área de notificações em versões que utilizam esse atalho.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "A"
+      },
+      {
+        "letter": "B",
+        "text": "B"
+      },
+      {
+        "letter": "C",
+        "text": "N"
+      },
+      {
+        "letter": "D",
+        "text": "Q"
+      },
+      {
+        "letter": "E",
+        "text": "T"
+      }
+    ]
+  },
+  "5": {
+    "enunciado": "Um usuário deseja criar uma nova pasta no Explorador de Arquivos utilizando o mouse. Qual sequência representa corretamente uma possibilidade de procedimento? 1. Escolher a opção para criação de uma nova pasta. 2. Abrir o local onde a pasta será criada. 3. Informar o nome da nova pasta. 4. Confirmar o nome. A sequência correta é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "1 – 2 – 3 – 4"
+      },
+      {
+        "letter": "B",
+        "text": "2 – 1 – 3 – 4"
+      },
+      {
+        "letter": "C",
+        "text": "2 – 3 – 1 – 4"
+      },
+      {
+        "letter": "D",
+        "text": "3 – 2 – 1 – 4"
+      },
+      {
+        "letter": "E",
+        "text": "4 – 3 – 2 – 1"
+      }
+    ]
+  },
+  "6": {
+    "enunciado": "A Área de Trabalho do Windows pode conter atalhos para aplicativos, arquivos, pastas e outros elementos, mas um atalho não representa necessariamente uma segunda cópia física do arquivo original.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Verdadeiro"
+      },
+      {
+        "letter": "B",
+        "text": "Falso"
+      }
+    ]
+  },
+  "7": {
+    "enunciado": "No Windows 10 e 11, o botão localizado na barra de tarefas que normalmente permite acessar aplicativos fixados e em execução faz parte da:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Área de Transferência."
+      },
+      {
+        "letter": "B",
+        "text": "Barra de tarefas."
+      },
+      {
+        "letter": "C",
+        "text": "Lixeira."
+      },
+      {
+        "letter": "D",
+        "text": "Central de Segurança."
+      },
+      {
+        "letter": "E",
+        "text": "BIOS."
+      }
+    ]
+  },
+  "8": {
+    "enunciado": "A combinação Windows + ______ é utilizada para abrir o Explorador de Arquivos.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "E"
+      },
+      {
+        "letter": "B",
+        "text": "F"
+      },
+      {
+        "letter": "C",
+        "text": "X"
+      },
+      {
+        "letter": "D",
+        "text": "Q"
+      },
+      {
+        "letter": "E",
+        "text": "T"
+      }
+    ]
+  },
+  "9": {
+    "enunciado": "Ao clicar duas vezes, com o botão esquerdo do mouse, sobre um arquivo no Explorador de Arquivos, o Windows normalmente tenta abri - lo utilizando o aplicativo associado ao seu tipo.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Verdadeiro"
+      },
+      {
+        "letter": "B",
+        "text": "Falso"
+      }
+    ]
+  },
+  "10": {
+    "enunciado": "No Windows, a tecla Esc , em diversos contextos, pode ser utilizada para:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Sair, Cancelar ou interromper uma operação em andamento."
+      },
+      {
+        "letter": "B",
+        "text": "Abrir as propriedades do arquivo."
+      },
+      {
+        "letter": "C",
+        "text": "Renomear automaticamente um arquivo."
+      },
+      {
+        "letter": "D",
+        "text": "Desligar obrigatoriamente o computador."
+      },
+      {
+        "letter": "E",
+        "text": "Abrir o Editor do Registro."
+      }
+    ]
+  },
+  "11": {
+    "enunciado": "No Windows 11, o menu de contexto exibido ao clicar com o botão direito sobre um arquivo pode apresentar opções como:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Copiar, renomear e excluir."
+      },
+      {
+        "letter": "B",
+        "text": "Somente abrir e fechar."
+      },
+      {
+        "letter": "C",
+        "text": "Apenas opções relacionadas ao BIOS."
+      },
+      {
+        "letter": "D",
+        "text": "Exclusivamente configurações de rede."
+      },
+      {
+        "letter": "E",
+        "text": "Somente comandos administrativos."
+      }
+    ]
+  },
+  "12": {
+    "enunciado": "O atalho Windows + ______ permite bloquear rapidamente a sessão atual do usuário.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "B"
+      },
+      {
+        "letter": "B",
+        "text": "L"
+      },
+      {
+        "letter": "C",
+        "text": "R"
+      },
+      {
+        "letter": "D",
+        "text": "S"
+      },
+      {
+        "letter": "E",
+        "text": "T"
+      }
+    ]
+  },
+  "13": {
+    "enunciado": "Quando um usuário utiliza Ctrl + Z no Explorador de Arquivos, o comando normalmente está associado a:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Refazer uma operação anterior."
+      },
+      {
+        "letter": "B",
+        "text": "Desfazer uma operação anterior."
+      },
+      {
+        "letter": "C",
+        "text": "Abrir a caixa Executar."
+      },
+      {
+        "letter": "D",
+        "text": "Bloquear o computador."
+      },
+      {
+        "letter": "E",
+        "text": "Exibir as propriedades."
+      }
+    ]
+  },
+  "14": {
+    "enunciado": "No Windows, a combinação Alt + Tab é utilizada principalmente para: alternar entre ______ abertas.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "contas"
+      },
+      {
+        "letter": "B",
+        "text": "janelas"
+      },
+      {
+        "letter": "C",
+        "text": "impressoras"
+      },
+      {
+        "letter": "D",
+        "text": "unidades"
+      },
+      {
+        "letter": "E",
+        "text": "pastas"
+      }
+    ]
+  },
+  "15": {
+    "enunciado": "No Windows, a combinação Windows + S está relacionada principalmente à:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Pesquisa."
+      },
+      {
+        "letter": "B",
+        "text": "Suspensão."
+      },
+      {
+        "letter": "C",
+        "text": "Segurança do BIOS."
+      },
+      {
+        "letter": "D",
+        "text": "Configuração de impressoras."
+      },
+      {
+        "letter": "E",
+        "text": "Formatação de unidades."
+      }
+    ]
+  },
+  "16": {
+    "enunciado": "Um usuário deseja visualizar rapidamente o conteúdo de um arquivo baixado da Internet. Considerando uma situação comum no Windows, a sequência lógica seria: 1. Localizar o arquivo. 2. Abrir o Explorador de Arquivos. 3. Identificar a pasta onde o download foi armazenado. 4. Abrir o arquivo. A ordem correta é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "2 – 3 – 1 – 4"
+      },
+      {
+        "letter": "B",
+        "text": "1 – 2 – 3 – 4"
+      },
+      {
+        "letter": "C",
+        "text": "2 – 1 – 4 – 3"
+      },
+      {
+        "letter": "D",
+        "text": "3 – 2 – 1 – 4"
+      },
+      {
+        "letter": "E",
+        "text": "4 – 3 – 2 – 1"
+      }
+    ]
+  },
+  "17": {
+    "enunciado": "No Windows 11, a aparência e a posição de alguns elementos da interface podem diferir das encontradas no Windows 10, embora diversos conceitos fundamentais de gerenciamento de arquivos permaneçam semelhantes.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Verdadeiro"
+      },
+      {
+        "letter": "B",
+        "text": "Falso"
+      }
+    ]
+  },
+  "19": {
+    "enunciado": "No Windows 11, o recurso Layouts de Ajuste (Snap Layouts) tem como principal finalidade:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Organizar automaticamente arquivos em pastas."
+      },
+      {
+        "letter": "B",
+        "text": "Dividir e organizar as janelas abertas em diferentes regiões da tela."
+      },
+      {
+        "letter": "C",
+        "text": "Compactar arquivos selecionados."
+      },
+      {
+        "letter": "D",
+        "text": "Criar pontos de restauração."
+      },
+      {
+        "letter": "E",
+        "text": "Gerenciar permissões de usuários ."
+      }
+    ]
+  },
+  "20": {
+    "enunciado": "Considere que um usuário tenha excluído acidentalmente um arquivo utilizando o Explorador de Arquivos, sem utilizar o comando de exclusão permanente. Em condições normais, o arquivo:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "É imediatamente apagado do dispositivo, sem possibilidade de recuperação pelo sistema."
+      },
+      {
+        "letter": "B",
+        "text": "É enviado para a Lixeira."
+      },
+      {
+        "letter": "C",
+        "text": "É automaticamente transferido para a pasta Downloads."
+      },
+      {
+        "letter": "D",
+        "text": "É convertido em arquivo temporário."
+      },
+      {
+        "letter": "E",
+        "text": "É movido para a pasta Documentos."
+      }
+    ]
+  },
+  "21": {
+    "enunciado": "No Windows 11, o atalho Windows + Z está relacionado:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "À abertura do histórico da Área de Transferência."
+      },
+      {
+        "letter": "B",
+        "text": "Aos Layouts de Ajuste de janelas."
+      },
+      {
+        "letter": "C",
+        "text": "Ao bloqueio do computador."
+      },
+      {
+        "letter": "D",
+        "text": "À abertura do Explorador de Arquivos."
+      },
+      {
+        "letter": "E",
+        "text": "À abertura do Gerenciador de Dispositivos."
+      }
+    ]
+  },
+  "22": {
+    "enunciado": "Um usuário deseja copiar um arquivo e colá - lo em outra pasta, mantendo o arquivo original em seu local de origem. A sequência adequada de operações é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Recortar e colar."
+      },
+      {
+        "letter": "B",
+        "text": "Excluir e restaurar."
+      },
+      {
+        "letter": "C",
+        "text": "Copiar e colar."
+      },
+      {
+        "letter": "D",
+        "text": "Renomear e colar."
+      },
+      {
+        "letter": "E",
+        "text": "Compactar e extrair."
+      }
+    ]
+  },
+  "23": {
+    "enunciado": "No Windows 11, o Gerenciador de Tarefas pode ser utilizado, entre outras funções, para:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Formatar exclusivamente dispositivos USB."
+      },
+      {
+        "letter": "B",
+        "text": "Visualizar processos e consumo de recursos do sistema."
+      },
+      {
+        "letter": "C",
+        "text": "Alterar permanentemente o sistema de arquivos de um disco."
+      },
+      {
+        "letter": "D",
+        "text": "Substituir o BIOS/UEFI."
+      },
+      {
+        "letter": "E",
+        "text": "Criar automaticamente uma nova conta Microsoft."
+      }
+    ]
+  },
+  "24": {
+    "enunciado": "A respeito das extensões de arquivos no Windows, assinale a alternativa correta.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "A extensão determina obrigatoriamente o tamanho máximo do arquivo."
+      },
+      {
+        "letter": "B",
+        "text": "A extensão auxilia o sistema a identificar o tipo de arquivo e o aplicativo associado a ele."
+      },
+      {
+        "letter": "C",
+        "text": "Todo arquivo do Windows obrigatoriamente possui uma extensão visível."
+      },
+      {
+        "letter": "D",
+        "text": "Alterar a extensão sempre converte o conteúdo do arquivo para o novo formato."
+      },
+      {
+        "letter": "E",
+        "text": "Arquivos sem extensão não podem ser utilizados pelo Windows."
+      }
+    ]
+  },
+  "25": {
+    "enunciado": "Um usuário mantém várias janelas abertas e deseja alternar rapidamente entre elas utilizando o teclado. O atalho tradicionalmente utilizado para essa finalidade é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Ctrl + Esc"
+      },
+      {
+        "letter": "B",
+        "text": "Alt + Tab"
+      },
+      {
+        "letter": "C",
+        "text": "Windows + L"
+      },
+      {
+        "letter": "D",
+        "text": "Ctrl + Shift + Esc"
+      },
+      {
+        "letter": "E",
+        "text": "Windows + R"
+      }
+    ]
+  },
+  "26": {
+    "enunciado": "O atalho Windows + Shift + S , no Windows 11, está associado:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "À abertura do Gerenciador de Tarefas."
+      },
+      {
+        "letter": "B",
+        "text": "À ferramenta de captura de tela."
+      },
+      {
+        "letter": "C",
+        "text": "À suspensão do computador."
+      },
+      {
+        "letter": "D",
+        "text": "À abertura das Configurações."
+      },
+      {
+        "letter": "E",
+        "text": "Ao encerramento da sessão do usuário."
+      }
+    ]
+  },
+  "27": {
+    "enunciado": "O comando Ctrl + Shift + Esc é utilizado para:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Abrir diretamente o Gerenciador de Tarefas."
+      },
+      {
+        "letter": "B",
+        "text": "Abrir o Explorador de Arquivos."
+      },
+      {
+        "letter": "C",
+        "text": "Bloquear o computador."
+      },
+      {
+        "letter": "D",
+        "text": "Abrir o menu Executar."
+      },
+      {
+        "letter": "E",
+        "text": "Exibir a Área de Trabalho."
+      }
+    ]
+  },
+  "28": {
+    "enunciado": "Em relação à Lixeira do Windows , assinale a alternativa correta.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Arquivos enviados à Lixeira ocupam necessariamente espaço nulo no dispositivo."
+      },
+      {
+        "letter": "B",
+        "text": "Esvaziar a Lixeira remove os itens armazenados nela pelo mecanismo normal de exclusão."
+      },
+      {
+        "letter": "C",
+        "text": "A Lixeira armazena indefinidamente todos os arquivos excluídos."
+      },
+      {
+        "letter": "D",
+        "text": "Arquivos excluídos por qualquer método sempre são enviados para a Lixeira."
+      },
+      {
+        "letter": "E",
+        "text": "A Lixeira existe exclusivamente para arquivos armazenados em unidades de rede."
+      }
+    ]
+  },
+  "29": {
+    "enunciado": "Em relação à Lixeira do Windows , assinale a alternativa correta.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Arquivos enviados à Lixeira ocupam necessariamente espaço nulo no dispositivo."
+      },
+      {
+        "letter": "B",
+        "text": "Esvaziar a Lixeira remove os itens armazenados nela pelo mecanismo normal de exclusão."
+      },
+      {
+        "letter": "C",
+        "text": "A Lixeira armazena indefinidamente todos os arquivos excluídos."
+      },
+      {
+        "letter": "D",
+        "text": "Arquivos excluídos por qualquer método sempre são enviados para a Lixeira."
+      },
+      {
+        "letter": "E",
+        "text": "A Lixeira existe exclusivamente para arquivos armazenados em unidades de rede."
+      }
+    ]
+  },
+  "30": {
+    "enunciado": "Um usuário pressiona Windows + L . Como consequência, o Windows:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Encerra imediatamente o sistema."
+      },
+      {
+        "letter": "B",
+        "text": "Reinicia o computador."
+      },
+      {
+        "letter": "C",
+        "text": "Bloqueia a sessão do usuário."
+      },
+      {
+        "letter": "D",
+        "text": "Abre o Explorador de Arquivos."
+      },
+      {
+        "letter": "E",
+        "text": "Abre o Gerenciador de Tarefas."
+      }
+    ]
+  },
+  "31": {
+    "enunciado": "Sobre o NTFS , sistema de arquivos utilizado pelo Windows, é correto afirmar que ele:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Não permite controle de permissões de arquivos e pastas."
+      },
+      {
+        "letter": "B",
+        "text": "É incompatível com arquivos maiores que 4 GB."
+      },
+      {
+        "letter": "C",
+        "text": "Suporta recursos como permissões de acesso e journaling ."
+      },
+      {
+        "letter": "D",
+        "text": "É exclusivamente utilizado em mídias ópticas."
+      },
+      {
+        "letter": "E",
+        "text": "Não permite a utilização de nomes de arquivos longos."
+      }
+    ]
+  },
+  "32": {
+    "enunciado": "O Prompt de Comando (cmd.exe) é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Uma interface de linha de comando utilizada para executar comandos no Windows."
+      },
+      {
+        "letter": "B",
+        "text": "Um aplicativo exclusivamente destinado à edição de textos."
+      },
+      {
+        "letter": "C",
+        "text": "Um componente utilizado apenas durante a instalação do Windows."
+      },
+      {
+        "letter": "D",
+        "text": "Um antivírus integrado ao sistema."
+      },
+      {
+        "letter": "E",
+        "text": "Um substituto obrigatório do Explorador de Arquivos."
+      }
+    ]
+  },
+  "33": {
+    "enunciado": "A combinação Windows + R abre:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "O Gerenciador de Tarefas."
+      },
+      {
+        "letter": "B",
+        "text": "A caixa de diálogo Executar."
+      },
+      {
+        "letter": "C",
+        "text": "O Explorador de Arquivos."
+      },
+      {
+        "letter": "D",
+        "text": "A Central de Segurança."
+      },
+      {
+        "letter": "E",
+        "text": "O Editor de Política de Grupo."
+      }
+    ]
+  },
+  "34": {
+    "enunciado": "No Windows 10 e 11, o Área de Transferência (Clipboard) pode armazenar temporariamente:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Apenas arquivos executáveis."
+      },
+      {
+        "letter": "B",
+        "text": "Dados que foram copiados ou recortados pelo usuário."
+      },
+      {
+        "letter": "C",
+        "text": "Somente imagens capturadas pela câmera."
+      },
+      {
+        "letter": "D",
+        "text": "Apenas configurações do sistema."
+      },
+      {
+        "letter": "E",
+        "text": "Exclusivamente arquivos maiores que 1 GB."
+      }
+    ]
+  },
+  "35": {
+    "enunciado": "No Windows 10 e 11, o recurso Histórico da Área de Transferência , quando habilitado, pode ser acessado por meio de:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Windows + V."
+      },
+      {
+        "letter": "B",
+        "text": "Windows + C."
+      },
+      {
+        "letter": "C",
+        "text": "Windows + H."
+      },
+      {
+        "letter": "D",
+        "text": "Windows + P."
+      },
+      {
+        "letter": "E",
+        "text": "Windows + K."
+      }
+    ]
+  },
+  "36": {
+    "enunciado": "Um usuário deseja alterar rapidamente a forma como o conteúdo é exibido em um monitor conectado ao computador. No Windows, o atalho Windows + P está relacionado a:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Configurações de energia."
+      },
+      {
+        "letter": "B",
+        "text": "Opções de projeção/exibição em telas."
+      },
+      {
+        "letter": "C",
+        "text": "Impressão de documentos."
+      },
+      {
+        "letter": "D",
+        "text": "Proteção contra vírus."
+      },
+      {
+        "letter": "E",
+        "text": "Configuração de senha."
+      }
+    ]
+  },
+  "37": {
+    "enunciado": "No Windows 10 e 11, o atalho Windows + H está associado:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "À digitação por voz."
+      },
+      {
+        "letter": "B",
+        "text": "À abertura do Gerenciador de Dispositivos."
+      },
+      {
+        "letter": "C",
+        "text": "Ao histórico de arquivos."
+      },
+      {
+        "letter": "D",
+        "text": "À hibernação."
+      },
+      {
+        "letter": "E",
+        "text": "À abertura do Painel de Controle."
+      }
+    ]
+  },
+  "38": {
+    "enunciado": "Um usuário conecta dois monitores ao computador e deseja utilizar ambos como uma extensão da área de trabalho. No Windows, a opção correspondente é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Duplicar."
+      },
+      {
+        "letter": "B",
+        "text": "Somente segunda tela."
+      },
+      {
+        "letter": "C",
+        "text": "Estender."
+      },
+      {
+        "letter": "D",
+        "text": "Desconectar."
+      },
+      {
+        "letter": "E",
+        "text": "Espelhar apenas o monitor principal."
+      }
+    ]
+  },
+  "39": {
+    "enunciado": "No Windows, quando dois monitores estão configurados no modo Duplicar , o sistema:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Exibe conteúdos diferentes obrigatoriamente em cada monitor."
+      },
+      {
+        "letter": "B",
+        "text": "Utiliza os monitores para apresentar essencialmente a mesma imagem."
+      },
+      {
+        "letter": "C",
+        "text": "Desativa o monitor principal."
+      },
+      {
+        "letter": "D",
+        "text": "Transforma o segundo monitor em memória RAM."
+      },
+      {
+        "letter": "E",
+        "text": "Impede o uso de aplicativos."
+      }
+    ]
+  },
+  "40": {
+    "enunciado": "No Windows 10 e 11, o Gerenciador de Dispositivos permite:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Gerenciar e visualizar dispositivos de hardware e seus respectivos drivers."
+      },
+      {
+        "letter": "B",
+        "text": "Criar exclusivamente documentos de texto."
+      },
+      {
+        "letter": "C",
+        "text": "Gerenciar somente contas de e - mail."
+      },
+      {
+        "letter": "D",
+        "text": "Excluir automaticamente vírus."
+      },
+      {
+        "letter": "E",
+        "text": "Substituir o sistema de arquivos."
+      }
+    ]
+  },
+  "41": {
+    "enunciado": "Um dispositivo apresenta um problema de funcionamento e o Windows indica uma falha relacionada ao respectivo driver. Uma ferramenta apropriada para investigar esse tipo de situação é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Gerenciador de Dispositivos."
+      },
+      {
+        "letter": "B",
+        "text": "Lixeira."
+      },
+      {
+        "letter": "C",
+        "text": "Calculadora."
+      },
+      {
+        "letter": "D",
+        "text": "Paint ."
+      },
+      {
+        "letter": "E",
+        "text": "Bloco de Notas."
+      }
+    ]
+  },
+  "42": {
+    "enunciado": "No Windows 10 e 11, um driver pode ser definido, de maneira geral, como:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Um componente de software que permite ao sistema operacional interagir com determinado hardware."
+      },
+      {
+        "letter": "B",
+        "text": "Um dispositivo físico utilizado para armazenar dados."
+      },
+      {
+        "letter": "C",
+        "text": "Um tipo de memória exclusivamente volátil."
+      },
+      {
+        "letter": "D",
+        "text": "Um arquivo utilizado apenas para navegação na Internet."
+      },
+      {
+        "letter": "E",
+        "text": "Um antivírus integrado."
+      }
+    ]
+  },
+  "43": {
+    "enunciado": "Um usuário deseja impedir temporariamente que determinadas notificações interrompam sua atividade durante uma apresentação. No Windows 11, um recurso relacionado a essa finalidade é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Não Perturbe."
+      },
+      {
+        "letter": "B",
+        "text": "BitLocker ."
+      },
+      {
+        "letter": "C",
+        "text": "Gerenciador de Dispositivos."
+      },
+      {
+        "letter": "D",
+        "text": "Registro do Windows."
+      },
+      {
+        "letter": "E",
+        "text": "Windows Defender Offline."
+      }
+    ]
+  },
+  "44": {
+    "enunciado": "No Windows 10 e 11, o Modo Avião tem como finalidade principal:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Aumentar a velocidade do processador."
+      },
+      {
+        "letter": "B",
+        "text": "Desativar ou restringir determinadas comunicações sem fio do dispositivo."
+      },
+      {
+        "letter": "C",
+        "text": "Criptografar todos os arquivos do computador."
+      },
+      {
+        "letter": "D",
+        "text": "Criar uma rede local automaticamente."
+      },
+      {
+        "letter": "E",
+        "text": "Apagar conexões de rede permanentemente."
+      }
+    ]
+  },
+  "45": {
+    "enunciado": "No Windows, o recurso Suspender diferencia - se de um desligamento completo porque:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Mantém o sistema em um estado de baixo consumo, permitindo retomada mais rápida da atividade."
+      },
+      {
+        "letter": "B",
+        "text": "Remove todos os arquivos temporários."
+      },
+      {
+        "letter": "C",
+        "text": "Formata a unidade do sistema."
+      },
+      {
+        "letter": "D",
+        "text": "Encerra obrigatoriamente todas as contas de usuário."
+      },
+      {
+        "letter": "E",
+        "text": "Desinstala os aplicativos abertos."
+      }
+    ]
+  },
+  "46": {
+    "enunciado": "Sobre a Hibernação do Windows, assinale a alternativa correta.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "O estado da sessão pode ser salvo no armazenamento para posterior retomada."
+      },
+      {
+        "letter": "B",
+        "text": "A hibernação apaga a sessão atual."
+      },
+      {
+        "letter": "C",
+        "text": "É equivalente à exclusão de todos os processos."
+      },
+      {
+        "letter": "D",
+        "text": "Exige conexão permanente com a Internet."
+      },
+      {
+        "letter": "E",
+        "text": "É utilizada exclusivamente para desligar o monitor."
+      }
+    ]
+  },
+  "47": {
+    "enunciado": "No Windows, a opção Inicialização Rápida está relacionada:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Ao processo de inicialização do sistema e utiliza mecanismos semelhantes aos da hibernação para reduzir o tempo de inicialização."
+      },
+      {
+        "letter": "B",
+        "text": "À aceleração da velocidade da Internet."
+      },
+      {
+        "letter": "C",
+        "text": "À instalação automática de memória RAM."
+      },
+      {
+        "letter": "D",
+        "text": "À compactação dos arquivos pessoais."
+      },
+      {
+        "letter": "E",
+        "text": "À eliminação do BIOS/UEFI."
+      }
+    ]
+  },
+  "48": {
+    "enunciado": "Um usuário deseja impedir que um determinado aplicativo estabeleça conexões de rede não autorizadas, considerando regras do firewall do Windows. Para isso, ele deve utilizar configurações relacionadas:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Às regras do Firewall do Windows."
+      },
+      {
+        "letter": "B",
+        "text": "À Lixeira."
+      },
+      {
+        "letter": "C",
+        "text": "À resolução de tela."
+      },
+      {
+        "letter": "D",
+        "text": "À Área de Transferência."
+      },
+      {
+        "letter": "E",
+        "text": "Ao Histórico de Arquivos."
+      }
+    ]
+  },
+  "49": {
+    "enunciado": "No Windows 10 e 11, o Microsoft Defender Antivirus tem como função principal:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Detectar e ajudar a proteger o sistema contra malware e outras ameaças."
+      },
+      {
+        "letter": "B",
+        "text": "Criar partições físicas no disco."
+      },
+      {
+        "letter": "C",
+        "text": "Substituir completamente o firewall."
+      },
+      {
+        "letter": "D",
+        "text": "Gerenciar exclusivamente impressoras."
+      },
+      {
+        "letter": "E",
+        "text": "Controlar o brilho do monitor."
+      }
+    ]
+  },
+  "50": {
+    "enunciado": "No Windows 11, o recurso Quick Settings (Configurações rápidas) pode ser acessado pela área correspondente aos ícones de:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Rede, volume e bateria, conforme o dispositivo."
+      },
+      {
+        "letter": "B",
+        "text": "Somente arquivos recentes."
+      },
+      {
+        "letter": "C",
+        "text": "Somente programas instalados."
+      },
+      {
+        "letter": "D",
+        "text": "Apenas contas administrativas."
+      },
+      {
+        "letter": "E",
+        "text": "Exclusivamente dispositivos USB."
+      }
+    ]
+  },
+  "51": {
+    "enunciado": "No Windows 10 e no Windows 11, uma conta de usuário pode possuir configurações e arquivos próprios, separados dos de outros usuários do mesmo computador.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Verdadeiro"
+      },
+      {
+        "letter": "B",
+        "text": "Falso"
+      }
+    ]
+  },
+  "52": {
+    "enunciado": "O utilitário msconfig é tradicionalmente conhecido como Configuração do ______ .",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Disco"
+      },
+      {
+        "letter": "B",
+        "text": "Sistema"
+      },
+      {
+        "letter": "C",
+        "text": "Usuário"
+      },
+      {
+        "letter": "D",
+        "text": "Registro"
+      },
+      {
+        "letter": "E",
+        "text": "Monitor"
+      }
+    ]
+  },
+  "53": {
+    "enunciado": "O comando shutdown no Windows pode ser utilizado para:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Controlar operações relacionadas ao desligamento ou reinicialização do sistema."
+      },
+      {
+        "letter": "B",
+        "text": "Alterar permissões NTFS."
+      },
+      {
+        "letter": "C",
+        "text": "Criar partições automaticamente."
+      },
+      {
+        "letter": "D",
+        "text": "Consultar servidores DNS."
+      },
+      {
+        "letter": "E",
+        "text": "Exibir exclusivamente processos."
+      }
+    ]
+  },
+  "54": {
+    "enunciado": "O Windows Update pode distribuir atualizações relacionadas ao sistema operacional e, em determinadas situações, também atualizações de drivers e outros componentes.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Verdadeiro"
+      },
+      {
+        "letter": "B",
+        "text": "Falso"
+      }
+    ]
+  },
+  "55": {
+    "enunciado": "Considere o processo geral de atualização do Windows: 1. O sistema verifica a disponibilidade de atualizações. 2. O usuário acessa o Windows Update. 3. As atualizações disponíveis são baixadas. 4. As atualizações são instaladas conforme as condições aplicáveis. A ordem mais adequada é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "2 – 1 – 3 – 4"
+      },
+      {
+        "letter": "B",
+        "text": "1 – 2 – 3 – 4"
+      },
+      {
+        "letter": "C",
+        "text": "2 – 3 – 1 – 4"
+      },
+      {
+        "letter": "D",
+        "text": "3 – 2 – 1 – 4"
+      },
+      {
+        "letter": "E",
+        "text": "4 – 3 – 2 – 1"
+      }
+    ]
+  },
+  "56": {
+    "enunciado": "No Windows, o Visualizador de Eventos é uma ferramenta que permite:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Consultar registros de eventos relacionados ao funcionamento do sistema e aplicativos."
+      },
+      {
+        "letter": "B",
+        "text": "Editar documentos de texto."
+      },
+      {
+        "letter": "C",
+        "text": "Criar imagens vetoriais."
+      },
+      {
+        "letter": "D",
+        "text": "Gerenciar somente arquivos compactados."
+      },
+      {
+        "letter": "E",
+        "text": "Substituir o Gerenciador de Tarefas."
+      }
+    ]
+  },
+  "57": {
+    "enunciado": "Os logs do Visualizador de Eventos podem auxiliar na investigação de erros, avisos e informações registrados pelo Windows e por aplicativos.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Verdadeiro"
+      },
+      {
+        "letter": "B",
+        "text": "Falso"
+      }
+    ]
+  },
+  "58": {
+    "enunciado": "O Agendador de Tarefas do Windows pode ser utilizado para:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Programar determinadas tarefas para serem executadas automaticamente de acordo com condições definidas."
+      },
+      {
+        "letter": "B",
+        "text": "Criar exclusivamente arquivos de texto."
+      },
+      {
+        "letter": "C",
+        "text": "Gerenciar somente impressoras."
+      },
+      {
+        "letter": "D",
+        "text": "Substituir o antivírus."
+      },
+      {
+        "letter": "E",
+        "text": "Formatar automaticamente qualquer unidade."
+      }
+    ]
+  },
+  "59": {
+    "enunciado": "O Windows permite que um arquivo possua atributos como \"Somente leitura\" e \"Oculto\", que podem influenciar a forma como ele é tratado ou exibido pelo sistema.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Verdadeiro"
+      },
+      {
+        "letter": "B",
+        "text": "Falso"
+      }
+    ]
+  },
+  "60": {
+    "enunciado": "No Windows, o recurso utilizado para administrar impressoras instaladas, conforme a interface e versão do sistema, está relacionado às configurações de:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Personalização"
+      },
+      {
+        "letter": "B",
+        "text": "Impressoras e dispositivos"
+      },
+      {
+        "letter": "C",
+        "text": "Área de Trabalho Virtual"
+      },
+      {
+        "letter": "D",
+        "text": "Inicialização"
+      },
+      {
+        "letter": "E",
+        "text": "Lixeira"
+      }
+    ]
+  },
+  "61": {
+    "enunciado": "No Windows, o recurso utilizado para administrar impressoras instaladas, conforme a interface e versão do sistema, está relacionado às configurações de:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Personalização"
+      },
+      {
+        "letter": "B",
+        "text": "Impressoras e dispositivos"
+      },
+      {
+        "letter": "C",
+        "text": "Área de Trabalho Virtual"
+      },
+      {
+        "letter": "D",
+        "text": "Inicialização"
+      },
+      {
+        "letter": "E",
+        "text": "Lixeira"
+      }
+    ]
+  },
+  "63": {
+    "enunciado": "Um administrador deseja verificar quais processos estão consumindo elevada quantidade de CPU e memória. A ferramenta mais adequada para uma análise imediata desses recursos é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Paint ."
+      },
+      {
+        "letter": "B",
+        "text": "Gerenciador de Tarefas."
+      },
+      {
+        "letter": "C",
+        "text": "Bloco de Notas."
+      },
+      {
+        "letter": "D",
+        "text": "Lixeira."
+      },
+      {
+        "letter": "E",
+        "text": "WordPad ."
+      }
+    ]
+  },
+  "64": {
+    "enunciado": "O recurso Windows Hello está relacionado principalmente:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "À compactação de arquivos."
+      },
+      {
+        "letter": "B",
+        "text": "À autenticação do usuário por mecanismos como PIN, reconhecimento facial ou impressão digital, conforme o hardware disponível."
+      },
+      {
+        "letter": "C",
+        "text": "À recuperação automática de arquivos apagados."
+      },
+      {
+        "letter": "D",
+        "text": "À criação de partições."
+      },
+      {
+        "letter": "E",
+        "text": "À atualização do BIOS."
+      }
+    ]
+  },
+  "65": {
+    "enunciado": "Sobre BitLocker , assinale a alternativa correta.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "É um mecanismo de criptografia de unidade disponível em determinadas edições do Windows."
+      },
+      {
+        "letter": "B",
+        "text": "É exclusivamente um programa para compactar arquivos."
+      },
+      {
+        "letter": "C",
+        "text": "É utilizado para aumentar fisicamente a capacidade do disco."
+      },
+      {
+        "letter": "D",
+        "text": "Substitui obrigatoriamente o sistema de arquivos NTFS."
+      },
+      {
+        "letter": "E",
+        "text": "Atua exclusivamente como firewall de rede."
+      }
+    ]
+  },
+  "66": {
+    "enunciado": "Em relação ao UAC ( User Account Control ou Controle de Conta de Usuário) , é correto afirmar que sua finalidade está relacionada:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "À criação de redes Wi - Fi."
+      },
+      {
+        "letter": "B",
+        "text": "Ao controle e à confirmação de determinadas ações que exigem privilégios administrativos."
+      },
+      {
+        "letter": "C",
+        "text": "À compactação automática dos arquivos."
+      },
+      {
+        "letter": "D",
+        "text": "À exclusão permanente da Lixeira."
+      },
+      {
+        "letter": "E",
+        "text": "À criação de partições GPT."
+      }
+    ]
+  },
+  "67": {
+    "enunciado": "Um usuário executa determinado programa sem privilégios administrativos. Posteriormente, o programa solicita uma operação que requer elevação de privilégios. Considerando uma configuração padrão do UAC ( User Account Control ) , o Windows poderá:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Ignorar a solicitação e desligar o computador."
+      },
+      {
+        "letter": "B",
+        "text": "Solicitar confirmação para a elevação de privilégios."
+      },
+      {
+        "letter": "C",
+        "text": "Formatar automaticamente a unidade do sistema."
+      },
+      {
+        "letter": "D",
+        "text": "Criar uma nova conta administrativa."
+      },
+      {
+        "letter": "E",
+        "text": "Desativar permanentemente o UAC."
+      }
+    ]
+  },
+  "68": {
+    "enunciado": "Um administrador deseja iniciar o Windows em um ambiente destinado principalmente à identificação e solução de problemas, carregando apenas componentes essenciais do sistema. O recurso tradicionalmente utilizado para esse objetivo é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Modo de Segurança."
+      },
+      {
+        "letter": "B",
+        "text": "Modo Avião."
+      },
+      {
+        "letter": "C",
+        "text": "Área de Transferência."
+      },
+      {
+        "letter": "D",
+        "text": "Suspensão Híbrida."
+      },
+      {
+        "letter": "E",
+        "text": "Inicialização Rápida."
+      }
+    ]
+  },
+  "69": {
+    "enunciado": "A respeito da inicialização segura ( Secure Boot ), assinale a alternativa correta.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "É um recurso destinado a impedir a execução de determinados componentes de software não confiáveis durante o processo de inicialização."
+      },
+      {
+        "letter": "B",
+        "text": "É utilizado exclusivamente para acelerar a conexão com a Internet."
+      },
+      {
+        "letter": "C",
+        "text": "É um mecanismo de compactação do sistema."
+      },
+      {
+        "letter": "D",
+        "text": "Substitui completamente o antivírus."
+      },
+      {
+        "letter": "E",
+        "text": "É uma função exclusiva do Explorador de Arquivos."
+      }
+    ]
+  },
+  "70": {
+    "enunciado": "Um usuário possui duas unidades, C: e D:. Ele move um arquivo de C: para D: utilizando uma operação de arrastar e soltar no Explorador de Arquivos. Considerando o comportamento padrão do Windows ao arrastar entre unidades diferentes, a operação tende a:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Copiar o arquivo para D:, mantendo o original em C:."
+      },
+      {
+        "letter": "B",
+        "text": "Mover o arquivo automaticamente, sem possibilidade de alteração."
+      },
+      {
+        "letter": "C",
+        "text": "Excluir o arquivo original antes da transferência."
+      },
+      {
+        "letter": "D",
+        "text": "Compactar o arquivo antes de transferi - lo."
+      },
+      {
+        "letter": "E",
+        "text": "Transformar o arquivo em atalho."
+      }
+    ]
+  },
+  "71": {
+    "enunciado": "No Windows, ao manter pressionada a tecla Ctrl durante uma operação de arrastar e soltar um arquivo no Explorador de Arquivos, o comportamento pode ser utilizado para:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Forçar uma operação de cópia."
+      },
+      {
+        "letter": "B",
+        "text": "Forçar a exclusão definitiva."
+      },
+      {
+        "letter": "C",
+        "text": "Abrir o Editor do Registro."
+      },
+      {
+        "letter": "D",
+        "text": "Alterar as permissões NTFS."
+      },
+      {
+        "letter": "E",
+        "text": "Executar o arquivo como administrador."
+      }
+    ]
+  },
+  "72": {
+    "enunciado": "Sobre o PowerShell , assinale a alternativa correta.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "É apenas uma versão gráfica do Explorador de Arquivos."
+      },
+      {
+        "letter": "B",
+        "text": "É um ambiente de linha de comando e automação que possui recursos próprios de gerenciamento do sistema."
+      },
+      {
+        "letter": "C",
+        "text": "Substitui obrigatoriamente o BIOS."
+      },
+      {
+        "letter": "D",
+        "text": "É utilizado exclusivamente para edição de documentos."
+      },
+      {
+        "letter": "E",
+        "text": "Funciona somente quando não existe conexão com a Internet."
+      }
+    ]
+  },
+  "73": {
+    "enunciado": "Um administrador deseja consultar e modificar determinadas configurações do Registro do Windows por meio de uma interface própria. O utilitário tradicionalmente associado a essa tarefa é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "taskmgr.exe"
+      },
+      {
+        "letter": "B",
+        "text": "regedit.exe"
+      },
+      {
+        "letter": "C",
+        "text": "explorer.exe"
+      },
+      {
+        "letter": "D",
+        "text": "notepad.exe"
+      },
+      {
+        "letter": "E",
+        "text": "dxdiag.exe"
+      }
+    ]
+  },
+  "74": {
+    "enunciado": "Considere a execução do comando ipconfig em um terminal do Windows. Esse comando está associado principalmente:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "À configuração e consulta de informações relacionadas às interfaces e à configuração IP."
+      },
+      {
+        "letter": "B",
+        "text": "À criação de usuários locais."
+      },
+      {
+        "letter": "C",
+        "text": "À desfragmentação do disco."
+      },
+      {
+        "letter": "D",
+        "text": "À alteração das permissões NTFS."
+      },
+      {
+        "letter": "E",
+        "text": "À compactação de arquivos."
+      }
+    ]
+  },
+  "75": {
+    "enunciado": "Em relação aos processos e serviços do Windows, assinale a alternativa correta.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Todo processo do Windows obrigatoriamente corresponde a um serviço."
+      },
+      {
+        "letter": "B",
+        "text": "Serviços podem ser configurados para iniciar automaticamente durante a inicialização do sistema."
+      },
+      {
+        "letter": "C",
+        "text": "Processos não podem ser finalizados pelo Gerenciador de Tarefas."
+      },
+      {
+        "letter": "D",
+        "text": "Serviços existem exclusivamente para aplicativos de terceiros."
+      },
+      {
+        "letter": "E",
+        "text": "O Windows não permite interromper serviços por ferramentas administrativas."
+      }
+    ]
+  },
+  "76": {
+    "enunciado": "Um administrador deseja verificar quais programas estão configurados para iniciar juntamente com o Windows, com o objetivo de reduzir o impacto na inicialização do sistema. Uma ferramenta adequada para essa análise é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Gerenciador de Tarefas, na área relacionada aos aplicativos de inicialização."
+      },
+      {
+        "letter": "B",
+        "text": "Lixeira."
+      },
+      {
+        "letter": "C",
+        "text": "Paint ."
+      },
+      {
+        "letter": "D",
+        "text": "Calculadora."
+      },
+      {
+        "letter": "E",
+        "text": "Visualizador de Fotos."
+      }
+    ]
+  },
+  "77": {
+    "enunciado": "Um computador com Windows possui uma unidade formatada em NTFS. Um usuário pertence a um grupo que possui determinada permissão de acesso a uma pasta. Ao mesmo tempo, o usuário possui uma entrada de permissão explícita diferente para o mesmo recurso. Considerando o modelo de permissões do Windows, é correto afirmar que:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Somente as permissões do grupo são consideradas, sendo ignoradas as permissões diretamente atribuídas ao usuário."
+      },
+      {
+        "letter": "B",
+        "text": "Somente as permissões diretamente atribuídas ao usuário são consideradas."
+      },
+      {
+        "letter": "C",
+        "text": "As permissões efetivas podem resultar da combinação das permissões atribuídas ao usuário e aos grupos aos quais ele pertence, observadas as regras de precedência, incluindo as entradas de negação."
+      },
+      {
+        "letter": "D",
+        "text": "O Windows escolhe aleatoriamente entre as permissões do usuário e do grupo."
+      },
+      {
+        "letter": "E",
+        "text": "As permissões NTFS não podem ser atribuídas a grupos."
+      }
+    ]
+  },
+  "78": {
+    "enunciado": "Sobre Restauração do Sistema , assinale a alternativa correta.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Sua finalidade é criar uma cópia integral e idêntica de todos os arquivos pessoais do usuário."
+      },
+      {
+        "letter": "B",
+        "text": "Pode permitir a reversão de determinados componentes e configurações do sistema para um estado anterior, conforme os pontos disponíveis."
+      },
+      {
+        "letter": "C",
+        "text": "Substitui obrigatoriamente qualquer estratégia de backup."
+      },
+      {
+        "letter": "D",
+        "text": "Recupera necessariamente todos os arquivos pessoais apagados."
+      },
+      {
+        "letter": "E",
+        "text": "Formata a unidade do sistema antes de criar cada ponto."
+      }
+    ]
+  },
+  "79": {
+    "enunciado": "Um administrador precisa identificar quais conexões de rede estão atualmente estabelecidas por um computador Windows, incluindo informações como endereços e portas. Entre os comandos tradicionalmente utilizados para essa finalidade está:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "netstat"
+      },
+      {
+        "letter": "B",
+        "text": "format"
+      },
+      {
+        "letter": "C",
+        "text": "chkdsk"
+      },
+      {
+        "letter": "D",
+        "text": "taskkill"
+      },
+      {
+        "letter": "E",
+        "text": "hostname"
+      }
+    ]
+  },
+  "80": {
+    "enunciado": "Um administrador deseja verificar a integridade lógica de um sistema de arquivos em uma unidade do Windows. Entre os utilitários tradicionalmente empregados para essa finalidade está:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "chkdsk"
+      },
+      {
+        "letter": "B",
+        "text": "ipconfig"
+      },
+      {
+        "letter": "C",
+        "text": "ping"
+      },
+      {
+        "letter": "D",
+        "text": "whoami"
+      },
+      {
+        "letter": "E",
+        "text": "hostname"
+      }
+    ]
+  },
+  "81": {
+    "enunciado": "No Windows, o comando sfc / scannow está relacionado:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "À verificação e tentativa de reparação de arquivos protegidos do sistema operacional."
+      },
+      {
+        "letter": "B",
+        "text": "À alteração do endereço IP."
+      },
+      {
+        "letter": "C",
+        "text": "À criação de uma conta de usuário."
+      },
+      {
+        "letter": "D",
+        "text": "À formatação de uma unidade."
+      },
+      {
+        "letter": "E",
+        "text": "À exclusão do Registro do Windows."
+      }
+    ]
+  },
+  "82": {
+    "enunciado": "No Windows, o comando hostname está relacionado:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "À exibição do nome atribuído ao computador na rede."
+      },
+      {
+        "letter": "B",
+        "text": "À exclusão do nome do usuário."
+      },
+      {
+        "letter": "C",
+        "text": "À alteração do sistema de arquivos."
+      },
+      {
+        "letter": "D",
+        "text": "À consulta exclusiva de servidores DNS."
+      },
+      {
+        "letter": "E",
+        "text": "À criação de grupos locais."
+      }
+    ]
+  },
+  "83": {
+    "enunciado": "Um administrador deseja visualizar os arquivos e diretórios existentes no diretório atual utilizando o Prompt de Comando tradicional do Windows. O comando apropriado é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "cd"
+      },
+      {
+        "letter": "B",
+        "text": "dir"
+      },
+      {
+        "letter": "C",
+        "text": "cls"
+      },
+      {
+        "letter": "D",
+        "text": "exit"
+      },
+      {
+        "letter": "E",
+        "text": "echo"
+      }
+    ]
+  },
+  "84": {
+    "enunciado": "No Prompt de Comando do Windows, o comando cd é utilizado principalmente para:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Alterar o diretório atual."
+      },
+      {
+        "letter": "B",
+        "text": "Encerrar um processo."
+      },
+      {
+        "letter": "C",
+        "text": "Exibir conexões TCP."
+      },
+      {
+        "letter": "D",
+        "text": "Alterar o endereço IP."
+      },
+      {
+        "letter": "E",
+        "text": "Limpar a tela."
+      }
+    ]
+  }
+}

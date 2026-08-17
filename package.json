@@ -10,8 +10,11 @@
   },
   "dependencies": {
     "@ducanh2912/next-pwa": "^10.2.9",
+    "@react-three/drei": "^10.7.8",
+    "@react-three/fiber": "^9.7.0",
     "@supabase/ssr": "^0.12.0",
     "@supabase/supabase-js": "^2.108.2",
+    "@types/three": "^0.185.4",
     "addams-family-avatars": "file:packages/addams-family-avatars",
     "adventure-time-avatars": "file:packages/adventure-time-avatars",
     "attack-on-titan-avatars": "file:packages/attack-on-titan-avatars",
@@ -44,9 +47,11 @@
     "seven-deadly-sins-avatars": "file:packages/seven-deadly-sins-avatars",
     "teen-titans-avatars": "file:packages/teen-titans-avatars",
     "teen-wolf-avatars": "file:packages/teen-wolf-avatars",
+    "three": "^0.185.1",
     "thundermans-avatars": "file:packages/thundermans-avatars",
     "tokyo-revengers-avatars": "file:packages/tokyo-revengers-avatars",
-    "zod": "^4.4.3"
+    "zod": "^4.4.3",
+    "zustand": "^5.0.15"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.1",

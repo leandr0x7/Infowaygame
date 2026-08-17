@@ -1,0 +1,1853 @@
+{
+  "1": {
+    "enunciado": "Básico",
+    "alts": [],
+    "capa": true
+  },
+  "2": {
+    "enunciado": "No Microsoft Excel, a unidade formada pela interseção de uma linha com uma coluna recebe o nome de:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Intervalo"
+      },
+      {
+        "letter": "B",
+        "text": "Célula"
+      },
+      {
+        "letter": "C",
+        "text": "Pasta"
+      },
+      {
+        "letter": "D",
+        "text": "Campo"
+      },
+      {
+        "letter": "E",
+        "text": "Registro"
+      }
+    ]
+  },
+  "3": {
+    "enunciado": "Em uma planilha do Excel, a referência D7 indica:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "A coluna 7 e a linha D."
+      },
+      {
+        "letter": "B",
+        "text": "A linha 7 e a coluna D."
+      },
+      {
+        "letter": "C",
+        "text": "A quarta linha e a sétima coluna."
+      },
+      {
+        "letter": "D",
+        "text": "A sétima coluna e a quarta linha."
+      },
+      {
+        "letter": "E",
+        "text": "Um intervalo entre D e 7."
+      }
+    ]
+  },
+  "4": {
+    "enunciado": "No Excel, as colunas são identificadas por letras e as linhas por números.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ],
+    "julgue": true
+  },
+  "5": {
+    "enunciado": "Para iniciar uma fórmula convencionalmente no Excel, utiliza - se o símbolo:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "+"
+      },
+      {
+        "letter": "B",
+        "text": "#"
+      },
+      {
+        "letter": "C",
+        "text": "="
+      },
+      {
+        "letter": "D",
+        "text": "@"
+      },
+      {
+        "letter": "E",
+        "text": "$"
+      }
+    ]
+  },
+  "6": {
+    "enunciado": "Considere: A1 = 18 A2 = 7 Ao inserir =A1 - A2, o resultado será:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "11"
+      },
+      {
+        "letter": "B",
+        "text": "25"
+      },
+      {
+        "letter": "C",
+        "text": "126"
+      },
+      {
+        "letter": "D",
+        "text": "2"
+      },
+      {
+        "letter": "E",
+        "text": "0"
+      }
+    ]
+  },
+  "7": {
+    "enunciado": "A extensão padrão utilizada nas versões atuais do Excel para uma pasta de trabalho é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": ". xlsm"
+      },
+      {
+        "letter": "B",
+        "text": ". xlsx"
+      },
+      {
+        "letter": "C",
+        "text": ". docx"
+      },
+      {
+        "letter": "D",
+        "text": ". csvx"
+      },
+      {
+        "letter": "E",
+        "text": ". exl"
+      }
+    ]
+  },
+  "8": {
+    "enunciado": "A função utilizada para obter a média aritmética de valores em determinado intervalo é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "SOMA"
+      },
+      {
+        "letter": "B",
+        "text": "MÉDIA"
+      },
+      {
+        "letter": "C",
+        "text": "MED"
+      },
+      {
+        "letter": "D",
+        "text": "MÉDIAS"
+      },
+      {
+        "letter": "E",
+        "text": "VALOR.MÉDIO"
+      }
+    ]
+  },
+  "9": {
+    "enunciado": "Complete corretamente: A função =MÍNIMO(B2:B8) retorna o ______ valor numérico encontrado no intervalo.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "maior"
+      },
+      {
+        "letter": "B",
+        "text": "Médio"
+      },
+      {
+        "letter": "C",
+        "text": "Primeiro"
+      },
+      {
+        "letter": "D",
+        "text": "Menor"
+      },
+      {
+        "letter": "E",
+        "text": "último"
+      }
+    ]
+  },
+  "10": {
+    "enunciado": "A função SOMA pode receber como argumento um intervalo de células.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ],
+    "julgue": true
+  },
+  "11": {
+    "enunciado": "Considere a fórmula: =A1*B1 Ela realiza:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "A soma dos conteúdos."
+      },
+      {
+        "letter": "B",
+        "text": "A divisão dos conteúdos."
+      },
+      {
+        "letter": "C",
+        "text": "A multiplicação dos conteúdos."
+      },
+      {
+        "letter": "D",
+        "text": "A comparação dos conteúdos."
+      },
+      {
+        "letter": "E",
+        "text": "A concatenação dos conteúdos."
+      }
+    ]
+  },
+  "12": {
+    "enunciado": "Em uma planilha, A1 contém 12 e B1 contém 4. A fórmula =A1/B1 produzirá:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "2"
+      },
+      {
+        "letter": "B",
+        "text": "3"
+      },
+      {
+        "letter": "C",
+        "text": "4"
+      },
+      {
+        "letter": "D",
+        "text": "8"
+      },
+      {
+        "letter": "E",
+        "text": "48"
+      }
+    ]
+  },
+  "13": {
+    "enunciado": "Para selecionar uma coluna inteira no Excel, o usuário pode:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Clicar no número da primeira célula."
+      },
+      {
+        "letter": "B",
+        "text": "Clicar na letra que identifica a coluna."
+      },
+      {
+        "letter": "C",
+        "text": "Pressionar somente Enter ."
+      },
+      {
+        "letter": "D",
+        "text": "Clicar duas vezes na barra de fórmulas."
+      },
+      {
+        "letter": "E",
+        "text": "Selecionar a primeira linha."
+      }
+    ]
+  },
+  "14": {
+    "enunciado": "Ao clicar no cabeçalho numérico de uma linha, toda a linha correspondente pode ser selecionada.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ],
+    "julgue": true
+  },
+  "15": {
+    "enunciado": "Uma célula do Excel pode armazenar texto, números, datas, valores lógicos ou fórmulas.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ],
+    "julgue": true
+  },
+  "16": {
+    "enunciado": "Considere A1 = 8 e B1 = 3. Qual fórmula retorna 11?",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "=A1 - B1"
+      },
+      {
+        "letter": "B",
+        "text": "=A1/B1"
+      },
+      {
+        "letter": "C",
+        "text": "=A1+B1"
+      },
+      {
+        "letter": "D",
+        "text": "=A1*B1"
+      },
+      {
+        "letter": "E",
+        "text": "=A1^B1"
+      }
+    ]
+  },
+  "17": {
+    "enunciado": "A função MÁXIMO é utilizada para:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Identificar o menor valor."
+      },
+      {
+        "letter": "B",
+        "text": "Identificar o maior valor."
+      },
+      {
+        "letter": "C",
+        "text": "Contar valores."
+      },
+      {
+        "letter": "D",
+        "text": "Somar valores."
+      },
+      {
+        "letter": "E",
+        "text": "Calcular a média."
+      }
+    ]
+  },
+  "18": {
+    "enunciado": "O conteúdo exibido em uma célula pode ser diferente da fórmula armazenada nela.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ],
+    "julgue": true
+  },
+  "19": {
+    "enunciado": "A opção utilizada para apresentar um texto longo em várias linhas dentro da própria célula é conhecida como:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Quebrar Texto Automaticamente"
+      },
+      {
+        "letter": "B",
+        "text": "Classificar"
+      },
+      {
+        "letter": "C",
+        "text": "Consolidar"
+      },
+      {
+        "letter": "D",
+        "text": "Preencher"
+      },
+      {
+        "letter": "E",
+        "text": "Transpor"
+      }
+    ]
+  },
+  "20": {
+    "enunciado": "Para alterar a largura de uma coluna de modo que ela se ajuste automaticamente ao conteúdo, pode - se:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Aplicar filtro."
+      },
+      {
+        "letter": "B",
+        "text": "Dar duplo clique no limite entre os cabeçalhos das colunas."
+      },
+      {
+        "letter": "C",
+        "text": "Pressionar F4."
+      },
+      {
+        "letter": "D",
+        "text": "Utilizar a função LARGURA."
+      },
+      {
+        "letter": "E",
+        "text": "Inserir uma nova planilha."
+      }
+    ]
+  },
+  "21": {
+    "enunciado": "Mesclar células significa combinar duas ou mais células em uma única área de célula.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ],
+    "julgue": true
+  },
+  "22": {
+    "enunciado": "A opção Mesclar e Centralizar está relacionada principalmente à:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Exclusão de planilhas."
+      },
+      {
+        "letter": "B",
+        "text": "União de células e centralização do conteúdo."
+      },
+      {
+        "letter": "C",
+        "text": "Criação de fórmulas."
+      },
+      {
+        "letter": "D",
+        "text": "Classificação de dados."
+      },
+      {
+        "letter": "E",
+        "text": "Proteção da pasta."
+      }
+    ]
+  },
+  "23": {
+    "enunciado": "A fórmula =SOMA(C2:C6) considera:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Apenas C2 e C6."
+      },
+      {
+        "letter": "B",
+        "text": "As células C2 até C6."
+      },
+      {
+        "letter": "C",
+        "text": "As células C3 até C5."
+      },
+      {
+        "letter": "D",
+        "text": "Toda a coluna C."
+      },
+      {
+        "letter": "E",
+        "text": "Apenas células contendo texto."
+      }
+    ]
+  },
+  "24": {
+    "enunciado": "No Excel, um intervalo contínuo pode ser representado pela notação:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "A1 - A10"
+      },
+      {
+        "letter": "B",
+        "text": "A1/A10"
+      },
+      {
+        "letter": "C",
+        "text": "A1:A10"
+      },
+      {
+        "letter": "D",
+        "text": "A1;A10"
+      },
+      {
+        "letter": "E",
+        "text": "A1&A10"
+      }
+    ]
+  },
+  "25": {
+    "enunciado": "O conteúdo de uma célula pode ser alterado diretamente na barra de fórmulas.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ],
+    "julgue": true
+  },
+  "26": {
+    "enunciado": "A tecla F2, no Excel, é utilizada para:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Fechar o programa."
+      },
+      {
+        "letter": "B",
+        "text": "Editar o conteúdo da célula ativa."
+      },
+      {
+        "letter": "C",
+        "text": "Inserir uma nova planilha."
+      },
+      {
+        "letter": "D",
+        "text": "Abrir a impressão."
+      },
+      {
+        "letter": "E",
+        "text": "Aplicar filtro."
+      }
+    ]
+  },
+  "27": {
+    "enunciado": "Considere A1 = 20 e A2 = 10 . A fórmula =A1+A2*2 retorna:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "60"
+      },
+      {
+        "letter": "B",
+        "text": "40"
+      },
+      {
+        "letter": "C",
+        "text": "50"
+      },
+      {
+        "letter": "D",
+        "text": "30"
+      },
+      {
+        "letter": "E",
+        "text": "80"
+      }
+    ]
+  },
+  "28": {
+    "enunciado": "INTERMEDIARIO",
+    "alts": [],
+    "capa": true
+  },
+  "29": {
+    "enunciado": "Considere A1 = 15. A fórmula =SE(A1>=10;\"APROVADO\";\"REPROVADO\") retornará:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "10"
+      },
+      {
+        "letter": "B",
+        "text": "VERDADEIRO"
+      },
+      {
+        "letter": "C",
+        "text": "APROVADO"
+      },
+      {
+        "letter": "D",
+        "text": "REPROVADO"
+      },
+      {
+        "letter": "E",
+        "text": "ERRO"
+      }
+    ]
+  },
+  "30": {
+    "enunciado": "A função OU retorna VERDADEIRO quando pelo menos uma das condições avaliadas for verdadeira.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ],
+    "julgue": true
+  },
+  "31": {
+    "enunciado": "A função E diferencia - se da função OU porque:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "E exige que todas as condições sejam verdadeiras para retornar VERDADEIRO."
+      },
+      {
+        "letter": "B",
+        "text": "E sempre retorna texto."
+      },
+      {
+        "letter": "C",
+        "text": "OU exige que todas as condições sejam verdadeiras."
+      },
+      {
+        "letter": "D",
+        "text": "E só funciona com números."
+      },
+      {
+        "letter": "E",
+        "text": "OU não aceita condições."
+      }
+    ]
+  },
+  "32": {
+    "enunciado": "=SE(B2>=7;\"Aprovado\";\"Reprovado\") Se B2 contiver o valor 6,5, o resultado será:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Aprovado"
+      },
+      {
+        "letter": "B",
+        "text": "Reprovado"
+      },
+      {
+        "letter": "C",
+        "text": "6,5"
+      },
+      {
+        "letter": "D",
+        "text": "VERDADEIRO"
+      },
+      {
+        "letter": "E",
+        "text": "FALSO"
+      }
+    ]
+  },
+  "33": {
+    "enunciado": "A fórmula =SE(A1>10;A1*2;A1/2) pode produzir resultados diferentes dependendo do conteúdo de A1.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ],
+    "julgue": true
+  },
+  "34": {
+    "enunciado": "Considere: A1 = 12 B1 = 8 Qual fórmula retornará o menor desses dois valores?",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "=MÁXIMO(A1:B1)"
+      },
+      {
+        "letter": "B",
+        "text": "=MÍNIMO(A1:B1)"
+      },
+      {
+        "letter": "C",
+        "text": "=MENOR(A1:B1)"
+      },
+      {
+        "letter": "D",
+        "text": "=SE(A1<B1;B1;A1)"
+      },
+      {
+        "letter": "E",
+        "text": "=CONT.SE(A1:B1)"
+      }
+    ]
+  },
+  "35": {
+    "enunciado": "No Excel, a função CONT.SE permite:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Somar todos os valores de um intervalo."
+      },
+      {
+        "letter": "B",
+        "text": "Contar células que atendam a determinado critério."
+      },
+      {
+        "letter": "C",
+        "text": "Calcular a média condicional."
+      },
+      {
+        "letter": "D",
+        "text": "Localizar o maior valor."
+      },
+      {
+        "letter": "E",
+        "text": "Criar uma tabela dinâmica."
+      }
+    ]
+  },
+  "36": {
+    "enunciado": "Considere A1:A5 contendo os valores 4, 9, 9, 12 e 15. A fórmula =CONT.SE(A1:A5;9) retorna:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "1"
+      },
+      {
+        "letter": "B",
+        "text": "2"
+      },
+      {
+        "letter": "C",
+        "text": "3"
+      },
+      {
+        "letter": "D",
+        "text": "4"
+      },
+      {
+        "letter": "E",
+        "text": "5"
+      }
+    ]
+  },
+  "37": {
+    "enunciado": "Considere o intervalo A1:A6: 5, 12, 18, 7, 25, 30. O resultado de =CONT.SE(A1:A6;\">10\") é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "2"
+      },
+      {
+        "letter": "B",
+        "text": "3"
+      },
+      {
+        "letter": "C",
+        "text": "4"
+      },
+      {
+        "letter": "D",
+        "text": "5"
+      },
+      {
+        "letter": "E",
+        "text": "6"
+      }
+    ]
+  },
+  "38": {
+    "enunciado": "A função SOMASE permite utilizar um critério para determinar quais valores serão considerados em uma soma.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ],
+    "julgue": true
+  },
+  "39": {
+    "enunciado": "QUESTÃO 48 Considere A1:A5 = 10, 20, 30, 40, 50. O resultado de =SOMASE(A1:A5;\">25\") será:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "50"
+      },
+      {
+        "letter": "B",
+        "text": "70"
+      },
+      {
+        "letter": "C",
+        "text": "90"
+      },
+      {
+        "letter": "D",
+        "text": "120"
+      },
+      {
+        "letter": "E",
+        "text": "150"
+      }
+    ]
+  },
+  "40": {
+    "enunciado": "Para somar valores considerando mais de um critério, utiliza - se, em português, principalmente:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "SOMA"
+      },
+      {
+        "letter": "B",
+        "text": "SOMASE"
+      },
+      {
+        "letter": "C",
+        "text": "SOMASES"
+      },
+      {
+        "letter": "D",
+        "text": "CONT.SE"
+      },
+      {
+        "letter": "E",
+        "text": "SE"
+      }
+    ]
+  },
+  "41": {
+    "enunciado": "Uma fórmula pode conter referências a células localizadas em outra planilha da mesma pasta de trabalho.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ],
+    "julgue": true
+  },
+  "42": {
+    "enunciado": "Considere uma fórmula na célula C2 : =A2+B2 Ao copiá - la para C3, a fórmula será automaticamente ajustada para:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "=A2+B2"
+      },
+      {
+        "letter": "B",
+        "text": "=A3+B3"
+      },
+      {
+        "letter": "C",
+        "text": "=A1+B1"
+      },
+      {
+        "letter": "D",
+        "text": "=$A$2+$B$2"
+      },
+      {
+        "letter": "E",
+        "text": "=C2+D2"
+      }
+    ]
+  },
+  "43": {
+    "enunciado": "Considere a fórmula: =$A$1+B1 Ao copiá - la uma linha abaixo, para B2, a referência:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "A1 será alterada e B1 permanecerá fixa."
+      },
+      {
+        "letter": "B",
+        "text": "A1 permanecerá fixa e B1 será ajustada."
+      },
+      {
+        "letter": "C",
+        "text": "Ambas permanecerão fixas."
+      },
+      {
+        "letter": "D",
+        "text": "Ambas serão alteradas."
+      },
+      {
+        "letter": "E",
+        "text": "A fórmula será apagada."
+      }
+    ]
+  },
+  "44": {
+    "enunciado": "O símbolo $ em uma referência do Excel é utilizado para:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Indicar moeda obrigatoriamente."
+      },
+      {
+        "letter": "B",
+        "text": "Fixar linha e/ou coluna em uma referência."
+      },
+      {
+        "letter": "C",
+        "text": "Multiplicar valores."
+      },
+      {
+        "letter": "D",
+        "text": "Indicar texto."
+      },
+      {
+        "letter": "E",
+        "text": "Criar intervalo."
+      }
+    ]
+  },
+  "45": {
+    "enunciado": "A referência $C7 possui:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Coluna relativa e linha relativa."
+      },
+      {
+        "letter": "B",
+        "text": "Coluna absoluta e linha relativa."
+      },
+      {
+        "letter": "C",
+        "text": "Coluna relativa e linha absoluta."
+      },
+      {
+        "letter": "D",
+        "text": "Coluna e linha absolutas."
+      },
+      {
+        "letter": "E",
+        "text": "Referência inválida."
+      }
+    ]
+  },
+  "46": {
+    "enunciado": "A referência D$9 possui:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Coluna absoluta e linha relativa."
+      },
+      {
+        "letter": "B",
+        "text": "Coluna relativa e linha absoluta."
+      },
+      {
+        "letter": "C",
+        "text": "Ambas absolutas."
+      },
+      {
+        "letter": "D",
+        "text": "Ambas relativas."
+      },
+      {
+        "letter": "E",
+        "text": "Nenhuma referência válida."
+      }
+    ]
+  },
+  "47": {
+    "enunciado": "A referência $B$4 permanece apontando para B4 quando a fórmula que a contém é copiada para outra célula.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ],
+    "julgue": true
+  },
+  "48": {
+    "enunciado": "Considere a fórmula em C3 : =$A3+B$2 Ao copiá - la para D4, será obtida:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "=$A4+C$2"
+      },
+      {
+        "letter": "B",
+        "text": "=$B4+C$3"
+      },
+      {
+        "letter": "C",
+        "text": "=$A3+B$2"
+      },
+      {
+        "letter": "D",
+        "text": "=A4+$B2"
+      },
+      {
+        "letter": "E",
+        "text": "=$A4+B$2"
+      }
+    ]
+  },
+  "49": {
+    "enunciado": "A função SE pode ser combinada com outras funções do Excel.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ],
+    "julgue": true
+  },
+  "50": {
+    "enunciado": "Considere a fórmula: =SE(A1>=7;\"A\";SE(A1>=5;\"B\";\"C\")) Se A1 = 6, o resultado será:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "A"
+      },
+      {
+        "letter": "B",
+        "text": "B"
+      },
+      {
+        "letter": "C",
+        "text": "C"
+      },
+      {
+        "letter": "D",
+        "text": "VERDADEIRO"
+      },
+      {
+        "letter": "E",
+        "text": "FALSO"
+      }
+    ]
+  },
+  "51": {
+    "enunciado": "A utilização de uma função SE dentro de outra função SE é conhecida como:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Referência circular."
+      },
+      {
+        "letter": "B",
+        "text": "SE aninhado."
+      },
+      {
+        "letter": "C",
+        "text": "Intervalo nomeado."
+      },
+      {
+        "letter": "D",
+        "text": "Matriz dinâmica."
+      },
+      {
+        "letter": "E",
+        "text": "Formatação condicional."
+      }
+    ]
+  },
+  "52": {
+    "enunciado": "Considere: A1 = 80 B1 = 60 A fórmula =SE(E(A1>=70;B1>=70);\"OK\";\"NÃO\") retornará:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "OK"
+      },
+      {
+        "letter": "B",
+        "text": "NÃO"
+      },
+      {
+        "letter": "C",
+        "text": "VERDADEIRO"
+      },
+      {
+        "letter": "D",
+        "text": "140"
+      },
+      {
+        "letter": "E",
+        "text": "ERRO"
+      }
+    ]
+  },
+  "53": {
+    "enunciado": "Considere: A1 = 80 B1 = 60 A fórmula =SE (OU( A1>=70;B1>=70);\"OK\";\"NÃO\") retornará:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "OK"
+      },
+      {
+        "letter": "B",
+        "text": "NÃO"
+      },
+      {
+        "letter": "C",
+        "text": "VERDADEIRO"
+      },
+      {
+        "letter": "D",
+        "text": "140"
+      },
+      {
+        "letter": "E",
+        "text": "ERRO"
+      }
+    ]
+  },
+  "54": {
+    "enunciado": "Se todas as condições fornecidas à função forem E verdadeiras, seu resultado lógico será VERDADEIRO.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ],
+    "julgue": true
+  },
+  "55": {
+    "enunciado": "Considere A1:A4 = 5, 8, 12 e 20. A fórmula =SOMASE(A1:A4;\">=10\";A1:A4) retorna:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "12"
+      },
+      {
+        "letter": "B",
+        "text": "20"
+      },
+      {
+        "letter": "C",
+        "text": "32"
+      },
+      {
+        "letter": "D",
+        "text": "40"
+      },
+      {
+        "letter": "E",
+        "text": "45"
+      }
+    ]
+  },
+  "56": {
+    "enunciado": "Uma planilha possui na coluna A nomes de funcionários e na coluna B seus salários. Para somar os salários apenas dos funcionários cujo nome corresponda a determinado critério, pode - se utilizar:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "SOMASE"
+      },
+      {
+        "letter": "B",
+        "text": "MÁXIMO"
+      },
+      {
+        "letter": "C",
+        "text": "CONT.NÚM"
+      },
+      {
+        "letter": "D",
+        "text": "MÉDIA"
+      },
+      {
+        "letter": "E",
+        "text": "MÍNIMO"
+      }
+    ]
+  },
+  "57": {
+    "enunciado": "A função CONT.VALORES conta células preenchidas, inclusive aquelas que contenham texto.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ],
+    "julgue": true
+  },
+  "58": {
+    "enunciado": "Uma célula contém a fórmula =A1&\" - \"&B1. O operador & está sendo utilizado para:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Dividir os valores."
+      },
+      {
+        "letter": "B",
+        "text": "Comparar valores."
+      },
+      {
+        "letter": "C",
+        "text": "Concatenar conteúdos."
+      },
+      {
+        "letter": "D",
+        "text": "Multiplicar valores."
+      },
+      {
+        "letter": "E",
+        "text": "Criar um intervalo."
+      }
+    ]
+  },
+  "59": {
+    "enunciado": "Se A1 contém João e B1 contém Silva, o resultado de =A1&\" \"&B1 será:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "JoãoSilva"
+      },
+      {
+        "letter": "B",
+        "text": "João Silva"
+      },
+      {
+        "letter": "C",
+        "text": "João + Silva"
+      },
+      {
+        "letter": "D",
+        "text": "João/Silva"
+      },
+      {
+        "letter": "E",
+        "text": "ERRO"
+      }
+    ]
+  },
+  "60": {
+    "enunciado": "A função ARRED é utilizada para:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Classificar dados."
+      },
+      {
+        "letter": "B",
+        "text": "Arredondar um número de acordo com a quantidade de casas especificada."
+      },
+      {
+        "letter": "C",
+        "text": "Somar números arredondados."
+      },
+      {
+        "letter": "D",
+        "text": "Transformar texto em número."
+      },
+      {
+        "letter": "E",
+        "text": "Localizar células vazias."
+      }
+    ]
+  },
+  "61": {
+    "enunciado": "Alterar apenas a quantidade de casas decimais exibidas necessariamente altera o valor armazenado pela célula.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ],
+    "julgue": true
+  },
+  "62": {
+    "enunciado": "Uma célula possui o valor 15,6789 e está formatada para exibir duas casas decimais. Visualmente, poderá ser apresentado:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "15"
+      },
+      {
+        "letter": "B",
+        "text": "15,6"
+      },
+      {
+        "letter": "C",
+        "text": "15,67"
+      },
+      {
+        "letter": "D",
+        "text": "15,6789"
+      },
+      {
+        "letter": "E",
+        "text": "16,00 obrigatoriamente"
+      }
+    ]
+  },
+  "63": {
+    "enunciado": "A formatação condicional permite:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Alterar automaticamente a aparência de células conforme regras definidas."
+      },
+      {
+        "letter": "B",
+        "text": "Excluir fórmulas automaticamente."
+      },
+      {
+        "letter": "C",
+        "text": "Criar uma nova pasta de trabalho."
+      },
+      {
+        "letter": "D",
+        "text": "Alterar o idioma do Excel."
+      },
+      {
+        "letter": "E",
+        "text": "Transformar células em gráficos."
+      }
+    ]
+  },
+  "64": {
+    "enunciado": "A classificação de dados pode organizar registros em ordem crescente ou decrescente.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ],
+    "julgue": true
+  },
+  "65": {
+    "enunciado": "Uma tabela contém nomes e respectivas notas. Para exibir apenas alunos com nota superior a 8, pode - se utilizar o recurso:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Filtro."
+      },
+      {
+        "letter": "B",
+        "text": "Mesclar."
+      },
+      {
+        "letter": "C",
+        "text": "Quebrar Texto."
+      },
+      {
+        "letter": "D",
+        "text": "Congelar Painéis."
+      },
+      {
+        "letter": "E",
+        "text": "Localizar."
+      }
+    ]
+  },
+  "66": {
+    "enunciado": "A exclusão de uma coluna pode provocar o deslocamento de outras colunas e alterar referências de fórmulas.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ],
+    "julgue": true
+  },
+  "67": {
+    "enunciado": "Considere que A1 contém 5 e B1 contém 10. Se a fórmula =A1+B1 estiver em C1 e a coluna A for excluída, o Excel poderá ajustar a fórmula para manter a referência ao dado original, conforme a estrutura resultante.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ],
+    "julgue": true
+  },
+  "68": {
+    "enunciado": "Uma tabela possui várias colunas relacionadas. Para transformar rapidamente um conjunto organizado de dados em uma estrutura com recursos de filtros e expansão automática, pode - se utilizar:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Uma Tabela do Excel."
+      },
+      {
+        "letter": "B",
+        "text": "Uma caixa de texto."
+      },
+      {
+        "letter": "C",
+        "text": "Um comentário."
+      },
+      {
+        "letter": "D",
+        "text": "Uma imagem."
+      },
+      {
+        "letter": "E",
+        "text": "Um cabeçalho."
+      }
+    ]
+  },
+  "69": {
+    "enunciado": "AVANÇADO",
+    "alts": [],
+    "capa": true
+  },
+  "70": {
+    "enunciado": "Em uma fórmula, referências absolutas e relativas podem ser utilizadas simultaneamente.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ],
+    "julgue": true
+  },
+  "71": {
+    "enunciado": "Uma planilha possui uma taxa fixa armazenada em $F$1 . Em várias linhas, deseja - se calcular um valor multiplicando cada valor da coluna B pela taxa fixa. A fórmula adequada na primeira linha é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "=B2 F1"
+      },
+      {
+        "letter": "B",
+        "text": "=$B$2 $F$1"
+      },
+      {
+        "letter": "C",
+        "text": "=B2*$F$1"
+      },
+      {
+        "letter": "D",
+        "text": "=$B2 F$1"
+      },
+      {
+        "letter": "E",
+        "text": "=B$2 $F1"
+      }
+    ]
+  },
+  "72": {
+    "enunciado": "Em uma função SOMASES, podem ser utilizados múltiplos intervalos de critérios para restringir os valores que serão somados.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ],
+    "julgue": true
+  },
+  "73": {
+    "enunciado": "Considere: A1 = 10 B1 = 15 C1 = 20 A fórmula: =SE(OU(A1>20;E(B1>=15;C1>15));100;0) retornará:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "0"
+      },
+      {
+        "letter": "B",
+        "text": "15"
+      },
+      {
+        "letter": "C",
+        "text": "20"
+      },
+      {
+        "letter": "D",
+        "text": "100"
+      },
+      {
+        "letter": "E",
+        "text": "VERDADEIRO"
+      }
+    ]
+  },
+  "74": {
+    "enunciado": "Considere a fórmula: =SE(A1>10;SE(B1>10;\"X\";\"Y\");\"Z\") Se A1 = 15 e B1 = 8, o resultado será:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "X"
+      },
+      {
+        "letter": "B",
+        "text": "Y"
+      },
+      {
+        "letter": "C",
+        "text": "Z"
+      },
+      {
+        "letter": "D",
+        "text": "VERDADEIRO"
+      },
+      {
+        "letter": "E",
+        "text": "FALSO"
+      }
+    ]
+  },
+  "75": {
+    "enunciado": "Uma célula contém a fórmula: =SE(A1=\"\";\"SEM DADO\";A1*2) Se A1 estiver vazia, o resultado esperado será:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "0"
+      },
+      {
+        "letter": "B",
+        "text": "SEM DADO"
+      },
+      {
+        "letter": "C",
+        "text": "2"
+      },
+      {
+        "letter": "D",
+        "text": "FALSO"
+      },
+      {
+        "letter": "E",
+        "text": "#VALOR!"
+      }
+    ]
+  },
+  "76": {
+    "enunciado": "Uma fórmula do Excel pode verificar se determinada célula está vazia utilizando uma condição lógica.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ],
+    "julgue": true
+  },
+  "77": {
+    "enunciado": "Considere a expressão: =SE(E(A1>=18;B1=\"SIM\");\"AUTORIZADO\";\"NEGADO\") Para obter AUTORIZADO , é necessário que:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Apenas A1 seja maior ou igual a 18."
+      },
+      {
+        "letter": "B",
+        "text": "Apenas B1 seja SIM."
+      },
+      {
+        "letter": "C",
+        "text": "Ambas as condições sejam verdadeiras."
+      },
+      {
+        "letter": "D",
+        "text": "Uma das condições seja verdadeira."
+      },
+      {
+        "letter": "E",
+        "text": "Nenhuma condição seja verdadeira."
+      }
+    ]
+  },
+  "78": {
+    "enunciado": "Considere as referências: $A$1 B$2 $C3 D4 Essas quatro referências representam, respectivamente:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Relativa, absoluta, mista e mista."
+      },
+      {
+        "letter": "B",
+        "text": "Absoluta, mista, mista e relativa."
+      },
+      {
+        "letter": "C",
+        "text": "Absoluta, relativa, absoluta e relativa."
+      },
+      {
+        "letter": "D",
+        "text": "Mista, absoluta, relativa e absoluta."
+      },
+      {
+        "letter": "E",
+        "text": "Todas absolutas."
+      }
+    ]
+  },
+  "79": {
+    "enunciado": "Considere a fórmula: =SOMA(A1:A5;C1:C5) Ela realiza:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "A soma apenas de A1 e C1."
+      },
+      {
+        "letter": "B",
+        "text": "A soma dos dois intervalos especificados."
+      },
+      {
+        "letter": "C",
+        "text": "A média dos dois intervalos."
+      },
+      {
+        "letter": "D",
+        "text": "A contagem dos intervalos."
+      },
+      {
+        "letter": "E",
+        "text": "Uma comparação entre os intervalos."
+      }
+    ]
+  },
+  "80": {
+    "enunciado": "Na utilização convencional da função MÉDIA, células vazias existentes em um intervalo não são tratadas como valores numéricos zero para compor a média.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ],
+    "julgue": true
+  },
+  "81": {
+    "enunciado": "Uma célula contém a fórmula: =A1/B1 Se B1 possuir valor zero, o Excel poderá apresentar:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "#DIV/0!"
+      },
+      {
+        "letter": "B",
+        "text": "#NOME?"
+      },
+      {
+        "letter": "C",
+        "text": "#REF!"
+      },
+      {
+        "letter": "D",
+        "text": "#N/D"
+      },
+      {
+        "letter": "E",
+        "text": "0"
+      }
+    ]
+  },
+  "82": {
+    "enunciado": "O erro #REF! está relacionado, em geral, a:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Divisão por zero."
+      },
+      {
+        "letter": "B",
+        "text": "Referência inválida ou inexistente."
+      },
+      {
+        "letter": "C",
+        "text": "Nome de função inexistente."
+      },
+      {
+        "letter": "D",
+        "text": "Texto excessivamente longo."
+      },
+      {
+        "letter": "E",
+        "text": "Valor lógico falso."
+      }
+    ]
+  },
+  "83": {
+    "enunciado": "O erro #NOME? pode ocorrer quando:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Uma fórmula contém um nome ou função que o Excel não reconhece."
+      },
+      {
+        "letter": "B",
+        "text": "Uma célula está vazia."
+      },
+      {
+        "letter": "C",
+        "text": "Uma divisão resulta em zero."
+      },
+      {
+        "letter": "D",
+        "text": "A planilha está protegida."
+      },
+      {
+        "letter": "E",
+        "text": "Uma coluna está oculta."
+      }
+    ]
+  },
+  "84": {
+    "enunciado": "Uma planilha possui 10.000 registros. Um usuário deseja realizar uma soma considerando simultaneamente os critérios \"Região = Nordeste\" e \"Valor > 5000\". A função mais apropriada é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CONT.SE"
+      },
+      {
+        "letter": "B",
+        "text": "SOMASES"
+      },
+      {
+        "letter": "C",
+        "text": "MÁXIMO"
+      },
+      {
+        "letter": "D",
+        "text": "SOMA"
+      },
+      {
+        "letter": "E",
+        "text": "SE"
+      }
+    ]
+  },
+  "85": {
+    "enunciado": "A função CONT.SES pode ser utilizada quando se deseja contar registros que satisfaçam simultaneamente múltiplos critérios.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ],
+    "julgue": true
+  },
+  "86": {
+    "enunciado": "Considere a fórmula: =SE(CONT.SE(A1:A10;\">100\")>3;\"ALTO\";\"NORMAL\") Essa fórmula retornará \" ALTO \" quando:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "O intervalo tiver exatamente três valores."
+      },
+      {
+        "letter": "B",
+        "text": "Houver mais de três valores superiores a 100."
+      },
+      {
+        "letter": "C",
+        "text": "Houver pelo menos um valor superior a 100."
+      },
+      {
+        "letter": "D",
+        "text": "A soma for superior a 100."
+      },
+      {
+        "letter": "E",
+        "text": "A média for superior a 100."
+      }
+    ]
+  },
+  "87": {
+    "enunciado": "Uma planilha apresenta os valores de vendas na coluna D e as regiões na coluna B. Deseja - se calcular a média das vendas apenas para registros cuja região seja \"Sul\". A função mais diretamente relacionada a esse objetivo é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "MÉDIA"
+      },
+      {
+        "letter": "B",
+        "text": "MÉDIASE"
+      },
+      {
+        "letter": "C",
+        "text": "SOMASE"
+      },
+      {
+        "letter": "D",
+        "text": "CONT.SE"
+      },
+      {
+        "letter": "E",
+        "text": "MÉDIA.SIMPLES"
+      }
+    ]
+  }
+}

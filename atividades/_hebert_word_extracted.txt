@@ -1,0 +1,248 @@
+--- PAGE 1 ---
+Básico
+
+--- PAGE 2 ---
+No Microsoft Word, o recurso utilizado para deixar um  trecho de texto com aparência mais espessa é:  A) Itálico  B) Sublinhado  C) Negrito  D) Tachado  E) Sobrescrito
+
+--- PAGE 3 ---
+No Microsoft Word, o atalho   Ctrl   + B , em sua configuração  padrão, pode ser utilizado para aplicar ou remover o efeito  de negrito no texto selecionado.  A)   CERTO   B)   ERRADO
+
+--- PAGE 4 ---
+No Word, o alinhamento que distribui o texto de modo que  as margens esquerda e direita do parágrafo fiquem, em  regra, alinhadas é denominado alinhamento __________.  A) centralizado  B) justificado  C) à esquerda  D) à direita
+
+--- PAGE 5 ---
+Um usuário deseja inserir uma nova página no documento  sem precisar pressionar repetidamente a tecla   Enter . O  recurso mais apropriado é:  A) Quebra de página  B) Recuo especial  C) Espaçamento entre linhas  D) Colunas  E) Marcador
+
+--- PAGE 6 ---
+A tecla   Enter , quando pressionada ao final de um parágrafo  no Word, cria necessariamente uma quebra de página.  A)   CERTO   B) ERRADO
+
+--- PAGE 7 ---
+No Word, a função principal do recurso   Localizar   é:  A) Alterar a orientação da página.  B) Procurar determinado conteúdo dentro do documento.  C) Inserir uma tabela automaticamente.  D) Corrigir todas as palavras do documento.  E) Criar um novo documento.
+
+--- PAGE 8 ---
+O recurso   Localizar e Substituir   permite procurar uma  determinada sequência de caracteres e substituí - la por  outra.  A)   CERTO   B)   ERRADO
+
+--- PAGE 9 ---
+O atalho geralmente utilizado no Word para selecionar todo  o conteúdo do documento é:  A)   Ctrl   + S  B)   Ctrl   + T  C)   Ctrl   + A  D)   Ctrl   + E  E )   Ctrl   + D
+
+--- PAGE 10 ---
+Qual dos seguintes recursos permite criar uma lista com  símbolos posicionados antes dos itens?  A) Marcadores  B) Colunas  C) Tabulação  D) Cabeçalho  E) Comentários
+
+--- PAGE 11 ---
+No Word, uma lista numerada é necessariamente limitada  aos números de 1 a 10.  A)   CERTO   B)   ERRADO
+
+--- PAGE 12 ---
+Para inserir uma tabela no Word, o usuário pode utilizar o  comando correspondente localizado, normalmente, na guia:  A) Revisão  B) Inserir  C) Exibir  D) Referências  E) Layout
+
+--- PAGE 13 ---
+Uma tabela inserida no Word pode possuir diferentes  quantidades de linhas e colunas.  A)   CERTO   B)   ERRADO
+
+--- PAGE 14 ---
+O recurso utilizado para colocar uma informação  repetidamente na parte superior das páginas de um  documento é:  A) Rodapé  B) Cabeçalho  C) Nota de rodapé  D) Legenda  E) Margem superior
+
+--- PAGE 15 ---
+A informação inserida na região inferior das páginas de um  documento por meio do recurso específico do Word é  denominada __________.  A) cabeçalho  B) título  C) rodapé  D) legenda  E) margem
+
+--- PAGE 16 ---
+O cabeçalho e o rodapé podem conter elementos como  texto, números de página e imagens.  A)   CERTO   B)   ERRADO
+
+--- PAGE 17 ---
+Um usuário deseja desfazer a última ação realizada no Word.  O atalho mais apropriado é:  A)   Ctrl   + Z  B)   Ctrl   + Y  C)   Ctrl   + X  D)   Ctrl   + W  E)   Ctrl   + U
+
+--- PAGE 18 ---
+O comando   Refazer   pode ser utilizado para reaplicar uma  ação que tenha sido anteriormente desfeita, desde que a  operação ainda esteja disponível no histórico de ações.  A)   CERTO   B)   ERRADO
+
+--- PAGE 19 ---
+Assinale a alternativa que apresenta uma extensão  normalmente associada ao formato padrão moderno de  documentos do Microsoft Word.  A) . xlsx  B) . pptx  C) . docx  D) . accdb  E) . txt
+
+--- PAGE 20 ---
+Um arquivo com extensão   . docx   é, em regra, um documento  do Microsoft Word baseado no formato Office Open XML.  A) CERTO   B) ERRADO
+
+--- PAGE 21 ---
+No Word, o recurso   Zoom   permite:  A) aumentar ou diminuir a visualização do documento na tela.  B) aumentar permanentemente o tamanho da fonte.  C) alterar a resolução do monitor.  D) aumentar o tamanho do arquivo.  E) modificar as margens automaticamente.
+
+--- PAGE 22 ---
+Alterar o nível de zoom de um documento no Word modifica  necessariamente o tamanho da fonte impressa.  A)   CERTO   B)   ERRADO
+
+--- PAGE 23 ---
+A orientação de página denominada   Paisagem   caracteriza - se  por:  A) utilizar exclusivamente papel A4.  B) apresentar a página em disposição horizontal.  C) eliminar as margens laterais.  D) utilizar obrigatoriamente duas colunas.  E) impedir a impressão do documento.
+
+--- PAGE 24 ---
+( ) Colar  ( ) Desfazer  ( ) Copiar  ( ) Recortar  Relacione o atalho à sua função:  A) 3   –   4   –   1   –   2  B) 4   –   3   –   2   –   1  C) 3   –   1   –   4   –   2  D) 2   –   4   –   1   –   3  E) 1   –   2   –   3   –   4  1.   Ctrl   + C  2.   Ctrl   + X  3.   Ctrl   + V  4.   Ctrl   + Z
+
+--- PAGE 25 ---
+Ao utilizar o comando de impressão do Word, é possível  selecionar determinadas páginas do documento em vez de  necessariamente imprimir todas.  A)   CERTO   B)   ERRADO
+
+--- PAGE 26 ---
+INTERMEDIARIO
+
+--- PAGE 27 ---
+No Microsoft Word, a utilização de   estilos   apresenta como  uma de suas principais vantagens:  A) impedir alterações no documento.  B) aplicar conjuntos predefinidos de formatação de maneira  consistente.  C) substituir automaticamente todas as imagens.  D) converter documentos em planilhas.  E) eliminar a necessidade de parágrafos.
+
+--- PAGE 28 ---
+A aplicação consistente de estilos de título pode facilitar a  criação automática de um sumário no Word.  A)   CERTO   B)   ERRADO
+
+--- PAGE 29 ---
+Para criar um sumário automático de forma adequada, é  especialmente importante que os títulos do documento  estejam estruturados utilizando __________.  A) comentários  B) estilos de título  C) marcas d'água  D) notas de rodapé  E) caixas de texto
+
+--- PAGE 30 ---
+Considere um documento com títulos formatados  adequadamente como   Título 1 ,   Título 2   e   Título 3 . Nesse  contexto, o Word pode utilizar essa estrutura para:  A) gerar automaticamente uma estrutura hierárquica no sumário.  B) converter o documento em apresentação.  C) bloquear a edição dos títulos.  D) remover a numeração das páginas.  E) criar automaticamente uma planilha.
+
+--- PAGE 31 ---
+A simples aplicação manual de negrito e aumento do  tamanho da fonte em um texto faz com que o Word  necessariamente o reconheça como um título estrutural  para fins de sumário automático.  A)   CERTO   B)   ERRADO
+
+--- PAGE 32 ---
+A   quebra de seção   é especialmente útil quando se deseja:  A) inserir caracteres especiais.  B) aplicar configurações diferentes a partes distintas do  documento.  C) excluir todos os parágrafos.  D) corrigir erros ortográficos.  E) alterar somente a cor da fonte.
+
+--- PAGE 33 ---
+Diferentes seções de um mesmo documento podem possuir  configurações distintas de orientação de página.  A)   CERTO   B)   ERRADO
+
+--- PAGE 34 ---
+Um documento possui dez páginas. O usuário deseja que  apenas uma determinada página fique em orientação  paisagem, mantendo as demais em retrato. Uma solução  apropriada envolve:  A) utilizar uma quebra de seção antes e depois da página  desejada.  B) alterar apenas o zoom da página.  C) inserir uma quebra de linha.  D) modificar o tamanho da fonte.  E) inserir um comentário.
+
+--- PAGE 35 ---
+Uma quebra de página e uma quebra de seção possuem  exatamente a mesma finalidade no Word.  A)   CERTO   B)   ERRADO
+
+--- PAGE 36 ---
+No Word, a opção   Controlar Alterações   é utilizada  principalmente para:  A) acompanhar modificações realizadas no documento.  B) aumentar a resolução das imagens.  C) corrigir automaticamente todas as fórmulas.  D) converter texto em tabela.  E) eliminar comentários.
+
+--- PAGE 37 ---
+Com o recurso Controlar Alterações ativado, modificações  realizadas no documento podem ser registradas para  posterior análise e aceitação ou rejeição.  A)   CERTO   B)   ERRADO
+
+--- PAGE 38 ---
+Os   comentários   no Word são particularmente úteis para:  A) fazer observações ou sugestões relacionadas ao conteúdo  sem necessariamente alterar diretamente o texto principal.  B) alterar a orientação do papel.  C) substituir o recurso de cabeçalho.  D) criar automaticamente gráficos.  E) bloquear o teclado.
+
+--- PAGE 39 ---
+Excluir um comentário é necessariamente equivalente a  rejeitar uma alteração registrada pelo recurso Controlar  Alterações.  A)   CERTO   B)   ERRADO
+
+--- PAGE 40 ---
+No Word, o recurso   Pincel de Formatação   permite:  A) copiar a formatação de um trecho e aplicá - la em outro.  B) copiar somente imagens.  C) apagar a formatação do documento inteiro.  D) transformar texto em imagem.  E) inserir uma tabela.
+
+--- PAGE 41 ---
+O Pincel de Formatação pode ser utilizado para transferir  características de formatação, como fonte, tamanho e estilo,  para outro conteúdo.  A)   CERTO   B) ERRADO
+
+--- PAGE 42 ---
+Em um documento longo, o recurso   Navegação   pode ser  particularmente útil para:  A) localizar e percorrer títulos e conteúdo do documento.  B) substituir o sistema operacional.  C) criar automaticamente um arquivo PDF sem qualquer  comando.  D) alterar a memória RAM.  E) editar arquivos de áudio.
+
+--- PAGE 43 ---
+A ferramenta do Word que permite examinar possíveis  problemas relacionados à ortografia e à gramática é  denominada __________.  A) Mala Direta  B) Editor  C)   WordArt  D) Navegação  E)   AutoTexto
+
+--- PAGE 44 ---
+A correção ortográfica automática do Word garante que  todo erro de conteúdo, contexto ou informação factual  existente no documento será identificado.  A)   CERTO   B)   ERRADO
+
+--- PAGE 45 ---
+A   Mala Direta   é um recurso especialmente adequado  quando se deseja:  A) criar documentos personalizados a partir de uma  estrutura comum e dados variáveis.  B) criar somente desenhos vetoriais.  C) alterar o sistema de arquivos.  D) controlar a velocidade do processador.  E) compactar o documento.
+
+--- PAGE 46 ---
+Em uma mala direta, é possível utilizar uma fonte de dados  contendo informações variáveis, como nomes e endereços,  para gerar documentos personalizados.  A)   CERTO   B)   ERRADO
+
+--- PAGE 47 ---
+Considere uma tabela no Word. O recurso utilizado para unir  duas ou mais células adjacentes é denominado:  A) Dividir células  B) Mesclar células  C) Distribuir linhas  D)   AutoAjuste  E) Converter texto
+
+--- PAGE 48 ---
+Ao mesclar células de uma tabela, duas ou mais células  selecionadas podem ser transformadas em uma única  célula.  A)   CERTO   B)   ERRADO
+
+--- PAGE 49 ---
+Um usuário deseja transformar um conjunto de dados  separados por tabulações em uma tabela do Word. Um  recurso apropriado para essa tarefa é:  A) Converter texto em tabela.  B) Controlar Alterações.  C) Mala Direta.  D) Quebra de seção.  E)   WordArt .
+
+--- PAGE 50 ---
+No Word, uma   nota de rodapé   normalmente aparece:  A) no início do documento.  B) na margem superior.  C) na parte inferior da página correspondente.  D) exclusivamente na última página.  E) dentro do cabeçalho.
+
+--- PAGE 51 ---
+Notas de rodapé e notas de fim possuem, entre outras  diferenças, a localização em que suas informações são  apresentadas no documento.  A)   CERTO   B)ERRADO
+
+--- PAGE 52 ---
+O recurso   Quebra automática de texto , aplicado a uma  imagem, está relacionado:  A) à maneira como o texto se posiciona em relação ao  objeto.  B) à correção ortográfica.  C) à criação de índices.  D) ao controle de versões.  E) à alteração do idioma do documento.
+
+--- PAGE 53 ---
+Uma imagem inserida no Word pode ser configurada para  que o texto fique ao seu redor, dependendo da opção de  disposição escolhida.  A)   CERTO   B)   ERRADO
+
+--- PAGE 54 ---
+Em relação às margens de um documento, assinale a  alternativa correta.  A) Definem exclusivamente o tamanho da fonte.  B) Determinam espaços entre o conteúdo e as extremidades  da página.  C) Controlam exclusivamente o espaçamento entre linhas.  D) Não interferem na área disponível para o texto.  E) Só podem ser alteradas antes da digitação.
+
+--- PAGE 55 ---
+A utilização de seções permite que determinadas  configurações de cabeçalho e rodapé sejam diferenciadas  entre partes do documento, conforme a configuração de  vínculo entre seções.  A)   CERTO   B)   ERRADO
+
+--- PAGE 56 ---
+AVANÇADO
+
+--- PAGE 57 ---
+Em um documento extenso, um usuário deseja numerar  capítulos automaticamente, mantendo a hierarquia entre  capítulos, seções e subseções. A combinação mais adequada  é:  A) Negrito + tabulação manual.  B) Estilos de título + lista multinível.  C)   WordArt   + quebra de página.  D) Marcadores + comentários.  E) Caixa de texto + sublinhado.
+
+--- PAGE 58 ---
+A utilização de uma lista multinível associada aos estilos de  título pode permitir a numeração hierárquica de títulos de  maneira estruturada.  A)   CERTO   B)   ERRADO
+
+--- PAGE 59 ---
+Considere um documento com três seções. O usuário deseja  que a segunda seção possua cabeçalho diferente da  primeira, mas percebe que a alteração realizada na segunda  também modifica a primeira. Uma possível causa é:  A) o recurso Zoom estar desativado.  B) as seções estarem vinculadas aos cabeçalhos anteriores.  C) a fonte utilizada ser incompatível.  D) o documento estar no modo de leitura.  E) a orientação da página estar em retrato.
+
+--- PAGE 60 ---
+Para obter cabeçalhos independentes entre determinadas  seções, pode ser necessário desativar a opção que vincula o  cabeçalho ao anterior.  A)   CERTO   B)   ERRADO
+
+--- PAGE 61 ---
+Um usuário precisa inserir uma página em orientação  paisagem no meio de um documento predominantemente  em retrato. Qual estrutura oferece maior controle sobre  essa alteração?  A) Quebras de parágrafo.  B) Quebras de seção.  C) Quebras de linha.  D) Tabulações.  E) Marcadores.
+
+--- PAGE 62 ---
+Uma quebra de seção pode permitir que propriedades de  layout, como orientação e configuração de página, sejam  aplicadas de maneira diferente em partes do documento.  A)   CERTO   B)   ERRADO
+
+--- PAGE 63 ---
+Considere que um documento contém títulos corretamente  estruturados com estilos de título. Após inserir novos títulos,  o sumário existente não apresenta automaticamente essas  novas entradas. Uma ação apropriada é:  A) atualizar o sumário.  B) excluir todos os estilos.  C) converter o documento em texto simples.  D) alterar o zoom.  E) inserir uma quebra de página.
+
+--- PAGE 64 ---
+Um sumário automático baseado em estilos de título pode  precisar ser atualizado depois que títulos ou páginas do  documento são modificados.  A)   CERTO   B) ERRADO
+
+--- PAGE 65 ---
+Em um documento acadêmico, deseja - se criar uma lista  automática de figuras acompanhada das respectivas  páginas. Para isso, é fundamental utilizar:  A) comentários.  B) legendas nas figuras.  C) marcadores manuais.  D) caixas de texto.  E) notas de rodapé.
+
+--- PAGE 66 ---
+A inserção de legendas estruturadas nas figuras pode ser  utilizada pelo Word como base para a criação de um índice  ou lista de ilustrações.  A)   CERTO   B) ERRADO
+
+--- PAGE 67 ---
+Em relação aos campos do Word, assinale a alternativa que  melhor descreve sua finalidade.  A) São elementos que podem inserir ou atualizar  informações dinamicamente no documento.  B) Servem exclusivamente para armazenar imagens.  C) São utilizados apenas para configurar margens.  D) Funcionam somente em tabelas.  E) Impedem a atualização automática de informações.
+
+--- PAGE 68 ---
+Campos do Word podem ser utilizados em recursos como  numeração de páginas, referências e outras informações que  podem ser atualizadas conforme o documento é alterado.  A)   CERTO   B)   ERRADO
+
+--- PAGE 69 ---
+Em um documento extenso, uma   referência cruzada   pode  ser utilizada para:  A) criar uma referência dinâmica a elementos do próprio  documento, como títulos, tabelas ou figuras.  B) substituir o sistema de impressão.  C) converter texto em áudio.  D) modificar a extensão do arquivo.  E) remover todas as quebras de seção.
+
+--- PAGE 70 ---
+Uma referência cruzada pode ser atualizada quando o  elemento ao qual ela se refere sofre alterações estruturais  no documento.  A)   CERTO   B) ERRADO
+
+--- PAGE 71 ---
+Em relação à proteção de documentos no Word, assinale a  alternativa correta.  A) Toda proteção aplicada ao documento utiliza  necessariamente criptografia completa.  B) O Word possui recursos que permitem restringir  determinados tipos de edição.  C) Um documento protegido jamais poderá ser visualizado.  D) A proteção elimina automaticamente todos os  metadados.  E) A proteção impede qualquer forma de impressão.
+
+--- PAGE 72 ---
+Restringir a edição de um documento não deve ser  confundido, necessariamente, com criptografar o arquivo  para impedir seu acesso sem senha.  A)   CERTO   B) ERRADO
+
+--- PAGE 73 ---
+Um documento contém alterações feitas por vários  revisores. Para analisar sistematicamente as modificações  antes de incorporá - las ao documento final, o recurso mais  apropriado é:  A) Controlar Alterações.  B)   WordArt .  C)   AutoCorreção .  D) Colunas.  E) Zoom.
+
+--- PAGE 74 ---
+Quando o recurso Controlar Alterações está ativo, aceitar  uma alteração e rejeitar uma alteração são operações  distintas e podem produzir resultados diferentes no texto  final.  A)   CERTO   B)   ERRADO
+
+--- PAGE 75 ---
+Considere uma mala direta utilizada para gerar cartas  individualizadas para centenas de destinatários. Se o campo  que contém o nome do destinatário estiver corretamente  associado à fonte de dados, o Word poderá:  A) inserir automaticamente o valor correspondente em cada  documento gerado.  B) alterar automaticamente o sistema operacional.  C) transformar todos os nomes em imagens.  D) impedir qualquer personalização.  E) eliminar a fonte de dados.
+
+--- PAGE 76 ---
+Considere as etapas conceituais de uma Mala Direta:  1. Inserir campos de mesclagem.  2. Selecionar ou criar a fonte de dados.  3. Definir o documento principal.  4. Concluir a mesclagem.  Assinale a sequência mais adequada:  A) 3   –   2   –   1   –   4  B) 1   –   3   –   2   –   4  C) 2   –   1   –   3   –   4  D) 4   –   3   –   2   –   1  E) 3   –   1   –   4   –   2
+
+--- PAGE 77 ---
+Um usuário copia texto de uma página da Internet e o cola  em um documento do Word. O conteúdo apresenta diversas  fontes, cores e tamanhos diferentes. Para aplicar a  formatação do documento de destino ao conteúdo colado,  uma alternativa apropriada é utilizar:  A) uma opção de colagem que mantenha somente o texto.  B)   WordArt .  C) Controle de Alterações.  D) Mala Direta.  E) Quebra de seção.
+
+--- PAGE 78 ---
+As opções de colagem do Word podem determinar se a  formatação original do conteúdo copiado será mantida,  combinada ou descartada, conforme a situação.  A)   CERTO   B)   ERRADO
+
+--- PAGE 79 ---
+Em um documento contendo diferentes capítulos, um usuário  deseja garantir que cada capítulo comece em uma nova página e, ao  mesmo tempo, manter uma estrutura que permita reorganizar o  conteúdo sem depender de múltiplos pressionamentos da tecla  Enter . A solução mais adequada é utilizar:  A) quebras de página ou configurações de parágrafo apropriadas, em vez de  linhas vazias repetidas.  B) dezenas de espaços.  C) múltiplas tabulações.  D) somente o alinhamento justificado.  E) somente o zoom.
+
+--- PAGE 80 ---
+Em documentos profissionais extensos, utilizar repetidamente a  tecla   Enter   para criar espaços verticais é uma prática  estruturalmente mais adequada do que utilizar recursos próprios de  parágrafo, paginação e quebra de seção.  A)   CERTO   B)   ERRADO
+
+--- PAGE 81 ---
+No Word, o recurso   AutoTexto   é utilizado para:  A) Criar entradas reutilizáveis.  B) Controlar alterações.  C) Proteger imagens.  D) Criar planilhas.
+
+--- PAGE 82 ---
+No Word, o recurso   Hifenização   permite:  A) Dividir palavras automaticamente no final das linhas.  B) Corrigir fórmulas matemáticas.  C) Criar índices remissivos.  D) Bloquear parágrafos.
+
+--- PAGE 83 ---
+No Word, o recurso   Dicionário de Sinônimos   pode  sugerir palavras de significado semelhante para um  termo selecionado.  A)   CERTO   B)   ERRADO

@@ -1,0 +1,113 @@
+--- PAGE 1 ---
+Básico
+
+--- PAGE 2 ---
+(CEBRASPE/BACEN/ANALISTA/ 2013 )  Para   ajustar   a   célula   E 3   no   excel   de   modo   que  todo   o   conteúdo   nela   presente   seja   apresentado  em   uma   única   linha,   é   suficiente   dar   duplo   clique  entre   os   títulos   das   colunas   E   e   F  (   )   CERTO  (   )   ERRADO
+
+--- PAGE 3 ---
+No Microsoft Excel, a interseção entre uma linha  e uma coluna é chamada de:  A) Planilha  B) Pasta de trabalho  C) Célula  D) Intervalo
+
+--- PAGE 4 ---
+Qual símbolo deve ser utilizado para iniciar uma  fórmula no Excel?  A) #  B) @  C) =  D) %
+
+--- PAGE 5 ---
+CESPE   -   2012  Em uma planilha do Microsoft Excel, para se selecionar  uma linha inteira, é necessário clicar no título da linha,  que é representado por um número; e, para a seleção de  uma coluna inteira, deve - se clicar no título da coluna,  que é representado por uma letra.  ( ) Certo ( ) Errado
+
+--- PAGE 6 ---
+Se a célula   A1   possui o valor   10   e a célula   B1  possui o valor   5 , qual será o resultado da  fórmula:   =A1+B1  A)   15  B) 50  C) 105  D) Erro
+
+--- PAGE 7 ---
+Qual extensão é utilizada por padrão para salvar  uma pasta de trabalho do Microsoft Excel  (versões atuais)?  A) . docx  B) . pptx  C) . xlsx  D) . txt
+
+--- PAGE 8 ---
+Observe a fórmula abaixo:  =SOMA(A1:A4)  Essa fórmula realiza a:  A) Média dos valores entre A1 e A4.  B) Soma dos valores das células A1 até A4.  C) Multiplicação dos valores entre A1 e A4.  D) Contagem das células preenchidas entre A1 e A4.
+
+--- PAGE 9 ---
+(FEPESE,   2016 /CELESC)   Qual   é   o   nome   de   um   programa  de   informática   produzido   pela   Microsoft,   também  conhecido   como   planilha   eletrônica,   destinado   ao   cálculo  e   à   construção   de   gráficos   com   a   capacidade   de   edição,  formatação   e   personalização   de   documentos?  a)   HP   12 C  b)   Régua   de   cálculo  c)   Metodologias   ágeis  d)   Plataforma   mobile  e)   MS   Excel
+
+--- PAGE 10 ---
+Em   uma   planilha   do   Microsoft   Excel,   deseja - se   somar  os   valores   contidos   na   célula   A 1   até   a   célula   A 10 .  Qual   fórmula   correta   deve   ser   inserida   na   célula  onde   se   deseja   exibir   o   resultado   da   soma?  A)   =SOMA(A 1 : A 10 )  B)   =SOMA(A 1 +A 10 )  C)   =SOMA(A 1 - A 10 )  D)   =SOMA(A 1 ,   A 10 )
+
+--- PAGE 11 ---
+(FEPESE, 2013/SJC - SC)   O botão abaixo, presente na guia  Página Inicial, no grupo Alinhamento, do MS Excel 2013  em português, tem a função de:  a) Mesclar e   centralizer   célular   adjacentes.  b) Quebrar o texto da célula automaticamente.  c) Trocar a posição de duas colunas adjacentes.  d) Expandir a coluna corrente para exibir corretamente  todo o conteúdo.  e) Formatar o conteúdo da célula selecionada como texto.
+
+--- PAGE 12 ---
+Para   mesclar   células   em   uma   planilha   do   Excel,  selecionando   as   células   A 1   até   C 1 ,   qual  procedimento   está   correto?  A) Clique com o botão direito e selecione "Mesclar células" no  menu de contexto.  B) Seleciona as células e utiliza a opção "Mesclar" na guia "Início"  do Excel.  C) Insira a fórmula =MESCLAR(A1:C1).  D) Selecione as células e pressione simultaneamente Ctrl + M.
+
+--- PAGE 13 ---
+INTERMEDIARIO
+
+--- PAGE 14 ---
+É   possível   fixar   uma   célula   específica   em   uma  fórmula   no   Excel   para   que,   ao   copiá - la   para  outras   células,   a   referência   não   se   altere .   Qual  símbolo   deve   ser   utilizado   para   realizar   essa  fixação?  A) $  B)   @  C)   !  D) %
+
+--- PAGE 15 ---
+Suponha   que   você   deseja   multiplicar   os   valores   nas  células   B 1   e   B 2   e,   em   seguida,   subtrair   o   valor   da  célula   B 3 .   Qual   fórmula   correta   deve   ser   utilizada?  A)   =B 1   *   B 2   -   B 3  B)   =MULT(B 1 ,   B 2 )   -   B 3  C)   =SOMARPRODUTO(B 1 ,   B 2 ,   - B 3 )  D)   =B 1   x   B 2 /B 3
+
+--- PAGE 16 ---
+Ao   usar   a   função   =MÉDIA(B 1 : B 5 )   em   uma  planilha,   o   resultado   será   afetado   pela   presença  de   células   vazias   dentro   do   intervalo   B 1 : B 5 .  Assine   a   opção   correta .  A)   A   função   ignora   células   vazias   e   calcula   a   média   dos   valores  presentes .  B)   Células   vazias   são   consideradas   como   zero   no   cálculo   da   média .  C)   A   função   retorna   erro   se   houver   células   vazias   no   intervalo .  D)   Células   vazias   não   impactam   o   resultado   da   mídia .
+
+--- PAGE 17 ---
+Para   encontrar   o   valor   máximo   em   um  intervalo   de   células   no   Excel,   qual   fórmula  deve   ser   utilizada?  A)   =MAIOR(A 1 : A 10 )  B)   =MÁXIMO(A 1 : A 10 )  C)   =MÁX(A 1 : A 10 )  D)   =VALORMAX(A 1 : A 10 )
+
+--- PAGE 18 ---
+CESPE / CEBRASPE   -   2023   Julgue o item a  seguir, relativos ao Microsoft Word e ao  Microsoft Excel avançado.  “A célula de uma planilha do Microsoft Excel  pode conter dados de uma página da Internet.”  ( ) CERTO  ( ) ERRADO
+
+--- PAGE 19 ---
+Suponha   que   você   deseja   verificar   se   o   valor   na   célula  A 1   é   maior   que   o   valor   na   célula   B 1 .   Qual   fórmula  correta   deve   ser   inserida   em   outra   célula   para   realizar  essa   comparação?  A)   =SE(A 1 >B 1 ;   "Sim" ;   "Não")  B)   =MAIOR(A 1 ,   B 1 )  C)   =MENOR(A 1 ,   B 1 )  D)   =SE(A 1 <B 1 ;   "Sim" ;   "Não")
+
+--- PAGE 20 ---
+Para   contar   o   número   de   células   que  atendem   a   uma   condição   específica   em  um   intervalo,   qual   função   deve   ser  utilizada?  A)   =CONT . VALORES  B)   =CONTAR . SE  C)   =SOMASE  D)   =CONT . SE
+
+--- PAGE 21 ---
+Ao   usar   a   função   =SOMASE(B 1 : B 10 ;   "> 50 "),  qual   é   o   resultado   obtido?  A)   A   soma   de   todos   os   valores   no   intervalo   B 1 : B 10 .  B)   A   soma   dos   valores   maiores   que   50   no   intervalo   B 1 : B 10 .  C)   Um   erro,   pois   a   função   SOMASE   não   aceita   critérios   como  "> 50 " .  D)   A   soma   dos   valores   menores   ou   iguais   a   50   no   intervalo  B 1 : B 10 .
+
+--- PAGE 22 ---
+Para   calcular   a   soma   condicional   de  valores   em   um   intervalo   com   base   em  critérios   específicos,   qual   função   deve   ser  utilizada?  A) =MÉDIA  B) =SOMA  C) =CONT.VALORES  D) =SOMASE
+
+--- PAGE 23 ---
+Para   somar   os   valores   nas   células  no   MS - Excel,   qual   função   deve   ser  utilizada?  A) Função S (+)  B) Função SM  C) Função SO  D) Função SE  E) Função SOMA
+
+--- PAGE 24 ---
+Ao   usar   a   função   =SE(A 1 < 0 ;   "Negativo" ;  "Positivo")   em   uma   célula,   qual   será   o  resultado   se   o   valor   em   A 1   for   igual   a  zero?  A)   “Negativo”  B)   "Positivo"  B)   “Zero”  D)   A   função   retornará   um   erro .
+
+--- PAGE 25 ---
+AVANÇADO
+
+--- PAGE 26 ---
+CESPE   /   CEBRASPE   –   2023   -   Certo   analista   fazendário   recebeu  arquivo   em   formato   pdf   e   deverá   aproveitar   parte   das   informações  e   dos   dados   constantes   do   arquivo   para   elaborar   parecer   técnico .  Considerando   essa   situação   hipotética,   julgue   o   item   seguinte .  Se   o   arquivo   contiver   tabelas,   estas   poderão   ser   copiadas   e  editadas   no   MS   Excel,   desde   que   a   origem   dos   dados   da   tabela  tenha   sido   um   arquivo   do   MS   Excel   com   extensão   . xls .  (   )   CERTO  (   )   ERRADO
+
+--- PAGE 27 ---
+FGV   –   2023  Maria   preparou   uma   planilha   Excel,   na   qual   pretende   inserir  um   título   que   ocupe   as   células   A 1 ,   B 1 ,   C 1   e   D 1 ,   de   modo   que  o   mesmo   fique   centrado   no   referido   espaço .  A   operação   que   une   células   no   Excel   é   exibida   como :  Alternativas  A)Caixa   de   Texto,   disponível   na   guia   Inserir .  B)   Formatação   Condicional,   disponível   na   guia   Página   Inicial .  C)   Mesclar   e   Centralizar,   disponível   na   guia   Página   Inicial .  D)   Texto   para   Colunas,   disponível   na   guia   Dados .  E)   Títulos,   disponível   na   guia   Exibição .
+
+--- PAGE 28 ---
+FGV   -   2023   João   abriu   uma   nova   planilha   no   MS   Excel   e  executou   os   seguintes   passos :   digitou   na   célula   A 1   o   valor   0 ;  digitou   na   célula   A 2   o   valor   1 ;   digitou   na   célula   A 3   a   fórmula  "=A 1 +A 2 " ;   Selecionou   a   célula   A 3 ;   digitou   a   combinação   Ctrl  +   C   no   teclado ;   selecionou   a   área   A 4 : A 12 ;   digitou   a  combinação   Ctrl   +   V   no   teclado .  Ao   final   dessas   operações,   o   valor   exibido   na   célula   A 12   é :  Alternativas  A) 144  B) 89  C) 55  D) 2  E) 1
+
+--- PAGE 29 ---
+CESPE   -   2016   -   PC - PE   -   Conhecimentos   Gerais  Utilizando   o   Excel   2010 ,   um   analista   desenvolveu   e   compartilhou   com   os   demais  servidores   de   sua   seção   de   trabalho   uma   planilha   eletrônica   que   pode   ser   editada  por   todos   os   servidores   e   que,   ainda,   permite   a   identificação   do   usuário   responsável  por   realizar   a   última   modificação .   Para   compartilhar   suas   atualizações   individuais   na  planilha,   o   analista   tem   de   selecionar   a   opção   correspondente   em   Compartilhar  Pasta   de   Trabalho,   do   menu   Revisão,   do   Excel   2010 .  Com relação a essa situação hipotética, assinale a opção correta.  A) Caso dois servidores editem a mesma célula, será impossível resolver conflitos de edição.  B) Dois ou mais servidores não poderão editar o mesmo arquivo simultaneamente.  C) Se um servidor acessar a planilha para edição, este procedimento causará o bloqueio do arquivo,  de modo que outro servidor não poderá abri - lo, ainda que seja somente para consulta.  D) O Word é o único programa do Microsoft Office que permite que mais de um usuário edite,  simultaneamente, arquivos de texto.  E) A planilha poderá ser editada por mais de um servidor simultaneamente.
+
+--- PAGE 30 ---
+FGV   -   2023   -   AL - MA  Considere o seguinte trecho de uma planilha MS Excel exibida no  modo   Mostrar  Fórmulas   (guia   Fórmulas): Dado que a coluna “C” foi selecionada e excluída  completamente, assinale os valores exibidos nas células B3 e C3,  respectivamente, depois dessa operação.  A) 10 e 4.  B) 4 e 10.  C) 4 e 15.  D) 4 e 5.  E) 5 e 4.
+
+--- PAGE 31 ---
+(FEPESE,   2013 /CAU - SC)   Considere   3   células   no   MS   Excel   2010   em  português,   C 1 ,   D 1   e   E 1 ,   com   os   valores   9 ,   12   e   18 ,  respectivamente .   Considere   a   função   do   Excel   abaixo :  =OU(C1>10;D1>10;E1>10)  Assinale   a   alternativa   que   indica   corretamente   o   resultado   dessa  função .  a) 9  b)   1 ,   2 ,   8  c)   Falso,   Verdadeiro,   Verdadeiro  d)   Verdadeiro  e)   Falso
+
+--- PAGE 32 ---
+(FEPESE,   2016 /CELESC)   A   fórmula   que   permite   somar   um  conjunto   de   células   do   MS   Excel   2010   em   português   no  intervalo   A 1 : A 20 ,   apenas   se   os   números  correspondentes   em   B 1 : B 20   forem   maiores   que   zero   e   os  números   em   C 1 : C 20   forem   menores   que   dez,   é :  a) SE  b)   PROCV  c)   PROCH  d)   SOMASES  e)   SOMASE
+
+--- PAGE 33 ---
+Considere   a   fórmula   abaixo,   inserida   na   célula   C 2 :  =$A2+B$1  Ao   copiá - la   para   a   célula   D 3 ,   a   fórmula   será :  A)   = $ A 3 +C $ 1  B)   = $ B 3 +C $ 2  C)   = $ A 2 +B $ 1  D)   = $ A 3 +B $ 1
+
+--- PAGE 34 ---
+Em uma planilha, deseja - se calcular a soma apenas dos  valores maiores que 100 presentes no intervalo A1:A20.  Qual função atende corretamente ao objetivo?  A) =SOMA(A1:A20>100)  B) =SOMASE(A1:A20;">100")  C) =SOMASE(A1:A20;">100";A1:A20)  D) =SOMAR(A1:A20)
+
+--- PAGE 35 ---
+Considere:  A1 = 5   A2 = 10   A3 = 20  A fórmula =MÁXIMO(A1:A3) - MÍNIMO(A1:A3)  retornará:  A) 10  B) 15  C) 20  D) 25
+
+--- PAGE 36 ---
+Considere as Células:  A1= 4   B1= 8  A2= 6   B2= 3  Na célula C1 foi inserida a fórmula:  =SE(A1>B1;A1*B1;A1+B1)  O resultado será:  A) 32  B) 12  C) 4  D) 8
+
+--- PAGE 37 ---
+CESPE   -   2012  Em   uma   planilha   do   Microsoft   Excel,   para   se   selecionar  uma   linha   inteira,   é   necessário   clicar   no   título   da   linha,  que   é   representado   por   um   número ;   e,   para   a   seleção   de  uma   coluna   inteira,   deve - se   clicar   no   título   da   coluna,  que   é   representado   por   uma   letra .  ( ) Certo ( ) Errado
+
+--- PAGE 38 ---
+CESPE   -   2012  Um   usuário   que   deseje   que   todos   os   valores   contidos   nas  células   de   B 2   até   B 16   de   uma   planilha   Excel   sejam  automaticamente   formatados   para   o   tipo   número   e   o   formato  moeda   (R $ )   pode   fazê - lo   mediante   a   seguinte   sequência   de  ações :   selecionar   as   células   desejadas ;   clicar,   na   barra   de  ferramentas   do   Excel,   a   opção   Formato   de   Número   de  Contabilização ;   e,   por   fim,   selecionar   a   unidade   monetária  desejada .  (   )   Certo   (   )   Errado

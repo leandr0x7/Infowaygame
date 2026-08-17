@@ -4,6 +4,168 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-08-15] — Largada/preview em área plana (fora do topo)
+
+- **O que foi alterado:** `START_SCROLL=82` + `startShelfBias` no heightmap (prateleira plana com declive suave). Lobby: câmera baixa, pad de neve plano, `WinterSceneMap` abaixado/recuado (pico fora do frame).
+- **Por que foi alterado:** Pedido para tirar a visualização do topo da colina e colocar em área mais plana.
+- **Impacto no Sistema:** Spawn e linha de largada mudam de Z; relevo perto da largada fica mais suave.
+
+## [2026-08-15] — Lobby: sem mapa da corrida por trás + preview de frente
+
+- **O que foi alterado:** `GameCanvas`/`PostFX` só montam em `PLAYING`. Overlay do lobby opaco. `LobbyPreview3D` com câmera `lookAt` downhill e `WinterSceneMap` rotacionado (~180°) para mostrar a face da cena.
+- **Por que foi alterado:** Na tela de modos o mapa da pista aparecia por trás / pela traseira do diorama.
+- **Impacto no Sistema:** Lobby mais leve (sem WebGL da pista); preview isolado no card 3D.
+
+## [2026-08-15] — Linha de largada inclinada + vista da descida
+
+- **O que foi alterado:** Spawn em `START_SCROLL` com normal Three.js correta (`nz` invertido hm→three); prancha aponta −Z (descida); câmera atrás olhando downhill e re-snap na largada; clearance do solo ↑; chunks sob os pés no idle; `StartLine` (faixa + bandeiras).
+- **Por que foi alterado:** Visual inicial com board enterrada e “traseira” do mapa; pedido de largada inclinada para descer.
+- **Impacto no Sistema:** Idle e PLAYING partem na mesma pose de largada; orientação da board/câmera alinhada à pista.
+
+## [2026-08-15] — Fix: mapa estático, terreno à frente
+
+- **O que foi alterado:** Removido scroll do mundo (`WorldTravel`). Jogador/câmera avançam em −Z; chunks, gates, decor e rails ficam fixos no mundo à frente. Heightmap mapeia `hmZ = −threeZ`. Entidades spawnam à frente e não “correm” sob o player.
+- **Por que foi alterado:** Elevações apareciam por trás e o mapa parecia se mover com o personagem parado.
+- **Impacto no Sistema:** Sensação correta de descida na montanha; relevo já posicionado na frente.
+
+## [2026-08-15] — Fix: prancha no chão + boneco na deck
+
+- **O que foi alterado:** Hierarquia do `Player`: prancha fora do body (lean/compressão não afunda a board). `SnowboardCharacter` alinha pés em `BOARD_DECK_Y`. Física usa `sampleHeightFast` (igual ao mesh) + clearance `PLAYER_GROUND_OFFSET=0.12` / normal.
+- **Por que foi alterado:** Visual sob o terreno e personagem atravessando a prancha.
+- **Impacto no Sistema:** Contato visual bate com a neve renderizada; crouch só no boneco.
+
+## [2026-08-15] — Etapa 9: grind, halfpipe, tipos de neve
+
+- **O que foi alterado:** Tipos `powder`/`packed`/`ice`/`slush` com grip/drag/fluxo. Halfpipe periódico no heightmap (U + wall-ride). Rails de grind (mount por tuck/air, score tick, bail, pop-out). Visuais: cores de neve/pipe, `GrindRails`, sparks, HUD snow/pipe/GRIND.
+- **Por que foi alterado:** Etapa 9 (final) do simulador — features avançadas de park.
+- **Impacto no Sistema:** Ice escorrega mais; powder freia; pipe dá boost nas paredes; grind soma combo. Plano 1–9 completo.
+
+## [2026-08-15] — Etapa 8: VFX leve (neve, vento, rastros, pós)
+
+- **O que foi alterado:** `AtmosphereFX` (neve ambiente 64 pts, wind streaks, slope-rush). `SnowTracks` densos no skid + fade. `DynamicFog` por velocidade. `PostFXOverlay` CSS (vignette, bloom soft, shear lateral, flash de pouso). Spray um pouco maior. Sem lib de postprocessing pesada.
+- **Por que foi alterado:** Etapa 8 do simulador — atmosfera visual sem matar performance (após remoção do snowfall pesado).
+- **Impacto no Sistema:** VFX só em PLAYING; dpr continua ≤1.25. Próximo: Etapa 9 (grind, halfpipe, tipos de neve).
+
+## [2026-08-15] — Etapa 7: gates, cronômetro, linha, 2 modos
+
+- **O que foi alterado:** Modos `freeride` (timer regressivo + score) e `race` (cronômetro crescente + 12 gates). Seleção de linha Vale/Esquerda/Direita (`sampleLineCenterX`). Spawns/gates seguem a linha. Miss de gate, penalidade de tempo na Race, finish com bônus. Lobby com seletor de modo/linha; HUD adapta o relógio.
+- **Por que foi alterado:** Etapa 7 do simulador — estrutura de corrida vs freeride aberto.
+- **Impacto no Sistema:** Race termina ao resolver todos os gates (pass/miss). Freeride mantém countdown. Próximo: Etapa 8 (VFX).
+
+## [2026-08-15] — Etapa 6: combo + medidor de fluxo
+
+- **O que foi alterado:** Sistema de combo (`combo` / `comboHeat` / `maxCombo`) com janela `COMBO_WINDOW` e mult até `COMBO_MULT_MAX`. Pontos = fluxo × combo. Clean/gate/item sobem combo; Slam/obstáculo quebram; Shaky só renova a janela. HUD com barra de fluxo + badge COMBO ×N. Sync de fluxo corrigido (hit/gate sem anular carve). Game Over mostra max combo.
+- **Por que foi alterado:** Etapa 6 do simulador — score em cadeia e leitura visual do fluxo.
+- **Impacto no Sistema:** Encadear cleans/gates/itens multiplica pontos; deixar a barra de combo esfriar zera o multiplicador. Próximo: Etapa 7 (gates/timer/linha/2 modos).
+
+## [2026-08-15] — Etapa 5: pop + rotação 3 eixos + aterrissagem
+
+- **O que foi alterado:** Pop com carga (segurar Space/↑, soltar = ollie; max auto-pop). No ar: spin (Q/E), flip (W/S ou ▲▼), cork/roll (A/D). Julgamento `clean` / `shaky` / `slam` por alinhamento flip+cork e impacto. Pad de manobras com hold/release. Snapshot: `flip`, `cork`, `popCharge`, `landingGrade`, `justLanded`.
+- **Por que foi alterado:** Etapa 5 do simulador — manobras aéreas e feedback de pouso.
+- **Impacto no Sistema:** Clean sobe fluxo/pontos; Slam corta velocidade/fluxo e dá kick na câmera. Controles: segurar pop; no ar girar nos 3 eixos. Próximo: Etapa 6 (combo + medidor de fluxo).
+
+## [2026-08-15] — Etapa 4: câmera mola + FOV dinâmico
+
+- **O que foi alterado:** `CameraRig` com spring-damper em posição, look-at, roll e FOV. Punch de FOV em jump/land/skid. Constantes `CAM_SPRING_*` / `CAM_FOV_*`. Zoom manual (+/−) mantido.
+- **Por que foi alterado:** Etapa 4 do simulador — sensação de perseguição elástica e dinâmica visual.
+- **Impacto no Sistema:** Acelerar = FOV abre; carve = roll; aterrissar = “kick” de FOV. Próximo: Etapa 5 (pop/rotação/aterrissagem).
+
+## [2026-08-15] — Etapa 3: prancha alinhada à normal
+
+- **O que foi alterado:** Física guarda `normalX/Y/Z` (suavizada; upright no ar). `Player` ganha grupo `align` com quaternion da base (right/up/forward) a partir da normal + yaw. Offset Y segue `normal.y`. Body lean/tuck fica em cima do align.
+- **Por que foi alterado:** Etapa 3 do simulador — prancha acompanha a inclinação real do heightmap.
+- **Impacto no Sistema:** Visual cola no relevo; no ar a normal interpola para (0,1,0). Pronto para Etapa 4 (câmera mola/FOV).
+
+## [2026-08-15] — Etapa 2: carve/derrapagem + perf
+
+- **O que foi alterado:** Física com grip (`GRIP_CARVE`/`GRIP_SKID`), `slip`, gravidade na fall-line, spray ligado à derrapagem. Perf: `sampleHeightFast`, mesh 40×20, 6 chunks, 14 decors, `tickElapsed` 4×/s, seletores no GameUI, sem Trail, dpr≤1.25.
+- **Por que foi alterado:** Etapa 2 do simulador + aliviar hitch do heightmap/UI.
+- **Impacto no Sistema:** Steer suave = carve (fluxo sobe); steer brusco/rápido = skid (freia, mais spray).
+
+## [2026-08-15] — Removidos flocos de neve (perf)
+
+- **O que foi alterado:** Removido `Snowfall` da cena e deletado o componente (partículas + GLB).
+- **Por que foi alterado:** Estava pesado demais na corrida.
+- **Impacto no Sistema:** Menos custo de CPU/GPU; neve caindo pode voltar leve na Etapa 8 (VFX).
+
+## [2026-08-15] — Etapa 1: montanha aberta + heightmap real
+
+- **O que foi alterado:** `heightmap.ts` reescrito com FBM (relevo aberto), vale sugerido (não corredor), `sampleNormal` / `sampleSteepness`. Área jogável `TRACK_HALF_WIDTH=42`, chunks `110×56`. `ProceduralSlope` com cores por inclinação/altitude, decor nos flancos, postes só na linha sugerida.
+- **Por que foi alterado:** Plano do simulador — Etapa 1 (montanha aberta + heightmap).
+- **Impacto no Sistema:** Base pronta para Etapa 2 (carve/derrapagem) e Etapa 3 (prancha na normal). Ainda sem alinhar a board à normal.
+
+## [2026-08-15] — Carve fluido e movimento mais realista
+
+- **O que foi alterado:** Física com `yawVel` (inércia), grip de carve, deslize lateral, lean/pitch/compression no snapshot. `Player` em hierarquia root/body/board com sway, crouch e prancha alinhada ao solo. Câmera segue o lean com roll suave.
+- **Por que foi alterado:** Pedido de mais fluidez e movimentação realista do personagem.
+- **Impacto no Sistema:** Controles iguais; sensação de curva/peso/aterrissagem mais natural.
+
+## [2026-08-15] — Fix início/prancha + flocos caindo
+
+- **O que foi alterado:** Removido PathGuide (neve bugada no caminho); chunks realinhados no start; personagem trava no heightmap com offset 1.45; prancha com auto-orientação “deitada”; `Snowfall` (partículas + `snowflake.glb`); rastros só após 1.2s de warm-up; lean menor.
+- **Por que foi alterado:** Bug no início (boneco sob a neve), artefatos no caminho, prancha de lado e pedido de flocos caindo.
+- **Impacto no Sistema:** Asset `snowflake.glb` preloadado na cena de corrida.
+
+## [2026-08-15] — Pista visível, rastros, zoom e anti-afundar
+
+- **O que foi alterado:** Offset do personagem `PLAYER_GROUND_OFFSET`; pista com corduroy + borda cinza + guia ciano à frente; `SnowTracks` (rastros da prancha); zoom de câmera (+/−, scroll, teclas `=`/`-`); horizonte sem “disco-mar”; névoa/cores mais nevadas.
+- **Por que foi alterado:** Terreno parecia mar, boneco afundava, caminho ilegível e pedido de controle de câmera + rastros no chão.
+- **Impacto no Sistema:** Store ganha `cameraZoom` / `nudgeCameraZoom`.
+
+## [2026-08-15] — Personagem avança (não o mapa “passando”)
+
+- **O que foi alterado:** `WorldTravel` leva pista+player em −Z; câmera persegue com atraso (chase), FOV por velocidade e enquadramento mais baixo; horizonte com parallax lento; leve offset −Z do player com a speed.
+- **Por que foi alterado:** Sensação de personagem parado e mapa deslizando; pedido para o boarder com a prancha ir pela pista.
+- **Impacto no Sistema:** Colisões/scroll lógico iguais; só câmera, parallax e pose visual.
+
+## [2026-08-15] — Prancha GLB restaurada (classic-surf)
+
+- **O que foi alterado:** `SnowboardBoard` voltou a carregar `/models/boards/classic-surf.glb` com auto-fit (centrar, deitar, escala ~1.85u) e tint da cor escolhida em materials clonados. Transforms das skins no catálogo ajustados.
+- **Por que foi alterado:** O asset de prancha havia sido substituído por mesh procedural após o “borrão” da escala nativa; o usuário pediu o asset de volta.
+- **Impacto no Sistema:** Lobby e corrida mostram o modelo GLB; skins continuam por cor.
+
+## [2026-08-15] — Fluidez: velocidade ↓, chão sync, menos clutter
+
+- **O que foi alterado:** Velocidade base/máx reduzidas; spawn/gates mais espaçados; decor/postes rarefeitos. Chão (`SlopeChunks`) sincroniza origem mundial e reconstrói geometria ao reciclar + plano de neve de fundo. Heightmap contínuo com bank L/R nas curvas. HUD enxuto no topo; pad de manobras compacto. Câmera/física com lerp mais suave.
+- **Por que foi alterado:** Correção de terreno dessincronizado, ritmo rápido demais e excesso de informação na tela/pista.
+- **Impacto no Sistema:** Timer inicial 75s; sensação de corrida mais lenta e inclinada nas curvas.
+
+## [2026-08-15] — Pista com curvas/descidas + botões de manobra
+
+- **O que foi alterado:** Heightmap por segmentos (reta → descida → curva → reta…), sem moguls constantes. Decor/entidades usam `sampleDecorHeight` + Y travado (sem “pulo”). `ManeuverPad` (Jump / Spin ←→ / Tuck) + teclas Espaço/Q/E/Shift via `maneuverBridge`. Postes e árvores seguem o centro curvo da piste.
+- **Por que foi alterado:** Pedido de menos ondulação, ritmo pista (curvas/descidas/retas), assets estáveis e controles de manobra na UI.
+- **Impacto no Sistema:** Rampas auto-jump só em pontos raros; salto principal é manual. Controles touch de virar ignoram toques nos botões `data-maneuver`.
+
+## [2026-08-15] — Pista, ondulações, pulos e spawn fluido
+
+- **O que foi alterado:** Pista visual (cor + postes vermelho/azul). Heightmap com bancos, ondulações e rampas de salto. Física com airborne + burst de neve. Árvores/props em pool de refs (48 slots, sem setState). Entidades (`WorldEntities`) movem em refs — fim do “pulsar”. Escalas de árvores/troncos/placas aumentadas; assets `snow-tree`, `tree-snow-jakers`, `dead-tree-large`, `house` no catálogo.
+- **Por que foi alterado:** Fluidez, caminho tipo pista com laterais livres, e feedback ao passar em ondulações.
+- **Impacto no Sistema:** Controles iguais; salto automático em rampas/crestas (+bônus de pontos).
+
+## [2026-08-15] — Fix borrão da prancha sobre o personagem
+
+- **O que foi alterado:** Prancha GLB (escala nativa enorme + `colorTint`) substituída por `SnowboardBoard` procedural. `GlbModel` agora clona materials antes de tint/emissive (evita corromper cache compartilhado).
+- **Por que foi alterado:** O mesh da prancha cobria o personagem com a cor escolhida, impossibilitando ver o modelo.
+- **Impacto no Sistema:** Skins de prancha continuam por cor; asset `classic-surf.glb` fica só no catálogo (não renderizado no Player).
+
+## [2026-08-15] — Freeride physics + terreno híbrido
+
+- **O que foi alterado:** Removidas 3 faixas. Física em `useSnowboardPhysics` (yaw, speed, playerX, heightmap). `ProceduralSlope` + `CameraRig` na corrida. `WinterSceneMap` (OBJ) no lobby. `FreerideHUD` (pontos/fluxo/kmh/gates). Gates, spray/trilha. Fix `GlbModel` (sem dispose compartilhado; filtro shadow meshes). Mapa em `public/models/maps/winter-scene/`.
+- **Por que foi alterado:** Alcançar gameplay freeride estilo referência (movimento livre + métricas).
+- **Impacto no Sistema:** Controles: ←→/AD contínuos e drag touch. Timer base 60s. Ranking/RPC inalterados.
+
+## [2026-08-15] — Snowboard: assets GLB + lobby de loadout
+
+- **O que foi alterado:** 40 modelos `.glb` organizados em `public/models/` (characters, boards, collectibles, obstacles, environment). Catálogo `src/features/snowboard-game/config/assets.ts`, preload em `config/preload.ts`, componentes `GlbModel`, `CollectibleItem`, `ObstacleItem`, `EnvironmentProps`, `LobbySelector`, `LobbyPreview3D`. Store `useSnowboardLoadout` (personagem + prancha, persist localStorage). `Player.tsx` carrega GLB dinâmico via `useGLTF`.
+- **Por que foi alterado:** Integrar assets 3D reais e lobby de seleção antes da corrida (Data Avalanche / Hardware Runner).
+- **Impacto no Sistema:** Bundle 3D maior; preload no mount do canvas. Mountain Cabin `.obj` reservado (converter para GLB). Acesso em `/jogo/snowboard`.
+
+## [2026-08-15] — Minigame Snowboard Data Run
+
+- **O que foi alterado:** Feature `src/features/snowboard-game/` (R3F + Zustand), rota `/jogo/snowboard`, deps `three`/`@react-three/fiber`/`@react-three/drei`/`zustand`. Migration `20260830_snowboard_minigame.sql` (`snowboard_partidas`, `snowboard_melhores`, RPCs `finalizar_snowboard_partida` e `listar_ranking_snowboard`, `xp_fonte` `snowboard`). AppShell fullscreen para `/jogo/*`. Tipos em `database.ts`. Seção em `INFO_ARCH.md`.
+- **Por que foi alterado:** Minigame arcade estilo endless runner no gelo, isolado da Arena, com ranking próprio e recompensas de XP/moedas.
+- **Impacto no Sistema:** Aplicar migration no Supabase remoto. Acesso via URL direta `/jogo/snowboard` (sem botão no hub). Bundle 3D carregado sob demanda (`dynamic` + `ssr: false`).
+
 ## [2026-08-14] — Ícone circular Infoway (favicon + PWA)
 
 - **O que foi alterado:** Nova logo branca em fundo preto aplicada como círculo em `public/icon-192x192.png`, `icon-512x512.png`, `favicon.png` / `favicon.ico`, `apple-touch-icon.png` e `icon-maskable-512x512.png`. Script `scripts/gen_app_icons.js`. Metadata em `src/app/layout.tsx`.

@@ -52,6 +52,19 @@ Os alunos podem escolher por qual assunto querem navegar dentro destas 7 trilhas
 - **Avançar** sempre disponível; **Pular** bloqueado por **15 segundos**, com aviso para não pular e não ficar perdido.
 - Progresso em `localStorage` (`infoplay-area-tours-v1`). Não exibir durante foco de partida da Arena.
 
+### Minigame Snowboard Data Run (isolado)
+
+- **Rota:** `/jogo/snowboard` (acesso direto por URL; sem card no hub por enquanto).
+- **Stack:** React Three Fiber + Zustand em `src/features/snowboard-game/`.
+- **Gameplay:** freeride (sem 3 faixas) — `playerX` + `yaw` + speed com heightmap procedural; gates, fluxo (multiplicador), HUD km/h.
+- **Terreno híbrido:** WinterScene OBJ no lobby (`WinterSceneMap`); pista procedural larga na corrida (`ProceduralSlope`).
+- **Assets:** catálogo em `config/assets.ts`; modelos em `public/models/` (characters, boards, collectibles, obstacles, environment, maps). Preload seletivo via `config/preload.ts`.
+- **Lobby:** seleção de personagem e prancha (`useSnowboardLoadout`, persist `infoplay-snowboard-loadout-v1`) na tela inicial antes de iniciar.
+- **Regra:** **Não** entra no pool da Arena, Duelo, Competição nem em `atividades`. Ranking e partidas são **próprios**.
+- **Tabelas:** `snowboard_partidas` (log), `snowboard_melhores` (recorde por aluno).
+- **RPCs:** `finalizar_snowboard_partida(p_pontuacao, p_itens, p_duracao_seg)` — XP (`fonte = snowboard`, até 150/run), moedas (+5 recorde pessoal; +10/+5/+3 top 3 semanal global); `listar_ranking_snowboard(p_escopo)` — escopos `global` e `turma`.
+- **UI:** fullscreen em `/jogo/*` (AppShell oculta nav/stats).
+
 ---
 
 ## 3. Padrão de evolução pedagógica (variantes de questões)

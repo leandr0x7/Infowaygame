@@ -1,0 +1,92 @@
+{
+  "lote": 80,
+  "internal_pairs_ge_050": 4,
+  "internal_top": [
+    {
+      "sim": 1,
+      "a": 52,
+      "b": 53,
+      "ca": "SE+E (ambas)",
+      "cb": "SE+OU (uma)",
+      "ea": "Considere: A1 = 80 B1 = 60 A fórmula =SE(E(A1>=70;B1>=70);\"OK\";\"NÃO\") retornará:",
+      "eb": "Considere: A1 = 80 B1 = 60 A fórmula =SE (OU( A1>=70;B1>=70);\"OK\";\"NÃO\") retornará:"
+    },
+    {
+      "sim": 0.6,
+      "a": 17,
+      "b": 60,
+      "ca": "MÁXIMO",
+      "cb": "ARRED",
+      "ea": "A função MÁXIMO é utilizada para:",
+      "eb": "A função ARRED é utilizada para:"
+    },
+    {
+      "sim": 0.5,
+      "a": 27,
+      "b": 55,
+      "ca": "Precedência * sobre +",
+      "cb": "SOMASE >=10",
+      "ea": "Considere A1 = 20 e A2 = 10 . A fórmula =A1+A2*2 retorna:",
+      "eb": "Considere A1:A4 = 5, 8, 12 e 20. A fórmula =SOMASE(A1:A4;\">=10\";A1:A4) retorna:"
+    },
+    {
+      "sim": 0.5,
+      "a": 45,
+      "b": 46,
+      "ca": "$C7 coluna absoluta",
+      "cb": "D$9 linha absoluta",
+      "ea": "A referência $C7 possui:",
+      "eb": "A referência D$9 possui:"
+    }
+  ],
+  "vs_bank_ge_040": 4,
+  "vs_bank_top": [
+    {
+      "sim": 0.75,
+      "page": 4,
+      "decisao": "nova",
+      "conceito": "Colunas=letras / linhas=números",
+      "pdf": "No Excel, as colunas são identificadas por letras e as linhas por números.",
+      "banco": "As linhas do Excel são identificadas por números (1, 2, 3...).",
+      "tipo_banco": "verdadeiro_falso"
+    },
+    {
+      "sim": 0.42,
+      "page": 5,
+      "decisao": "nova",
+      "conceito": "Fórmula começa com =",
+      "pdf": "Para iniciar uma fórmula convencionalmente no Excel, utiliza - se o símbolo:",
+      "banco": "Qual caractere devemos digitar para INICIAR uma fórmula no Excel?",
+      "tipo_banco": "multipla_escolha"
+    },
+    {
+      "sim": 0.4,
+      "page": 9,
+      "decisao": "nova",
+      "conceito": "MÍNIMO = menor valor",
+      "pdf": "Complete corretamente: A função =MÍNIMO(B2:B8) retorna o ______ valor numérico encontrado no intervalo.",
+      "banco": "A função =MÍNIMO(B3:E3) retorna qual valor?",
+      "tipo_banco": "multipla_escolha"
+    },
+    {
+      "sim": 0.4,
+      "page": 29,
+      "decisao": "variante",
+      "conceito": "SE básico (APROVADO)",
+      "pdf": "Considere A1 = 15. A fórmula =SE(A1>=10;\"APROVADO\";\"REPROVADO\") retornará:",
+      "banco": "Na fórmula =SE(F3>=7;\"Aprovado\";\"Reprovado\"), se F3 for 8, o resultado é \"Aprovado\".",
+      "tipo_banco": "verdadeiro_falso"
+    }
+  ],
+  "vs_bank_alta_ge_055": [
+    {
+      "sim": 0.75,
+      "page": 4,
+      "decisao": "nova",
+      "conceito": "Colunas=letras / linhas=números",
+      "pdf": "No Excel, as colunas são identificadas por letras e as linhas por números.",
+      "banco": "As linhas do Excel são identificadas por números (1, 2, 3...).",
+      "tipo_banco": "verdadeiro_falso"
+    }
+  ]
+}

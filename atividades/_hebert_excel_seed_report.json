@@ -1,0 +1,1391 @@
+{
+  "migration": "supabase/migrations/20260824_seed_hebert_excel.sql",
+  "total_questoes": 75,
+  "licoes": 15,
+  "pageToQid": {
+    "3": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000001",
+      "qSeq": 1,
+      "tipo": "multipla_escolha",
+      "lesson": 0
+    },
+    "7": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000002",
+      "qSeq": 2,
+      "tipo": "multipla_escolha",
+      "lesson": 0
+    },
+    "9": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000011",
+      "qSeq": 11,
+      "tipo": "complete_lacuna",
+      "lesson": 2
+    },
+    "10": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000012",
+      "qSeq": 12,
+      "tipo": "verdadeiro_falso",
+      "lesson": 2
+    },
+    "13": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000003",
+      "qSeq": 3,
+      "tipo": "multipla_escolha",
+      "lesson": 0
+    },
+    "14": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000004",
+      "qSeq": 4,
+      "tipo": "verdadeiro_falso",
+      "lesson": 0
+    },
+    "15": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000005",
+      "qSeq": 5,
+      "tipo": "verdadeiro_falso",
+      "lesson": 0
+    },
+    "18": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000006",
+      "qSeq": 6,
+      "tipo": "verdadeiro_falso",
+      "lesson": 1
+    },
+    "19": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000007",
+      "qSeq": 7,
+      "tipo": "multipla_escolha",
+      "lesson": 1
+    },
+    "20": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000008",
+      "qSeq": 8,
+      "tipo": "multipla_escolha",
+      "lesson": 1
+    },
+    "21": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000013",
+      "qSeq": 13,
+      "tipo": "verdadeiro_falso",
+      "lesson": 2
+    },
+    "22": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000014",
+      "qSeq": 14,
+      "tipo": "multipla_escolha",
+      "lesson": 2
+    },
+    "23": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000016",
+      "qSeq": 16,
+      "tipo": "multipla_escolha",
+      "lesson": 3
+    },
+    "24": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000017",
+      "qSeq": 17,
+      "tipo": "multipla_escolha",
+      "lesson": 3
+    },
+    "25": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000009",
+      "qSeq": 9,
+      "tipo": "verdadeiro_falso",
+      "lesson": 1
+    },
+    "26": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000010",
+      "qSeq": 10,
+      "tipo": "multipla_escolha",
+      "lesson": 1
+    },
+    "27": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000015",
+      "qSeq": 15,
+      "tipo": "multipla_escolha",
+      "lesson": 2
+    },
+    "29": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000018",
+      "qSeq": 18,
+      "tipo": "multipla_escolha",
+      "lesson": 3
+    },
+    "30": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000019",
+      "qSeq": 19,
+      "tipo": "verdadeiro_falso",
+      "lesson": 3
+    },
+    "31": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000020",
+      "qSeq": 20,
+      "tipo": "multipla_escolha",
+      "lesson": 3
+    },
+    "32": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000021",
+      "qSeq": 21,
+      "tipo": "multipla_escolha",
+      "lesson": 4
+    },
+    "33": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000022",
+      "qSeq": 22,
+      "tipo": "verdadeiro_falso",
+      "lesson": 4
+    },
+    "34": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000023",
+      "qSeq": 23,
+      "tipo": "multipla_escolha",
+      "lesson": 4
+    },
+    "35": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000024",
+      "qSeq": 24,
+      "tipo": "multipla_escolha",
+      "lesson": 4
+    },
+    "36": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000025",
+      "qSeq": 25,
+      "tipo": "multipla_escolha",
+      "lesson": 4
+    },
+    "37": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000026",
+      "qSeq": 26,
+      "tipo": "multipla_escolha",
+      "lesson": 5
+    },
+    "38": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000027",
+      "qSeq": 27,
+      "tipo": "verdadeiro_falso",
+      "lesson": 5
+    },
+    "39": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000028",
+      "qSeq": 28,
+      "tipo": "multipla_escolha",
+      "lesson": 5
+    },
+    "40": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000029",
+      "qSeq": 29,
+      "tipo": "multipla_escolha",
+      "lesson": 5
+    },
+    "41": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000030",
+      "qSeq": 30,
+      "tipo": "verdadeiro_falso",
+      "lesson": 5
+    },
+    "42": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000031",
+      "qSeq": 31,
+      "tipo": "multipla_escolha",
+      "lesson": 6
+    },
+    "43": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000032",
+      "qSeq": 32,
+      "tipo": "multipla_escolha",
+      "lesson": 6
+    },
+    "44": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000033",
+      "qSeq": 33,
+      "tipo": "multipla_escolha",
+      "lesson": 6
+    },
+    "45": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000034",
+      "qSeq": 34,
+      "tipo": "multipla_escolha",
+      "lesson": 6
+    },
+    "46": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000035",
+      "qSeq": 35,
+      "tipo": "multipla_escolha",
+      "lesson": 6
+    },
+    "47": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000036",
+      "qSeq": 36,
+      "tipo": "verdadeiro_falso",
+      "lesson": 7
+    },
+    "48": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000037",
+      "qSeq": 37,
+      "tipo": "multipla_escolha",
+      "lesson": 7
+    },
+    "49": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000038",
+      "qSeq": 38,
+      "tipo": "verdadeiro_falso",
+      "lesson": 7
+    },
+    "50": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000039",
+      "qSeq": 39,
+      "tipo": "multipla_escolha",
+      "lesson": 7
+    },
+    "51": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000040",
+      "qSeq": 40,
+      "tipo": "multipla_escolha",
+      "lesson": 7
+    },
+    "52": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000041",
+      "qSeq": 41,
+      "tipo": "multipla_escolha",
+      "lesson": 8
+    },
+    "53": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000042",
+      "qSeq": 42,
+      "tipo": "multipla_escolha",
+      "lesson": 8
+    },
+    "54": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000043",
+      "qSeq": 43,
+      "tipo": "verdadeiro_falso",
+      "lesson": 8
+    },
+    "55": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000044",
+      "qSeq": 44,
+      "tipo": "multipla_escolha",
+      "lesson": 8
+    },
+    "56": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000045",
+      "qSeq": 45,
+      "tipo": "multipla_escolha",
+      "lesson": 8
+    },
+    "57": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000046",
+      "qSeq": 46,
+      "tipo": "verdadeiro_falso",
+      "lesson": 9
+    },
+    "58": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000047",
+      "qSeq": 47,
+      "tipo": "multipla_escolha",
+      "lesson": 9
+    },
+    "59": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000048",
+      "qSeq": 48,
+      "tipo": "multipla_escolha",
+      "lesson": 9
+    },
+    "60": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000049",
+      "qSeq": 49,
+      "tipo": "multipla_escolha",
+      "lesson": 9
+    },
+    "61": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000050",
+      "qSeq": 50,
+      "tipo": "verdadeiro_falso",
+      "lesson": 9
+    },
+    "62": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000051",
+      "qSeq": 51,
+      "tipo": "multipla_escolha",
+      "lesson": 10
+    },
+    "63": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000052",
+      "qSeq": 52,
+      "tipo": "multipla_escolha",
+      "lesson": 10
+    },
+    "64": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000053",
+      "qSeq": 53,
+      "tipo": "verdadeiro_falso",
+      "lesson": 10
+    },
+    "65": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000054",
+      "qSeq": 54,
+      "tipo": "multipla_escolha",
+      "lesson": 10
+    },
+    "66": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000056",
+      "qSeq": 56,
+      "tipo": "verdadeiro_falso",
+      "lesson": 11
+    },
+    "67": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000057",
+      "qSeq": 57,
+      "tipo": "verdadeiro_falso",
+      "lesson": 11
+    },
+    "68": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000055",
+      "qSeq": 55,
+      "tipo": "multipla_escolha",
+      "lesson": 10
+    },
+    "70": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000058",
+      "qSeq": 58,
+      "tipo": "verdadeiro_falso",
+      "lesson": 11
+    },
+    "71": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000059",
+      "qSeq": 59,
+      "tipo": "multipla_escolha",
+      "lesson": 11
+    },
+    "72": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000060",
+      "qSeq": 60,
+      "tipo": "verdadeiro_falso",
+      "lesson": 11
+    },
+    "73": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000061",
+      "qSeq": 61,
+      "tipo": "multipla_escolha",
+      "lesson": 12
+    },
+    "74": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000062",
+      "qSeq": 62,
+      "tipo": "multipla_escolha",
+      "lesson": 12
+    },
+    "75": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000063",
+      "qSeq": 63,
+      "tipo": "multipla_escolha",
+      "lesson": 12
+    },
+    "76": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000064",
+      "qSeq": 64,
+      "tipo": "verdadeiro_falso",
+      "lesson": 12
+    },
+    "77": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000065",
+      "qSeq": 65,
+      "tipo": "multipla_escolha",
+      "lesson": 12
+    },
+    "78": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000066",
+      "qSeq": 66,
+      "tipo": "multipla_escolha",
+      "lesson": 13
+    },
+    "79": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000067",
+      "qSeq": 67,
+      "tipo": "multipla_escolha",
+      "lesson": 13
+    },
+    "80": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000068",
+      "qSeq": 68,
+      "tipo": "verdadeiro_falso",
+      "lesson": 13
+    },
+    "81": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000069",
+      "qSeq": 69,
+      "tipo": "multipla_escolha",
+      "lesson": 13
+    },
+    "82": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000070",
+      "qSeq": 70,
+      "tipo": "multipla_escolha",
+      "lesson": 13
+    },
+    "83": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000071",
+      "qSeq": 71,
+      "tipo": "multipla_escolha",
+      "lesson": 14
+    },
+    "84": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000072",
+      "qSeq": 72,
+      "tipo": "multipla_escolha",
+      "lesson": 14
+    },
+    "85": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000073",
+      "qSeq": 73,
+      "tipo": "verdadeiro_falso",
+      "lesson": 14
+    },
+    "86": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000074",
+      "qSeq": 74,
+      "tipo": "multipla_escolha",
+      "lesson": 14
+    },
+    "87": {
+      "qid": "c6c6c6c6-0000-4000-8000-000000000075",
+      "qSeq": 75,
+      "tipo": "multipla_escolha",
+      "lesson": 14
+    }
+  },
+  "lessons": [
+    {
+      "titulo": "Células, arquivos e seleção",
+      "pages": [
+        3,
+        7,
+        13,
+        14,
+        15
+      ],
+      "qids": [
+        "c6c6c6c6-0000-4000-8000-000000000001",
+        "c6c6c6c6-0000-4000-8000-000000000002",
+        "c6c6c6c6-0000-4000-8000-000000000003",
+        "c6c6c6c6-0000-4000-8000-000000000004",
+        "c6c6c6c6-0000-4000-8000-000000000005"
+      ]
+    },
+    {
+      "titulo": "Edição e formatação de células",
+      "pages": [
+        18,
+        19,
+        20,
+        25,
+        26
+      ],
+      "qids": [
+        "c6c6c6c6-0000-4000-8000-000000000006",
+        "c6c6c6c6-0000-4000-8000-000000000007",
+        "c6c6c6c6-0000-4000-8000-000000000008",
+        "c6c6c6c6-0000-4000-8000-000000000009",
+        "c6c6c6c6-0000-4000-8000-000000000010"
+      ]
+    },
+    {
+      "titulo": "Mesclar, mínimo e precedência",
+      "pages": [
+        9,
+        10,
+        21,
+        22,
+        27
+      ],
+      "qids": [
+        "c6c6c6c6-0000-4000-8000-000000000011",
+        "c6c6c6c6-0000-4000-8000-000000000012",
+        "c6c6c6c6-0000-4000-8000-000000000013",
+        "c6c6c6c6-0000-4000-8000-000000000014",
+        "c6c6c6c6-0000-4000-8000-000000000015"
+      ]
+    },
+    {
+      "titulo": "Intervalos, SOMA e lógica OU/E",
+      "pages": [
+        23,
+        24,
+        29,
+        30,
+        31
+      ],
+      "qids": [
+        "c6c6c6c6-0000-4000-8000-000000000016",
+        "c6c6c6c6-0000-4000-8000-000000000017",
+        "c6c6c6c6-0000-4000-8000-000000000018",
+        "c6c6c6c6-0000-4000-8000-000000000019",
+        "c6c6c6c6-0000-4000-8000-000000000020"
+      ]
+    },
+    {
+      "titulo": "SE, MÍNIMO e CONT.SE",
+      "pages": [
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "qids": [
+        "c6c6c6c6-0000-4000-8000-000000000021",
+        "c6c6c6c6-0000-4000-8000-000000000022",
+        "c6c6c6c6-0000-4000-8000-000000000023",
+        "c6c6c6c6-0000-4000-8000-000000000024",
+        "c6c6c6c6-0000-4000-8000-000000000025"
+      ]
+    },
+    {
+      "titulo": "CONT.SE, SOMASE e outras planilhas",
+      "pages": [
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "qids": [
+        "c6c6c6c6-0000-4000-8000-000000000026",
+        "c6c6c6c6-0000-4000-8000-000000000027",
+        "c6c6c6c6-0000-4000-8000-000000000028",
+        "c6c6c6c6-0000-4000-8000-000000000029",
+        "c6c6c6c6-0000-4000-8000-000000000030"
+      ]
+    },
+    {
+      "titulo": "Referências relativas e absolutas",
+      "pages": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "qids": [
+        "c6c6c6c6-0000-4000-8000-000000000031",
+        "c6c6c6c6-0000-4000-8000-000000000032",
+        "c6c6c6c6-0000-4000-8000-000000000033",
+        "c6c6c6c6-0000-4000-8000-000000000034",
+        "c6c6c6c6-0000-4000-8000-000000000035"
+      ]
+    },
+    {
+      "titulo": "Cópias mistas e SE aninhado",
+      "pages": [
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "qids": [
+        "c6c6c6c6-0000-4000-8000-000000000036",
+        "c6c6c6c6-0000-4000-8000-000000000037",
+        "c6c6c6c6-0000-4000-8000-000000000038",
+        "c6c6c6c6-0000-4000-8000-000000000039",
+        "c6c6c6c6-0000-4000-8000-000000000040"
+      ]
+    },
+    {
+      "titulo": "E, OU e SOMASE na prática",
+      "pages": [
+        52,
+        53,
+        54,
+        55,
+        56
+      ],
+      "qids": [
+        "c6c6c6c6-0000-4000-8000-000000000041",
+        "c6c6c6c6-0000-4000-8000-000000000042",
+        "c6c6c6c6-0000-4000-8000-000000000043",
+        "c6c6c6c6-0000-4000-8000-000000000044",
+        "c6c6c6c6-0000-4000-8000-000000000045"
+      ]
+    },
+    {
+      "titulo": "Texto, ARRED e valor vs exibição",
+      "pages": [
+        57,
+        58,
+        59,
+        60,
+        61
+      ],
+      "qids": [
+        "c6c6c6c6-0000-4000-8000-000000000046",
+        "c6c6c6c6-0000-4000-8000-000000000047",
+        "c6c6c6c6-0000-4000-8000-000000000048",
+        "c6c6c6c6-0000-4000-8000-000000000049",
+        "c6c6c6c6-0000-4000-8000-000000000050"
+      ]
+    },
+    {
+      "titulo": "Filtro, classificação e Tabela",
+      "pages": [
+        62,
+        63,
+        64,
+        65,
+        68
+      ],
+      "qids": [
+        "c6c6c6c6-0000-4000-8000-000000000051",
+        "c6c6c6c6-0000-4000-8000-000000000052",
+        "c6c6c6c6-0000-4000-8000-000000000053",
+        "c6c6c6c6-0000-4000-8000-000000000054",
+        "c6c6c6c6-0000-4000-8000-000000000055"
+      ]
+    },
+    {
+      "titulo": "Exclusões e taxa absoluta",
+      "pages": [
+        66,
+        67,
+        70,
+        71,
+        72
+      ],
+      "qids": [
+        "c6c6c6c6-0000-4000-8000-000000000056",
+        "c6c6c6c6-0000-4000-8000-000000000057",
+        "c6c6c6c6-0000-4000-8000-000000000058",
+        "c6c6c6c6-0000-4000-8000-000000000059",
+        "c6c6c6c6-0000-4000-8000-000000000060"
+      ]
+    },
+    {
+      "titulo": "SE composto e célula vazia",
+      "pages": [
+        73,
+        74,
+        75,
+        76,
+        77
+      ],
+      "qids": [
+        "c6c6c6c6-0000-4000-8000-000000000061",
+        "c6c6c6c6-0000-4000-8000-000000000062",
+        "c6c6c6c6-0000-4000-8000-000000000063",
+        "c6c6c6c6-0000-4000-8000-000000000064",
+        "c6c6c6c6-0000-4000-8000-000000000065"
+      ]
+    },
+    {
+      "titulo": "Tipos de referência e erros",
+      "pages": [
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "qids": [
+        "c6c6c6c6-0000-4000-8000-000000000066",
+        "c6c6c6c6-0000-4000-8000-000000000067",
+        "c6c6c6c6-0000-4000-8000-000000000068",
+        "c6c6c6c6-0000-4000-8000-000000000069",
+        "c6c6c6c6-0000-4000-8000-000000000070"
+      ]
+    },
+    {
+      "titulo": "SOMASES, CONT.SES e MÉDIASE",
+      "pages": [
+        83,
+        84,
+        85,
+        86,
+        87
+      ],
+      "qids": [
+        "c6c6c6c6-0000-4000-8000-000000000071",
+        "c6c6c6c6-0000-4000-8000-000000000072",
+        "c6c6c6c6-0000-4000-8000-000000000073",
+        "c6c6c6c6-0000-4000-8000-000000000074",
+        "c6c6c6c6-0000-4000-8000-000000000075"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "page": 3,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000001",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Referência D7 (coluna+linha)",
+      "lesson": "Células, arquivos e seleção",
+      "lessonIdx": 0
+    },
+    {
+      "page": 7,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000002",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Extensão .xlsx",
+      "lesson": "Células, arquivos e seleção",
+      "lessonIdx": 0
+    },
+    {
+      "page": 13,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000003",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Selecionar coluna (letra)",
+      "lesson": "Células, arquivos e seleção",
+      "lessonIdx": 0
+    },
+    {
+      "page": 14,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000004",
+      "tipo": "verdadeiro_falso",
+      "dif": "basico",
+      "conceito": "Clicar nº seleciona linha",
+      "lesson": "Células, arquivos e seleção",
+      "lessonIdx": 0
+    },
+    {
+      "page": 15,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000005",
+      "tipo": "verdadeiro_falso",
+      "dif": "basico",
+      "conceito": "Célula: tipos de conteúdo",
+      "lesson": "Células, arquivos e seleção",
+      "lessonIdx": 0
+    },
+    {
+      "page": 18,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000006",
+      "tipo": "verdadeiro_falso",
+      "dif": "basico",
+      "conceito": "Exibido ≠ fórmula armazenada",
+      "lesson": "Edição e formatação de células",
+      "lessonIdx": 1
+    },
+    {
+      "page": 19,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000007",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Quebrar texto automaticamente",
+      "lesson": "Edição e formatação de células",
+      "lessonIdx": 1
+    },
+    {
+      "page": 20,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000008",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Ajuste automático de coluna",
+      "lesson": "Edição e formatação de células",
+      "lessonIdx": 1
+    },
+    {
+      "page": 25,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000009",
+      "tipo": "verdadeiro_falso",
+      "dif": "basico",
+      "conceito": "Editar na barra de fórmulas",
+      "lesson": "Edição e formatação de células",
+      "lessonIdx": 1
+    },
+    {
+      "page": 26,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000010",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "F2 edita célula",
+      "lesson": "Edição e formatação de células",
+      "lessonIdx": 1
+    },
+    {
+      "page": 9,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000011",
+      "tipo": "complete_lacuna",
+      "dif": "basico",
+      "conceito": "MÍNIMO = menor valor",
+      "lesson": "Mesclar, mínimo e precedência",
+      "lessonIdx": 2
+    },
+    {
+      "page": 10,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000012",
+      "tipo": "verdadeiro_falso",
+      "dif": "basico",
+      "conceito": "SOMA aceita intervalo",
+      "lesson": "Mesclar, mínimo e precedência",
+      "lessonIdx": 2
+    },
+    {
+      "page": 21,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000013",
+      "tipo": "verdadeiro_falso",
+      "dif": "basico",
+      "conceito": "Mesclar células",
+      "lesson": "Mesclar, mínimo e precedência",
+      "lessonIdx": 2
+    },
+    {
+      "page": 22,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000014",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Mesclar e Centralizar",
+      "lesson": "Mesclar, mínimo e precedência",
+      "lessonIdx": 2
+    },
+    {
+      "page": 27,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000015",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Precedência * sobre +",
+      "lesson": "Mesclar, mínimo e precedência",
+      "lessonIdx": 2
+    },
+    {
+      "page": 23,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000016",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "SOMA(C2:C6) intervalo",
+      "lesson": "Intervalos, SOMA e lógica OU/E",
+      "lessonIdx": 3
+    },
+    {
+      "page": 24,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000017",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Notação A1:A10",
+      "lesson": "Intervalos, SOMA e lógica OU/E",
+      "lessonIdx": 3
+    },
+    {
+      "page": 29,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000018",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "SE básico (APROVADO)",
+      "lesson": "Intervalos, SOMA e lógica OU/E",
+      "lessonIdx": 3
+    },
+    {
+      "page": 30,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000019",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "OU: pelo menos uma verdadeira",
+      "lesson": "Intervalos, SOMA e lógica OU/E",
+      "lessonIdx": 3
+    },
+    {
+      "page": 31,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000020",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "E vs OU",
+      "lesson": "Intervalos, SOMA e lógica OU/E",
+      "lessonIdx": 3
+    },
+    {
+      "page": 32,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000021",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "SE com 6,5 → Reprovado",
+      "lesson": "SE, MÍNIMO e CONT.SE",
+      "lessonIdx": 4
+    },
+    {
+      "page": 33,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000022",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "SE com ramos diferentes",
+      "lesson": "SE, MÍNIMO e CONT.SE",
+      "lessonIdx": 4
+    },
+    {
+      "page": 34,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000023",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "MÍNIMO(A1:B1)",
+      "lesson": "SE, MÍNIMO e CONT.SE",
+      "lessonIdx": 4
+    },
+    {
+      "page": 35,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000024",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "CONT.SE (conceito)",
+      "lesson": "SE, MÍNIMO e CONT.SE",
+      "lessonIdx": 4
+    },
+    {
+      "page": 36,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000025",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "CONT.SE contagem =9",
+      "lesson": "SE, MÍNIMO e CONT.SE",
+      "lessonIdx": 4
+    },
+    {
+      "page": 37,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000026",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "CONT.SE >10",
+      "lesson": "CONT.SE, SOMASE e outras planilhas",
+      "lessonIdx": 5
+    },
+    {
+      "page": 38,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000027",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "SOMASE com critério",
+      "lesson": "CONT.SE, SOMASE e outras planilhas",
+      "lessonIdx": 5
+    },
+    {
+      "page": 39,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000028",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "SOMASE >25",
+      "lesson": "CONT.SE, SOMASE e outras planilhas",
+      "lessonIdx": 5
+    },
+    {
+      "page": 40,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000029",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "SOMASES (vários critérios)",
+      "lesson": "CONT.SE, SOMASE e outras planilhas",
+      "lessonIdx": 5
+    },
+    {
+      "page": 41,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000030",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "Referência a outra planilha",
+      "lesson": "CONT.SE, SOMASE e outras planilhas",
+      "lessonIdx": 5
+    },
+    {
+      "page": 42,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000031",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Cópia relativa A2+B2→A3+B3",
+      "lesson": "Referências relativas e absolutas",
+      "lessonIdx": 6
+    },
+    {
+      "page": 43,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000032",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "$A$1+B1 ao copiar",
+      "lesson": "Referências relativas e absolutas",
+      "lessonIdx": 6
+    },
+    {
+      "page": 44,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000033",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Símbolo $ fixa referência",
+      "lesson": "Referências relativas e absolutas",
+      "lessonIdx": 6
+    },
+    {
+      "page": 45,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000034",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "$C7 coluna absoluta",
+      "lesson": "Referências relativas e absolutas",
+      "lessonIdx": 6
+    },
+    {
+      "page": 46,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000035",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "D$9 linha absoluta",
+      "lesson": "Referências relativas e absolutas",
+      "lessonIdx": 6
+    },
+    {
+      "page": 47,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000036",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "$B$4 não muda ao copiar",
+      "lesson": "Cópias mistas e SE aninhado",
+      "lessonIdx": 7
+    },
+    {
+      "page": 48,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000037",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Cópia mista $A3+B$2",
+      "lesson": "Cópias mistas e SE aninhado",
+      "lessonIdx": 7
+    },
+    {
+      "page": 49,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000038",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "SE combina com outras funções",
+      "lesson": "Cópias mistas e SE aninhado",
+      "lessonIdx": 7
+    },
+    {
+      "page": 50,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000039",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "SE aninhado (nota A/B/C)",
+      "lesson": "Cópias mistas e SE aninhado",
+      "lessonIdx": 7
+    },
+    {
+      "page": 51,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000040",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Nome: SE aninhado",
+      "lesson": "Cópias mistas e SE aninhado",
+      "lessonIdx": 7
+    },
+    {
+      "page": 52,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000041",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "SE+E (ambas)",
+      "lesson": "E, OU e SOMASE na prática",
+      "lessonIdx": 8
+    },
+    {
+      "page": 53,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000042",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "SE+OU (uma)",
+      "lesson": "E, OU e SOMASE na prática",
+      "lessonIdx": 8
+    },
+    {
+      "page": 54,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000043",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "E: todas verdadeiras",
+      "lesson": "E, OU e SOMASE na prática",
+      "lessonIdx": 8
+    },
+    {
+      "page": 55,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000044",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "SOMASE >=10",
+      "lesson": "E, OU e SOMASE na prática",
+      "lessonIdx": 8
+    },
+    {
+      "page": 56,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000045",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "SOMASE salários por critério",
+      "lesson": "E, OU e SOMASE na prática",
+      "lessonIdx": 8
+    },
+    {
+      "page": 57,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000046",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "CONT.VALORES conta texto",
+      "lesson": "Texto, ARRED e valor vs exibição",
+      "lessonIdx": 9
+    },
+    {
+      "page": 58,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000047",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Operador & concatenação",
+      "lesson": "Texto, ARRED e valor vs exibição",
+      "lessonIdx": 9
+    },
+    {
+      "page": 59,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000048",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Concatenar João Silva",
+      "lesson": "Texto, ARRED e valor vs exibição",
+      "lessonIdx": 9
+    },
+    {
+      "page": 60,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000049",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "ARRED",
+      "lesson": "Texto, ARRED e valor vs exibição",
+      "lessonIdx": 9
+    },
+    {
+      "page": 61,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000050",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "Casas decimais ≠ valor armazenado",
+      "lesson": "Texto, ARRED e valor vs exibição",
+      "lessonIdx": 9
+    },
+    {
+      "page": 62,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000051",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Exibição 15,67",
+      "lesson": "Filtro, classificação e Tabela",
+      "lessonIdx": 10
+    },
+    {
+      "page": 63,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000052",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Formatação condicional",
+      "lesson": "Filtro, classificação e Tabela",
+      "lessonIdx": 10
+    },
+    {
+      "page": 64,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000053",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "Classificar crescente/decrescente",
+      "lesson": "Filtro, classificação e Tabela",
+      "lessonIdx": 10
+    },
+    {
+      "page": 65,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000054",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Filtro por nota >8",
+      "lesson": "Filtro, classificação e Tabela",
+      "lessonIdx": 10
+    },
+    {
+      "page": 68,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000055",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Tabela do Excel",
+      "lesson": "Filtro, classificação e Tabela",
+      "lessonIdx": 10
+    },
+    {
+      "page": 66,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000056",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "Excluir coluna afeta fórmulas",
+      "lesson": "Exclusões e taxa absoluta",
+      "lessonIdx": 11
+    },
+    {
+      "page": 67,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000057",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "Ajuste de fórmula ao excluir coluna",
+      "lesson": "Exclusões e taxa absoluta",
+      "lessonIdx": 11
+    },
+    {
+      "page": 70,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000058",
+      "tipo": "verdadeiro_falso",
+      "dif": "avancado",
+      "conceito": "Absoluta + relativa juntas",
+      "lesson": "Exclusões e taxa absoluta",
+      "lessonIdx": 11
+    },
+    {
+      "page": 71,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000059",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Taxa em $F$1 * B2",
+      "lesson": "Exclusões e taxa absoluta",
+      "lessonIdx": 11
+    },
+    {
+      "page": 72,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000060",
+      "tipo": "verdadeiro_falso",
+      "dif": "avancado",
+      "conceito": "SOMASES múltiplos critérios",
+      "lesson": "Exclusões e taxa absoluta",
+      "lessonIdx": 11
+    },
+    {
+      "page": 73,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000061",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "SE+OU+E combinados",
+      "lesson": "SE composto e célula vazia",
+      "lessonIdx": 12
+    },
+    {
+      "page": 74,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000062",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "SE aninhado X/Y/Z",
+      "lesson": "SE composto e célula vazia",
+      "lessonIdx": 12
+    },
+    {
+      "page": 75,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000063",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "SE célula vazia",
+      "lesson": "SE composto e célula vazia",
+      "lessonIdx": 12
+    },
+    {
+      "page": 76,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000064",
+      "tipo": "verdadeiro_falso",
+      "dif": "avancado",
+      "conceito": "Fórmula pode testar vazio",
+      "lesson": "SE composto e célula vazia",
+      "lessonIdx": 12
+    },
+    {
+      "page": 77,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000065",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "SE+E ambas para AUTORIZADO",
+      "lesson": "SE composto e célula vazia",
+      "lessonIdx": 12
+    },
+    {
+      "page": 78,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000066",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Classificar $A$1 B$2 $C3 D4",
+      "lesson": "Tipos de referência e erros",
+      "lessonIdx": 13
+    },
+    {
+      "page": 79,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000067",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "SOMA dois intervalos",
+      "lesson": "Tipos de referência e erros",
+      "lessonIdx": 13
+    },
+    {
+      "page": 80,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000068",
+      "tipo": "verdadeiro_falso",
+      "dif": "avancado",
+      "conceito": "MÉDIA ignora vazias (não como 0)",
+      "lesson": "Tipos de referência e erros",
+      "lessonIdx": 13
+    },
+    {
+      "page": 81,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000069",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Erro #DIV/0!",
+      "lesson": "Tipos de referência e erros",
+      "lessonIdx": 13
+    },
+    {
+      "page": 82,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000070",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Erro #REF!",
+      "lesson": "Tipos de referência e erros",
+      "lessonIdx": 13
+    },
+    {
+      "page": 83,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000071",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Erro #NOME?",
+      "lesson": "SOMASES, CONT.SES e MÉDIASE",
+      "lessonIdx": 14
+    },
+    {
+      "page": 84,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000072",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "SOMASES cenário multi-critério",
+      "lesson": "SOMASES, CONT.SES e MÉDIASE",
+      "lessonIdx": 14
+    },
+    {
+      "page": 85,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000073",
+      "tipo": "verdadeiro_falso",
+      "dif": "avancado",
+      "conceito": "CONT.SES múltiplos critérios",
+      "lesson": "SOMASES, CONT.SES e MÉDIASE",
+      "lessonIdx": 14
+    },
+    {
+      "page": 86,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000074",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "SE+CONT.SE composto",
+      "lesson": "SOMASES, CONT.SES e MÉDIASE",
+      "lessonIdx": 14
+    },
+    {
+      "page": 87,
+      "qid": "c6c6c6c6-0000-4000-8000-000000000075",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "MÉDIASE",
+      "lesson": "SOMASES, CONT.SES e MÉDIASE",
+      "lessonIdx": 14
+    }
+  ]
+}

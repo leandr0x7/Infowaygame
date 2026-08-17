@@ -1,0 +1,239 @@
+--- PAGE 1 ---
+Básico
+
+--- PAGE 2 ---
+A segurança digital busca proteger informações e recursos  computacionais contra ameaças que possam comprometer  sua utilização. Nesse contexto, um dos objetivos  fundamentais da segurança da informação é preservar:  A) exclusivamente a velocidade de processamento dos  computadores.  B) a confidencialidade, a integridade e a disponibilidade das  informações.  C) apenas os arquivos armazenados localmente.  D) somente as senhas utilizadas pelos usuários.  E) exclusivamente os equipamentos físicos.
+
+--- PAGE 3 ---
+A confidencialidade está relacionada à garantia de que uma  informação somente seja acessada por pessoas, processos  ou entidades devidamente autorizados.  A) CERTO   B)ERRADO
+
+--- PAGE 4 ---
+A propriedade de segurança da informação responsável por  assegurar que os dados não sejam alterados indevidamente  é denominada __________.  A) disponibilidade  B) autenticidade  C) integridade  D) confidencialidade  E) escalabilidade
+
+--- PAGE 5 ---
+Um usuário deixa seu computador desbloqueado ao se  afastar temporariamente de sua estação de trabalho.  Considerando princípios básicos de segurança digital, essa  conduta:  A) elimina a necessidade de autenticação posterior.  B) pode permitir acesso indevido às informações disponíveis na  sessão.  C) aumenta automaticamente a disponibilidade do sistema.  D) impede ataques de engenharia social.  E) garante a confidencialidade dos arquivos.
+
+--- PAGE 6 ---
+Uma senha composta apenas por informações facilmente  relacionadas ao usuário, como nome, data de nascimento ou  nome de familiar, tende a ser mais segura do que uma senha  aleatória de maior complexidade.  A)   CERTO   B) ERRADO
+
+--- PAGE 7 ---
+Assinale a alternativa que apresenta uma característica  desejável para uma senha segura.  A) Ser igual ao nome de usuário.  B) Ser reutilizada em todos os serviços.  C) Conter informações públicas sobre o usuário.  D) Ser suficientemente longa e difícil de adivinhar.  E) Ser compartilhada com colegas de trabalho.
+
+--- PAGE 8 ---
+Considere as etapas abaixo relacionadas ao tratamento de  uma senha comprometida:  1. Alterar a senha comprometida.  2. Identificar que a credencial foi exposta.  3. Verificar outras contas que utilizavam a mesma senha.  4. Substituir a senha também nos demais serviços afetados.  Assinale a sequência mais adequada.  A) 1   –   2   –   3   –   4  B) 2   –   1   –   3   –   4  C) 3   –   4   –   2   –   1  D) 4   –   3   –   1   –   2  E) 2   –   3   –   4   –   1
+
+--- PAGE 9 ---
+O termo   phishing   está associado principalmente:  A) à criação de cópias de segurança.  B) à tentativa fraudulenta de obter informações por meio de  mensagens ou páginas enganosas.  C) à atualização automática do sistema operacional.  D) à compactação de arquivos.  E) ao aumento da velocidade da rede.
+
+--- PAGE 10 ---
+Uma mensagem fraudulenta pode utilizar logotipos, nomes  e elementos visuais de empresas legítimas para aumentar a  aparência de autenticidade.  A)   CERTO   B)   ERRADO
+
+--- PAGE 11 ---
+O software desenvolvido especificamente para causar  danos, obter acesso indevido ou realizar atividades  maliciosas em um sistema é genericamente denominado  __________.  A) firmware  B) malware  C) freeware  D) middleware  E) shareware
+
+--- PAGE 12 ---
+Qual alternativa apresenta apenas exemplos de malware?  A) Vírus,   worm   e   ransomware .  B) Firewall, antivírus e VPN.  C) Backup, firewall e autenticação   multifator .  D) Navegador, antivírus e sistema operacional.  E) Proxy, backup e criptografia.
+
+--- PAGE 13 ---
+Todo vírus de computador necessariamente se espalha de  forma independente pela rede, sem depender da execução  ou interação com outro arquivo ou programa.  A)   CERTO   B) ERRADO
+
+--- PAGE 14 ---
+Um   worm   diferencia - se de um vírus tradicional  principalmente porque:  A) não pode causar danos ao sistema.  B) é exclusivamente utilizado para proteger redes.  C) pode possuir capacidade de propagação automática pela rede.  D) somente existe em dispositivos móveis.  E) depende obrigatoriamente de um editor de textos.
+
+--- PAGE 15 ---
+O   ransomware   é um tipo de malware que pode impedir o  acesso aos dados da vítima, frequentemente mediante  criptografia, e exigir pagamento para suposta recuperação.  A)   CERTO   B) ERRADO
+
+--- PAGE 16 ---
+O uso de autenticação   multifator   tem como principal  finalidade:  A) eliminar completamente a necessidade de senhas em qualquer  sistema.  B) adicionar diferentes fatores de verificação à autenticação.  C) aumentar a capacidade de armazenamento do computador.  D) impedir exclusivamente ataques físicos.  E) substituir todas as atualizações de segurança.
+
+--- PAGE 17 ---
+Em uma autenticação   multifator , os fatores podem envolver  algo que o usuário __________, algo que __________ ou  algo que o usuário __________.  A) possui; conhece; é  B) conhece; possui; é  C) instala; conhece; compartilha  D) possui; compartilha; instala  E) conhece; instala; possui
+
+--- PAGE 18 ---
+Receber um código de autenticação por SMS significa, por si  só, que uma conta está absolutamente protegida contra  qualquer forma de comprometimento.  A)   CERTO   B) ERRADO
+
+--- PAGE 19 ---
+A principal finalidade de um firewall é:  A) substituir o sistema operacional.  B) controlar e filtrar determinados fluxos de comunicação de rede conforme  regras estabelecidas.  C) criar documentos automaticamente.  D) recuperar arquivos apagados.  E) aumentar a memória RAM.
+
+--- PAGE 20 ---
+Um firewall pode ser utilizado para controlar conexões de  rede de acordo com regras previamente estabelecidas.  A)   CERTO   B) ERRADO
+
+--- PAGE 21 ---
+Sobre atualizações de segurança de um sistema operacional,  assinale a alternativa correta.  A) São desnecessárias quando o computador possui antivírus.  B) Podem corrigir vulnerabilidades conhecidas.  C) Devem ser evitadas para preservar versões antigas dos  programas.  D) Servem somente para alterar a aparência do sistema.  E) Eliminam a necessidade de realizar backups.
+
+--- PAGE 22 ---
+Manter o sistema operacional e os aplicativos atualizados  pode reduzir a exposição a vulnerabilidades já conhecidas.  A)   CERTO   B)   ERRADO
+
+--- PAGE 23 ---
+No contexto de segurança digital, um backup é:  A) uma cópia de dados destinada a possibilitar recuperação em caso de perda  ou comprometimento.  B) um mecanismo exclusivo de autenticação.  C) um programa utilizado somente para detectar vírus.  D) uma forma de impedir qualquer ataque cibernético.  E) uma técnica utilizada exclusivamente para criptografar senhas.
+
+--- PAGE 24 ---
+A existência de um backup significa que um computador não  poderá ser infectado por   ransomware .  A)   CERTO   B)   ERRADO
+
+--- PAGE 25 ---
+A engenharia social explora principalmente:  A) falhas exclusivamente físicas em discos rígidos.  B) vulnerabilidades humanas para induzir comportamentos favoráveis ao  atacante.  C) exclusivamente erros matemáticos de processadores.  D) apenas falhas no sistema de arquivos.  E) exclusivamente problemas de energia elétrica.
+
+--- PAGE 26 ---
+A tentativa de obter informações confidenciais enganando  diretamente uma pessoa, por exemplo por meio de uma  falsa solicitação de suporte técnico, constitui uma forma de  __________.  A) virtualização  B) engenharia social  C) desfragmentação  D) compressão  E) redundância
+
+--- PAGE 27 ---
+INTERMEDIARIO
+
+--- PAGE 28 ---
+Um usuário recebe um e - mail aparentemente enviado por um banco  informando que sua conta será bloqueada caso ele não confirme  imediatamente seus dados por meio de um link. A mensagem utiliza tom de  urgência e solicita senha.  A conduta mais segura é:  A) clicar no link e confirmar os dados.  B) responder ao remetente solicitando confirmação.  C) acessar o banco por meio de um canal oficial, sem utilizar o link recebido.  D) encaminhar a mensagem para outros usuários.  E) fornecer somente a senha, sem informar o restante dos dados.
+
+--- PAGE 29 ---
+A utilização de HTTPS garante que o site acessado seja necessariamente  legítimo e que o conteúdo apresentado não seja utilizado para aplicar golpes.  A)   CERTO   B)   ERRAD O
+
+--- PAGE 30 ---
+Sobre HTTPS, é correto afirmar que ele:  A) garante que todo conteúdo do site seja verdadeiro.  B) fornece proteção criptográfica à comunicação entre cliente e servidor,  quando corretamente implementado.  C) impede qualquer tipo de   phishing .  D) substitui antivírus e firewall.  E) garante que o usuário esteja acessando uma empresa legítima.
+
+--- PAGE 31 ---
+Considere uma situação em que um usuário suspeita que uma  mensagem seja um   phishing . Para analisá - la de forma prudente,  considere:  1. Verificar cuidadosamente o remetente e o endereço real dos links.  2. Evitar clicar em links ou abrir anexos suspeitos.  3. Confirmar a solicitação por um canal oficial independente.  4. Caso seja confirmada como fraude, realizar o procedimento  adequado de denúncia ou exclusão.  A ordem mais adequada é:  A) 2   –   1   –   3   –   4  B) 1   –   2   –   3   –   4  C) 3   –   1   –   2   –   4  D) 4   –   3   –   2   –   1  E) 1   –   3   –   4   –   2
+
+--- PAGE 32 ---
+A reutilização de senhas aumenta o impacto potencial de um  vazamento, pois uma credencial obtida em um serviço pode  ser testada em outros serviços.  A)   CERTO   B)   ERRADO
+
+--- PAGE 33 ---
+No contexto de segurança digital, o princípio do   menor  privilégio   recomenda que:  A) todos os usuários tenham privilégios administrativos.  B) cada usuário receba apenas os privilégios necessários para  desempenhar suas funções.  C) nenhum usuário utilize senha.  D) os arquivos sejam sempre públicos.  E) os sistemas operacionais sejam executados sem atualizações.
+
+--- PAGE 34 ---
+Conceder privilégios administrativos a todos os usuários de um  computador é uma prática recomendada porque elimina restrições  e, consequentemente, aumenta a segurança.  A)   CERTO   B)   ERRAD O
+
+--- PAGE 35 ---
+Em um computador com Windows utilizado por diversos usuários,  qual prática tende a contribuir para a segurança?  A) Utilizar uma única conta administrativa compartilhada.  B) Desativar mecanismos de autenticação.  C) Utilizar contas individuais com permissões adequadas às funções de cada  usuário.  D) Compartilhar a senha de administrador.  E) Manter todos os usuários com acesso irrestrito.
+
+--- PAGE 36 ---
+O princípio segundo o qual uma informação deve estar acessível  quando necessária a usuários autorizados está relacionado à  __________.  A) integridade  B) confidencialidade  C) disponibilidade  D) anonimização  E) obsolescência
+
+--- PAGE 37 ---
+Um arquivo é alterado por uma pessoa não autorizada, mas  continua acessível aos usuários. Qual propriedade da segurança da  informação foi diretamente comprometida?  A) Disponibilidade.  B) Integridade.  C) Confidencialidade.  D) Portabilidade.  E) Escalabilidade.
+
+--- PAGE 38 ---
+Se uma informação permanece disponível, mas pode ser modificada  por usuários não autorizados, sua integridade pode estar  comprometida mesmo que sua disponibilidade seja preservada.  A)   CERTO   B)   ERRAD O
+
+--- PAGE 39 ---
+Um funcionário recebe uma ligação de uma pessoa que se identifica  como integrante da equipe de suporte de TI e solicita sua senha  administrativa para “corrigir uma falha urgente”. Essa situação  caracteriza principalmente:  A) backup incremental.  B) engenharia social.  C) criptografia assimétrica.  D) redundância de dados.  E) autenticação   multifator .
+
+--- PAGE 40 ---
+Um atacante pode utilizar informações disponíveis publicamente  sobre uma vítima para tornar uma tentativa de engenharia social  mais convincente.  A)   CERTO   B)   ERRAD O
+
+--- PAGE 41 ---
+Um usuário conecta ao computador uma unidade USB encontrada  em local público. Sob a perspectiva da segurança digital, a principal  preocupação é:  A) a possibilidade de o dispositivo conter arquivos ou softwares  maliciosos.  B) a obrigatoriedade de formatação do Windows.  C) a redução automática da capacidade do processador.  D) o aumento da velocidade da internet.  E) a alteração da resolução do monitor.
+
+--- PAGE 42 ---
+Dispositivos removíveis desconhecidos devem ser tratados com  cautela, pois podem ser utilizados como vetor para introdução de  códigos maliciosos.  A)   CERTO   B)   ERRAD O
+
+--- PAGE 43 ---
+Uma diferença importante entre autenticação e autorização é que:  A) autenticação verifica identidade, enquanto autorização define permissões  de acesso.  B) autenticação define permissões, enquanto autorização verifica identidade.  C) ambas são exatamente o mesmo processo.  D) autorização ocorre exclusivamente antes da autenticação.  E) autenticação é utilizada somente em redes sem fio.
+
+--- PAGE 44 ---
+O processo destinado a verificar se determinado usuário é  realmente quem afirma ser é denominado __________.  A) autorização  B) autenticação  C) auditoria  D) criptografia  E) compressão
+
+--- PAGE 45 ---
+Depois que um usuário é autenticado, ele necessariamente possui  autorização para acessar todos os recursos existentes no sistema.  A)   CERTO   B)   ERRAD O
+
+--- PAGE 46 ---
+Um usuário possui permissão para ler determinado documento,  mas não possui permissão para modificá - lo. Nesse caso, o controle  de acesso está permitindo:  A) somente escrita.  B) somente leitura.  C) execução administrativa.  D) alteração de proprietário.  E) exclusão obrigatória.
+
+--- PAGE 47 ---
+A criptografia pode ser utilizada para:  A) transformar dados de modo que somente entidades autorizadas, com os  meios apropriados, possam recuperar seu conteúdo original.  B) eliminar definitivamente qualquer risco de ataque.  C) impedir que um computador seja furtado.  D) substituir a autenticação.  E) garantir que uma senha nunca seja descoberta.
+
+--- PAGE 48 ---
+A criptografia, isoladamente, não elimina todos os riscos de  segurança, pois sistemas criptográficos podem ser utilizados dentro  de ambientes que ainda possuem outras vulnerabilidades.  A)   CERTO   B)   ERRADO
+
+--- PAGE 49 ---
+Sobre cópias de segurança, assinale a alternativa   INCORRETA .  A) Backups podem auxiliar na recuperação após perda de dados.  B) Backups podem ser importantes em cenários envolvendo ransomware.  C) Uma única cópia armazenada no mesmo equipamento é uma estratégia de  proteção completa contra qualquer incidente.  D) Backups devem ser protegidos contra acesso não autorizado.  E) É importante verificar se os dados podem realmente ser restaurados.
+
+--- PAGE 50 ---
+Um backup que nunca foi testado quanto à possibilidade de  restauração pode não fornecer a segurança esperada em uma  situação de recuperação.  A) CERTO   B) ERRADO
+
+--- PAGE 51 ---
+Uma política de segurança recomenda que usuários não instalem  programas obtidos de fontes desconhecidas. O principal objetivo  dessa recomendação é:  A) reduzir o risco de execução de software malicioso ou adulterado.  B) aumentar a capacidade do disco.  C) impedir a atualização do Windows.  D) eliminar a necessidade de antivírus.  E) aumentar a velocidade do processador.
+
+--- PAGE 52 ---
+Em uma abordagem básica de resposta a um incidente envolvendo  possível malware, considere:  1. Identificar sinais de comprometimento.  2. Isolar o equipamento quando apropriado.  3. Investigar e realizar procedimentos de recuperação.  4. Adotar medidas para reduzir a possibilidade de recorrência.  A sequência lógica é:  A) 1   –   2   –   3   –   4  B) 2   –   1   –   4   –   3  C) 3   –   2   –   1   –   4  D) 4   –   3   –   2   –   1  E) 1   –   3   –   2   –   4
+
+--- PAGE 53 ---
+Desconectar um computador suspeito de comprometimento da  rede pode, dependendo do incidente, contribuir para limitar  determinadas formas de comunicação do malware.  A)   CERTO   B)   ERRAD O
+
+--- PAGE 54 ---
+Um navegador apresenta um alerta indicando que o certificado de  segurança de determinado site não pôde ser validado. A atitude  mais prudente é:  A) ignorar o alerta sempre que o site parecer visualmente legítimo.  B) inserir imediatamente dados bancários.  C) investigar a causa do alerta antes de prosseguir.  D) desativar os mecanismos de segurança do navegador.  E) instalar qualquer certificado sugerido por uma página  desconhecida.
+
+--- PAGE 55 ---
+Ataques de segurança digital podem explorar tanto vulnerabilidades  técnicas quanto falhas humanas e organizacionais.  A)   CERTO   B)   ERRAD O
+
+--- PAGE 56 ---
+Qual das situações representa melhor uma política de   defesa em  profundidade ?  A) Confiar exclusivamente em um antivírus.  B) Utilizar múltiplas camadas de proteção, como controle de acesso,  atualizações, firewall, backups e conscientização dos usuários.  C) Utilizar apenas senhas longas.  D) Bloquear completamente o acesso à internet de todos os computadores.  E) Utilizar somente criptografia.  Gabarito: B
+
+--- PAGE 57 ---
+AVANÇADO
+
+--- PAGE 58 ---
+A utilização simultânea de diversos mecanismos de segurança  garante que um sistema esteja imune a ataques, desde que pelo  menos um deles permaneça funcionando.  A)   CERTO   B)   ERRAD O
+
+--- PAGE 59 ---
+Um atacante obtém a senha de um usuário por meio de   phishing . A  conta utiliza autenticação   multifator   baseada em um segundo fator.  Nesse cenário, é correto afirmar que:  A) o   phishing   deixa de representar qualquer risco.  B) a autenticação   multifator   pode dificultar o comprometimento, embora determinados  ataques possam tentar contornar ou explorar o segundo fator.  C) a senha obtida torna automaticamente o segundo fator inútil.  D) o usuário não precisa mais verificar mensagens recebidas.  E) o segundo fator impede qualquer tipo de fraude.
+
+--- PAGE 60 ---
+A autenticação   multifator   constitui uma camada adicional de  proteção, mas não deve ser interpretada como garantia absoluta  contra comprometimento de contas.  A)   CERTO   B)   ERRAD O
+
+--- PAGE 61 ---
+Um usuário recebe uma mensagem com um link que aparenta  direcioná - lo para determinado serviço, mas o endereço real do link  aponta para um domínio diferente. Essa característica deve ser  considerada:  A) evidência suficiente para concluir, sem qualquer outra análise,  que o computador está infectado.  B) um possível indicador de   phishing   ou fraude.  C) prova de que o site é legítimo.  D) um mecanismo normal de backup.  E) uma característica obrigatória do HTTPS.
+
+--- PAGE 62 ---
+Um processo de análise de uma possível página de   phishing   pode  seguir as seguintes ações:  1. Examinar o endereço real do site.  2. Evitar inserir credenciais enquanto houver dúvida.  3. Confirmar o serviço por meio de um canal oficial.  4. Prosseguir somente após verificar a legitimidade da página.  Assinale a sequência mais apropriada.  A) 1   –   2   –   3   –   4  B) 2   –   1   –   4   –   3  C) 4   –   3   –   2   –   1  D) 3   –   4   –   1   –   2  E) 1   –   3   –   4   –   2
+
+--- PAGE 63 ---
+Um sistema apresenta uma vulnerabilidade conhecida para a qual já  existe uma atualização de segurança. O administrador decide não  aplicar a correção porque “nenhum ataque foi observado até o  momento”.  Essa decisão:  A) elimina o risco por ausência de incidentes anteriores.  B) é adequada porque vulnerabilidades conhecidas não representam ameaça.  C) mantém uma exposição desnecessária a uma vulnerabilidade conhecida.  D) substitui a necessidade de monitoramento.  E) aumenta automaticamente a confidencialidade.
+
+--- PAGE 64 ---
+A ausência de evidência de exploração de uma vulnerabilidade não  significa necessariamente ausência de risco.  A)   CERTO   B)   ERRAD O
+
+--- PAGE 65 ---
+Em relação ao princípio do menor privilégio, considere:  I. Um usuário deve receber somente as permissões necessárias para  sua função.  II. Privilégios administrativos devem ser concedidos  indiscriminadamente para facilitar tarefas.  III. Reduzir privilégios pode limitar o impacto de determinados  comprometimentos.  Está correto o que se afirma em:  A) I apenas.  B) II apenas.  C) I e III apenas.  D) II e III apenas.  E) I, II e III.
+
+--- PAGE 66 ---
+Caso um malware seja executado utilizando uma conta com  privilégios elevados, suas possibilidades de causar alterações no  sistema podem ser maiores do que seriam com privilégios restritos,  dependendo das características do ambiente.  A)   CERTO   B)   ERRAD A
+
+--- PAGE 67 ---
+Uma organização armazena seus backups exclusivamente em uma  pasta do mesmo computador que contém os arquivos originais.  Após uma infecção por   ransomware , tanto os arquivos originais  quanto os backups são criptografados.  A principal falha dessa estratégia foi:  A) utilização de autenticação   multifator .  B) ausência de segregação adequada das cópias de segurança.  C) excesso de disponibilidade.  D) uso obrigatório de firewall.  E) utilização de senhas diferentes.
+
+--- PAGE 68 ---
+Para aumentar a resiliência contra determinados incidentes,  backups podem ser mantidos em locais ou meios separados do  sistema principal, reduzindo a possibilidade de comprometimento  simultâneo.  A)   CERTO   B)   ERRADO
+
+--- PAGE 69 ---
+Um usuário afirma: “Meu computador está seguro porque tenho  antivírus instalado”. A avaliação mais adequada dessa afirmação é:  A) correta, pois o antivírus elimina todos os riscos.  B) correta apenas se o computador utilizar Windows.  C) incompleta, pois segurança depende de múltiplos controles e  comportamentos, além da proteção   antimalware .  D) incorreta porque antivírus não possui nenhuma utilidade.  E) correta apenas quando não há acesso à internet.
+
+--- PAGE 70 ---
+A estratégia de utilizar diferentes controles de segurança de modo  que a falha de uma camada não implique necessariamente no  comprometimento imediato de todo o ambiente é conhecida como  defesa em __________.  A) superfície  B) profundidade  C) sequência  D) isolamento  E) redundância
+
+--- PAGE 71 ---
+Questão 70   —   Múltipla escolha  Em uma análise de segurança, um usuário possui acesso legítimo a  determinado arquivo confidencial, mas posteriormente copia o  arquivo para um local não autorizado. Nesse caso, a situação  demonstra que:  A) autenticação e autorização tornam impossível o uso indevido de  informações por usuários legítimos.  B) controles de acesso podem precisar ser complementados por outros  mecanismos de monitoramento e proteção.  C) a confidencialidade deixa de ser relevante após a autenticação.  D) apenas o firewall pode impedir o problema.  E) backups impedem a cópia não autorizada.
+
+--- PAGE 72 ---
+Um usuário autenticado pode representar um risco de segurança,  seja por ação intencional, seja por erro, comprometimento de sua  conta ou manipulação por engenharia social.  A)   CERTO   B)   ERRAD O
+
+--- PAGE 73 ---
+Um atacante envia uma mensagem cuidadosamente personalizada  utilizando o nome do destinatário, informações sobre seu cargo e  referência a um projeto real da organização. A técnica empregada  representa principalmente:  A)   phishing   genérico sem personalização.  B) engenharia social direcionada.  C) backup diferencial.  D) criptografia de disco.  E) autenticação biométrica.  Gabarito: B
+
+--- PAGE 74 ---
+Considere as afirmações:  I. Confidencialidade está relacionada ao acesso autorizado à  informação.  II. Integridade está relacionada à manutenção da exatidão e  consistência da informação.  III. Disponibilidade está relacionada ao acesso à informação quando  necessário e autorizado.  Está correto o que se afirma em:  A) I apenas.  B) II apenas.  C) I e II apenas.  D) II e III apenas.  E) I, II e III.
+
+--- PAGE 75 ---
+Considere um cenário em que uma organização detecta possível  comprometimento de uma estação Windows. Entre as ações abaixo:  1. Identificar e avaliar o incidente.  2. Conter o incidente, quando apropriado.  3. Erradicar a causa e recuperar o ambiente.  4. Avaliar o ocorrido e implementar melhorias.  A sequência mais coerente de resposta é:  A) 1   –   2   –   3   –   4  B) 2   –   3   –   1   –   4  C) 4   –   1   –   2   –   3  D) 3   –   2   –   4   –   1  E) 1   –   3   –   2   –   4
+
+--- PAGE 76 ---
+Um usuário instala um aplicativo aparentemente gratuito obtido em  um site não oficial. O programa funciona normalmente, mas  também instala componentes adicionais sem informar claramente o  usuário.  “Do ponto de vista da segurança, essa situação demonstra  principalmente a importância de:”  A) instalar softwares somente de fontes confiáveis e verificar o que está sendo  instalado.  B) desativar todas as atualizações.  C) utilizar a mesma senha em todos os serviços.  D) conceder privilégios administrativos a todos os aplicativos.  E) ignorar alertas do sistema operacional.
+
+--- PAGE 77 ---
+Um software legítimo obtido de uma fonte não confiável pode  representar risco caso tenha sido adulterado ou substituído por  uma versão maliciosa.  A)   CERTO   B)   ERRAD O
+
+--- PAGE 78 ---
+Em um ambiente Windows, determinado usuário recebe uma  solicitação de elevação de privilégios para que um programa possa  realizar alterações no sistema. Considerando boas práticas de  segurança, o usuário deve:  A) sempre aceitar a solicitação, pois ela é proveniente do próprio Windows.  B) rejeitar todas as solicitações sem analisar o contexto.  C) verificar a origem e a necessidade da ação antes de conceder privilégios  elevados.  D) fornecer sua senha a qualquer programa que solicite acesso.  E) desativar permanentemente os mecanismos de controle de conta.
+
+--- PAGE 79 ---
+O simples fato de uma solicitação de elevação de privilégios ser  apresentada pelo sistema operacional não significa que o programa  que a solicitou seja necessariamente confiável.  A)   CERTO   B)ERRADO
+
+--- PAGE 80 ---
+A autenticação   multifator   reduz o risco de comprometimento de contas, mas  não elimina   a possibilidade de ataques que explorem outros fatores ou  mecanismos de acesso.  A)   CERTO   B)   ERRADO

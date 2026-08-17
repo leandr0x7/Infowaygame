@@ -1,0 +1,941 @@
+{
+  "total": 81,
+  "byNivel": {
+    "basico": 16,
+    "intermediario": 43,
+    "avancado": 22
+  },
+  "byTipo": {
+    "verdadeiro_falso": 8,
+    "multipla_escolha": 64,
+    "complete_lacuna_candidata": 5,
+    "ordenacao_candidata": 4
+  },
+  "byTag": {
+    "lixeira_exclusao": 33,
+    "botoes_janela": 5,
+    "win_l": 15,
+    "energia": 6,
+    "central_acoes": 2,
+    "atalhos_desktop": 3,
+    "explorador": 24,
+    "criar_pasta": 1,
+    "barra_tarefas": 1,
+    "clipboard_copiar": 9,
+    "abrir_arquivo": 5,
+    "tecla_esc": 3,
+    "registro": 7,
+    "menu_contexto": 1,
+    "ctrl_z": 1,
+    "win_r": 6,
+    "alt_tab": 2,
+    "impressoras": 6,
+    "win_s": 2,
+    "downloads": 2,
+    "snap_layouts": 2,
+    "ntfs": 7,
+    "win_v": 2,
+    "drivers": 7,
+    "task_manager": 11,
+    "extensoes": 2,
+    "snip": 2,
+    "linha_comando": 9,
+    "seguranca": 8,
+    "multimonitor": 7,
+    "win_h": 2,
+    "nao_perturbe": 1,
+    "avancado_sec": 4,
+    "modo_aviao": 2,
+    "quick_settings": 1,
+    "contas_uac": 5,
+    "msconfig": 1,
+    "update_shutdown": 4,
+    "admin_tools": 3,
+    "atributos": 1,
+    "drag_drop": 2,
+    "restore": 1
+  },
+  "dupsInternas": [
+    [
+      "em relação à lixeira do windows , assinale a alternativa correta. a) arquivos enviados à l",
+      [
+        28,
+        29
+      ]
+    ],
+    [
+      "no windows, o recurso utilizado para administrar impressoras instaladas, conforme a interf",
+      [
+        60,
+        61
+      ]
+    ]
+  ],
+  "questoes": [
+    {
+      "page": 2,
+      "nivel": "basico",
+      "tipo": "verdadeiro_falso",
+      "tags": [
+        "lixeira_exclusao"
+      ],
+      "enunciado": "No Windows 10 e no Windows 11, o usuário pode utilizar o mouse para selecionar um arquivo e, em seguida, pressionar a tecla Delete para envi"
+    },
+    {
+      "page": 3,
+      "nivel": "basico",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "botoes_janela",
+        "win_l",
+        "energia"
+      ],
+      "enunciado": "No Windows, quando uma janela está maximizada e o usuário deseja restaurá - la para um tamanho menor, mantendo - a aberta, deve utilizar o b"
+    },
+    {
+      "page": 4,
+      "nivel": "basico",
+      "tipo": "complete_lacuna_candidata",
+      "tags": [
+        "central_acoes",
+        "atalhos_desktop",
+        "explorador",
+        "win_l"
+      ],
+      "enunciado": "No Windows, a combinação de teclas Windows + ______ abre a Central de Ações/área de notificações em versões que utilizam esse atalho. A) A B"
+    },
+    {
+      "page": 5,
+      "nivel": "basico",
+      "tipo": "ordenacao_candidata",
+      "tags": [
+        "criar_pasta",
+        "explorador"
+      ],
+      "enunciado": "Um usuário deseja criar uma nova pasta no Explorador de Arquivos utilizando o mouse. Qual sequência representa corretamente uma possibilidad"
+    },
+    {
+      "page": 6,
+      "nivel": "basico",
+      "tipo": "verdadeiro_falso",
+      "tags": [
+        "atalhos_desktop"
+      ],
+      "enunciado": "A Área de Trabalho do Windows pode conter atalhos para aplicativos, arquivos, pastas e outros elementos, mas um atalho não representa necess"
+    },
+    {
+      "page": 7,
+      "nivel": "basico",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "lixeira_exclusao",
+        "botoes_janela",
+        "barra_tarefas",
+        "clipboard_copiar"
+      ],
+      "enunciado": "No Windows 10 e 11, o botão localizado na barra de tarefas que normalmente permite acessar aplicativos fixados e em execução faz parte da: A"
+    },
+    {
+      "page": 8,
+      "nivel": "basico",
+      "tipo": "complete_lacuna_candidata",
+      "tags": [
+        "explorador",
+        "abrir_arquivo",
+        "win_l"
+      ],
+      "enunciado": "A combinação Windows + ______ é utilizada para abrir o Explorador de Arquivos. A) E B) F C) X D) Q E) T"
+    },
+    {
+      "page": 9,
+      "nivel": "basico",
+      "tipo": "verdadeiro_falso",
+      "tags": [
+        "botoes_janela",
+        "explorador"
+      ],
+      "enunciado": "Ao clicar duas vezes, com o botão esquerdo do mouse, sobre um arquivo no Explorador de Arquivos, o Windows normalmente tenta abri - lo utili"
+    },
+    {
+      "page": 10,
+      "nivel": "basico",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "abrir_arquivo",
+        "tecla_esc",
+        "registro"
+      ],
+      "enunciado": "No Windows, a tecla Esc , em diversos contextos, pode ser utilizada para: A) Sair, Cancelar ou interromper uma operação em andamento. B) Abr"
+    },
+    {
+      "page": 11,
+      "nivel": "basico",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "lixeira_exclusao",
+        "botoes_janela",
+        "menu_contexto",
+        "clipboard_copiar"
+      ],
+      "enunciado": "No Windows 11, o menu de contexto exibido ao clicar com o botão direito sobre um arquivo pode apresentar opções como: A) Copiar, renomear e "
+    },
+    {
+      "page": 12,
+      "nivel": "basico",
+      "tipo": "complete_lacuna_candidata",
+      "tags": [
+        "explorador",
+        "win_l"
+      ],
+      "enunciado": "O atalho Windows + ______ permite bloquear rapidamente a sessão atual do usuário. A) B B) L C) R D) S E) T"
+    },
+    {
+      "page": 13,
+      "nivel": "basico",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "explorador",
+        "win_l",
+        "ctrl_z",
+        "win_r"
+      ],
+      "enunciado": "Quando um usuário utiliza Ctrl + Z no Explorador de Arquivos, o comando normalmente está associado a: A) Refazer uma operação anterior. B) D"
+    },
+    {
+      "page": 14,
+      "nivel": "basico",
+      "tipo": "complete_lacuna_candidata",
+      "tags": [
+        "explorador",
+        "win_l",
+        "alt_tab",
+        "impressoras"
+      ],
+      "enunciado": "No Windows, a combinação Alt + Tab é utilizada principalmente para: alternar entre ______ abertas. A) contas B) janelas C) impressoras D) un"
+    },
+    {
+      "page": 15,
+      "nivel": "basico",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "explorador",
+        "win_l",
+        "win_s",
+        "impressoras"
+      ],
+      "enunciado": "No Windows, a combinação Windows + S está relacionada principalmente à: A) Pesquisa. B) Suspensão. C) Segurança do BIOS. D) Configuração de "
+    },
+    {
+      "page": 16,
+      "nivel": "basico",
+      "tipo": "ordenacao_candidata",
+      "tags": [
+        "explorador",
+        "abrir_arquivo",
+        "downloads"
+      ],
+      "enunciado": "Um usuário deseja visualizar rapidamente o conteúdo de um arquivo baixado da Internet. Considerando uma situação comum no Windows, a sequênc"
+    },
+    {
+      "page": 17,
+      "nivel": "basico",
+      "tipo": "verdadeiro_falso",
+      "tags": [],
+      "enunciado": "No Windows 11, a aparência e a posição de alguns elementos da interface podem diferir das encontradas no Windows 10, embora diversos conceit"
+    },
+    {
+      "page": 19,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "snap_layouts",
+        "ntfs"
+      ],
+      "enunciado": "No Windows 11, o recurso Layouts de Ajuste (Snap Layouts) tem como principal finalidade: A) Organizar automaticamente arquivos em pastas. B)"
+    },
+    {
+      "page": 20,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "lixeira_exclusao",
+        "explorador",
+        "downloads"
+      ],
+      "enunciado": "Considere que um usuário tenha excluído acidentalmente um arquivo utilizando o Explorador de Arquivos, sem utilizar o comando de exclusão pe"
+    },
+    {
+      "page": 21,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "explorador",
+        "win_l",
+        "snap_layouts",
+        "clipboard_copiar",
+        "win_v",
+        "drivers"
+      ],
+      "enunciado": "No Windows 11, o atalho Windows + Z está relacionado: A) À abertura do histórico da Área de Transferência. B) Aos Layouts de Ajuste de janel"
+    },
+    {
+      "page": 22,
+      "nivel": "intermediario",
+      "tipo": "ordenacao_candidata",
+      "tags": [
+        "lixeira_exclusao",
+        "botoes_janela",
+        "clipboard_copiar"
+      ],
+      "enunciado": "Um usuário deseja copiar um arquivo e colá - lo em outra pasta, mantendo o arquivo original em seu local de origem. A sequência adequada de "
+    },
+    {
+      "page": 23,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "lixeira_exclusao",
+        "task_manager"
+      ],
+      "enunciado": "No Windows 11, o Gerenciador de Tarefas pode ser utilizado, entre outras funções, para: A) Formatar exclusivamente dispositivos USB. B) Visu"
+    },
+    {
+      "page": 24,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "extensoes"
+      ],
+      "enunciado": "A respeito das extensões de arquivos no Windows, assinale a alternativa correta. A) A extensão determina obrigatoriamente o tamanho máximo d"
+    },
+    {
+      "page": 25,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "explorador",
+        "tecla_esc",
+        "win_l",
+        "alt_tab",
+        "task_manager",
+        "win_r"
+      ],
+      "enunciado": "Um usuário mantém várias janelas abertas e deseja alternar rapidamente entre elas utilizando o teclado. O atalho tradicionalmente utilizado "
+    },
+    {
+      "page": 26,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "explorador",
+        "win_l",
+        "win_s",
+        "task_manager",
+        "snip"
+      ],
+      "enunciado": "O atalho Windows + Shift + S , no Windows 11, está associado: A) À abertura do Gerenciador de Tarefas. B) À ferramenta de captura de tela. C"
+    },
+    {
+      "page": 27,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "explorador",
+        "abrir_arquivo",
+        "tecla_esc",
+        "win_l",
+        "task_manager",
+        "win_r"
+      ],
+      "enunciado": "O comando Ctrl + Shift + Esc é utilizado para: A) Abrir diretamente o Gerenciador de Tarefas. B) Abrir o Explorador de Arquivos. C) Bloquear"
+    },
+    {
+      "page": 28,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "lixeira_exclusao"
+      ],
+      "enunciado": "Em relação à Lixeira do Windows , assinale a alternativa correta. A) Arquivos enviados à Lixeira ocupam necessariamente espaço nulo no dispo"
+    },
+    {
+      "page": 29,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "lixeira_exclusao"
+      ],
+      "enunciado": "Em relação à Lixeira do Windows , assinale a alternativa correta. A) Arquivos enviados à Lixeira ocupam necessariamente espaço nulo no dispo"
+    },
+    {
+      "page": 30,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "explorador",
+        "win_l",
+        "task_manager"
+      ],
+      "enunciado": "Um usuário pressiona Windows + L . Como consequência, o Windows: A) Encerra imediatamente o sistema. B) Reinicia o computador. C) Bloqueia a"
+    },
+    {
+      "page": 31,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "lixeira_exclusao",
+        "ntfs"
+      ],
+      "enunciado": "Sobre o NTFS , sistema de arquivos utilizado pelo Windows, é correto afirmar que ele: A) Não permite controle de permissões de arquivos e pa"
+    },
+    {
+      "page": 32,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "lixeira_exclusao",
+        "explorador",
+        "linha_comando",
+        "win_r",
+        "seguranca"
+      ],
+      "enunciado": "O Prompt de Comando (cmd.exe) é: A) Uma interface de linha de comando utilizada para executar comandos no Windows. B) Um aplicativo exclusiv"
+    },
+    {
+      "page": 33,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "explorador",
+        "win_l",
+        "task_manager",
+        "win_r"
+      ],
+      "enunciado": "A combinação Windows + R abre: A) O Gerenciador de Tarefas. B) A caixa de diálogo Executar. C) O Explorador de Arquivos. D) A Central de Seg"
+    },
+    {
+      "page": 34,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "lixeira_exclusao",
+        "clipboard_copiar",
+        "snip"
+      ],
+      "enunciado": "No Windows 10 e 11, o Área de Transferência (Clipboard) pode armazenar temporariamente: A) Apenas arquivos executáveis. B) Dados que foram c"
+    },
+    {
+      "page": 35,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "explorador",
+        "clipboard_copiar",
+        "win_v",
+        "multimonitor",
+        "win_h"
+      ],
+      "enunciado": "No Windows 10 e 11, o recurso Histórico da Área de Transferência , quando habilitado, pode ser acessado por meio de: A) Windows + V. B) Wind"
+    },
+    {
+      "page": 36,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "explorador",
+        "win_l",
+        "multimonitor"
+      ],
+      "enunciado": "Um usuário deseja alterar rapidamente a forma como o conteúdo é exibido em um monitor conectado ao computador. No Windows, o atalho Windows "
+    },
+    {
+      "page": 37,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "explorador",
+        "win_l",
+        "win_h",
+        "drivers",
+        "energia"
+      ],
+      "enunciado": "No Windows 10 e 11, o atalho Windows + H está associado: A) À digitação por voz. B) À abertura do Gerenciador de Dispositivos. C) Ao históri"
+    },
+    {
+      "page": 38,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "extensoes",
+        "multimonitor"
+      ],
+      "enunciado": "Um usuário conecta dois monitores ao computador e deseja utilizar ambos como uma extensão da área de trabalho. No Windows, a opção correspon"
+    },
+    {
+      "page": 39,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "multimonitor"
+      ],
+      "enunciado": "No Windows, quando dois monitores estão configurados no modo Duplicar , o sistema: A) Exibe conteúdos diferentes obrigatoriamente em cada mo"
+    },
+    {
+      "page": 40,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "lixeira_exclusao",
+        "drivers"
+      ],
+      "enunciado": "No Windows 10 e 11, o Gerenciador de Dispositivos permite: A) Gerenciar e visualizar dispositivos de hardware e seus respectivos drivers. B)"
+    },
+    {
+      "page": 41,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "lixeira_exclusao",
+        "drivers"
+      ],
+      "enunciado": "Um dispositivo apresenta um problema de funcionamento e o Windows indica uma falha relacionada ao respectivo driver. Uma ferramenta apropria"
+    },
+    {
+      "page": 42,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "lixeira_exclusao",
+        "drivers",
+        "seguranca"
+      ],
+      "enunciado": "No Windows 10 e 11, um driver pode ser definido, de maneira geral, como: A) Um componente de software que permite ao sistema operacional int"
+    },
+    {
+      "page": 43,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "central_acoes",
+        "drivers",
+        "nao_perturbe",
+        "seguranca",
+        "avancado_sec",
+        "registro"
+      ],
+      "enunciado": "Um usuário deseja impedir temporariamente que determinadas notificações interrompam sua atividade durante uma apresentação. No Windows 11, u"
+    },
+    {
+      "page": 44,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "modo_aviao"
+      ],
+      "enunciado": "No Windows 10 e 11, o Modo Avião tem como finalidade principal: A) Aumentar a velocidade do processador. B) Desativar ou restringir determin"
+    },
+    {
+      "page": 45,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "energia"
+      ],
+      "enunciado": "No Windows, o recurso Suspender diferencia - se de um desligamento completo porque: A) Mantém o sistema em um estado de baixo consumo, permi"
+    },
+    {
+      "page": 46,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "lixeira_exclusao",
+        "multimonitor",
+        "energia"
+      ],
+      "enunciado": "Sobre a Hibernação do Windows, assinale a alternativa correta. A) O estado da sessão pode ser salvo no armazenamento para posterior retomada"
+    },
+    {
+      "page": 47,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "energia"
+      ],
+      "enunciado": "No Windows, a opção Inicialização Rápida está relacionada: A) Ao processo de inicialização do sistema e utiliza mecanismos semelhantes aos d"
+    },
+    {
+      "page": 48,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "lixeira_exclusao",
+        "clipboard_copiar",
+        "seguranca"
+      ],
+      "enunciado": "Um usuário deseja impedir que um determinado aplicativo estabeleça conexões de rede não autorizadas, considerando regras do firewall do Wind"
+    },
+    {
+      "page": 49,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "lixeira_exclusao",
+        "multimonitor",
+        "seguranca",
+        "impressoras"
+      ],
+      "enunciado": "No Windows 10 e 11, o Microsoft Defender Antivirus tem como função principal: A) Detectar e ajudar a proteger o sistema contra malware e out"
+    },
+    {
+      "page": 50,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "lixeira_exclusao",
+        "quick_settings"
+      ],
+      "enunciado": "No Windows 11, o recurso Quick Settings (Configurações rápidas) pode ser acessado pela área correspondente aos ícones de: A) Rede, volume e "
+    },
+    {
+      "page": 51,
+      "nivel": "intermediario",
+      "tipo": "verdadeiro_falso",
+      "tags": [
+        "contas_uac"
+      ],
+      "enunciado": "No Windows 10 e no Windows 11, uma conta de usuário pode possuir configurações e arquivos próprios, separados dos de outros usuários do mesm"
+    },
+    {
+      "page": 52,
+      "nivel": "intermediario",
+      "tipo": "complete_lacuna_candidata",
+      "tags": [
+        "multimonitor",
+        "msconfig",
+        "registro"
+      ],
+      "enunciado": "O utilitário msconfig é tradicionalmente conhecido como Configuração do ______ . A) Disco B) Sistema C) Usuário D) Registro E) Monitor"
+    },
+    {
+      "page": 53,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "lixeira_exclusao",
+        "ntfs",
+        "update_shutdown"
+      ],
+      "enunciado": "O comando shutdown no Windows pode ser utilizado para: A) Controlar operações relacionadas ao desligamento ou reinicialização do sistema. B)"
+    },
+    {
+      "page": 54,
+      "nivel": "intermediario",
+      "tipo": "verdadeiro_falso",
+      "tags": [
+        "drivers",
+        "update_shutdown"
+      ],
+      "enunciado": "O Windows Update pode distribuir atualizações relacionadas ao sistema operacional e, em determinadas situações, também atualizações de drive"
+    },
+    {
+      "page": 55,
+      "nivel": "intermediario",
+      "tipo": "ordenacao_candidata",
+      "tags": [
+        "update_shutdown"
+      ],
+      "enunciado": "Considere o processo geral de atualização do Windows: 1. O sistema verifica a disponibilidade de atualizações. 2. O usuário acessa o Windows"
+    },
+    {
+      "page": 56,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "task_manager",
+        "admin_tools",
+        "registro"
+      ],
+      "enunciado": "No Windows, o Visualizador de Eventos é uma ferramenta que permite: A) Consultar registros de eventos relacionados ao funcionamento do siste"
+    },
+    {
+      "page": 57,
+      "nivel": "intermediario",
+      "tipo": "verdadeiro_falso",
+      "tags": [
+        "admin_tools"
+      ],
+      "enunciado": "Os logs do Visualizador de Eventos podem auxiliar na investigação de erros, avisos e informações registrados pelo Windows e por aplicativos."
+    },
+    {
+      "page": 58,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "lixeira_exclusao",
+        "seguranca",
+        "admin_tools",
+        "impressoras"
+      ],
+      "enunciado": "O Agendador de Tarefas do Windows pode ser utilizado para: A) Programar determinadas tarefas para serem executadas automaticamente de acordo"
+    },
+    {
+      "page": 59,
+      "nivel": "intermediario",
+      "tipo": "verdadeiro_falso",
+      "tags": [
+        "atributos"
+      ],
+      "enunciado": "O Windows permite que um arquivo possua atributos como \"Somente leitura\" e \"Oculto\", que podem influenciar a forma como ele é tratado ou exi"
+    },
+    {
+      "page": 60,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "lixeira_exclusao",
+        "impressoras"
+      ],
+      "enunciado": "No Windows, o recurso utilizado para administrar impressoras instaladas, conforme a interface e versão do sistema, está relacionado às confi"
+    },
+    {
+      "page": 61,
+      "nivel": "intermediario",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "lixeira_exclusao",
+        "impressoras"
+      ],
+      "enunciado": "No Windows, o recurso utilizado para administrar impressoras instaladas, conforme a interface e versão do sistema, está relacionado às confi"
+    },
+    {
+      "page": 63,
+      "nivel": "avancado",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "lixeira_exclusao",
+        "task_manager"
+      ],
+      "enunciado": "Um administrador deseja verificar quais processos estão consumindo elevada quantidade de CPU e memória. A ferramenta mais adequada para uma "
+    },
+    {
+      "page": 64,
+      "nivel": "avancado",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "contas_uac",
+        "update_shutdown"
+      ],
+      "enunciado": "O recurso Windows Hello está relacionado principalmente: A) À compactação de arquivos. B) À autenticação do usuário por mecanismos como PIN,"
+    },
+    {
+      "page": 65,
+      "nivel": "avancado",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "lixeira_exclusao",
+        "ntfs",
+        "seguranca",
+        "avancado_sec"
+      ],
+      "enunciado": "Sobre BitLocker , assinale a alternativa correta. A) É um mecanismo de criptografia de unidade disponível em determinadas edições do Windows"
+    },
+    {
+      "page": 66,
+      "nivel": "avancado",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "lixeira_exclusao",
+        "contas_uac"
+      ],
+      "enunciado": "Em relação ao UAC ( User Account Control ou Controle de Conta de Usuário) , é correto afirmar que sua finalidade está relacionada: A) À cria"
+    },
+    {
+      "page": 67,
+      "nivel": "avancado",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "contas_uac"
+      ],
+      "enunciado": "Um usuário executa determinado programa sem privilégios administrativos. Posteriormente, o programa solicita uma operação que requer elevaçã"
+    },
+    {
+      "page": 68,
+      "nivel": "avancado",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "clipboard_copiar",
+        "modo_aviao",
+        "energia",
+        "avancado_sec"
+      ],
+      "enunciado": "Um administrador deseja iniciar o Windows em um ambiente destinado principalmente à identificação e solução de problemas, carregando apenas "
+    },
+    {
+      "page": 69,
+      "nivel": "avancado",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "lixeira_exclusao",
+        "explorador",
+        "seguranca",
+        "avancado_sec"
+      ],
+      "enunciado": "A respeito da inicialização segura ( Secure Boot ), assinale a alternativa correta. A) É um recurso destinado a impedir a execução de determ"
+    },
+    {
+      "page": 70,
+      "nivel": "avancado",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "lixeira_exclusao",
+        "atalhos_desktop",
+        "explorador",
+        "clipboard_copiar",
+        "drag_drop"
+      ],
+      "enunciado": "Um usuário possui duas unidades, C: e D:. Ele move um arquivo de C: para D: utilizando uma operação de arrastar e soltar no Explorador de Ar"
+    },
+    {
+      "page": 71,
+      "nivel": "avancado",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "lixeira_exclusao",
+        "explorador",
+        "abrir_arquivo",
+        "ntfs",
+        "win_r",
+        "registro",
+        "drag_drop"
+      ],
+      "enunciado": "No Windows, ao manter pressionada a tecla Ctrl durante uma operação de arrastar e soltar um arquivo no Explorador de Arquivos, o comportamen"
+    },
+    {
+      "page": 72,
+      "nivel": "avancado",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "lixeira_exclusao",
+        "explorador",
+        "linha_comando"
+      ],
+      "enunciado": "Sobre o PowerShell , assinale a alternativa correta. A) É apenas uma versão gráfica do Explorador de Arquivos. B) É um ambiente de linha de "
+    },
+    {
+      "page": 73,
+      "nivel": "avancado",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "task_manager",
+        "registro"
+      ],
+      "enunciado": "Um administrador deseja consultar e modificar determinadas configurações do Registro do Windows por meio de uma interface própria. O utilitá"
+    },
+    {
+      "page": 74,
+      "nivel": "avancado",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "ntfs",
+        "linha_comando"
+      ],
+      "enunciado": "Considere a execução do comando ipconfig em um terminal do Windows. Esse comando está associado principalmente: A) À configuração e consulta"
+    },
+    {
+      "page": 75,
+      "nivel": "avancado",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "lixeira_exclusao",
+        "task_manager"
+      ],
+      "enunciado": "Em relação aos processos e serviços do Windows, assinale a alternativa correta. A) Todo processo do Windows obrigatoriamente corresponde a u"
+    },
+    {
+      "page": 76,
+      "nivel": "avancado",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "lixeira_exclusao",
+        "task_manager"
+      ],
+      "enunciado": "Um administrador deseja verificar quais programas estão configurados para iniciar juntamente com o Windows, com o objetivo de reduzir o impa"
+    },
+    {
+      "page": 77,
+      "nivel": "avancado",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "ntfs"
+      ],
+      "enunciado": "Um computador com Windows possui uma unidade formatada em NTFS. Um usuário pertence a um grupo que possui determinada permissão de acesso a "
+    },
+    {
+      "page": 78,
+      "nivel": "avancado",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "restore"
+      ],
+      "enunciado": "Sobre Restauração do Sistema , assinale a alternativa correta. A) Sua finalidade é criar uma cópia integral e idêntica de todos os arquivos "
+    },
+    {
+      "page": 79,
+      "nivel": "avancado",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "linha_comando"
+      ],
+      "enunciado": "Um administrador precisa identificar quais conexões de rede estão atualmente estabelecidas por um computador Windows, incluindo informações "
+    },
+    {
+      "page": 80,
+      "nivel": "avancado",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "linha_comando"
+      ],
+      "enunciado": "Um administrador deseja verificar a integridade lógica de um sistema de arquivos em uma unidade do Windows. Entre os utilitários tradicional"
+    },
+    {
+      "page": 81,
+      "nivel": "avancado",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "lixeira_exclusao",
+        "linha_comando",
+        "contas_uac",
+        "registro"
+      ],
+      "enunciado": "No Windows, o comando sfc / scannow está relacionado: A) À verificação e tentativa de reparação de arquivos protegidos do sistema operaciona"
+    },
+    {
+      "page": 82,
+      "nivel": "avancado",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "lixeira_exclusao",
+        "linha_comando"
+      ],
+      "enunciado": "No Windows, o comando hostname está relacionado: A) À exibição do nome atribuído ao computador na rede. B) À exclusão do nome do usuário. C)"
+    },
+    {
+      "page": 83,
+      "nivel": "avancado",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "linha_comando"
+      ],
+      "enunciado": "Um administrador deseja visualizar os arquivos e diretórios existentes no diretório atual utilizando o Prompt de Comando tradicional do Wind"
+    },
+    {
+      "page": 84,
+      "nivel": "avancado",
+      "tipo": "multipla_escolha",
+      "tags": [
+        "linha_comando"
+      ],
+      "enunciado": "No Prompt de Comando do Windows, o comando cd é utilizado principalmente para: A) Alterar o diretório atual. B) Encerrar um processo. C) Exi"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "nota": "Não entram no seed Windows. Seed futuro em seguranca_informacao.",
+  "pages": [
+    {
+      "pagina": 48,
+      "decisao": "fila_seguranca",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "intermediario",
+      "conceito": "Firewall (regras)",
+      "nota": "Fora do seed Windows; aguarda trilha segurança"
+    },
+    {
+      "pagina": 49,
+      "decisao": "fila_seguranca",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "intermediario",
+      "conceito": "Microsoft Defender",
+      "nota": "Fora do seed Windows; aguarda trilha segurança"
+    },
+    {
+      "pagina": 64,
+      "decisao": "fila_seguranca",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "intermediario",
+      "conceito": "Windows Hello",
+      "nota": "Fora do seed Windows; aguarda trilha segurança"
+    },
+    {
+      "pagina": 65,
+      "decisao": "fila_seguranca",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "avancado",
+      "conceito": "BitLocker",
+      "nota": "Fora do seed Windows; aguarda trilha segurança"
+    },
+    {
+      "pagina": 66,
+      "decisao": "fila_seguranca",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "intermediario",
+      "conceito": "UAC finalidade",
+      "nota": "Fora do seed Windows; aguarda trilha segurança"
+    },
+    {
+      "pagina": 67,
+      "decisao": "fila_seguranca",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "intermediario",
+      "conceito": "UAC pede elevação",
+      "nota": "Fora do seed Windows; aguarda trilha segurança"
+    }
+  ]
+}

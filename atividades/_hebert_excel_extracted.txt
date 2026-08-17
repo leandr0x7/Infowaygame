@@ -1,0 +1,260 @@
+--- PAGE 1 ---
+Básico
+
+--- PAGE 2 ---
+No Microsoft Excel, a unidade formada pela interseção de  uma linha com uma coluna recebe o nome de:  A) Intervalo  B) Célula  C) Pasta  D) Campo  E) Registro
+
+--- PAGE 3 ---
+Em uma planilha do Excel, a referência   D7   indica:  A) A coluna 7 e a linha D.  B) A linha 7 e a coluna D.  C) A quarta linha e a sétima coluna.  D) A sétima coluna e a quarta linha.  E) Um intervalo entre D e 7.
+
+--- PAGE 4 ---
+Julgue o item:  No Excel, as colunas são identificadas por letras e as linhas  por números.  ( ) CERTO  ( ) ERRADO
+
+--- PAGE 5 ---
+Para iniciar uma fórmula convencionalmente no Excel,  utiliza - se o símbolo:  A) +  B) #  C) =  D) @  E) $
+
+--- PAGE 6 ---
+Considere:  A1 = 18   A2 = 7  Ao inserir =A1 - A2, o resultado será:  A) 11  B) 25  C) 126  D) 2  E) 0
+
+--- PAGE 7 ---
+A extensão padrão utilizada nas versões atuais do Excel para  uma pasta de trabalho é:  A) . xlsm  B) . xlsx  C) . docx  D) . csvx  E) . exl
+
+--- PAGE 8 ---
+A função utilizada para obter a média aritmética de valores  em determinado intervalo é:  A) SOMA  B) MÉDIA  C) MED  D) MÉDIAS  E) VALOR.MÉDIO
+
+--- PAGE 9 ---
+Complete corretamente:  A função =MÍNIMO(B2:B8) retorna o ______ valor numérico  encontrado no intervalo.  A)   maior  B) Médio  C) Primeiro  D) Menor  E) último
+
+--- PAGE 10 ---
+Julgue o item:  A função SOMA pode receber como argumento um intervalo  de células.  ( ) CERTO( ) ERRADO
+
+--- PAGE 11 ---
+Considere a fórmula:  =A1*B1  Ela realiza:  A)   A soma dos conteúdos.  B)   A divisão dos conteúdos.  C)   A multiplicação dos conteúdos.  D)   A comparação dos conteúdos.  E)   A concatenação dos conteúdos.
+
+--- PAGE 12 ---
+Em uma planilha,   A1 contém 12 e B1 contém 4.  A fórmula   =A1/B1   produzirá:  A)   2  B) 3  C) 4  D) 8  E) 48
+
+--- PAGE 13 ---
+Para selecionar uma coluna inteira no Excel, o usuário pode:  A) Clicar no número da primeira célula.  B) Clicar na letra que identifica a coluna.  C) Pressionar somente   Enter .  D) Clicar duas vezes na barra de fórmulas.  E) Selecionar a primeira linha.
+
+--- PAGE 14 ---
+Julgue o item:  Ao clicar no cabeçalho numérico de uma linha, toda a linha  correspondente pode ser selecionada.  ( ) CERTO  ( ) ERRADO
+
+--- PAGE 15 ---
+Uma célula do Excel pode armazenar texto, números, datas,  valores lógicos ou fórmulas.  ( ) CERTO  ( ) ERRADO
+
+--- PAGE 16 ---
+Considere A1 = 8 e B1 = 3. Qual fórmula retorna 11?  A) =A1 - B1  B) =A1/B1  C) =A1+B1  D) =A1*B1  E) =A1^B1
+
+--- PAGE 17 ---
+A função MÁXIMO é utilizada para:  A) Identificar o menor valor.  B) Identificar o maior valor.  C) Contar valores.  D) Somar valores.  E) Calcular a média.
+
+--- PAGE 18 ---
+Julgue o item:  O conteúdo exibido em uma célula pode ser diferente da  fórmula armazenada nela.  ( ) CERTO  ( ) ERRADO
+
+--- PAGE 19 ---
+A opção utilizada para apresentar um texto longo em várias  linhas dentro da própria célula é conhecida como:  A) Quebrar Texto Automaticamente  B) Classificar  C) Consolidar  D) Preencher  E) Transpor
+
+--- PAGE 20 ---
+Para alterar a largura de uma coluna de modo que ela se  ajuste automaticamente ao conteúdo, pode - se:  A) Aplicar filtro.  B) Dar duplo clique no limite entre os cabeçalhos das  colunas.  C) Pressionar F4.  D) Utilizar a função LARGURA.  E) Inserir uma nova planilha.
+
+--- PAGE 21 ---
+Julgue o item:  Mesclar células significa combinar duas ou mais células em  uma única área de célula.  ( ) CERTO  ( ) ERRADO
+
+--- PAGE 22 ---
+A opção Mesclar e Centralizar está relacionada  principalmente à:  A) Exclusão de planilhas.  B) União de células e centralização do conteúdo.  C) Criação de fórmulas.  D) Classificação de dados.  E) Proteção da pasta.
+
+--- PAGE 23 ---
+A fórmula =SOMA(C2:C6) considera:  A) Apenas C2 e C6.  B) As células C2 até C6.  C) As células C3 até C5.  D) Toda a coluna C.  E) Apenas células contendo texto.
+
+--- PAGE 24 ---
+No Excel, um intervalo contínuo pode ser representado pela  notação:  A) A1 - A10  B) A1/A10  C) A1:A10  D) A1;A10  E) A1&A10
+
+--- PAGE 25 ---
+Julgue o item:  O conteúdo de uma célula pode ser alterado diretamente na  barra de fórmulas.  ( ) CERTO  ( ) ERRADO
+
+--- PAGE 26 ---
+A tecla F2, no Excel, é utilizada para:  A) Fechar o programa.  B) Editar o conteúdo da célula ativa.  C) Inserir uma nova planilha.  D) Abrir a impressão.  E) Aplicar filtro.
+
+--- PAGE 27 ---
+Considere   A1 = 20   e   A2 = 10 . A fórmula =A1+A2*2 retorna:  A) 60  B) 40  C) 50  D) 30  E) 80
+
+--- PAGE 28 ---
+INTERMEDIARIO
+
+--- PAGE 29 ---
+Considere A1 = 15. A fórmula  =SE(A1>=10;"APROVADO";"REPROVADO") retornará:  A) 10  B) VERDADEIRO  C) APROVADO  D) REPROVADO  E) ERRO
+
+--- PAGE 30 ---
+A função OU retorna VERDADEIRO quando pelo menos uma  das condições avaliadas for verdadeira.  ( ) CERTO  ( ) ERRADO
+
+--- PAGE 31 ---
+A função E diferencia - se da função OU porque:  A) E exige que todas as condições sejam verdadeiras para  retornar VERDADEIRO.  B) E sempre retorna texto.  C) OU exige que todas as condições sejam verdadeiras.  D) E só funciona com números.  E) OU não aceita condições.
+
+--- PAGE 32 ---
+=SE(B2>=7;"Aprovado";"Reprovado")  Se B2 contiver o valor 6,5, o resultado será:  A) Aprovado  B) Reprovado  C) 6,5  D) VERDADEIRO  E) FALSO
+
+--- PAGE 33 ---
+J ulgue o item:  A fórmula =SE(A1>10;A1*2;A1/2) pode produzir resultados  diferentes dependendo do conteúdo de A1.  ( ) CERTO  ( ) ERRADO
+
+--- PAGE 34 ---
+Considere:  A1 = 12  B1 = 8  Qual fórmula retornará o menor desses dois valores?  A) =MÁXIMO(A1:B1)  B) =MÍNIMO(A1:B1)  C) =MENOR(A1:B1)  D) =SE(A1<B1;B1;A1)  E) =CONT.SE(A1:B1)
+
+--- PAGE 35 ---
+No Excel, a função CONT.SE permite:  A) Somar todos os valores de um intervalo.  B) Contar células que atendam a determinado critério.  C) Calcular a média condicional.  D) Localizar o maior valor.  E) Criar uma tabela dinâmica.
+
+--- PAGE 36 ---
+Considere A1:A5 contendo os valores 4, 9, 9, 12 e 15. A  fórmula =CONT.SE(A1:A5;9) retorna:  A) 1  B) 2  C) 3  D) 4  E) 5
+
+--- PAGE 37 ---
+Considere o intervalo A1:A6:  5, 12, 18, 7, 25, 30.  O resultado de =CONT.SE(A1:A6;">10") é:  A) 2  B) 3  C) 4  D) 5  E) 6
+
+--- PAGE 38 ---
+Julgue o item:  A função SOMASE permite utilizar um critério para  determinar quais valores serão considerados em uma soma.  ( ) CERTO  ( ) ERRADO
+
+--- PAGE 39 ---
+QUESTÃO 48  Considere A1:A5 = 10, 20, 30, 40, 50. O resultado de  =SOMASE(A1:A5;">25") será:  A) 50  B) 70  C) 90  D) 120  E) 150
+
+--- PAGE 40 ---
+Para somar valores considerando mais de um critério, utiliza -  se, em português, principalmente:  A) SOMA  B) SOMASE  C) SOMASES  D) CONT.SE  E) SE
+
+--- PAGE 41 ---
+Julgue o item:  Uma fórmula pode conter referências a células localizadas  em outra planilha da mesma pasta de trabalho.  ( ) CERTO  ( ) ERRADO
+
+--- PAGE 42 ---
+Considere uma fórmula na célula   C2 :  =A2+B2  Ao copiá - la para C3, a fórmula será automaticamente  ajustada para:  A) =A2+B2  B) =A3+B3  C) =A1+B1  D) =$A$2+$B$2  E) =C2+D2
+
+--- PAGE 43 ---
+Considere a fórmula:  =$A$1+B1  Ao copiá - la uma linha abaixo, para B2, a referência:  A) A1 será alterada e B1 permanecerá fixa.  B) A1 permanecerá fixa e B1 será ajustada.  C) Ambas permanecerão fixas.  D) Ambas serão alteradas.  E) A fórmula será apagada.
+
+--- PAGE 44 ---
+O símbolo $ em uma referência do Excel é utilizado para:  A) Indicar moeda obrigatoriamente.  B) Fixar linha e/ou coluna em uma referência.  C) Multiplicar valores.  D) Indicar texto.  E) Criar intervalo.
+
+--- PAGE 45 ---
+A referência $C7 possui:  A) Coluna relativa e linha relativa.  B) Coluna absoluta e linha relativa.  C) Coluna relativa e linha absoluta.  D) Coluna e linha absolutas.  E) Referência inválida.
+
+--- PAGE 46 ---
+A referência D$9 possui:  A) Coluna absoluta e linha relativa.  B) Coluna relativa e linha absoluta.  C) Ambas absolutas.  D) Ambas relativas.  E) Nenhuma referência válida.
+
+--- PAGE 47 ---
+Julgue o item:  A referência $B$4 permanece apontando para B4 quando a  fórmula que a contém é copiada para outra célula.  ( ) CERTO  ( ) ERRADO
+
+--- PAGE 48 ---
+Considere a fórmula em   C3 :  =$A3+B$2  Ao copiá - la para D4, será obtida:  A) =$A4+C$2  B) =$B4+C$3  C) =$A3+B$2  D) =A4+$B2  E) =$A4+B$2
+
+--- PAGE 49 ---
+A função SE pode ser combinada com outras funções do  Excel.  ( ) CERTO  ( ) ERRADO
+
+--- PAGE 50 ---
+Considere a fórmula:  =SE(A1>=7;"A";SE(A1>=5;"B";"C"))  Se A1 = 6, o resultado será:  A) A  B) B  C) C  D) VERDADEIRO  E) FALSO
+
+--- PAGE 51 ---
+A utilização de uma função SE dentro de outra função SE é  conhecida como:  A) Referência circular.  B) SE aninhado.  C) Intervalo nomeado.  D) Matriz dinâmica.  E) Formatação condicional.
+
+--- PAGE 52 ---
+Considere:  A1 = 80  B1 = 60  A fórmula =SE(E(A1>=70;B1>=70);"OK";"NÃO") retornará:  A) OK  B) NÃO  C) VERDADEIRO  D) 140  E) ERRO
+
+--- PAGE 53 ---
+Considere:  A1 = 80  B1 = 60  A fórmula =SE (OU( A1>=70;B1>=70);"OK";"NÃO") retornará:  A) OK  B) NÃO  C) VERDADEIRO  D) 140  E) ERRO
+
+--- PAGE 54 ---
+Julgue o item:  Se todas as condições fornecidas à função forem   E  verdadeiras, seu resultado lógico será VERDADEIRO.  ( ) CERTO  ( ) ERRADO
+
+--- PAGE 55 ---
+Considere   A1:A4 =   5, 8, 12 e 20. A fórmula  =SOMASE(A1:A4;">=10";A1:A4)  retorna:  A) 12  B) 20  C) 32  D) 40  E) 45
+
+--- PAGE 56 ---
+Uma planilha possui na coluna A nomes de funcionários e na  coluna B seus salários. Para somar os salários apenas dos  funcionários cujo nome corresponda a determinado critério,  pode - se utilizar:  A) SOMASE  B) MÁXIMO  C) CONT.NÚM  D) MÉDIA  E) MÍNIMO
+
+--- PAGE 57 ---
+Julgue o item:  A função   CONT.VALORES   conta células preenchidas, inclusive  aquelas que contenham texto.  ( ) CERTO  ( ) ERRADO
+
+--- PAGE 58 ---
+Uma célula contém a fórmula =A1&"   -   "&B1. O operador &  está sendo utilizado para:  A) Dividir os valores.  B) Comparar valores.  C) Concatenar conteúdos.  D) Multiplicar valores.  E) Criar um intervalo.
+
+--- PAGE 59 ---
+Se A1 contém João e B1 contém Silva, o resultado de =A1&"  "&B1 será:  A)   JoãoSilva  B) João Silva  C) João + Silva  D) João/Silva  E) ERRO
+
+--- PAGE 60 ---
+A função ARRED é utilizada para:  A) Classificar dados.  B) Arredondar um número de acordo com a quantidade de  casas especificada.  C) Somar números arredondados.  D) Transformar texto em número.  E) Localizar células vazias.
+
+--- PAGE 61 ---
+Julgue o item:  Alterar apenas a quantidade de casas decimais exibidas  necessariamente altera o valor armazenado pela célula.  ( ) CERTO  ( ) ERRADO
+
+--- PAGE 62 ---
+Uma célula possui o valor 15,6789 e está formatada para  exibir duas casas decimais. Visualmente, poderá ser  apresentado:  A) 15  B) 15,6  C) 15,67  D) 15,6789  E) 16,00 obrigatoriamente
+
+--- PAGE 63 ---
+A formatação condicional permite:  A) Alterar automaticamente a aparência de células conforme  regras definidas.  B) Excluir fórmulas automaticamente.  C) Criar uma nova pasta de trabalho.  D) Alterar o idioma do Excel.  E) Transformar células em gráficos.
+
+--- PAGE 64 ---
+Julgue o item:  A classificação de dados pode organizar registros em ordem  crescente ou decrescente.  ( ) CERTO  ( ) ERRADO
+
+--- PAGE 65 ---
+Uma tabela contém nomes e respectivas notas. Para exibir  apenas alunos com nota superior a 8, pode - se utilizar o  recurso:  A) Filtro.  B) Mesclar.  C) Quebrar Texto.  D) Congelar Painéis.  E) Localizar.
+
+--- PAGE 66 ---
+Julgue o item:  A exclusão de uma coluna pode provocar o deslocamento de  outras colunas e alterar referências de fórmulas.  ( ) CERTO  ( ) ERRADO
+
+--- PAGE 67 ---
+Considere que A1 contém 5 e B1 contém 10. Se a fórmula  =A1+B1 estiver em C1 e a coluna A for excluída, o Excel  poderá ajustar a fórmula para manter a referência ao dado  original, conforme a estrutura resultante.  ( ) CERTO  ( ) ERRADO
+
+--- PAGE 68 ---
+Uma tabela possui várias colunas relacionadas. Para  transformar rapidamente um conjunto organizado de dados  em uma estrutura com recursos de filtros e expansão  automática, pode - se utilizar:  A) Uma Tabela do Excel.  B) Uma caixa de texto.  C) Um comentário.  D) Uma imagem.  E) Um cabeçalho.
+
+--- PAGE 69 ---
+AVANÇADO
+
+--- PAGE 70 ---
+Julgue o item:  Em uma fórmula, referências absolutas e relativas podem  ser utilizadas simultaneamente.  ( ) CERTO  ( ) ERRADO
+
+--- PAGE 71 ---
+Uma planilha possui uma taxa fixa armazenada em   $F$1 . Em  várias linhas, deseja - se calcular um valor multiplicando cada  valor da coluna B pela taxa fixa. A fórmula adequada na  primeira linha é:  A) =B2 F1  B) =$B$2 $F$1  C) =B2*$F$1  D) =$B2 F$1  E) =B$2 $F1
+
+--- PAGE 72 ---
+Julgue o item:  Em uma função SOMASES, podem ser utilizados múltiplos  intervalos de critérios para restringir os valores que serão  somados.  ( ) CERTO  ( ) ERRADO
+
+--- PAGE 73 ---
+Considere:  A1 = 10  B1 = 15  C1 = 20  A fórmula:  =SE(OU(A1>20;E(B1>=15;C1>15));100;0)  retornará:  A) 0  B) 15  C) 20  D) 100  E) VERDADEIRO
+
+--- PAGE 74 ---
+Considere a fórmula:  =SE(A1>10;SE(B1>10;"X";"Y");"Z")  Se A1 = 15 e B1 = 8, o resultado será:  A) X  B) Y  C) Z  D) VERDADEIRO  E) FALSO
+
+--- PAGE 75 ---
+Uma célula contém a fórmula:  =SE(A1="";"SEM DADO";A1*2)  Se A1 estiver vazia, o resultado esperado será:  A) 0  B) SEM DADO  C) 2  D) FALSO  E) #VALOR!
+
+--- PAGE 76 ---
+Julgue o item:  Uma fórmula do Excel pode verificar se determinada célula  está vazia utilizando uma condição lógica.  ( ) CERTO  ( ) ERRADO
+
+--- PAGE 77 ---
+Considere a expressão:  =SE(E(A1>=18;B1="SIM");"AUTORIZADO";"NEGADO")  Para obter   AUTORIZADO , é necessário que:  A) Apenas A1 seja maior ou igual a 18.  B) Apenas B1 seja SIM.  C) Ambas as condições sejam verdadeiras.  D) Uma das condições seja verdadeira.  E) Nenhuma condição seja verdadeira.
+
+--- PAGE 78 ---
+Considere as referências:  $A$1  B$2  $C3  D4  Essas quatro referências representam, respectivamente:  A) Relativa, absoluta, mista e mista.  B) Absoluta, mista, mista e relativa.  C) Absoluta, relativa, absoluta e relativa.  D) Mista, absoluta, relativa e absoluta.  E) Todas absolutas.
+
+--- PAGE 79 ---
+Considere a fórmula:  =SOMA(A1:A5;C1:C5)  Ela realiza:  A) A soma apenas de A1 e C1.  B) A soma dos dois intervalos especificados.  C) A média dos dois intervalos.  D) A contagem dos intervalos.  E) Uma comparação entre os intervalos.
+
+--- PAGE 80 ---
+Julgue o item:  Na utilização convencional da função MÉDIA, células vazias  existentes em um intervalo não são tratadas como valores  numéricos zero para compor a média.  ( ) CERTO  ( ) ERRADO
+
+--- PAGE 81 ---
+Uma célula contém a fórmula:  =A1/B1  Se B1 possuir valor zero, o Excel poderá apresentar:  A) #DIV/0!  B) #NOME?  C) #REF!  D) #N/D  E) 0
+
+--- PAGE 82 ---
+O erro   #REF!   está relacionado, em geral, a:  A) Divisão por zero.  B) Referência inválida ou inexistente.  C) Nome de função inexistente.  D) Texto excessivamente longo.  E) Valor lógico falso.
+
+--- PAGE 83 ---
+O erro #NOME? pode ocorrer quando:  A) Uma fórmula contém um nome ou função que o Excel  não reconhece.  B) Uma célula está vazia.  C) Uma divisão resulta em zero.  D) A planilha está protegida.  E) Uma coluna está oculta.
+
+--- PAGE 84 ---
+Uma planilha possui 10.000 registros. Um usuário deseja  realizar uma soma considerando simultaneamente os  critérios "Região = Nordeste" e "Valor > 5000". A função  mais apropriada é:  A) CONT.SE  B) SOMASES  C) MÁXIMO  D) SOMA  E) SE
+
+--- PAGE 85 ---
+Julgue o item:  A função CONT.SES pode ser utilizada quando se deseja  contar registros que satisfaçam simultaneamente múltiplos  critérios.  ( ) CERTO  ( ) ERRADO
+
+--- PAGE 86 ---
+Considere a fórmula:  =SE(CONT.SE(A1:A10;">100")>3;"ALTO";"NORMAL")  Essa fórmula retornará " ALTO " quando:  A) O intervalo tiver exatamente três valores.  B) Houver mais de três valores superiores a 100.  C) Houver pelo menos um valor superior a 100.  D) A soma for superior a 100.  E) A média for superior a 100.
+
+--- PAGE 87 ---
+Uma planilha apresenta os valores de vendas na coluna D e  as regiões na coluna B. Deseja - se calcular a média das  vendas apenas para registros cuja região seja "Sul". A função  mais diretamente relacionada a esse objetivo é:  A) MÉDIA  B) MÉDIASE  C) SOMASE  D) CONT.SE  E) MÉDIA.SIMPLES

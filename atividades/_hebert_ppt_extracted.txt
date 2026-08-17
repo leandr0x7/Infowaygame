@@ -1,0 +1,317 @@
+--- PAGE 1 ---
+Básico
+
+--- PAGE 2 ---
+No Microsoft PowerPoint, o conjunto formado por cores,  fontes, efeitos e elementos de plano de fundo predefinidos  que pode ser aplicado a uma apresentação é denominado:  A) Layout  B) Tema  C) Transição  D) Animação  E) Estilo de   WordArt
+
+--- PAGE 3 ---
+Ao criar um novo slide no PowerPoint, o usuário pode  escolher diferentes estruturas predefinidas para organizar os  espaços destinados a títulos, textos e outros objetos. Essa  estrutura é denominada:  A) Tema  B) Transição  C) Layout  D) Estilo  E) Design
+
+--- PAGE 4 ---
+No PowerPoint, a tecla   F5 , quando utilizada a partir da  interface principal do programa, possui como finalidade:  A) abrir a caixa de diálogo Imprimir.  B) iniciar a apresentação de slides a partir do primeiro slide.  C) iniciar a apresentação a partir do slide atual.  D) abrir o modo de classificação de slides.  E) salvar a apresentação.
+
+--- PAGE 5 ---
+Considere a seguinte afirmação:  No Microsoft PowerPoint, a tecla __________ pode ser  utilizada para iniciar a apresentação de slides a partir do  slide atualmente selecionado.  Assinale a alternativa que preenche corretamente a lacuna.  A)   F1  B) F3  C) F5  D) Shift + F5  E)   Ctrl   + F5
+
+--- PAGE 6 ---
+Em uma apresentação do PowerPoint, determinado usuário  deseja duplicar rapidamente um objeto selecionado. Um dos  procedimentos possíveis consiste em utilizar:  A)   Ctrl   + D  B)   Ctrl   + R  C)   Ctrl   + Shift + D  D) Alt + D  E) Shift + R
+
+--- PAGE 7 ---
+No Microsoft PowerPoint, a combinação   Ctrl   + M   é  normalmente utilizada para:  A) abrir uma nova janela do PowerPoint.  B) inserir um novo slide.  C) iniciar a apresentação.  D) abrir o Mestre de Slides.  E) minimizar a janela.
+
+--- PAGE 8 ---
+Sobre a exclusão de um slide no PowerPoint, assinale a  alternativa correta.  A) O slide somente pode ser excluído pelo menu Arquivo.  B) Um slide excluído não pode ser recuperado em nenhuma  circunstância.  C) O slide selecionado pode ser excluído utilizando a tecla Delete.  D) A tecla   Backspace   não pode ser utilizada para excluir conteúdo.  E) É necessário fechar a apresentação para excluir um slide.
+
+--- PAGE 9 ---
+Assinale a alternativa que apresenta corretamente a  diferença entre   transição   e   animação   no PowerPoint.  A) Transição é aplicada aos objetos; animação é aplicada aos slides.  B) Ambas são aplicadas exclusivamente aos slides.  C) Transição está relacionada à passagem entre slides; animação  pode controlar a entrada, ênfase ou saída de objetos.  D) Animação somente pode ser aplicada a imagens.  E) Transição somente pode ser aplicada a textos.
+
+--- PAGE 10 ---
+O PowerPoint permite inserir caixas destinadas à digitação  de conteúdo textual em um slide. Esse recurso é  denominado:  A) Caixa de Texto.  B) Caixa de Layout.  C) Campo Mestre.  D) Texto Rápido.  E) Área de Conteúdo.
+
+--- PAGE 11 ---
+Em relação aos objetos inseridos em uma apresentação,  assinale a alternativa correta.  A) Um objeto inserido em um slide não pode ser redimensionado.  B) Imagens podem ser redimensionadas e reposicionadas.  C) Formas não podem receber texto.  D) Textos não podem ser alinhados.  E) Todos os objetos possuem obrigatoriamente o mesmo tamanho.
+
+--- PAGE 12 ---
+Um usuário deseja alterar a orientação de uma  apresentação do formato horizontal para vertical. No  PowerPoint, essa configuração está relacionada às opções  de:  A) Tamanho do Slide.  B) Animação.  C) Transição.  D) Mestre de Animação.  E) Revisão.
+
+--- PAGE 13 ---
+No PowerPoint, o modo de exibição que permite visualizar  miniaturas de vários slides simultaneamente, facilitando sua  reorganização, é denominado:  A) Apresentação de Slides.  B) Classificação de Slides.  C) Leitura.  D) Anotações.  E) Estrutura de Tópicos.
+
+--- PAGE 14 ---
+Ao utilizar o modo   Classificação de Slides , o usuário pode,  entre outras operações:  A) editar diretamente todos os textos dos slides  simultaneamente.  B) reorganizar a ordem dos slides.  C) alterar exclusivamente o conteúdo das notas.  D) executar macros automaticamente.  E) editar o código - fonte da apresentação.
+
+--- PAGE 15 ---
+INTERMEDIARIO
+
+--- PAGE 16 ---
+Um usuário deseja aplicar a mesma aparência geral a vários  slides de uma apresentação. Para isso, poderá utilizar  principalmente:  A) Tema.  B) Transição.  C) Animação de entrada.  D) Classificação de Slides.  E) Apresentação Personalizada.
+
+--- PAGE 17 ---
+Sobre os temas do PowerPoint, assinale a alternativa  INCORRETA .  A) Um tema pode definir combinações de cores.  B) Um tema pode definir fontes.  C) Um tema pode incluir efeitos visuais.  D) A aplicação de um tema elimina obrigatoriamente todos  os objetos previamente inseridos.  E) Temas podem contribuir para a padronização visual da  apresentação.
+
+--- PAGE 18 ---
+Ao selecionar uma imagem no PowerPoint, o usuário pode  utilizar ferramentas específicas para:  A) cortar a imagem.  B) alterar o sistema operacional.  C) modificar o formato do arquivo executável do Windows.  D) converter automaticamente a apresentação em banco de  dados.  E) editar o código - fonte da imagem.
+
+--- PAGE 19 ---
+Um usuário inseriu uma fotografia no PowerPoint e deseja  retirar visualmente parte de suas bordas, mantendo o  restante da imagem no slide. O recurso apropriado é:  A) Compactar Mídia.  B) Cortar.  C) Agrupar.  D) Recolher.  E) Classificar.
+
+--- PAGE 20 ---
+No PowerPoint, o agrupamento de objetos permite:  A) transformar obrigatoriamente todos os objetos em uma  única imagem.  B) tratar vários objetos como uma unidade para  determinadas operações.  C) impedir permanentemente qualquer alteração nos  objetos.  D) converter os objetos em slides independentes.  E) excluir automaticamente os objetos selecionados.
+
+--- PAGE 21 ---
+Um conjunto de três formas foi agrupado. Posteriormente, o  usuário deseja modificar apenas uma dessas formas. Nesse  caso:  A) é impossível modificar qualquer integrante do grupo.  B) o grupo precisa necessariamente ser excluído.  C) o usuário pode   desagrupar   os objetos para editá - los  individualmente.  D) é necessário salvar o arquivo como PDF.  E) somente o tamanho do grupo poderá ser alterado.
+
+--- PAGE 22 ---
+No PowerPoint, o recurso   SmartArt   é especialmente  utilizado para:  A) criar representações gráficas de informações e relações.  B) executar apresentações remotamente.  C) compactar arquivos de áudio.  D) criar sistemas operacionais.  E) realizar cálculos financeiros complexos.
+
+--- PAGE 23 ---
+Um usuário precisa representar graficamente uma  sequência hierárquica de cargos de uma empresa. Entre os  recursos disponíveis no PowerPoint, é especialmente  apropriado utilizar:  A)   SmartArt .  B) Transição   Morph .  C)   WordArt   exclusivamente.  D) Notas do Apresentador.  E) Classificação de Slides.
+
+--- PAGE 24 ---
+Sobre o   WordArt , assinale a alternativa correta.  A) É destinado exclusivamente à inserção de vídeos.  B) Permite aplicar efeitos e estilos visuais a textos.  C) Só funciona no modo de apresentação.  D) Substitui obrigatoriamente as caixas de texto.  E) Não permite alteração de fonte.
+
+--- PAGE 25 ---
+No PowerPoint, determinado usuário deseja adicionar uma  tabela para organizar informações em linhas e colunas. O  recurso apropriado encontra - se associado à opção:  A) Inserir.  B) Transições.  C) Apresentação de Slides.  D) Revisão exclusivamente.  E) Animações.
+
+--- PAGE 26 ---
+Uma apresentação contém dados numéricos que precisam  ser representados visualmente por categorias e valores. O  recurso mais apropriado é a inserção de um __________.  A) comentário.  B) gráfico.  C) hiperlink.  D) cabeçalho.  E) mestre.
+
+--- PAGE 27 ---
+Ao inserir um gráfico no PowerPoint, os dados utilizados  para construí - lo podem ser editados em uma estrutura  semelhante a uma planilha. Essa característica permite:  A) modificar os valores representados no gráfico.  B) alterar o sistema de arquivos do computador.  C) transformar o PowerPoint em um editor de vídeo  profissional.  D) substituir automaticamente o sistema operacional.  E) remover a necessidade de qualquer tipo de dado.
+
+--- PAGE 28 ---
+Sobre os gráficos do PowerPoint, assinale a alternativa  correta.  A) Um gráfico só pode ser criado com dados textuais.  B) É possível alterar o tipo de gráfico depois de sua criação.  C) Gráficos não podem ser redimensionados.  D) Gráficos não podem receber títulos.  E) Todo gráfico possui obrigatoriamente o mesmo formato.
+
+--- PAGE 29 ---
+Um usuário deseja fazer com que determinada informação  apareça somente quando clicar sobre um determinado  objeto durante a apresentação. Um recurso que pode ser  utilizado para essa finalidade é:  A) Hiperlink ou ação.  B) Classificação de Slides.  C) Mestre de Slides exclusivamente.  D) Tamanho do Slide.  E) Layout.
+
+--- PAGE 30 ---
+Sobre hiperlinks no PowerPoint, assinale a correta:  A) Só podem apontar para sites.  B) Podem apontar para páginas da própria apresentação.  C) Não podem ser associados a formas.  D) Funcionam somente durante a edição.  E) Não podem ser removidos.
+
+--- PAGE 31 ---
+Um hiperlink pode direcionar o usuário para:  A) uma página da Web.  B) outro slide.  C) um arquivo.  D) um endereço de e - mail.  E) Todas as alternativas anteriores.
+
+--- PAGE 32 ---
+A ferramenta   Pincel de Formatação   é utilizada para:  A) copiar características de formatação.  B) inserir vídeos.  C) criar gráficos.  D) executar slides.  E) compactar arquivos.
+
+--- PAGE 33 ---
+O recurso utilizado para controlar a sequência em que vários  efeitos de animação são executados é:  A) Painel de Animação.  B) Mestre de Slides.  C) Classificação de Slides.  D) Painel de Seleção exclusivamente.  E) Layout.
+
+--- PAGE 34 ---
+Uma animação configurada como   Ao clicar   será executada:  A) automaticamente ao abrir o arquivo.  B) após o término do áudio.  C) quando ocorrer o clique correspondente durante a  apresentação.  D) somente depois da impressão.  E) antes da apresentação iniciar.
+
+--- PAGE 35 ---
+Na configuração de animações, a opção   Com o anterior  indica que o efeito:  A) será executado simultaneamente com o efeito anterior.  B) será executado sempre antes do anterior.  C) será executado somente mediante clique.  D) será excluído.  E) será executado no slide anterior.
+
+--- PAGE 36 ---
+A opção   Após o anterior , em uma animação, indica que:  A) o efeito depende de um clique manual.  B) o efeito começa depois que termina o efeito anterior.  C) o efeito ocorre antes do anterior.  D) o slide será encerrado.  E) o objeto será excluído.
+
+--- PAGE 37 ---
+A opção   Repetir   em uma animação permite:  A) executar determinado efeito mais de uma vez.  B) duplicar o slide.  C) repetir toda a apresentação obrigatoriamente.  D) duplicar o arquivo.  E) repetir somente a impressão.
+
+--- PAGE 38 ---
+A transição de slides é aplicada:  A) exclusivamente ao texto.  B) à passagem de um slide para outro.  C) somente a imagens.  D) aos comentários.  E) às notas.
+
+--- PAGE 39 ---
+É possível aplicar uma transição diferente a cada slide?  A) Não, somente uma transição pode existir em toda apresentação.  B) Sim.  C) Somente em apresentações PDF.  D) Somente em vídeos.  E) Apenas no primeiro slide.
+
+--- PAGE 40 ---
+O comando   Aplicar a Todos , na área de transições, tem  como finalidade:  A) aplicar a transição selecionada a todos os slides.  B) excluir todos os slides.  C) copiar todos os objetos.  D) aplicar uma animação a todos os textos.  E) iniciar a apresentação.
+
+--- PAGE 41 ---
+Sobre a transição   Morph /Transformação , assinale a  alternativa correta:  A) É um tipo de transição destinado a produzir uma  transformação visual entre slides compatíveis.  B) É exclusivamente uma animação de texto.  C) Serve somente para imprimir slides.  D) Remove objetos automaticamente.  E) Só funciona com arquivos PDF.
+
+--- PAGE 42 ---
+No PowerPoint, o   Mestre de Slides   é utilizado  principalmente para:  A) padronizar elementos visuais e layouts da apresentação.  B) criar arquivos executáveis.  C) editar vídeos profissionalmente.  D) alterar o sistema operacional.  E) criar planilhas independentes.
+
+--- PAGE 43 ---
+Uma alteração realizada no slide mestre pode afetar:  A) apenas o computador utilizado.  B) os slides que utilizam layouts associados àquele mestre.  C) todos os arquivos existentes no computador.  D) apenas arquivos PDF.  E) somente o primeiro slide.
+
+--- PAGE 44 ---
+Uma empresa deseja colocar seu logotipo automaticamente  em diversos slides de uma apresentação. Uma solução  adequada é inserir o logotipo:  A) no Mestre de Slides.  B) somente no primeiro slide.  C) nas notas.  D) no Painel de Animação.  E) na Classificação de Slides.
+
+--- PAGE 45 ---
+O   Painel de Seleção   é especialmente útil para:  A) visualizar e gerenciar objetos presentes no slide.  B) controlar a velocidade da apresentação.  C) editar notas.  D) criar gráficos automaticamente.  E) alterar o sistema operacional.
+
+--- PAGE 46 ---
+Em um slide com vários objetos sobrepostos, o Painel de  Seleção pode auxiliar o usuário a:  A) localizar e selecionar objetos individualmente.  B) converter todos em PDF.  C) apagar automaticamente todos os objetos.  D) criar novos slides.  E) alterar a resolução do monitor.
+
+--- PAGE 47 ---
+Sobre a ordem de sobreposição dos objetos, é correto  afirmar que comandos como   Trazer para Frente   e   Enviar  para Trás   permitem:  A) alterar a posição dos objetos na ordem de camadas.  B) modificar o tamanho do slide.  C) alterar o idioma.  D) criar uma nova apresentação.  E) modificar o tema obrigatoriamente.
+
+--- PAGE 48 ---
+O comando   Alinhar   pode ser utilizado para:  A) organizar objetos segundo determinadas referências de  alinhamento.  B) executar a apresentação.  C) alterar o conteúdo de vídeos.  D) inserir áudio.  E) criar notas.
+
+--- PAGE 49 ---
+O recurso   Distribuir Horizontalmente   tem como finalidade:  A) distribuir objetos ao longo do eixo horizontal.  B) aumentar a altura dos objetos.  C) alterar a orientação do slide.  D) inserir uma tabela.  E) iniciar uma transição.
+
+--- PAGE 50 ---
+Para facilitar a organização precisa de objetos, o PowerPoint  oferece recursos como:  A) guias e linhas de grade.  B) somente animações.  C) somente transições.  D) apenas hiperlinks.  E) somente comentários.
+
+--- PAGE 51 ---
+A opção   Ajustar à Grade , quando disponível e habilitada,  está relacionada:  A) ao posicionamento dos objetos em relação à grade.  B) à impressão.  C) ao áudio.  D) à criação de vídeos.  E) à correção ortográfica.
+
+--- PAGE 52 ---
+No PowerPoint, as   Notas do Apresentador   podem ser  utilizadas para:  A) fornecer informações de apoio ao apresentador.  B) alterar obrigatoriamente o conteúdo do slide.  C) inserir comandos no sistema operacional.  D) criar novos arquivos executáveis.  E) substituir todas as animações.
+
+--- PAGE 53 ---
+Durante uma apresentação, as notas do apresentador:  A) necessariamente aparecem para o público.  B) podem ser utilizadas como apoio ao apresentador sem  fazer parte do conteúdo visual destinado ao público.  C) substituem os slides.  D) são impressas automaticamente em todos os casos.  E) não podem ser editadas.
+
+--- PAGE 54 ---
+O   Modo de Exibição do Apresentador   pode fornecer ao  apresentador informações como:  A) slide atual e ferramentas de apoio.  B) somente o primeiro slide.  C) código - fonte do PowerPoint.  D) estrutura interna do Windows.  E) apenas o nome do arquivo.
+
+--- PAGE 55 ---
+Sobre a apresentação de slides, assinale a correta:  A) É possível iniciar a apresentação a partir do primeiro slide  ou de um slide específico.  B) Sempre começa obrigatoriamente pelo último slide.  C) Não permite utilização de ponteiros.  D) Não permite navegação entre slides.  E) Não permite encerramento antecipado.
+
+--- PAGE 56 ---
+Durante uma apresentação, pressionar a tecla   Esc  normalmente:  A) salva a apresentação.  B) encerra o modo de apresentação de slides.  C) exclui o slide atual.  D) fecha o PowerPoint obrigatoriamente.  E) abre o Mestre de Slides.
+
+--- PAGE 57 ---
+Durante uma apresentação, pressionar a tecla   Esc  normalmente:  A) salva a apresentação.  B) encerra o modo de apresentação de slides.  C) exclui o slide atual.  D) fecha o PowerPoint obrigatoriamente.  E) abre o Mestre de Slides.
+
+--- PAGE 58 ---
+AVANÇADO
+
+--- PAGE 59 ---
+Um usuário configurou uma apresentação para avançar  automaticamente após determinado intervalo de tempo.  Sobre essa configuração, assinale a alternativa correta.  A) Ela necessariamente elimina todas as animações.  B) Ela pode ser utilizada para controlar automaticamente o avanço  entre slides.  C) Ela somente funciona em arquivos PDF.  D) Ela impede qualquer interação do usuário em todos os casos.  E) Ela altera automaticamente o tamanho dos slides.
+
+--- PAGE 60 ---
+Uma apresentação contém um vídeo inserido em um slide.  O apresentador deseja que o vídeo seja reproduzido  automaticamente quando o slide for exibido. Para isso,  deverá configurar adequadamente a opção relacionada ao:  A) início da reprodução do vídeo.  B) tamanho do slide.  C) tema.  D) layout.  E) Mestre de Slides.
+
+--- PAGE 61 ---
+Em relação aos arquivos de áudio inseridos em uma  apresentação, é possível configurar:  A) opções de reprodução.  B) somente a fonte do texto.  C) apenas a orientação do slide.  D) somente o layout.  E) exclusivamente o tema.
+
+--- PAGE 62 ---
+Um usuário deseja que uma música continue sendo  reproduzida enquanto vários slides são exibidos. Para isso,  deverá utilizar configurações de áudio relacionadas à  reprodução:  A) entre slides.  B) somente no slide atual.  C) exclusivamente durante a edição.  D) apenas nas notas.  E) somente após imprimir.
+
+--- PAGE 63 ---
+No PowerPoint, o recurso de   Apresentação Personalizada  permite:  A) criar uma apresentação alternativa utilizando uma  seleção de slides da apresentação existente.  B) criar obrigatoriamente um novo arquivo.  C) alterar o sistema operacional.  D) excluir os slides não selecionados definitivamente.  E) converter slides em imagens automaticamente.
+
+--- PAGE 64 ---
+Uma apresentação possui 40 slides, mas determinado  público deve visualizar apenas os slides 1, 3, 7, 12 e 20. Uma  solução apropriada é:  A) criar uma Apresentação Personalizada.  B) excluir definitivamente os demais slides.  C) alterar o tema.  D) usar o Mestre de Slides.  E) utilizar exclusivamente o modo Estrutura de Tópicos.
+
+--- PAGE 65 ---
+Sobre uma Apresentação Personalizada, é correto afirmar  que:  A) ela necessariamente duplica fisicamente todos os slides.  B) pode permitir uma sequência específica utilizando slides  existentes.  C) não permite alterar a ordem de exibição.  D) somente pode conter slides consecutivos.  E) não pode ser utilizada em uma apresentação existente.
+
+--- PAGE 66 ---
+No PowerPoint, a opção   Ocultar Slide :  A) exclui permanentemente o slide.  B) impede que o slide seja exibido normalmente durante a  apresentação, sem necessariamente excluí - lo do arquivo.  C) remove o slide do arquivo.  D) transforma o slide em imagem.  E) converte o slide em nota.
+
+--- PAGE 67 ---
+Um professor possui um slide com informações adicionais  que não deseja apresentar à turma naquele momento, mas  também não deseja excluí - lo. Uma alternativa adequada é:  A) ocultar o slide.  B) apagar o slide.  C) excluir o arquivo.  D) converter a apresentação em texto.  E) remover o tema.
+
+--- PAGE 68 ---
+Sobre o recurso de   Zoom   no PowerPoint, assinale a  alternativa correta.  A) Pode permitir uma navegação mais dinâmica entre  determinadas partes da apresentação.  B) Serve exclusivamente para aumentar o tamanho da fonte  durante a edição.  C) Só funciona em arquivos PDF.  D) Substitui o Mestre de Slides.  E) Exclui automaticamente os slides não visitados.
+
+--- PAGE 69 ---
+O   Zoom de Resumo   pode ser utilizado para:  A) criar uma página inicial de navegação com elementos  relacionados a seções ou slides selecionados.  B) alterar a resolução do computador.  C) compactar imagens.  D) criar um gráfico.  E) editar vídeos.
+
+--- PAGE 70 ---
+Em uma apresentação com grande quantidade de slides, o  recurso   Seções   é particularmente útil para:  A) organizar grupos de slides.  B) substituir todos os layouts.  C) eliminar animações.  D) converter vídeos.  E) criar fórmulas matemáticas automaticamente.
+
+--- PAGE 71 ---
+No PowerPoint, uma seção pode ser:  A) renomeada.  B) utilizada para organizar slides.  C) movida em determinadas situações para reorganizar a  apresentação.  D) excluída.  E) Todas as alternativas anteriores.
+
+--- PAGE 72 ---
+Um usuário deseja inserir em uma apresentação uma  representação gráfica que demonstre o crescimento  percentual de vendas ao longo dos meses. O recurso mais  apropriado é:  A) gráfico.  B) transição.  C) Mestre de Slides.  D) nota.  E) layout.
+
+--- PAGE 73 ---
+Um usuário deseja destacar determinada parte de um  gráfico com uma animação. Considerando os recursos  disponíveis, é possível:  A) aplicar efeitos de animação a elementos de determinados  gráficos.  B) apenas animar o slide inteiro.  C) animar somente o plano de fundo.  D) animar somente notas.  E) impedir qualquer interação com gráficos.
+
+--- PAGE 74 ---
+A opção   Compactar Mídia   está relacionada principalmente:  A) à redução do tamanho de determinados arquivos de mídia  incorporados à apresentação.  B) à compactação do teclado.  C) à alteração do tema.  D) à criação de tabelas.  E) à redução do número de slides.
+
+--- PAGE 75 ---
+Sobre a compactação de mídia, assinale a alternativa  correta:  A) Pode reduzir o tamanho do arquivo, dependendo dos recursos  utilizados.  B) Sempre aumenta a qualidade do vídeo.  C) Exclui todos os vídeos.  D) Converte a apresentação automaticamente em Word.  E) Remove todos os áudios.
+
+--- PAGE 76 ---
+Um arquivo de apresentação possui grande quantidade de  imagens em alta resolução. Para reduzir o tamanho do  arquivo, uma alternativa é utilizar recursos relacionados à:  A) compactação de imagens.  B) animação.  C) transição.  D) classificação de slides.  E) apresentação personalizada.
+
+--- PAGE 77 ---
+Ao utilizar a opção de   Remover Plano de Fundo   de uma  imagem, o objetivo principal é:  A) remover determinadas áreas do fundo da imagem.  B) excluir o slide.  C) alterar o tema.  D) converter a imagem em áudio.  E) criar um gráfico.
+
+--- PAGE 78 ---
+Um usuário deseja transformar uma apresentação em um  arquivo que possa ser visualizado sem depender da edição  no PowerPoint. Uma opção frequentemente utilizada é  exportá - la para:  A) PDF.  B) EXE exclusivamente.  C) DLL.  D) SYS.  E) BAT.
+
+--- PAGE 79 ---
+A extensão de arquivo tradicionalmente associada às  apresentações modernas do PowerPoint é:  A) . docx  B) . xlsx  C) . pptx  D) . txt  E) . accdb
+
+--- PAGE 80 ---
+A extensão   . ppsx   está associada a:  A) apresentação de slides do PowerPoint.  B) documento de texto do Word.  C) planilha do Excel.  D) banco de dados.  E) imagem vetorial.
+
+--- PAGE 81 ---
+Uma característica relevante de um arquivo   . ppsx , em  comparação com um   . pptx , é que:  A) é destinado a iniciar a apresentação de slides quando  aberto, em vez de abrir prioritariamente no modo de edição.  B) não pode conter imagens.  C) não pode conter animações.  D) não pode conter áudio.  E) é obrigatoriamente um arquivo PDF.
+
+--- PAGE 82 ---
+O formato   . pptm   é especialmente associado a  apresentações que:  A) podem conter macros.  B) contêm somente imagens.  C) são exclusivamente PDF.  D) não podem conter texto.  E) são planilhas.
+
+--- PAGE 83 ---
+Uma apresentação que contém macros pode exigir um  formato de arquivo compatível com macros. Nesse contexto,  é apropriado considerar o formato:  A) . pptm  B) . pptx  C) . jpg  D) . txt  E) . xlsx
+
+--- PAGE 84 ---
+No PowerPoint, o recurso de   Verificação Ortográfica   é  utilizado para:  A) identificar possíveis erros ortográficos.  B) criar animações.  C) alterar transições.  D) inserir vídeos.  E) organizar slides.
+
+--- PAGE 85 ---
+O comando   Ctrl   + Z   normalmente é utilizado para:  A) desfazer uma ação.  B) salvar.  C) imprimir.  D) abrir.  E) fechar.
+
+--- PAGE 86 ---
+O comando   Ctrl   + Y   normalmente está associado à:  A) repetição/refazer de uma ação, conforme o contexto.  B) exclusão do arquivo.  C) abertura do Mestre de Slides.  D) inserção de vídeo.  E) impressão.
+
+--- PAGE 87 ---
+A combinação   Ctrl   + S   é utilizada para:  A) Criar uma transição  B) iniciar a apresentação.  C) selecionar todos os objetos.  D) abrir o PowerPoint.  E) salvar a apresentação.
+
+--- PAGE 88 ---
+A combinação   Ctrl   + P   normalmente abre:  A) opções de impressão.  B) Painel de Animação.  C) Mestre de Slides.  D) apresentação personalizada.  E)   SmartArt .
+
+--- PAGE 89 ---
+A combinação   Ctrl   + Shift + S   pode ser utilizada para acessar  recursos relacionados a:  A)   SmartArt .  B) apresentação de slides.  C) Mestre de Slides.  D) Salvar como.  E) animações.
+
+--- PAGE 90 ---
+Durante a edição de texto,   Ctrl   + I   normalmente aplica:  A) sublinhado.  B) negrito.  C) itálico.  D) centralização.  E) recuo.
+
+--- PAGE 91 ---
+Um usuário aplica uma animação a uma caixa de texto e  uma transição ao slide. Durante a apresentação, o usuário  percebe que os dois efeitos ocorrem em momentos  diferentes.  A explicação correta é:  A) a animação está associada ao objeto, enquanto a transição está  associada à mudança de slide.  B) ambos os recursos são exatamente a mesma coisa.  C) a transição é aplicada somente ao texto.  D) a animação substitui a transição.  E) nenhuma das duas pode ser utilizada simultaneamente.
+
+--- PAGE 92 ---
+Um usuário modificou o logotipo no Mestre de Slides, mas  determinado slide não apresentou a alteração. Uma possível  explicação é que:  A) o slide pode estar utilizando outro mestre/layout ou  possuir uma configuração que impeça a visualização daquele  elemento.  B) o Mestre de Slides nunca afeta slides existentes.  C) o PowerPoint não permite imagens no Mestre.  D) logotipos só podem ser inseridos em notas.  E) alterações no Mestre sempre são obrigatoriamente  ignoradas.
+
+--- PAGE 93 ---
+Um usuário criou uma apresentação utilizando um  determinado layout. Posteriormente, modificou o layout no  Mestre de Slides. Os slides associados àquele layout  poderão refletir a alteração porque:  A) o layout funciona independentemente do mestre.  B) os slides podem estar vinculados à estrutura definida pelo layout.  C) slides nunca utilizam layouts.  D) o PowerPoint converte automaticamente todos os slides em  imagens.  E) o tema é responsável exclusivamente pela posição dos objetos.
+
+--- PAGE 94 ---
+Sobre   tema, mestre e layout , assinale a alternativa correta.  A) São recursos completamente equivalentes.  B) O tema está relacionado à aparência; o mestre permite  padronização; o layout organiza espaços e estruturas de  conteúdo.  C) O layout controla exclusivamente transições.  D) O mestre é usado exclusivamente para animações.  E) O tema serve somente para criar gráficos.
+
+--- PAGE 95 ---
+Em uma apresentação, um objeto possui três animações  configuradas:  1. Entrada;  2. Ênfase;  3. Saída.  Para controlar a ordem e o comportamento desses efeitos, o  recurso mais apropriado é:  A) Painel de Animação.  B) Mestre de Slides.  C) Classificação de Slides.  D) Design.  E) Tamanho do Slide.
+
+--- PAGE 96 ---
+Uma apresentação possui diversos objetos animados em um  mesmo slide. O responsável deseja visualizar a sequência  dos efeitos, modificar a ordem de execução e ajustar  individualmente o momento em que cada animação ocorre.  Nesse caso, o recurso mais apropriado é:  A) Classificação de Slides  B) Painel de Animação  C) Mestre de Slides  D) Painel de Seleção  E) Modo de Exibição do Apresentador
+
+--- PAGE 97 ---
+Considere uma animação configurada com a opção   "Com o  anterior" . Durante a apresentação, o efeito deverá:  A) iniciar somente após um clique do apresentador.  B) ser executado depois que o slide seguinte for exibido.  C) substituir automaticamente a animação anterior.  D) iniciar simultaneamente com o efeito anterior.  E) ser executado somente depois que todos os efeitos  terminarem.
+
+--- PAGE 98 ---
+Em uma apresentação automática, determinada animação  foi configurada com a opção   "Após o anterior" .  Considerando o comportamento dessa configuração,  assinale a alternativa correta.  A) O efeito somente será executado mediante clique.  B) O efeito será executado antes do efeito anterior.  C) O efeito será executado simultaneamente com o efeito  anterior.  D) A configuração transforma a animação em uma transição.  E) O efeito será iniciado depois da conclusão do efeito  anterior.
+
+--- PAGE 99 ---
+Uma instituição deseja padronizar sua apresentação. Em  todos os slides de determinado conjunto deverá aparecer o  logotipo da instituição na mesma posição. Além disso,  deseja manter padrões de fontes e elementos visuais.  Considerando os recursos do Microsoft PowerPoint, a  solução mais apropriada é utilizar:  A) apenas transições.  B) apenas animações.  C) somente o Painel de Seleção.  D) o Mestre de Slides.  E) somente a Classificação de Slides.
+
+--- PAGE 100 ---
+Um usuário alterou determinado elemento diretamente em  um slide, embora esse elemento também esteja relacionado  à estrutura definida no Mestre de Slides. Sobre essa  situação, assinale a alternativa correta.  A) Qualquer alteração feita no Mestre de Slides elimina obrigatoriamente  todas as alterações individuais.  B) Um slide não pode apresentar alterações locais.  C) O Mestre de Slides é utilizado exclusivamente para transições.  D) Elementos provenientes do Mestre nunca podem ser substituídos.  E) Dependendo do elemento e da configuração, um slide pode apresentar  uma alteração local diferente do padrão definido no Mestre.
+
+--- PAGE 101 ---
+Uma apresentação possui 100 slides distribuídos em quatro grandes  partes: Introdução, Desenvolvimento, Resultados e Conclusão. O  usuário deseja organizar melhor a estrutura do arquivo e facilitar a  localização de cada parte durante a edição.  O recurso mais diretamente relacionado a essa necessidade é:  A)   WordArt .  B) Seções.  C) Transições.  D) Animações.  E) Pincel de Formatação.
+
+--- PAGE 102 ---
+Um professor criou uma apresentação com vários slides e deseja  utilizar o primeiro slide como uma espécie de menu, permitindo  acessar diferentes partes da apresentação durante a exposição.  Entre os recursos do PowerPoint, uma solução adequada seria  utilizar:  A) apenas o Mestre de Slides.  B) apenas a Classificação de Slides.  C) apenas o Painel de Seleção.  D) recursos de navegação, como hiperlinks ou Zoom.  E) somente o recurso de impressão.
+
+--- PAGE 103 ---
+Um candidato recebeu uma apresentação contendo 80 slides. O  responsável deseja apresentar apenas os slides 2, 5, 8, 12 e 20, sem  excluir os demais slides do arquivo original.  Nesse caso, uma alternativa adequada é:  A) excluir todos os slides que não serão apresentados.  B) utilizar somente o Mestre de Slides.  C) transformar os slides restantes em imagens.  D) criar uma Apresentação Personalizada com os slides desejados.  E) alterar o tema da apresentação.
+
+--- PAGE 104 ---
+Um usuário pretende distribuir uma apresentação para outras  pessoas, permitindo que elas visualizem o conteúdo de maneira  adequada, mas sem necessariamente entregar o arquivo original  editável do PowerPoint.  Uma alternativa apropriada seria:  A) salvar obrigatoriamente como . xlsx .  B) exportar ou salvar uma cópia em PDF.  C) alterar o layout de todos os slides.  D) remover todas as animações.  E) salvar como arquivo de texto.
+
+--- PAGE 105 ---
+Uma empresa possui uma apresentação com 60 slides. Ela precisa  manter um logotipo padronizado, organizar os slides por  departamentos, criar uma navegação entre determinadas partes da  apresentação e utilizar efeitos visuais nos objetos.  Qual combinação de recursos atende de forma mais adequada às  necessidades apresentadas?  A)   WordArt , comentários, notas e classificação de slides.  B) somente transições e temas.  C) apenas   SmartArt   e gráficos.  D) Mestre de Slides, Seções, recursos de navegação e Animações.  E) somente Painel de Seleção e Pincel de Formatação.
+
+--- PAGE 106 ---
+Uma empresa possui uma apresentação com 60 slides. Ela precisa  manter um logotipo padronizado, organizar os slides por  departamentos, criar uma navegação entre determinadas partes da  apresentação e utilizar efeitos visuais nos objetos.  Qual combinação de recursos atende de forma mais adequada às  necessidades apresentadas?  A)   WordArt , comentários, notas e classificação de slides.  B) somente transições e temas.  C) apenas   SmartArt   e gráficos.  D) Mestre de Slides, Seções, recursos de navegação e Animações.  E) somente Painel de Seleção e Pincel de Formatação.

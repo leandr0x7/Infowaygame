@@ -1,0 +1,1852 @@
+{
+  "migration": "supabase/migrations/20260825_seed_hebert_powerpoint.sql",
+  "total_questoes": 100,
+  "licoes": 20,
+  "pageToQid": {
+    "2": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000006",
+      "qSeq": 6,
+      "tipo": "complete_lacuna",
+      "lesson": 1
+    },
+    "3": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000001",
+      "qSeq": 1,
+      "tipo": "multipla_escolha",
+      "lesson": 0
+    },
+    "4": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000002",
+      "qSeq": 2,
+      "tipo": "multipla_escolha",
+      "lesson": 0
+    },
+    "5": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000036",
+      "qSeq": 36,
+      "tipo": "complete_lacuna",
+      "lesson": 7
+    },
+    "6": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000003",
+      "qSeq": 3,
+      "tipo": "multipla_escolha",
+      "lesson": 0
+    },
+    "7": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000004",
+      "qSeq": 4,
+      "tipo": "multipla_escolha",
+      "lesson": 0
+    },
+    "8": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000005",
+      "qSeq": 5,
+      "tipo": "multipla_escolha",
+      "lesson": 0
+    },
+    "9": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000011",
+      "qSeq": 11,
+      "tipo": "multipla_escolha",
+      "lesson": 2
+    },
+    "10": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000007",
+      "qSeq": 7,
+      "tipo": "complete_lacuna",
+      "lesson": 1
+    },
+    "11": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000008",
+      "qSeq": 8,
+      "tipo": "multipla_escolha",
+      "lesson": 1
+    },
+    "12": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000009",
+      "qSeq": 9,
+      "tipo": "multipla_escolha",
+      "lesson": 1
+    },
+    "13": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000012",
+      "qSeq": 12,
+      "tipo": "complete_lacuna",
+      "lesson": 2
+    },
+    "14": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000013",
+      "qSeq": 13,
+      "tipo": "multipla_escolha",
+      "lesson": 2
+    },
+    "16": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000010",
+      "qSeq": 10,
+      "tipo": "multipla_escolha",
+      "lesson": 1
+    },
+    "17": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000026",
+      "qSeq": 26,
+      "tipo": "multipla_escolha",
+      "lesson": 5
+    },
+    "18": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000016",
+      "qSeq": 16,
+      "tipo": "multipla_escolha",
+      "lesson": 3
+    },
+    "19": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000017",
+      "qSeq": 17,
+      "tipo": "multipla_escolha",
+      "lesson": 3
+    },
+    "20": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000018",
+      "qSeq": 18,
+      "tipo": "multipla_escolha",
+      "lesson": 3
+    },
+    "21": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000019",
+      "qSeq": 19,
+      "tipo": "multipla_escolha",
+      "lesson": 3
+    },
+    "22": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000021",
+      "qSeq": 21,
+      "tipo": "multipla_escolha",
+      "lesson": 4
+    },
+    "23": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000022",
+      "qSeq": 22,
+      "tipo": "multipla_escolha",
+      "lesson": 4
+    },
+    "24": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000023",
+      "qSeq": 23,
+      "tipo": "multipla_escolha",
+      "lesson": 4
+    },
+    "25": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000024",
+      "qSeq": 24,
+      "tipo": "multipla_escolha",
+      "lesson": 4
+    },
+    "26": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000025",
+      "qSeq": 25,
+      "tipo": "complete_lacuna",
+      "lesson": 4
+    },
+    "27": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000027",
+      "qSeq": 27,
+      "tipo": "multipla_escolha",
+      "lesson": 5
+    },
+    "28": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000028",
+      "qSeq": 28,
+      "tipo": "multipla_escolha",
+      "lesson": 5
+    },
+    "29": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000029",
+      "qSeq": 29,
+      "tipo": "multipla_escolha",
+      "lesson": 5
+    },
+    "30": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000030",
+      "qSeq": 30,
+      "tipo": "multipla_escolha",
+      "lesson": 5
+    },
+    "31": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000060",
+      "qSeq": 60,
+      "tipo": "multipla_escolha",
+      "lesson": 11
+    },
+    "32": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000020",
+      "qSeq": 20,
+      "tipo": "multipla_escolha",
+      "lesson": 3
+    },
+    "33": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000031",
+      "qSeq": 31,
+      "tipo": "multipla_escolha",
+      "lesson": 6
+    },
+    "34": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000032",
+      "qSeq": 32,
+      "tipo": "multipla_escolha",
+      "lesson": 6
+    },
+    "35": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000033",
+      "qSeq": 33,
+      "tipo": "multipla_escolha",
+      "lesson": 6
+    },
+    "36": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000034",
+      "qSeq": 34,
+      "tipo": "multipla_escolha",
+      "lesson": 6
+    },
+    "37": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000035",
+      "qSeq": 35,
+      "tipo": "multipla_escolha",
+      "lesson": 6
+    },
+    "38": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000014",
+      "qSeq": 14,
+      "tipo": "multipla_escolha",
+      "lesson": 2
+    },
+    "39": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000015",
+      "qSeq": 15,
+      "tipo": "multipla_escolha",
+      "lesson": 2
+    },
+    "40": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000037",
+      "qSeq": 37,
+      "tipo": "multipla_escolha",
+      "lesson": 7
+    },
+    "41": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000038",
+      "qSeq": 38,
+      "tipo": "multipla_escolha",
+      "lesson": 7
+    },
+    "42": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000041",
+      "qSeq": 41,
+      "tipo": "multipla_escolha",
+      "lesson": 8
+    },
+    "43": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000042",
+      "qSeq": 42,
+      "tipo": "multipla_escolha",
+      "lesson": 8
+    },
+    "44": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000043",
+      "qSeq": 43,
+      "tipo": "multipla_escolha",
+      "lesson": 8
+    },
+    "45": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000046",
+      "qSeq": 46,
+      "tipo": "multipla_escolha",
+      "lesson": 9
+    },
+    "46": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000047",
+      "qSeq": 47,
+      "tipo": "multipla_escolha",
+      "lesson": 9
+    },
+    "47": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000048",
+      "qSeq": 48,
+      "tipo": "multipla_escolha",
+      "lesson": 9
+    },
+    "48": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000049",
+      "qSeq": 49,
+      "tipo": "multipla_escolha",
+      "lesson": 9
+    },
+    "49": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000050",
+      "qSeq": 50,
+      "tipo": "multipla_escolha",
+      "lesson": 9
+    },
+    "50": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000051",
+      "qSeq": 51,
+      "tipo": "multipla_escolha",
+      "lesson": 10
+    },
+    "51": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000052",
+      "qSeq": 52,
+      "tipo": "multipla_escolha",
+      "lesson": 10
+    },
+    "52": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000053",
+      "qSeq": 53,
+      "tipo": "multipla_escolha",
+      "lesson": 10
+    },
+    "53": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000054",
+      "qSeq": 54,
+      "tipo": "multipla_escolha",
+      "lesson": 10
+    },
+    "54": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000055",
+      "qSeq": 55,
+      "tipo": "multipla_escolha",
+      "lesson": 10
+    },
+    "55": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000039",
+      "qSeq": 39,
+      "tipo": "multipla_escolha",
+      "lesson": 7
+    },
+    "56": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000040",
+      "qSeq": 40,
+      "tipo": "multipla_escolha",
+      "lesson": 7
+    },
+    "59": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000056",
+      "qSeq": 56,
+      "tipo": "multipla_escolha",
+      "lesson": 11
+    },
+    "60": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000057",
+      "qSeq": 57,
+      "tipo": "multipla_escolha",
+      "lesson": 11
+    },
+    "61": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000058",
+      "qSeq": 58,
+      "tipo": "multipla_escolha",
+      "lesson": 11
+    },
+    "62": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000059",
+      "qSeq": 59,
+      "tipo": "multipla_escolha",
+      "lesson": 11
+    },
+    "63": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000061",
+      "qSeq": 61,
+      "tipo": "multipla_escolha",
+      "lesson": 12
+    },
+    "64": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000062",
+      "qSeq": 62,
+      "tipo": "multipla_escolha",
+      "lesson": 12
+    },
+    "65": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000063",
+      "qSeq": 63,
+      "tipo": "multipla_escolha",
+      "lesson": 12
+    },
+    "66": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000064",
+      "qSeq": 64,
+      "tipo": "multipla_escolha",
+      "lesson": 12
+    },
+    "67": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000065",
+      "qSeq": 65,
+      "tipo": "multipla_escolha",
+      "lesson": 12
+    },
+    "68": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000066",
+      "qSeq": 66,
+      "tipo": "multipla_escolha",
+      "lesson": 13
+    },
+    "69": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000067",
+      "qSeq": 67,
+      "tipo": "multipla_escolha",
+      "lesson": 13
+    },
+    "70": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000068",
+      "qSeq": 68,
+      "tipo": "multipla_escolha",
+      "lesson": 13
+    },
+    "71": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000069",
+      "qSeq": 69,
+      "tipo": "multipla_escolha",
+      "lesson": 13
+    },
+    "72": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000071",
+      "qSeq": 71,
+      "tipo": "multipla_escolha",
+      "lesson": 14
+    },
+    "73": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000072",
+      "qSeq": 72,
+      "tipo": "multipla_escolha",
+      "lesson": 14
+    },
+    "74": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000073",
+      "qSeq": 73,
+      "tipo": "multipla_escolha",
+      "lesson": 14
+    },
+    "75": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000074",
+      "qSeq": 74,
+      "tipo": "multipla_escolha",
+      "lesson": 14
+    },
+    "76": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000075",
+      "qSeq": 75,
+      "tipo": "multipla_escolha",
+      "lesson": 14
+    },
+    "77": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000076",
+      "qSeq": 76,
+      "tipo": "multipla_escolha",
+      "lesson": 15
+    },
+    "78": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000077",
+      "qSeq": 77,
+      "tipo": "multipla_escolha",
+      "lesson": 15
+    },
+    "79": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000078",
+      "qSeq": 78,
+      "tipo": "multipla_escolha",
+      "lesson": 15
+    },
+    "80": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000079",
+      "qSeq": 79,
+      "tipo": "multipla_escolha",
+      "lesson": 15
+    },
+    "81": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000080",
+      "qSeq": 80,
+      "tipo": "multipla_escolha",
+      "lesson": 15
+    },
+    "82": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000081",
+      "qSeq": 81,
+      "tipo": "multipla_escolha",
+      "lesson": 16
+    },
+    "83": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000082",
+      "qSeq": 82,
+      "tipo": "multipla_escolha",
+      "lesson": 16
+    },
+    "84": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000083",
+      "qSeq": 83,
+      "tipo": "multipla_escolha",
+      "lesson": 16
+    },
+    "85": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000084",
+      "qSeq": 84,
+      "tipo": "multipla_escolha",
+      "lesson": 16
+    },
+    "86": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000085",
+      "qSeq": 85,
+      "tipo": "multipla_escolha",
+      "lesson": 16
+    },
+    "87": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000086",
+      "qSeq": 86,
+      "tipo": "multipla_escolha",
+      "lesson": 17
+    },
+    "88": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000087",
+      "qSeq": 87,
+      "tipo": "multipla_escolha",
+      "lesson": 17
+    },
+    "89": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000088",
+      "qSeq": 88,
+      "tipo": "multipla_escolha",
+      "lesson": 17
+    },
+    "90": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000089",
+      "qSeq": 89,
+      "tipo": "multipla_escolha",
+      "lesson": 17
+    },
+    "91": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000090",
+      "qSeq": 90,
+      "tipo": "multipla_escolha",
+      "lesson": 17
+    },
+    "92": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000044",
+      "qSeq": 44,
+      "tipo": "multipla_escolha",
+      "lesson": 8
+    },
+    "93": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000045",
+      "qSeq": 45,
+      "tipo": "multipla_escolha",
+      "lesson": 8
+    },
+    "94": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000091",
+      "qSeq": 91,
+      "tipo": "multipla_escolha",
+      "lesson": 18
+    },
+    "95": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000092",
+      "qSeq": 92,
+      "tipo": "multipla_escolha",
+      "lesson": 18
+    },
+    "96": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000093",
+      "qSeq": 93,
+      "tipo": "multipla_escolha",
+      "lesson": 18
+    },
+    "97": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000094",
+      "qSeq": 94,
+      "tipo": "multipla_escolha",
+      "lesson": 18
+    },
+    "98": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000095",
+      "qSeq": 95,
+      "tipo": "multipla_escolha",
+      "lesson": 18
+    },
+    "100": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000096",
+      "qSeq": 96,
+      "tipo": "multipla_escolha",
+      "lesson": 19
+    },
+    "101": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000070",
+      "qSeq": 70,
+      "tipo": "multipla_escolha",
+      "lesson": 13
+    },
+    "102": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000097",
+      "qSeq": 97,
+      "tipo": "multipla_escolha",
+      "lesson": 19
+    },
+    "103": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000098",
+      "qSeq": 98,
+      "tipo": "multipla_escolha",
+      "lesson": 19
+    },
+    "104": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000099",
+      "qSeq": 99,
+      "tipo": "multipla_escolha",
+      "lesson": 19
+    },
+    "105": {
+      "qid": "b7b7b7b7-0000-4000-8000-000000000100",
+      "qSeq": 100,
+      "tipo": "multipla_escolha",
+      "lesson": 19
+    }
+  },
+  "missingKey": [],
+  "lessons": [
+    {
+      "titulo": "Slides, atalhos e exclusão",
+      "pages": [
+        3,
+        4,
+        6,
+        7,
+        8
+      ],
+      "qids": [
+        "b7b7b7b7-0000-4000-8000-000000000001",
+        "b7b7b7b7-0000-4000-8000-000000000002",
+        "b7b7b7b7-0000-4000-8000-000000000003",
+        "b7b7b7b7-0000-4000-8000-000000000004",
+        "b7b7b7b7-0000-4000-8000-000000000005"
+      ]
+    },
+    {
+      "titulo": "Tema, texto e orientação",
+      "pages": [
+        2,
+        10,
+        11,
+        12,
+        16
+      ],
+      "qids": [
+        "b7b7b7b7-0000-4000-8000-000000000006",
+        "b7b7b7b7-0000-4000-8000-000000000007",
+        "b7b7b7b7-0000-4000-8000-000000000008",
+        "b7b7b7b7-0000-4000-8000-000000000009",
+        "b7b7b7b7-0000-4000-8000-000000000010"
+      ]
+    },
+    {
+      "titulo": "Classificação e transições",
+      "pages": [
+        9,
+        13,
+        14,
+        38,
+        39
+      ],
+      "qids": [
+        "b7b7b7b7-0000-4000-8000-000000000011",
+        "b7b7b7b7-0000-4000-8000-000000000012",
+        "b7b7b7b7-0000-4000-8000-000000000013",
+        "b7b7b7b7-0000-4000-8000-000000000014",
+        "b7b7b7b7-0000-4000-8000-000000000015"
+      ]
+    },
+    {
+      "titulo": "Imagens, grupo e formatação",
+      "pages": [
+        18,
+        19,
+        20,
+        21,
+        32
+      ],
+      "qids": [
+        "b7b7b7b7-0000-4000-8000-000000000016",
+        "b7b7b7b7-0000-4000-8000-000000000017",
+        "b7b7b7b7-0000-4000-8000-000000000018",
+        "b7b7b7b7-0000-4000-8000-000000000019",
+        "b7b7b7b7-0000-4000-8000-000000000020"
+      ]
+    },
+    {
+      "titulo": "SmartArt, WordArt e gráficos",
+      "pages": [
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "qids": [
+        "b7b7b7b7-0000-4000-8000-000000000021",
+        "b7b7b7b7-0000-4000-8000-000000000022",
+        "b7b7b7b7-0000-4000-8000-000000000023",
+        "b7b7b7b7-0000-4000-8000-000000000024",
+        "b7b7b7b7-0000-4000-8000-000000000025"
+      ]
+    },
+    {
+      "titulo": "Hiperlinks e dados do gráfico",
+      "pages": [
+        17,
+        27,
+        28,
+        29,
+        30
+      ],
+      "qids": [
+        "b7b7b7b7-0000-4000-8000-000000000026",
+        "b7b7b7b7-0000-4000-8000-000000000027",
+        "b7b7b7b7-0000-4000-8000-000000000028",
+        "b7b7b7b7-0000-4000-8000-000000000029",
+        "b7b7b7b7-0000-4000-8000-000000000030"
+      ]
+    },
+    {
+      "titulo": "Painel e tempos de animação",
+      "pages": [
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "qids": [
+        "b7b7b7b7-0000-4000-8000-000000000031",
+        "b7b7b7b7-0000-4000-8000-000000000032",
+        "b7b7b7b7-0000-4000-8000-000000000033",
+        "b7b7b7b7-0000-4000-8000-000000000034",
+        "b7b7b7b7-0000-4000-8000-000000000035"
+      ]
+    },
+    {
+      "titulo": "Transições Morph e Esc",
+      "pages": [
+        5,
+        40,
+        41,
+        55,
+        56
+      ],
+      "qids": [
+        "b7b7b7b7-0000-4000-8000-000000000036",
+        "b7b7b7b7-0000-4000-8000-000000000037",
+        "b7b7b7b7-0000-4000-8000-000000000038",
+        "b7b7b7b7-0000-4000-8000-000000000039",
+        "b7b7b7b7-0000-4000-8000-000000000040"
+      ]
+    },
+    {
+      "titulo": "Mestre de Slides",
+      "pages": [
+        42,
+        43,
+        44,
+        92,
+        93
+      ],
+      "qids": [
+        "b7b7b7b7-0000-4000-8000-000000000041",
+        "b7b7b7b7-0000-4000-8000-000000000042",
+        "b7b7b7b7-0000-4000-8000-000000000043",
+        "b7b7b7b7-0000-4000-8000-000000000044",
+        "b7b7b7b7-0000-4000-8000-000000000045"
+      ]
+    },
+    {
+      "titulo": "Seleção, camadas e alinhamento",
+      "pages": [
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "qids": [
+        "b7b7b7b7-0000-4000-8000-000000000046",
+        "b7b7b7b7-0000-4000-8000-000000000047",
+        "b7b7b7b7-0000-4000-8000-000000000048",
+        "b7b7b7b7-0000-4000-8000-000000000049",
+        "b7b7b7b7-0000-4000-8000-000000000050"
+      ]
+    },
+    {
+      "titulo": "Grade, notas e apresentador",
+      "pages": [
+        50,
+        51,
+        52,
+        53,
+        54
+      ],
+      "qids": [
+        "b7b7b7b7-0000-4000-8000-000000000051",
+        "b7b7b7b7-0000-4000-8000-000000000052",
+        "b7b7b7b7-0000-4000-8000-000000000053",
+        "b7b7b7b7-0000-4000-8000-000000000054",
+        "b7b7b7b7-0000-4000-8000-000000000055"
+      ]
+    },
+    {
+      "titulo": "Mídia e avanço automático",
+      "pages": [
+        59,
+        60,
+        61,
+        62,
+        31
+      ],
+      "qids": [
+        "b7b7b7b7-0000-4000-8000-000000000056",
+        "b7b7b7b7-0000-4000-8000-000000000057",
+        "b7b7b7b7-0000-4000-8000-000000000058",
+        "b7b7b7b7-0000-4000-8000-000000000059",
+        "b7b7b7b7-0000-4000-8000-000000000060"
+      ]
+    },
+    {
+      "titulo": "Personalizada e ocultar slide",
+      "pages": [
+        63,
+        64,
+        65,
+        66,
+        67
+      ],
+      "qids": [
+        "b7b7b7b7-0000-4000-8000-000000000061",
+        "b7b7b7b7-0000-4000-8000-000000000062",
+        "b7b7b7b7-0000-4000-8000-000000000063",
+        "b7b7b7b7-0000-4000-8000-000000000064",
+        "b7b7b7b7-0000-4000-8000-000000000065"
+      ]
+    },
+    {
+      "titulo": "Zoom e seções",
+      "pages": [
+        68,
+        69,
+        70,
+        71,
+        101
+      ],
+      "qids": [
+        "b7b7b7b7-0000-4000-8000-000000000066",
+        "b7b7b7b7-0000-4000-8000-000000000067",
+        "b7b7b7b7-0000-4000-8000-000000000068",
+        "b7b7b7b7-0000-4000-8000-000000000069",
+        "b7b7b7b7-0000-4000-8000-000000000070"
+      ]
+    },
+    {
+      "titulo": "Compactação e gráficos avançados",
+      "pages": [
+        72,
+        73,
+        74,
+        75,
+        76
+      ],
+      "qids": [
+        "b7b7b7b7-0000-4000-8000-000000000071",
+        "b7b7b7b7-0000-4000-8000-000000000072",
+        "b7b7b7b7-0000-4000-8000-000000000073",
+        "b7b7b7b7-0000-4000-8000-000000000074",
+        "b7b7b7b7-0000-4000-8000-000000000075"
+      ]
+    },
+    {
+      "titulo": "Exportação e extensões",
+      "pages": [
+        77,
+        78,
+        79,
+        80,
+        81
+      ],
+      "qids": [
+        "b7b7b7b7-0000-4000-8000-000000000076",
+        "b7b7b7b7-0000-4000-8000-000000000077",
+        "b7b7b7b7-0000-4000-8000-000000000078",
+        "b7b7b7b7-0000-4000-8000-000000000079",
+        "b7b7b7b7-0000-4000-8000-000000000080"
+      ]
+    },
+    {
+      "titulo": "Macros, ortografia e desfazer",
+      "pages": [
+        82,
+        83,
+        84,
+        85,
+        86
+      ],
+      "qids": [
+        "b7b7b7b7-0000-4000-8000-000000000081",
+        "b7b7b7b7-0000-4000-8000-000000000082",
+        "b7b7b7b7-0000-4000-8000-000000000083",
+        "b7b7b7b7-0000-4000-8000-000000000084",
+        "b7b7b7b7-0000-4000-8000-000000000085"
+      ]
+    },
+    {
+      "titulo": "Atalhos e animação na prática",
+      "pages": [
+        87,
+        88,
+        89,
+        90,
+        91
+      ],
+      "qids": [
+        "b7b7b7b7-0000-4000-8000-000000000086",
+        "b7b7b7b7-0000-4000-8000-000000000087",
+        "b7b7b7b7-0000-4000-8000-000000000088",
+        "b7b7b7b7-0000-4000-8000-000000000089",
+        "b7b7b7b7-0000-4000-8000-000000000090"
+      ]
+    },
+    {
+      "titulo": "Tema, mestre e painel na prática",
+      "pages": [
+        94,
+        95,
+        96,
+        97,
+        98
+      ],
+      "qids": [
+        "b7b7b7b7-0000-4000-8000-000000000091",
+        "b7b7b7b7-0000-4000-8000-000000000092",
+        "b7b7b7b7-0000-4000-8000-000000000093",
+        "b7b7b7b7-0000-4000-8000-000000000094",
+        "b7b7b7b7-0000-4000-8000-000000000095"
+      ]
+    },
+    {
+      "titulo": "Navegação e entrega da apresentação",
+      "pages": [
+        100,
+        102,
+        103,
+        104,
+        105
+      ],
+      "qids": [
+        "b7b7b7b7-0000-4000-8000-000000000096",
+        "b7b7b7b7-0000-4000-8000-000000000097",
+        "b7b7b7b7-0000-4000-8000-000000000098",
+        "b7b7b7b7-0000-4000-8000-000000000099",
+        "b7b7b7b7-0000-4000-8000-000000000100"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "page": 3,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000001",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Layouts de slide",
+      "lesson": "Slides, atalhos e exclusão",
+      "lessonIdx": 0
+    },
+    {
+      "page": 4,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000002",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "F5 inicia do começo",
+      "lesson": "Slides, atalhos e exclusão",
+      "lessonIdx": 0
+    },
+    {
+      "page": 6,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000003",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Duplicar objeto (Ctrl+D)",
+      "lesson": "Slides, atalhos e exclusão",
+      "lessonIdx": 0
+    },
+    {
+      "page": 7,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000004",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Ctrl+M novo slide",
+      "lesson": "Slides, atalhos e exclusão",
+      "lessonIdx": 0
+    },
+    {
+      "page": 8,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000005",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Excluir slide",
+      "lesson": "Slides, atalhos e exclusão",
+      "lessonIdx": 0
+    },
+    {
+      "page": 2,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000006",
+      "tipo": "complete_lacuna",
+      "dif": "basico",
+      "conceito": "Tema (cores/fontes/efeitos)",
+      "lesson": "Tema, texto e orientação",
+      "lessonIdx": 1
+    },
+    {
+      "page": 10,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000007",
+      "tipo": "complete_lacuna",
+      "dif": "basico",
+      "conceito": "Caixa de texto",
+      "lesson": "Tema, texto e orientação",
+      "lessonIdx": 1
+    },
+    {
+      "page": 11,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000008",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Objetos no slide",
+      "lesson": "Tema, texto e orientação",
+      "lessonIdx": 1
+    },
+    {
+      "page": 12,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000009",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Orientação retrato/paisagem",
+      "lesson": "Tema, texto e orientação",
+      "lessonIdx": 1
+    },
+    {
+      "page": 16,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000010",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Aplicar tema a vários slides",
+      "lesson": "Tema, texto e orientação",
+      "lessonIdx": 1
+    },
+    {
+      "page": 9,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000011",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Transição vs animação",
+      "lesson": "Classificação e transições",
+      "lessonIdx": 2
+    },
+    {
+      "page": 13,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000012",
+      "tipo": "complete_lacuna",
+      "dif": "basico",
+      "conceito": "Classificação de Slides",
+      "lesson": "Classificação e transições",
+      "lessonIdx": 2
+    },
+    {
+      "page": 14,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000013",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Classificação: reordenar slides",
+      "lesson": "Classificação e transições",
+      "lessonIdx": 2
+    },
+    {
+      "page": 38,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000014",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Transição entre slides",
+      "lesson": "Classificação e transições",
+      "lessonIdx": 2
+    },
+    {
+      "page": 39,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000015",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Transição diferente por slide",
+      "lesson": "Classificação e transições",
+      "lessonIdx": 2
+    },
+    {
+      "page": 18,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000016",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Ferramentas de imagem",
+      "lesson": "Imagens, grupo e formatação",
+      "lessonIdx": 3
+    },
+    {
+      "page": 19,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000017",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Recortar imagem",
+      "lesson": "Imagens, grupo e formatação",
+      "lessonIdx": 3
+    },
+    {
+      "page": 20,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000018",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Agrupar objetos",
+      "lesson": "Imagens, grupo e formatação",
+      "lessonIdx": 3
+    },
+    {
+      "page": 21,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000019",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Desagrupar para editar um",
+      "lesson": "Imagens, grupo e formatação",
+      "lessonIdx": 3
+    },
+    {
+      "page": 32,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000020",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Pincel de Formatação",
+      "lesson": "Imagens, grupo e formatação",
+      "lessonIdx": 3
+    },
+    {
+      "page": 22,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000021",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "SmartArt",
+      "lesson": "SmartArt, WordArt e gráficos",
+      "lessonIdx": 4
+    },
+    {
+      "page": 23,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000022",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "SmartArt hierarquia",
+      "lesson": "SmartArt, WordArt e gráficos",
+      "lessonIdx": 4
+    },
+    {
+      "page": 24,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000023",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "WordArt",
+      "lesson": "SmartArt, WordArt e gráficos",
+      "lessonIdx": 4
+    },
+    {
+      "page": 25,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000024",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Inserir tabela",
+      "lesson": "SmartArt, WordArt e gráficos",
+      "lessonIdx": 4
+    },
+    {
+      "page": 26,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000025",
+      "tipo": "complete_lacuna",
+      "dif": "intermediario",
+      "conceito": "Gráfico",
+      "lesson": "SmartArt, WordArt e gráficos",
+      "lessonIdx": 4
+    },
+    {
+      "page": 17,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000026",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Temas — alternativa INCORRETA",
+      "lesson": "Hiperlinks e dados do gráfico",
+      "lessonIdx": 5
+    },
+    {
+      "page": 27,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000027",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Editar dados do gráfico",
+      "lesson": "Hiperlinks e dados do gráfico",
+      "lessonIdx": 5
+    },
+    {
+      "page": 28,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000028",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Gráficos (conceito)",
+      "lesson": "Hiperlinks e dados do gráfico",
+      "lessonIdx": 5
+    },
+    {
+      "page": 29,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000029",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Hiperlink ao clicar",
+      "lesson": "Hiperlinks e dados do gráfico",
+      "lessonIdx": 5
+    },
+    {
+      "page": 30,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000030",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Hiperlinks (correta)",
+      "lesson": "Hiperlinks e dados do gráfico",
+      "lessonIdx": 5
+    },
+    {
+      "page": 33,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000031",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Painel de Animação",
+      "lesson": "Painel e tempos de animação",
+      "lessonIdx": 6
+    },
+    {
+      "page": 34,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000032",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Animação Ao clicar",
+      "lesson": "Painel e tempos de animação",
+      "lessonIdx": 6
+    },
+    {
+      "page": 35,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000033",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Com o anterior",
+      "lesson": "Painel e tempos de animação",
+      "lessonIdx": 6
+    },
+    {
+      "page": 36,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000034",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Após o anterior",
+      "lesson": "Painel e tempos de animação",
+      "lessonIdx": 6
+    },
+    {
+      "page": 37,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000035",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Repetir animação",
+      "lesson": "Painel e tempos de animação",
+      "lessonIdx": 6
+    },
+    {
+      "page": 5,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000036",
+      "tipo": "complete_lacuna",
+      "dif": "basico",
+      "conceito": "Shift+F5 do slide atual",
+      "lesson": "Transições Morph e Esc",
+      "lessonIdx": 7
+    },
+    {
+      "page": 40,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000037",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Aplicar a Todos (transição)",
+      "lesson": "Transições Morph e Esc",
+      "lessonIdx": 7
+    },
+    {
+      "page": 41,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000038",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Morph / Transformação",
+      "lesson": "Transições Morph e Esc",
+      "lessonIdx": 7
+    },
+    {
+      "page": 55,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000039",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Apresentação de slides (geral)",
+      "lesson": "Transições Morph e Esc",
+      "lessonIdx": 7
+    },
+    {
+      "page": 56,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000040",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Esc encerra apresentação",
+      "lesson": "Transições Morph e Esc",
+      "lessonIdx": 7
+    },
+    {
+      "page": 42,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000041",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Mestre de Slides",
+      "lesson": "Mestre de Slides",
+      "lessonIdx": 8
+    },
+    {
+      "page": 43,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000042",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Alteração no mestre afeta slides",
+      "lesson": "Mestre de Slides",
+      "lessonIdx": 8
+    },
+    {
+      "page": 44,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000043",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Logotipo no mestre",
+      "lesson": "Mestre de Slides",
+      "lessonIdx": 8
+    },
+    {
+      "page": 92,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000044",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Slide não herda mestre",
+      "lesson": "Mestre de Slides",
+      "lessonIdx": 8
+    },
+    {
+      "page": 93,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000045",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Layout alterado no mestre",
+      "lesson": "Mestre de Slides",
+      "lessonIdx": 8
+    },
+    {
+      "page": 45,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000046",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Painel de Seleção",
+      "lesson": "Seleção, camadas e alinhamento",
+      "lessonIdx": 9
+    },
+    {
+      "page": 46,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000047",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Seleção com objetos sobrepostos",
+      "lesson": "Seleção, camadas e alinhamento",
+      "lessonIdx": 9
+    },
+    {
+      "page": 47,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000048",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Trazer para Frente / Enviar",
+      "lesson": "Seleção, camadas e alinhamento",
+      "lessonIdx": 9
+    },
+    {
+      "page": 48,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000049",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Alinhar objetos",
+      "lesson": "Seleção, camadas e alinhamento",
+      "lessonIdx": 9
+    },
+    {
+      "page": 49,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000050",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Distribuir Horizontalmente",
+      "lesson": "Seleção, camadas e alinhamento",
+      "lessonIdx": 9
+    },
+    {
+      "page": 50,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000051",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Guias / grade",
+      "lesson": "Grade, notas e apresentador",
+      "lessonIdx": 10
+    },
+    {
+      "page": 51,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000052",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Ajustar à Grade",
+      "lesson": "Grade, notas e apresentador",
+      "lessonIdx": 10
+    },
+    {
+      "page": 52,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000053",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Notas do Apresentador",
+      "lesson": "Grade, notas e apresentador",
+      "lessonIdx": 10
+    },
+    {
+      "page": 53,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000054",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Notas na apresentação",
+      "lesson": "Grade, notas e apresentador",
+      "lessonIdx": 10
+    },
+    {
+      "page": 54,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000055",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Modo do Apresentador",
+      "lesson": "Grade, notas e apresentador",
+      "lessonIdx": 10
+    },
+    {
+      "page": 59,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000056",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Avanço automático",
+      "lesson": "Mídia e avanço automático",
+      "lessonIdx": 11
+    },
+    {
+      "page": 60,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000057",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Vídeo inicia automaticamente",
+      "lesson": "Mídia e avanço automático",
+      "lessonIdx": 11
+    },
+    {
+      "page": 61,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000058",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Configurações de áudio",
+      "lesson": "Mídia e avanço automático",
+      "lessonIdx": 11
+    },
+    {
+      "page": 62,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000059",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Áudio em vários slides",
+      "lesson": "Mídia e avanço automático",
+      "lessonIdx": 11
+    },
+    {
+      "page": 31,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000060",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Destinos de hiperlink",
+      "lesson": "Mídia e avanço automático",
+      "lessonIdx": 11
+    },
+    {
+      "page": 63,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000061",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Apresentação Personalizada",
+      "lesson": "Personalizada e ocultar slide",
+      "lessonIdx": 12
+    },
+    {
+      "page": 64,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000062",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Personalizada: subset de slides",
+      "lesson": "Personalizada e ocultar slide",
+      "lessonIdx": 12
+    },
+    {
+      "page": 65,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000063",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Personalizada (conceito)",
+      "lesson": "Personalizada e ocultar slide",
+      "lessonIdx": 12
+    },
+    {
+      "page": 66,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000064",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Ocultar Slide",
+      "lesson": "Personalizada e ocultar slide",
+      "lessonIdx": 12
+    },
+    {
+      "page": 67,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000065",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Ocultar slide (caso professor)",
+      "lesson": "Personalizada e ocultar slide",
+      "lessonIdx": 12
+    },
+    {
+      "page": 68,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000066",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Zoom (recurso PPT)",
+      "lesson": "Zoom e seções",
+      "lessonIdx": 13
+    },
+    {
+      "page": 69,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000067",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Zoom de Resumo",
+      "lesson": "Zoom e seções",
+      "lessonIdx": 13
+    },
+    {
+      "page": 70,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000068",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Seções",
+      "lesson": "Zoom e seções",
+      "lessonIdx": 13
+    },
+    {
+      "page": 71,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000069",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Seção (conceito)",
+      "lesson": "Zoom e seções",
+      "lessonIdx": 13
+    },
+    {
+      "page": 101,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000070",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Seções em 100 slides",
+      "lesson": "Zoom e seções",
+      "lessonIdx": 13
+    },
+    {
+      "page": 72,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000071",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Gráfico de crescimento",
+      "lesson": "Compactação e gráficos avançados",
+      "lessonIdx": 14
+    },
+    {
+      "page": 73,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000072",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Animar partes do gráfico",
+      "lesson": "Compactação e gráficos avançados",
+      "lessonIdx": 14
+    },
+    {
+      "page": 74,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000073",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Compactar Mídia",
+      "lesson": "Compactação e gráficos avançados",
+      "lessonIdx": 14
+    },
+    {
+      "page": 75,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000074",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Compactação de mídia",
+      "lesson": "Compactação e gráficos avançados",
+      "lessonIdx": 14
+    },
+    {
+      "page": 76,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000075",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Compactar imagens",
+      "lesson": "Compactação e gráficos avançados",
+      "lessonIdx": 14
+    },
+    {
+      "page": 77,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000076",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Remover Plano de Fundo",
+      "lesson": "Exportação e extensões",
+      "lessonIdx": 15
+    },
+    {
+      "page": 78,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000077",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Exportar / vídeo",
+      "lesson": "Exportação e extensões",
+      "lessonIdx": 15
+    },
+    {
+      "page": 79,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000078",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Extensão .pptx",
+      "lesson": "Exportação e extensões",
+      "lessonIdx": 15
+    },
+    {
+      "page": 80,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000079",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Extensão .ppsx",
+      "lesson": "Exportação e extensões",
+      "lessonIdx": 15
+    },
+    {
+      "page": 81,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000080",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": ".ppsx vs .pptx",
+      "lesson": "Exportação e extensões",
+      "lessonIdx": 15
+    },
+    {
+      "page": 82,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000081",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": ".pptm macros",
+      "lesson": "Macros, ortografia e desfazer",
+      "lessonIdx": 16
+    },
+    {
+      "page": 83,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000082",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Formato com macros",
+      "lesson": "Macros, ortografia e desfazer",
+      "lessonIdx": 16
+    },
+    {
+      "page": 84,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000083",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Verificação ortográfica",
+      "lesson": "Macros, ortografia e desfazer",
+      "lessonIdx": 16
+    },
+    {
+      "page": 85,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000084",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Ctrl+Z",
+      "lesson": "Macros, ortografia e desfazer",
+      "lessonIdx": 16
+    },
+    {
+      "page": 86,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000085",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Ctrl+Y",
+      "lesson": "Macros, ortografia e desfazer",
+      "lessonIdx": 16
+    },
+    {
+      "page": 87,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000086",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Ctrl+S",
+      "lesson": "Atalhos e animação na prática",
+      "lessonIdx": 17
+    },
+    {
+      "page": 88,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000087",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Ctrl+P",
+      "lesson": "Atalhos e animação na prática",
+      "lessonIdx": 17
+    },
+    {
+      "page": 89,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000088",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Ctrl+Shift+S",
+      "lesson": "Atalhos e animação na prática",
+      "lessonIdx": 17
+    },
+    {
+      "page": 90,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000089",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Ctrl+I itálico",
+      "lesson": "Atalhos e animação na prática",
+      "lessonIdx": 17
+    },
+    {
+      "page": 91,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000090",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Animação vs transição na prática",
+      "lesson": "Atalhos e animação na prática",
+      "lessonIdx": 17
+    },
+    {
+      "page": 94,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000091",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Tema × mestre × layout",
+      "lesson": "Tema, mestre e painel na prática",
+      "lessonIdx": 18
+    },
+    {
+      "page": 95,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000092",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Painel Animação (eco 33)",
+      "lesson": "Tema, mestre e painel na prática",
+      "lessonIdx": 18
+    },
+    {
+      "page": 96,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000093",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Painel Animação (sequência)",
+      "lesson": "Tema, mestre e painel na prática",
+      "lessonIdx": 18
+    },
+    {
+      "page": 97,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000094",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Com o anterior (caso)",
+      "lesson": "Tema, mestre e painel na prática",
+      "lessonIdx": 18
+    },
+    {
+      "page": 98,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000095",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Após o anterior (caso)",
+      "lesson": "Tema, mestre e painel na prática",
+      "lessonIdx": 18
+    },
+    {
+      "page": 100,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000096",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Override local vs mestre",
+      "lesson": "Navegação e entrega da apresentação",
+      "lessonIdx": 19
+    },
+    {
+      "page": 102,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000097",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Zoom / sumário no 1º slide",
+      "lesson": "Navegação e entrega da apresentação",
+      "lessonIdx": 19
+    },
+    {
+      "page": 103,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000098",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Personalizada (caso 80 slides)",
+      "lesson": "Navegação e entrega da apresentação",
+      "lessonIdx": 19
+    },
+    {
+      "page": 104,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000099",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Distribuir sem edição (.ppsx/vídeo)",
+      "lesson": "Navegação e entrega da apresentação",
+      "lessonIdx": 19
+    },
+    {
+      "page": 105,
+      "qid": "b7b7b7b7-0000-4000-8000-000000000100",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Pacote: mestre+seções+navegação",
+      "lesson": "Navegação e entrega da apresentação",
+      "lessonIdx": 19
+    }
+  ]
+}

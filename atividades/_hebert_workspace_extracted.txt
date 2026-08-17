@@ -1,0 +1,128 @@
+--- PAGE 1 ---
+Básico
+
+--- PAGE 2 ---
+O Google   Workspace   é um conjunto de serviços voltados à  produtividade e colaboração, disponibilizados  principalmente em ambiente de computação em nuvem.  Assinale a alternativa que apresenta   somente serviços  pertencentes ao Google   Workspace .  A) Gmail, Google Drive, Google   Docs   e Google   Sheets .  B) Gmail, Microsoft Word, Google Drive e Google Meet.  C) Google Chrome, Windows, Google   Docs   e Gmail.  D) Google Drive, LibreOffice Writer, Google Meet e Gmail.  E) Google   Sheets , Microsoft Excel, Google   Forms   e Google Drive.
+
+--- PAGE 3 ---
+O Google Drive é utilizado exclusivamente para armazenar  arquivos criados pelos aplicativos Google   Docs , Google  Sheets   e Google Slides, não permitindo o armazenamento  de arquivos produzidos por outros programas.  A)   CERTO   B) ERRADO
+
+--- PAGE 4 ---
+No Google   Workspace , o serviço destinado principalmente  ao envio, recebimento e gerenciamento de mensagens  eletrônicas é o __________.  A) Google Drive  B) Gmail  C) Google Meet  D) Google   Forms  E) Google   Calendar
+
+--- PAGE 5 ---
+Um usuário precisa criar um documento de texto que possa  ser editado simultaneamente por várias pessoas, sem que  seja necessário enviar diferentes versões do arquivo por e -  mail. O serviço mais apropriado é:  A) Google   Forms .  B) Google   Calendar .  C) Google Docs.  D) Google Meet.  E) Google Sites.
+
+--- PAGE 6 ---
+No Google   Workspace , um arquivo armazenado no Google  Drive pode ser compartilhado com outras pessoas mediante  diferentes níveis de permissão, conforme as configurações  disponíveis para aquele arquivo.  A) CERTO   B) ERRADO
+
+--- PAGE 7 ---
+No Google   Workspace , o serviço utilizado para criação de  planilhas eletrônicas é o:  A) Google Docs.  B) Google Slides.  C) Google   Sheets .  D) Google   Forms .  E) Google Sites.
+
+--- PAGE 8 ---
+Uma empresa deseja realizar uma reunião por  videoconferência com funcionários que trabalham  remotamente. O serviço do Google   Workspace   mais  diretamente relacionado a essa finalidade é:  A) Google Drive.  B) Google Meet.  C) Google   Forms .  D) Google   Sheets .  E) Google Sites.
+
+--- PAGE 9 ---
+O serviço do Google   Workspace   voltado à criação de  apresentações de slides é denominado __________.  A) Google Slides  B) Google   Docs  C) Google   Drawings  D) Google   Forms  E) Google Sites
+
+--- PAGE 10 ---
+Assinale a alternativa que apresenta uma associação  INCORRETA .  A) Gmail   —   correio eletrônico.  B) Google Drive   —   armazenamento e compartilhamento de  arquivos.  C) Google   Sheets   —   planilhas eletrônicas.  D) Google Meet   —   videoconferências.  E) Google   Forms   —   edição profissional de vídeos.
+
+--- PAGE 11 ---
+Uma das características fundamentais do Google   Workspace  é possibilitar o trabalho colaborativo em arquivos,  permitindo que diferentes usuários trabalhem sobre um  mesmo documento, respeitadas as permissões concedidas.  A)   CERTO   B) ERRADO
+
+--- PAGE 12 ---
+INTERMEDIARIO
+
+--- PAGE 13 ---
+Ao compartilhar um arquivo armazenado no Google Drive,  uma permissão que normalmente permite ao usuário  visualizar o conteúdo sem realizar alterações é:  A) Editor.  B) Proprietário.  C) Leitor/Visualizador.  D) Administrador.  E) Gerenciador.
+
+--- PAGE 14 ---
+Um usuário com permissão de editor em determinado  arquivo possui, necessariamente, a mesma capacidade de  alterar as configurações de compartilhamento que o  proprietário do arquivo.  A) CERTO   B) ERRADO
+
+--- PAGE 15 ---
+Um servidor compartilhou determinado documento com um  colega apenas para que este pudesse consultar seu  conteúdo. Entretanto, o colega também precisa realizar  alterações no documento. A permissão mais adequada é:  A) Visualizador.  B) Editor.  C) Bloqueado.  D) Público obrigatório.  E) Somente comentário, sem edição.
+
+--- PAGE 16 ---
+No Google Drive, uma pasta pode ser utilizada para  __________ arquivos, facilitando sua organização e  localização.  A) compactar obrigatoriamente  B) organizar  C) criptografar obrigatoriamente  D) converter  E) excluir permanentemente
+
+--- PAGE 17 ---
+Ao mover um arquivo de uma pasta para outra dentro do  Google Drive, o arquivo deixa de existir na conta do usuário  e passa a ser criado novamente na pasta de destino.  A)   CERTO   B)   ERRADO
+
+--- PAGE 18 ---
+Um usuário pretende localizar rapidamente um arquivo  específico em uma grande quantidade de documentos  armazenados no Google Drive. O recurso mais adequado é:  A) Utilizar a pesquisa do Drive.  B) Criar uma nova apresentação.  C) Abrir o Google Meet.  D) Utilizar o Google   Forms .  E) Criar um evento no   Calendar .
+
+--- PAGE 19 ---
+O compartilhamento de um arquivo no Google Drive pode  ser realizado diretamente com pessoas específicas,  mediante a indicação de suas contas, dependendo das  políticas de compartilhamento aplicadas.  A)   CERTO   B)   ERRAD O
+
+--- PAGE 20 ---
+Em uma organização, determinado arquivo contém  informações internas e não deve ser disponibilizado  indiscriminadamente na internet. Entre as opções abaixo, a  prática mais adequada é:  A) Tornar o arquivo público para facilitar o acesso.  B) Compartilhar o arquivo apenas com os usuários  autorizados.  C) Remover todas as permissões do proprietário.  D) Converter o arquivo obrigatoriamente para PDF.  E) Publicar o arquivo em uma página pública.
+
+--- PAGE 21 ---
+No Google Drive, compartilhar um arquivo com determinada  pessoa não significa necessariamente que todos os arquivos  pertencentes ao usuário serão compartilhados com essa  pessoa.  A)   CERTO   B)   ERRADO
+
+--- PAGE 22 ---
+AVANÇADO
+
+--- PAGE 23 ---
+No Gmail, a pasta/seção destinada normalmente às  mensagens recebidas é denominada:  A) Enviados.  B) Caixa de entrada.  C) Lixeira.  D) Rascunhos.  E) Spam.
+
+--- PAGE 24 ---
+Ao clicar em "Responder" em uma mensagem de e - mail, o  usuário normalmente pretende:  A) responder ao remetente da mensagem.  B) excluir a conta.  C) criar uma planilha.  D) criar um evento automaticamente.  E) mover a mensagem para o Drive.
+
+--- PAGE 25 ---
+O recurso de anexar arquivos em uma mensagem do Gmail  permite:  A) incluir arquivos junto à mensagem, observados os limites  e políticas aplicáveis.  B) transformar obrigatoriamente o arquivo em planilha.  C) excluir o arquivo do computador automaticamente.  D) impedir o recebimento da mensagem.  E) converter o destinatário em editor.
+
+--- PAGE 26 ---
+Uma mensagem arquivada deixa de aparecer, normalmente,  na:  A) Caixa de entrada.  B) conta Google.  C) pesquisa do Gmail.  D) estrutura de mensagens armazenadas.  E) conta do remetente.
+
+--- PAGE 27 ---
+No Gmail, o recurso de pesquisa pode ser utilizado para:  A) localizar mensagens segundo diferentes critérios.  B) apenas apagar mensagens.  C) somente enviar arquivos.  D) criar apresentações.  E) administrar computadores.
+
+--- PAGE 28 ---
+Uma mensagem eletrônica que ainda está sendo redigida,  mas não foi enviada, normalmente pode ser encontrada em:  A) Spam.  B) Lixeira.  C) Rascunhos.  D) Arquivados.  E) Enviados.
+
+--- PAGE 29 ---
+Um servidor envia uma mensagem para João e deseja incluir  Maria de forma que João não visualize o endereço  eletrônico de Maria. O campo mais apropriado para Maria é:  A) Para.  B) Cc.  C)   Cco / Bcc .  D) Assunto.  E) Rascunho.
+
+--- PAGE 30 ---
+O Google   Calendar   é utilizado principalmente para:  A) editar documentos de texto.  B) armazenar arquivos na nuvem.  C) gerenciar eventos, compromissos e agendas.  D) criar apresentações.  E) realizar videoconferências.
+
+--- PAGE 31 ---
+Um evento criado no Google   Calendar   pode conter  informações como data, horário e participantes.  A) Certo.  B) Errado.  C) Somente se o evento for público.  D) Somente em contas pessoais.  E) Apenas quando associado ao Google Drive.
+
+--- PAGE 32 ---
+Um servidor precisa agendar uma reunião para a próxima  semana e deseja registrar data, horário e participantes do  compromisso. O serviço mais apropriado para essa  finalidade é o:  A) Google   Forms .  B) Google Docs.  C) Google Drive.  D) Google Slides.  E) Google   Calendar .
+
+--- PAGE 33 ---
+Uma reunião virtual previamente agendada pode ser  associada, dentro do ecossistema Google, a:  A) uma planilha do Google   Sheets , exclusivamente.  B) um formulário do Google   Forms , exclusivamente.  C) um evento do Google   Calendar   com uma reunião do  Google Meet.  D) uma apresentação do Google Slides, obrigatoriamente.  E) um documento do Google   Docs , exclusivamente.
+
+--- PAGE 34 ---
+O Google   Forms   é um serviço destinado principalmente à:  A) criação de apresentações.  B) criação de formulários e questionários.  C) realização de videoconferências.  D) edição de textos.  E) administração de contas de usuários.
+
+--- PAGE 35 ---
+Uma escola deseja realizar uma pesquisa de satisfação com  seus alunos, permitindo que as respostas sejam preenchidas  eletronicamente. A ferramenta mais diretamente adequada  é:  A) Google Slides.  B) Google Meet.  C) Google   Forms .  D) Google   Calendar .  E) Google Drive.
+
+--- PAGE 36 ---
+Após coletar respostas utilizando o Google   Forms , o  responsável deseja analisar os dados em formato de tabela.  O serviço mais apropriado para essa finalidade é:  A) Google Meet.  B) Google Slides.  C) Google   Calendar .  D) Gmail.  E) Google   Sheets .
+
+--- PAGE 37 ---
+Google   Forms   e Google   Sheets   podem ser utilizados  conjuntamente em um processo de coleta, organização e  análise de dados.  A) Errado.  B) Certo.  C) Somente se os dados forem inseridos manualmente.  D) Apenas em contas gratuitas.  E) Somente quando o formulário possuir uma única  pergunta.
+
+--- PAGE 38 ---
+Em um formulário, uma pergunta configurada no formato de  múltipla escolha normalmente permite ao respondente:  A) editar a planilha vinculada ao formulário.  B) selecionar uma opção entre as alternativas apresentadas.  C) modificar as configurações administrativas da conta.  D) alterar o proprietário do formulário.  E) excluir respostas de outros participantes.
+
+--- PAGE 39 ---
+Em uma organização que utiliza Google   Workspace , a  administração centralizada de usuários, serviços e  configurações está relacionada principalmente ao:  A) Google Slides.  B) Google   Forms .  C) Google Admin Console.  D) Google Docs.  E) Google Meet.
+
+--- PAGE 40 ---
+Em um ambiente Google   Workspace   administrado por uma  organização, o administrador pode aplicar políticas que  influenciam a utilização de determinados serviços pelos  usuários.  A) Errado.  B) Certo.  C) Somente em computadores sem acesso à Internet.  D) Apenas em contas pessoais.  E) Somente para usuários externos.
+
+--- PAGE 41 ---
+Um funcionário recebe pelo Google Drive um arquivo que  contém informações confidenciais. Antes de compartilhá - lo  com outros usuários, a atitude mais adequada é:  A) verificar as permissões e compartilhar somente com  pessoas autorizadas.  B) tornar o arquivo público para facilitar o acesso.  C) publicar o arquivo em uma rede social.  D) encaminhá - lo para todos os contatos.  E) remover todas as restrições de acesso.
+
+--- PAGE 42 ---
+Um arquivo armazenado no Google Drive pode ser  compartilhado com determinado usuário para edição,  enquanto outro usuário pode receber apenas permissão de  visualização para o mesmo arquivo, conforme as  configurações estabelecidas.  A) Errado.  B) Certo.  C) Somente se os usuários estiverem no mesmo computador.  D) Apenas quando o arquivo for uma planilha.  E) Somente quando o arquivo estiver público.
+
+--- PAGE 43 ---
+A colaboração em nuvem elimina a necessidade de controle  de permissões, pois todos os usuários podem trabalhar  livremente nos arquivos.  A) Certo.  B) Errado.  C) Apenas em organizações públicas.  D) Somente quando o arquivo é do Google Docs.  E) Apenas quando os usuários estão conectados  simultaneamente.

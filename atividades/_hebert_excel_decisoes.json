@@ -1,0 +1,881 @@
+{
+  "resumo": {
+    "—": 3,
+    "adiar": 9,
+    "nova": 64,
+    "variante": 11
+  },
+  "lote1_count": 75,
+  "rows": [
+    {
+      "pagina": 1,
+      "decisao": "—",
+      "formato": "—",
+      "trilha": "—",
+      "nivel": "—",
+      "conceito": "Capa Básico",
+      "nota": "Só título",
+      "enunciado_curto": "Básico"
+    },
+    {
+      "pagina": 2,
+      "decisao": "adiar",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "basico",
+      "conceito": "Célula = interseção",
+      "nota": "Já saturado no banco",
+      "enunciado_curto": "No Microsoft Excel, a unidade formada pela interseção de uma linha com uma coluna recebe o nome de:"
+    },
+    {
+      "pagina": 3,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "basico",
+      "conceito": "Referência D7 (coluna+linha)",
+      "nota": "Leitura de endereço",
+      "enunciado_curto": "Em uma planilha do Excel, a referência D7 indica:"
+    },
+    {
+      "pagina": 4,
+      "decisao": "adiar",
+      "formato": "verdadeiro_falso",
+      "trilha": "excel",
+      "nivel": "basico",
+      "conceito": "Colunas=letras / linhas=números",
+      "nota": "Overlap alto com banco",
+      "enunciado_curto": "No Excel, as colunas são identificadas por letras e as linhas por números."
+    },
+    {
+      "pagina": 5,
+      "decisao": "adiar",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "basico",
+      "conceito": "Fórmula começa com =",
+      "nota": "Já MC/digitada no banco",
+      "enunciado_curto": "Para iniciar uma fórmula convencionalmente no Excel, utiliza - se o símbolo:"
+    },
+    {
+      "pagina": 6,
+      "decisao": "adiar",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "basico",
+      "conceito": "A1−A2 = 11",
+      "nota": "Aritmética trivial; satura",
+      "enunciado_curto": "Considere: A1 = 18 A2 = 7 Ao inserir =A1 - A2, o resultado será:"
+    },
+    {
+      "pagina": 7,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "basico",
+      "conceito": "Extensão .xlsx",
+      "nota": "Formato moderno",
+      "enunciado_curto": "A extensão padrão utilizada nas versões atuais do Excel para uma pasta de trabalho é:"
+    },
+    {
+      "pagina": 8,
+      "decisao": "adiar",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "basico",
+      "conceito": "Função MÉDIA",
+      "nota": "Já saturado (VF + checkbox)",
+      "enunciado_curto": "A função utilizada para obter a média aritmética de valores em determinado intervalo é:"
+    },
+    {
+      "pagina": 9,
+      "decisao": "variante",
+      "formato": "complete_lacuna",
+      "trilha": "excel",
+      "nivel": "basico",
+      "conceito": "MÍNIMO = menor valor",
+      "nota": "Lacuna de reforço",
+      "enunciado_curto": "Complete corretamente: A função =MÍNIMO(B2:B8) retorna o ______ valor numérico encontrado no intervalo."
+    },
+    {
+      "pagina": 10,
+      "decisao": "variante",
+      "formato": "verdadeiro_falso",
+      "trilha": "excel",
+      "nivel": "basico",
+      "conceito": "SOMA aceita intervalo",
+      "nota": "Reforço SOMA",
+      "enunciado_curto": "A função SOMA pode receber como argumento um intervalo de células."
+    },
+    {
+      "pagina": 11,
+      "decisao": "adiar",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "basico",
+      "conceito": "A1*B1 multiplicação",
+      "nota": "Operador trivial",
+      "enunciado_curto": "Considere a fórmula: =A1*B1 Ela realiza:"
+    },
+    {
+      "pagina": 12,
+      "decisao": "adiar",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "basico",
+      "conceito": "A1/B1 divisão",
+      "nota": "Operador trivial",
+      "enunciado_curto": "Em uma planilha, A1 contém 12 e B1 contém 4. A fórmula =A1/B1 produzirá:"
+    },
+    {
+      "pagina": 13,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "basico",
+      "conceito": "Selecionar coluna (letra)",
+      "nota": "UI prática",
+      "enunciado_curto": "Para selecionar uma coluna inteira no Excel, o usuário pode:"
+    },
+    {
+      "pagina": 14,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "excel",
+      "nivel": "basico",
+      "conceito": "Clicar nº seleciona linha",
+      "nota": "UI",
+      "enunciado_curto": "Ao clicar no cabeçalho numérico de uma linha, toda a linha correspondente pode ser selecionada."
+    },
+    {
+      "pagina": 15,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "excel",
+      "nivel": "basico",
+      "conceito": "Célula: tipos de conteúdo",
+      "nota": "Texto/núm/fórmula",
+      "enunciado_curto": "Uma célula do Excel pode armazenar texto, números, datas, valores lógicos ou fórmulas."
+    },
+    {
+      "pagina": 16,
+      "decisao": "adiar",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "basico",
+      "conceito": "Qual fórmula dá 11",
+      "nota": "Trivial com p.6",
+      "enunciado_curto": "Considere A1 = 8 e B1 = 3. Qual fórmula retorna 11?"
+    },
+    {
+      "pagina": 17,
+      "decisao": "adiar",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "basico",
+      "conceito": "MÁXIMO",
+      "nota": "Já há MÁXIMO + checkbox",
+      "enunciado_curto": "A função MÁXIMO é utilizada para:"
+    },
+    {
+      "pagina": 18,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "excel",
+      "nivel": "basico",
+      "conceito": "Exibido ≠ fórmula armazenada",
+      "nota": "Conceito importante",
+      "enunciado_curto": "O conteúdo exibido em uma célula pode ser diferente da fórmula armazenada nela."
+    },
+    {
+      "pagina": 19,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "basico",
+      "conceito": "Quebrar texto automaticamente",
+      "nota": "Formatação de célula",
+      "enunciado_curto": "A opção utilizada para apresentar um texto longo em várias linhas dentro da própria célula é conhecida como:"
+    },
+    {
+      "pagina": 20,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "basico",
+      "conceito": "Ajuste automático de coluna",
+      "nota": "Duplo clique na borda",
+      "enunciado_curto": "Para alterar a largura de uma coluna de modo que ela se ajuste automaticamente ao conteúdo, pode - se:"
+    },
+    {
+      "pagina": 21,
+      "decisao": "variante",
+      "formato": "verdadeiro_falso",
+      "trilha": "excel",
+      "nivel": "basico",
+      "conceito": "Mesclar células",
+      "nota": "Banco já tem mesclar",
+      "enunciado_curto": "Mesclar células significa combinar duas ou mais células em uma única área de célula."
+    },
+    {
+      "pagina": 22,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "basico",
+      "conceito": "Mesclar e Centralizar",
+      "nota": "Banco já tem",
+      "enunciado_curto": "A opção Mesclar e Centralizar está relacionada principalmente à:"
+    },
+    {
+      "pagina": 23,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "basico",
+      "conceito": "SOMA(C2:C6) intervalo",
+      "nota": "Reforço SOMA",
+      "enunciado_curto": "A fórmula =SOMA(C2:C6) considera:"
+    },
+    {
+      "pagina": 24,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "basico",
+      "conceito": "Notação A1:A10",
+      "nota": "Já há VF dos dois pontos",
+      "enunciado_curto": "No Excel, um intervalo contínuo pode ser representado pela notação:"
+    },
+    {
+      "pagina": 25,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "excel",
+      "nivel": "basico",
+      "conceito": "Editar na barra de fórmulas",
+      "nota": "UI",
+      "enunciado_curto": "O conteúdo de uma célula pode ser alterado diretamente na barra de fórmulas."
+    },
+    {
+      "pagina": 26,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "basico",
+      "conceito": "F2 edita célula",
+      "nota": "Atalho útil",
+      "enunciado_curto": "A tecla F2, no Excel, é utilizada para:"
+    },
+    {
+      "pagina": 27,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "basico",
+      "conceito": "Precedência * sobre +",
+      "nota": "Ordem de operações (=A1+A2*2)",
+      "enunciado_curto": "Considere A1 = 20 e A2 = 10 . A fórmula =A1+A2*2 retorna:"
+    },
+    {
+      "pagina": 28,
+      "decisao": "—",
+      "formato": "—",
+      "trilha": "—",
+      "nivel": "—",
+      "conceito": "Capa Intermediário",
+      "nota": "Só título",
+      "enunciado_curto": "INTERMEDIARIO"
+    },
+    {
+      "pagina": 29,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "SE básico (APROVADO)",
+      "nota": "SE já existe; cenário útil",
+      "enunciado_curto": "Considere A1 = 15. A fórmula =SE(A1>=10;\"APROVADO\";\"REPROVADO\") retornará:"
+    },
+    {
+      "pagina": 30,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "OU: pelo menos uma verdadeira",
+      "nota": "Lógica OU",
+      "enunciado_curto": "A função OU retorna VERDADEIRO quando pelo menos uma das condições avaliadas for verdadeira."
+    },
+    {
+      "pagina": 31,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "E vs OU",
+      "nota": "Diferença lógica",
+      "enunciado_curto": "A função E diferencia - se da função OU porque:"
+    },
+    {
+      "pagina": 32,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "SE com 6,5 → Reprovado",
+      "nota": "Caso numérico SE",
+      "enunciado_curto": "=SE(B2>=7;\"Aprovado\";\"Reprovado\") Se B2 contiver o valor 6,5, o resultado será:"
+    },
+    {
+      "pagina": 33,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "SE com ramos diferentes",
+      "nota": "VF sobre SE",
+      "enunciado_curto": "A fórmula =SE(A1>10;A1*2;A1/2) pode produzir resultados diferentes dependendo do conteúdo de A1."
+    },
+    {
+      "pagina": 34,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "MÍNIMO(A1:B1)",
+      "nota": "Comparar duas células",
+      "enunciado_curto": "Considere: A1 = 12 B1 = 8 Qual fórmula retornará o menor desses dois valores?"
+    },
+    {
+      "pagina": 35,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "CONT.SE (conceito)",
+      "nota": "Contagem condicional",
+      "enunciado_curto": "No Excel, a função CONT.SE permite:"
+    },
+    {
+      "pagina": 36,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "CONT.SE contagem =9",
+      "nota": "Caso prático",
+      "enunciado_curto": "Considere A1:A5 contendo os valores 4, 9, 9, 12 e 15. A fórmula =CONT.SE(A1:A5;9) retorna:"
+    },
+    {
+      "pagina": 37,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "CONT.SE >10",
+      "nota": "Critério relacional",
+      "enunciado_curto": "Considere o intervalo A1:A6: 5, 12, 18, 7, 25, 30. O resultado de =CONT.SE(A1:A6;\">10\") é:"
+    },
+    {
+      "pagina": 38,
+      "decisao": "variante",
+      "formato": "verdadeiro_falso",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "SOMASE com critério",
+      "nota": "Já há SOMASE",
+      "enunciado_curto": "A função SOMASE permite utilizar um critério para determinar quais valores serão considerados em uma soma."
+    },
+    {
+      "pagina": 39,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "SOMASE >25",
+      "nota": "Cálculo SOMASE",
+      "enunciado_curto": "QUESTÃO 48 Considere A1:A5 = 10, 20, 30, 40, 50. O resultado de =SOMASE(A1:A5;\">25\") será:"
+    },
+    {
+      "pagina": 40,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "SOMASES (vários critérios)",
+      "nota": "Ausente/fraco no banco",
+      "enunciado_curto": "Para somar valores considerando mais de um critério, utiliza - se, em português, principalmente:"
+    },
+    {
+      "pagina": 41,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "Referência a outra planilha",
+      "nota": "Interplanilha",
+      "enunciado_curto": "Uma fórmula pode conter referências a células localizadas em outra planilha da mesma pasta de trabalho."
+    },
+    {
+      "pagina": 42,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "Cópia relativa A2+B2→A3+B3",
+      "nota": "Referência relativa",
+      "enunciado_curto": "Considere uma fórmula na célula C2 : =A2+B2 Ao copiá - la para C3, a fórmula será automaticamente ajustada para:"
+    },
+    {
+      "pagina": 43,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "$A$1+B1 ao copiar",
+      "nota": "Mista/absoluta",
+      "enunciado_curto": "Considere a fórmula: =$A$1+B1 Ao copiá - la uma linha abaixo, para B2, a referência:"
+    },
+    {
+      "pagina": 44,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "Símbolo $ fixa referência",
+      "nota": "Zero no banco — prioridade",
+      "enunciado_curto": "O símbolo $ em uma referência do Excel é utilizado para:"
+    },
+    {
+      "pagina": 45,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "$C7 coluna absoluta",
+      "nota": "Mista",
+      "enunciado_curto": "A referência $C7 possui:"
+    },
+    {
+      "pagina": 46,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "D$9 linha absoluta",
+      "nota": "Mista",
+      "enunciado_curto": "A referência D$9 possui:"
+    },
+    {
+      "pagina": 47,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "$B$4 não muda ao copiar",
+      "nota": "Absoluta total",
+      "enunciado_curto": "A referência $B$4 permanece apontando para B4 quando a fórmula que a contém é copiada para outra célula."
+    },
+    {
+      "pagina": 48,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "Cópia mista $A3+B$2",
+      "nota": "Caso avançado de mista",
+      "enunciado_curto": "Considere a fórmula em C3 : =$A3+B$2 Ao copiá - la para D4, será obtida:"
+    },
+    {
+      "pagina": 49,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "SE combina com outras funções",
+      "nota": "Composição",
+      "enunciado_curto": "A função SE pode ser combinada com outras funções do Excel."
+    },
+    {
+      "pagina": 50,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "SE aninhado (nota A/B/C)",
+      "nota": "Aninhamento",
+      "enunciado_curto": "Considere a fórmula: =SE(A1>=7;\"A\";SE(A1>=5;\"B\";\"C\")) Se A1 = 6, o resultado será:"
+    },
+    {
+      "pagina": 51,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "Nome: SE aninhado",
+      "nota": "Terminologia",
+      "enunciado_curto": "A utilização de uma função SE dentro de outra função SE é conhecida como:"
+    },
+    {
+      "pagina": 52,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "SE+E (ambas)",
+      "nota": "E lógico",
+      "enunciado_curto": "Considere: A1 = 80 B1 = 60 A fórmula =SE(E(A1>=70;B1>=70);\"OK\";\"NÃO\") retornará:"
+    },
+    {
+      "pagina": 53,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "SE+OU (uma)",
+      "nota": "OU lógico",
+      "enunciado_curto": "Considere: A1 = 80 B1 = 60 A fórmula =SE (OU( A1>=70;B1>=70);\"OK\";\"NÃO\") retornará:"
+    },
+    {
+      "pagina": 54,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "E: todas verdadeiras",
+      "nota": "VF função E",
+      "enunciado_curto": "Se todas as condições fornecidas à função forem E verdadeiras, seu resultado lógico será VERDADEIRO."
+    },
+    {
+      "pagina": 55,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "SOMASE >=10",
+      "nota": "Caso SOMASE",
+      "enunciado_curto": "Considere A1:A4 = 5, 8, 12 e 20. A fórmula =SOMASE(A1:A4;\">=10\";A1:A4) retorna:"
+    },
+    {
+      "pagina": 56,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "SOMASE salários por critério",
+      "nota": "Cenário textual SOMASE",
+      "enunciado_curto": "Uma planilha possui na coluna A nomes de funcionários e na coluna B seus salários. Para somar os salários apenas dos funcionários cujo nome corresponda a determ"
+    },
+    {
+      "pagina": 57,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "CONT.VALORES conta texto",
+      "nota": "Contagem de preenchidas",
+      "enunciado_curto": "A função CONT.VALORES conta células preenchidas, inclusive aquelas que contenham texto."
+    },
+    {
+      "pagina": 58,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "Operador & concatenação",
+      "nota": "Texto",
+      "enunciado_curto": "Uma célula contém a fórmula =A1&\" - \"&B1. O operador & está sendo utilizado para:"
+    },
+    {
+      "pagina": 59,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "Concatenar João Silva",
+      "nota": "Caso &",
+      "enunciado_curto": "Se A1 contém João e B1 contém Silva, o resultado de =A1&\" \"&B1 será:"
+    },
+    {
+      "pagina": 60,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "ARRED",
+      "nota": "Arredondamento",
+      "enunciado_curto": "A função ARRED é utilizada para:"
+    },
+    {
+      "pagina": 61,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "Casas decimais ≠ valor armazenado",
+      "nota": "Formatação vs valor",
+      "enunciado_curto": "Alterar apenas a quantidade de casas decimais exibidas necessariamente altera o valor armazenado pela célula."
+    },
+    {
+      "pagina": 62,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "Exibição 15,67",
+      "nota": "Caso visual",
+      "enunciado_curto": "Uma célula possui o valor 15,6789 e está formatada para exibir duas casas decimais. Visualmente, poderá ser apresentado:"
+    },
+    {
+      "pagina": 63,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "Formatação condicional",
+      "nota": "Pouco no banco",
+      "enunciado_curto": "A formatação condicional permite:"
+    },
+    {
+      "pagina": 64,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "Classificar crescente/decrescente",
+      "nota": "Classificação",
+      "enunciado_curto": "A classificação de dados pode organizar registros em ordem crescente ou decrescente."
+    },
+    {
+      "pagina": 65,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "Filtro por nota >8",
+      "nota": "Filtro ausente no banco",
+      "enunciado_curto": "Uma tabela contém nomes e respectivas notas. Para exibir apenas alunos com nota superior a 8, pode - se utilizar o recurso:"
+    },
+    {
+      "pagina": 66,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "Excluir coluna afeta fórmulas",
+      "nota": "Efeito colateral",
+      "enunciado_curto": "A exclusão de uma coluna pode provocar o deslocamento de outras colunas e alterar referências de fórmulas."
+    },
+    {
+      "pagina": 67,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "Ajuste de fórmula ao excluir coluna",
+      "nota": "Comportamento Excel",
+      "enunciado_curto": "Considere que A1 contém 5 e B1 contém 10. Se a fórmula =A1+B1 estiver em C1 e a coluna A for excluída, o Excel poderá ajustar a fórmula para manter a referência"
+    },
+    {
+      "pagina": 68,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "intermediario",
+      "conceito": "Tabela do Excel",
+      "nota": "Estrutura Tabela",
+      "enunciado_curto": "Uma tabela possui várias colunas relacionadas. Para transformar rapidamente um conjunto organizado de dados em uma estrutura com recursos de filtros e expansão "
+    },
+    {
+      "pagina": 69,
+      "decisao": "—",
+      "formato": "—",
+      "trilha": "—",
+      "nivel": "—",
+      "conceito": "Capa Avançado",
+      "nota": "Só título",
+      "enunciado_curto": "AVANÇADO"
+    },
+    {
+      "pagina": 70,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "excel",
+      "nivel": "avancado",
+      "conceito": "Absoluta + relativa juntas",
+      "nota": "VF mista",
+      "enunciado_curto": "Em uma fórmula, referências absolutas e relativas podem ser utilizadas simultaneamente."
+    },
+    {
+      "pagina": 71,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "avancado",
+      "conceito": "Taxa em $F$1 * B2",
+      "nota": "Padrão absoluto",
+      "enunciado_curto": "Uma planilha possui uma taxa fixa armazenada em $F$1 . Em várias linhas, deseja - se calcular um valor multiplicando cada valor da coluna B pela taxa fixa. A fó"
+    },
+    {
+      "pagina": 72,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "excel",
+      "nivel": "avancado",
+      "conceito": "SOMASES múltiplos critérios",
+      "nota": "VF SOMASES",
+      "enunciado_curto": "Em uma função SOMASES, podem ser utilizados múltiplos intervalos de critérios para restringir os valores que serão somados."
+    },
+    {
+      "pagina": 73,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "avancado",
+      "conceito": "SE+OU+E combinados",
+      "nota": "Lógica composta",
+      "enunciado_curto": "Considere: A1 = 10 B1 = 15 C1 = 20 A fórmula: =SE(OU(A1>20;E(B1>=15;C1>15));100;0) retornará:"
+    },
+    {
+      "pagina": 74,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "avancado",
+      "conceito": "SE aninhado X/Y/Z",
+      "nota": "Aninhamento",
+      "enunciado_curto": "Considere a fórmula: =SE(A1>10;SE(B1>10;\"X\";\"Y\");\"Z\") Se A1 = 15 e B1 = 8, o resultado será:"
+    },
+    {
+      "pagina": 75,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "avancado",
+      "conceito": "SE célula vazia",
+      "nota": "Teste de vazio",
+      "enunciado_curto": "Uma célula contém a fórmula: =SE(A1=\"\";\"SEM DADO\";A1*2) Se A1 estiver vazia, o resultado esperado será:"
+    },
+    {
+      "pagina": 76,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "excel",
+      "nivel": "avancado",
+      "conceito": "Fórmula pode testar vazio",
+      "nota": "VF",
+      "enunciado_curto": "Uma fórmula do Excel pode verificar se determinada célula está vazia utilizando uma condição lógica."
+    },
+    {
+      "pagina": 77,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "avancado",
+      "conceito": "SE+E ambas para AUTORIZADO",
+      "nota": "E",
+      "enunciado_curto": "Considere a expressão: =SE(E(A1>=18;B1=\"SIM\");\"AUTORIZADO\";\"NEGADO\") Para obter AUTORIZADO , é necessário que:"
+    },
+    {
+      "pagina": 78,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "avancado",
+      "conceito": "Classificar $A$1 B$2 $C3 D4",
+      "nota": "Tipos de referência",
+      "enunciado_curto": "Considere as referências: $A$1 B$2 $C3 D4 Essas quatro referências representam, respectivamente:"
+    },
+    {
+      "pagina": 79,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "avancado",
+      "conceito": "SOMA dois intervalos",
+      "nota": "SOMA(A1:A5;C1:C5)",
+      "enunciado_curto": "Considere a fórmula: =SOMA(A1:A5;C1:C5) Ela realiza:"
+    },
+    {
+      "pagina": 80,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "excel",
+      "nivel": "avancado",
+      "conceito": "MÉDIA ignora vazias (não como 0)",
+      "nota": "Comportamento MÉDIA",
+      "enunciado_curto": "Na utilização convencional da função MÉDIA, células vazias existentes em um intervalo não são tratadas como valores numéricos zero para compor a média."
+    },
+    {
+      "pagina": 81,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "avancado",
+      "conceito": "Erro #DIV/0!",
+      "nota": "Erros",
+      "enunciado_curto": "Uma célula contém a fórmula: =A1/B1 Se B1 possuir valor zero, o Excel poderá apresentar:"
+    },
+    {
+      "pagina": 82,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "avancado",
+      "conceito": "Erro #REF!",
+      "nota": "Erros",
+      "enunciado_curto": "O erro #REF! está relacionado, em geral, a:"
+    },
+    {
+      "pagina": 83,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "avancado",
+      "conceito": "Erro #NOME?",
+      "nota": "Erros",
+      "enunciado_curto": "O erro #NOME? pode ocorrer quando:"
+    },
+    {
+      "pagina": 84,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "avancado",
+      "conceito": "SOMASES cenário multi-critério",
+      "nota": "Aplicação",
+      "enunciado_curto": "Uma planilha possui 10.000 registros. Um usuário deseja realizar uma soma considerando simultaneamente os critérios \"Região = Nordeste\" e \"Valor > 5000\". A funç"
+    },
+    {
+      "pagina": 85,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "excel",
+      "nivel": "avancado",
+      "conceito": "CONT.SES múltiplos critérios",
+      "nota": "Contagem multi",
+      "enunciado_curto": "A função CONT.SES pode ser utilizada quando se deseja contar registros que satisfaçam simultaneamente múltiplos critérios."
+    },
+    {
+      "pagina": 86,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "avancado",
+      "conceito": "SE+CONT.SE composto",
+      "nota": "Funções compostas",
+      "enunciado_curto": "Considere a fórmula: =SE(CONT.SE(A1:A10;\">100\")>3;\"ALTO\";\"NORMAL\") Essa fórmula retornará \" ALTO \" quando:"
+    },
+    {
+      "pagina": 87,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "excel",
+      "nivel": "avancado",
+      "conceito": "MÉDIASE",
+      "nota": "Média condicional",
+      "enunciado_curto": "Uma planilha apresenta os valores de vendas na coluna D e as regiões na coluna B. Deseja - se calcular a média das vendas apenas para registros cuja região seja"
+    }
+  ]
+}

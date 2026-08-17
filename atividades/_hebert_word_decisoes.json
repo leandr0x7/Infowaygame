@@ -1,0 +1,842 @@
+{
+  "resumo": {
+    "—": 3,
+    "descartar": 1,
+    "variante": 19,
+    "nova": 56,
+    "adiar": 4
+  },
+  "lote1_count": 75,
+  "rows": [
+    {
+      "pagina": 1,
+      "decisao": "—",
+      "formato": "—",
+      "trilha": "—",
+      "nivel": "—",
+      "conceito": "Capa Básico",
+      "nota": "Só título",
+      "enunciado_curto": "Básico"
+    },
+    {
+      "pagina": 2,
+      "decisao": "descartar",
+      "formato": "—",
+      "trilha": "—",
+      "nivel": "basico",
+      "conceito": "Negrito (definição)",
+      "nota": "Já saturado (MC/digitada/lacuna Ctrl+B)",
+      "enunciado_curto": "No Microsoft Word, o recurso utilizado para deixar um trecho de texto com aparência mais espessa é:"
+    },
+    {
+      "pagina": 3,
+      "decisao": "variante",
+      "formato": "verdadeiro_falso",
+      "trilha": "word",
+      "nivel": "basico",
+      "conceito": "Ctrl+B negrito",
+      "nota": "VF de reforço; espaçar ≥3 lições da digitada existente",
+      "enunciado_curto": "No Microsoft Word, o atalho Ctrl + B , em sua configuração padrão, pode ser utilizado para aplicar ou remover o efeito de negrito no texto s"
+    },
+    {
+      "pagina": 4,
+      "decisao": "variante",
+      "formato": "complete_lacuna",
+      "trilha": "word",
+      "nivel": "basico",
+      "conceito": "Alinhamento justificado",
+      "nota": "Já há VF dos 4 alinhamentos; lacuna útil",
+      "enunciado_curto": "No Word, o alinhamento que distribui o texto de modo que as margens esquerda e direita do parágrafo fiquem, em regra, alinhadas é denominado"
+    },
+    {
+      "pagina": 5,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "basico",
+      "conceito": "Quebra de página vs Enter",
+      "nota": "Poucas qs explícitas; erro comum com Enter",
+      "enunciado_curto": "Um usuário deseja inserir uma nova página no documento sem precisar pressionar repetidamente a tecla Enter . O recurso mais apropriado é:"
+    },
+    {
+      "pagina": 6,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "word",
+      "nivel": "basico",
+      "conceito": "Enter ≠ quebra de página",
+      "nota": "Mito frequente; complemente p.5",
+      "enunciado_curto": "A tecla Enter , quando pressionada ao final de um parágrafo no Word, cria necessariamente uma quebra de página."
+    },
+    {
+      "pagina": 7,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "basico",
+      "conceito": "Localizar",
+      "nota": "Já há ordenação Localizar/Substituir",
+      "enunciado_curto": "No Word, a função principal do recurso Localizar é:"
+    },
+    {
+      "pagina": 8,
+      "decisao": "variante",
+      "formato": "verdadeiro_falso",
+      "trilha": "word",
+      "nivel": "basico",
+      "conceito": "Localizar e Substituir",
+      "nota": "VF de reforço",
+      "enunciado_curto": "O recurso Localizar e Substituir permite procurar uma determinada sequência de caracteres e substituí - la por outra."
+    },
+    {
+      "pagina": 9,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "basico",
+      "conceito": "Ctrl+A selecionar tudo",
+      "nota": "Pouco coberto vs Ctrl+B/S",
+      "enunciado_curto": "O atalho geralmente utilizado no Word para selecionar todo o conteúdo do documento é:"
+    },
+    {
+      "pagina": 10,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "basico",
+      "conceito": "Lista com marcadores",
+      "nota": "Marcadores pouco explícitos no banco",
+      "enunciado_curto": "Qual dos seguintes recursos permite criar uma lista com símbolos posicionados antes dos itens?"
+    },
+    {
+      "pagina": 11,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "word",
+      "nivel": "basico",
+      "conceito": "Lista numerada sem limite 1–10",
+      "nota": "Mito; útil",
+      "enunciado_curto": "No Word, uma lista numerada é necessariamente limitada aos números de 1 a 10."
+    },
+    {
+      "pagina": 12,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "basico",
+      "conceito": "Inserir tabela (guia Inserir)",
+      "nota": "Já há guia Inserir; reforço",
+      "enunciado_curto": "Para inserir uma tabela no Word, o usuário pode utilizar o comando correspondente localizado, normalmente, na guia:"
+    },
+    {
+      "pagina": 13,
+      "decisao": "adiar",
+      "formato": "verdadeiro_falso",
+      "trilha": "word",
+      "nivel": "basico",
+      "conceito": "Tabela linhas/colunas",
+      "nota": "VF quase idêntico ao existente",
+      "enunciado_curto": "Uma tabela inserida no Word pode possuir diferentes quantidades de linhas e colunas."
+    },
+    {
+      "pagina": 14,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "basico",
+      "conceito": "Cabeçalho",
+      "nota": "Já coberto; manter se espaçado",
+      "enunciado_curto": "O recurso utilizado para colocar uma informação repetidamente na parte superior das páginas de um documento é:"
+    },
+    {
+      "pagina": 15,
+      "decisao": "variante",
+      "formato": "complete_lacuna",
+      "trilha": "word",
+      "nivel": "basico",
+      "conceito": "Rodapé",
+      "nota": "Lacuna complementar ao cabeçalho",
+      "enunciado_curto": "A informação inserida na região inferior das páginas de um documento por meio do recurso específico do Word é denominada __________."
+    },
+    {
+      "pagina": 16,
+      "decisao": "variante",
+      "formato": "verdadeiro_falso",
+      "trilha": "word",
+      "nivel": "basico",
+      "conceito": "Cabeçalho/rodapé: conteúdo possível",
+      "nota": "Reforço",
+      "enunciado_curto": "O cabeçalho e o rodapé podem conter elementos como texto, números de página e imagens."
+    },
+    {
+      "pagina": 17,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "basico",
+      "conceito": "Ctrl+Z desfazer",
+      "nota": "Desfazer pouco cobrado em Word",
+      "enunciado_curto": "Um usuário deseja desfazer a última ação realizada no Word. O atalho mais apropriado é:"
+    },
+    {
+      "pagina": 18,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "word",
+      "nivel": "basico",
+      "conceito": "Refazer após desfazer",
+      "nota": "Par com p.17",
+      "enunciado_curto": "O comando Refazer pode ser utilizado para reaplicar uma ação que tenha sido anteriormente desfeita, desde que a operação ainda esteja dispon"
+    },
+    {
+      "pagina": 19,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "basico",
+      "conceito": "Extensão .docx",
+      "nota": "Formato moderno pouco explícito",
+      "enunciado_curto": "Assinale a alternativa que apresenta uma extensão normalmente associada ao formato padrão moderno de documentos do Microsoft Word."
+    },
+    {
+      "pagina": 20,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "word",
+      "nivel": "basico",
+      "conceito": ".docx = Office Open XML",
+      "nota": "Par com p.19",
+      "enunciado_curto": "Um arquivo com extensão . docx é, em regra, um documento do Microsoft Word baseado no formato Office Open XML."
+    },
+    {
+      "pagina": 21,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "basico",
+      "conceito": "Zoom = visualização",
+      "nota": "Já há VF zoom",
+      "enunciado_curto": "No Word, o recurso Zoom permite:"
+    },
+    {
+      "pagina": 22,
+      "decisao": "adiar",
+      "formato": "verdadeiro_falso",
+      "trilha": "word",
+      "nivel": "basico",
+      "conceito": "Zoom não muda fonte impressa",
+      "nota": "Quase idêntico ao VF já existente",
+      "enunciado_curto": "Alterar o nível de zoom de um documento no Word modifica necessariamente o tamanho da fonte impressa."
+    },
+    {
+      "pagina": 23,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "basico",
+      "conceito": "Orientação Paisagem",
+      "nota": "Já há VF Retrato/Paisagem",
+      "enunciado_curto": "A orientação de página denominada Paisagem caracteriza - se por:"
+    },
+    {
+      "pagina": 24,
+      "decisao": "nova",
+      "formato": "ordenacao_blocos",
+      "trilha": "word",
+      "nivel": "basico",
+      "conceito": "Atalhos C/X/V/Z (relacionar)",
+      "nota": "PDF é associação; virar ordenação/relação de atalhos",
+      "enunciado_curto": "( ) Colar ( ) Desfazer ( ) Copiar ( ) Recortar Relacione o atalho à sua função:"
+    },
+    {
+      "pagina": 25,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "word",
+      "nivel": "basico",
+      "conceito": "Imprimir páginas selecionadas",
+      "nota": "Impressão seletiva pouco coberta",
+      "enunciado_curto": "Ao utilizar o comando de impressão do Word, é possível selecionar determinadas páginas do documento em vez de necessariamente imprimir todas"
+    },
+    {
+      "pagina": 26,
+      "decisao": "—",
+      "formato": "—",
+      "trilha": "—",
+      "nivel": "—",
+      "conceito": "Capa Intermediário",
+      "nota": "Só título",
+      "enunciado_curto": "INTERMEDIARIO"
+    },
+    {
+      "pagina": 27,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "intermediario",
+      "conceito": "Vantagem dos estilos",
+      "nota": "Estilos pouco explorados além do sumário",
+      "enunciado_curto": "No Microsoft Word, a utilização de estilos apresenta como uma de suas principais vantagens:"
+    },
+    {
+      "pagina": 28,
+      "decisao": "variante",
+      "formato": "verdadeiro_falso",
+      "trilha": "word",
+      "nivel": "intermediario",
+      "conceito": "Estilos → sumário automático",
+      "nota": "Já há checkbox/MC sumário",
+      "enunciado_curto": "A aplicação consistente de estilos de título pode facilitar a criação automática de um sumário no Word."
+    },
+    {
+      "pagina": 29,
+      "decisao": "variante",
+      "formato": "complete_lacuna",
+      "trilha": "word",
+      "nivel": "intermediario",
+      "conceito": "Sumário precisa estilos de título",
+      "nota": "Lacuna pedagógica forte",
+      "enunciado_curto": "Para criar um sumário automático de forma adequada, é especialmente importante que os títulos do documento estejam estruturados utilizando _"
+    },
+    {
+      "pagina": 30,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "intermediario",
+      "conceito": "Título 1/2/3 → hierarquia/sumário",
+      "nota": "Reforço sumário",
+      "enunciado_curto": "Considere um documento com títulos formatados adequadamente como Título 1 , Título 2 e Título 3 . Nesse contexto, o Word pode utilizar essa "
+    },
+    {
+      "pagina": 31,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "word",
+      "nivel": "intermediario",
+      "conceito": "Negrito manual ≠ estilo Título",
+      "nota": "Erro clássico; ótimo",
+      "enunciado_curto": "A simples aplicação manual de negrito e aumento do tamanho da fonte em um texto faz com que o Word necessariamente o reconheça como um títul"
+    },
+    {
+      "pagina": 32,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "intermediario",
+      "conceito": "Quebra de seção (quando usar)",
+      "nota": "Seção pouco coberta",
+      "enunciado_curto": "A quebra de seção é especialmente útil quando se deseja:"
+    },
+    {
+      "pagina": 33,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "word",
+      "nivel": "intermediario",
+      "conceito": "Seções com orientações distintas",
+      "nota": "Par com p.32",
+      "enunciado_curto": "Diferentes seções de um mesmo documento podem possuir configurações distintas de orientação de página."
+    },
+    {
+      "pagina": 34,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "intermediario",
+      "conceito": "Uma página paisagem no meio",
+      "nota": "Cenário prático com quebra de seção",
+      "enunciado_curto": "Um documento possui dez páginas. O usuário deseja que apenas uma determinada página fique em orientação paisagem, mantendo as demais em retr"
+    },
+    {
+      "pagina": 35,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "word",
+      "nivel": "intermediario",
+      "conceito": "Quebra página ≠ quebra seção",
+      "nota": "Distinção essencial",
+      "enunciado_curto": "Uma quebra de página e uma quebra de seção possuem exatamente a mesma finalidade no Word."
+    },
+    {
+      "pagina": 36,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "intermediario",
+      "conceito": "Controlar Alterações",
+      "nota": "Revisão colaborativa pouco coberta",
+      "enunciado_curto": "No Word, a opção Controlar Alterações é utilizada principalmente para:"
+    },
+    {
+      "pagina": 37,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "word",
+      "nivel": "intermediario",
+      "conceito": "Controlar Alterações registra mods",
+      "nota": "Par p.36",
+      "enunciado_curto": "Com o recurso Controlar Alterações ativado, modificações realizadas no documento podem ser registradas para posterior análise e aceitação ou"
+    },
+    {
+      "pagina": 38,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "intermediario",
+      "conceito": "Comentários",
+      "nota": "Comentários pouco cobertos",
+      "enunciado_curto": "Os comentários no Word são particularmente úteis para:"
+    },
+    {
+      "pagina": 39,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "word",
+      "nivel": "intermediario",
+      "conceito": "Comentário ≠ rejeitar alteração",
+      "nota": "Nuance útil",
+      "enunciado_curto": "Excluir um comentário é necessariamente equivalente a rejeitar uma alteração registrada pelo recurso Controlar Alterações."
+    },
+    {
+      "pagina": 40,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "intermediario",
+      "conceito": "Pincel de Formatação",
+      "nota": "Ausente/raro no banco",
+      "enunciado_curto": "No Word, o recurso Pincel de Formatação permite:"
+    },
+    {
+      "pagina": 41,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "word",
+      "nivel": "intermediario",
+      "conceito": "Pincel copia formatação",
+      "nota": "Par p.40",
+      "enunciado_curto": "O Pincel de Formatação pode ser utilizado para transferir características de formatação, como fonte, tamanho e estilo, para outro conteúdo."
+    },
+    {
+      "pagina": 42,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "intermediario",
+      "conceito": "Painel de Navegação",
+      "nota": "Já há ordenação Navegação",
+      "enunciado_curto": "Em um documento longo, o recurso Navegação pode ser particularmente útil para:"
+    },
+    {
+      "pagina": 43,
+      "decisao": "nova",
+      "formato": "complete_lacuna",
+      "trilha": "word",
+      "nivel": "intermediario",
+      "conceito": "Verificação ortográfica/Editor",
+      "nota": "Ortografia como nome do recurso",
+      "enunciado_curto": "A ferramenta do Word que permite examinar possíveis problemas relacionados à ortografia e à gramática é denominada __________."
+    },
+    {
+      "pagina": 44,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "word",
+      "nivel": "intermediario",
+      "conceito": "Ortografia ≠ erro factual",
+      "nota": "Limite da ferramenta",
+      "enunciado_curto": "A correção ortográfica automática do Word garante que todo erro de conteúdo, contexto ou informação factual existente no documento será iden"
+    },
+    {
+      "pagina": 45,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "intermediario",
+      "conceito": "Mala Direta (uso)",
+      "nota": "Mala direta praticamente ausente",
+      "enunciado_curto": "A Mala Direta é um recurso especialmente adequado quando se deseja:"
+    },
+    {
+      "pagina": 46,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "word",
+      "nivel": "intermediario",
+      "conceito": "Mala Direta + fonte de dados",
+      "nota": "Par p.45",
+      "enunciado_curto": "Em uma mala direta, é possível utilizar uma fonte de dados contendo informações variáveis, como nomes e endereços, para gerar documentos per"
+    },
+    {
+      "pagina": 47,
+      "decisao": "nova",
+      "formato": "complete_lacuna",
+      "trilha": "word",
+      "nivel": "intermediario",
+      "conceito": "Mesclar células",
+      "nota": "Tabela avançada pouco coberta",
+      "enunciado_curto": "Considere uma tabela no Word. O recurso utilizado para unir duas ou mais células adjacentes é denominado:"
+    },
+    {
+      "pagina": 48,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "word",
+      "nivel": "intermediario",
+      "conceito": "Mesclar células → uma célula",
+      "nota": "Par p.47",
+      "enunciado_curto": "Ao mesclar células de uma tabela, duas ou mais células selecionadas podem ser transformadas em uma única célula."
+    },
+    {
+      "pagina": 49,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "intermediario",
+      "conceito": "Converter texto em tabela",
+      "nota": "Recurso prático novo",
+      "enunciado_curto": "Um usuário deseja transformar um conjunto de dados separados por tabulações em uma tabela do Word. Um recurso apropriado para essa tarefa é:"
+    },
+    {
+      "pagina": 50,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "intermediario",
+      "conceito": "Nota de rodapé (posição)",
+      "nota": "Nota de rodapé pouco coberta",
+      "enunciado_curto": "No Word, uma nota de rodapé normalmente aparece:"
+    },
+    {
+      "pagina": 51,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "word",
+      "nivel": "intermediario",
+      "conceito": "Nota rodapé vs nota de fim",
+      "nota": "Diferença de localização",
+      "enunciado_curto": "Notas de rodapé e notas de fim possuem, entre outras diferenças, a localização em que suas informações são apresentadas no documento."
+    },
+    {
+      "pagina": 52,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "intermediario",
+      "conceito": "Quebra automática de texto (imagem)",
+      "nota": "Layout de imagem",
+      "enunciado_curto": "O recurso Quebra automática de texto , aplicado a uma imagem, está relacionado:"
+    },
+    {
+      "pagina": 53,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "word",
+      "nivel": "intermediario",
+      "conceito": "Texto ao redor da imagem",
+      "nota": "Par p.52",
+      "enunciado_curto": "Uma imagem inserida no Word pode ser configurada para que o texto fique ao seu redor, dependendo da opção de disposição escolhida."
+    },
+    {
+      "pagina": 54,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "intermediario",
+      "conceito": "Margens do documento",
+      "nota": "Margens pouco explícitas",
+      "enunciado_curto": "Em relação às margens de um documento, assinale a alternativa correta."
+    },
+    {
+      "pagina": 55,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "word",
+      "nivel": "intermediario",
+      "conceito": "Seções → cabeçalho/rodapé distintos",
+      "nota": "Liga seção + cabeçalho",
+      "enunciado_curto": "A utilização de seções permite que determinadas configurações de cabeçalho e rodapé sejam diferenciadas entre partes do documento, conforme "
+    },
+    {
+      "pagina": 56,
+      "decisao": "—",
+      "formato": "—",
+      "trilha": "—",
+      "nivel": "—",
+      "conceito": "Capa Avançado",
+      "nota": "Só título",
+      "enunciado_curto": "AVANÇADO"
+    },
+    {
+      "pagina": 57,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "avancado",
+      "conceito": "Estilos + lista multinível",
+      "nota": "Numeração hierárquica de capítulos",
+      "enunciado_curto": "Em um documento extenso, um usuário deseja numerar capítulos automaticamente, mantendo a hierarquia entre capítulos, seções e subseções. A c"
+    },
+    {
+      "pagina": 58,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "word",
+      "nivel": "avancado",
+      "conceito": "Lista multinível + estilos",
+      "nota": "Par p.57",
+      "enunciado_curto": "A utilização de uma lista multinível associada aos estilos de título pode permitir a numeração hierárquica de títulos de maneira estruturada"
+    },
+    {
+      "pagina": 59,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "avancado",
+      "conceito": "Cabeçalho vinculado ao anterior",
+      "nota": "Já há MC Vincular; cenário reforça",
+      "enunciado_curto": "Considere um documento com três seções. O usuário deseja que a segunda seção possua cabeçalho diferente da primeira, mas percebe que a alter"
+    },
+    {
+      "pagina": 60,
+      "decisao": "variante",
+      "formato": "verdadeiro_falso",
+      "trilha": "word",
+      "nivel": "avancado",
+      "conceito": "Desvincular cabeçalho",
+      "nota": "Reforço do existente",
+      "enunciado_curto": "Para obter cabeçalhos independentes entre determinadas seções, pode ser necessário desativar a opção que vincula o cabeçalho ao anterior."
+    },
+    {
+      "pagina": 61,
+      "decisao": "adiar",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "avancado",
+      "conceito": "Paisagem no meio = seções",
+      "nota": "Redundante com p.34 no mesmo lote",
+      "enunciado_curto": "Um usuário precisa inserir uma página em orientação paisagem no meio de um documento predominantemente em retrato. Qual estrutura oferece ma"
+    },
+    {
+      "pagina": 62,
+      "decisao": "variante",
+      "formato": "verdadeiro_falso",
+      "trilha": "word",
+      "nivel": "avancado",
+      "conceito": "Quebra de seção e layout",
+      "nota": "Reforço seção",
+      "enunciado_curto": "Uma quebra de seção pode permitir que propriedades de layout, como orientação e configuração de página, sejam aplicadas de maneira diferente"
+    },
+    {
+      "pagina": 63,
+      "decisao": "adiar",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "avancado",
+      "conceito": "Atualizar sumário",
+      "nota": "Já coberto; p.64 VF basta como variante",
+      "enunciado_curto": "Considere que um documento contém títulos corretamente estruturados com estilos de título. Após inserir novos títulos, o sumário existente n"
+    },
+    {
+      "pagina": 64,
+      "decisao": "variante",
+      "formato": "verdadeiro_falso",
+      "trilha": "word",
+      "nivel": "avancado",
+      "conceito": "Sumário precisa atualizar",
+      "nota": "VF do mesmo conceito",
+      "enunciado_curto": "Um sumário automático baseado em estilos de título pode precisar ser atualizado depois que títulos ou páginas do documento são modificados."
+    },
+    {
+      "pagina": 65,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "avancado",
+      "conceito": "Legendas → lista de figuras",
+      "nota": "Lista de ilustrações / ABNT",
+      "enunciado_curto": "Em um documento acadêmico, deseja - se criar uma lista automática de figuras acompanhada das respectivas páginas. Para isso, é fundamental u"
+    },
+    {
+      "pagina": 66,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "word",
+      "nivel": "avancado",
+      "conceito": "Legendas estruturam índice de figuras",
+      "nota": "Par p.65",
+      "enunciado_curto": "A inserção de legendas estruturadas nas figuras pode ser utilizada pelo Word como base para a criação de um índice ou lista de ilustrações."
+    },
+    {
+      "pagina": 67,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "avancado",
+      "conceito": "Campos do Word",
+      "nota": "Campos pouco explorados",
+      "enunciado_curto": "Em relação aos campos do Word, assinale a alternativa que melhor descreve sua finalidade."
+    },
+    {
+      "pagina": 68,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "word",
+      "nivel": "avancado",
+      "conceito": "Campos atualizáveis",
+      "nota": "Par p.67",
+      "enunciado_curto": "Campos do Word podem ser utilizados em recursos como numeração de páginas, referências e outras informações que podem ser atualizadas confor"
+    },
+    {
+      "pagina": 69,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "avancado",
+      "conceito": "Referência cruzada",
+      "nota": "Só 1 qs no banco; reforçar",
+      "enunciado_curto": "Em um documento extenso, uma referência cruzada pode ser utilizada para:"
+    },
+    {
+      "pagina": 70,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "word",
+      "nivel": "avancado",
+      "conceito": "Referência cruzada atualiza",
+      "nota": "Par p.69",
+      "enunciado_curto": "Uma referência cruzada pode ser atualizada quando o elemento ao qual ela se refere sofre alterações estruturais no documento."
+    },
+    {
+      "pagina": 71,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "avancado",
+      "conceito": "Proteção / restringir edição",
+      "nota": "Já há proteção/senha",
+      "enunciado_curto": "Em relação à proteção de documentos no Word, assinale a alternativa correta."
+    },
+    {
+      "pagina": 72,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "word",
+      "nivel": "avancado",
+      "conceito": "Restringir edição ≠ criptografar",
+      "nota": "Nuance importante",
+      "enunciado_curto": "Restringir a edição de um documento não deve ser confundido, necessariamente, com criptografar o arquivo para impedir seu acesso sem senha."
+    },
+    {
+      "pagina": 73,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "avancado",
+      "conceito": "Revisar com Controlar Alterações",
+      "nota": "Eco p.36; OK se espaçado",
+      "enunciado_curto": "Um documento contém alterações feitas por vários revisores. Para analisar sistematicamente as modificações antes de incorporá - las ao docum"
+    },
+    {
+      "pagina": 74,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "word",
+      "nivel": "avancado",
+      "conceito": "Aceitar ≠ rejeitar alteração",
+      "nota": "Nuance revisão",
+      "enunciado_curto": "Quando o recurso Controlar Alterações está ativo, aceitar uma alteração e rejeitar uma alteração são operações distintas e podem produzir re"
+    },
+    {
+      "pagina": 75,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "avancado",
+      "conceito": "Campo de mesclagem na mala direta",
+      "nota": "Aprofundamento mala direta",
+      "enunciado_curto": "Considere uma mala direta utilizada para gerar cartas individualizadas para centenas de destinatários. Se o campo que contém o nome do desti"
+    },
+    {
+      "pagina": 76,
+      "decisao": "nova",
+      "formato": "ordenacao_blocos",
+      "trilha": "word",
+      "nivel": "avancado",
+      "conceito": "Etapas da Mala Direta",
+      "nota": "Ordem importa de verdade",
+      "enunciado_curto": "Considere as etapas conceituais de uma Mala Direta: 1. Inserir campos de mesclagem. 2. Selecionar ou criar a fonte de dados. 3. Definir o do"
+    },
+    {
+      "pagina": 77,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "avancado",
+      "conceito": "Colar só texto / limpar formatação",
+      "nota": "Opções de colagem",
+      "enunciado_curto": "Um usuário copia texto de uma página da Internet e o cola em um documento do Word. O conteúdo apresenta diversas fontes, cores e tamanhos di"
+    },
+    {
+      "pagina": 78,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "word",
+      "nivel": "avancado",
+      "conceito": "Opções de colagem e formatação",
+      "nota": "Par p.77",
+      "enunciado_curto": "As opções de colagem do Word podem determinar se a formatação original do conteúdo copiado será mantida, combinada ou descartada, conforme a"
+    },
+    {
+      "pagina": 79,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "avancado",
+      "conceito": "Capítulo em nova página (estrutura)",
+      "nota": "Quebra/página vs Enter",
+      "enunciado_curto": "Em um documento contendo diferentes capítulos, um usuário deseja garantir que cada capítulo comece em uma nova página e, ao mesmo tempo, man"
+    },
+    {
+      "pagina": 80,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "word",
+      "nivel": "avancado",
+      "conceito": "Enter repetido ≠ boa estrutura",
+      "nota": "Boas práticas de layout",
+      "enunciado_curto": "Em documentos profissionais extensos, utilizar repetidamente a tecla Enter para criar espaços verticais é uma prática estruturalmente mais a"
+    },
+    {
+      "pagina": 81,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "avancado",
+      "conceito": "AutoTexto",
+      "nota": "Recurso novo no banco",
+      "enunciado_curto": "No Word, o recurso AutoTexto é utilizado para:"
+    },
+    {
+      "pagina": 82,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "word",
+      "nivel": "avancado",
+      "conceito": "Hifenização",
+      "nota": "Recurso novo",
+      "enunciado_curto": "No Word, o recurso Hifenização permite:"
+    },
+    {
+      "pagina": 83,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "word",
+      "nivel": "avancado",
+      "conceito": "Dicionário de sinônimos",
+      "nota": "Recurso novo",
+      "enunciado_curto": "No Word, o recurso Dicionário de Sinônimos pode sugerir palavras de significado semelhante para um termo selecionado."
+    }
+  ]
+}

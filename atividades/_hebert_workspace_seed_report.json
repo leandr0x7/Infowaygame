@@ -1,0 +1,747 @@
+{
+  "migration": "supabase/migrations/20260826_seed_hebert_workspace.sql",
+  "total_questoes": 40,
+  "licoes": 8,
+  "pageToQid": {
+    "2": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000001",
+      "qSeq": 1,
+      "tipo": "multipla_escolha",
+      "lesson": 0
+    },
+    "3": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000006",
+      "qSeq": 6,
+      "tipo": "verdadeiro_falso",
+      "lesson": 1
+    },
+    "4": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000002",
+      "qSeq": 2,
+      "tipo": "complete_lacuna",
+      "lesson": 0
+    },
+    "5": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000003",
+      "qSeq": 3,
+      "tipo": "multipla_escolha",
+      "lesson": 0
+    },
+    "6": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000007",
+      "qSeq": 7,
+      "tipo": "verdadeiro_falso",
+      "lesson": 1
+    },
+    "7": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000004",
+      "qSeq": 4,
+      "tipo": "multipla_escolha",
+      "lesson": 0
+    },
+    "8": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000005",
+      "qSeq": 5,
+      "tipo": "multipla_escolha",
+      "lesson": 0
+    },
+    "9": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000008",
+      "qSeq": 8,
+      "tipo": "complete_lacuna",
+      "lesson": 1
+    },
+    "10": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000009",
+      "qSeq": 9,
+      "tipo": "multipla_escolha",
+      "lesson": 1
+    },
+    "11": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000010",
+      "qSeq": 10,
+      "tipo": "verdadeiro_falso",
+      "lesson": 1
+    },
+    "13": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000011",
+      "qSeq": 11,
+      "tipo": "multipla_escolha",
+      "lesson": 2
+    },
+    "14": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000012",
+      "qSeq": 12,
+      "tipo": "verdadeiro_falso",
+      "lesson": 2
+    },
+    "15": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000013",
+      "qSeq": 13,
+      "tipo": "multipla_escolha",
+      "lesson": 2
+    },
+    "16": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000016",
+      "qSeq": 16,
+      "tipo": "complete_lacuna",
+      "lesson": 3
+    },
+    "17": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000017",
+      "qSeq": 17,
+      "tipo": "verdadeiro_falso",
+      "lesson": 3
+    },
+    "18": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000018",
+      "qSeq": 18,
+      "tipo": "multipla_escolha",
+      "lesson": 3
+    },
+    "19": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000019",
+      "qSeq": 19,
+      "tipo": "verdadeiro_falso",
+      "lesson": 3
+    },
+    "20": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000014",
+      "qSeq": 14,
+      "tipo": "multipla_escolha",
+      "lesson": 2
+    },
+    "21": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000015",
+      "qSeq": 15,
+      "tipo": "verdadeiro_falso",
+      "lesson": 2
+    },
+    "23": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000021",
+      "qSeq": 21,
+      "tipo": "complete_lacuna",
+      "lesson": 4
+    },
+    "24": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000022",
+      "qSeq": 22,
+      "tipo": "multipla_escolha",
+      "lesson": 4
+    },
+    "25": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000023",
+      "qSeq": 23,
+      "tipo": "multipla_escolha",
+      "lesson": 4
+    },
+    "26": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000024",
+      "qSeq": 24,
+      "tipo": "multipla_escolha",
+      "lesson": 4
+    },
+    "27": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000025",
+      "qSeq": 25,
+      "tipo": "multipla_escolha",
+      "lesson": 4
+    },
+    "28": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000026",
+      "qSeq": 26,
+      "tipo": "multipla_escolha",
+      "lesson": 5
+    },
+    "29": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000027",
+      "qSeq": 27,
+      "tipo": "multipla_escolha",
+      "lesson": 5
+    },
+    "30": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000028",
+      "qSeq": 28,
+      "tipo": "multipla_escolha",
+      "lesson": 5
+    },
+    "31": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000029",
+      "qSeq": 29,
+      "tipo": "multipla_escolha",
+      "lesson": 5
+    },
+    "32": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000030",
+      "qSeq": 30,
+      "tipo": "multipla_escolha",
+      "lesson": 5
+    },
+    "33": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000031",
+      "qSeq": 31,
+      "tipo": "multipla_escolha",
+      "lesson": 6
+    },
+    "34": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000032",
+      "qSeq": 32,
+      "tipo": "multipla_escolha",
+      "lesson": 6
+    },
+    "35": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000033",
+      "qSeq": 33,
+      "tipo": "multipla_escolha",
+      "lesson": 6
+    },
+    "36": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000034",
+      "qSeq": 34,
+      "tipo": "multipla_escolha",
+      "lesson": 6
+    },
+    "37": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000035",
+      "qSeq": 35,
+      "tipo": "multipla_escolha",
+      "lesson": 6
+    },
+    "38": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000036",
+      "qSeq": 36,
+      "tipo": "multipla_escolha",
+      "lesson": 7
+    },
+    "39": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000037",
+      "qSeq": 37,
+      "tipo": "multipla_escolha",
+      "lesson": 7
+    },
+    "40": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000038",
+      "qSeq": 38,
+      "tipo": "multipla_escolha",
+      "lesson": 7
+    },
+    "41": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000039",
+      "qSeq": 39,
+      "tipo": "multipla_escolha",
+      "lesson": 7
+    },
+    "42": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000020",
+      "qSeq": 20,
+      "tipo": "multipla_escolha",
+      "lesson": 3
+    },
+    "43": {
+      "qid": "c9c9c9c9-0000-4000-8000-000000000040",
+      "qSeq": 40,
+      "tipo": "verdadeiro_falso",
+      "lesson": 7
+    }
+  },
+  "lessons": [
+    {
+      "titulo": "Mapa dos apps do Workspace",
+      "pages": [
+        2,
+        4,
+        5,
+        7,
+        8
+      ],
+      "qids": [
+        "c9c9c9c9-0000-4000-8000-000000000001",
+        "c9c9c9c9-0000-4000-8000-000000000002",
+        "c9c9c9c9-0000-4000-8000-000000000003",
+        "c9c9c9c9-0000-4000-8000-000000000004",
+        "c9c9c9c9-0000-4000-8000-000000000005"
+      ]
+    },
+    {
+      "titulo": "Drive, Slides e colaboração",
+      "pages": [
+        3,
+        6,
+        9,
+        10,
+        11
+      ],
+      "qids": [
+        "c9c9c9c9-0000-4000-8000-000000000006",
+        "c9c9c9c9-0000-4000-8000-000000000007",
+        "c9c9c9c9-0000-4000-8000-000000000008",
+        "c9c9c9c9-0000-4000-8000-000000000009",
+        "c9c9c9c9-0000-4000-8000-000000000010"
+      ]
+    },
+    {
+      "titulo": "Permissões no Drive",
+      "pages": [
+        13,
+        14,
+        15,
+        20,
+        21
+      ],
+      "qids": [
+        "c9c9c9c9-0000-4000-8000-000000000011",
+        "c9c9c9c9-0000-4000-8000-000000000012",
+        "c9c9c9c9-0000-4000-8000-000000000013",
+        "c9c9c9c9-0000-4000-8000-000000000014",
+        "c9c9c9c9-0000-4000-8000-000000000015"
+      ]
+    },
+    {
+      "titulo": "Pastas, busca e compartilhamento",
+      "pages": [
+        16,
+        17,
+        18,
+        19,
+        42
+      ],
+      "qids": [
+        "c9c9c9c9-0000-4000-8000-000000000016",
+        "c9c9c9c9-0000-4000-8000-000000000017",
+        "c9c9c9c9-0000-4000-8000-000000000018",
+        "c9c9c9c9-0000-4000-8000-000000000019",
+        "c9c9c9c9-0000-4000-8000-000000000020"
+      ]
+    },
+    {
+      "titulo": "Gmail: caixa, responder e anexos",
+      "pages": [
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "qids": [
+        "c9c9c9c9-0000-4000-8000-000000000021",
+        "c9c9c9c9-0000-4000-8000-000000000022",
+        "c9c9c9c9-0000-4000-8000-000000000023",
+        "c9c9c9c9-0000-4000-8000-000000000024",
+        "c9c9c9c9-0000-4000-8000-000000000025"
+      ]
+    },
+    {
+      "titulo": "Rascunhos, Cco e Calendar",
+      "pages": [
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "qids": [
+        "c9c9c9c9-0000-4000-8000-000000000026",
+        "c9c9c9c9-0000-4000-8000-000000000027",
+        "c9c9c9c9-0000-4000-8000-000000000028",
+        "c9c9c9c9-0000-4000-8000-000000000029",
+        "c9c9c9c9-0000-4000-8000-000000000030"
+      ]
+    },
+    {
+      "titulo": "Meet, Forms e Sheets",
+      "pages": [
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "qids": [
+        "c9c9c9c9-0000-4000-8000-000000000031",
+        "c9c9c9c9-0000-4000-8000-000000000032",
+        "c9c9c9c9-0000-4000-8000-000000000033",
+        "c9c9c9c9-0000-4000-8000-000000000034",
+        "c9c9c9c9-0000-4000-8000-000000000035"
+      ]
+    },
+    {
+      "titulo": "Admin e segurança na nuvem",
+      "pages": [
+        38,
+        39,
+        40,
+        41,
+        43
+      ],
+      "qids": [
+        "c9c9c9c9-0000-4000-8000-000000000036",
+        "c9c9c9c9-0000-4000-8000-000000000037",
+        "c9c9c9c9-0000-4000-8000-000000000038",
+        "c9c9c9c9-0000-4000-8000-000000000039",
+        "c9c9c9c9-0000-4000-8000-000000000040"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "page": 2,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000001",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Serviços do Workspace",
+      "lesson": "Mapa dos apps do Workspace",
+      "lessonIdx": 0
+    },
+    {
+      "page": 4,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000002",
+      "tipo": "complete_lacuna",
+      "dif": "basico",
+      "conceito": "Gmail = e-mail",
+      "lesson": "Mapa dos apps do Workspace",
+      "lessonIdx": 0
+    },
+    {
+      "page": 5,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000003",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Docs colaborativo",
+      "lesson": "Mapa dos apps do Workspace",
+      "lessonIdx": 0
+    },
+    {
+      "page": 7,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000004",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Google Sheets",
+      "lesson": "Mapa dos apps do Workspace",
+      "lessonIdx": 0
+    },
+    {
+      "page": 8,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000005",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Google Meet",
+      "lesson": "Mapa dos apps do Workspace",
+      "lessonIdx": 0
+    },
+    {
+      "page": 3,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000006",
+      "tipo": "verdadeiro_falso",
+      "dif": "basico",
+      "conceito": "Drive aceita outros arquivos",
+      "lesson": "Drive, Slides e colaboração",
+      "lessonIdx": 1
+    },
+    {
+      "page": 6,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000007",
+      "tipo": "verdadeiro_falso",
+      "dif": "basico",
+      "conceito": "Drive compartilhável",
+      "lesson": "Drive, Slides e colaboração",
+      "lessonIdx": 1
+    },
+    {
+      "page": 9,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000008",
+      "tipo": "complete_lacuna",
+      "dif": "basico",
+      "conceito": "Google Slides",
+      "lesson": "Drive, Slides e colaboração",
+      "lessonIdx": 1
+    },
+    {
+      "page": 10,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000009",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Associação INCORRETA (Forms≠vídeo)",
+      "lesson": "Drive, Slides e colaboração",
+      "lessonIdx": 1
+    },
+    {
+      "page": 11,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000010",
+      "tipo": "verdadeiro_falso",
+      "dif": "basico",
+      "conceito": "Colaboração em tempo real",
+      "lesson": "Drive, Slides e colaboração",
+      "lessonIdx": 1
+    },
+    {
+      "page": 13,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000011",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Permissão leitor/visualizador",
+      "lesson": "Permissões no Drive",
+      "lessonIdx": 2
+    },
+    {
+      "page": 14,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000012",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "Editor ≠ dono (compartilhamento)",
+      "lesson": "Permissões no Drive",
+      "lessonIdx": 2
+    },
+    {
+      "page": 15,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000013",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Trocar visualizador → editor",
+      "lesson": "Permissões no Drive",
+      "lessonIdx": 2
+    },
+    {
+      "page": 20,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000014",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Arquivo interno: restringir acesso",
+      "lesson": "Permissões no Drive",
+      "lessonIdx": 2
+    },
+    {
+      "page": 21,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000015",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "Share com 1 ≠ share com todos",
+      "lesson": "Permissões no Drive",
+      "lessonIdx": 2
+    },
+    {
+      "page": 16,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000016",
+      "tipo": "complete_lacuna",
+      "dif": "intermediario",
+      "conceito": "Pastas organizam arquivos",
+      "lesson": "Pastas, busca e compartilhamento",
+      "lessonIdx": 3
+    },
+    {
+      "page": 17,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000017",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "Mover ≠ apagar",
+      "lesson": "Pastas, busca e compartilhamento",
+      "lessonIdx": 3
+    },
+    {
+      "page": 18,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000018",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Busca no Drive",
+      "lesson": "Pastas, busca e compartilhamento",
+      "lessonIdx": 3
+    },
+    {
+      "page": 19,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000019",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "Compartilhar com pessoas específicas",
+      "lesson": "Pastas, busca e compartilhamento",
+      "lessonIdx": 3
+    },
+    {
+      "page": 42,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000020",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Editar para um, só ver para outro",
+      "lesson": "Pastas, busca e compartilhamento",
+      "lessonIdx": 3
+    },
+    {
+      "page": 23,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000021",
+      "tipo": "complete_lacuna",
+      "dif": "avancado",
+      "conceito": "Caixa de entrada (Gmail)",
+      "lesson": "Gmail: caixa, responder e anexos",
+      "lessonIdx": 4
+    },
+    {
+      "page": 24,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000022",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Responder e-mail",
+      "lesson": "Gmail: caixa, responder e anexos",
+      "lessonIdx": 4
+    },
+    {
+      "page": 25,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000023",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Anexar arquivos",
+      "lesson": "Gmail: caixa, responder e anexos",
+      "lessonIdx": 4
+    },
+    {
+      "page": 26,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000024",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Arquivar mensagem",
+      "lesson": "Gmail: caixa, responder e anexos",
+      "lessonIdx": 4
+    },
+    {
+      "page": 27,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000025",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Pesquisa no Gmail",
+      "lesson": "Gmail: caixa, responder e anexos",
+      "lessonIdx": 4
+    },
+    {
+      "page": 28,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000026",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Rascunhos",
+      "lesson": "Rascunhos, Cco e Calendar",
+      "lessonIdx": 5
+    },
+    {
+      "page": 29,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000027",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Cco / Bcc",
+      "lesson": "Rascunhos, Cco e Calendar",
+      "lessonIdx": 5
+    },
+    {
+      "page": 30,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000028",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Google Calendar",
+      "lesson": "Rascunhos, Cco e Calendar",
+      "lessonIdx": 5
+    },
+    {
+      "page": 31,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000029",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Evento: data/hora/participantes",
+      "lesson": "Rascunhos, Cco e Calendar",
+      "lessonIdx": 5
+    },
+    {
+      "page": 32,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000030",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Agendar reunião no Calendar",
+      "lesson": "Rascunhos, Cco e Calendar",
+      "lessonIdx": 5
+    },
+    {
+      "page": 33,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000031",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Calendar + Meet",
+      "lesson": "Meet, Forms e Sheets",
+      "lessonIdx": 6
+    },
+    {
+      "page": 34,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000032",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Google Forms",
+      "lesson": "Meet, Forms e Sheets",
+      "lessonIdx": 6
+    },
+    {
+      "page": 35,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000033",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Forms: pesquisa de satisfação",
+      "lesson": "Meet, Forms e Sheets",
+      "lessonIdx": 6
+    },
+    {
+      "page": 36,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000034",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Forms → Sheets",
+      "lesson": "Meet, Forms e Sheets",
+      "lessonIdx": 6
+    },
+    {
+      "page": 37,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000035",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Forms + Sheets juntos",
+      "lesson": "Meet, Forms e Sheets",
+      "lessonIdx": 6
+    },
+    {
+      "page": 38,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000036",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Pergunta múltipla escolha no Forms",
+      "lesson": "Admin e segurança na nuvem",
+      "lessonIdx": 7
+    },
+    {
+      "page": 39,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000037",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Admin Console",
+      "lesson": "Admin e segurança na nuvem",
+      "lessonIdx": 7
+    },
+    {
+      "page": 40,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000038",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Políticas do administrador",
+      "lesson": "Admin e segurança na nuvem",
+      "lessonIdx": 7
+    },
+    {
+      "page": 41,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000039",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Arquivo confidencial: checar permissões",
+      "lesson": "Admin e segurança na nuvem",
+      "lessonIdx": 7
+    },
+    {
+      "page": 43,
+      "qid": "c9c9c9c9-0000-4000-8000-000000000040",
+      "tipo": "verdadeiro_falso",
+      "dif": "avancado",
+      "conceito": "Nuvem ainda precisa de permissões",
+      "lesson": "Admin e segurança na nuvem",
+      "lessonIdx": 7
+    }
+  ]
+}

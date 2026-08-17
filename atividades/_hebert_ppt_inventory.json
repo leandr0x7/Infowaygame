@@ -1,0 +1,1584 @@
+{
+  "total": 106,
+  "questions": 103,
+  "capas": [
+    1,
+    15,
+    58
+  ],
+  "noAlts": [],
+  "rows": [
+    {
+      "pagina": 1,
+      "nivel": "—",
+      "formato": "—",
+      "n_alts": 0,
+      "enunciado": "Básico",
+      "alts": [],
+      "capa": true
+    },
+    {
+      "pagina": 2,
+      "nivel": "basico",
+      "formato": "complete_lacuna",
+      "n_alts": 5,
+      "enunciado": "No Microsoft PowerPoint, o conjunto formado por cores, fontes, efeitos e elementos de plano de fundo predefinidos que pode ser aplicado a uma apresentação é den",
+      "alts": [
+        "A:Layout",
+        "B:Tema",
+        "C:Transição",
+        "D:Animação",
+        "E:Estilo de WordArt"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 3,
+      "nivel": "basico",
+      "formato": "complete_lacuna",
+      "n_alts": 5,
+      "enunciado": "Ao criar um novo slide no PowerPoint, o usuário pode escolher diferentes estruturas predefinidas para organizar os espaços destinados a títulos, textos e outros",
+      "alts": [
+        "A:Tema",
+        "B:Transição",
+        "C:Layout",
+        "D:Estilo",
+        "E:Design"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 4,
+      "nivel": "basico",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "No PowerPoint, a tecla F5 , quando utilizada a partir da interface principal do programa, possui como finalidade:",
+      "alts": [
+        "A:abrir a caixa de diálogo Imprimir.",
+        "B:iniciar a apresentação de slides a parti",
+        "C:iniciar a apresentação a partir do slide",
+        "D:abrir o modo de classificação de slides.",
+        "E:salvar a apresentação."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 5,
+      "nivel": "basico",
+      "formato": "complete_lacuna",
+      "n_alts": 5,
+      "enunciado": "Considere a seguinte afirmação: No Microsoft PowerPoint, a tecla __________ pode ser utilizada para iniciar a apresentação de slides a partir do slide atualment",
+      "alts": [
+        "A:F1",
+        "B:F3",
+        "C:F5",
+        "D:Shift + F5",
+        "E:Ctrl + F5"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 6,
+      "nivel": "basico",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Em uma apresentação do PowerPoint, determinado usuário deseja duplicar rapidamente um objeto selecionado. Um dos procedimentos possíveis consiste em utilizar:",
+      "alts": [
+        "A:Ctrl + D",
+        "B:Ctrl + R",
+        "C:Ctrl + Shift + D",
+        "D:Alt + D",
+        "E:Shift + R"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 7,
+      "nivel": "basico",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "No Microsoft PowerPoint, a combinação Ctrl + M é normalmente utilizada para:",
+      "alts": [
+        "A:abrir uma nova janela do PowerPoint.",
+        "B:inserir um novo slide.",
+        "C:iniciar a apresentação.",
+        "D:abrir o Mestre de Slides.",
+        "E:minimizar a janela."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 8,
+      "nivel": "basico",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Sobre a exclusão de um slide no PowerPoint, assinale a alternativa correta.",
+      "alts": [
+        "A:O slide somente pode ser excluído pelo m",
+        "B:Um slide excluído não pode ser recuperad",
+        "C:O slide selecionado pode ser excluído ut",
+        "D:A tecla Backspace não pode ser utilizada",
+        "E:É necessário fechar a apresentação para "
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 9,
+      "nivel": "basico",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Assinale a alternativa que apresenta corretamente a diferença entre transição e animação no PowerPoint.",
+      "alts": [
+        "A:Transição é aplicada aos objetos; animaç",
+        "B:Ambas são aplicadas exclusivamente aos s",
+        "C:Transição está relacionada à passagem en",
+        "D:Animação somente pode ser aplicada a ima",
+        "E:Transição somente pode ser aplicada a te"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 10,
+      "nivel": "basico",
+      "formato": "complete_lacuna",
+      "n_alts": 5,
+      "enunciado": "O PowerPoint permite inserir caixas destinadas à digitação de conteúdo textual em um slide. Esse recurso é denominado:",
+      "alts": [
+        "A:Caixa de Texto.",
+        "B:Caixa de Layout.",
+        "C:Campo Mestre.",
+        "D:Texto Rápido.",
+        "E:Área de Conteúdo."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 11,
+      "nivel": "basico",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Em relação aos objetos inseridos em uma apresentação, assinale a alternativa correta.",
+      "alts": [
+        "A:Um objeto inserido em um slide não pode ",
+        "B:Imagens podem ser redimensionadas e repo",
+        "C:Formas não podem receber texto.",
+        "D:Textos não podem ser alinhados.",
+        "E:Todos os objetos possuem obrigatoriament"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 12,
+      "nivel": "basico",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Um usuário deseja alterar a orientação de uma apresentação do formato horizontal para vertical. No PowerPoint, essa configuração está relacionada às opções de:",
+      "alts": [
+        "A:Tamanho do Slide.",
+        "B:Animação.",
+        "C:Transição.",
+        "D:Mestre de Animação.",
+        "E:Revisão."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 13,
+      "nivel": "basico",
+      "formato": "complete_lacuna",
+      "n_alts": 5,
+      "enunciado": "No PowerPoint, o modo de exibição que permite visualizar miniaturas de vários slides simultaneamente, facilitando sua reorganização, é denominado:",
+      "alts": [
+        "A:Apresentação de Slides.",
+        "B:Classificação de Slides.",
+        "C:Leitura.",
+        "D:Anotações.",
+        "E:Estrutura de Tópicos."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 14,
+      "nivel": "basico",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Ao utilizar o modo Classificação de Slides , o usuário pode, entre outras operações:",
+      "alts": [
+        "A:editar diretamente todos os textos dos s",
+        "B:reorganizar a ordem dos slides.",
+        "C:alterar exclusivamente o conteúdo das no",
+        "D:executar macros automaticamente.",
+        "E:editar o código - fonte da apresentação."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 15,
+      "nivel": "—",
+      "formato": "—",
+      "n_alts": 0,
+      "enunciado": "INTERMEDIARIO",
+      "alts": [],
+      "capa": true
+    },
+    {
+      "pagina": 16,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Um usuário deseja aplicar a mesma aparência geral a vários slides de uma apresentação. Para isso, poderá utilizar principalmente:",
+      "alts": [
+        "A:Tema.",
+        "B:Transição.",
+        "C:Animação de entrada.",
+        "D:Classificação de Slides.",
+        "E:Apresentação Personalizada."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 17,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Sobre os temas do PowerPoint, assinale a alternativa INCORRETA .",
+      "alts": [
+        "A:Um tema pode definir combinações de core",
+        "B:Um tema pode definir fontes.",
+        "C:Um tema pode incluir efeitos visuais.",
+        "D:A aplicação de um tema elimina obrigator",
+        "E:Temas podem contribuir para a padronizaç"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 18,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Ao selecionar uma imagem no PowerPoint, o usuário pode utilizar ferramentas específicas para:",
+      "alts": [
+        "A:cortar a imagem.",
+        "B:alterar o sistema operacional.",
+        "C:modificar o formato do arquivo executáve",
+        "D:converter automaticamente a apresentação",
+        "E:editar o código - fonte da imagem."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 19,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Um usuário inseriu uma fotografia no PowerPoint e deseja retirar visualmente parte de suas bordas, mantendo o restante da imagem no slide. O recurso apropriado ",
+      "alts": [
+        "A:Compactar Mídia.",
+        "B:Cortar.",
+        "C:Agrupar.",
+        "D:Recolher.",
+        "E:Classificar."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 20,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "No PowerPoint, o agrupamento de objetos permite:",
+      "alts": [
+        "A:transformar obrigatoriamente todos os ob",
+        "B:tratar vários objetos como uma unidade p",
+        "C:impedir permanentemente qualquer alteraç",
+        "D:converter os objetos em slides independe",
+        "E:excluir automaticamente os objetos selec"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 21,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Um conjunto de três formas foi agrupado. Posteriormente, o usuário deseja modificar apenas uma dessas formas. Nesse caso:",
+      "alts": [
+        "A:é impossível modificar qualquer integran",
+        "B:o grupo precisa necessariamente ser excl",
+        "C:o usuário pode desagrupar os objetos par",
+        "D:é necessário salvar o arquivo como PDF.",
+        "E:somente o tamanho do grupo poderá ser al"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 22,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "No PowerPoint, o recurso SmartArt é especialmente utilizado para:",
+      "alts": [
+        "A:criar representações gráficas de informa",
+        "B:executar apresentações remotamente.",
+        "C:compactar arquivos de áudio.",
+        "D:criar sistemas operacionais.",
+        "E:realizar cálculos financeiros complexos."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 23,
+      "nivel": "intermediario",
+      "formato": "ordenacao_blocos",
+      "n_alts": 5,
+      "enunciado": "Um usuário precisa representar graficamente uma sequência hierárquica de cargos de uma empresa. Entre os recursos disponíveis no PowerPoint, é especialmente apr",
+      "alts": [
+        "A:SmartArt .",
+        "B:Transição Morph .",
+        "C:WordArt exclusivamente.",
+        "D:Notas do Apresentador.",
+        "E:Classificação de Slides."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 24,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Sobre o WordArt , assinale a alternativa correta.",
+      "alts": [
+        "A:É destinado exclusivamente à inserção de",
+        "B:Permite aplicar efeitos e estilos visuai",
+        "C:Só funciona no modo de apresentação.",
+        "D:Substitui obrigatoriamente as caixas de ",
+        "E:Não permite alteração de fonte."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 25,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "No PowerPoint, determinado usuário deseja adicionar uma tabela para organizar informações em linhas e colunas. O recurso apropriado encontra - se associado à op",
+      "alts": [
+        "A:Inserir.",
+        "B:Transições.",
+        "C:Apresentação de Slides.",
+        "D:Revisão exclusivamente.",
+        "E:Animações."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 26,
+      "nivel": "intermediario",
+      "formato": "complete_lacuna",
+      "n_alts": 5,
+      "enunciado": "Uma apresentação contém dados numéricos que precisam ser representados visualmente por categorias e valores. O recurso mais apropriado é a inserção de um ______",
+      "alts": [
+        "A:comentário.",
+        "B:gráfico.",
+        "C:hiperlink.",
+        "D:cabeçalho.",
+        "E:mestre."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 27,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Ao inserir um gráfico no PowerPoint, os dados utilizados para construí - lo podem ser editados em uma estrutura semelhante a uma planilha. Essa característica p",
+      "alts": [
+        "A:modificar os valores representados no gr",
+        "B:alterar o sistema de arquivos do computa",
+        "C:transformar o PowerPoint em um editor de",
+        "D:substituir automaticamente o sistema ope",
+        "E:remover a necessidade de qualquer tipo d"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 28,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Sobre os gráficos do PowerPoint, assinale a alternativa correta.",
+      "alts": [
+        "A:Um gráfico só pode ser criado com dados ",
+        "B:É possível alterar o tipo de gráfico dep",
+        "C:Gráficos não podem ser redimensionados.",
+        "D:Gráficos não podem receber títulos.",
+        "E:Todo gráfico possui obrigatoriamente o m"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 29,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Um usuário deseja fazer com que determinada informação apareça somente quando clicar sobre um determinado objeto durante a apresentação. Um recurso que pode ser",
+      "alts": [
+        "A:Hiperlink ou ação.",
+        "B:Classificação de Slides.",
+        "C:Mestre de Slides exclusivamente.",
+        "D:Tamanho do Slide.",
+        "E:Layout."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 30,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Sobre hiperlinks no PowerPoint, assinale a correta:",
+      "alts": [
+        "A:Só podem apontar para sites.",
+        "B:Podem apontar para páginas da própria ap",
+        "C:Não podem ser associados a formas.",
+        "D:Funcionam somente durante a edição.",
+        "E:Não podem ser removidos."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 31,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Um hiperlink pode direcionar o usuário para:",
+      "alts": [
+        "A:uma página da Web.",
+        "B:outro slide.",
+        "C:um arquivo.",
+        "D:um endereço de e - mail.",
+        "E:Todas as alternativas anteriores."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 32,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "A ferramenta Pincel de Formatação é utilizada para:",
+      "alts": [
+        "A:copiar características de formatação.",
+        "B:inserir vídeos.",
+        "C:criar gráficos.",
+        "D:executar slides.",
+        "E:compactar arquivos."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 33,
+      "nivel": "intermediario",
+      "formato": "ordenacao_blocos",
+      "n_alts": 5,
+      "enunciado": "O recurso utilizado para controlar a sequência em que vários efeitos de animação são executados é:",
+      "alts": [
+        "A:Painel de Animação.",
+        "B:Mestre de Slides.",
+        "C:Classificação de Slides.",
+        "D:Painel de Seleção exclusivamente.",
+        "E:Layout."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 34,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Uma animação configurada como Ao clicar será executada:",
+      "alts": [
+        "A:automaticamente ao abrir o arquivo.",
+        "B:após o término do áudio.",
+        "C:quando ocorrer o clique correspondente d",
+        "D:somente depois da impressão.",
+        "E:antes da apresentação iniciar."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 35,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Na configuração de animações, a opção Com o anterior indica que o efeito:",
+      "alts": [
+        "A:será executado simultaneamente com o efe",
+        "B:será executado sempre antes do anterior.",
+        "C:será executado somente mediante clique.",
+        "D:será excluído.",
+        "E:será executado no slide anterior."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 36,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "A opção Após o anterior , em uma animação, indica que:",
+      "alts": [
+        "A:o efeito depende de um clique manual.",
+        "B:o efeito começa depois que termina o efe",
+        "C:o efeito ocorre antes do anterior.",
+        "D:o slide será encerrado.",
+        "E:o objeto será excluído."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 37,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "A opção Repetir em uma animação permite:",
+      "alts": [
+        "A:executar determinado efeito mais de uma ",
+        "B:duplicar o slide.",
+        "C:repetir toda a apresentação obrigatoriam",
+        "D:duplicar o arquivo.",
+        "E:repetir somente a impressão."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 38,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "A transição de slides é aplicada:",
+      "alts": [
+        "A:exclusivamente ao texto.",
+        "B:à passagem de um slide para outro.",
+        "C:somente a imagens.",
+        "D:aos comentários.",
+        "E:às notas."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 39,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "É possível aplicar uma transição diferente a cada slide?",
+      "alts": [
+        "A:Não, somente uma transição pode existir ",
+        "B:Sim.",
+        "C:Somente em apresentações PDF.",
+        "D:Somente em vídeos.",
+        "E:Apenas no primeiro slide."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 40,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "O comando Aplicar a Todos , na área de transições, tem como finalidade:",
+      "alts": [
+        "A:aplicar a transição selecionada a todos ",
+        "B:excluir todos os slides.",
+        "C:copiar todos os objetos.",
+        "D:aplicar uma animação a todos os textos.",
+        "E:iniciar a apresentação."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 41,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Sobre a transição Morph /Transformação , assinale a alternativa correta:",
+      "alts": [
+        "A:É um tipo de transição destinado a produ",
+        "B:É exclusivamente uma animação de texto.",
+        "C:Serve somente para imprimir slides.",
+        "D:Remove objetos automaticamente.",
+        "E:Só funciona com arquivos PDF."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 42,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "No PowerPoint, o Mestre de Slides é utilizado principalmente para:",
+      "alts": [
+        "A:padronizar elementos visuais e layouts d",
+        "B:criar arquivos executáveis.",
+        "C:editar vídeos profissionalmente.",
+        "D:alterar o sistema operacional.",
+        "E:criar planilhas independentes."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 43,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Uma alteração realizada no slide mestre pode afetar:",
+      "alts": [
+        "A:apenas o computador utilizado.",
+        "B:os slides que utilizam layouts associado",
+        "C:todos os arquivos existentes no computad",
+        "D:apenas arquivos PDF.",
+        "E:somente o primeiro slide."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 44,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Uma empresa deseja colocar seu logotipo automaticamente em diversos slides de uma apresentação. Uma solução adequada é inserir o logotipo:",
+      "alts": [
+        "A:no Mestre de Slides.",
+        "B:somente no primeiro slide.",
+        "C:nas notas.",
+        "D:no Painel de Animação.",
+        "E:na Classificação de Slides."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 45,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "O Painel de Seleção é especialmente útil para:",
+      "alts": [
+        "A:visualizar e gerenciar objetos presentes",
+        "B:controlar a velocidade da apresentação.",
+        "C:editar notas.",
+        "D:criar gráficos automaticamente.",
+        "E:alterar o sistema operacional."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 46,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Em um slide com vários objetos sobrepostos, o Painel de Seleção pode auxiliar o usuário a:",
+      "alts": [
+        "A:localizar e selecionar objetos individua",
+        "B:converter todos em PDF.",
+        "C:apagar automaticamente todos os objetos.",
+        "D:criar novos slides.",
+        "E:alterar a resolução do monitor."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 47,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Sobre a ordem de sobreposição dos objetos, é correto afirmar que comandos como Trazer para Frente e Enviar para Trás permitem:",
+      "alts": [
+        "A:alterar a posição dos objetos na ordem d",
+        "B:modificar o tamanho do slide.",
+        "C:alterar o idioma.",
+        "D:criar uma nova apresentação.",
+        "E:modificar o tema obrigatoriamente."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 48,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "O comando Alinhar pode ser utilizado para:",
+      "alts": [
+        "A:organizar objetos segundo determinadas r",
+        "B:executar a apresentação.",
+        "C:alterar o conteúdo de vídeos.",
+        "D:inserir áudio.",
+        "E:criar notas."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 49,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "O recurso Distribuir Horizontalmente tem como finalidade:",
+      "alts": [
+        "A:distribuir objetos ao longo do eixo hori",
+        "B:aumentar a altura dos objetos.",
+        "C:alterar a orientação do slide.",
+        "D:inserir uma tabela.",
+        "E:iniciar uma transição."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 50,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Para facilitar a organização precisa de objetos, o PowerPoint oferece recursos como:",
+      "alts": [
+        "A:guias e linhas de grade.",
+        "B:somente animações.",
+        "C:somente transições.",
+        "D:apenas hiperlinks.",
+        "E:somente comentários."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 51,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "A opção Ajustar à Grade , quando disponível e habilitada, está relacionada:",
+      "alts": [
+        "A:ao posicionamento dos objetos em relação",
+        "B:à impressão.",
+        "C:ao áudio.",
+        "D:à criação de vídeos.",
+        "E:à correção ortográfica."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 52,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "No PowerPoint, as Notas do Apresentador podem ser utilizadas para:",
+      "alts": [
+        "A:fornecer informações de apoio ao apresen",
+        "B:alterar obrigatoriamente o conteúdo do s",
+        "C:inserir comandos no sistema operacional.",
+        "D:criar novos arquivos executáveis.",
+        "E:substituir todas as animações."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 53,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Durante uma apresentação, as notas do apresentador:",
+      "alts": [
+        "A:necessariamente aparecem para o público.",
+        "B:podem ser utilizadas como apoio ao apres",
+        "C:substituem os slides.",
+        "D:são impressas automaticamente em todos o",
+        "E:não podem ser editadas."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 54,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "O Modo de Exibição do Apresentador pode fornecer ao apresentador informações como:",
+      "alts": [
+        "A:slide atual e ferramentas de apoio.",
+        "B:somente o primeiro slide.",
+        "C:código - fonte do PowerPoint.",
+        "D:estrutura interna do Windows.",
+        "E:apenas o nome do arquivo."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 55,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Sobre a apresentação de slides, assinale a correta:",
+      "alts": [
+        "A:É possível iniciar a apresentação a part",
+        "B:Sempre começa obrigatoriamente pelo últi",
+        "C:Não permite utilização de ponteiros.",
+        "D:Não permite navegação entre slides.",
+        "E:Não permite encerramento antecipado."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 56,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Durante uma apresentação, pressionar a tecla Esc normalmente:",
+      "alts": [
+        "A:salva a apresentação.",
+        "B:encerra o modo de apresentação de slides",
+        "C:exclui o slide atual.",
+        "D:fecha o PowerPoint obrigatoriamente.",
+        "E:abre o Mestre de Slides."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 57,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Durante uma apresentação, pressionar a tecla Esc normalmente:",
+      "alts": [
+        "A:salva a apresentação.",
+        "B:encerra o modo de apresentação de slides",
+        "C:exclui o slide atual.",
+        "D:fecha o PowerPoint obrigatoriamente.",
+        "E:abre o Mestre de Slides."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 58,
+      "nivel": "—",
+      "formato": "—",
+      "n_alts": 0,
+      "enunciado": "AVANÇADO",
+      "alts": [],
+      "capa": true
+    },
+    {
+      "pagina": 59,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Um usuário configurou uma apresentação para avançar automaticamente após determinado intervalo de tempo. Sobre essa configuração, assinale a alternativa correta",
+      "alts": [
+        "A:Ela necessariamente elimina todas as ani",
+        "B:Ela pode ser utilizada para controlar au",
+        "C:Ela somente funciona em arquivos PDF.",
+        "D:Ela impede qualquer interação do usuário",
+        "E:Ela altera automaticamente o tamanho dos"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 60,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Uma apresentação contém um vídeo inserido em um slide. O apresentador deseja que o vídeo seja reproduzido automaticamente quando o slide for exibido. Para isso,",
+      "alts": [
+        "A:início da reprodução do vídeo.",
+        "B:tamanho do slide.",
+        "C:tema.",
+        "D:layout.",
+        "E:Mestre de Slides."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 61,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Em relação aos arquivos de áudio inseridos em uma apresentação, é possível configurar:",
+      "alts": [
+        "A:opções de reprodução.",
+        "B:somente a fonte do texto.",
+        "C:apenas a orientação do slide.",
+        "D:somente o layout.",
+        "E:exclusivamente o tema."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 62,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Um usuário deseja que uma música continue sendo reproduzida enquanto vários slides são exibidos. Para isso, deverá utilizar configurações de áudio relacionadas ",
+      "alts": [
+        "A:entre slides.",
+        "B:somente no slide atual.",
+        "C:exclusivamente durante a edição.",
+        "D:apenas nas notas.",
+        "E:somente após imprimir."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 63,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "No PowerPoint, o recurso de Apresentação Personalizada permite:",
+      "alts": [
+        "A:criar uma apresentação alternativa utili",
+        "B:criar obrigatoriamente um novo arquivo.",
+        "C:alterar o sistema operacional.",
+        "D:excluir os slides não selecionados defin",
+        "E:converter slides em imagens automaticame"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 64,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Uma apresentação possui 40 slides, mas determinado público deve visualizar apenas os slides 1, 3, 7, 12 e 20. Uma solução apropriada é:",
+      "alts": [
+        "A:criar uma Apresentação Personalizada.",
+        "B:excluir definitivamente os demais slides",
+        "C:alterar o tema.",
+        "D:usar o Mestre de Slides.",
+        "E:utilizar exclusivamente o modo Estrutura"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 65,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Sobre uma Apresentação Personalizada, é correto afirmar que:",
+      "alts": [
+        "A:ela necessariamente duplica fisicamente ",
+        "B:pode permitir uma sequência específica u",
+        "C:não permite alterar a ordem de exibição.",
+        "D:somente pode conter slides consecutivos.",
+        "E:não pode ser utilizada em uma apresentaç"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 66,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "No PowerPoint, a opção Ocultar Slide :",
+      "alts": [
+        "A:exclui permanentemente o slide.",
+        "B:impede que o slide seja exibido normalme",
+        "C:remove o slide do arquivo.",
+        "D:transforma o slide em imagem.",
+        "E:converte o slide em nota."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 67,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Um professor possui um slide com informações adicionais que não deseja apresentar à turma naquele momento, mas também não deseja excluí - lo. Uma alternativa ad",
+      "alts": [
+        "A:ocultar o slide.",
+        "B:apagar o slide.",
+        "C:excluir o arquivo.",
+        "D:converter a apresentação em texto.",
+        "E:remover o tema."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 68,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Sobre o recurso de Zoom no PowerPoint, assinale a alternativa correta.",
+      "alts": [
+        "A:Pode permitir uma navegação mais dinâmic",
+        "B:Serve exclusivamente para aumentar o tam",
+        "C:Só funciona em arquivos PDF.",
+        "D:Substitui o Mestre de Slides.",
+        "E:Exclui automaticamente os slides não vis"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 69,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "O Zoom de Resumo pode ser utilizado para:",
+      "alts": [
+        "A:criar uma página inicial de navegação co",
+        "B:alterar a resolução do computador.",
+        "C:compactar imagens.",
+        "D:criar um gráfico.",
+        "E:editar vídeos."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 70,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Em uma apresentação com grande quantidade de slides, o recurso Seções é particularmente útil para:",
+      "alts": [
+        "A:organizar grupos de slides.",
+        "B:substituir todos os layouts.",
+        "C:eliminar animações.",
+        "D:converter vídeos.",
+        "E:criar fórmulas matemáticas automaticamen"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 71,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "No PowerPoint, uma seção pode ser:",
+      "alts": [
+        "A:renomeada.",
+        "B:utilizada para organizar slides.",
+        "C:movida em determinadas situações para re",
+        "D:excluída.",
+        "E:Todas as alternativas anteriores."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 72,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Um usuário deseja inserir em uma apresentação uma representação gráfica que demonstre o crescimento percentual de vendas ao longo dos meses. O recurso mais apro",
+      "alts": [
+        "A:gráfico.",
+        "B:transição.",
+        "C:Mestre de Slides.",
+        "D:nota.",
+        "E:layout."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 73,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Um usuário deseja destacar determinada parte de um gráfico com uma animação. Considerando os recursos disponíveis, é possível:",
+      "alts": [
+        "A:aplicar efeitos de animação a elementos ",
+        "B:apenas animar o slide inteiro.",
+        "C:animar somente o plano de fundo.",
+        "D:animar somente notas.",
+        "E:impedir qualquer interação com gráficos."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 74,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "A opção Compactar Mídia está relacionada principalmente:",
+      "alts": [
+        "A:à redução do tamanho de determinados arq",
+        "B:à compactação do teclado.",
+        "C:à alteração do tema.",
+        "D:à criação de tabelas.",
+        "E:à redução do número de slides."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 75,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Sobre a compactação de mídia, assinale a alternativa correta:",
+      "alts": [
+        "A:Pode reduzir o tamanho do arquivo, depen",
+        "B:Sempre aumenta a qualidade do vídeo.",
+        "C:Exclui todos os vídeos.",
+        "D:Converte a apresentação automaticamente ",
+        "E:Remove todos os áudios."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 76,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Um arquivo de apresentação possui grande quantidade de imagens em alta resolução. Para reduzir o tamanho do arquivo, uma alternativa é utilizar recursos relacio",
+      "alts": [
+        "A:compactação de imagens.",
+        "B:animação.",
+        "C:transição.",
+        "D:classificação de slides.",
+        "E:apresentação personalizada."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 77,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Ao utilizar a opção de Remover Plano de Fundo de uma imagem, o objetivo principal é:",
+      "alts": [
+        "A:remover determinadas áreas do fundo da i",
+        "B:excluir o slide.",
+        "C:alterar o tema.",
+        "D:converter a imagem em áudio.",
+        "E:criar um gráfico."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 78,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Um usuário deseja transformar uma apresentação em um arquivo que possa ser visualizado sem depender da edição no PowerPoint. Uma opção frequentemente utilizada ",
+      "alts": [
+        "A:PDF.",
+        "B:EXE exclusivamente.",
+        "C:DLL.",
+        "D:SYS.",
+        "E:BAT."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 79,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "A extensão de arquivo tradicionalmente associada às apresentações modernas do PowerPoint é:",
+      "alts": [
+        "A:. docx",
+        "B:. xlsx",
+        "C:. pptx",
+        "D:. txt",
+        "E:. accdb"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 80,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "A extensão . ppsx está associada a:",
+      "alts": [
+        "A:apresentação de slides do PowerPoint.",
+        "B:documento de texto do Word.",
+        "C:planilha do Excel.",
+        "D:banco de dados.",
+        "E:imagem vetorial."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 81,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Uma característica relevante de um arquivo . ppsx , em comparação com um . pptx , é que:",
+      "alts": [
+        "A:é destinado a iniciar a apresentação de ",
+        "B:não pode conter imagens.",
+        "C:não pode conter animações.",
+        "D:não pode conter áudio.",
+        "E:é obrigatoriamente um arquivo PDF."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 82,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "O formato . pptm é especialmente associado a apresentações que:",
+      "alts": [
+        "A:podem conter macros.",
+        "B:contêm somente imagens.",
+        "C:são exclusivamente PDF.",
+        "D:não podem conter texto.",
+        "E:são planilhas."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 83,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Uma apresentação que contém macros pode exigir um formato de arquivo compatível com macros. Nesse contexto, é apropriado considerar o formato:",
+      "alts": [
+        "A:. pptm",
+        "B:. pptx",
+        "C:. jpg",
+        "D:. txt",
+        "E:. xlsx"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 84,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "No PowerPoint, o recurso de Verificação Ortográfica é utilizado para:",
+      "alts": [
+        "A:identificar possíveis erros ortográficos",
+        "B:criar animações.",
+        "C:alterar transições.",
+        "D:inserir vídeos.",
+        "E:organizar slides."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 85,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "O comando Ctrl + Z normalmente é utilizado para:",
+      "alts": [
+        "A:desfazer uma ação.",
+        "B:salvar.",
+        "C:imprimir.",
+        "D:abrir.",
+        "E:fechar."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 86,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "O comando Ctrl + Y normalmente está associado à:",
+      "alts": [
+        "A:repetição/refazer de uma ação, conforme ",
+        "B:exclusão do arquivo.",
+        "C:abertura do Mestre de Slides.",
+        "D:inserção de vídeo.",
+        "E:impressão."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 87,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "A combinação Ctrl + S é utilizada para:",
+      "alts": [
+        "A:Criar uma transição",
+        "B:iniciar a apresentação.",
+        "C:selecionar todos os objetos.",
+        "D:abrir o PowerPoint.",
+        "E:salvar a apresentação."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 88,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "A combinação Ctrl + P normalmente abre:",
+      "alts": [
+        "A:opções de impressão.",
+        "B:Painel de Animação.",
+        "C:Mestre de Slides.",
+        "D:apresentação personalizada.",
+        "E:SmartArt ."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 89,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "A combinação Ctrl + Shift + S pode ser utilizada para acessar recursos relacionados a:",
+      "alts": [
+        "A:SmartArt .",
+        "B:apresentação de slides.",
+        "C:Mestre de Slides.",
+        "D:Salvar como.",
+        "E:animações."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 90,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Durante a edição de texto, Ctrl + I normalmente aplica:",
+      "alts": [
+        "A:sublinhado.",
+        "B:negrito.",
+        "C:itálico.",
+        "D:centralização.",
+        "E:recuo."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 91,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Um usuário aplica uma animação a uma caixa de texto e uma transição ao slide. Durante a apresentação, o usuário percebe que os dois efeitos ocorrem em momentos ",
+      "alts": [
+        "A:a animação está associada ao objeto, enq",
+        "B:ambos os recursos são exatamente a mesma",
+        "C:a transição é aplicada somente ao texto.",
+        "D:a animação substitui a transição.",
+        "E:nenhuma das duas pode ser utilizada simu"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 92,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Um usuário modificou o logotipo no Mestre de Slides, mas determinado slide não apresentou a alteração. Uma possível explicação é que:",
+      "alts": [
+        "A:o slide pode estar utilizando outro mest",
+        "B:o Mestre de Slides nunca afeta slides ex",
+        "C:o PowerPoint não permite imagens no Mest",
+        "D:logotipos só podem ser inseridos em nota",
+        "E:alterações no Mestre sempre são obrigato"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 93,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Um usuário criou uma apresentação utilizando um determinado layout. Posteriormente, modificou o layout no Mestre de Slides. Os slides associados àquele layout p",
+      "alts": [
+        "A:o layout funciona independentemente do m",
+        "B:os slides podem estar vinculados à estru",
+        "C:slides nunca utilizam layouts.",
+        "D:o PowerPoint converte automaticamente to",
+        "E:o tema é responsável exclusivamente pela"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 94,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Sobre tema, mestre e layout , assinale a alternativa correta.",
+      "alts": [
+        "A:São recursos completamente equivalentes.",
+        "B:O tema está relacionado à aparência; o m",
+        "C:O layout controla exclusivamente transiç",
+        "D:O mestre é usado exclusivamente para ani",
+        "E:O tema serve somente para criar gráficos"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 95,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Em uma apresentação, um objeto possui três animações configuradas: 1. Entrada; 2. Ênfase; 3. Saída. Para controlar a ordem e o comportamento desses efeitos, o r",
+      "alts": [
+        "A:Painel de Animação.",
+        "B:Mestre de Slides.",
+        "C:Classificação de Slides.",
+        "D:Design.",
+        "E:Tamanho do Slide."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 96,
+      "nivel": "avancado",
+      "formato": "ordenacao_blocos",
+      "n_alts": 5,
+      "enunciado": "Uma apresentação possui diversos objetos animados em um mesmo slide. O responsável deseja visualizar a sequência dos efeitos, modificar a ordem de execução e aj",
+      "alts": [
+        "A:Classificação de Slides",
+        "B:Painel de Animação",
+        "C:Mestre de Slides",
+        "D:Painel de Seleção",
+        "E:Modo de Exibição do Apresentador"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 97,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Considere uma animação configurada com a opção \"Com o anterior\" . Durante a apresentação, o efeito deverá:",
+      "alts": [
+        "A:iniciar somente após um clique do aprese",
+        "B:ser executado depois que o slide seguint",
+        "C:substituir automaticamente a animação an",
+        "D:iniciar simultaneamente com o efeito ant",
+        "E:ser executado somente depois que todos o"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 98,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Em uma apresentação automática, determinada animação foi configurada com a opção \"Após o anterior\" . Considerando o comportamento dessa configuração, assinale a",
+      "alts": [
+        "A:O efeito somente será executado mediante",
+        "B:O efeito será executado antes do efeito ",
+        "C:O efeito será executado simultaneamente ",
+        "D:A configuração transforma a animação em ",
+        "E:O efeito será iniciado depois da conclus"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 99,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Uma instituição deseja padronizar sua apresentação. Em todos os slides de determinado conjunto deverá aparecer o logotipo da instituição na mesma posição. Além ",
+      "alts": [
+        "A:apenas transições.",
+        "B:apenas animações.",
+        "C:somente o Painel de Seleção.",
+        "D:o Mestre de Slides.",
+        "E:somente a Classificação de Slides."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 100,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Um usuário alterou determinado elemento diretamente em um slide, embora esse elemento também esteja relacionado à estrutura definida no Mestre de Slides. Sobre ",
+      "alts": [
+        "A:Qualquer alteração feita no Mestre de Sl",
+        "B:Um slide não pode apresentar alterações ",
+        "C:O Mestre de Slides é utilizado exclusiva",
+        "D:Elementos provenientes do Mestre nunca p",
+        "E:Dependendo do elemento e da configuração"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 101,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Uma apresentação possui 100 slides distribuídos em quatro grandes partes: Introdução, Desenvolvimento, Resultados e Conclusão. O usuário deseja organizar melhor",
+      "alts": [
+        "A:WordArt .",
+        "B:Seções.",
+        "C:Transições.",
+        "D:Animações.",
+        "E:Pincel de Formatação."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 102,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Um professor criou uma apresentação com vários slides e deseja utilizar o primeiro slide como uma espécie de menu, permitindo acessar diferentes partes da apres",
+      "alts": [
+        "A:apenas o Mestre de Slides.",
+        "B:apenas a Classificação de Slides.",
+        "C:apenas o Painel de Seleção.",
+        "D:recursos de navegação, como hiperlinks o",
+        "E:somente o recurso de impressão."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 103,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Um candidato recebeu uma apresentação contendo 80 slides. O responsável deseja apresentar apenas os slides 2, 5, 8, 12 e 20, sem excluir os demais slides do arq",
+      "alts": [
+        "A:excluir todos os slides que não serão ap",
+        "B:utilizar somente o Mestre de Slides.",
+        "C:transformar os slides restantes em image",
+        "D:criar uma Apresentação Personalizada com",
+        "E:alterar o tema da apresentação."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 104,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Um usuário pretende distribuir uma apresentação para outras pessoas, permitindo que elas visualizem o conteúdo de maneira adequada, mas sem necessariamente entr",
+      "alts": [
+        "A:salvar obrigatoriamente como . xlsx .",
+        "B:exportar ou salvar uma cópia em PDF.",
+        "C:alterar o layout de todos os slides.",
+        "D:remover todas as animações.",
+        "E:salvar como arquivo de texto."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 105,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Uma empresa possui uma apresentação com 60 slides. Ela precisa manter um logotipo padronizado, organizar os slides por departamentos, criar uma navegação entre ",
+      "alts": [
+        "A:WordArt , comentários, notas e classific",
+        "B:somente transições e temas.",
+        "C:apenas SmartArt e gráficos.",
+        "D:Mestre de Slides, Seções, recursos de na",
+        "E:somente Painel de Seleção e Pincel de Fo"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 106,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Uma empresa possui uma apresentação com 60 slides. Ela precisa manter um logotipo padronizado, organizar os slides por departamentos, criar uma navegação entre ",
+      "alts": [
+        "A:WordArt , comentários, notas e classific",
+        "B:somente transições e temas.",
+        "C:apenas SmartArt e gráficos.",
+        "D:Mestre de Slides, Seções, recursos de na",
+        "E:somente Painel de Seleção e Pincel de Fo"
+      ],
+      "capa": false
+    }
+  ]
+}

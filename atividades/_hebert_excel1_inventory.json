@@ -1,0 +1,513 @@
+{
+  "source": "QUESTÕES EXCEL.pdf (1º Hebert)",
+  "trilha": "excel",
+  "pages": 38,
+  "questoes": 35,
+  "capas": [
+    1,
+    13,
+    25
+  ],
+  "byFormato": {
+    "verdadeiro_falso": 6,
+    "multipla_escolha": 28,
+    "complete_lacuna": 1
+  },
+  "byNivel": {
+    "basico": 11,
+    "intermediario": 11,
+    "avancado": 13
+  },
+  "rows": [
+    {
+      "pagina": 1,
+      "nivel": "—",
+      "formato": "—",
+      "n_alts": 0,
+      "enunciado": "Básico",
+      "alts": [],
+      "capa": true
+    },
+    {
+      "pagina": 2,
+      "nivel": "basico",
+      "formato": "verdadeiro_falso",
+      "n_alts": 2,
+      "enunciado": "(CEBRASPE/BACEN/ANALISTA/ 2013 ) Para ajustar a célula E 3 no excel de modo que todo o conteúdo nela presente seja apresentado em uma única linha, é suficiente dar duplo clique ent",
+      "alts": [
+        "A:CERTO",
+        "B:ERRADO"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 3,
+      "nivel": "basico",
+      "formato": "multipla_escolha",
+      "n_alts": 4,
+      "enunciado": "No Microsoft Excel, a interseção entre uma linha e uma coluna é chamada de:",
+      "alts": [
+        "A:Planilha",
+        "B:Pasta de trabalho",
+        "C:Célula",
+        "D:Intervalo"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 4,
+      "nivel": "basico",
+      "formato": "multipla_escolha",
+      "n_alts": 4,
+      "enunciado": "Qual símbolo deve ser utilizado para iniciar uma fórmula no Excel?",
+      "alts": [
+        "A:#",
+        "B:@",
+        "C:=",
+        "D:%"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 5,
+      "nivel": "basico",
+      "formato": "verdadeiro_falso",
+      "n_alts": 2,
+      "enunciado": "CESPE - 2012 Em uma planilha do Microsoft Excel, para se selecionar uma linha inteira, é necessário clicar no título da linha, que é representado por um número; e, para a seleção d",
+      "alts": [
+        "A:CERTO",
+        "B:ERRADO"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 6,
+      "nivel": "basico",
+      "formato": "multipla_escolha",
+      "n_alts": 4,
+      "enunciado": "Se a célula A1 possui o valor 10 e a célula B1 possui o valor 5 , qual será o resultado da fórmula: =A1+B1",
+      "alts": [
+        "A:15",
+        "B:50",
+        "C:105",
+        "D:Erro"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 7,
+      "nivel": "basico",
+      "formato": "multipla_escolha",
+      "n_alts": 4,
+      "enunciado": "Qual extensão é utilizada por padrão para salvar uma pasta de trabalho do Microsoft Excel (versões atuais)?",
+      "alts": [
+        "A:. docx",
+        "B:. pptx",
+        "C:. xlsx",
+        "D:. txt"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 8,
+      "nivel": "basico",
+      "formato": "multipla_escolha",
+      "n_alts": 4,
+      "enunciado": "Observe a fórmula abaixo: =SOMA(A1:A4) Essa fórmula realiza a:",
+      "alts": [
+        "A:Média dos valores entre A1 e A4.",
+        "B:Soma dos valores das células A1 até A4.",
+        "C:Multiplicação dos valores entre A1 e A4.",
+        "D:Contagem das células preenchidas entre A1 e A"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 9,
+      "nivel": "basico",
+      "formato": "multipla_escolha",
+      "n_alts": 0,
+      "enunciado": "(FEPESE, 2016 /CELESC) Qual é o nome de um programa de informática produzido pela Microsoft, também conhecido como planilha eletrônica, destinado ao cálculo e à construção de gráfi",
+      "alts": [],
+      "capa": false
+    },
+    {
+      "pagina": 10,
+      "nivel": "basico",
+      "formato": "multipla_escolha",
+      "n_alts": 4,
+      "enunciado": "Em uma planilha do Microsoft Excel, deseja - se somar os valores contidos na célula A 1 até a célula A 10 . Qual fórmula correta deve ser inserida na célula onde se deseja exibir o",
+      "alts": [
+        "A:=SOMA(A 1 : A 10 )",
+        "B:=SOMA(A 1 +A 10 )",
+        "C:=SOMA(A 1 - A 10 )",
+        "D:=SOMA(A 1 , A 10 )"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 11,
+      "nivel": "basico",
+      "formato": "multipla_escolha",
+      "n_alts": 0,
+      "enunciado": "(FEPESE, 2013/SJC - SC) O botão abaixo, presente na guia Página Inicial, no grupo Alinhamento, do MS Excel 2013 em português, tem a função de: a) Mesclar e centralizer célular adja",
+      "alts": [],
+      "capa": false
+    },
+    {
+      "pagina": 12,
+      "nivel": "basico",
+      "formato": "multipla_escolha",
+      "n_alts": 4,
+      "enunciado": "Para mesclar células em uma planilha do Excel, selecionando as células A 1 até C 1 , qual procedimento está correto?",
+      "alts": [
+        "A:Clique com o botão direito e selecione \"Mescl",
+        "B:Seleciona as células e utiliza a opção \"Mescl",
+        "C:Insira a fórmula =MESCLAR(A1:C1).",
+        "D:Selecione as células e pressione simultaneame"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 13,
+      "nivel": "—",
+      "formato": "—",
+      "n_alts": 0,
+      "enunciado": "INTERMEDIARIO",
+      "alts": [],
+      "capa": true
+    },
+    {
+      "pagina": 14,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 4,
+      "enunciado": "É possível fixar uma célula específica em uma fórmula no Excel para que, ao copiá - la para outras células, a referência não se altere . Qual símbolo deve ser utilizado para realiz",
+      "alts": [
+        "A:$",
+        "B:@",
+        "C:!",
+        "D:%"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 15,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 4,
+      "enunciado": "Suponha que você deseja multiplicar os valores nas células B 1 e B 2 e, em seguida, subtrair o valor da célula B 3 . Qual fórmula correta deve ser utilizada?",
+      "alts": [
+        "A:=B 1 * B 2 - B 3",
+        "B:=MULT(B 1 , B 2 ) - B 3",
+        "C:=SOMARPRODUTO(B 1 , B 2 , - B 3 )",
+        "D:=B 1 x B 2 /B 3"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 16,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 4,
+      "enunciado": "Ao usar a função =MÉDIA(B 1 : B 5 ) em uma planilha, o resultado será afetado pela presença de células vazias dentro do intervalo B 1 : B 5 . Assine a opção correta .",
+      "alts": [
+        "A:A função ignora células vazias e calcula a mé",
+        "B:Células vazias são consideradas como zero no ",
+        "C:A função retorna erro se houver células vazia",
+        "D:Células vazias não impactam o resultado da mí"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 17,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 4,
+      "enunciado": "Para encontrar o valor máximo em um intervalo de células no Excel, qual fórmula deve ser utilizada?",
+      "alts": [
+        "A:=MAIOR(A 1 : A 10 )",
+        "B:=MÁXIMO(A 1 : A 10 )",
+        "C:=MÁX(A 1 : A 10 )",
+        "D:=VALORMAX(A 1 : A 10 )"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 18,
+      "nivel": "intermediario",
+      "formato": "verdadeiro_falso",
+      "n_alts": 2,
+      "enunciado": "CESPE / CEBRASPE - 2023 Julgue o item a seguir, relativos ao Microsoft Word e ao Microsoft Excel avançado. “A célula de uma planilha do Microsoft Excel pode conter dados de uma pág",
+      "alts": [
+        "A:CERTO",
+        "B:ERRADO"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 19,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 4,
+      "enunciado": "Suponha que você deseja verificar se o valor na célula A 1 é maior que o valor na célula B 1 . Qual fórmula correta deve ser inserida em outra célula para realizar essa comparação?",
+      "alts": [
+        "A:=SE(A 1 >B 1 ; \"Sim\" ; \"Não\")",
+        "B:=MAIOR(A 1 , B 1 )",
+        "C:=MENOR(A 1 , B 1 )",
+        "D:=SE(A 1 <B 1 ; \"Sim\" ; \"Não\")"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 20,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 4,
+      "enunciado": "Para contar o número de células que atendem a uma condição específica em um intervalo, qual função deve ser utilizada?",
+      "alts": [
+        "A:=CONT . VALORES",
+        "B:=CONTAR . SE",
+        "C:=SOMASE",
+        "D:=CONT . SE"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 21,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 4,
+      "enunciado": "Ao usar a função =SOMASE(B 1 : B 10 ; \"> 50 \"), qual é o resultado obtido?",
+      "alts": [
+        "A:A soma de todos os valores no intervalo B 1 :",
+        "B:A soma dos valores maiores que 50 no interval",
+        "C:Um erro, pois a função SOMASE não aceita crit",
+        "D:A soma dos valores menores ou iguais a 50 no "
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 22,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 4,
+      "enunciado": "Para calcular a soma condicional de valores em um intervalo com base em critérios específicos, qual função deve ser utilizada?",
+      "alts": [
+        "A:=MÉDIA",
+        "B:=SOMA",
+        "C:=CONT.VALORES",
+        "D:=SOMASE"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 23,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Para somar os valores nas células no MS - Excel, qual função deve ser utilizada?",
+      "alts": [
+        "A:Função S (+)",
+        "B:Função SM",
+        "C:Função SO",
+        "D:Função SE",
+        "E:Função SOMA"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 24,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 4,
+      "enunciado": "Ao usar a função =SE(A 1 < 0 ; \"Negativo\" ; \"Positivo\") em uma célula, qual será o resultado se o valor em A 1 for igual a zero?",
+      "alts": [
+        "A:“Negativo”",
+        "B:\"Positivo\"",
+        "B:“Zero”",
+        "D:A função retornará um erro ."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 25,
+      "nivel": "—",
+      "formato": "—",
+      "n_alts": 0,
+      "enunciado": "AVANÇADO",
+      "alts": [],
+      "capa": true
+    },
+    {
+      "pagina": 26,
+      "nivel": "avancado",
+      "formato": "verdadeiro_falso",
+      "n_alts": 2,
+      "enunciado": "CESPE / CEBRASPE – 2023 - Certo analista fazendário recebeu arquivo em formato pdf e deverá aproveitar parte das informações e dos dados constantes do arquivo para elaborar parecer",
+      "alts": [
+        "A:CERTO",
+        "B:ERRADO"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 27,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "FGV – 2023 Maria preparou uma planilha Excel, na qual pretende inserir um título que ocupe as células A 1 , B 1 , C 1 e D 1 , de modo que o mesmo fique centrado no referido espaço ",
+      "alts": [
+        "A:Caixa de Texto, disponível na guia Inserir .",
+        "B:Formatação Condicional, disponível na guia Pá",
+        "C:Mesclar e Centralizar, disponível na guia Pág",
+        "D:Texto para Colunas, disponível na guia Dados ",
+        "E:Títulos, disponível na guia Exibição ."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 28,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "FGV - 2023 João abriu uma nova planilha no MS Excel e executou os seguintes passos : digitou na célula A 1 o valor 0 ; digitou na célula A 2 o valor 1 ; digitou na célula A 3 a fór",
+      "alts": [
+        "A:144",
+        "B:89",
+        "C:55",
+        "D:2",
+        "E:1"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 29,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "CESPE - 2016 - PC - PE - Conhecimentos Gerais Utilizando o Excel 2010 , um analista desenvolveu e compartilhou com os demais servidores de sua seção de trabalho uma planilha eletrô",
+      "alts": [
+        "A:Caso dois servidores editem a mesma célula, s",
+        "B:Dois ou mais servidores não poderão editar o ",
+        "C:Se um servidor acessar a planilha para edição",
+        "D:O Word é o único programa do Microsoft Office",
+        "E:A planilha poderá ser editada por mais de um "
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 30,
+      "nivel": "avancado",
+      "formato": "complete_lacuna",
+      "n_alts": 5,
+      "enunciado": "FGV - 2023 - AL - MA Considere o seguinte trecho de uma planilha MS Excel exibida no modo Mostrar Fórmulas (guia Fórmulas): Dado que a coluna “C” foi selecionada e excluída complet",
+      "alts": [
+        "A:10 e 4.",
+        "B:4 e 10.",
+        "C:4 e 15.",
+        "D:4 e 5.",
+        "E:5 e 4."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 31,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 0,
+      "enunciado": "(FEPESE, 2013 /CAU - SC) Considere 3 células no MS Excel 2010 em português, C 1 , D 1 e E 1 , com os valores 9 , 12 e 18 , respectivamente . Considere a função do Excel abaixo : =O",
+      "alts": [],
+      "capa": false
+    },
+    {
+      "pagina": 32,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 0,
+      "enunciado": "(FEPESE, 2016 /CELESC) A fórmula que permite somar um conjunto de células do MS Excel 2010 em português no intervalo A 1 : A 20 , apenas se os números correspondentes em B 1 : B 20",
+      "alts": [],
+      "capa": false
+    },
+    {
+      "pagina": 33,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 4,
+      "enunciado": "Considere a fórmula abaixo, inserida na célula C 2 : =$A2+B$1 Ao copiá - la para a célula D 3 , a fórmula será :",
+      "alts": [
+        "A:= $ A 3 +C $ 1",
+        "B:= $ B 3 +C $ 2",
+        "C:= $ A 2 +B $ 1",
+        "D:= $ A 3 +B $ 1"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 34,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 4,
+      "enunciado": "Em uma planilha, deseja - se calcular a soma apenas dos valores maiores que 100 presentes no intervalo A1:A20. Qual função atende corretamente ao objetivo?",
+      "alts": [
+        "A:=SOMA(A1:A20>100)",
+        "B:=SOMASE(A1:A20;\">100\")",
+        "C:=SOMASE(A1:A20;\">100\";A1:A20)",
+        "D:=SOMAR(A1:A20)"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 35,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 4,
+      "enunciado": "Considere: A1 = 5 A2 = 10 A3 = 20 A fórmula =MÁXIMO(A1:A3) - MÍNIMO(A1:A3) retornará:",
+      "alts": [
+        "A:10",
+        "B:15",
+        "C:20",
+        "D:25"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 36,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 4,
+      "enunciado": "Considere as Células: A1= 4 B1= 8 A2= 6 B2= 3 Na célula C1 foi inserida a fórmula: =SE(A1>B1;A1*B1;A1+B1) O resultado será:",
+      "alts": [
+        "A:32",
+        "B:12",
+        "C:4",
+        "D:8"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 37,
+      "nivel": "avancado",
+      "formato": "verdadeiro_falso",
+      "n_alts": 2,
+      "enunciado": "CESPE - 2012 Em uma planilha do Microsoft Excel, para se selecionar uma linha inteira, é necessário clicar no título da linha, que é representado por um número ; e, para a seleção ",
+      "alts": [
+        "A:CERTO",
+        "B:ERRADO"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 38,
+      "nivel": "avancado",
+      "formato": "verdadeiro_falso",
+      "n_alts": 2,
+      "enunciado": "CESPE - 2012 Um usuário que deseje que todos os valores contidos nas células de B 2 até B 16 de uma planilha Excel sejam automaticamente formatados para o tipo número e o formato m",
+      "alts": [
+        "A:CERTO",
+        "B:ERRADO"
+      ],
+      "capa": false
+    }
+  ]
+}

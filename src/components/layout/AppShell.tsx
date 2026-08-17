@@ -127,11 +127,16 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
   const streakAtRisk =
     !toastDismissed && isDiaStreakAtRisk(streak, ultimoDiaAtivo);
 
-  const hideChrome = arenaFocusActive;
+  const isGameRoute = pathname.startsWith("/jogo/");
+  const hideChrome = arenaFocusActive || isGameRoute;
 
   return (
     <>
-      <div className="app-shell-viewport flex flex-col bg-background">
+      <div
+        className={`app-shell-viewport flex flex-col bg-background ${
+          isGameRoute ? "fixed inset-0 z-30 overflow-hidden" : ""
+        }`}
+      >
         <GlobalSocialOverlays />
         <StreakAlertToast
           visible={streakAtRisk && !hideChrome}
@@ -151,18 +156,22 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
             />
           </header>
         )}
-        <main className="app-main-scroll flex-1">
+        <main className={isGameRoute ? "flex-1 overflow-hidden" : "app-main-scroll flex-1"}>
           <div
-            className={`mx-auto w-full max-w-lg px-4 ${
-              hideChrome ? "pb-4" : "app-main-with-nav"
-            }`}
+            className={
+              isGameRoute
+                ? "h-full w-full"
+                : `mx-auto w-full max-w-lg px-4 ${
+                    hideChrome ? "pb-4" : "app-main-with-nav"
+                  }`
+            }
           >
             {children}
           </div>
         </main>
       </div>
       <BottomNav hidden={hideChrome} />
-      <AreaTourHost />
+      {!isGameRoute && <AreaTourHost />}
     </>
   );
 }

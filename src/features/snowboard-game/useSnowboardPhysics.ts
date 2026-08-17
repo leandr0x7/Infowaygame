@@ -1,0 +1,777 @@
+"use client";
+
+import { useCallback, useEffect, useRef } from "react";
+import { useFrame } from "@react-three/fiber";
+import {
+  AIR_GRAVITY,
+  AIR_ROT_DAMP,
+  CORK_RATE,
+  CUT_PENALTY,
+  DRAG,
+  EDGE_PRESSURE,
+  FALL_LINE_GRAVITY,
+  FLIP_RATE,
+  FLOW_GAIN_PER_SEC,
+  FLOW_LOSS_ON_HIT,
+  FLOW_MAX,
+  GRIND_MIN_SPEED,
+  GRIND_MOUNT_DIST,
+  GRIND_SCORE_POINTS,
+  GRIND_SCORE_TICK,
+  GRIP_CARVE,
+  GRIP_SKID,
+  INITIAL_SPEED,
+  JUMP_IMPULSE,
+  LAND_CLEAN_BONUS,
+  LAND_CLEAN_ERR,
+  LAND_CLEAN_IMPACT,
+  LAND_SHAKY_BONUS,
+  LAND_SHAKY_ERR,
+  LAND_SLAM_IMPACT,
+  LAND_SPIN_BONUS,
+  LANDING_COMPRESS,
+  MANEUVER_COOLDOWN,
+  MAX_SPEED,
+  MIN_SPEED,
+  PLAYER_GROUND_OFFSET,
+  POP_CHARGE_MIN,
+  POP_CHARGE_RATE,
+  POP_CROUCH,
+  POP_IMPULSE_MAX,
+  POP_IMPULSE_MIN,
+  SKID_STEER_THRESH,
+  SNOW_DRAG_MUL,
+  SNOW_FLOW_MUL,
+  SNOW_GRIP_MUL,
+  SPIN_RATE,
+  START_SCROLL,
+  STEER_RATE,
+  STEER_SMOOTH,
+  TRACK_HALF_WIDTH,
+  TUCK_SPEED_BONUS,
+  YAW_DAMP,
+  YAW_MAX,
+  type SnowType,
+} from "./constants";
+import {
+  sampleBank,
+  sampleGrindRail,
+  sampleHalfpipeEnvelope,
+  sampleHeightFast,
+  sampleNormal,
+  sampleRampBoost,
+  sampleSlope,
+  sampleSnowType,
+} from "./lib/heightmap";
+import {
+  registerManeuverHandlers,
+  type LandingGrade,
+  type ManeuverId,
+} from "./maneuverBridge";
+import { useSnowboardState } from "./useSnowboardState";
+
+export type { ManeuverId, LandingGrade };
+
+export interface PhysicsSnapshot {
+  playerX: number;
+  playerY: number;
+  yaw: number;
+  yawVel: number;
+  speed: number;
+  flow: number;
+  worldScroll: number;
+  steer: number;
+  airborne: boolean;
+  airHeight: number;
+  justJumped: boolean;
+  justLanded: boolean;
+  /** Yaw trick (spin) */
+  spin: number;
+  /** Pitch trick (flip) */
+  flip: number;
+  /** Roll trick (cork) */
+  cork: number;
+  /** 0…1 carga do ollie */
+  popCharge: number;
+  tuck: boolean;
+  trickLabel: string | null;
+  landingGrade: LandingGrade | null;
+  lean: number;
+  pitch: number;
+  compression: number;
+  slopePitch: number;
+  slopeRoll: number;
+  normalX: number;
+  normalY: number;
+  normalZ: number;
+  slip: number;
+  /** Etapa 9 */
+  snowType: SnowType;
+  grinding: boolean;
+  inHalfpipe: boolean;
+}
+
+function blankSnap(): PhysicsSnapshot {
+  const n = sampleNormal(0, START_SCROLL);
+  const h = sampleHeightFast(0, START_SCROLL);
+  return {
+    playerX: 0,
+    playerY: h + PLAYER_GROUND_OFFSET * Math.max(0.55, n.y),
+    yaw: 0,
+    yawVel: 0,
+    speed: INITIAL_SPEED,
+    flow: 0.35,
+    worldScroll: START_SCROLL,
+    steer: 0,
+    airborne: false,
+    airHeight: 0,
+    justJumped: false,
+    justLanded: false,
+    spin: 0,
+    flip: 0,
+    cork: 0,
+    popCharge: 0,
+    tuck: false,
+    trickLabel: null,
+    landingGrade: null,
+    lean: 0,
+    pitch: 0,
+    compression: 0,
+    slopePitch: Math.atan2(n.z, n.y),
+    slopeRoll: Math.atan2(-n.x, n.y),
+    normalX: n.x,
+    normalY: n.y,
+    normalZ: -n.z,
+    slip: 0,
+    snowType: "packed",
+    grinding: false,
+    inHalfpipe: false,
+  };
+}
+
+/** Ângulo em [−π, π] */
+function wrapPi(a: number) {
+  const t = ((a + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI;
+  return t;
+}
+
+function judgeLanding(
+  flip: number,
+  cork: number,
+  impact: number
+): LandingGrade {
+  const f = Math.abs(wrapPi(flip));
+  const c = Math.abs(wrapPi(cork));
+  const err = f + c;
+  const inverted = f > Math.PI * 0.55 || c > Math.PI * 0.55;
+  if (inverted || err > LAND_SHAKY_ERR || impact > LAND_SLAM_IMPACT) return "slam";
+  if (err > LAND_CLEAN_ERR || impact > LAND_CLEAN_IMPACT) return "shaky";
+  return "clean";
+}
+
+export function useSnowboardPhysics(enabled: boolean) {
+  const snap = useRef<PhysicsSnapshot>(blankSnap());
+  const keys = useRef({
+    left: false,
+    right: false,
+    up: false,
+    down: false,
+    tuck: false,
+    spinL: false,
+    spinR: false,
+  });
+  const touchSteer = useRef(0);
+  const touchOrigin = useRef<number | null>(null);
+  const displayAcc = useRef(0);
+  const vy = useRef(0);
+  const cooldown = useRef(0);
+  const spinVel = useRef(0);
+  const flipVel = useRef(0);
+  const corkVel = useRef(0);
+  const popCharging = useRef(false);
+  const airSpins = useRef(0);
+  const trickTimer = useRef(0);
+  const playArmed = useRef(false);
+  const lateralVel = useRef(0);
+  const grindScoreAcc = useRef(0);
+  const elapsedAcc = useRef(0);
+  const setPhysicsDisplay = useSnowboardState((s) => s.setPhysicsDisplay);
+  const grantBonus = useSnowboardState((s) => s.grantBonus);
+  const status = useSnowboardState((s) => s.status);
+
+  const doPop = useCallback(
+    (charge: number, label = "Ollie!") => {
+      const p = snap.current;
+      if ((p.airborne && !p.grinding) || status !== "PLAYING") return;
+      const c = Math.max(POP_CHARGE_MIN, Math.min(1, charge));
+      const impulse = POP_IMPULSE_MIN + (POP_IMPULSE_MAX - POP_IMPULSE_MIN) * c;
+      const grindBoost = p.grinding ? 1.15 : 1;
+      if (p.grinding) {
+        p.grinding = false;
+        p.trickLabel = "Grind → Pop!";
+        grantBonus(18, { buildCombo: true });
+      }
+      p.airborne = true;
+      p.justJumped = true;
+      p.justLanded = false;
+      p.landingGrade = null;
+      vy.current = impulse * (0.85 + (p.speed / MAX_SPEED) * 0.4) * grindBoost;
+      p.airHeight = 0.06;
+      p.popCharge = 0;
+      p.compression = 0;
+      airSpins.current = 0;
+      if (!p.trickLabel || p.trickLabel === "Ollie!") p.trickLabel = label;
+      trickTimer.current = 0.85;
+      cooldown.current = MANEUVER_COOLDOWN;
+      grantBonus(Math.round(8 + c * 10), { buildCombo: false });
+    },
+    [grantBonus, status]
+  );
+
+  const triggerManeuver = useCallback(
+    (id: ManeuverId) => {
+      if (!enabled || status !== "PLAYING") return;
+      const p = snap.current;
+
+      if (id === "jump") {
+        if (p.airborne) return;
+        popCharging.current = true;
+        return;
+      }
+
+      if (id === "spin_left") {
+        keys.current.spinL = true;
+        if (!p.airborne && p.airHeight < 0.05 && cooldown.current <= 0) {
+          doPop(0.35, "Spin ←");
+        }
+        return;
+      }
+      if (id === "spin_right") {
+        keys.current.spinR = true;
+        if (!p.airborne && p.airHeight < 0.05 && cooldown.current <= 0) {
+          doPop(0.35, "Spin →");
+        }
+        return;
+      }
+      if (id === "flip_front") {
+        keys.current.up = true;
+        if (!p.airborne && cooldown.current <= 0) doPop(0.4, "Flip!");
+        return;
+      }
+      if (id === "flip_back") {
+        keys.current.down = true;
+        if (!p.airborne && cooldown.current <= 0) doPop(0.4, "Flip!");
+        return;
+      }
+
+      if (id === "tuck") {
+        keys.current.tuck = true;
+        p.tuck = true;
+        p.trickLabel = "Tuck";
+        trickTimer.current = 0.4;
+      }
+    },
+    [enabled, status, doPop]
+  );
+
+  const releaseManeuver = useCallback(
+    (id: ManeuverId) => {
+      if (id === "tuck") {
+        keys.current.tuck = false;
+        snap.current.tuck = false;
+      }
+      if (id === "spin_left") keys.current.spinL = false;
+      if (id === "spin_right") keys.current.spinR = false;
+      if (id === "flip_front") keys.current.up = false;
+      if (id === "flip_back") keys.current.down = false;
+      if (id === "jump") {
+        if (popCharging.current && !snap.current.airborne) {
+          const charge = Math.max(snap.current.popCharge, POP_CHARGE_MIN);
+          popCharging.current = false;
+          doPop(charge);
+        } else {
+          popCharging.current = false;
+          snap.current.popCharge = 0;
+        }
+      }
+    },
+    [doPop]
+  );
+
+  useEffect(() => {
+    registerManeuverHandlers(triggerManeuver, releaseManeuver);
+    return () => registerManeuverHandlers(() => {}, () => {});
+  }, [triggerManeuver, releaseManeuver]);
+
+  useEffect(() => {
+    const onDown = (e: KeyboardEvent) => {
+      if (e.repeat) return;
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.current.left = true;
+      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.current.right = true;
+      if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") {
+        if (snap.current.airborne) keys.current.up = true;
+      }
+      if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") {
+        if (snap.current.airborne) keys.current.down = true;
+      }
+      if (e.key === " " ) {
+        e.preventDefault();
+        triggerManeuver("jump");
+      }
+      if (e.key === "q" || e.key === "Q") triggerManeuver("spin_left");
+      if (e.key === "e" || e.key === "E") triggerManeuver("spin_right");
+      if (e.key === "Shift") triggerManeuver("tuck");
+    };
+    const onUp = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.current.left = false;
+      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.current.right = false;
+      if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") keys.current.up = false;
+      if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") keys.current.down = false;
+      if (e.key === " ") {
+        e.preventDefault();
+        releaseManeuver("jump");
+      }
+      if (e.key === "q" || e.key === "Q") releaseManeuver("spin_left");
+      if (e.key === "e" || e.key === "E") releaseManeuver("spin_right");
+      if (e.key === "Shift") releaseManeuver("tuck");
+    };
+    window.addEventListener("keydown", onDown);
+    window.addEventListener("keyup", onUp);
+    return () => {
+      window.removeEventListener("keydown", onDown);
+      window.removeEventListener("keyup", onUp);
+    };
+  }, [triggerManeuver, releaseManeuver]);
+
+  useEffect(() => {
+    const onStart = (e: TouchEvent) => {
+      if (!enabled) return;
+      const el = e.target as HTMLElement | null;
+      if (el?.closest?.("[data-maneuver]")) return;
+      touchOrigin.current = e.touches[0]?.clientX ?? null;
+    };
+    const onMove = (e: TouchEvent) => {
+      if (!enabled || touchOrigin.current == null) return;
+      const t = e.touches[0];
+      if (!t) return;
+      touchSteer.current = Math.max(
+        -1,
+        Math.min(1, (t.clientX - touchOrigin.current) / 140)
+      );
+    };
+    const onEnd = () => {
+      touchSteer.current = 0;
+      touchOrigin.current = null;
+    };
+    window.addEventListener("touchstart", onStart, { passive: true });
+    window.addEventListener("touchmove", onMove, { passive: true });
+    window.addEventListener("touchend", onEnd);
+    return () => {
+      window.removeEventListener("touchstart", onStart);
+      window.removeEventListener("touchmove", onMove);
+      window.removeEventListener("touchend", onEnd);
+    };
+  }, [enabled]);
+
+  useFrame((_, delta) => {
+    if (status === "PLAYING" && !playArmed.current) {
+      snap.current = blankSnap();
+      vy.current = 0;
+      cooldown.current = 0;
+      spinVel.current = 0;
+      flipVel.current = 0;
+      corkVel.current = 0;
+      popCharging.current = false;
+      airSpins.current = 0;
+      trickTimer.current = 0;
+      grindScoreAcc.current = 0;
+      lateralVel.current = 0;
+      keys.current.tuck = false;
+      keys.current.spinL = false;
+      keys.current.spinR = false;
+      keys.current.up = false;
+      keys.current.down = false;
+      playArmed.current = true;
+    }
+    if (status !== "PLAYING") {
+      playArmed.current = false;
+    }
+
+    if (!enabled || status !== "PLAYING") return;
+    const dt = Math.min(delta, 0.05);
+    const p = snap.current;
+    p.justJumped = false;
+    p.justLanded = false;
+    cooldown.current = Math.max(0, cooldown.current - dt);
+    if (trickTimer.current > 0) {
+      trickTimer.current -= dt;
+      if (trickTimer.current <= 0) {
+        p.trickLabel = null;
+        p.landingGrade = null;
+      }
+    }
+
+    // —— Pop charge (segurar) ——
+    if (popCharging.current && !p.airborne) {
+      p.popCharge = Math.min(1, p.popCharge + POP_CHARGE_RATE * dt);
+      p.compression = Math.max(p.compression, p.popCharge * POP_CROUCH);
+      if (p.popCharge >= 1) {
+        popCharging.current = false;
+        doPop(1, "Max Pop!");
+      }
+    } else if (!p.airborne && p.popCharge > 0 && !popCharging.current) {
+      p.popCharge = Math.max(0, p.popCharge - dt * 3);
+    }
+
+    // —— Input suave ——
+    let steerInput = 0;
+    if (keys.current.left) steerInput -= 1;
+    if (keys.current.right) steerInput += 1;
+    if (Math.abs(touchSteer.current) > 0.04) steerInput = touchSteer.current;
+    // No ar: A/D vira cork (roll), não steer forte
+    if (p.airborne) {
+      corkVel.current += steerInput * CORK_RATE * dt * 2.2;
+      steerInput *= 0.15;
+    }
+    p.steer += (steerInput - p.steer) * Math.min(1, STEER_SMOOTH * dt);
+    p.tuck = keys.current.tuck;
+
+    // —— Yaw com inércia ——
+    const edgeMul = p.airborne ? 0.25 : 1;
+    const speedFactor = 0.5 + 0.5 * (1 - Math.min(1, p.speed / MAX_SPEED));
+    p.yawVel += p.steer * STEER_RATE * edgeMul * speedFactor * dt;
+    p.yawVel *= Math.exp(-YAW_DAMP * dt);
+    if (Math.abs(p.steer) < 0.08 && !p.airborne) {
+      p.yawVel += -p.yaw * 0.9 * dt;
+    }
+    p.yaw += p.yawVel * dt;
+    p.yaw = Math.max(-YAW_MAX, Math.min(YAW_MAX, p.yaw));
+
+    // —— Rotação 3 eixos (ar) ——
+    if (p.airborne) {
+      if (keys.current.spinL) spinVel.current = SPIN_RATE;
+      else if (keys.current.spinR) spinVel.current = -SPIN_RATE;
+      if (keys.current.up) flipVel.current = FLIP_RATE;
+      else if (keys.current.down) flipVel.current = -FLIP_RATE;
+
+      p.spin += spinVel.current * dt;
+      p.flip += flipVel.current * dt;
+      p.cork += corkVel.current * dt;
+      airSpins.current = Math.max(airSpins.current, Math.abs(p.spin) / (Math.PI * 2));
+
+      spinVel.current *= Math.exp(-AIR_ROT_DAMP * dt);
+      flipVel.current *= Math.exp(-AIR_ROT_DAMP * dt);
+      corkVel.current *= Math.exp(-(AIR_ROT_DAMP + 0.15) * dt);
+
+      if (!keys.current.spinL && !keys.current.spinR && Math.abs(spinVel.current) < 0.08) {
+        spinVel.current = 0;
+      }
+      if (!keys.current.up && !keys.current.down && Math.abs(flipVel.current) < 0.08) {
+        flipVel.current = 0;
+      }
+    } else {
+      // No solo: amortece tricks para zero
+      p.spin *= Math.exp(-4 * dt);
+      p.flip *= Math.exp(-5 * dt);
+      p.cork *= Math.exp(-5 * dt);
+      spinVel.current *= Math.exp(-8 * dt);
+      flipVel.current *= Math.exp(-8 * dt);
+      corkVel.current *= Math.exp(-8 * dt);
+    }
+
+    // —— Plano inclinado ——
+    const slope = sampleSlope(p.playerX, p.worldScroll);
+    const bank = sampleBank(p.worldScroll);
+
+    // No ar / grind: upright; solo: normal do terreno
+    const nSample = sampleNormal(p.playerX, p.worldScroll);
+    const nBlend = p.airborne ? 0.06 : p.grinding ? 0.25 : Math.min(1, 14 * dt);
+    const flat = p.airborne || p.grinding;
+    // Heightmap Z → Three.js Z (hmZ = −threeZ ⇒ flip nz)
+    const nTx = flat ? 0 : nSample.x;
+    const nTy = flat ? 1 : nSample.y;
+    const nTz = flat ? 0 : -nSample.z;
+    p.normalX += (nTx - p.normalX) * nBlend;
+    p.normalY += (nTy - p.normalY) * nBlend;
+    p.normalZ += (nTz - p.normalZ) * nBlend;
+    const nLen = Math.hypot(p.normalX, p.normalY, p.normalZ) || 1;
+    p.normalX /= nLen;
+    p.normalY /= nLen;
+    p.normalZ /= nLen;
+
+    p.slopePitch = Math.atan2(-p.normalZ, p.normalY);
+    p.slopeRoll = Math.atan2(-p.normalX, p.normalY);
+
+    const fallAlign = Math.cos(p.yaw);
+    const across = Math.sin(p.yaw);
+
+    const steerMag = Math.abs(p.steer);
+    const skidWanted =
+      steerMag > SKID_STEER_THRESH ||
+      Math.abs(p.yawVel) > 1.6 ||
+      (steerMag > 0.35 && p.speed > MAX_SPEED * 0.72);
+
+    // —— Tipo de neve + halfpipe (Etapa 9) ——
+    p.snowType = sampleSnowType(p.playerX, p.worldScroll);
+    const pipeEnv = sampleHalfpipeEnvelope(p.worldScroll);
+    p.inHalfpipe = pipeEnv > 0.2;
+    const snowGrip = SNOW_GRIP_MUL[p.snowType];
+    const snowDrag = SNOW_DRAG_MUL[p.snowType];
+    const snowFlow = SNOW_FLOW_MUL[p.snowType];
+
+    const gripTarget = p.airborne
+      ? 0.15
+      : skidWanted
+        ? GRIP_SKID + (1 - steerMag) * 0.25
+        : GRIP_CARVE;
+    const edgePress = Math.min(1, Math.abs(p.yaw) * EDGE_PRESSURE + steerMag * 0.4);
+    let grip = p.airborne
+      ? 0.1
+      : gripTarget * (0.55 + edgePress * 0.45) * snowGrip;
+    if (p.grinding) grip = 0.95;
+
+    p.slip += ((1 - grip) - p.slip) * Math.min(1, 6 * dt);
+
+    const gDown =
+      FALL_LINE_GRAVITY * Math.max(0.15, slope + 0.35) * Math.max(0.2, fallAlign);
+    const tuckBoost = p.tuck && !p.airborne && !p.grinding ? TUCK_SPEED_BONUS * 0.3 : 0;
+    const skidDrag = p.slip * CUT_PENALTY * 0.55 * (p.speed / MAX_SPEED) * snowDrag;
+    const carveBoost = !p.airborne && !p.grinding && grip > 0.7 ? edgePress * 1.1 : 0;
+    // Wall-ride no halfpipe
+    const wallRide =
+      p.inHalfpipe && !p.airborne && Math.abs(p.slopeRoll) > 0.28
+        ? pipeEnv * 3.2
+        : 0;
+
+    p.speed +=
+      (gDown -
+        DRAG * snowDrag * (p.speed / MAX_SPEED) -
+        skidDrag +
+        carveBoost +
+        tuckBoost +
+        wallRide) *
+      dt;
+    if (p.airborne) p.speed *= Math.exp(-0.04 * dt);
+    if (p.grinding) p.speed = Math.max(p.speed, GRIND_MIN_SPEED + 1);
+    const maxSp = p.tuck ? MAX_SPEED + 3 : MAX_SPEED + (p.inHalfpipe ? 2 : 0);
+    p.speed = Math.max(MIN_SPEED * (p.slip > 0.6 ? 0.7 : 1), Math.min(maxSp, p.speed));
+
+    const fwdX = across * p.speed;
+    const fwdZ = fallAlign * p.speed;
+
+    const carveSide = -p.yawVel * p.speed * 0.12 * grip;
+    const skidPush = p.steer * p.speed * 0.35 * p.slip;
+    const sideTarget = carveSide + skidPush - bank * 4;
+    lateralVel.current +=
+      (sideTarget - lateralVel.current) * Math.min(1, (0.8 + grip * 4) * dt);
+    lateralVel.current *= Math.exp(-(1.2 + grip * 2.5) * dt);
+
+    // —— Grind ——
+    const rail = sampleGrindRail(p.worldScroll);
+    if (p.grinding) {
+      if (!rail || p.speed < GRIND_MIN_SPEED * 0.65) {
+        p.grinding = false;
+        p.trickLabel = "Bail!";
+        trickTimer.current = 0.7;
+        useSnowboardState.getState().breakCombo();
+        p.flow = Math.max(0, p.flow - 0.12);
+        lateralVel.current += (Math.random() - 0.5) * 4;
+      } else {
+        p.playerX += (rail.x - p.playerX) * Math.min(1, 14 * dt);
+        p.airborne = false;
+        p.airHeight = 0;
+        vy.current = 0;
+        lateralVel.current *= Math.exp(-8 * dt);
+        p.yaw *= Math.exp(-2 * dt);
+        p.trickLabel = "Grind!";
+        trickTimer.current = Math.max(trickTimer.current, 0.25);
+        grindScoreAcc.current += dt;
+        if (grindScoreAcc.current >= GRIND_SCORE_TICK) {
+          grindScoreAcc.current = 0;
+          grantBonus(GRIND_SCORE_POINTS, { buildCombo: true });
+          p.flow = Math.min(FLOW_MAX, p.flow + 0.025);
+        }
+      }
+    } else if (
+      rail &&
+      p.speed >= GRIND_MIN_SPEED &&
+      Math.abs(p.playerX - rail.x) < GRIND_MOUNT_DIST &&
+      (p.airborne ? p.airHeight < 1.15 : p.tuck || Math.abs(p.playerX - rail.x) < 0.9)
+    ) {
+      p.grinding = true;
+      p.airborne = false;
+      p.airHeight = 0;
+      grindScoreAcc.current = 0;
+      p.trickLabel = "Grind!";
+      trickTimer.current = 0.8;
+      grantBonus(12, { buildCombo: true });
+    }
+
+    if (!p.grinding) {
+      p.playerX += (fwdX + lateralVel.current) * dt;
+    } else {
+      p.playerX += lateralVel.current * dt * 0.05;
+    }
+    p.playerX = Math.max(-TRACK_HALF_WIDTH, Math.min(TRACK_HALF_WIDTH, p.playerX));
+    p.worldScroll += Math.max(MIN_SPEED * 0.5, fwdZ + Math.abs(lateralVel.current) * 0.15) * dt;
+
+    const groundY = p.grinding && rail
+      ? rail.y + PLAYER_GROUND_OFFSET
+      : sampleHeightFast(p.playerX, p.worldScroll) +
+        PLAYER_GROUND_OFFSET * Math.max(0.55, p.normalY);
+
+    const boost = sampleRampBoost(p.playerX, p.worldScroll);
+    if (!p.airborne && boost > 0.5 && p.speed > 11) {
+      p.airborne = true;
+      p.justJumped = true;
+      p.landingGrade = null;
+      vy.current = JUMP_IMPULSE * 0.8;
+      p.airHeight = 0.04;
+      airSpins.current = 0;
+      p.trickLabel = "Ramp!";
+      trickTimer.current = 0.7;
+      grantBonus(14, { buildCombo: false });
+    }
+
+    const leanTarget =
+      -p.yaw * 0.75 -
+      p.steer * 0.4 -
+      bank * 1.2 -
+      lateralVel.current * 0.1 -
+      p.slip * p.steer * 0.35;
+    p.lean += (leanTarget - p.lean) * Math.min(1, 7 * dt);
+
+    const pitchTarget = p.airborne
+      ? 0.05
+      : (p.tuck ? 0.14 : 0.02) - p.speed * 0.003 + p.popCharge * 0.2;
+    p.pitch += (pitchTarget - p.pitch) * Math.min(1, 6 * dt);
+
+    if (!popCharging.current) {
+      p.compression = Math.max(0, p.compression - dt * 2.8);
+    }
+
+    if (p.airborne) {
+      vy.current -= AIR_GRAVITY * dt;
+      p.airHeight += vy.current * dt;
+      if (p.airHeight <= 0) {
+        const impact = Math.min(22, Math.abs(vy.current));
+        const grade = judgeLanding(p.flip, p.cork, impact);
+        p.landingGrade = grade;
+        p.justLanded = true;
+        p.airHeight = 0;
+        p.airborne = false;
+        vy.current = 0;
+        spinVel.current = 0;
+        flipVel.current = 0;
+        corkVel.current = 0;
+        // Snap para base flat (menor erro)
+        p.flip = wrapPi(p.flip);
+        p.cork = wrapPi(p.cork);
+        if (Math.abs(p.flip) > Math.PI * 0.5) p.flip = wrapPi(p.flip - Math.PI);
+        if (Math.abs(p.cork) > Math.PI * 0.5) p.cork = wrapPi(p.cork - Math.PI);
+
+        const spinBonus = Math.floor(airSpins.current) * LAND_SPIN_BONUS;
+        if (grade === "clean") {
+          p.compression = LANDING_COMPRESS * 0.65 + impact * 0.012;
+          p.trickLabel = spinBonus > 0 ? `Clean! +${spinBonus}` : "Clean!";
+          grantBonus(LAND_CLEAN_BONUS + spinBonus, { buildCombo: true });
+          p.flow = Math.min(FLOW_MAX, p.flow + 0.08);
+        } else if (grade === "shaky") {
+          p.compression = LANDING_COMPRESS + impact * 0.028;
+          p.trickLabel = "Shaky";
+          grantBonus(LAND_SHAKY_BONUS + Math.floor(spinBonus * 0.35), {
+            buildCombo: false,
+            keepHeat: true,
+          });
+          p.speed *= 0.9;
+          p.flow = Math.max(0, p.flow - FLOW_LOSS_ON_HIT * 0.35);
+        } else {
+          p.compression = 0.72 + impact * 0.02;
+          p.trickLabel = "Slam!";
+          useSnowboardState.getState().breakCombo();
+          p.speed *= 0.52;
+          p.flow = Math.max(0, p.flow - FLOW_LOSS_ON_HIT);
+          p.yawVel += (Math.random() > 0.5 ? 1 : -1) * 1.8;
+          lateralVel.current += (Math.random() - 0.5) * 6;
+        }
+        trickTimer.current = 1.15;
+        airSpins.current = 0;
+        keys.current.up = false;
+        keys.current.down = false;
+      }
+      p.playerY = groundY + p.airHeight;
+    } else {
+      // Snap firme no solo (evita afundar na largada / após pouso)
+      const settle = groundY - p.compression * 0.12;
+      if (Math.abs(settle - p.playerY) > 0.45) {
+        p.playerY = settle;
+      } else {
+        p.playerY += (settle - p.playerY) * Math.min(1, 22 * dt);
+      }
+      p.airHeight = 0;
+    }
+
+    const stable =
+      (1 - Math.min(1, p.slip * 1.1 + Math.abs(p.steer) * 0.35)) *
+      (p.airborne ? 0.35 : 1) *
+      (p.grinding ? 1.15 : 1);
+    p.flow = Math.min(
+      FLOW_MAX,
+      Math.max(
+        0,
+        p.flow +
+          FLOW_GAIN_PER_SEC * stable * snowFlow * dt -
+          p.slip * 0.12 * dt +
+          (p.tuck ? 0.05 * dt : 0) +
+          (p.inHalfpipe && Math.abs(p.slopeRoll) > 0.3 ? 0.08 * dt : 0)
+      )
+    );
+    const storeFlow = useSnowboardState.getState().flow;
+    // Só absorve eventos externos (hit ↓ / gate ↑); não anula o carve frame-a-frame
+    const flowDelta = storeFlow - p.flow;
+    if (flowDelta < -0.02 || flowDelta > 0.02) {
+      p.flow = storeFlow;
+    }
+
+    useSnowboardState.getState().tickCombo(dt);
+
+    elapsedAcc.current += dt;
+    if (elapsedAcc.current >= 0.25) {
+      useSnowboardState.getState().tickElapsed(elapsedAcc.current);
+      elapsedAcc.current = 0;
+    }
+
+    displayAcc.current += dt;
+    if (displayAcc.current >= 0.12) {
+      displayAcc.current = 0;
+      setPhysicsDisplay({
+        playerX: p.playerX,
+        yaw: p.yaw,
+        speed: p.speed,
+        flow: p.flow,
+        trickLabel: p.trickLabel,
+        snowType: p.snowType,
+        grinding: p.grinding,
+        inHalfpipe: p.inHalfpipe,
+      });
+    }
+  });
+
+  const reset = useCallback(() => {
+    snap.current = blankSnap();
+    vy.current = 0;
+    cooldown.current = 0;
+    spinVel.current = 0;
+    flipVel.current = 0;
+    corkVel.current = 0;
+    popCharging.current = false;
+    airSpins.current = 0;
+    trickTimer.current = 0;
+    lateralVel.current = 0;
+    keys.current.tuck = false;
+  }, []);
+
+  return { snap, reset, triggerManeuver, releaseManeuver };
+}
+
+export type PhysicsRef = ReturnType<typeof useSnowboardPhysics>["snap"];

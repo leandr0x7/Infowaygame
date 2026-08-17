@@ -334,3 +334,23 @@ export interface QuizResult {
   dias_consecutivos?: number;
   revisao?: boolean;
 }
+
+export interface SnowboardLeaderboardEntry {
+  posicao: number;
+  profile_id: string;
+  username: string;
+  display_name: string;
+  avatar_url: string | null;
+  melhor_pontuacao: number;
+  melhor_em: string;
+  eu: boolean;
+}
+
+export interface SnowboardSubmitResult {
+  xp_ganho: number;
+  moedas_ganhas: number;
+  novo_recorde: boolean;
+  melhor_pessoal: number;
+  posicao_global: number | null;
+  posicao_turma: number | null;
+}

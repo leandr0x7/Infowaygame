@@ -1,0 +1,173 @@
+{
+  "total": 24,
+  "variants": [
+    {
+      "variante": "e8e8e8e8-0000-4000-8000-000000000001",
+      "origem": "d8d8d8d8-0000-4000-8000-000000000001",
+      "origem_n": 1,
+      "formato": "complete_lacuna",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e8e8e8e8-0000-4000-8000-000000000002",
+      "origem": "d8d8d8d8-0000-4000-8000-000000000002",
+      "origem_n": 2,
+      "formato": "complete_lacuna",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e8e8e8e8-0000-4000-8000-000000000003",
+      "origem": "d8d8d8d8-0000-4000-8000-000000000003",
+      "origem_n": 3,
+      "formato": "resposta_digitada",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e8e8e8e8-0000-4000-8000-000000000004",
+      "origem": "d8d8d8d8-0000-4000-8000-000000000005",
+      "origem_n": 5,
+      "formato": "multipla_escolha",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e8e8e8e8-0000-4000-8000-000000000005",
+      "origem": "d8d8d8d8-0000-4000-8000-000000000007",
+      "origem_n": 7,
+      "formato": "resposta_digitada",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e8e8e8e8-0000-4000-8000-000000000006",
+      "origem": "d8d8d8d8-0000-4000-8000-000000000009",
+      "origem_n": 9,
+      "formato": "complete_lacuna",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e8e8e8e8-0000-4000-8000-000000000007",
+      "origem": "d8d8d8d8-0000-4000-8000-000000000011",
+      "origem_n": 11,
+      "formato": "resposta_digitada",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e8e8e8e8-0000-4000-8000-000000000008",
+      "origem": "d8d8d8d8-0000-4000-8000-000000000012",
+      "origem_n": 12,
+      "formato": "resposta_digitada",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e8e8e8e8-0000-4000-8000-000000000009",
+      "origem": "d8d8d8d8-0000-4000-8000-000000000014",
+      "origem_n": 14,
+      "formato": "complete_lacuna",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e8e8e8e8-0000-4000-8000-000000000010",
+      "origem": "d8d8d8d8-0000-4000-8000-000000000015",
+      "origem_n": 15,
+      "formato": "verdadeiro_falso",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e8e8e8e8-0000-4000-8000-000000000011",
+      "origem": "d8d8d8d8-0000-4000-8000-000000000017",
+      "origem_n": 17,
+      "formato": "complete_lacuna",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e8e8e8e8-0000-4000-8000-000000000012",
+      "origem": "d8d8d8d8-0000-4000-8000-000000000020",
+      "origem_n": 20,
+      "formato": "complete_lacuna",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e8e8e8e8-0000-4000-8000-000000000013",
+      "origem": "d8d8d8d8-0000-4000-8000-000000000021",
+      "origem_n": 21,
+      "formato": "complete_lacuna",
+      "semanas_apos": 3
+    },
+    {
+      "variante": "e8e8e8e8-0000-4000-8000-000000000014",
+      "origem": "d8d8d8d8-0000-4000-8000-000000000023",
+      "origem_n": 23,
+      "formato": "complete_lacuna",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e8e8e8e8-0000-4000-8000-000000000015",
+      "origem": "d8d8d8d8-0000-4000-8000-000000000024",
+      "origem_n": 24,
+      "formato": "complete_lacuna",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e8e8e8e8-0000-4000-8000-000000000016",
+      "origem": "d8d8d8d8-0000-4000-8000-000000000026",
+      "origem_n": 26,
+      "formato": "complete_lacuna",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e8e8e8e8-0000-4000-8000-000000000017",
+      "origem": "d8d8d8d8-0000-4000-8000-000000000028",
+      "origem_n": 28,
+      "formato": "complete_lacuna",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e8e8e8e8-0000-4000-8000-000000000018",
+      "origem": "d8d8d8d8-0000-4000-8000-000000000030",
+      "origem_n": 30,
+      "formato": "verdadeiro_falso",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e8e8e8e8-0000-4000-8000-000000000019",
+      "origem": "d8d8d8d8-0000-4000-8000-000000000032",
+      "origem_n": 32,
+      "formato": "complete_lacuna",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e8e8e8e8-0000-4000-8000-000000000020",
+      "origem": "d8d8d8d8-0000-4000-8000-000000000036",
+      "origem_n": 36,
+      "formato": "complete_lacuna",
+      "semanas_apos": 3
+    },
+    {
+      "variante": "e8e8e8e8-0000-4000-8000-000000000021",
+      "origem": "d8d8d8d8-0000-4000-8000-000000000047",
+      "origem_n": 47,
+      "formato": "verdadeiro_falso",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e8e8e8e8-0000-4000-8000-000000000022",
+      "origem": "d8d8d8d8-0000-4000-8000-000000000050",
+      "origem_n": 50,
+      "formato": "complete_lacuna",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e8e8e8e8-0000-4000-8000-000000000023",
+      "origem": "d8d8d8d8-0000-4000-8000-000000000056",
+      "origem_n": 56,
+      "formato": "complete_lacuna",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e8e8e8e8-0000-4000-8000-000000000024",
+      "origem": "d8d8d8d8-0000-4000-8000-000000000058",
+      "origem_n": 58,
+      "formato": "multipla_escolha",
+      "semanas_apos": 2
+    }
+  ]
+}

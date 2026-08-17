@@ -1,0 +1,731 @@
+{
+  "resumo": {
+    "—": 3,
+    "nova": 60,
+    "variante": 17
+  },
+  "lote1_count": 77,
+  "aviso": "conteudo_e_seguranca_nao_ipd",
+  "rows": [
+    {
+      "pagina": 1,
+      "decisao": "—",
+      "formato": "—",
+      "trilha": "—",
+      "nivel": "—",
+      "conceito": "Capa / título",
+      "nota": "Só capa"
+    },
+    {
+      "pagina": 2,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "basico",
+      "conceito": "Objetivo da segurança digital",
+      "nota": "Intro"
+    },
+    {
+      "pagina": 3,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "seguranca_informacao",
+      "nivel": "basico",
+      "conceito": "Confidencialidade",
+      "nota": "CIA — VF (2 alts no PDF)"
+    },
+    {
+      "pagina": 4,
+      "decisao": "nova",
+      "formato": "complete_lacuna",
+      "trilha": "seguranca_informacao",
+      "nivel": "basico",
+      "conceito": "Integridade",
+      "nota": "Lacuna CIA"
+    },
+    {
+      "pagina": 5,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "basico",
+      "conceito": "PC desbloqueado ao se afastar",
+      "nota": "Higiene; liga Win+L (windows já tem)"
+    },
+    {
+      "pagina": 6,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "seguranca_informacao",
+      "nivel": "basico",
+      "conceito": "Senha com dados pessoais = fraca",
+      "nota": "Enunciado negativo — VF"
+    },
+    {
+      "pagina": 7,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "basico",
+      "conceito": "Características de senha segura",
+      "nota": "Essencial"
+    },
+    {
+      "pagina": 8,
+      "decisao": "nova",
+      "formato": "ordenacao_blocos",
+      "trilha": "seguranca_informacao",
+      "nivel": "basico",
+      "conceito": "Tratar senha comprometida",
+      "nota": "Ordem importa"
+    },
+    {
+      "pagina": 9,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "basico",
+      "conceito": "Phishing",
+      "nota": "Prioridade"
+    },
+    {
+      "pagina": 10,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "basico",
+      "conceito": "Phishing visual (logo falso)",
+      "nota": "Espaçar ≥3 lições de p.9"
+    },
+    {
+      "pagina": 11,
+      "decisao": "nova",
+      "formato": "complete_lacuna",
+      "trilha": "seguranca_informacao",
+      "nivel": "basico",
+      "conceito": "Malware (definição)",
+      "nota": "Lacuna"
+    },
+    {
+      "pagina": 12,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "basico",
+      "conceito": "Exemplos de malware",
+      "nota": ""
+    },
+    {
+      "pagina": 13,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "seguranca_informacao",
+      "nivel": "basico",
+      "conceito": "Vírus não se espalha sozinho",
+      "nota": "Precisa hospedeiro"
+    },
+    {
+      "pagina": 14,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "basico",
+      "conceito": "Worm vs vírus",
+      "nota": ""
+    },
+    {
+      "pagina": 15,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "basico",
+      "conceito": "Ransomware",
+      "nota": "Prioridade"
+    },
+    {
+      "pagina": 16,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "basico",
+      "conceito": "MFA finalidade",
+      "nota": "Sobreposição fila Windows UAC/Hello — MFA aqui"
+    },
+    {
+      "pagina": 17,
+      "decisao": "nova",
+      "formato": "complete_lacuna",
+      "trilha": "seguranca_informacao",
+      "nivel": "basico",
+      "conceito": "MFA: sabe / tem / é",
+      "nota": "Espaçar de p.16"
+    },
+    {
+      "pagina": 18,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "seguranca_informacao",
+      "nivel": "basico",
+      "conceito": "SMS sozinho ≠ proteção absoluta",
+      "nota": ""
+    },
+    {
+      "pagina": 19,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "basico",
+      "conceito": "Firewall finalidade",
+      "nota": "Substitui/espaca fila Windows p.48"
+    },
+    {
+      "pagina": 20,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "basico",
+      "conceito": "Firewall com regras",
+      "nota": "Espaçar p.19"
+    },
+    {
+      "pagina": 21,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "basico",
+      "conceito": "Atualizações de segurança",
+      "nota": ""
+    },
+    {
+      "pagina": 22,
+      "decisao": "variante",
+      "formato": "verdadeiro_falso",
+      "trilha": "seguranca_informacao",
+      "nivel": "basico",
+      "conceito": "Atualizar reduz vulnerabilidades",
+      "nota": "Espaçar p.21"
+    },
+    {
+      "pagina": 23,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "basico",
+      "conceito": "O que é backup",
+      "nota": ""
+    },
+    {
+      "pagina": 24,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "seguranca_informacao",
+      "nivel": "basico",
+      "conceito": "Backup ≠ imune a ransomware",
+      "nota": ""
+    },
+    {
+      "pagina": 25,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "basico",
+      "conceito": "Engenharia social",
+      "nota": ""
+    },
+    {
+      "pagina": 26,
+      "decisao": "variante",
+      "formato": "complete_lacuna",
+      "trilha": "seguranca_informacao",
+      "nivel": "basico",
+      "conceito": "Engenharia social / phishing humano",
+      "nota": "Espaçar p.25"
+    },
+    {
+      "pagina": 27,
+      "decisao": "—",
+      "formato": "—",
+      "trilha": "—",
+      "nivel": "—",
+      "conceito": "Capa intermediário?",
+      "nota": "Verificar se só título"
+    },
+    {
+      "pagina": 28,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "intermediario",
+      "conceito": "Phishing e-mail banco",
+      "nota": "Cluster phishing — espaçar"
+    },
+    {
+      "pagina": 29,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "seguranca_informacao",
+      "nivel": "intermediario",
+      "conceito": "HTTPS ≠ site legítimo garantido",
+      "nota": "Pegadinha boa"
+    },
+    {
+      "pagina": 30,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "intermediario",
+      "conceito": "O que HTTPS faz",
+      "nota": "Espaçar p.29"
+    },
+    {
+      "pagina": 31,
+      "decisao": "nova",
+      "formato": "ordenacao_blocos",
+      "trilha": "seguranca_informacao",
+      "nivel": "intermediario",
+      "conceito": "Analisar suspeita de phishing",
+      "nota": "Ordem importa"
+    },
+    {
+      "pagina": 32,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "intermediario",
+      "conceito": "Reutilizar senhas",
+      "nota": ""
+    },
+    {
+      "pagina": 33,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "intermediario",
+      "conceito": "Menor privilégio",
+      "nota": ""
+    },
+    {
+      "pagina": 34,
+      "decisao": "variante",
+      "formato": "verdadeiro_falso",
+      "trilha": "seguranca_informacao",
+      "nivel": "intermediario",
+      "conceito": "Admin para todos = mau",
+      "nota": "Espaçar p.33"
+    },
+    {
+      "pagina": 35,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "intermediario",
+      "conceito": "Contas separadas no Windows",
+      "nota": "Pode cruzar windows; manter segurança"
+    },
+    {
+      "pagina": 36,
+      "decisao": "nova",
+      "formato": "complete_lacuna",
+      "trilha": "seguranca_informacao",
+      "nivel": "intermediario",
+      "conceito": "Disponibilidade (CIA)",
+      "nota": "Fecha trio CIA"
+    },
+    {
+      "pagina": 37,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "intermediario",
+      "conceito": "Integridade violada",
+      "nota": "Espaçar p.4"
+    },
+    {
+      "pagina": 38,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "intermediario",
+      "conceito": "Integridade vs disponibilidade",
+      "nota": "Opcional se saturar CIA"
+    },
+    {
+      "pagina": 39,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "intermediario",
+      "conceito": "Engenharia social por telefone",
+      "nota": ""
+    },
+    {
+      "pagina": 40,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "intermediario",
+      "conceito": "OSINT / dados públicos em ataque",
+      "nota": ""
+    },
+    {
+      "pagina": 41,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "intermediario",
+      "conceito": "USB encontrado = risco",
+      "nota": ""
+    },
+    {
+      "pagina": 42,
+      "decisao": "variante",
+      "formato": "verdadeiro_falso",
+      "trilha": "seguranca_informacao",
+      "nivel": "intermediario",
+      "conceito": "Mídia removível cautela",
+      "nota": "Espaçar p.41"
+    },
+    {
+      "pagina": 43,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "intermediario",
+      "conceito": "Autenticação vs autorização",
+      "nota": "Prioridade"
+    },
+    {
+      "pagina": 44,
+      "decisao": "nova",
+      "formato": "complete_lacuna",
+      "trilha": "seguranca_informacao",
+      "nivel": "intermediario",
+      "conceito": "Autenticação (definição)",
+      "nota": "Espaçar p.43"
+    },
+    {
+      "pagina": 45,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "seguranca_informacao",
+      "nivel": "intermediario",
+      "conceito": "Autenticado ≠ acesso a tudo",
+      "nota": ""
+    },
+    {
+      "pagina": 46,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "intermediario",
+      "conceito": "Permissão ler sem escrever",
+      "nota": "Autorização prática"
+    },
+    {
+      "pagina": 47,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "intermediario",
+      "conceito": "Criptografia uso",
+      "nota": "Liga fila BitLocker (conceito)"
+    },
+    {
+      "pagina": 48,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "seguranca_informacao",
+      "nivel": "intermediario",
+      "conceito": "Criptografia ≠ zero risco",
+      "nota": "Espaçar p.47"
+    },
+    {
+      "pagina": 49,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "intermediario",
+      "conceito": "Backup — alternativa incorreta",
+      "nota": ""
+    },
+    {
+      "pagina": 50,
+      "decisao": "variante",
+      "formato": "verdadeiro_falso",
+      "trilha": "seguranca_informacao",
+      "nivel": "intermediario",
+      "conceito": "Backup nunca testado",
+      "nota": "Espaçar p.23/49"
+    },
+    {
+      "pagina": 51,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "intermediario",
+      "conceito": "Não instalar de fonte desconhecida",
+      "nota": ""
+    },
+    {
+      "pagina": 52,
+      "decisao": "nova",
+      "formato": "ordenacao_blocos",
+      "trilha": "seguranca_informacao",
+      "nivel": "intermediario",
+      "conceito": "Resposta a incidente malware",
+      "nota": "Ordem importa"
+    },
+    {
+      "pagina": 53,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "intermediario",
+      "conceito": "Desconectar da rede se comprometido",
+      "nota": ""
+    },
+    {
+      "pagina": 54,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "intermediario",
+      "conceito": "Alerta de certificado no navegador",
+      "nota": ""
+    },
+    {
+      "pagina": 55,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "seguranca_informacao",
+      "nivel": "intermediario",
+      "conceito": "Ataques técnicos + humanos",
+      "nota": ""
+    },
+    {
+      "pagina": 56,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "intermediario",
+      "conceito": "Defesa em profundidade",
+      "nota": "Prioridade"
+    },
+    {
+      "pagina": 57,
+      "decisao": "—",
+      "formato": "—",
+      "trilha": "—",
+      "nivel": "—",
+      "conceito": "Capa bloco 2?",
+      "nota": "Verificar se só título"
+    },
+    {
+      "pagina": 58,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "seguranca_informacao",
+      "nivel": "avancado",
+      "conceito": "Vários controles ≠ imunidade",
+      "nota": "Espaçar p.56"
+    },
+    {
+      "pagina": 59,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "avancado",
+      "conceito": "Phishing + MFA ainda ajuda",
+      "nota": ""
+    },
+    {
+      "pagina": 60,
+      "decisao": "variante",
+      "formato": "verdadeiro_falso",
+      "trilha": "seguranca_informacao",
+      "nivel": "avancado",
+      "conceito": "MFA não é bala de prata",
+      "nota": "Espaçar MFA cluster"
+    },
+    {
+      "pagina": 61,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "avancado",
+      "conceito": "Link enganoso / spoofing URL",
+      "nota": ""
+    },
+    {
+      "pagina": 62,
+      "decisao": "nova",
+      "formato": "ordenacao_blocos",
+      "trilha": "seguranca_informacao",
+      "nivel": "avancado",
+      "conceito": "Analisar página phishing",
+      "nota": "Espaçar p.31"
+    },
+    {
+      "pagina": 63,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "avancado",
+      "conceito": "Patch para vulnerabilidade conhecida",
+      "nota": ""
+    },
+    {
+      "pagina": 64,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "seguranca_informacao",
+      "nivel": "avancado",
+      "conceito": "Sem evidência ≠ sem risco",
+      "nota": ""
+    },
+    {
+      "pagina": 65,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "avancado",
+      "conceito": "Menor privilégio (I/II)",
+      "nota": "Espaçar p.33; pode fundir"
+    },
+    {
+      "pagina": 66,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "avancado",
+      "conceito": "Malware com conta elevada",
+      "nota": ""
+    },
+    {
+      "pagina": 67,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "avancado",
+      "conceito": "Backup só no mesmo PC = frágil",
+      "nota": ""
+    },
+    {
+      "pagina": 68,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "avancado",
+      "conceito": "Backup offsite / separado",
+      "nota": "Espaçar p.67"
+    },
+    {
+      "pagina": 69,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "avancado",
+      "conceito": "Só antivírus ≠ seguro",
+      "nota": "Defesa em profundidade"
+    },
+    {
+      "pagina": 70,
+      "decisao": "nova",
+      "formato": "ordenacao_blocos",
+      "trilha": "seguranca_informacao",
+      "nivel": "avancado",
+      "conceito": "Camadas de defesa",
+      "nota": "Se ordem for arbitrária → MC; revisar no seed"
+    },
+    {
+      "pagina": 71,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "avancado",
+      "conceito": "Acesso legítimo ainda risco (insider)",
+      "nota": ""
+    },
+    {
+      "pagina": 72,
+      "decisao": "variante",
+      "formato": "verdadeiro_falso",
+      "trilha": "seguranca_informacao",
+      "nivel": "avancado",
+      "conceito": "Usuário autenticado pode ser risco",
+      "nota": "Espaçar p.71"
+    },
+    {
+      "pagina": 73,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "avancado",
+      "conceito": "Spear phishing",
+      "nota": ""
+    },
+    {
+      "pagina": 74,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "avancado",
+      "conceito": "CIA afirmações I/II/III",
+      "nota": "Revisão CIA"
+    },
+    {
+      "pagina": 75,
+      "decisao": "nova",
+      "formato": "ordenacao_blocos",
+      "trilha": "seguranca_informacao",
+      "nivel": "avancado",
+      "conceito": "Resposta a comprometimento Windows",
+      "nota": "Espaçar p.52"
+    },
+    {
+      "pagina": 76,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "avancado",
+      "conceito": "App grátis site não oficial",
+      "nota": ""
+    },
+    {
+      "pagina": 77,
+      "decisao": "variante",
+      "formato": "verdadeiro_falso",
+      "trilha": "seguranca_informacao",
+      "nivel": "avancado",
+      "conceito": "Software adulto/fonte ruim",
+      "nota": "Espaçar p.76"
+    },
+    {
+      "pagina": 78,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "avancado",
+      "conceito": "UAC / elevação de privilégios",
+      "nota": "Absorve fila Windows p.66–67"
+    },
+    {
+      "pagina": 79,
+      "decisao": "variante",
+      "formato": "verdadeiro_falso",
+      "trilha": "seguranca_informacao",
+      "nivel": "avancado",
+      "conceito": "Prompt UAC ≠ automaticamente seguro",
+      "nota": "Espaçar p.78"
+    },
+    {
+      "pagina": 80,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "seguranca_informacao",
+      "nivel": "avancado",
+      "conceito": "MFA reduz mas não elimina",
+      "nota": "Fechar cluster MFA; opcional"
+    }
+  ]
+}

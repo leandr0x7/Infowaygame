@@ -1,0 +1,1591 @@
+{
+  "1": {
+    "enunciado": "Básico",
+    "alts": []
+  },
+  "2": {
+    "enunciado": "A segurança digital busca proteger informações e recursos computacionais contra ameaças que possam comprometer sua utilização. Nesse contexto, um dos objetivos fundamentais da segurança da informação é preservar:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "exclusivamente a velocidade de processamento dos computadores."
+      },
+      {
+        "letter": "B",
+        "text": "a confidencialidade, a integridade e a disponibilidade das informações."
+      },
+      {
+        "letter": "C",
+        "text": "apenas os arquivos armazenados localmente."
+      },
+      {
+        "letter": "D",
+        "text": "somente as senhas utilizadas pelos usuários."
+      },
+      {
+        "letter": "E",
+        "text": "exclusivamente os equipamentos físicos."
+      }
+    ]
+  },
+  "3": {
+    "enunciado": "A confidencialidade está relacionada à garantia de que uma informação somente seja acessada por pessoas, processos ou entidades devidamente autorizados.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "4": {
+    "enunciado": "A propriedade de segurança da informação responsável por assegurar que os dados não sejam alterados indevidamente é denominada __________.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "disponibilidade"
+      },
+      {
+        "letter": "B",
+        "text": "autenticidade"
+      },
+      {
+        "letter": "C",
+        "text": "integridade"
+      },
+      {
+        "letter": "D",
+        "text": "confidencialidade"
+      },
+      {
+        "letter": "E",
+        "text": "escalabilidade"
+      }
+    ]
+  },
+  "5": {
+    "enunciado": "Um usuário deixa seu computador desbloqueado ao se afastar temporariamente de sua estação de trabalho. Considerando princípios básicos de segurança digital, essa conduta:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "elimina a necessidade de autenticação posterior."
+      },
+      {
+        "letter": "B",
+        "text": "pode permitir acesso indevido às informações disponíveis na sessão."
+      },
+      {
+        "letter": "C",
+        "text": "aumenta automaticamente a disponibilidade do sistema."
+      },
+      {
+        "letter": "D",
+        "text": "impede ataques de engenharia social."
+      },
+      {
+        "letter": "E",
+        "text": "garante a confidencialidade dos arquivos."
+      }
+    ]
+  },
+  "6": {
+    "enunciado": "Uma senha composta apenas por informações facilmente relacionadas ao usuário, como nome, data de nascimento ou nome de familiar, tende a ser mais segura do que uma senha aleatória de maior complexidade.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "7": {
+    "enunciado": "Assinale a alternativa que apresenta uma característica desejável para uma senha segura.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Ser igual ao nome de usuário."
+      },
+      {
+        "letter": "B",
+        "text": "Ser reutilizada em todos os serviços."
+      },
+      {
+        "letter": "C",
+        "text": "Conter informações públicas sobre o usuário."
+      },
+      {
+        "letter": "D",
+        "text": "Ser suficientemente longa e difícil de adivinhar."
+      },
+      {
+        "letter": "E",
+        "text": "Ser compartilhada com colegas de trabalho."
+      }
+    ]
+  },
+  "8": {
+    "enunciado": "Considere as etapas abaixo relacionadas ao tratamento de uma senha comprometida: 1. Alterar a senha comprometida. 2. Identificar que a credencial foi exposta. 3. Verificar outras contas que utilizavam a mesma senha. 4. Substituir a senha também nos demais serviços afetados. Assinale a sequência mais adequada.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "1 – 2 – 3 – 4"
+      },
+      {
+        "letter": "B",
+        "text": "2 – 1 – 3 – 4"
+      },
+      {
+        "letter": "C",
+        "text": "3 – 4 – 2 – 1"
+      },
+      {
+        "letter": "D",
+        "text": "4 – 3 – 1 – 2"
+      },
+      {
+        "letter": "E",
+        "text": "2 – 3 – 4 – 1"
+      }
+    ]
+  },
+  "9": {
+    "enunciado": "O termo phishing está associado principalmente:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "à criação de cópias de segurança."
+      },
+      {
+        "letter": "B",
+        "text": "à tentativa fraudulenta de obter informações por meio de mensagens ou páginas enganosas."
+      },
+      {
+        "letter": "C",
+        "text": "à atualização automática do sistema operacional."
+      },
+      {
+        "letter": "D",
+        "text": "à compactação de arquivos."
+      },
+      {
+        "letter": "E",
+        "text": "ao aumento da velocidade da rede."
+      }
+    ]
+  },
+  "10": {
+    "enunciado": "Uma mensagem fraudulenta pode utilizar logotipos, nomes e elementos visuais de empresas legítimas para aumentar a aparência de autenticidade.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "11": {
+    "enunciado": "O software desenvolvido especificamente para causar danos, obter acesso indevido ou realizar atividades maliciosas em um sistema é genericamente denominado __________.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "firmware"
+      },
+      {
+        "letter": "B",
+        "text": "malware"
+      },
+      {
+        "letter": "C",
+        "text": "freeware"
+      },
+      {
+        "letter": "D",
+        "text": "middleware"
+      },
+      {
+        "letter": "E",
+        "text": "shareware"
+      }
+    ]
+  },
+  "12": {
+    "enunciado": "Qual alternativa apresenta apenas exemplos de malware?",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Vírus, worm e ransomware ."
+      },
+      {
+        "letter": "B",
+        "text": "Firewall, antivírus e VPN."
+      },
+      {
+        "letter": "C",
+        "text": "Backup, firewall e autenticação multifator ."
+      },
+      {
+        "letter": "D",
+        "text": "Navegador, antivírus e sistema operacional."
+      },
+      {
+        "letter": "E",
+        "text": "Proxy, backup e criptografia."
+      }
+    ]
+  },
+  "13": {
+    "enunciado": "Todo vírus de computador necessariamente se espalha de forma independente pela rede, sem depender da execução ou interação com outro arquivo ou programa.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "14": {
+    "enunciado": "Um worm diferencia - se de um vírus tradicional principalmente porque:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "não pode causar danos ao sistema."
+      },
+      {
+        "letter": "B",
+        "text": "é exclusivamente utilizado para proteger redes."
+      },
+      {
+        "letter": "C",
+        "text": "pode possuir capacidade de propagação automática pela rede."
+      },
+      {
+        "letter": "D",
+        "text": "somente existe em dispositivos móveis."
+      },
+      {
+        "letter": "E",
+        "text": "depende obrigatoriamente de um editor de textos."
+      }
+    ]
+  },
+  "15": {
+    "enunciado": "O ransomware é um tipo de malware que pode impedir o acesso aos dados da vítima, frequentemente mediante criptografia, e exigir pagamento para suposta recuperação.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "16": {
+    "enunciado": "O uso de autenticação multifator tem como principal finalidade:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "eliminar completamente a necessidade de senhas em qualquer sistema."
+      },
+      {
+        "letter": "B",
+        "text": "adicionar diferentes fatores de verificação à autenticação."
+      },
+      {
+        "letter": "C",
+        "text": "aumentar a capacidade de armazenamento do computador."
+      },
+      {
+        "letter": "D",
+        "text": "impedir exclusivamente ataques físicos."
+      },
+      {
+        "letter": "E",
+        "text": "substituir todas as atualizações de segurança."
+      }
+    ]
+  },
+  "17": {
+    "enunciado": "Em uma autenticação multifator , os fatores podem envolver algo que o usuário __________, algo que __________ ou algo que o usuário __________.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "possui; conhece; é"
+      },
+      {
+        "letter": "B",
+        "text": "conhece; possui; é"
+      },
+      {
+        "letter": "C",
+        "text": "instala; conhece; compartilha"
+      },
+      {
+        "letter": "D",
+        "text": "possui; compartilha; instala"
+      },
+      {
+        "letter": "E",
+        "text": "conhece; instala; possui"
+      }
+    ]
+  },
+  "18": {
+    "enunciado": "Receber um código de autenticação por SMS significa, por si só, que uma conta está absolutamente protegida contra qualquer forma de comprometimento.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "19": {
+    "enunciado": "A principal finalidade de um firewall é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "substituir o sistema operacional."
+      },
+      {
+        "letter": "B",
+        "text": "controlar e filtrar determinados fluxos de comunicação de rede conforme regras estabelecidas."
+      },
+      {
+        "letter": "C",
+        "text": "criar documentos automaticamente."
+      },
+      {
+        "letter": "D",
+        "text": "recuperar arquivos apagados."
+      },
+      {
+        "letter": "E",
+        "text": "aumentar a memória RAM."
+      }
+    ]
+  },
+  "20": {
+    "enunciado": "Um firewall pode ser utilizado para controlar conexões de rede de acordo com regras previamente estabelecidas.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "21": {
+    "enunciado": "Sobre atualizações de segurança de um sistema operacional, assinale a alternativa correta.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "São desnecessárias quando o computador possui antivírus."
+      },
+      {
+        "letter": "B",
+        "text": "Podem corrigir vulnerabilidades conhecidas."
+      },
+      {
+        "letter": "C",
+        "text": "Devem ser evitadas para preservar versões antigas dos programas."
+      },
+      {
+        "letter": "D",
+        "text": "Servem somente para alterar a aparência do sistema."
+      },
+      {
+        "letter": "E",
+        "text": "Eliminam a necessidade de realizar backups."
+      }
+    ]
+  },
+  "22": {
+    "enunciado": "Manter o sistema operacional e os aplicativos atualizados pode reduzir a exposição a vulnerabilidades já conhecidas.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "23": {
+    "enunciado": "No contexto de segurança digital, um backup é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "uma cópia de dados destinada a possibilitar recuperação em caso de perda ou comprometimento."
+      },
+      {
+        "letter": "B",
+        "text": "um mecanismo exclusivo de autenticação."
+      },
+      {
+        "letter": "C",
+        "text": "um programa utilizado somente para detectar vírus."
+      },
+      {
+        "letter": "D",
+        "text": "uma forma de impedir qualquer ataque cibernético."
+      },
+      {
+        "letter": "E",
+        "text": "uma técnica utilizada exclusivamente para criptografar senhas."
+      }
+    ]
+  },
+  "24": {
+    "enunciado": "A existência de um backup significa que um computador não poderá ser infectado por ransomware .",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "25": {
+    "enunciado": "A engenharia social explora principalmente:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "falhas exclusivamente físicas em discos rígidos."
+      },
+      {
+        "letter": "B",
+        "text": "vulnerabilidades humanas para induzir comportamentos favoráveis ao atacante."
+      },
+      {
+        "letter": "C",
+        "text": "exclusivamente erros matemáticos de processadores."
+      },
+      {
+        "letter": "D",
+        "text": "apenas falhas no sistema de arquivos."
+      },
+      {
+        "letter": "E",
+        "text": "exclusivamente problemas de energia elétrica."
+      }
+    ]
+  },
+  "26": {
+    "enunciado": "A tentativa de obter informações confidenciais enganando diretamente uma pessoa, por exemplo por meio de uma falsa solicitação de suporte técnico, constitui uma forma de __________.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "virtualização"
+      },
+      {
+        "letter": "B",
+        "text": "engenharia social"
+      },
+      {
+        "letter": "C",
+        "text": "desfragmentação"
+      },
+      {
+        "letter": "D",
+        "text": "compressão"
+      },
+      {
+        "letter": "E",
+        "text": "redundância"
+      }
+    ]
+  },
+  "27": {
+    "enunciado": "INTERMEDIARIO",
+    "alts": []
+  },
+  "28": {
+    "enunciado": "Um usuário recebe um e - mail aparentemente enviado por um banco informando que sua conta será bloqueada caso ele não confirme imediatamente seus dados por meio de um link. A mensagem utiliza tom de urgência e solicita senha. A conduta mais segura é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "clicar no link e confirmar os dados."
+      },
+      {
+        "letter": "B",
+        "text": "responder ao remetente solicitando confirmação."
+      },
+      {
+        "letter": "C",
+        "text": "acessar o banco por meio de um canal oficial, sem utilizar o link recebido."
+      },
+      {
+        "letter": "D",
+        "text": "encaminhar a mensagem para outros usuários."
+      },
+      {
+        "letter": "E",
+        "text": "fornecer somente a senha, sem informar o restante dos dados."
+      }
+    ]
+  },
+  "29": {
+    "enunciado": "A utilização de HTTPS garante que o site acessado seja necessariamente legítimo e que o conteúdo apresentado não seja utilizado para aplicar golpes.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRAD O"
+      }
+    ]
+  },
+  "30": {
+    "enunciado": "Sobre HTTPS, é correto afirmar que ele:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "garante que todo conteúdo do site seja verdadeiro."
+      },
+      {
+        "letter": "B",
+        "text": "fornece proteção criptográfica à comunicação entre cliente e servidor, quando corretamente implementado."
+      },
+      {
+        "letter": "C",
+        "text": "impede qualquer tipo de phishing ."
+      },
+      {
+        "letter": "D",
+        "text": "substitui antivírus e firewall."
+      },
+      {
+        "letter": "E",
+        "text": "garante que o usuário esteja acessando uma empresa legítima."
+      }
+    ]
+  },
+  "31": {
+    "enunciado": "Considere uma situação em que um usuário suspeita que uma mensagem seja um phishing . Para analisá - la de forma prudente, considere: 1. Verificar cuidadosamente o remetente e o endereço real dos links. 2. Evitar clicar em links ou abrir anexos suspeitos. 3. Confirmar a solicitação por um canal oficial independente. 4. Caso seja confirmada como fraude, realizar o procedimento adequado de denúncia ou exclusão. A ordem mais adequada é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "2 – 1 – 3 – 4"
+      },
+      {
+        "letter": "B",
+        "text": "1 – 2 – 3 – 4"
+      },
+      {
+        "letter": "C",
+        "text": "3 – 1 – 2 – 4"
+      },
+      {
+        "letter": "D",
+        "text": "4 – 3 – 2 – 1"
+      },
+      {
+        "letter": "E",
+        "text": "1 – 3 – 4 – 2"
+      }
+    ]
+  },
+  "32": {
+    "enunciado": "A reutilização de senhas aumenta o impacto potencial de um vazamento, pois uma credencial obtida em um serviço pode ser testada em outros serviços.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "33": {
+    "enunciado": "No contexto de segurança digital, o princípio do menor privilégio recomenda que:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "todos os usuários tenham privilégios administrativos."
+      },
+      {
+        "letter": "B",
+        "text": "cada usuário receba apenas os privilégios necessários para desempenhar suas funções."
+      },
+      {
+        "letter": "C",
+        "text": "nenhum usuário utilize senha."
+      },
+      {
+        "letter": "D",
+        "text": "os arquivos sejam sempre públicos."
+      },
+      {
+        "letter": "E",
+        "text": "os sistemas operacionais sejam executados sem atualizações."
+      }
+    ]
+  },
+  "34": {
+    "enunciado": "Conceder privilégios administrativos a todos os usuários de um computador é uma prática recomendada porque elimina restrições e, consequentemente, aumenta a segurança.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRAD O"
+      }
+    ]
+  },
+  "35": {
+    "enunciado": "Em um computador com Windows utilizado por diversos usuários, qual prática tende a contribuir para a segurança?",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Utilizar uma única conta administrativa compartilhada."
+      },
+      {
+        "letter": "B",
+        "text": "Desativar mecanismos de autenticação."
+      },
+      {
+        "letter": "C",
+        "text": "Utilizar contas individuais com permissões adequadas às funções de cada usuário."
+      },
+      {
+        "letter": "D",
+        "text": "Compartilhar a senha de administrador."
+      },
+      {
+        "letter": "E",
+        "text": "Manter todos os usuários com acesso irrestrito."
+      }
+    ]
+  },
+  "36": {
+    "enunciado": "O princípio segundo o qual uma informação deve estar acessível quando necessária a usuários autorizados está relacionado à __________.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "integridade"
+      },
+      {
+        "letter": "B",
+        "text": "confidencialidade"
+      },
+      {
+        "letter": "C",
+        "text": "disponibilidade"
+      },
+      {
+        "letter": "D",
+        "text": "anonimização"
+      },
+      {
+        "letter": "E",
+        "text": "obsolescência"
+      }
+    ]
+  },
+  "37": {
+    "enunciado": "Um arquivo é alterado por uma pessoa não autorizada, mas continua acessível aos usuários. Qual propriedade da segurança da informação foi diretamente comprometida?",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Disponibilidade."
+      },
+      {
+        "letter": "B",
+        "text": "Integridade."
+      },
+      {
+        "letter": "C",
+        "text": "Confidencialidade."
+      },
+      {
+        "letter": "D",
+        "text": "Portabilidade."
+      },
+      {
+        "letter": "E",
+        "text": "Escalabilidade."
+      }
+    ]
+  },
+  "38": {
+    "enunciado": "Se uma informação permanece disponível, mas pode ser modificada por usuários não autorizados, sua integridade pode estar comprometida mesmo que sua disponibilidade seja preservada.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRAD O"
+      }
+    ]
+  },
+  "39": {
+    "enunciado": "Um funcionário recebe uma ligação de uma pessoa que se identifica como integrante da equipe de suporte de TI e solicita sua senha administrativa para “corrigir uma falha urgente”. Essa situação caracteriza principalmente:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "backup incremental."
+      },
+      {
+        "letter": "B",
+        "text": "engenharia social."
+      },
+      {
+        "letter": "C",
+        "text": "criptografia assimétrica."
+      },
+      {
+        "letter": "D",
+        "text": "redundância de dados."
+      },
+      {
+        "letter": "E",
+        "text": "autenticação multifator ."
+      }
+    ]
+  },
+  "40": {
+    "enunciado": "Um atacante pode utilizar informações disponíveis publicamente sobre uma vítima para tornar uma tentativa de engenharia social mais convincente.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRAD O"
+      }
+    ]
+  },
+  "41": {
+    "enunciado": "Um usuário conecta ao computador uma unidade USB encontrada em local público. Sob a perspectiva da segurança digital, a principal preocupação é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "a possibilidade de o dispositivo conter arquivos ou softwares maliciosos."
+      },
+      {
+        "letter": "B",
+        "text": "a obrigatoriedade de formatação do Windows."
+      },
+      {
+        "letter": "C",
+        "text": "a redução automática da capacidade do processador."
+      },
+      {
+        "letter": "D",
+        "text": "o aumento da velocidade da internet."
+      },
+      {
+        "letter": "E",
+        "text": "a alteração da resolução do monitor."
+      }
+    ]
+  },
+  "42": {
+    "enunciado": "Dispositivos removíveis desconhecidos devem ser tratados com cautela, pois podem ser utilizados como vetor para introdução de códigos maliciosos.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRAD O"
+      }
+    ]
+  },
+  "43": {
+    "enunciado": "Uma diferença importante entre autenticação e autorização é que:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "autenticação verifica identidade, enquanto autorização define permissões de acesso."
+      },
+      {
+        "letter": "B",
+        "text": "autenticação define permissões, enquanto autorização verifica identidade."
+      },
+      {
+        "letter": "C",
+        "text": "ambas são exatamente o mesmo processo."
+      },
+      {
+        "letter": "D",
+        "text": "autorização ocorre exclusivamente antes da autenticação."
+      },
+      {
+        "letter": "E",
+        "text": "autenticação é utilizada somente em redes sem fio."
+      }
+    ]
+  },
+  "44": {
+    "enunciado": "O processo destinado a verificar se determinado usuário é realmente quem afirma ser é denominado __________.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "autorização"
+      },
+      {
+        "letter": "B",
+        "text": "autenticação"
+      },
+      {
+        "letter": "C",
+        "text": "auditoria"
+      },
+      {
+        "letter": "D",
+        "text": "criptografia"
+      },
+      {
+        "letter": "E",
+        "text": "compressão"
+      }
+    ]
+  },
+  "45": {
+    "enunciado": "Depois que um usuário é autenticado, ele necessariamente possui autorização para acessar todos os recursos existentes no sistema.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRAD O"
+      }
+    ]
+  },
+  "46": {
+    "enunciado": "Um usuário possui permissão para ler determinado documento, mas não possui permissão para modificá - lo. Nesse caso, o controle de acesso está permitindo:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "somente escrita."
+      },
+      {
+        "letter": "B",
+        "text": "somente leitura."
+      },
+      {
+        "letter": "C",
+        "text": "execução administrativa."
+      },
+      {
+        "letter": "D",
+        "text": "alteração de proprietário."
+      },
+      {
+        "letter": "E",
+        "text": "exclusão obrigatória."
+      }
+    ]
+  },
+  "47": {
+    "enunciado": "A criptografia pode ser utilizada para:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "transformar dados de modo que somente entidades autorizadas, com os meios apropriados, possam recuperar seu conteúdo original."
+      },
+      {
+        "letter": "B",
+        "text": "eliminar definitivamente qualquer risco de ataque."
+      },
+      {
+        "letter": "C",
+        "text": "impedir que um computador seja furtado."
+      },
+      {
+        "letter": "D",
+        "text": "substituir a autenticação."
+      },
+      {
+        "letter": "E",
+        "text": "garantir que uma senha nunca seja descoberta."
+      }
+    ]
+  },
+  "48": {
+    "enunciado": "A criptografia, isoladamente, não elimina todos os riscos de segurança, pois sistemas criptográficos podem ser utilizados dentro de ambientes que ainda possuem outras vulnerabilidades.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "49": {
+    "enunciado": "Sobre cópias de segurança, assinale a alternativa INCORRETA .",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Backups podem auxiliar na recuperação após perda de dados."
+      },
+      {
+        "letter": "B",
+        "text": "Backups podem ser importantes em cenários envolvendo ransomware."
+      },
+      {
+        "letter": "C",
+        "text": "Uma única cópia armazenada no mesmo equipamento é uma estratégia de proteção completa contra qualquer incidente."
+      },
+      {
+        "letter": "D",
+        "text": "Backups devem ser protegidos contra acesso não autorizado."
+      },
+      {
+        "letter": "E",
+        "text": "É importante verificar se os dados podem realmente ser restaurados."
+      }
+    ]
+  },
+  "50": {
+    "enunciado": "Um backup que nunca foi testado quanto à possibilidade de restauração pode não fornecer a segurança esperada em uma situação de recuperação.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "51": {
+    "enunciado": "Uma política de segurança recomenda que usuários não instalem programas obtidos de fontes desconhecidas. O principal objetivo dessa recomendação é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "reduzir o risco de execução de software malicioso ou adulterado."
+      },
+      {
+        "letter": "B",
+        "text": "aumentar a capacidade do disco."
+      },
+      {
+        "letter": "C",
+        "text": "impedir a atualização do Windows."
+      },
+      {
+        "letter": "D",
+        "text": "eliminar a necessidade de antivírus."
+      },
+      {
+        "letter": "E",
+        "text": "aumentar a velocidade do processador."
+      }
+    ]
+  },
+  "52": {
+    "enunciado": "Em uma abordagem básica de resposta a um incidente envolvendo possível malware, considere: 1. Identificar sinais de comprometimento. 2. Isolar o equipamento quando apropriado. 3. Investigar e realizar procedimentos de recuperação. 4. Adotar medidas para reduzir a possibilidade de recorrência. A sequência lógica é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "1 – 2 – 3 – 4"
+      },
+      {
+        "letter": "B",
+        "text": "2 – 1 – 4 – 3"
+      },
+      {
+        "letter": "C",
+        "text": "3 – 2 – 1 – 4"
+      },
+      {
+        "letter": "D",
+        "text": "4 – 3 – 2 – 1"
+      },
+      {
+        "letter": "E",
+        "text": "1 – 3 – 2 – 4"
+      }
+    ]
+  },
+  "53": {
+    "enunciado": "Desconectar um computador suspeito de comprometimento da rede pode, dependendo do incidente, contribuir para limitar determinadas formas de comunicação do malware.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRAD O"
+      }
+    ]
+  },
+  "54": {
+    "enunciado": "Um navegador apresenta um alerta indicando que o certificado de segurança de determinado site não pôde ser validado. A atitude mais prudente é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "ignorar o alerta sempre que o site parecer visualmente legítimo."
+      },
+      {
+        "letter": "B",
+        "text": "inserir imediatamente dados bancários."
+      },
+      {
+        "letter": "C",
+        "text": "investigar a causa do alerta antes de prosseguir."
+      },
+      {
+        "letter": "D",
+        "text": "desativar os mecanismos de segurança do navegador."
+      },
+      {
+        "letter": "E",
+        "text": "instalar qualquer certificado sugerido por uma página desconhecida."
+      }
+    ]
+  },
+  "55": {
+    "enunciado": "Ataques de segurança digital podem explorar tanto vulnerabilidades técnicas quanto falhas humanas e organizacionais.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRAD O"
+      }
+    ]
+  },
+  "56": {
+    "enunciado": "Qual das situações representa melhor uma política de defesa em profundidade ?",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "Confiar exclusivamente em um antivírus."
+      },
+      {
+        "letter": "B",
+        "text": "Utilizar múltiplas camadas de proteção, como controle de acesso, atualizações, firewall, backups e conscientização dos usuários."
+      },
+      {
+        "letter": "C",
+        "text": "Utilizar apenas senhas longas."
+      },
+      {
+        "letter": "D",
+        "text": "Bloquear completamente o acesso à internet de todos os computadores."
+      },
+      {
+        "letter": "E",
+        "text": "Utilizar somente criptografia. Gabarito: B"
+      }
+    ]
+  },
+  "57": {
+    "enunciado": "AVANÇADO",
+    "alts": []
+  },
+  "58": {
+    "enunciado": "A utilização simultânea de diversos mecanismos de segurança garante que um sistema esteja imune a ataques, desde que pelo menos um deles permaneça funcionando.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRAD O"
+      }
+    ]
+  },
+  "59": {
+    "enunciado": "Um atacante obtém a senha de um usuário por meio de phishing . A conta utiliza autenticação multifator baseada em um segundo fator. Nesse cenário, é correto afirmar que:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "o phishing deixa de representar qualquer risco."
+      },
+      {
+        "letter": "B",
+        "text": "a autenticação multifator pode dificultar o comprometimento, embora determinados ataques possam tentar contornar ou explorar o segundo fator."
+      },
+      {
+        "letter": "C",
+        "text": "a senha obtida torna automaticamente o segundo fator inútil."
+      },
+      {
+        "letter": "D",
+        "text": "o usuário não precisa mais verificar mensagens recebidas."
+      },
+      {
+        "letter": "E",
+        "text": "o segundo fator impede qualquer tipo de fraude."
+      }
+    ]
+  },
+  "60": {
+    "enunciado": "A autenticação multifator constitui uma camada adicional de proteção, mas não deve ser interpretada como garantia absoluta contra comprometimento de contas.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRAD O"
+      }
+    ]
+  },
+  "61": {
+    "enunciado": "Um usuário recebe uma mensagem com um link que aparenta direcioná - lo para determinado serviço, mas o endereço real do link aponta para um domínio diferente. Essa característica deve ser considerada:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "evidência suficiente para concluir, sem qualquer outra análise, que o computador está infectado."
+      },
+      {
+        "letter": "B",
+        "text": "um possível indicador de phishing ou fraude."
+      },
+      {
+        "letter": "C",
+        "text": "prova de que o site é legítimo."
+      },
+      {
+        "letter": "D",
+        "text": "um mecanismo normal de backup."
+      },
+      {
+        "letter": "E",
+        "text": "uma característica obrigatória do HTTPS."
+      }
+    ]
+  },
+  "62": {
+    "enunciado": "Um processo de análise de uma possível página de phishing pode seguir as seguintes ações: 1. Examinar o endereço real do site. 2. Evitar inserir credenciais enquanto houver dúvida. 3. Confirmar o serviço por meio de um canal oficial. 4. Prosseguir somente após verificar a legitimidade da página. Assinale a sequência mais apropriada.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "1 – 2 – 3 – 4"
+      },
+      {
+        "letter": "B",
+        "text": "2 – 1 – 4 – 3"
+      },
+      {
+        "letter": "C",
+        "text": "4 – 3 – 2 – 1"
+      },
+      {
+        "letter": "D",
+        "text": "3 – 4 – 1 – 2"
+      },
+      {
+        "letter": "E",
+        "text": "1 – 3 – 4 – 2"
+      }
+    ]
+  },
+  "63": {
+    "enunciado": "Um sistema apresenta uma vulnerabilidade conhecida para a qual já existe uma atualização de segurança. O administrador decide não aplicar a correção porque “nenhum ataque foi observado até o momento”. Essa decisão:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "elimina o risco por ausência de incidentes anteriores."
+      },
+      {
+        "letter": "B",
+        "text": "é adequada porque vulnerabilidades conhecidas não representam ameaça."
+      },
+      {
+        "letter": "C",
+        "text": "mantém uma exposição desnecessária a uma vulnerabilidade conhecida."
+      },
+      {
+        "letter": "D",
+        "text": "substitui a necessidade de monitoramento."
+      },
+      {
+        "letter": "E",
+        "text": "aumenta automaticamente a confidencialidade."
+      }
+    ]
+  },
+  "64": {
+    "enunciado": "A ausência de evidência de exploração de uma vulnerabilidade não significa necessariamente ausência de risco.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRAD O"
+      }
+    ]
+  },
+  "65": {
+    "enunciado": "Em relação ao princípio do menor privilégio, considere: I. Um usuário deve receber somente as permissões necessárias para sua função. II. Privilégios administrativos devem ser concedidos indiscriminadamente para facilitar tarefas. III. Reduzir privilégios pode limitar o impacto de determinados comprometimentos. Está correto o que se afirma em:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "I apenas."
+      },
+      {
+        "letter": "B",
+        "text": "II apenas."
+      },
+      {
+        "letter": "C",
+        "text": "I e III apenas."
+      },
+      {
+        "letter": "D",
+        "text": "II e III apenas."
+      },
+      {
+        "letter": "E",
+        "text": "I, II e III."
+      }
+    ]
+  },
+  "66": {
+    "enunciado": "Caso um malware seja executado utilizando uma conta com privilégios elevados, suas possibilidades de causar alterações no sistema podem ser maiores do que seriam com privilégios restritos, dependendo das características do ambiente.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRAD A"
+      }
+    ]
+  },
+  "67": {
+    "enunciado": "Uma organização armazena seus backups exclusivamente em uma pasta do mesmo computador que contém os arquivos originais. Após uma infecção por ransomware , tanto os arquivos originais quanto os backups são criptografados. A principal falha dessa estratégia foi:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "utilização de autenticação multifator ."
+      },
+      {
+        "letter": "B",
+        "text": "ausência de segregação adequada das cópias de segurança."
+      },
+      {
+        "letter": "C",
+        "text": "excesso de disponibilidade."
+      },
+      {
+        "letter": "D",
+        "text": "uso obrigatório de firewall."
+      },
+      {
+        "letter": "E",
+        "text": "utilização de senhas diferentes."
+      }
+    ]
+  },
+  "68": {
+    "enunciado": "Para aumentar a resiliência contra determinados incidentes, backups podem ser mantidos em locais ou meios separados do sistema principal, reduzindo a possibilidade de comprometimento simultâneo.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "69": {
+    "enunciado": "Um usuário afirma: “Meu computador está seguro porque tenho antivírus instalado”. A avaliação mais adequada dessa afirmação é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "correta, pois o antivírus elimina todos os riscos."
+      },
+      {
+        "letter": "B",
+        "text": "correta apenas se o computador utilizar Windows."
+      },
+      {
+        "letter": "C",
+        "text": "incompleta, pois segurança depende de múltiplos controles e comportamentos, além da proteção antimalware ."
+      },
+      {
+        "letter": "D",
+        "text": "incorreta porque antivírus não possui nenhuma utilidade."
+      },
+      {
+        "letter": "E",
+        "text": "correta apenas quando não há acesso à internet."
+      }
+    ]
+  },
+  "70": {
+    "enunciado": "A estratégia de utilizar diferentes controles de segurança de modo que a falha de uma camada não implique necessariamente no comprometimento imediato de todo o ambiente é conhecida como defesa em __________.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "superfície"
+      },
+      {
+        "letter": "B",
+        "text": "profundidade"
+      },
+      {
+        "letter": "C",
+        "text": "sequência"
+      },
+      {
+        "letter": "D",
+        "text": "isolamento"
+      },
+      {
+        "letter": "E",
+        "text": "redundância"
+      }
+    ]
+  },
+  "71": {
+    "enunciado": "Questão 70 — Múltipla escolha Em uma análise de segurança, um usuário possui acesso legítimo a determinado arquivo confidencial, mas posteriormente copia o arquivo para um local não autorizado. Nesse caso, a situação demonstra que:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "autenticação e autorização tornam impossível o uso indevido de informações por usuários legítimos."
+      },
+      {
+        "letter": "B",
+        "text": "controles de acesso podem precisar ser complementados por outros mecanismos de monitoramento e proteção."
+      },
+      {
+        "letter": "C",
+        "text": "a confidencialidade deixa de ser relevante após a autenticação."
+      },
+      {
+        "letter": "D",
+        "text": "apenas o firewall pode impedir o problema."
+      },
+      {
+        "letter": "E",
+        "text": "backups impedem a cópia não autorizada."
+      }
+    ]
+  },
+  "72": {
+    "enunciado": "Um usuário autenticado pode representar um risco de segurança, seja por ação intencional, seja por erro, comprometimento de sua conta ou manipulação por engenharia social.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRAD O"
+      }
+    ]
+  },
+  "73": {
+    "enunciado": "Um atacante envia uma mensagem cuidadosamente personalizada utilizando o nome do destinatário, informações sobre seu cargo e referência a um projeto real da organização. A técnica empregada representa principalmente:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "phishing genérico sem personalização."
+      },
+      {
+        "letter": "B",
+        "text": "engenharia social direcionada."
+      },
+      {
+        "letter": "C",
+        "text": "backup diferencial."
+      },
+      {
+        "letter": "D",
+        "text": "criptografia de disco."
+      },
+      {
+        "letter": "E",
+        "text": "autenticação biométrica. Gabarito: B"
+      }
+    ]
+  },
+  "74": {
+    "enunciado": "Considere as afirmações: I. Confidencialidade está relacionada ao acesso autorizado à informação. II. Integridade está relacionada à manutenção da exatidão e consistência da informação. III. Disponibilidade está relacionada ao acesso à informação quando necessário e autorizado. Está correto o que se afirma em:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "I apenas."
+      },
+      {
+        "letter": "B",
+        "text": "II apenas."
+      },
+      {
+        "letter": "C",
+        "text": "I e II apenas."
+      },
+      {
+        "letter": "D",
+        "text": "II e III apenas."
+      },
+      {
+        "letter": "E",
+        "text": "I, II e III."
+      }
+    ]
+  },
+  "75": {
+    "enunciado": "Considere um cenário em que uma organização detecta possível comprometimento de uma estação Windows. Entre as ações abaixo: 1. Identificar e avaliar o incidente. 2. Conter o incidente, quando apropriado. 3. Erradicar a causa e recuperar o ambiente. 4. Avaliar o ocorrido e implementar melhorias. A sequência mais coerente de resposta é:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "1 – 2 – 3 – 4"
+      },
+      {
+        "letter": "B",
+        "text": "2 – 3 – 1 – 4"
+      },
+      {
+        "letter": "C",
+        "text": "4 – 1 – 2 – 3"
+      },
+      {
+        "letter": "D",
+        "text": "3 – 2 – 4 – 1"
+      },
+      {
+        "letter": "E",
+        "text": "1 – 3 – 2 – 4"
+      }
+    ]
+  },
+  "76": {
+    "enunciado": "Um usuário instala um aplicativo aparentemente gratuito obtido em um site não oficial. O programa funciona normalmente, mas também instala componentes adicionais sem informar claramente o usuário. “Do ponto de vista da segurança, essa situação demonstra principalmente a importância de:”",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "instalar softwares somente de fontes confiáveis e verificar o que está sendo instalado."
+      },
+      {
+        "letter": "B",
+        "text": "desativar todas as atualizações."
+      },
+      {
+        "letter": "C",
+        "text": "utilizar a mesma senha em todos os serviços."
+      },
+      {
+        "letter": "D",
+        "text": "conceder privilégios administrativos a todos os aplicativos."
+      },
+      {
+        "letter": "E",
+        "text": "ignorar alertas do sistema operacional."
+      }
+    ]
+  },
+  "77": {
+    "enunciado": "Um software legítimo obtido de uma fonte não confiável pode representar risco caso tenha sido adulterado ou substituído por uma versão maliciosa.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRAD O"
+      }
+    ]
+  },
+  "78": {
+    "enunciado": "Em um ambiente Windows, determinado usuário recebe uma solicitação de elevação de privilégios para que um programa possa realizar alterações no sistema. Considerando boas práticas de segurança, o usuário deve:",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "sempre aceitar a solicitação, pois ela é proveniente do próprio Windows."
+      },
+      {
+        "letter": "B",
+        "text": "rejeitar todas as solicitações sem analisar o contexto."
+      },
+      {
+        "letter": "C",
+        "text": "verificar a origem e a necessidade da ação antes de conceder privilégios elevados."
+      },
+      {
+        "letter": "D",
+        "text": "fornecer sua senha a qualquer programa que solicite acesso."
+      },
+      {
+        "letter": "E",
+        "text": "desativar permanentemente os mecanismos de controle de conta."
+      }
+    ]
+  },
+  "79": {
+    "enunciado": "O simples fato de uma solicitação de elevação de privilégios ser apresentada pelo sistema operacional não significa que o programa que a solicitou seja necessariamente confiável.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  },
+  "80": {
+    "enunciado": "A autenticação multifator reduz o risco de comprometimento de contas, mas não elimina a possibilidade de ataques que explorem outros fatores ou mecanismos de acesso.",
+    "alts": [
+      {
+        "letter": "A",
+        "text": "CERTO"
+      },
+      {
+        "letter": "B",
+        "text": "ERRADO"
+      }
+    ]
+  }
+}

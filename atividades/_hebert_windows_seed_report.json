@@ -1,0 +1,709 @@
+{
+  "migration": "supabase/migrations/20260820_seed_hebert_windows.sql",
+  "total_questoes": 60,
+  "licoes": 12,
+  "lessons": [
+    {
+      "titulo": "Arquivos e interface",
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "qids": [
+        "d8d8d8d8-0000-4000-8000-000000000001",
+        "d8d8d8d8-0000-4000-8000-000000000002",
+        "d8d8d8d8-0000-4000-8000-000000000003",
+        "d8d8d8d8-0000-4000-8000-000000000004",
+        "d8d8d8d8-0000-4000-8000-000000000005"
+      ]
+    },
+    {
+      "titulo": "Mouse, teclado e busca",
+      "pages": [
+        9,
+        10,
+        11,
+        15,
+        17
+      ],
+      "qids": [
+        "d8d8d8d8-0000-4000-8000-000000000006",
+        "d8d8d8d8-0000-4000-8000-000000000007",
+        "d8d8d8d8-0000-4000-8000-000000000008",
+        "d8d8d8d8-0000-4000-8000-000000000009",
+        "d8d8d8d8-0000-4000-8000-000000000010"
+      ]
+    },
+    {
+      "titulo": "Atalhos e organização na tela",
+      "pages": [
+        12,
+        14,
+        16,
+        19,
+        22
+      ],
+      "qids": [
+        "d8d8d8d8-0000-4000-8000-000000000011",
+        "d8d8d8d8-0000-4000-8000-000000000012",
+        "d8d8d8d8-0000-4000-8000-000000000013",
+        "d8d8d8d8-0000-4000-8000-000000000014",
+        "d8d8d8d8-0000-4000-8000-000000000015"
+      ]
+    },
+    {
+      "titulo": "Tipos de arquivo e linha de comando",
+      "pages": [
+        24,
+        26,
+        31,
+        32,
+        33
+      ],
+      "qids": [
+        "d8d8d8d8-0000-4000-8000-000000000016",
+        "d8d8d8d8-0000-4000-8000-000000000017",
+        "d8d8d8d8-0000-4000-8000-000000000018",
+        "d8d8d8d8-0000-4000-8000-000000000019",
+        "d8d8d8d8-0000-4000-8000-000000000020"
+      ]
+    },
+    {
+      "titulo": "Clipboard, projeção e ajuste de janelas",
+      "pages": [
+        21,
+        34,
+        35,
+        36,
+        37
+      ],
+      "qids": [
+        "d8d8d8d8-0000-4000-8000-000000000021",
+        "d8d8d8d8-0000-4000-8000-000000000022",
+        "d8d8d8d8-0000-4000-8000-000000000023",
+        "d8d8d8d8-0000-4000-8000-000000000024",
+        "d8d8d8d8-0000-4000-8000-000000000025"
+      ]
+    },
+    {
+      "titulo": "Monitores, drivers e foco",
+      "pages": [
+        38,
+        40,
+        42,
+        43,
+        44
+      ],
+      "qids": [
+        "d8d8d8d8-0000-4000-8000-000000000026",
+        "d8d8d8d8-0000-4000-8000-000000000027",
+        "d8d8d8d8-0000-4000-8000-000000000028",
+        "d8d8d8d8-0000-4000-8000-000000000029",
+        "d8d8d8d8-0000-4000-8000-000000000030"
+      ]
+    },
+    {
+      "titulo": "Energia, contas e configurações rápidas",
+      "pages": [
+        39,
+        45,
+        47,
+        50,
+        51
+      ],
+      "qids": [
+        "d8d8d8d8-0000-4000-8000-000000000031",
+        "d8d8d8d8-0000-4000-8000-000000000032",
+        "d8d8d8d8-0000-4000-8000-000000000033",
+        "d8d8d8d8-0000-4000-8000-000000000034",
+        "d8d8d8d8-0000-4000-8000-000000000035"
+      ]
+    },
+    {
+      "titulo": "Atualização e configuração do sistema",
+      "pages": [
+        46,
+        52,
+        53,
+        54,
+        55
+      ],
+      "qids": [
+        "d8d8d8d8-0000-4000-8000-000000000036",
+        "d8d8d8d8-0000-4000-8000-000000000037",
+        "d8d8d8d8-0000-4000-8000-000000000038",
+        "d8d8d8d8-0000-4000-8000-000000000039",
+        "d8d8d8d8-0000-4000-8000-000000000040"
+      ]
+    },
+    {
+      "titulo": "Ferramentas administrativas",
+      "pages": [
+        56,
+        58,
+        59,
+        60,
+        68
+      ],
+      "qids": [
+        "d8d8d8d8-0000-4000-8000-000000000041",
+        "d8d8d8d8-0000-4000-8000-000000000042",
+        "d8d8d8d8-0000-4000-8000-000000000043",
+        "d8d8d8d8-0000-4000-8000-000000000044",
+        "d8d8d8d8-0000-4000-8000-000000000045"
+      ]
+    },
+    {
+      "titulo": "Shell, registro e transferência entre discos",
+      "pages": [
+        57,
+        70,
+        72,
+        73,
+        74
+      ],
+      "qids": [
+        "d8d8d8d8-0000-4000-8000-000000000046",
+        "d8d8d8d8-0000-4000-8000-000000000047",
+        "d8d8d8d8-0000-4000-8000-000000000048",
+        "d8d8d8d8-0000-4000-8000-000000000049",
+        "d8d8d8d8-0000-4000-8000-000000000050"
+      ]
+    },
+    {
+      "titulo": "Inicialização, serviços e manutenção",
+      "pages": [
+        71,
+        75,
+        76,
+        78,
+        80
+      ],
+      "qids": [
+        "d8d8d8d8-0000-4000-8000-000000000051",
+        "d8d8d8d8-0000-4000-8000-000000000052",
+        "d8d8d8d8-0000-4000-8000-000000000053",
+        "d8d8d8d8-0000-4000-8000-000000000054",
+        "d8d8d8d8-0000-4000-8000-000000000055"
+      ]
+    },
+    {
+      "titulo": "Comandos e reparo do sistema",
+      "pages": [
+        81,
+        82,
+        83,
+        84,
+        41
+      ],
+      "qids": [
+        "d8d8d8d8-0000-4000-8000-000000000056",
+        "d8d8d8d8-0000-4000-8000-000000000057",
+        "d8d8d8d8-0000-4000-8000-000000000058",
+        "d8d8d8d8-0000-4000-8000-000000000059",
+        "d8d8d8d8-0000-4000-8000-000000000060"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "page": 2,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000001",
+      "tipo": "verdadeiro_falso",
+      "dif": "basico",
+      "conceito": "Delete → Lixeira",
+      "lesson": "Arquivos e interface"
+    },
+    {
+      "page": 3,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000002",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Botão Restaurar",
+      "lesson": "Arquivos e interface"
+    },
+    {
+      "page": 4,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000003",
+      "tipo": "complete_lacuna",
+      "dif": "basico",
+      "conceito": "Win+A notificações",
+      "lesson": "Arquivos e interface"
+    },
+    {
+      "page": 5,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000004",
+      "tipo": "ordenacao_blocos",
+      "dif": "basico",
+      "conceito": "Criar pasta (passos)",
+      "lesson": "Arquivos e interface"
+    },
+    {
+      "page": 6,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000005",
+      "tipo": "verdadeiro_falso",
+      "dif": "basico",
+      "conceito": "Atalho ≠ cópia do arquivo",
+      "lesson": "Arquivos e interface"
+    },
+    {
+      "page": 9,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000006",
+      "tipo": "verdadeiro_falso",
+      "dif": "basico",
+      "conceito": "Duplo clique abre com app associado",
+      "lesson": "Mouse, teclado e busca"
+    },
+    {
+      "page": 10,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000007",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Tecla Esc (cancelar)",
+      "lesson": "Mouse, teclado e busca"
+    },
+    {
+      "page": 11,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000008",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Menu de contexto (botão direito)",
+      "lesson": "Mouse, teclado e busca"
+    },
+    {
+      "page": 15,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000009",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Win+S Pesquisa",
+      "lesson": "Mouse, teclado e busca"
+    },
+    {
+      "page": 17,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000010",
+      "tipo": "verdadeiro_falso",
+      "dif": "basico",
+      "conceito": "Win10 vs Win11 (UI muda, conceitos iguais)",
+      "lesson": "Mouse, teclado e busca"
+    },
+    {
+      "page": 12,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000011",
+      "tipo": "complete_lacuna",
+      "dif": "basico",
+      "conceito": "Win+L bloquear",
+      "lesson": "Atalhos e organização na tela"
+    },
+    {
+      "page": 14,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000012",
+      "tipo": "complete_lacuna",
+      "dif": "basico",
+      "conceito": "Alt+Tab → janelas",
+      "lesson": "Atalhos e organização na tela"
+    },
+    {
+      "page": 16,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000013",
+      "tipo": "ordenacao_blocos",
+      "dif": "basico",
+      "conceito": "Abrir arquivo de Downloads",
+      "lesson": "Atalhos e organização na tela"
+    },
+    {
+      "page": 19,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000014",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Snap Layouts (finalidade)",
+      "lesson": "Atalhos e organização na tela"
+    },
+    {
+      "page": 22,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000015",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Copiar vs recortar",
+      "lesson": "Atalhos e organização na tela"
+    },
+    {
+      "page": 24,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000016",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Extensão = tipo/app associado",
+      "lesson": "Tipos de arquivo e linha de comando"
+    },
+    {
+      "page": 26,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000017",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Win+Shift+S captura",
+      "lesson": "Tipos de arquivo e linha de comando"
+    },
+    {
+      "page": 31,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000018",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "NTFS permissões/journaling",
+      "lesson": "Tipos de arquivo e linha de comando"
+    },
+    {
+      "page": 32,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000019",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "O que é Prompt (cmd)",
+      "lesson": "Tipos de arquivo e linha de comando"
+    },
+    {
+      "page": 33,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000020",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Win+R Executar",
+      "lesson": "Tipos de arquivo e linha de comando"
+    },
+    {
+      "page": 21,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000021",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Win+Z Snap Layouts",
+      "lesson": "Clipboard, projeção e ajuste de janelas"
+    },
+    {
+      "page": 34,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000022",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Clipboard guarda copiado/recortado",
+      "lesson": "Clipboard, projeção e ajuste de janelas"
+    },
+    {
+      "page": 35,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000023",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Win+V histórico clipboard",
+      "lesson": "Clipboard, projeção e ajuste de janelas"
+    },
+    {
+      "page": 36,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000024",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Win+P projeção",
+      "lesson": "Clipboard, projeção e ajuste de janelas"
+    },
+    {
+      "page": 37,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000025",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Win+H digitação por voz",
+      "lesson": "Clipboard, projeção e ajuste de janelas"
+    },
+    {
+      "page": 38,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000026",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Monitores: Estender",
+      "lesson": "Monitores, drivers e foco"
+    },
+    {
+      "page": 40,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000027",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Gerenciador de Dispositivos",
+      "lesson": "Monitores, drivers e foco"
+    },
+    {
+      "page": 42,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000028",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "O que é driver",
+      "lesson": "Monitores, drivers e foco"
+    },
+    {
+      "page": 43,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000029",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Não Perturbe",
+      "lesson": "Monitores, drivers e foco"
+    },
+    {
+      "page": 44,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000030",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Modo Avião",
+      "lesson": "Monitores, drivers e foco"
+    },
+    {
+      "page": 39,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000031",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Monitores: Duplicar",
+      "lesson": "Energia, contas e configurações rápidas"
+    },
+    {
+      "page": 45,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000032",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Suspender vs desligar",
+      "lesson": "Energia, contas e configurações rápidas"
+    },
+    {
+      "page": 47,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000033",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Inicialização Rápida",
+      "lesson": "Energia, contas e configurações rápidas"
+    },
+    {
+      "page": 50,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000034",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Quick Settings",
+      "lesson": "Energia, contas e configurações rápidas"
+    },
+    {
+      "page": 51,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000035",
+      "tipo": "verdadeiro_falso",
+      "dif": "basico",
+      "conceito": "Contas com arquivos separados",
+      "lesson": "Energia, contas e configurações rápidas"
+    },
+    {
+      "page": 46,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000036",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Hibernação",
+      "lesson": "Atualização e configuração do sistema"
+    },
+    {
+      "page": 52,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000037",
+      "tipo": "complete_lacuna",
+      "dif": "avancado",
+      "conceito": "msconfig = Config. do Sistema",
+      "lesson": "Atualização e configuração do sistema"
+    },
+    {
+      "page": 53,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000038",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "shutdown (desligar/reiniciar)",
+      "lesson": "Atualização e configuração do sistema"
+    },
+    {
+      "page": 54,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000039",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "Windows Update (+drivers)",
+      "lesson": "Atualização e configuração do sistema"
+    },
+    {
+      "page": 55,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000040",
+      "tipo": "ordenacao_blocos",
+      "dif": "intermediario",
+      "conceito": "Fluxo Windows Update",
+      "lesson": "Atualização e configuração do sistema"
+    },
+    {
+      "page": 56,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000041",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Visualizador de Eventos",
+      "lesson": "Ferramentas administrativas"
+    },
+    {
+      "page": 58,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000042",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Agendador de Tarefas",
+      "lesson": "Ferramentas administrativas"
+    },
+    {
+      "page": 59,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000043",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "Atributos Somente leitura / Oculto",
+      "lesson": "Ferramentas administrativas"
+    },
+    {
+      "page": 60,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000044",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Impressoras e dispositivos",
+      "lesson": "Ferramentas administrativas"
+    },
+    {
+      "page": 68,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000045",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Modo de Segurança",
+      "lesson": "Ferramentas administrativas"
+    },
+    {
+      "page": 57,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000046",
+      "tipo": "verdadeiro_falso",
+      "dif": "avancado",
+      "conceito": "Logs ajudam investigar",
+      "lesson": "Shell, registro e transferência entre discos"
+    },
+    {
+      "page": 70,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000047",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Arrastar C:→D: copia",
+      "lesson": "Shell, registro e transferência entre discos"
+    },
+    {
+      "page": 72,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000048",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "O que é PowerShell",
+      "lesson": "Shell, registro e transferência entre discos"
+    },
+    {
+      "page": 73,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000049",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "regedit.exe",
+      "lesson": "Shell, registro e transferência entre discos"
+    },
+    {
+      "page": 74,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000050",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "ipconfig",
+      "lesson": "Shell, registro e transferência entre discos"
+    },
+    {
+      "page": 71,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000051",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Ctrl+arrastar força cópia",
+      "lesson": "Inicialização, serviços e manutenção"
+    },
+    {
+      "page": 75,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000052",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Processos vs serviços",
+      "lesson": "Inicialização, serviços e manutenção"
+    },
+    {
+      "page": 76,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000053",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Apps na Inicialização (Task Mgr)",
+      "lesson": "Inicialização, serviços e manutenção"
+    },
+    {
+      "page": 78,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000054",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Restauração do Sistema",
+      "lesson": "Inicialização, serviços e manutenção"
+    },
+    {
+      "page": 80,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000055",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "chkdsk",
+      "lesson": "Inicialização, serviços e manutenção"
+    },
+    {
+      "page": 81,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000056",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "sfc /scannow",
+      "lesson": "Comandos e reparo do sistema"
+    },
+    {
+      "page": 82,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000057",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "hostname",
+      "lesson": "Comandos e reparo do sistema"
+    },
+    {
+      "page": 83,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000058",
+      "tipo": "resposta_digitada",
+      "dif": "basico",
+      "conceito": "Comando dir",
+      "lesson": "Comandos e reparo do sistema"
+    },
+    {
+      "page": 84,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000059",
+      "tipo": "resposta_digitada",
+      "dif": "basico",
+      "conceito": "Comando cd",
+      "lesson": "Comandos e reparo do sistema"
+    },
+    {
+      "page": 41,
+      "qid": "d8d8d8d8-0000-4000-8000-000000000060",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Driver → Ger. Dispositivos",
+      "lesson": "Comandos e reparo do sistema"
+    }
+  ],
+  "skipped_security": [
+    48,
+    49,
+    64,
+    65,
+    66,
+    67
+  ],
+  "skipped_saturated": [
+    13,
+    20,
+    23,
+    25,
+    28,
+    63
+  ]
+}

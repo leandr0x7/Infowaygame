@@ -1,0 +1,440 @@
+{
+  "resumo": {
+    "—": 3,
+    "variante": 8,
+    "nova": 32
+  },
+  "lote1_count": 40,
+  "rows": [
+    {
+      "pagina": 1,
+      "decisao": "—",
+      "formato": "—",
+      "trilha": "—",
+      "nivel": "—",
+      "conceito": "Capa Básico",
+      "nota": "Só título",
+      "enunciado_curto": "Básico"
+    },
+    {
+      "pagina": 2,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "workspace",
+      "nivel": "basico",
+      "conceito": "Serviços do Workspace",
+      "nota": "Banco já define Workspace; lista só apps Google",
+      "enunciado_curto": "O Google Workspace é um conjunto de serviços voltados à produtividade e colaboração, disponibilizados principalmente em ambiente de computação em nuvem. Assinale a alternativa que "
+    },
+    {
+      "pagina": 3,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "workspace",
+      "nivel": "basico",
+      "conceito": "Drive aceita outros arquivos",
+      "nota": "Nuance: não é exclusivo Docs/Sheets/Slides",
+      "enunciado_curto": "O Google Drive é utilizado exclusivamente para armazenar arquivos criados pelos aplicativos Google Docs , Google Sheets e Google Slides, não permitindo o armazenamento de arquivos "
+    },
+    {
+      "pagina": 4,
+      "decisao": "nova",
+      "formato": "complete_lacuna",
+      "trilha": "workspace",
+      "nivel": "basico",
+      "conceito": "Gmail = e-mail",
+      "nota": "Pouco nomeado no banco atual",
+      "enunciado_curto": "No Google Workspace , o serviço destinado principalmente ao envio, recebimento e gerenciamento de mensagens eletrônicas é o __________."
+    },
+    {
+      "pagina": 5,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "workspace",
+      "nivel": "basico",
+      "conceito": "Docs colaborativo",
+      "nota": "Banco já Docs vs Word / trabalho em grupo",
+      "enunciado_curto": "Um usuário precisa criar um documento de texto que possa ser editado simultaneamente por várias pessoas, sem que seja necessário enviar diferentes versões do arquivo por e - mail. "
+    },
+    {
+      "pagina": 6,
+      "decisao": "variante",
+      "formato": "verdadeiro_falso",
+      "trilha": "workspace",
+      "nivel": "basico",
+      "conceito": "Drive compartilhável",
+      "nota": "Banco cobre compartilhar pasta/arquivo",
+      "enunciado_curto": "No Google Workspace , um arquivo armazenado no Google Drive pode ser compartilhado com outras pessoas mediante diferentes níveis de permissão, conforme as configurações disponíveis"
+    },
+    {
+      "pagina": 7,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "workspace",
+      "nivel": "basico",
+      "conceito": "Google Sheets",
+      "nota": "Banco já tem lacuna Sheets",
+      "enunciado_curto": "No Google Workspace , o serviço utilizado para criação de planilhas eletrônicas é o:"
+    },
+    {
+      "pagina": 8,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "workspace",
+      "nivel": "basico",
+      "conceito": "Google Meet",
+      "nota": "Banco já Meet/reunião",
+      "enunciado_curto": "Uma empresa deseja realizar uma reunião por videoconferência com funcionários que trabalham remotamente. O serviço do Google Workspace mais diretamente relacionado a essa finalidad"
+    },
+    {
+      "pagina": 9,
+      "decisao": "variante",
+      "formato": "complete_lacuna",
+      "trilha": "workspace",
+      "nivel": "basico",
+      "conceito": "Google Slides",
+      "nota": "Banco já Apresentações",
+      "enunciado_curto": "O serviço do Google Workspace voltado à criação de apresentações de slides é denominado __________."
+    },
+    {
+      "pagina": 10,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "workspace",
+      "nivel": "basico",
+      "conceito": "Associação INCORRETA (Forms≠vídeo)",
+      "nota": "Discriminação útil",
+      "enunciado_curto": "Assinale a alternativa que apresenta uma associação INCORRETA ."
+    },
+    {
+      "pagina": 11,
+      "decisao": "variante",
+      "formato": "verdadeiro_falso",
+      "trilha": "workspace",
+      "nivel": "basico",
+      "conceito": "Colaboração em tempo real",
+      "nota": "Já coberto",
+      "enunciado_curto": "Uma das características fundamentais do Google Workspace é possibilitar o trabalho colaborativo em arquivos, permitindo que diferentes usuários trabalhem sobre um mesmo documento, "
+    },
+    {
+      "pagina": 12,
+      "decisao": "—",
+      "formato": "—",
+      "trilha": "—",
+      "nivel": "—",
+      "conceito": "Capa Intermediário",
+      "nota": "Só título",
+      "enunciado_curto": "INTERMEDIARIO"
+    },
+    {
+      "pagina": 13,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "workspace",
+      "nivel": "intermediario",
+      "conceito": "Permissão leitor/visualizador",
+      "nota": "Níveis de permissão — prioridade",
+      "enunciado_curto": "Ao compartilhar um arquivo armazenado no Google Drive, uma permissão que normalmente permite ao usuário visualizar o conteúdo sem realizar alterações é:"
+    },
+    {
+      "pagina": 14,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "workspace",
+      "nivel": "intermediario",
+      "conceito": "Editor ≠ dono (compartilhamento)",
+      "nota": "Nuance de papéis",
+      "enunciado_curto": "Um usuário com permissão de editor em determinado arquivo possui, necessariamente, a mesma capacidade de alterar as configurações de compartilhamento que o proprietário do arquivo."
+    },
+    {
+      "pagina": 15,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "workspace",
+      "nivel": "intermediario",
+      "conceito": "Trocar visualizador → editor",
+      "nota": "Caso prático",
+      "enunciado_curto": "Um servidor compartilhou determinado documento com um colega apenas para que este pudesse consultar seu conteúdo. Entretanto, o colega também precisa realizar alterações no documen"
+    },
+    {
+      "pagina": 16,
+      "decisao": "nova",
+      "formato": "complete_lacuna",
+      "trilha": "workspace",
+      "nivel": "intermediario",
+      "conceito": "Pastas organizam arquivos",
+      "nota": "Organização Drive",
+      "enunciado_curto": "No Google Drive, uma pasta pode ser utilizada para __________ arquivos, facilitando sua organização e localização."
+    },
+    {
+      "pagina": 17,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "workspace",
+      "nivel": "intermediario",
+      "conceito": "Mover ≠ apagar",
+      "nota": "Conceito de nuvem",
+      "enunciado_curto": "Ao mover um arquivo de uma pasta para outra dentro do Google Drive, o arquivo deixa de existir na conta do usuário e passa a ser criado novamente na pasta de destino."
+    },
+    {
+      "pagina": 18,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "workspace",
+      "nivel": "intermediario",
+      "conceito": "Busca no Drive",
+      "nota": "Localizar arquivo",
+      "enunciado_curto": "Um usuário pretende localizar rapidamente um arquivo específico em uma grande quantidade de documentos armazenados no Google Drive. O recurso mais adequado é:"
+    },
+    {
+      "pagina": 19,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "workspace",
+      "nivel": "intermediario",
+      "conceito": "Compartilhar com pessoas específicas",
+      "nota": "Reforço compartilhado",
+      "enunciado_curto": "O compartilhamento de um arquivo no Google Drive pode ser realizado diretamente com pessoas específicas, mediante a indicação de suas contas, dependendo das políticas de compartilh"
+    },
+    {
+      "pagina": 20,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "workspace",
+      "nivel": "intermediario",
+      "conceito": "Arquivo interno: restringir acesso",
+      "nota": "Segurança no Drive",
+      "enunciado_curto": "Em uma organização, determinado arquivo contém informações internas e não deve ser disponibilizado indiscriminadamente na internet. Entre as opções abaixo, a prática mais adequada "
+    },
+    {
+      "pagina": 21,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "workspace",
+      "nivel": "intermediario",
+      "conceito": "Share com 1 ≠ share com todos",
+      "nota": "Escopo do compartilhamento",
+      "enunciado_curto": "No Google Drive, compartilhar um arquivo com determinada pessoa não significa necessariamente que todos os arquivos pertencentes ao usuário serão compartilhados com essa pessoa."
+    },
+    {
+      "pagina": 22,
+      "decisao": "—",
+      "formato": "—",
+      "trilha": "—",
+      "nivel": "—",
+      "conceito": "Capa Avançado",
+      "nota": "Só título",
+      "enunciado_curto": "AVANÇADO"
+    },
+    {
+      "pagina": 23,
+      "decisao": "nova",
+      "formato": "complete_lacuna",
+      "trilha": "workspace",
+      "nivel": "avancado",
+      "conceito": "Caixa de entrada (Gmail)",
+      "nota": "Gmail operacional — pouco no banco",
+      "enunciado_curto": "No Gmail, a pasta/seção destinada normalmente às mensagens recebidas é denominada:"
+    },
+    {
+      "pagina": 24,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "workspace",
+      "nivel": "avancado",
+      "conceito": "Responder e-mail",
+      "nota": "Gmail",
+      "enunciado_curto": "Ao clicar em \"Responder\" em uma mensagem de e - mail, o usuário normalmente pretende:"
+    },
+    {
+      "pagina": 25,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "workspace",
+      "nivel": "avancado",
+      "conceito": "Anexar arquivos",
+      "nota": "Gmail",
+      "enunciado_curto": "O recurso de anexar arquivos em uma mensagem do Gmail permite:"
+    },
+    {
+      "pagina": 26,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "workspace",
+      "nivel": "avancado",
+      "conceito": "Arquivar mensagem",
+      "nota": "Gmail",
+      "enunciado_curto": "Uma mensagem arquivada deixa de aparecer, normalmente, na:"
+    },
+    {
+      "pagina": 27,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "workspace",
+      "nivel": "avancado",
+      "conceito": "Pesquisa no Gmail",
+      "nota": "Gmail",
+      "enunciado_curto": "No Gmail, o recurso de pesquisa pode ser utilizado para:"
+    },
+    {
+      "pagina": 28,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "workspace",
+      "nivel": "avancado",
+      "conceito": "Rascunhos",
+      "nota": "Gmail",
+      "enunciado_curto": "Uma mensagem eletrônica que ainda está sendo redigida, mas não foi enviada, normalmente pode ser encontrada em:"
+    },
+    {
+      "pagina": 29,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "workspace",
+      "nivel": "avancado",
+      "conceito": "Cco / Bcc",
+      "nota": "Campo oculto — prioridade",
+      "enunciado_curto": "Um servidor envia uma mensagem para João e deseja incluir Maria de forma que João não visualize o endereço eletrônico de Maria. O campo mais apropriado para Maria é:"
+    },
+    {
+      "pagina": 30,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "workspace",
+      "nivel": "avancado",
+      "conceito": "Google Calendar",
+      "nota": "Agenda — ausente no banco",
+      "enunciado_curto": "O Google Calendar é utilizado principalmente para:"
+    },
+    {
+      "pagina": 31,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "workspace",
+      "nivel": "avancado",
+      "conceito": "Evento: data/hora/participantes",
+      "nota": "Calendar",
+      "enunciado_curto": "Um evento criado no Google Calendar pode conter informações como data, horário e participantes."
+    },
+    {
+      "pagina": 32,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "workspace",
+      "nivel": "avancado",
+      "conceito": "Agendar reunião no Calendar",
+      "nota": "Caso",
+      "enunciado_curto": "Um servidor precisa agendar uma reunião para a próxima semana e deseja registrar data, horário e participantes do compromisso. O serviço mais apropriado para essa finalidade é o:"
+    },
+    {
+      "pagina": 33,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "workspace",
+      "nivel": "avancado",
+      "conceito": "Calendar + Meet",
+      "nota": "Integração",
+      "enunciado_curto": "Uma reunião virtual previamente agendada pode ser associada, dentro do ecossistema Google, a:"
+    },
+    {
+      "pagina": 34,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "workspace",
+      "nivel": "avancado",
+      "conceito": "Google Forms",
+      "nota": "Banco já lacuna Forms",
+      "enunciado_curto": "O Google Forms é um serviço destinado principalmente à:"
+    },
+    {
+      "pagina": 35,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "workspace",
+      "nivel": "avancado",
+      "conceito": "Forms: pesquisa de satisfação",
+      "nota": "Caso de uso",
+      "enunciado_curto": "Uma escola deseja realizar uma pesquisa de satisfação com seus alunos, permitindo que as respostas sejam preenchidas eletronicamente. A ferramenta mais diretamente adequada é:"
+    },
+    {
+      "pagina": 36,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "workspace",
+      "nivel": "avancado",
+      "conceito": "Forms → Sheets",
+      "nota": "Export/análise — prioridade",
+      "enunciado_curto": "Após coletar respostas utilizando o Google Forms , o responsável deseja analisar os dados em formato de tabela. O serviço mais apropriado para essa finalidade é:"
+    },
+    {
+      "pagina": 37,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "workspace",
+      "nivel": "avancado",
+      "conceito": "Forms + Sheets juntos",
+      "nota": "Pipeline",
+      "enunciado_curto": "Google Forms e Google Sheets podem ser utilizados conjuntamente em um processo de coleta, organização e análise de dados."
+    },
+    {
+      "pagina": 38,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "workspace",
+      "nivel": "avancado",
+      "conceito": "Pergunta múltipla escolha no Forms",
+      "nota": "Tipo de pergunta",
+      "enunciado_curto": "Em um formulário, uma pergunta configurada no formato de múltipla escolha normalmente permite ao respondente:"
+    },
+    {
+      "pagina": 39,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "workspace",
+      "nivel": "avancado",
+      "conceito": "Admin Console",
+      "nota": "Admin org — novo",
+      "enunciado_curto": "Em uma organização que utiliza Google Workspace , a administração centralizada de usuários, serviços e configurações está relacionada principalmente ao:"
+    },
+    {
+      "pagina": 40,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "workspace",
+      "nivel": "avancado",
+      "conceito": "Políticas do administrador",
+      "nota": "Par Admin",
+      "enunciado_curto": "Em um ambiente Google Workspace administrado por uma organização, o administrador pode aplicar políticas que influenciam a utilização de determinados serviços pelos usuários."
+    },
+    {
+      "pagina": 41,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "workspace",
+      "nivel": "avancado",
+      "conceito": "Arquivo confidencial: checar permissões",
+      "nota": "Boas práticas",
+      "enunciado_curto": "Um funcionário recebe pelo Google Drive um arquivo que contém informações confidenciais. Antes de compartilhá - lo com outros usuários, a atitude mais adequada é:"
+    },
+    {
+      "pagina": 42,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "workspace",
+      "nivel": "avancado",
+      "conceito": "Editar para um, só ver para outro",
+      "nota": "Permissões seletivas",
+      "enunciado_curto": "Um arquivo armazenado no Google Drive pode ser compartilhado com determinado usuário para edição, enquanto outro usuário pode receber apenas permissão de visualização para o mesmo "
+    },
+    {
+      "pagina": 43,
+      "decisao": "nova",
+      "formato": "verdadeiro_falso",
+      "trilha": "workspace",
+      "nivel": "avancado",
+      "conceito": "Nuvem ainda precisa de permissões",
+      "nota": "Mito — ERRADO/falso",
+      "enunciado_curto": "A colaboração em nuvem elimina a necessidade de controle de permissões, pois todos os usuários podem trabalhar livremente nos arquivos."
+    }
+  ]
+}

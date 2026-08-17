@@ -1,0 +1,251 @@
+--- PAGE 1 ---
+Básico
+
+--- PAGE 2 ---
+No Windows 10 e no Windows 11, o usuário pode utilizar o  mouse para selecionar um arquivo e, em seguida, pressionar  a tecla Delete para enviá - lo à Lixeira, quando aplicável.  A) Verdadeiro   B) Falso
+
+--- PAGE 3 ---
+No Windows, quando uma janela está maximizada e o  usuário deseja restaurá - la para um tamanho menor,  mantendo - a aberta, deve utilizar o botão:  A) Fechar.  B) Minimizar.  C) Restaurar.  D) Suspender.  E) Bloquear.
+
+--- PAGE 4 ---
+No Windows, a combinação de teclas   Windows + ______  abre a Central de Ações/área de notificações em versões  que utilizam esse atalho.  A) A  B) B  C) N  D) Q  E) T
+
+--- PAGE 5 ---
+Um usuário deseja criar uma nova pasta no Explorador de  Arquivos utilizando o mouse. Qual sequência representa  corretamente uma possibilidade de procedimento?  1. Escolher a opção para criação de uma nova pasta.  2. Abrir o local onde a pasta será criada.  3. Informar o nome da nova pasta.  4. Confirmar o nome.  A sequência correta é:  A) 1   –   2   –   3   –   4  B) 2   –   1   –   3   –   4  C) 2   –   3   –   1   –   4  D) 3   –   2   –   1   –   4  E) 4   –   3   –   2   –   1
+
+--- PAGE 6 ---
+A Área de Trabalho do Windows pode conter atalhos para  aplicativos, arquivos, pastas e outros elementos, mas um  atalho não representa necessariamente uma segunda cópia  física do arquivo original.  A) Verdadeiro   B) Falso
+
+--- PAGE 7 ---
+No Windows 10 e 11, o botão localizado na barra de tarefas  que normalmente permite acessar aplicativos fixados e em  execução faz parte da:  A) Área de Transferência.  B) Barra de tarefas.  C) Lixeira.  D) Central de Segurança.  E) BIOS.
+
+--- PAGE 8 ---
+A combinação   Windows + ______   é utilizada para abrir o  Explorador de Arquivos.  A) E  B) F  C) X  D) Q  E) T
+
+--- PAGE 9 ---
+Ao clicar duas vezes, com o botão esquerdo do mouse, sobre  um arquivo no Explorador de Arquivos, o Windows  normalmente tenta abri - lo utilizando o aplicativo associado  ao seu tipo.  A) Verdadeiro   B) Falso
+
+--- PAGE 10 ---
+No Windows, a tecla   Esc , em diversos contextos, pode ser  utilizada para:  A) Sair, Cancelar ou interromper uma operação em  andamento.  B) Abrir as propriedades do arquivo.  C) Renomear automaticamente um arquivo.  D) Desligar obrigatoriamente o computador.  E) Abrir o Editor do Registro.
+
+--- PAGE 11 ---
+No Windows 11, o menu de contexto exibido ao clicar com o  botão direito sobre um arquivo pode apresentar opções  como:  A) Copiar, renomear e excluir.  B) Somente abrir e fechar.  C) Apenas opções relacionadas ao BIOS.  D) Exclusivamente configurações de rede.  E) Somente comandos administrativos.
+
+--- PAGE 12 ---
+O atalho   Windows + ______   permite bloquear rapidamente  a sessão atual do usuário.  A) B  B) L  C) R  D) S  E) T
+
+--- PAGE 13 ---
+Quando um usuário utiliza   Ctrl   + Z   no Explorador de  Arquivos, o comando normalmente está associado a:  A) Refazer uma operação anterior.  B) Desfazer uma operação anterior.  C) Abrir a caixa Executar.  D) Bloquear o computador.  E) Exibir as propriedades.
+
+--- PAGE 14 ---
+No Windows, a combinação   Alt +   Tab   é utilizada  principalmente para:  alternar entre ______ abertas.  A) contas  B) janelas  C) impressoras  D) unidades  E) pastas
+
+--- PAGE 15 ---
+No Windows, a combinação   Windows + S   está relacionada  principalmente à:  A) Pesquisa.  B) Suspensão.  C) Segurança do BIOS.  D) Configuração de impressoras.  E) Formatação de unidades.
+
+--- PAGE 16 ---
+Um usuário deseja visualizar rapidamente o conteúdo de um  arquivo baixado da Internet. Considerando uma situação  comum no Windows, a sequência lógica seria:  1. Localizar o arquivo.  2. Abrir o Explorador de Arquivos.  3. Identificar a pasta onde o download foi armazenado.  4. Abrir o arquivo.  A ordem correta é:  A) 2   –   3   –   1   –   4  B) 1   –   2   –   3   –   4  C) 2   –   1   –   4   –   3  D) 3   –   2   –   1   –   4  E) 4   –   3   –   2   –   1
+
+--- PAGE 17 ---
+No Windows 11, a aparência e a posição de alguns  elementos da interface podem diferir das encontradas no  Windows 10, embora diversos conceitos fundamentais de  gerenciamento de arquivos permaneçam semelhantes.  A) Verdadeiro   B) Falso
+
+--- PAGE 18 ---
+INTERMEDIARIO
+
+--- PAGE 19 ---
+No Windows 11, o recurso   Layouts de Ajuste (Snap Layouts)  tem como principal finalidade:  A) Organizar automaticamente arquivos em pastas.  B) Dividir e organizar as janelas abertas em diferentes  regiões da tela.  C) Compactar arquivos selecionados.  D) Criar pontos de restauração.  E) Gerenciar permissões de usuários .
+
+--- PAGE 20 ---
+Considere que um usuário tenha excluído acidentalmente  um arquivo utilizando o Explorador de Arquivos, sem utilizar  o comando de exclusão permanente. Em condições normais,  o arquivo:  A) É imediatamente apagado do dispositivo, sem  possibilidade de recuperação pelo sistema.  B) É enviado para a Lixeira.  C) É automaticamente transferido para a pasta Downloads.  D) É convertido em arquivo temporário.  E) É movido para a pasta Documentos.
+
+--- PAGE 21 ---
+No Windows 11, o atalho   Windows + Z   está relacionado:  A) À abertura do histórico da Área de Transferência.  B) Aos Layouts de Ajuste de janelas.  C) Ao bloqueio do computador.  D) À abertura do Explorador de Arquivos.  E) À abertura do Gerenciador de Dispositivos.
+
+--- PAGE 22 ---
+Um usuário deseja copiar um arquivo e colá - lo em outra  pasta, mantendo o arquivo original em seu local de origem.  A sequência adequada de operações é:  A) Recortar e colar.  B) Excluir e restaurar.  C) Copiar e colar.  D) Renomear e colar.  E) Compactar e extrair.
+
+--- PAGE 23 ---
+No Windows 11, o   Gerenciador de Tarefas   pode ser  utilizado, entre outras funções, para:  A) Formatar exclusivamente dispositivos USB.  B) Visualizar processos e consumo de recursos do sistema.  C) Alterar permanentemente o sistema de arquivos de um  disco.  D) Substituir o BIOS/UEFI.  E) Criar automaticamente uma nova conta Microsoft.
+
+--- PAGE 24 ---
+A respeito das extensões de arquivos no Windows, assinale  a alternativa correta.  A) A extensão determina obrigatoriamente o tamanho máximo do arquivo.  B) A extensão auxilia o sistema a identificar o tipo de arquivo e o aplicativo  associado a ele.  C) Todo arquivo do Windows obrigatoriamente possui uma extensão visível.  D) Alterar a extensão sempre converte o conteúdo do arquivo para o novo  formato.  E) Arquivos sem extensão não podem ser utilizados pelo Windows.
+
+--- PAGE 25 ---
+Um usuário mantém várias janelas abertas e deseja alternar  rapidamente entre elas utilizando o teclado. O atalho  tradicionalmente utilizado para essa finalidade é:  A)   Ctrl   +   Esc  B) Alt +   Tab  C) Windows + L  D)   Ctrl   + Shift +   Esc  E) Windows + R
+
+--- PAGE 26 ---
+O atalho   Windows + Shift + S , no Windows 11, está  associado:  A) À abertura do Gerenciador de Tarefas.  B) À ferramenta de captura de tela.  C) À suspensão do computador.  D) À abertura das Configurações.  E) Ao encerramento da sessão do usuário.
+
+--- PAGE 27 ---
+O comando   Ctrl   + Shift +   Esc   é utilizado para:  A) Abrir diretamente o Gerenciador de Tarefas.  B) Abrir o Explorador de Arquivos.  C) Bloquear o computador.  D) Abrir o menu Executar.  E) Exibir a Área de Trabalho.
+
+--- PAGE 28 ---
+Em relação à   Lixeira do Windows , assinale a alternativa  correta.  A) Arquivos enviados à Lixeira ocupam necessariamente espaço nulo no  dispositivo.  B) Esvaziar a Lixeira remove os itens armazenados nela pelo mecanismo  normal de exclusão.  C) A Lixeira armazena indefinidamente todos os arquivos excluídos.  D) Arquivos excluídos por qualquer método sempre são enviados para a  Lixeira.  E) A Lixeira existe exclusivamente para arquivos armazenados em unidades de  rede.
+
+--- PAGE 29 ---
+Em relação à   Lixeira do Windows , assinale a alternativa  correta.  A) Arquivos enviados à Lixeira ocupam necessariamente espaço nulo no  dispositivo.  B) Esvaziar a Lixeira remove os itens armazenados nela pelo mecanismo  normal de exclusão.  C) A Lixeira armazena indefinidamente todos os arquivos excluídos.  D) Arquivos excluídos por qualquer método sempre são enviados para a  Lixeira.  E) A Lixeira existe exclusivamente para arquivos armazenados em unidades de  rede.
+
+--- PAGE 30 ---
+Um usuário pressiona   Windows + L . Como consequência, o  Windows:  A) Encerra imediatamente o sistema.  B) Reinicia o computador.  C) Bloqueia a sessão do usuário.  D) Abre o Explorador de Arquivos.  E) Abre o Gerenciador de Tarefas.
+
+--- PAGE 31 ---
+Sobre o   NTFS , sistema de arquivos utilizado pelo Windows, é  correto afirmar que ele:  A) Não permite controle de permissões de arquivos e pastas.  B) É incompatível com arquivos maiores que 4 GB.  C) Suporta recursos como permissões de acesso e  journaling .  D) É exclusivamente utilizado em mídias ópticas.  E) Não permite a utilização de nomes de arquivos longos.
+
+--- PAGE 32 ---
+O   Prompt de Comando (cmd.exe)   é:  A) Uma interface de linha de comando utilizada para executar  comandos no Windows.  B) Um aplicativo exclusivamente destinado à edição de textos.  C) Um componente utilizado apenas durante a instalação do  Windows.  D) Um antivírus integrado ao sistema.  E) Um substituto obrigatório do Explorador de Arquivos.
+
+--- PAGE 33 ---
+A combinação   Windows + R   abre:  A) O Gerenciador de Tarefas.  B) A caixa de diálogo Executar.  C) O Explorador de Arquivos.  D) A Central de Segurança.  E) O Editor de Política de Grupo.
+
+--- PAGE 34 ---
+No Windows 10 e 11, o   Área de Transferência (Clipboard)  pode armazenar temporariamente:  A) Apenas arquivos executáveis.  B) Dados que foram copiados ou recortados pelo usuário.  C) Somente imagens capturadas pela câmera.  D) Apenas configurações do sistema.  E) Exclusivamente arquivos maiores que 1 GB.
+
+--- PAGE 35 ---
+No Windows 10 e 11, o recurso   Histórico da Área de  Transferência , quando habilitado, pode ser acessado por  meio de:  A) Windows + V.  B) Windows + C.  C) Windows + H.  D) Windows + P.  E) Windows + K.
+
+--- PAGE 36 ---
+Um usuário deseja alterar rapidamente a forma como o  conteúdo é exibido em um monitor conectado ao  computador. No Windows, o atalho   Windows + P   está  relacionado a:  A) Configurações de energia.  B) Opções de projeção/exibição em telas.  C) Impressão de documentos.  D) Proteção contra vírus.  E) Configuração de senha.
+
+--- PAGE 37 ---
+No Windows 10 e 11, o atalho   Windows + H   está associado:  A) À digitação por voz.  B) À abertura do Gerenciador de Dispositivos.  C) Ao histórico de arquivos.  D) À hibernação.  E) À abertura do Painel de Controle.
+
+--- PAGE 38 ---
+Um usuário conecta dois monitores ao computador e deseja  utilizar ambos como uma extensão da área de trabalho. No  Windows, a opção correspondente é:  A) Duplicar.  B) Somente segunda tela.  C) Estender.  D) Desconectar.  E) Espelhar apenas o monitor principal.
+
+--- PAGE 39 ---
+No Windows, quando dois monitores estão configurados no  modo   Duplicar , o sistema:  A) Exibe conteúdos diferentes obrigatoriamente em cada  monitor.  B) Utiliza os monitores para apresentar essencialmente a  mesma imagem.  C) Desativa o monitor principal.  D) Transforma o segundo monitor em memória RAM.  E) Impede o uso de aplicativos.
+
+--- PAGE 40 ---
+No Windows 10 e 11, o   Gerenciador de Dispositivos  permite:  A) Gerenciar e visualizar dispositivos de hardware e seus  respectivos drivers.  B) Criar exclusivamente documentos de texto.  C) Gerenciar somente contas de e - mail.  D) Excluir automaticamente vírus.  E) Substituir o sistema de arquivos.
+
+--- PAGE 41 ---
+Um dispositivo apresenta um problema de funcionamento e  o Windows indica uma falha relacionada ao respectivo  driver. Uma ferramenta apropriada para investigar esse tipo  de situação é:  A) Gerenciador de Dispositivos.  B) Lixeira.  C) Calculadora.  D)   Paint .  E) Bloco de Notas.
+
+--- PAGE 42 ---
+No Windows 10 e 11, um   driver   pode ser definido, de  maneira geral, como:  A) Um componente de software que permite ao sistema  operacional interagir com determinado hardware.  B) Um dispositivo físico utilizado para armazenar dados.  C) Um tipo de memória exclusivamente volátil.  D) Um arquivo utilizado apenas para navegação na Internet.  E) Um antivírus integrado.
+
+--- PAGE 43 ---
+Um usuário deseja impedir temporariamente que  determinadas notificações interrompam sua atividade  durante uma apresentação. No Windows 11, um recurso  relacionado a essa finalidade é:  A) Não Perturbe.  B)   BitLocker .  C) Gerenciador de Dispositivos.  D) Registro do Windows.  E) Windows Defender Offline.
+
+--- PAGE 44 ---
+No Windows 10 e 11, o   Modo Avião   tem como finalidade  principal:  A) Aumentar a velocidade do processador.  B) Desativar ou restringir determinadas comunicações sem  fio do dispositivo.  C) Criptografar todos os arquivos do computador.  D) Criar uma rede local automaticamente.  E) Apagar conexões de rede permanentemente.
+
+--- PAGE 45 ---
+No Windows, o recurso   Suspender   diferencia - se de um  desligamento completo porque:  A) Mantém o sistema em um estado de baixo consumo,  permitindo retomada mais rápida da atividade.  B) Remove todos os arquivos temporários.  C) Formata a unidade do sistema.  D) Encerra obrigatoriamente todas as contas de usuário.  E) Desinstala os aplicativos abertos.
+
+--- PAGE 46 ---
+Sobre a   Hibernação   do Windows, assinale a alternativa  correta.  A) O estado da sessão pode ser salvo no armazenamento  para posterior retomada.  B) A hibernação apaga a sessão atual.  C) É equivalente à exclusão de todos os processos.  D) Exige conexão permanente com a Internet.  E) É utilizada exclusivamente para desligar o monitor.
+
+--- PAGE 47 ---
+No Windows, a opção   Inicialização Rápida   está relacionada:  A) Ao processo de inicialização do sistema e utiliza mecanismos  semelhantes aos da hibernação para reduzir o tempo de  inicialização.  B) À aceleração da velocidade da Internet.  C) À instalação automática de memória RAM.  D) À compactação dos arquivos pessoais.  E) À eliminação do BIOS/UEFI.
+
+--- PAGE 48 ---
+Um usuário deseja impedir que um determinado aplicativo  estabeleça conexões de rede não autorizadas, considerando  regras do firewall do Windows. Para isso, ele deve utilizar  configurações relacionadas:  A) Às regras do Firewall do Windows.  B) À Lixeira.  C) À resolução de tela.  D) À Área de Transferência.  E) Ao Histórico de Arquivos.
+
+--- PAGE 49 ---
+No Windows 10 e 11, o   Microsoft Defender   Antivirus   tem  como função principal:  A) Detectar e ajudar a proteger o sistema contra malware e  outras ameaças.  B) Criar partições físicas no disco.  C) Substituir completamente o firewall.  D) Gerenciar exclusivamente impressoras.  E) Controlar o brilho do monitor.
+
+--- PAGE 50 ---
+No Windows 11, o recurso   Quick   Settings (Configurações  rápidas)   pode ser acessado pela área correspondente aos  ícones de:  A) Rede, volume e bateria, conforme o dispositivo.  B) Somente arquivos recentes.  C) Somente programas instalados.  D) Apenas contas administrativas.  E) Exclusivamente dispositivos USB.
+
+--- PAGE 51 ---
+No Windows 10 e no Windows 11, uma conta de usuário  pode possuir configurações e arquivos próprios, separados  dos de outros usuários do mesmo computador.  A) Verdadeiro   B) Falso
+
+--- PAGE 52 ---
+O utilitário   msconfig   é tradicionalmente conhecido como  Configuração do ______ .  A) Disco  B) Sistema  C) Usuário  D) Registro  E) Monitor
+
+--- PAGE 53 ---
+O comando   shutdown   no Windows pode ser utilizado para:  A) Controlar operações relacionadas ao desligamento ou  reinicialização do sistema.  B) Alterar permissões NTFS.  C) Criar partições automaticamente.  D) Consultar servidores DNS.  E) Exibir exclusivamente processos.
+
+--- PAGE 54 ---
+O Windows Update pode distribuir atualizações relacionadas  ao sistema operacional e, em determinadas situações,  também atualizações de drivers e outros componentes.  A) Verdadeiro   B) Falso
+
+--- PAGE 55 ---
+Considere o processo geral de atualização do Windows:  1. O sistema verifica a disponibilidade de atualizações.  2. O usuário acessa o Windows Update.  3. As atualizações disponíveis são baixadas.  4. As atualizações são instaladas conforme as condições  aplicáveis.  A ordem mais adequada é:  A) 2   –   1   –   3   –   4  B) 1   –   2   –   3   –   4  C) 2   –   3   –   1   –   4  D) 3   –   2   –   1   –   4  E) 4   –   3   –   2   –   1
+
+--- PAGE 56 ---
+No Windows, o   Visualizador de Eventos   é uma ferramenta  que permite:  A) Consultar registros de eventos relacionados ao funcionamento  do sistema e aplicativos.  B) Editar documentos de texto.  C) Criar imagens vetoriais.  D) Gerenciar somente arquivos compactados.  E) Substituir o Gerenciador de Tarefas.
+
+--- PAGE 57 ---
+Os logs do Visualizador de Eventos podem auxiliar na  investigação de erros, avisos e informações registrados pelo  Windows e por aplicativos.  A) Verdadeiro   B) Falso
+
+--- PAGE 58 ---
+O   Agendador   de Tarefas   do Windows pode ser utilizado  para:  A) Programar determinadas tarefas para serem executadas  automaticamente de acordo com condições definidas.  B) Criar exclusivamente arquivos de texto.  C) Gerenciar somente impressoras.  D) Substituir o antivírus.  E) Formatar automaticamente qualquer unidade.
+
+--- PAGE 59 ---
+O Windows permite que um arquivo possua atributos como  "Somente leitura" e "Oculto", que podem influenciar a  forma como ele é tratado ou exibido pelo sistema.  A) Verdadeiro   B) Falso
+
+--- PAGE 60 ---
+No Windows, o recurso utilizado para administrar  impressoras instaladas, conforme a interface e versão do  sistema, está relacionado às configurações de:  A) Personalização  B) Impressoras e dispositivos  C) Área de Trabalho Virtual  D) Inicialização  E) Lixeira
+
+--- PAGE 61 ---
+No Windows, o recurso utilizado para administrar  impressoras instaladas, conforme a interface e versão do  sistema, está relacionado às configurações de:  A) Personalização  B) Impressoras e dispositivos  C) Área de Trabalho Virtual  D) Inicialização  E) Lixeira
+
+--- PAGE 62 ---
+AVANÇADO
+
+--- PAGE 63 ---
+Um administrador deseja verificar quais processos estão  consumindo elevada quantidade de CPU e memória. A  ferramenta mais adequada para uma análise imediata  desses recursos é:  A)   Paint .  B) Gerenciador de Tarefas.  C) Bloco de Notas.  D) Lixeira.  E)   WordPad .
+
+--- PAGE 64 ---
+O recurso   Windows   Hello   está relacionado principalmente:  A) À compactação de arquivos.  B) À autenticação do usuário por mecanismos como PIN,  reconhecimento facial ou impressão digital, conforme o  hardware disponível.  C) À recuperação automática de arquivos apagados.  D) À criação de partições.  E) À atualização do BIOS.
+
+--- PAGE 65 ---
+Sobre   BitLocker , assinale a alternativa correta.  A) É um mecanismo de criptografia de unidade disponível em  determinadas edições do Windows.  B) É exclusivamente um programa para compactar arquivos.  C) É utilizado para aumentar fisicamente a capacidade do disco.  D) Substitui obrigatoriamente o sistema de arquivos NTFS.  E) Atua exclusivamente como firewall de rede.
+
+--- PAGE 66 ---
+Em relação ao   UAC   ( User   Account   Control   ou Controle de Conta de  Usuário) , é correto afirmar que sua finalidade está  relacionada:  A) À criação de redes Wi - Fi.  B) Ao controle e à confirmação de determinadas ações que exigem privilégios  administrativos.  C) À compactação automática dos arquivos.  D) À exclusão permanente da Lixeira.  E) À criação de partições GPT.
+
+--- PAGE 67 ---
+Um usuário executa determinado programa sem privilégios  administrativos. Posteriormente, o programa solicita uma  operação que requer elevação de privilégios. Considerando  uma configuração padrão do   UAC   ( User   Account   Control ) , o  Windows poderá:  A) Ignorar a solicitação e desligar o computador.  B) Solicitar confirmação para a elevação de privilégios.  C) Formatar automaticamente a unidade do sistema.  D) Criar uma nova conta administrativa.  E) Desativar permanentemente o UAC.
+
+--- PAGE 68 ---
+Um administrador deseja iniciar o Windows em um  ambiente destinado principalmente à identificação e solução  de problemas, carregando apenas componentes essenciais  do sistema. O recurso tradicionalmente utilizado para esse  objetivo é:  A) Modo de Segurança.  B) Modo Avião.  C) Área de Transferência.  D) Suspensão Híbrida.  E) Inicialização Rápida.
+
+--- PAGE 69 ---
+A respeito da inicialização segura ( Secure   Boot ), assinale a  alternativa correta.  A) É um recurso destinado a impedir a execução de determinados  componentes de software não confiáveis durante o processo de  inicialização.  B) É utilizado exclusivamente para acelerar a conexão com a  Internet.  C) É um mecanismo de compactação do sistema.  D) Substitui completamente o antivírus.  E) É uma função exclusiva do Explorador de Arquivos.
+
+--- PAGE 70 ---
+Um usuário possui duas unidades, C: e D:. Ele move um  arquivo de C: para D: utilizando uma operação de arrastar e  soltar no Explorador de Arquivos. Considerando o  comportamento padrão do Windows ao arrastar entre  unidades diferentes, a operação tende a:  A) Copiar o arquivo para D:, mantendo o original em C:.  B) Mover o arquivo automaticamente, sem possibilidade de  alteração.  C) Excluir o arquivo original antes da transferência.  D) Compactar o arquivo antes de transferi - lo.  E) Transformar o arquivo em atalho.
+
+--- PAGE 71 ---
+No Windows, ao manter pressionada a tecla   Ctrl   durante  uma operação de arrastar e soltar um arquivo no Explorador  de Arquivos, o comportamento pode ser utilizado para:  A) Forçar uma operação de cópia.  B) Forçar a exclusão definitiva.  C) Abrir o Editor do Registro.  D) Alterar as permissões NTFS.  E) Executar o arquivo como administrador.
+
+--- PAGE 72 ---
+Sobre o   PowerShell , assinale a alternativa correta.  A) É apenas uma versão gráfica do Explorador de Arquivos.  B) É um ambiente de linha de comando e automação que possui  recursos próprios de gerenciamento do sistema.  C) Substitui obrigatoriamente o BIOS.  D) É utilizado exclusivamente para edição de documentos.  E) Funciona somente quando não existe conexão com a Internet.
+
+--- PAGE 73 ---
+Um administrador deseja consultar e modificar  determinadas configurações do Registro do Windows por  meio de uma interface própria. O utilitário tradicionalmente  associado a essa tarefa é:  A) taskmgr.exe  B) regedit.exe  C) explorer.exe  D) notepad.exe  E) dxdiag.exe
+
+--- PAGE 74 ---
+Considere a execução do comando   ipconfig   em um terminal  do Windows. Esse comando está associado principalmente:  A) À configuração e consulta de informações relacionadas às  interfaces e à configuração IP.  B) À criação de usuários locais.  C) À desfragmentação do disco.  D) À alteração das permissões NTFS.  E) À compactação de arquivos.
+
+--- PAGE 75 ---
+Em relação aos processos e serviços do Windows, assinale a  alternativa correta.  A) Todo processo do Windows obrigatoriamente corresponde a um serviço.  B) Serviços podem ser configurados para iniciar automaticamente durante a  inicialização do sistema.  C) Processos não podem ser finalizados pelo Gerenciador de Tarefas.  D) Serviços existem exclusivamente para aplicativos de terceiros.  E) O Windows não permite interromper serviços por ferramentas  administrativas.
+
+--- PAGE 76 ---
+Um administrador deseja verificar quais programas estão  configurados para iniciar juntamente com o Windows, com o  objetivo de reduzir o impacto na inicialização do sistema.  Uma ferramenta adequada para essa análise é:  A) Gerenciador de Tarefas, na área relacionada aos aplicativos de  inicialização.  B) Lixeira.  C)   Paint .  D) Calculadora.  E) Visualizador de Fotos.
+
+--- PAGE 77 ---
+Um computador com Windows possui uma unidade formatada em NTFS. Um  usuário pertence a um grupo que possui determinada permissão de acesso a  uma pasta. Ao mesmo tempo, o usuário possui uma entrada de permissão  explícita diferente para o mesmo recurso. Considerando o modelo de  permissões do Windows, é correto afirmar que:  A) Somente as permissões do grupo são consideradas, sendo ignoradas as permissões diretamente atribuídas  ao usuário.  B) Somente as permissões diretamente atribuídas ao usuário são consideradas.  C) As permissões efetivas podem resultar da combinação das permissões atribuídas ao usuário e aos grupos  aos quais ele pertence, observadas as regras de precedência, incluindo as entradas de negação.  D) O Windows escolhe aleatoriamente entre as permissões do usuário e do grupo.  E) As permissões NTFS não podem ser atribuídas a grupos.
+
+--- PAGE 78 ---
+Sobre   Restauração do Sistema , assinale a alternativa  correta.  A) Sua finalidade é criar uma cópia integral e idêntica de todos os arquivos  pessoais do usuário.  B) Pode permitir a reversão de determinados componentes e configurações  do sistema para um estado anterior, conforme os pontos disponíveis.  C) Substitui obrigatoriamente qualquer estratégia de backup.  D) Recupera necessariamente todos os arquivos pessoais apagados.  E) Formata a unidade do sistema antes de criar cada ponto.
+
+--- PAGE 79 ---
+Um administrador precisa identificar quais conexões de rede  estão atualmente estabelecidas por um computador  Windows, incluindo informações como endereços e portas.  Entre os comandos tradicionalmente utilizados para essa  finalidade está:  A)   netstat  B)   format  C)   chkdsk  D)   taskkill  E)   hostname
+
+--- PAGE 80 ---
+Um administrador deseja verificar a integridade lógica de  um sistema de arquivos em uma unidade do Windows. Entre  os utilitários tradicionalmente empregados para essa  finalidade está:  A)   chkdsk  B)   ipconfig  C)   ping  D)   whoami  E)   hostname
+
+--- PAGE 81 ---
+No Windows, o comando   sfc   / scannow   está relacionado:  A) À verificação e tentativa de reparação de arquivos protegidos do  sistema operacional.  B) À alteração do endereço IP.  C) À criação de uma conta de usuário.  D) À formatação de uma unidade.  E) À exclusão do Registro do Windows.
+
+--- PAGE 82 ---
+No Windows, o comando   hostname   está relacionado:  A) À exibição do nome atribuído ao computador na rede.  B) À exclusão do nome do usuário.  C) À alteração do sistema de arquivos.  D) À consulta exclusiva de servidores DNS.  E) À criação de grupos locais.
+
+--- PAGE 83 ---
+Um administrador deseja visualizar os arquivos e diretórios  existentes no diretório atual utilizando o Prompt de  Comando tradicional do Windows. O comando apropriado é:  A)   cd  B)   dir  C)   cls  D)   exit  E)   echo
+
+--- PAGE 84 ---
+No Prompt de Comando do Windows, o comando   cd   é  utilizado principalmente para:  A) Alterar o diretório atual.  B) Encerrar um processo.  C) Exibir conexões TCP.  D) Alterar o endereço IP.  E) Limpar a tela.

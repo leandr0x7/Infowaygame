@@ -1,0 +1,173 @@
+{
+  "total": 24,
+  "variants": [
+    {
+      "variante": "e7e7e7e7-0000-4000-8000-000000000001",
+      "page": 5,
+      "origem": "d7d7d7d7-0000-4000-8000-000000000001",
+      "formato": "complete_lacuna",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e7e7e7e7-0000-4000-8000-000000000002",
+      "page": 9,
+      "origem": "d7d7d7d7-0000-4000-8000-000000000003",
+      "formato": "resposta_digitada",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e7e7e7e7-0000-4000-8000-000000000003",
+      "page": 10,
+      "origem": "d7d7d7d7-0000-4000-8000-000000000004",
+      "formato": "complete_lacuna",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e7e7e7e7-0000-4000-8000-000000000004",
+      "page": 15,
+      "origem": "d7d7d7d7-0000-4000-8000-000000000010",
+      "formato": "resposta_digitada",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e7e7e7e7-0000-4000-8000-000000000005",
+      "page": 17,
+      "origem": "d7d7d7d7-0000-4000-8000-000000000012",
+      "formato": "resposta_digitada",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e7e7e7e7-0000-4000-8000-000000000006",
+      "page": 19,
+      "origem": "d7d7d7d7-0000-4000-8000-000000000014",
+      "formato": "complete_lacuna",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e7e7e7e7-0000-4000-8000-000000000007",
+      "page": 29,
+      "origem": "d7d7d7d7-0000-4000-8000-000000000024",
+      "formato": "resposta_digitada",
+      "semanas_apos": 3
+    },
+    {
+      "variante": "e7e7e7e7-0000-4000-8000-000000000008",
+      "page": 31,
+      "origem": "d7d7d7d7-0000-4000-8000-000000000026",
+      "formato": "multipla_escolha",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e7e7e7e7-0000-4000-8000-000000000009",
+      "page": 32,
+      "origem": "d7d7d7d7-0000-4000-8000-000000000027",
+      "formato": "complete_lacuna",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e7e7e7e7-0000-4000-8000-000000000010",
+      "page": 36,
+      "origem": "d7d7d7d7-0000-4000-8000-000000000031",
+      "formato": "complete_lacuna",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e7e7e7e7-0000-4000-8000-000000000011",
+      "page": 40,
+      "origem": "d7d7d7d7-0000-4000-8000-000000000035",
+      "formato": "resposta_digitada",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e7e7e7e7-0000-4000-8000-000000000012",
+      "page": 45,
+      "origem": "d7d7d7d7-0000-4000-8000-000000000040",
+      "formato": "complete_lacuna",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e7e7e7e7-0000-4000-8000-000000000013",
+      "page": 47,
+      "origem": "d7d7d7d7-0000-4000-8000-000000000042",
+      "formato": "resposta_digitada",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e7e7e7e7-0000-4000-8000-000000000014",
+      "page": 50,
+      "origem": "d7d7d7d7-0000-4000-8000-000000000045",
+      "formato": "verdadeiro_falso",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e7e7e7e7-0000-4000-8000-000000000015",
+      "page": 57,
+      "origem": "d7d7d7d7-0000-4000-8000-000000000051",
+      "formato": "complete_lacuna",
+      "semanas_apos": 3
+    },
+    {
+      "variante": "e7e7e7e7-0000-4000-8000-000000000016",
+      "page": 60,
+      "origem": "d7d7d7d7-0000-4000-8000-000000000054",
+      "formato": "multipla_escolha",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e7e7e7e7-0000-4000-8000-000000000017",
+      "page": 65,
+      "origem": "d7d7d7d7-0000-4000-8000-000000000057",
+      "formato": "complete_lacuna",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e7e7e7e7-0000-4000-8000-000000000018",
+      "page": 69,
+      "origem": "d7d7d7d7-0000-4000-8000-000000000061",
+      "formato": "resposta_digitada",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e7e7e7e7-0000-4000-8000-000000000019",
+      "page": 72,
+      "origem": "d7d7d7d7-0000-4000-8000-000000000064",
+      "formato": "verdadeiro_falso",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e7e7e7e7-0000-4000-8000-000000000020",
+      "page": 76,
+      "origem": "d7d7d7d7-0000-4000-8000-000000000068",
+      "formato": "multipla_escolha",
+      "semanas_apos": 3
+    },
+    {
+      "variante": "e7e7e7e7-0000-4000-8000-000000000021",
+      "page": 77,
+      "origem": "d7d7d7d7-0000-4000-8000-000000000069",
+      "formato": "complete_lacuna",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e7e7e7e7-0000-4000-8000-000000000022",
+      "page": 80,
+      "origem": "d7d7d7d7-0000-4000-8000-000000000072",
+      "formato": "verdadeiro_falso",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e7e7e7e7-0000-4000-8000-000000000023",
+      "page": 81,
+      "origem": "d7d7d7d7-0000-4000-8000-000000000073",
+      "formato": "resposta_digitada",
+      "semanas_apos": 2
+    },
+    {
+      "variante": "e7e7e7e7-0000-4000-8000-000000000024",
+      "page": 82,
+      "origem": "d7d7d7d7-0000-4000-8000-000000000074",
+      "formato": "complete_lacuna",
+      "semanas_apos": 2
+    }
+  ]
+}

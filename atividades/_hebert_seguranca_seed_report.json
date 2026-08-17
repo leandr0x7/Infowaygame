@@ -1,0 +1,1395 @@
+{
+  "migration": "supabase/migrations/20260822_seed_hebert_seguranca.sql",
+  "total_questoes": 75,
+  "licoes": 15,
+  "pageToQid": {
+    "2": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000001",
+      "qSeq": 1,
+      "tipo": "multipla_escolha",
+      "lesson": 0
+    },
+    "3": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000002",
+      "qSeq": 2,
+      "tipo": "verdadeiro_falso",
+      "lesson": 0
+    },
+    "4": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000016",
+      "qSeq": 16,
+      "tipo": "complete_lacuna",
+      "lesson": 3
+    },
+    "5": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000003",
+      "qSeq": 3,
+      "tipo": "multipla_escolha",
+      "lesson": 0
+    },
+    "6": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000021",
+      "qSeq": 21,
+      "tipo": "verdadeiro_falso",
+      "lesson": 4
+    },
+    "7": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000006",
+      "qSeq": 6,
+      "tipo": "multipla_escolha",
+      "lesson": 1
+    },
+    "8": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000022",
+      "qSeq": 22,
+      "tipo": "ordenacao_blocos",
+      "lesson": 4
+    },
+    "9": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000007",
+      "qSeq": 7,
+      "tipo": "multipla_escolha",
+      "lesson": 1
+    },
+    "10": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000071",
+      "qSeq": 71,
+      "tipo": "verdadeiro_falso",
+      "lesson": 14
+    },
+    "11": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000004",
+      "qSeq": 4,
+      "tipo": "complete_lacuna",
+      "lesson": 0
+    },
+    "12": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000005",
+      "qSeq": 5,
+      "tipo": "multipla_escolha",
+      "lesson": 0
+    },
+    "13": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000072",
+      "qSeq": 72,
+      "tipo": "verdadeiro_falso",
+      "lesson": 14
+    },
+    "14": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000008",
+      "qSeq": 8,
+      "tipo": "multipla_escolha",
+      "lesson": 1
+    },
+    "15": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000009",
+      "qSeq": 9,
+      "tipo": "verdadeiro_falso",
+      "lesson": 1
+    },
+    "16": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000010",
+      "qSeq": 10,
+      "tipo": "multipla_escolha",
+      "lesson": 1
+    },
+    "17": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000011",
+      "qSeq": 11,
+      "tipo": "complete_lacuna",
+      "lesson": 2
+    },
+    "18": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000012",
+      "qSeq": 12,
+      "tipo": "verdadeiro_falso",
+      "lesson": 2
+    },
+    "19": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000013",
+      "qSeq": 13,
+      "tipo": "multipla_escolha",
+      "lesson": 2
+    },
+    "20": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000014",
+      "qSeq": 14,
+      "tipo": "verdadeiro_falso",
+      "lesson": 2
+    },
+    "21": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000015",
+      "qSeq": 15,
+      "tipo": "multipla_escolha",
+      "lesson": 2
+    },
+    "22": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000017",
+      "qSeq": 17,
+      "tipo": "verdadeiro_falso",
+      "lesson": 3
+    },
+    "23": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000018",
+      "qSeq": 18,
+      "tipo": "multipla_escolha",
+      "lesson": 3
+    },
+    "24": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000073",
+      "qSeq": 73,
+      "tipo": "verdadeiro_falso",
+      "lesson": 14
+    },
+    "25": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000019",
+      "qSeq": 19,
+      "tipo": "multipla_escolha",
+      "lesson": 3
+    },
+    "26": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000020",
+      "qSeq": 20,
+      "tipo": "complete_lacuna",
+      "lesson": 3
+    },
+    "28": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000023",
+      "qSeq": 23,
+      "tipo": "multipla_escolha",
+      "lesson": 4
+    },
+    "29": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000024",
+      "qSeq": 24,
+      "tipo": "verdadeiro_falso",
+      "lesson": 4
+    },
+    "30": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000026",
+      "qSeq": 26,
+      "tipo": "multipla_escolha",
+      "lesson": 5
+    },
+    "31": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000027",
+      "qSeq": 27,
+      "tipo": "ordenacao_blocos",
+      "lesson": 5
+    },
+    "32": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000025",
+      "qSeq": 25,
+      "tipo": "verdadeiro_falso",
+      "lesson": 4
+    },
+    "33": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000028",
+      "qSeq": 28,
+      "tipo": "multipla_escolha",
+      "lesson": 5
+    },
+    "34": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000029",
+      "qSeq": 29,
+      "tipo": "verdadeiro_falso",
+      "lesson": 5
+    },
+    "35": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000030",
+      "qSeq": 30,
+      "tipo": "multipla_escolha",
+      "lesson": 5
+    },
+    "36": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000031",
+      "qSeq": 31,
+      "tipo": "complete_lacuna",
+      "lesson": 6
+    },
+    "37": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000036",
+      "qSeq": 36,
+      "tipo": "multipla_escolha",
+      "lesson": 7
+    },
+    "39": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000032",
+      "qSeq": 32,
+      "tipo": "multipla_escolha",
+      "lesson": 6
+    },
+    "40": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000033",
+      "qSeq": 33,
+      "tipo": "verdadeiro_falso",
+      "lesson": 6
+    },
+    "41": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000034",
+      "qSeq": 34,
+      "tipo": "multipla_escolha",
+      "lesson": 6
+    },
+    "42": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000035",
+      "qSeq": 35,
+      "tipo": "verdadeiro_falso",
+      "lesson": 6
+    },
+    "43": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000037",
+      "qSeq": 37,
+      "tipo": "multipla_escolha",
+      "lesson": 7
+    },
+    "44": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000038",
+      "qSeq": 38,
+      "tipo": "complete_lacuna",
+      "lesson": 7
+    },
+    "45": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000039",
+      "qSeq": 39,
+      "tipo": "verdadeiro_falso",
+      "lesson": 7
+    },
+    "46": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000040",
+      "qSeq": 40,
+      "tipo": "multipla_escolha",
+      "lesson": 7
+    },
+    "47": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000041",
+      "qSeq": 41,
+      "tipo": "multipla_escolha",
+      "lesson": 8
+    },
+    "48": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000042",
+      "qSeq": 42,
+      "tipo": "verdadeiro_falso",
+      "lesson": 8
+    },
+    "49": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000043",
+      "qSeq": 43,
+      "tipo": "multipla_escolha",
+      "lesson": 8
+    },
+    "50": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000044",
+      "qSeq": 44,
+      "tipo": "verdadeiro_falso",
+      "lesson": 8
+    },
+    "51": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000045",
+      "qSeq": 45,
+      "tipo": "multipla_escolha",
+      "lesson": 8
+    },
+    "52": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000046",
+      "qSeq": 46,
+      "tipo": "ordenacao_blocos",
+      "lesson": 9
+    },
+    "53": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000047",
+      "qSeq": 47,
+      "tipo": "verdadeiro_falso",
+      "lesson": 9
+    },
+    "54": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000048",
+      "qSeq": 48,
+      "tipo": "multipla_escolha",
+      "lesson": 9
+    },
+    "55": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000049",
+      "qSeq": 49,
+      "tipo": "verdadeiro_falso",
+      "lesson": 9
+    },
+    "56": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000050",
+      "qSeq": 50,
+      "tipo": "multipla_escolha",
+      "lesson": 9
+    },
+    "58": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000051",
+      "qSeq": 51,
+      "tipo": "verdadeiro_falso",
+      "lesson": 10
+    },
+    "59": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000052",
+      "qSeq": 52,
+      "tipo": "multipla_escolha",
+      "lesson": 10
+    },
+    "60": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000053",
+      "qSeq": 53,
+      "tipo": "verdadeiro_falso",
+      "lesson": 10
+    },
+    "61": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000054",
+      "qSeq": 54,
+      "tipo": "multipla_escolha",
+      "lesson": 10
+    },
+    "62": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000056",
+      "qSeq": 56,
+      "tipo": "ordenacao_blocos",
+      "lesson": 11
+    },
+    "63": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000055",
+      "qSeq": 55,
+      "tipo": "multipla_escolha",
+      "lesson": 10
+    },
+    "64": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000057",
+      "qSeq": 57,
+      "tipo": "verdadeiro_falso",
+      "lesson": 11
+    },
+    "65": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000058",
+      "qSeq": 58,
+      "tipo": "multipla_escolha",
+      "lesson": 11
+    },
+    "66": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000059",
+      "qSeq": 59,
+      "tipo": "verdadeiro_falso",
+      "lesson": 11
+    },
+    "67": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000060",
+      "qSeq": 60,
+      "tipo": "multipla_escolha",
+      "lesson": 11
+    },
+    "68": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000061",
+      "qSeq": 61,
+      "tipo": "verdadeiro_falso",
+      "lesson": 12
+    },
+    "69": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000062",
+      "qSeq": 62,
+      "tipo": "multipla_escolha",
+      "lesson": 12
+    },
+    "70": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000063",
+      "qSeq": 63,
+      "tipo": "complete_lacuna",
+      "lesson": 12
+    },
+    "71": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000064",
+      "qSeq": 64,
+      "tipo": "multipla_escolha",
+      "lesson": 12
+    },
+    "73": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000065",
+      "qSeq": 65,
+      "tipo": "multipla_escolha",
+      "lesson": 12
+    },
+    "74": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000066",
+      "qSeq": 66,
+      "tipo": "multipla_escolha",
+      "lesson": 13
+    },
+    "75": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000067",
+      "qSeq": 67,
+      "tipo": "ordenacao_blocos",
+      "lesson": 13
+    },
+    "76": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000068",
+      "qSeq": 68,
+      "tipo": "multipla_escolha",
+      "lesson": 13
+    },
+    "77": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000069",
+      "qSeq": 69,
+      "tipo": "verdadeiro_falso",
+      "lesson": 13
+    },
+    "78": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000070",
+      "qSeq": 70,
+      "tipo": "multipla_escolha",
+      "lesson": 13
+    },
+    "79": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000074",
+      "qSeq": 74,
+      "tipo": "verdadeiro_falso",
+      "lesson": 14
+    },
+    "80": {
+      "qid": "f8f8f8f8-0000-4000-8000-000000000075",
+      "qSeq": 75,
+      "tipo": "verdadeiro_falso",
+      "lesson": 14
+    }
+  },
+  "lessons": [
+    {
+      "titulo": "Fundamentos e ameaças iniciais",
+      "pages": [
+        2,
+        3,
+        5,
+        11,
+        12
+      ],
+      "qids": [
+        "f8f8f8f8-0000-4000-8000-000000000001",
+        "f8f8f8f8-0000-4000-8000-000000000002",
+        "f8f8f8f8-0000-4000-8000-000000000003",
+        "f8f8f8f8-0000-4000-8000-000000000004",
+        "f8f8f8f8-0000-4000-8000-000000000005"
+      ]
+    },
+    {
+      "titulo": "Senhas, phishing e malware",
+      "pages": [
+        7,
+        9,
+        14,
+        15,
+        16
+      ],
+      "qids": [
+        "f8f8f8f8-0000-4000-8000-000000000006",
+        "f8f8f8f8-0000-4000-8000-000000000007",
+        "f8f8f8f8-0000-4000-8000-000000000008",
+        "f8f8f8f8-0000-4000-8000-000000000009",
+        "f8f8f8f8-0000-4000-8000-000000000010"
+      ]
+    },
+    {
+      "titulo": "Multifator, firewall e atualizações",
+      "pages": [
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "qids": [
+        "f8f8f8f8-0000-4000-8000-000000000011",
+        "f8f8f8f8-0000-4000-8000-000000000012",
+        "f8f8f8f8-0000-4000-8000-000000000013",
+        "f8f8f8f8-0000-4000-8000-000000000014",
+        "f8f8f8f8-0000-4000-8000-000000000015"
+      ]
+    },
+    {
+      "titulo": "Integridade, backup e engenharia social",
+      "pages": [
+        4,
+        22,
+        23,
+        25,
+        26
+      ],
+      "qids": [
+        "f8f8f8f8-0000-4000-8000-000000000016",
+        "f8f8f8f8-0000-4000-8000-000000000017",
+        "f8f8f8f8-0000-4000-8000-000000000018",
+        "f8f8f8f8-0000-4000-8000-000000000019",
+        "f8f8f8f8-0000-4000-8000-000000000020"
+      ]
+    },
+    {
+      "titulo": "Credenciais, e-mail e HTTPS",
+      "pages": [
+        6,
+        8,
+        28,
+        29,
+        32
+      ],
+      "qids": [
+        "f8f8f8f8-0000-4000-8000-000000000021",
+        "f8f8f8f8-0000-4000-8000-000000000022",
+        "f8f8f8f8-0000-4000-8000-000000000023",
+        "f8f8f8f8-0000-4000-8000-000000000024",
+        "f8f8f8f8-0000-4000-8000-000000000025"
+      ]
+    },
+    {
+      "titulo": "Canais seguros e menor privilégio",
+      "pages": [
+        30,
+        31,
+        33,
+        34,
+        35
+      ],
+      "qids": [
+        "f8f8f8f8-0000-4000-8000-000000000026",
+        "f8f8f8f8-0000-4000-8000-000000000027",
+        "f8f8f8f8-0000-4000-8000-000000000028",
+        "f8f8f8f8-0000-4000-8000-000000000029",
+        "f8f8f8f8-0000-4000-8000-000000000030"
+      ]
+    },
+    {
+      "titulo": "Disponibilidade, engenharia e mídias",
+      "pages": [
+        36,
+        39,
+        40,
+        41,
+        42
+      ],
+      "qids": [
+        "f8f8f8f8-0000-4000-8000-000000000031",
+        "f8f8f8f8-0000-4000-8000-000000000032",
+        "f8f8f8f8-0000-4000-8000-000000000033",
+        "f8f8f8f8-0000-4000-8000-000000000034",
+        "f8f8f8f8-0000-4000-8000-000000000035"
+      ]
+    },
+    {
+      "titulo": "Integridade, autenticação e autorização",
+      "pages": [
+        37,
+        43,
+        44,
+        45,
+        46
+      ],
+      "qids": [
+        "f8f8f8f8-0000-4000-8000-000000000036",
+        "f8f8f8f8-0000-4000-8000-000000000037",
+        "f8f8f8f8-0000-4000-8000-000000000038",
+        "f8f8f8f8-0000-4000-8000-000000000039",
+        "f8f8f8f8-0000-4000-8000-000000000040"
+      ]
+    },
+    {
+      "titulo": "Criptografia e cópias de segurança",
+      "pages": [
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "qids": [
+        "f8f8f8f8-0000-4000-8000-000000000041",
+        "f8f8f8f8-0000-4000-8000-000000000042",
+        "f8f8f8f8-0000-4000-8000-000000000043",
+        "f8f8f8f8-0000-4000-8000-000000000044",
+        "f8f8f8f8-0000-4000-8000-000000000045"
+      ]
+    },
+    {
+      "titulo": "Incidentes e alertas do navegador",
+      "pages": [
+        52,
+        53,
+        54,
+        55,
+        56
+      ],
+      "qids": [
+        "f8f8f8f8-0000-4000-8000-000000000046",
+        "f8f8f8f8-0000-4000-8000-000000000047",
+        "f8f8f8f8-0000-4000-8000-000000000048",
+        "f8f8f8f8-0000-4000-8000-000000000049",
+        "f8f8f8f8-0000-4000-8000-000000000050"
+      ]
+    },
+    {
+      "titulo": "Camadas de defesa e MFA",
+      "pages": [
+        58,
+        59,
+        60,
+        61,
+        63
+      ],
+      "qids": [
+        "f8f8f8f8-0000-4000-8000-000000000051",
+        "f8f8f8f8-0000-4000-8000-000000000052",
+        "f8f8f8f8-0000-4000-8000-000000000053",
+        "f8f8f8f8-0000-4000-8000-000000000054",
+        "f8f8f8f8-0000-4000-8000-000000000055"
+      ]
+    },
+    {
+      "titulo": "Phishing avançado e privilégios",
+      "pages": [
+        62,
+        64,
+        65,
+        66,
+        67
+      ],
+      "qids": [
+        "f8f8f8f8-0000-4000-8000-000000000056",
+        "f8f8f8f8-0000-4000-8000-000000000057",
+        "f8f8f8f8-0000-4000-8000-000000000058",
+        "f8f8f8f8-0000-4000-8000-000000000059",
+        "f8f8f8f8-0000-4000-8000-000000000060"
+      ]
+    },
+    {
+      "titulo": "Resiliência e defesa em profundidade",
+      "pages": [
+        68,
+        69,
+        70,
+        71,
+        73
+      ],
+      "qids": [
+        "f8f8f8f8-0000-4000-8000-000000000061",
+        "f8f8f8f8-0000-4000-8000-000000000062",
+        "f8f8f8f8-0000-4000-8000-000000000063",
+        "f8f8f8f8-0000-4000-8000-000000000064",
+        "f8f8f8f8-0000-4000-8000-000000000065"
+      ]
+    },
+    {
+      "titulo": "CIA, resposta e softwares",
+      "pages": [
+        74,
+        75,
+        76,
+        77,
+        78
+      ],
+      "qids": [
+        "f8f8f8f8-0000-4000-8000-000000000066",
+        "f8f8f8f8-0000-4000-8000-000000000067",
+        "f8f8f8f8-0000-4000-8000-000000000068",
+        "f8f8f8f8-0000-4000-8000-000000000069",
+        "f8f8f8f8-0000-4000-8000-000000000070"
+      ]
+    },
+    {
+      "titulo": "UAC, mitos e MFA no dia a dia",
+      "pages": [
+        10,
+        13,
+        24,
+        79,
+        80
+      ],
+      "qids": [
+        "f8f8f8f8-0000-4000-8000-000000000071",
+        "f8f8f8f8-0000-4000-8000-000000000072",
+        "f8f8f8f8-0000-4000-8000-000000000073",
+        "f8f8f8f8-0000-4000-8000-000000000074",
+        "f8f8f8f8-0000-4000-8000-000000000075"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "page": 2,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000001",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Objetivo da segurança digital",
+      "lesson": "Fundamentos e ameaças iniciais",
+      "lessonIdx": 0
+    },
+    {
+      "page": 3,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000002",
+      "tipo": "verdadeiro_falso",
+      "dif": "basico",
+      "conceito": "Confidencialidade",
+      "lesson": "Fundamentos e ameaças iniciais",
+      "lessonIdx": 0
+    },
+    {
+      "page": 5,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000003",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "PC desbloqueado ao se afastar",
+      "lesson": "Fundamentos e ameaças iniciais",
+      "lessonIdx": 0
+    },
+    {
+      "page": 11,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000004",
+      "tipo": "complete_lacuna",
+      "dif": "basico",
+      "conceito": "Malware (definição)",
+      "lesson": "Fundamentos e ameaças iniciais",
+      "lessonIdx": 0
+    },
+    {
+      "page": 12,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000005",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Exemplos de malware",
+      "lesson": "Fundamentos e ameaças iniciais",
+      "lessonIdx": 0
+    },
+    {
+      "page": 7,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000006",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Características de senha segura",
+      "lesson": "Senhas, phishing e malware",
+      "lessonIdx": 1
+    },
+    {
+      "page": 9,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000007",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Phishing",
+      "lesson": "Senhas, phishing e malware",
+      "lessonIdx": 1
+    },
+    {
+      "page": 14,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000008",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Worm vs vírus",
+      "lesson": "Senhas, phishing e malware",
+      "lessonIdx": 1
+    },
+    {
+      "page": 15,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000009",
+      "tipo": "verdadeiro_falso",
+      "dif": "basico",
+      "conceito": "Ransomware",
+      "lesson": "Senhas, phishing e malware",
+      "lessonIdx": 1
+    },
+    {
+      "page": 16,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000010",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "MFA finalidade",
+      "lesson": "Senhas, phishing e malware",
+      "lessonIdx": 1
+    },
+    {
+      "page": 17,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000011",
+      "tipo": "complete_lacuna",
+      "dif": "basico",
+      "conceito": "MFA: sabe / tem / é",
+      "lesson": "Multifator, firewall e atualizações",
+      "lessonIdx": 2
+    },
+    {
+      "page": 18,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000012",
+      "tipo": "verdadeiro_falso",
+      "dif": "basico",
+      "conceito": "SMS sozinho ≠ proteção absoluta",
+      "lesson": "Multifator, firewall e atualizações",
+      "lessonIdx": 2
+    },
+    {
+      "page": 19,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000013",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Firewall finalidade",
+      "lesson": "Multifator, firewall e atualizações",
+      "lessonIdx": 2
+    },
+    {
+      "page": 20,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000014",
+      "tipo": "verdadeiro_falso",
+      "dif": "basico",
+      "conceito": "Firewall com regras",
+      "lesson": "Multifator, firewall e atualizações",
+      "lessonIdx": 2
+    },
+    {
+      "page": 21,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000015",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Atualizações de segurança",
+      "lesson": "Multifator, firewall e atualizações",
+      "lessonIdx": 2
+    },
+    {
+      "page": 4,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000016",
+      "tipo": "complete_lacuna",
+      "dif": "basico",
+      "conceito": "Integridade",
+      "lesson": "Integridade, backup e engenharia social",
+      "lessonIdx": 3
+    },
+    {
+      "page": 22,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000017",
+      "tipo": "verdadeiro_falso",
+      "dif": "basico",
+      "conceito": "Atualizar reduz vulnerabilidades",
+      "lesson": "Integridade, backup e engenharia social",
+      "lessonIdx": 3
+    },
+    {
+      "page": 23,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000018",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "O que é backup",
+      "lesson": "Integridade, backup e engenharia social",
+      "lessonIdx": 3
+    },
+    {
+      "page": 25,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000019",
+      "tipo": "multipla_escolha",
+      "dif": "basico",
+      "conceito": "Engenharia social",
+      "lesson": "Integridade, backup e engenharia social",
+      "lessonIdx": 3
+    },
+    {
+      "page": 26,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000020",
+      "tipo": "complete_lacuna",
+      "dif": "basico",
+      "conceito": "Engenharia social / phishing humano",
+      "lesson": "Integridade, backup e engenharia social",
+      "lessonIdx": 3
+    },
+    {
+      "page": 6,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000021",
+      "tipo": "verdadeiro_falso",
+      "dif": "basico",
+      "conceito": "Senha com dados pessoais = fraca",
+      "lesson": "Credenciais, e-mail e HTTPS",
+      "lessonIdx": 4
+    },
+    {
+      "page": 8,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000022",
+      "tipo": "ordenacao_blocos",
+      "dif": "basico",
+      "conceito": "Tratar senha comprometida",
+      "lesson": "Credenciais, e-mail e HTTPS",
+      "lessonIdx": 4
+    },
+    {
+      "page": 28,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000023",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Phishing e-mail banco",
+      "lesson": "Credenciais, e-mail e HTTPS",
+      "lessonIdx": 4
+    },
+    {
+      "page": 29,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000024",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "HTTPS ≠ site legítimo garantido",
+      "lesson": "Credenciais, e-mail e HTTPS",
+      "lessonIdx": 4
+    },
+    {
+      "page": 32,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000025",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "Reutilizar senhas",
+      "lesson": "Credenciais, e-mail e HTTPS",
+      "lessonIdx": 4
+    },
+    {
+      "page": 30,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000026",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "O que HTTPS faz",
+      "lesson": "Canais seguros e menor privilégio",
+      "lessonIdx": 5
+    },
+    {
+      "page": 31,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000027",
+      "tipo": "ordenacao_blocos",
+      "dif": "intermediario",
+      "conceito": "Analisar suspeita de phishing",
+      "lesson": "Canais seguros e menor privilégio",
+      "lessonIdx": 5
+    },
+    {
+      "page": 33,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000028",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Menor privilégio",
+      "lesson": "Canais seguros e menor privilégio",
+      "lessonIdx": 5
+    },
+    {
+      "page": 34,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000029",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "Admin para todos = mau",
+      "lesson": "Canais seguros e menor privilégio",
+      "lessonIdx": 5
+    },
+    {
+      "page": 35,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000030",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Contas separadas no Windows",
+      "lesson": "Canais seguros e menor privilégio",
+      "lessonIdx": 5
+    },
+    {
+      "page": 36,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000031",
+      "tipo": "complete_lacuna",
+      "dif": "intermediario",
+      "conceito": "Disponibilidade (CIA)",
+      "lesson": "Disponibilidade, engenharia e mídias",
+      "lessonIdx": 6
+    },
+    {
+      "page": 39,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000032",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Engenharia social por telefone",
+      "lesson": "Disponibilidade, engenharia e mídias",
+      "lessonIdx": 6
+    },
+    {
+      "page": 40,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000033",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "OSINT / dados públicos em ataque",
+      "lesson": "Disponibilidade, engenharia e mídias",
+      "lessonIdx": 6
+    },
+    {
+      "page": 41,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000034",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "USB encontrado = risco",
+      "lesson": "Disponibilidade, engenharia e mídias",
+      "lessonIdx": 6
+    },
+    {
+      "page": 42,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000035",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "Mídia removível cautela",
+      "lesson": "Disponibilidade, engenharia e mídias",
+      "lessonIdx": 6
+    },
+    {
+      "page": 37,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000036",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Integridade violada",
+      "lesson": "Integridade, autenticação e autorização",
+      "lessonIdx": 7
+    },
+    {
+      "page": 43,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000037",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Autenticação vs autorização",
+      "lesson": "Integridade, autenticação e autorização",
+      "lessonIdx": 7
+    },
+    {
+      "page": 44,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000038",
+      "tipo": "complete_lacuna",
+      "dif": "intermediario",
+      "conceito": "Autenticação (definição)",
+      "lesson": "Integridade, autenticação e autorização",
+      "lessonIdx": 7
+    },
+    {
+      "page": 45,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000039",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "Autenticado ≠ acesso a tudo",
+      "lesson": "Integridade, autenticação e autorização",
+      "lessonIdx": 7
+    },
+    {
+      "page": 46,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000040",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Permissão ler sem escrever",
+      "lesson": "Integridade, autenticação e autorização",
+      "lessonIdx": 7
+    },
+    {
+      "page": 47,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000041",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Criptografia uso",
+      "lesson": "Criptografia e cópias de segurança",
+      "lessonIdx": 8
+    },
+    {
+      "page": 48,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000042",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "Criptografia ≠ zero risco",
+      "lesson": "Criptografia e cópias de segurança",
+      "lessonIdx": 8
+    },
+    {
+      "page": 49,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000043",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Backup — alternativa incorreta",
+      "lesson": "Criptografia e cópias de segurança",
+      "lessonIdx": 8
+    },
+    {
+      "page": 50,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000044",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "Backup nunca testado",
+      "lesson": "Criptografia e cópias de segurança",
+      "lessonIdx": 8
+    },
+    {
+      "page": 51,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000045",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Não instalar de fonte desconhecida",
+      "lesson": "Criptografia e cópias de segurança",
+      "lessonIdx": 8
+    },
+    {
+      "page": 52,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000046",
+      "tipo": "ordenacao_blocos",
+      "dif": "intermediario",
+      "conceito": "Resposta a incidente malware",
+      "lesson": "Incidentes e alertas do navegador",
+      "lessonIdx": 9
+    },
+    {
+      "page": 53,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000047",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "Desconectar da rede se comprometido",
+      "lesson": "Incidentes e alertas do navegador",
+      "lessonIdx": 9
+    },
+    {
+      "page": 54,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000048",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Alerta de certificado no navegador",
+      "lesson": "Incidentes e alertas do navegador",
+      "lessonIdx": 9
+    },
+    {
+      "page": 55,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000049",
+      "tipo": "verdadeiro_falso",
+      "dif": "intermediario",
+      "conceito": "Ataques técnicos + humanos",
+      "lesson": "Incidentes e alertas do navegador",
+      "lessonIdx": 9
+    },
+    {
+      "page": 56,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000050",
+      "tipo": "multipla_escolha",
+      "dif": "intermediario",
+      "conceito": "Defesa em profundidade",
+      "lesson": "Incidentes e alertas do navegador",
+      "lessonIdx": 9
+    },
+    {
+      "page": 58,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000051",
+      "tipo": "verdadeiro_falso",
+      "dif": "avancado",
+      "conceito": "Vários controles ≠ imunidade",
+      "lesson": "Camadas de defesa e MFA",
+      "lessonIdx": 10
+    },
+    {
+      "page": 59,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000052",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Phishing + MFA ainda ajuda",
+      "lesson": "Camadas de defesa e MFA",
+      "lessonIdx": 10
+    },
+    {
+      "page": 60,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000053",
+      "tipo": "verdadeiro_falso",
+      "dif": "avancado",
+      "conceito": "MFA não é bala de prata",
+      "lesson": "Camadas de defesa e MFA",
+      "lessonIdx": 10
+    },
+    {
+      "page": 61,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000054",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Link enganoso / spoofing URL",
+      "lesson": "Camadas de defesa e MFA",
+      "lessonIdx": 10
+    },
+    {
+      "page": 63,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000055",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Patch para vulnerabilidade conhecida",
+      "lesson": "Camadas de defesa e MFA",
+      "lessonIdx": 10
+    },
+    {
+      "page": 62,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000056",
+      "tipo": "ordenacao_blocos",
+      "dif": "avancado",
+      "conceito": "Analisar página phishing",
+      "lesson": "Phishing avançado e privilégios",
+      "lessonIdx": 11
+    },
+    {
+      "page": 64,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000057",
+      "tipo": "verdadeiro_falso",
+      "dif": "avancado",
+      "conceito": "Sem evidência ≠ sem risco",
+      "lesson": "Phishing avançado e privilégios",
+      "lessonIdx": 11
+    },
+    {
+      "page": 65,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000058",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Menor privilégio (I/II)",
+      "lesson": "Phishing avançado e privilégios",
+      "lessonIdx": 11
+    },
+    {
+      "page": 66,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000059",
+      "tipo": "verdadeiro_falso",
+      "dif": "avancado",
+      "conceito": "Malware com conta elevada",
+      "lesson": "Phishing avançado e privilégios",
+      "lessonIdx": 11
+    },
+    {
+      "page": 67,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000060",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Backup só no mesmo PC = frágil",
+      "lesson": "Phishing avançado e privilégios",
+      "lessonIdx": 11
+    },
+    {
+      "page": 68,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000061",
+      "tipo": "verdadeiro_falso",
+      "dif": "avancado",
+      "conceito": "Backup offsite / separado",
+      "lesson": "Resiliência e defesa em profundidade",
+      "lessonIdx": 12
+    },
+    {
+      "page": 69,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000062",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Só antivírus ≠ seguro",
+      "lesson": "Resiliência e defesa em profundidade",
+      "lessonIdx": 12
+    },
+    {
+      "page": 70,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000063",
+      "tipo": "complete_lacuna",
+      "dif": "avancado",
+      "conceito": "Camadas de defesa",
+      "lesson": "Resiliência e defesa em profundidade",
+      "lessonIdx": 12
+    },
+    {
+      "page": 71,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000064",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Acesso legítimo ainda risco (insider)",
+      "lesson": "Resiliência e defesa em profundidade",
+      "lessonIdx": 12
+    },
+    {
+      "page": 73,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000065",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "Spear phishing",
+      "lesson": "Resiliência e defesa em profundidade",
+      "lessonIdx": 12
+    },
+    {
+      "page": 74,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000066",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "CIA afirmações I/II/III",
+      "lesson": "CIA, resposta e softwares",
+      "lessonIdx": 13
+    },
+    {
+      "page": 75,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000067",
+      "tipo": "ordenacao_blocos",
+      "dif": "avancado",
+      "conceito": "Resposta a comprometimento Windows",
+      "lesson": "CIA, resposta e softwares",
+      "lessonIdx": 13
+    },
+    {
+      "page": 76,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000068",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "App grátis site não oficial",
+      "lesson": "CIA, resposta e softwares",
+      "lessonIdx": 13
+    },
+    {
+      "page": 77,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000069",
+      "tipo": "verdadeiro_falso",
+      "dif": "avancado",
+      "conceito": "Software adulto/fonte ruim",
+      "lesson": "CIA, resposta e softwares",
+      "lessonIdx": 13
+    },
+    {
+      "page": 78,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000070",
+      "tipo": "multipla_escolha",
+      "dif": "avancado",
+      "conceito": "UAC / elevação de privilégios",
+      "lesson": "CIA, resposta e softwares",
+      "lessonIdx": 13
+    },
+    {
+      "page": 10,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000071",
+      "tipo": "verdadeiro_falso",
+      "dif": "basico",
+      "conceito": "Phishing visual (logo falso)",
+      "lesson": "UAC, mitos e MFA no dia a dia",
+      "lessonIdx": 14
+    },
+    {
+      "page": 13,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000072",
+      "tipo": "verdadeiro_falso",
+      "dif": "basico",
+      "conceito": "Vírus não se espalha sozinho",
+      "lesson": "UAC, mitos e MFA no dia a dia",
+      "lessonIdx": 14
+    },
+    {
+      "page": 24,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000073",
+      "tipo": "verdadeiro_falso",
+      "dif": "basico",
+      "conceito": "Backup ≠ imune a ransomware",
+      "lesson": "UAC, mitos e MFA no dia a dia",
+      "lessonIdx": 14
+    },
+    {
+      "page": 79,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000074",
+      "tipo": "verdadeiro_falso",
+      "dif": "avancado",
+      "conceito": "Prompt UAC ≠ automaticamente seguro",
+      "lesson": "UAC, mitos e MFA no dia a dia",
+      "lessonIdx": 14
+    },
+    {
+      "page": 80,
+      "qid": "f8f8f8f8-0000-4000-8000-000000000075",
+      "tipo": "verdadeiro_falso",
+      "dif": "avancado",
+      "conceito": "MFA reduz mas não elimina",
+      "lesson": "UAC, mitos e MFA no dia a dia",
+      "lessonIdx": 14
+    }
+  ],
+  "dropped": [
+    38,
+    72
+  ]
+}

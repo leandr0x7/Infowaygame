@@ -1,0 +1,630 @@
+{
+  "source": "QUESTÕES GOOGLE WORKSPACE.pdf",
+  "trilha": "workspace",
+  "pages": 43,
+  "questoes": 40,
+  "capas": [
+    1,
+    12,
+    22
+  ],
+  "noAlts": [],
+  "byFormato": {
+    "multipla_escolha": 29,
+    "verdadeiro_falso": 7,
+    "complete_lacuna": 4
+  },
+  "byNivel": {
+    "basico": 10,
+    "intermediario": 9,
+    "avancado": 21
+  },
+  "rows": [
+    {
+      "pagina": 1,
+      "nivel": "—",
+      "formato": "—",
+      "n_alts": 0,
+      "enunciado": "Básico",
+      "alts": [],
+      "capa": true
+    },
+    {
+      "pagina": 2,
+      "nivel": "basico",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "O Google Workspace é um conjunto de serviços voltados à produtividade e colaboração, disponibilizados principalmente em ambiente de computação em nuvem. Assinale a alternativa que ",
+      "alts": [
+        "A:Gmail, Google Drive, Google Docs e Google She",
+        "B:Gmail, Microsoft Word, Google Drive e Google ",
+        "C:Google Chrome, Windows, Google Docs e Gmail.",
+        "D:Google Drive, LibreOffice Writer, Google Meet",
+        "E:Google Sheets , Microsoft Excel, Google Forms"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 3,
+      "nivel": "basico",
+      "formato": "verdadeiro_falso",
+      "n_alts": 2,
+      "enunciado": "O Google Drive é utilizado exclusivamente para armazenar arquivos criados pelos aplicativos Google Docs , Google Sheets e Google Slides, não permitindo o armazenamento de arquivos ",
+      "alts": [
+        "A:CERTO",
+        "B:ERRADO"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 4,
+      "nivel": "basico",
+      "formato": "complete_lacuna",
+      "n_alts": 5,
+      "enunciado": "No Google Workspace , o serviço destinado principalmente ao envio, recebimento e gerenciamento de mensagens eletrônicas é o __________.",
+      "alts": [
+        "A:Google Drive",
+        "B:Gmail",
+        "C:Google Meet",
+        "D:Google Forms",
+        "E:Google Calendar"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 5,
+      "nivel": "basico",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Um usuário precisa criar um documento de texto que possa ser editado simultaneamente por várias pessoas, sem que seja necessário enviar diferentes versões do arquivo por e - mail. ",
+      "alts": [
+        "A:Google Forms .",
+        "B:Google Calendar .",
+        "C:Google Docs.",
+        "D:Google Meet.",
+        "E:Google Sites."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 6,
+      "nivel": "basico",
+      "formato": "verdadeiro_falso",
+      "n_alts": 2,
+      "enunciado": "No Google Workspace , um arquivo armazenado no Google Drive pode ser compartilhado com outras pessoas mediante diferentes níveis de permissão, conforme as configurações disponíveis",
+      "alts": [
+        "A:CERTO",
+        "B:ERRADO"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 7,
+      "nivel": "basico",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "No Google Workspace , o serviço utilizado para criação de planilhas eletrônicas é o:",
+      "alts": [
+        "A:Google Docs.",
+        "B:Google Slides.",
+        "C:Google Sheets .",
+        "D:Google Forms .",
+        "E:Google Sites."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 8,
+      "nivel": "basico",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Uma empresa deseja realizar uma reunião por videoconferência com funcionários que trabalham remotamente. O serviço do Google Workspace mais diretamente relacionado a essa finalidad",
+      "alts": [
+        "A:Google Drive.",
+        "B:Google Meet.",
+        "C:Google Forms .",
+        "D:Google Sheets .",
+        "E:Google Sites."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 9,
+      "nivel": "basico",
+      "formato": "complete_lacuna",
+      "n_alts": 5,
+      "enunciado": "O serviço do Google Workspace voltado à criação de apresentações de slides é denominado __________.",
+      "alts": [
+        "A:Google Slides",
+        "B:Google Docs",
+        "C:Google Drawings",
+        "D:Google Forms",
+        "E:Google Sites"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 10,
+      "nivel": "basico",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Assinale a alternativa que apresenta uma associação INCORRETA .",
+      "alts": [
+        "A:Gmail — correio eletrônico.",
+        "B:Google Drive — armazenamento e compartilhamen",
+        "C:Google Sheets — planilhas eletrônicas.",
+        "D:Google Meet — videoconferências.",
+        "E:Google Forms — edição profissional de vídeos."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 11,
+      "nivel": "basico",
+      "formato": "verdadeiro_falso",
+      "n_alts": 2,
+      "enunciado": "Uma das características fundamentais do Google Workspace é possibilitar o trabalho colaborativo em arquivos, permitindo que diferentes usuários trabalhem sobre um mesmo documento, ",
+      "alts": [
+        "A:CERTO",
+        "B:ERRADO"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 12,
+      "nivel": "—",
+      "formato": "—",
+      "n_alts": 0,
+      "enunciado": "INTERMEDIARIO",
+      "alts": [],
+      "capa": true
+    },
+    {
+      "pagina": 13,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Ao compartilhar um arquivo armazenado no Google Drive, uma permissão que normalmente permite ao usuário visualizar o conteúdo sem realizar alterações é:",
+      "alts": [
+        "A:Editor.",
+        "B:Proprietário.",
+        "C:Leitor/Visualizador.",
+        "D:Administrador.",
+        "E:Gerenciador."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 14,
+      "nivel": "intermediario",
+      "formato": "verdadeiro_falso",
+      "n_alts": 2,
+      "enunciado": "Um usuário com permissão de editor em determinado arquivo possui, necessariamente, a mesma capacidade de alterar as configurações de compartilhamento que o proprietário do arquivo.",
+      "alts": [
+        "A:CERTO",
+        "B:ERRADO"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 15,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Um servidor compartilhou determinado documento com um colega apenas para que este pudesse consultar seu conteúdo. Entretanto, o colega também precisa realizar alterações no documen",
+      "alts": [
+        "A:Visualizador.",
+        "B:Editor.",
+        "C:Bloqueado.",
+        "D:Público obrigatório.",
+        "E:Somente comentário, sem edição."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 16,
+      "nivel": "intermediario",
+      "formato": "complete_lacuna",
+      "n_alts": 5,
+      "enunciado": "No Google Drive, uma pasta pode ser utilizada para __________ arquivos, facilitando sua organização e localização.",
+      "alts": [
+        "A:compactar obrigatoriamente",
+        "B:organizar",
+        "C:criptografar obrigatoriamente",
+        "D:converter",
+        "E:excluir permanentemente"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 17,
+      "nivel": "intermediario",
+      "formato": "verdadeiro_falso",
+      "n_alts": 2,
+      "enunciado": "Ao mover um arquivo de uma pasta para outra dentro do Google Drive, o arquivo deixa de existir na conta do usuário e passa a ser criado novamente na pasta de destino.",
+      "alts": [
+        "A:CERTO",
+        "B:ERRADO"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 18,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Um usuário pretende localizar rapidamente um arquivo específico em uma grande quantidade de documentos armazenados no Google Drive. O recurso mais adequado é:",
+      "alts": [
+        "A:Utilizar a pesquisa do Drive.",
+        "B:Criar uma nova apresentação.",
+        "C:Abrir o Google Meet.",
+        "D:Utilizar o Google Forms .",
+        "E:Criar um evento no Calendar ."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 19,
+      "nivel": "intermediario",
+      "formato": "verdadeiro_falso",
+      "n_alts": 2,
+      "enunciado": "O compartilhamento de um arquivo no Google Drive pode ser realizado diretamente com pessoas específicas, mediante a indicação de suas contas, dependendo das políticas de compartilh",
+      "alts": [
+        "A:CERTO",
+        "B:ERRAD O"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 20,
+      "nivel": "intermediario",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Em uma organização, determinado arquivo contém informações internas e não deve ser disponibilizado indiscriminadamente na internet. Entre as opções abaixo, a prática mais adequada ",
+      "alts": [
+        "A:Tornar o arquivo público para facilitar o ace",
+        "B:Compartilhar o arquivo apenas com os usuários",
+        "C:Remover todas as permissões do proprietário.",
+        "D:Converter o arquivo obrigatoriamente para PDF",
+        "E:Publicar o arquivo em uma página pública."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 21,
+      "nivel": "intermediario",
+      "formato": "verdadeiro_falso",
+      "n_alts": 2,
+      "enunciado": "No Google Drive, compartilhar um arquivo com determinada pessoa não significa necessariamente que todos os arquivos pertencentes ao usuário serão compartilhados com essa pessoa.",
+      "alts": [
+        "A:CERTO",
+        "B:ERRADO"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 22,
+      "nivel": "—",
+      "formato": "—",
+      "n_alts": 0,
+      "enunciado": "AVANÇADO",
+      "alts": [],
+      "capa": true
+    },
+    {
+      "pagina": 23,
+      "nivel": "avancado",
+      "formato": "complete_lacuna",
+      "n_alts": 5,
+      "enunciado": "No Gmail, a pasta/seção destinada normalmente às mensagens recebidas é denominada:",
+      "alts": [
+        "A:Enviados.",
+        "B:Caixa de entrada.",
+        "C:Lixeira.",
+        "D:Rascunhos.",
+        "E:Spam."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 24,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Ao clicar em \"Responder\" em uma mensagem de e - mail, o usuário normalmente pretende:",
+      "alts": [
+        "A:responder ao remetente da mensagem.",
+        "B:excluir a conta.",
+        "C:criar uma planilha.",
+        "D:criar um evento automaticamente.",
+        "E:mover a mensagem para o Drive."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 25,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "O recurso de anexar arquivos em uma mensagem do Gmail permite:",
+      "alts": [
+        "A:incluir arquivos junto à mensagem, observados",
+        "B:transformar obrigatoriamente o arquivo em pla",
+        "C:excluir o arquivo do computador automaticamen",
+        "D:impedir o recebimento da mensagem.",
+        "E:converter o destinatário em editor."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 26,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Uma mensagem arquivada deixa de aparecer, normalmente, na:",
+      "alts": [
+        "A:Caixa de entrada.",
+        "B:conta Google.",
+        "C:pesquisa do Gmail.",
+        "D:estrutura de mensagens armazenadas.",
+        "E:conta do remetente."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 27,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "No Gmail, o recurso de pesquisa pode ser utilizado para:",
+      "alts": [
+        "A:localizar mensagens segundo diferentes critér",
+        "B:apenas apagar mensagens.",
+        "C:somente enviar arquivos.",
+        "D:criar apresentações.",
+        "E:administrar computadores."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 28,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Uma mensagem eletrônica que ainda está sendo redigida, mas não foi enviada, normalmente pode ser encontrada em:",
+      "alts": [
+        "A:Spam.",
+        "B:Lixeira.",
+        "C:Rascunhos.",
+        "D:Arquivados.",
+        "E:Enviados."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 29,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Um servidor envia uma mensagem para João e deseja incluir Maria de forma que João não visualize o endereço eletrônico de Maria. O campo mais apropriado para Maria é:",
+      "alts": [
+        "A:Para.",
+        "B:Cc.",
+        "C:Cco / Bcc .",
+        "D:Assunto.",
+        "E:Rascunho."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 30,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "O Google Calendar é utilizado principalmente para:",
+      "alts": [
+        "A:editar documentos de texto.",
+        "B:armazenar arquivos na nuvem.",
+        "C:gerenciar eventos, compromissos e agendas.",
+        "D:criar apresentações.",
+        "E:realizar videoconferências."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 31,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Um evento criado no Google Calendar pode conter informações como data, horário e participantes.",
+      "alts": [
+        "A:Certo.",
+        "B:Errado.",
+        "C:Somente se o evento for público.",
+        "D:Somente em contas pessoais.",
+        "E:Apenas quando associado ao Google Drive."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 32,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Um servidor precisa agendar uma reunião para a próxima semana e deseja registrar data, horário e participantes do compromisso. O serviço mais apropriado para essa finalidade é o:",
+      "alts": [
+        "A:Google Forms .",
+        "B:Google Docs.",
+        "C:Google Drive.",
+        "D:Google Slides.",
+        "E:Google Calendar ."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 33,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Uma reunião virtual previamente agendada pode ser associada, dentro do ecossistema Google, a:",
+      "alts": [
+        "A:uma planilha do Google Sheets , exclusivament",
+        "B:um formulário do Google Forms , exclusivament",
+        "C:um evento do Google Calendar com uma reunião ",
+        "D:uma apresentação do Google Slides, obrigatori",
+        "E:um documento do Google Docs , exclusivamente."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 34,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "O Google Forms é um serviço destinado principalmente à:",
+      "alts": [
+        "A:criação de apresentações.",
+        "B:criação de formulários e questionários.",
+        "C:realização de videoconferências.",
+        "D:edição de textos.",
+        "E:administração de contas de usuários."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 35,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Uma escola deseja realizar uma pesquisa de satisfação com seus alunos, permitindo que as respostas sejam preenchidas eletronicamente. A ferramenta mais diretamente adequada é:",
+      "alts": [
+        "A:Google Slides.",
+        "B:Google Meet.",
+        "C:Google Forms .",
+        "D:Google Calendar .",
+        "E:Google Drive."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 36,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Após coletar respostas utilizando o Google Forms , o responsável deseja analisar os dados em formato de tabela. O serviço mais apropriado para essa finalidade é:",
+      "alts": [
+        "A:Google Meet.",
+        "B:Google Slides.",
+        "C:Google Calendar .",
+        "D:Gmail.",
+        "E:Google Sheets ."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 37,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Google Forms e Google Sheets podem ser utilizados conjuntamente em um processo de coleta, organização e análise de dados.",
+      "alts": [
+        "A:Errado.",
+        "B:Certo.",
+        "C:Somente se os dados forem inseridos manualmen",
+        "D:Apenas em contas gratuitas.",
+        "E:Somente quando o formulário possuir uma única"
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 38,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Em um formulário, uma pergunta configurada no formato de múltipla escolha normalmente permite ao respondente:",
+      "alts": [
+        "A:editar a planilha vinculada ao formulário.",
+        "B:selecionar uma opção entre as alternativas ap",
+        "C:modificar as configurações administrativas da",
+        "D:alterar o proprietário do formulário.",
+        "E:excluir respostas de outros participantes."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 39,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Em uma organização que utiliza Google Workspace , a administração centralizada de usuários, serviços e configurações está relacionada principalmente ao:",
+      "alts": [
+        "A:Google Slides.",
+        "B:Google Forms .",
+        "C:Google Admin Console.",
+        "D:Google Docs.",
+        "E:Google Meet."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 40,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Em um ambiente Google Workspace administrado por uma organização, o administrador pode aplicar políticas que influenciam a utilização de determinados serviços pelos usuários.",
+      "alts": [
+        "A:Errado.",
+        "B:Certo.",
+        "C:Somente em computadores sem acesso à Internet",
+        "D:Apenas em contas pessoais.",
+        "E:Somente para usuários externos."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 41,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Um funcionário recebe pelo Google Drive um arquivo que contém informações confidenciais. Antes de compartilhá - lo com outros usuários, a atitude mais adequada é:",
+      "alts": [
+        "A:verificar as permissões e compartilhar soment",
+        "B:tornar o arquivo público para facilitar o ace",
+        "C:publicar o arquivo em uma rede social.",
+        "D:encaminhá - lo para todos os contatos.",
+        "E:remover todas as restrições de acesso."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 42,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "Um arquivo armazenado no Google Drive pode ser compartilhado com determinado usuário para edição, enquanto outro usuário pode receber apenas permissão de visualização para o mesmo ",
+      "alts": [
+        "A:Errado.",
+        "B:Certo.",
+        "C:Somente se os usuários estiverem no mesmo com",
+        "D:Apenas quando o arquivo for uma planilha.",
+        "E:Somente quando o arquivo estiver público."
+      ],
+      "capa": false
+    },
+    {
+      "pagina": 43,
+      "nivel": "avancado",
+      "formato": "multipla_escolha",
+      "n_alts": 5,
+      "enunciado": "A colaboração em nuvem elimina a necessidade de controle de permissões, pois todos os usuários podem trabalhar livremente nos arquivos.",
+      "alts": [
+        "A:Certo.",
+        "B:Errado.",
+        "C:Apenas em organizações públicas.",
+        "D:Somente quando o arquivo é do Google Docs.",
+        "E:Apenas quando os usuários estão conectados si"
+      ],
+      "capa": false
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "mentalist-avatars": {
+    "ok": 8,
+    "total": 8,
+    "missed": []
+  },
+  "teen-titans-avatars": {
+    "ok": 8,
+    "total": 8,
+    "missed": []
+  },
+  "harry-potter-avatars": {
+    "ok": 9,
+    "total": 10,
+    "missed": [
+      "ron"
+    ]
+  },
+  "percy-jackson-avatars": {
+    "ok": 8,
+    "total": 8,
+    "missed": []
+  },
+  "icarly-avatars": {
+    "ok": 6,
+    "total": 6,
+    "missed": []
+  },
+  "thundermans-avatars": {
+    "ok": 7,
+    "total": 7,
+    "missed": []
+  },
+  "henry-danger-avatars": {
+    "ok": 6,
+    "total": 6,
+    "missed": []
+  },
+  "addams-family-avatars": {
+    "ok": 7,
+    "total": 7,
+    "missed": []
+  },
+  "adventure-time-avatars": {
+    "ok": 8,
+    "total": 8,
+    "missed": []
+  },
+  "fantastic-four-avatars": {
+    "ok": 3,
+    "total": 4,
+    "missed": [
+      "ben"
+    ]
+  }
+}

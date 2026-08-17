@@ -1,0 +1,1070 @@
+{
+  "resumo": {
+    "—": 5,
+    "variante": 16,
+    "nova": 85
+  },
+  "lote1_count": 101,
+  "rows": [
+    {
+      "pagina": 1,
+      "decisao": "—",
+      "formato": "—",
+      "trilha": "—",
+      "nivel": "—",
+      "conceito": "Capa Básico",
+      "nota": "Só título",
+      "enunciado_curto": "Básico"
+    },
+    {
+      "pagina": 2,
+      "decisao": "variante",
+      "formato": "complete_lacuna",
+      "trilha": "powerpoint",
+      "nivel": "basico",
+      "conceito": "Tema (cores/fontes/efeitos)",
+      "nota": "Banco já tem guia Tema; lacuna reforça",
+      "enunciado_curto": "No Microsoft PowerPoint, o conjunto formado por cores, fontes, efeitos e elementos de plano de fundo predefinidos que pode ser aplicado a uma apresentação é den"
+    },
+    {
+      "pagina": 3,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "basico",
+      "conceito": "Layouts de slide",
+      "nota": "Estruturas predefinidas ao criar slide",
+      "enunciado_curto": "Ao criar um novo slide no PowerPoint, o usuário pode escolher diferentes estruturas predefinidas para organizar os espaços destinados a títulos, textos e outros"
+    },
+    {
+      "pagina": 4,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "basico",
+      "conceito": "F5 inicia do começo",
+      "nota": "Banco cobre início; reforço F5",
+      "enunciado_curto": "No PowerPoint, a tecla F5 , quando utilizada a partir da interface principal do programa, possui como finalidade:"
+    },
+    {
+      "pagina": 5,
+      "decisao": "variante",
+      "formato": "complete_lacuna",
+      "trilha": "powerpoint",
+      "nivel": "basico",
+      "conceito": "Shift+F5 do slide atual",
+      "nota": "Banco já pergunta slide atual; lacuna útil",
+      "enunciado_curto": "Considere a seguinte afirmação: No Microsoft PowerPoint, a tecla __________ pode ser utilizada para iniciar a apresentação de slides a partir do slide atualment"
+    },
+    {
+      "pagina": 6,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "basico",
+      "conceito": "Duplicar objeto (Ctrl+D)",
+      "nota": "Atalho pouco coberto",
+      "enunciado_curto": "Em uma apresentação do PowerPoint, determinado usuário deseja duplicar rapidamente um objeto selecionado. Um dos procedimentos possíveis consiste em utilizar:"
+    },
+    {
+      "pagina": 7,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "basico",
+      "conceito": "Ctrl+M novo slide",
+      "nota": "Banco tem atalho novo slide",
+      "enunciado_curto": "No Microsoft PowerPoint, a combinação Ctrl + M é normalmente utilizada para:"
+    },
+    {
+      "pagina": 8,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "basico",
+      "conceito": "Excluir slide",
+      "nota": "Operação básica útil",
+      "enunciado_curto": "Sobre a exclusão de um slide no PowerPoint, assinale a alternativa correta."
+    },
+    {
+      "pagina": 9,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "basico",
+      "conceito": "Transição vs animação",
+      "nota": "Já VF no banco",
+      "enunciado_curto": "Assinale a alternativa que apresenta corretamente a diferença entre transição e animação no PowerPoint."
+    },
+    {
+      "pagina": 10,
+      "decisao": "nova",
+      "formato": "complete_lacuna",
+      "trilha": "powerpoint",
+      "nivel": "basico",
+      "conceito": "Caixa de texto",
+      "nota": "Nome do recurso",
+      "enunciado_curto": "O PowerPoint permite inserir caixas destinadas à digitação de conteúdo textual em um slide. Esse recurso é denominado:"
+    },
+    {
+      "pagina": 11,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "basico",
+      "conceito": "Objetos no slide",
+      "nota": "Vago",
+      "enunciado_curto": "Em relação aos objetos inseridos em uma apresentação, assinale a alternativa correta."
+    },
+    {
+      "pagina": 12,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "basico",
+      "conceito": "Orientação retrato/paisagem",
+      "nota": "Pouco no banco",
+      "enunciado_curto": "Um usuário deseja alterar a orientação de uma apresentação do formato horizontal para vertical. No PowerPoint, essa configuração está relacionada às opções de:"
+    },
+    {
+      "pagina": 13,
+      "decisao": "nova",
+      "formato": "complete_lacuna",
+      "trilha": "powerpoint",
+      "nivel": "basico",
+      "conceito": "Classificação de Slides",
+      "nota": "Modo com miniaturas",
+      "enunciado_curto": "No PowerPoint, o modo de exibição que permite visualizar miniaturas de vários slides simultaneamente, facilitando sua reorganização, é denominado:"
+    },
+    {
+      "pagina": 14,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "basico",
+      "conceito": "Classificação: reordenar slides",
+      "nota": "Uso do modo",
+      "enunciado_curto": "Ao utilizar o modo Classificação de Slides , o usuário pode, entre outras operações:"
+    },
+    {
+      "pagina": 15,
+      "decisao": "—",
+      "formato": "—",
+      "trilha": "—",
+      "nivel": "—",
+      "conceito": "Capa Intermediário",
+      "nota": "Só título",
+      "enunciado_curto": "INTERMEDIARIO"
+    },
+    {
+      "pagina": 16,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Aplicar tema a vários slides",
+      "nota": "Reforço tema",
+      "enunciado_curto": "Um usuário deseja aplicar a mesma aparência geral a vários slides de uma apresentação. Para isso, poderá utilizar principalmente:"
+    },
+    {
+      "pagina": 17,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Temas — alternativa INCORRETA",
+      "nota": "Basta tema 2+16",
+      "enunciado_curto": "Sobre os temas do PowerPoint, assinale a alternativa INCORRETA ."
+    },
+    {
+      "pagina": 18,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Ferramentas de imagem",
+      "nota": "Edição de foto",
+      "enunciado_curto": "Ao selecionar uma imagem no PowerPoint, o usuário pode utilizar ferramentas específicas para:"
+    },
+    {
+      "pagina": 19,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Recortar imagem",
+      "nota": "Crop",
+      "enunciado_curto": "Um usuário inseriu uma fotografia no PowerPoint e deseja retirar visualmente parte de suas bordas, mantendo o restante da imagem no slide. O recurso apropriado "
+    },
+    {
+      "pagina": 20,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Agrupar objetos",
+      "nota": "Grupo",
+      "enunciado_curto": "No PowerPoint, o agrupamento de objetos permite:"
+    },
+    {
+      "pagina": 21,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Desagrupar para editar um",
+      "nota": "Par do agrupamento",
+      "enunciado_curto": "Um conjunto de três formas foi agrupado. Posteriormente, o usuário deseja modificar apenas uma dessas formas. Nesse caso:"
+    },
+    {
+      "pagina": 22,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "SmartArt",
+      "nota": "Banco já define SmartArt",
+      "enunciado_curto": "No PowerPoint, o recurso SmartArt é especialmente utilizado para:"
+    },
+    {
+      "pagina": 23,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "SmartArt hierarquia",
+      "nota": "Caso de uso (cargos)",
+      "enunciado_curto": "Um usuário precisa representar graficamente uma sequência hierárquica de cargos de uma empresa. Entre os recursos disponíveis no PowerPoint, é especialmente apr"
+    },
+    {
+      "pagina": 24,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "WordArt",
+      "nota": "Texto estilizado",
+      "enunciado_curto": "Sobre o WordArt , assinale a alternativa correta."
+    },
+    {
+      "pagina": 25,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Inserir tabela",
+      "nota": "Tabela no slide",
+      "enunciado_curto": "No PowerPoint, determinado usuário deseja adicionar uma tabela para organizar informações em linhas e colunas. O recurso apropriado encontra - se associado à op"
+    },
+    {
+      "pagina": 26,
+      "decisao": "nova",
+      "formato": "complete_lacuna",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Gráfico",
+      "nota": "Dados → gráfico",
+      "enunciado_curto": "Uma apresentação contém dados numéricos que precisam ser representados visualmente por categorias e valores. O recurso mais apropriado é a inserção de um ______"
+    },
+    {
+      "pagina": 27,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Editar dados do gráfico",
+      "nota": "Planilha embutida",
+      "enunciado_curto": "Ao inserir um gráfico no PowerPoint, os dados utilizados para construí - lo podem ser editados em uma estrutura semelhante a uma planilha. Essa característica p"
+    },
+    {
+      "pagina": 28,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Gráficos (conceito)",
+      "nota": "Basta 26+27+72",
+      "enunciado_curto": "Sobre os gráficos do PowerPoint, assinale a alternativa correta."
+    },
+    {
+      "pagina": 29,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Hiperlink ao clicar",
+      "nota": "Banco já tem hiperlink",
+      "enunciado_curto": "Um usuário deseja fazer com que determinada informação apareça somente quando clicar sobre um determinado objeto durante a apresentação. Um recurso que pode ser"
+    },
+    {
+      "pagina": 30,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Hiperlinks (correta)",
+      "nota": "Saturação hiperlink",
+      "enunciado_curto": "Sobre hiperlinks no PowerPoint, assinale a correta:"
+    },
+    {
+      "pagina": 31,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Destinos de hiperlink",
+      "nota": "Saturação hiperlink",
+      "enunciado_curto": "Um hiperlink pode direcionar o usuário para:"
+    },
+    {
+      "pagina": 32,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Pincel de Formatação",
+      "nota": "Copiar formato",
+      "enunciado_curto": "A ferramenta Pincel de Formatação é utilizada para:"
+    },
+    {
+      "pagina": 33,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Painel de Animação",
+      "nota": "Sequência de efeitos",
+      "enunciado_curto": "O recurso utilizado para controlar a sequência em que vários efeitos de animação são executados é:"
+    },
+    {
+      "pagina": 34,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Animação Ao clicar",
+      "nota": "Gatilho",
+      "enunciado_curto": "Uma animação configurada como Ao clicar será executada:"
+    },
+    {
+      "pagina": 35,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Com o anterior",
+      "nota": "Timing",
+      "enunciado_curto": "Na configuração de animações, a opção Com o anterior indica que o efeito:"
+    },
+    {
+      "pagina": 36,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Após o anterior",
+      "nota": "Timing",
+      "enunciado_curto": "A opção Após o anterior , em uma animação, indica que:"
+    },
+    {
+      "pagina": 37,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Repetir animação",
+      "nota": "Loop",
+      "enunciado_curto": "A opção Repetir em uma animação permite:"
+    },
+    {
+      "pagina": 38,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Transição entre slides",
+      "nota": "Já coberto",
+      "enunciado_curto": "A transição de slides é aplicada:"
+    },
+    {
+      "pagina": 39,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Transição diferente por slide",
+      "nota": "Nuance",
+      "enunciado_curto": "É possível aplicar uma transição diferente a cada slide?"
+    },
+    {
+      "pagina": 40,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Aplicar a Todos (transição)",
+      "nota": "Comando",
+      "enunciado_curto": "O comando Aplicar a Todos , na área de transições, tem como finalidade:"
+    },
+    {
+      "pagina": 41,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Morph / Transformação",
+      "nota": "Banco tem VF Morph",
+      "enunciado_curto": "Sobre a transição Morph /Transformação , assinale a alternativa correta:"
+    },
+    {
+      "pagina": 42,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Mestre de Slides",
+      "nota": "Pouco no banco — prioridade",
+      "enunciado_curto": "No PowerPoint, o Mestre de Slides é utilizado principalmente para:"
+    },
+    {
+      "pagina": 43,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Alteração no mestre afeta slides",
+      "nota": "Par mestre",
+      "enunciado_curto": "Uma alteração realizada no slide mestre pode afetar:"
+    },
+    {
+      "pagina": 44,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Logotipo no mestre",
+      "nota": "Caso prático",
+      "enunciado_curto": "Uma empresa deseja colocar seu logotipo automaticamente em diversos slides de uma apresentação. Uma solução adequada é inserir o logotipo:"
+    },
+    {
+      "pagina": 45,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Painel de Seleção",
+      "nota": "Objetos",
+      "enunciado_curto": "O Painel de Seleção é especialmente útil para:"
+    },
+    {
+      "pagina": 46,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Seleção com objetos sobrepostos",
+      "nota": "Par painel",
+      "enunciado_curto": "Em um slide com vários objetos sobrepostos, o Painel de Seleção pode auxiliar o usuário a:"
+    },
+    {
+      "pagina": 47,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Trazer para Frente / Enviar",
+      "nota": "Camadas",
+      "enunciado_curto": "Sobre a ordem de sobreposição dos objetos, é correto afirmar que comandos como Trazer para Frente e Enviar para Trás permitem:"
+    },
+    {
+      "pagina": 48,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Alinhar objetos",
+      "nota": "Alinhamento",
+      "enunciado_curto": "O comando Alinhar pode ser utilizado para:"
+    },
+    {
+      "pagina": 49,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Distribuir Horizontalmente",
+      "nota": "Espaçamento",
+      "enunciado_curto": "O recurso Distribuir Horizontalmente tem como finalidade:"
+    },
+    {
+      "pagina": 50,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Guias / grade",
+      "nota": "Organização",
+      "enunciado_curto": "Para facilitar a organização precisa de objetos, o PowerPoint oferece recursos como:"
+    },
+    {
+      "pagina": 51,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Ajustar à Grade",
+      "nota": "Snap",
+      "enunciado_curto": "A opção Ajustar à Grade , quando disponível e habilitada, está relacionada:"
+    },
+    {
+      "pagina": 52,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Notas do Apresentador",
+      "nota": "Notas",
+      "enunciado_curto": "No PowerPoint, as Notas do Apresentador podem ser utilizadas para:"
+    },
+    {
+      "pagina": 53,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Notas na apresentação",
+      "nota": "Basta 52+54",
+      "enunciado_curto": "Durante uma apresentação, as notas do apresentador:"
+    },
+    {
+      "pagina": 54,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Modo do Apresentador",
+      "nota": "Info ao apresentador",
+      "enunciado_curto": "O Modo de Exibição do Apresentador pode fornecer ao apresentador informações como:"
+    },
+    {
+      "pagina": 55,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Apresentação de slides (geral)",
+      "nota": "Vago",
+      "enunciado_curto": "Sobre a apresentação de slides, assinale a correta:"
+    },
+    {
+      "pagina": 56,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "intermediario",
+      "conceito": "Esc encerra apresentação",
+      "nota": "Atalho",
+      "enunciado_curto": "Durante uma apresentação, pressionar a tecla Esc normalmente:"
+    },
+    {
+      "pagina": 57,
+      "decisao": "—",
+      "formato": "—",
+      "trilha": "—",
+      "nivel": "—",
+      "conceito": "Esc (clone p.56)",
+      "nota": "Idêntica à 56 — conteúdo já incluso",
+      "enunciado_curto": "Durante uma apresentação, pressionar a tecla Esc normalmente:"
+    },
+    {
+      "pagina": 58,
+      "decisao": "—",
+      "formato": "—",
+      "trilha": "—",
+      "nivel": "—",
+      "conceito": "Capa Avançado",
+      "nota": "Só título",
+      "enunciado_curto": "AVANÇADO"
+    },
+    {
+      "pagina": 59,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Avanço automático",
+      "nota": "Banco já tem avanço automático",
+      "enunciado_curto": "Um usuário configurou uma apresentação para avançar automaticamente após determinado intervalo de tempo. Sobre essa configuração, assinale a alternativa correta"
+    },
+    {
+      "pagina": 60,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Vídeo inicia automaticamente",
+      "nota": "Mídia",
+      "enunciado_curto": "Uma apresentação contém um vídeo inserido em um slide. O apresentador deseja que o vídeo seja reproduzido automaticamente quando o slide for exibido. Para isso,"
+    },
+    {
+      "pagina": 61,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Configurações de áudio",
+      "nota": "Banco tem inserir música",
+      "enunciado_curto": "Em relação aos arquivos de áudio inseridos em uma apresentação, é possível configurar:"
+    },
+    {
+      "pagina": 62,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Áudio em vários slides",
+      "nota": "Reproduzir durante",
+      "enunciado_curto": "Um usuário deseja que uma música continue sendo reproduzida enquanto vários slides são exibidos. Para isso, deverá utilizar configurações de áudio relacionadas "
+    },
+    {
+      "pagina": 63,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Apresentação Personalizada",
+      "nota": "Recurso novo — prioridade",
+      "enunciado_curto": "No PowerPoint, o recurso de Apresentação Personalizada permite:"
+    },
+    {
+      "pagina": 64,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Personalizada: subset de slides",
+      "nota": "Caso",
+      "enunciado_curto": "Uma apresentação possui 40 slides, mas determinado público deve visualizar apenas os slides 1, 3, 7, 12 e 20. Uma solução apropriada é:"
+    },
+    {
+      "pagina": 65,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Personalizada (conceito)",
+      "nota": "Basta 63+64+103",
+      "enunciado_curto": "Sobre uma Apresentação Personalizada, é correto afirmar que:"
+    },
+    {
+      "pagina": 66,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Ocultar Slide",
+      "nota": "Ocultar",
+      "enunciado_curto": "No PowerPoint, a opção Ocultar Slide :"
+    },
+    {
+      "pagina": 67,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Ocultar slide (caso professor)",
+      "nota": "Caso",
+      "enunciado_curto": "Um professor possui um slide com informações adicionais que não deseja apresentar à turma naquele momento, mas também não deseja excluí - lo. Uma alternativa ad"
+    },
+    {
+      "pagina": 68,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Zoom (recurso PPT)",
+      "nota": "Zoom de slide/resumo",
+      "enunciado_curto": "Sobre o recurso de Zoom no PowerPoint, assinale a alternativa correta."
+    },
+    {
+      "pagina": 69,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Zoom de Resumo",
+      "nota": "Navegação",
+      "enunciado_curto": "O Zoom de Resumo pode ser utilizado para:"
+    },
+    {
+      "pagina": 70,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Seções",
+      "nota": "Organizar slides",
+      "enunciado_curto": "Em uma apresentação com grande quantidade de slides, o recurso Seções é particularmente útil para:"
+    },
+    {
+      "pagina": 71,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Seção (conceito)",
+      "nota": "Par seções",
+      "enunciado_curto": "No PowerPoint, uma seção pode ser:"
+    },
+    {
+      "pagina": 72,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Gráfico de crescimento",
+      "nota": "Tipo de gráfico",
+      "enunciado_curto": "Um usuário deseja inserir em uma apresentação uma representação gráfica que demonstre o crescimento percentual de vendas ao longo dos meses. O recurso mais apro"
+    },
+    {
+      "pagina": 73,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Animar partes do gráfico",
+      "nota": "Animação em gráfico",
+      "enunciado_curto": "Um usuário deseja destacar determinada parte de um gráfico com uma animação. Considerando os recursos disponíveis, é possível:"
+    },
+    {
+      "pagina": 74,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Compactar Mídia",
+      "nota": "Tamanho",
+      "enunciado_curto": "A opção Compactar Mídia está relacionada principalmente:"
+    },
+    {
+      "pagina": 75,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Compactação de mídia",
+      "nota": "Basta 74+76",
+      "enunciado_curto": "Sobre a compactação de mídia, assinale a alternativa correta:"
+    },
+    {
+      "pagina": 76,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Compactar imagens",
+      "nota": "Arquivo pesado",
+      "enunciado_curto": "Um arquivo de apresentação possui grande quantidade de imagens em alta resolução. Para reduzir o tamanho do arquivo, uma alternativa é utilizar recursos relacio"
+    },
+    {
+      "pagina": 77,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Remover Plano de Fundo",
+      "nota": "Imagem",
+      "enunciado_curto": "Ao utilizar a opção de Remover Plano de Fundo de uma imagem, o objetivo principal é:"
+    },
+    {
+      "pagina": 78,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Exportar / vídeo",
+      "nota": "Banco tem VF → vídeo",
+      "enunciado_curto": "Um usuário deseja transformar uma apresentação em um arquivo que possa ser visualizado sem depender da edição no PowerPoint. Uma opção frequentemente utilizada "
+    },
+    {
+      "pagina": 79,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Extensão .pptx",
+      "nota": "Banco já tem",
+      "enunciado_curto": "A extensão de arquivo tradicionalmente associada às apresentações modernas do PowerPoint é:"
+    },
+    {
+      "pagina": 80,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Extensão .ppsx",
+      "nota": "Somente apresentação",
+      "enunciado_curto": "A extensão . ppsx está associada a:"
+    },
+    {
+      "pagina": 81,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": ".ppsx vs .pptx",
+      "nota": "Diferença",
+      "enunciado_curto": "Uma característica relevante de um arquivo . ppsx , em comparação com um . pptx , é que:"
+    },
+    {
+      "pagina": 82,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": ".pptm macros",
+      "nota": "Macros",
+      "enunciado_curto": "O formato . pptm é especialmente associado a apresentações que:"
+    },
+    {
+      "pagina": 83,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Formato com macros",
+      "nota": "Basta 82",
+      "enunciado_curto": "Uma apresentação que contém macros pode exigir um formato de arquivo compatível com macros. Nesse contexto, é apropriado considerar o formato:"
+    },
+    {
+      "pagina": 84,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Verificação ortográfica",
+      "nota": "Ortografia",
+      "enunciado_curto": "No PowerPoint, o recurso de Verificação Ortográfica é utilizado para:"
+    },
+    {
+      "pagina": 85,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Ctrl+Z",
+      "nota": "Atalho genérico Office",
+      "enunciado_curto": "O comando Ctrl + Z normalmente é utilizado para:"
+    },
+    {
+      "pagina": 86,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Ctrl+Y",
+      "nota": "Atalho genérico",
+      "enunciado_curto": "O comando Ctrl + Y normalmente está associado à:"
+    },
+    {
+      "pagina": 87,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Ctrl+S",
+      "nota": "Atalho genérico",
+      "enunciado_curto": "A combinação Ctrl + S é utilizada para:"
+    },
+    {
+      "pagina": 88,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Ctrl+P",
+      "nota": "Atalho genérico",
+      "enunciado_curto": "A combinação Ctrl + P normalmente abre:"
+    },
+    {
+      "pagina": 89,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Ctrl+Shift+S",
+      "nota": "Atalho genérico",
+      "enunciado_curto": "A combinação Ctrl + Shift + S pode ser utilizada para acessar recursos relacionados a:"
+    },
+    {
+      "pagina": 90,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Ctrl+I itálico",
+      "nota": "Atalho genérico",
+      "enunciado_curto": "Durante a edição de texto, Ctrl + I normalmente aplica:"
+    },
+    {
+      "pagina": 91,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Animação vs transição na prática",
+      "nota": "Distinção aplicada",
+      "enunciado_curto": "Um usuário aplica uma animação a uma caixa de texto e uma transição ao slide. Durante a apresentação, o usuário percebe que os dois efeitos ocorrem em momentos "
+    },
+    {
+      "pagina": 92,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Slide não herda mestre",
+      "nota": "Layout/desconexão",
+      "enunciado_curto": "Um usuário modificou o logotipo no Mestre de Slides, mas determinado slide não apresentou a alteração. Uma possível explicação é que:"
+    },
+    {
+      "pagina": 93,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Layout alterado no mestre",
+      "nota": "Propagação",
+      "enunciado_curto": "Um usuário criou uma apresentação utilizando um determinado layout. Posteriormente, modificou o layout no Mestre de Slides. Os slides associados àquele layout p"
+    },
+    {
+      "pagina": 94,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Tema × mestre × layout",
+      "nota": "Hierarquia visual",
+      "enunciado_curto": "Sobre tema, mestre e layout , assinale a alternativa correta."
+    },
+    {
+      "pagina": 95,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Painel Animação (eco 33)",
+      "nota": "Redundante com p.33",
+      "enunciado_curto": "Em uma apresentação, um objeto possui três animações configuradas: 1. Entrada; 2. Ênfase; 3. Saída. Para controlar a ordem e o comportamento desses efeitos, o r"
+    },
+    {
+      "pagina": 96,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Painel Animação (sequência)",
+      "nota": "Caso prático do painel; espaçar de 33",
+      "enunciado_curto": "Uma apresentação possui diversos objetos animados em um mesmo slide. O responsável deseja visualizar a sequência dos efeitos, modificar a ordem de execução e aj"
+    },
+    {
+      "pagina": 97,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Com o anterior (caso)",
+      "nota": "Basta 35",
+      "enunciado_curto": "Considere uma animação configurada com a opção \"Com o anterior\" . Durante a apresentação, o efeito deverá:"
+    },
+    {
+      "pagina": 98,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Após o anterior (caso)",
+      "nota": "Basta 36",
+      "enunciado_curto": "Em uma apresentação automática, determinada animação foi configurada com a opção \"Após o anterior\" . Considerando o comportamento dessa configuração, assinale a"
+    },
+    {
+      "pagina": 99,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Logotipo padronizado (eco mestre)",
+      "nota": "Redundante com 44",
+      "enunciado_curto": "Uma instituição deseja padronizar sua apresentação. Em todos os slides de determinado conjunto deverá aparecer o logotipo da instituição na mesma posição. Além "
+    },
+    {
+      "pagina": 100,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Override local vs mestre",
+      "nota": "Nuance",
+      "enunciado_curto": "Um usuário alterou determinado elemento diretamente em um slide, embora esse elemento também esteja relacionado à estrutura definida no Mestre de Slides. Sobre "
+    },
+    {
+      "pagina": 101,
+      "decisao": "variante",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Seções em 100 slides",
+      "nota": "Caso seções; espaçar de 70",
+      "enunciado_curto": "Uma apresentação possui 100 slides distribuídos em quatro grandes partes: Introdução, Desenvolvimento, Resultados e Conclusão. O usuário deseja organizar melhor"
+    },
+    {
+      "pagina": 102,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Zoom / sumário no 1º slide",
+      "nota": "Menu de navegação",
+      "enunciado_curto": "Um professor criou uma apresentação com vários slides e deseja utilizar o primeiro slide como uma espécie de menu, permitindo acessar diferentes partes da apres"
+    },
+    {
+      "pagina": 103,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Personalizada (caso 80 slides)",
+      "nota": "Basta 63+64",
+      "enunciado_curto": "Um candidato recebeu uma apresentação contendo 80 slides. O responsável deseja apresentar apenas os slides 2, 5, 8, 12 e 20, sem excluir os demais slides do arq"
+    },
+    {
+      "pagina": 104,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Distribuir sem edição (.ppsx/vídeo)",
+      "nota": "Entrega",
+      "enunciado_curto": "Um usuário pretende distribuir uma apresentação para outras pessoas, permitindo que elas visualizem o conteúdo de maneira adequada, mas sem necessariamente entr"
+    },
+    {
+      "pagina": 105,
+      "decisao": "nova",
+      "formato": "multipla_escolha",
+      "trilha": "powerpoint",
+      "nivel": "avancado",
+      "conceito": "Pacote: mestre+seções+navegação",
+      "nota": "Síntese",
+      "enunciado_curto": "Uma empresa possui uma apresentação com 60 slides. Ela precisa manter um logotipo padronizado, organizar os slides por departamentos, criar uma navegação entre "
+    },
+    {
+      "pagina": 106,
+      "decisao": "—",
+      "formato": "—",
+      "trilha": "—",
+      "nivel": "—",
+      "conceito": "Pacote (clone 105)",
+      "nota": "Idêntica à 105 — conteúdo já incluso",
+      "enunciado_curto": "Uma empresa possui uma apresentação com 60 slides. Ela precisa manter um logotipo padronizado, organizar os slides por departamentos, criar uma navegação entre "
+    }
+  ]
+}
