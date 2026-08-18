@@ -20,6 +20,7 @@ import {
   type ProfessorQuestaoItem,
 } from "@/lib/data/professor-questoes";
 import { QuestaoImagemEditor } from "@/components/quiz/QuestaoImagemEditor";
+import type { QuestaoTipo } from "@/types/database";
 
 type LessonCache = {
   items: ProfessorQuestaoItem[];

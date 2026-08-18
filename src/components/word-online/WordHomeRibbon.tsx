@@ -616,7 +616,7 @@ const TEXT_PRESETS: { label: string; css: Record<string, string> }[] = [
   { label: "Cinza suave", css: { color: "#f2f2f2", WebkitTextStroke: "0", textShadow: "1px 1px 2px #888" } },
 ];
 
-const TEXT_EFFECTS = [
+const TEXT_EFFECTS: { id: string; label: string; css: Record<string, string> }[] = [
   { id: "outline", label: "Contorno", css: { color: "transparent", WebkitTextStroke: "1.4px #2b579a", textShadow: "none" } },
   { id: "shadow", label: "Sombra", css: { textShadow: "2px 2px 4px rgba(0,0,0,0.45)" } },
   { id: "reflect", label: "Reflexo", css: { textShadow: "0 12px 8px rgba(0,0,0,0.28)" } },

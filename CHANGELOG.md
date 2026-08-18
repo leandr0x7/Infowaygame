@@ -4,6 +4,12 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-08-18] — Fix: type check da Vercel (QuestaoTipo e efeitos de texto)
+
+- **O que foi alterado:** `ProfessorQuestoesView.tsx` importa `QuestaoTipo`. `TEXT_EFFECTS` na faixa Início tipado como `Record<string, string>`.
+- **Por que foi alterado:** O build da Vercel falhou no type check (`Cannot find name 'QuestaoTipo'`). O segundo erro (`WordHomeRibbon`) ia quebrar o rebuild.
+- **Impacto no Sistema:** Só compilação. Sem migration.
+
 ## [2026-08-18] — Word Online: Salvar como PDF
 
 - **O que foi alterado:** Arquivo → **Salvar** abre **Salvar como** (nome + tipo). **PDF** é a primeira opção; Documento Word (`.doc`) vem em seguida. Dependências `jspdf` e `html2canvas`. Tour e `INFO_ARCH.md` atualizados.
