@@ -110,9 +110,9 @@ export function GameUI({
       )}
 
       {status !== "PLAYING" && (
-        <div className="pointer-events-auto absolute inset-0 flex items-center justify-center bg-slate-950 backdrop-blur-md overflow-y-auto p-4">
-          <div className="w-full max-w-lg space-y-4">
-            <div className="text-center p-6 bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl">
+        <div className="pointer-events-auto absolute inset-0 overflow-y-auto overscroll-contain bg-slate-950 p-4 lg:p-6">
+          <div className="mx-auto w-full max-w-5xl space-y-4 pb-8">
+            <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5 text-center shadow-2xl lg:p-6 lg:text-left">
               <h1 className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 mb-2">
                 {status === "GAME_OVER" ? "FIM DA CORRIDA!" : "DATA AVALANCHE"}
               </h1>

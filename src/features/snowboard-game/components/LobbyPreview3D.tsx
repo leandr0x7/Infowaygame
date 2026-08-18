@@ -57,7 +57,11 @@ function LobbyScene() {
   );
 }
 
-export function LobbyPreview3D() {
+export function LobbyPreview3D({
+  className = "",
+}: {
+  className?: string;
+}) {
   const character = useSelectedCharacter();
   const board = useSelectedBoard();
 
@@ -66,7 +70,9 @@ export function LobbyPreview3D() {
   }, [character.path, board.path]);
 
   return (
-    <div className="h-52 w-full rounded-xl overflow-hidden border border-slate-700 bg-slate-950">
+    <div
+      className={`h-52 w-full overflow-hidden rounded-xl border border-slate-700 bg-slate-950 lg:h-[min(28rem,46vh)] ${className}`}
+    >
       <Canvas camera={{ position: [0.35, 1.45, 3.55], fov: 38 }} dpr={[1, 1.5]}>
         <Suspense fallback={null}>
           <LobbyScene />

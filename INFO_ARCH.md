@@ -45,8 +45,15 @@ Os alunos podem escolher por qual assunto querem navegar dentro destas 7 trilhas
 - **XP:** Concedido na primeira conclusão de cada sessão via RPC `finalizar_sessao_computador` (fonte `modo_computador`). Word Online não gera XP.
 - **Prática avançada:** `configuracao_pratica` aceita `noVisualHints`, `contextImage`, `practiceKind: "typing"` com `expectedText`, e atalhos sem `highlightKeys`. Imagens em `public/simulador/`.
 - **Simulador Word (Atividades com computador):** `mode: "word"` em `pratica_windows`. Editor guiado com vitória. **Não entra na Arena.**
-- **Word Online:** tabela `documentos_word` (RLS do próprio aluno). Folha sempre em papel (**A4** padrão; Carta, Ofício, A5, A3). Guia **Início** compacta (fonte, N/I/S, tachado, sobrescrito, efeitos de texto, cor, bordas, biblioteca de marcadores, alinhamento, espaçamento, estilos). **Inserir**, **Design** e **Layout** no modelo Word (setinha). Autosave na conta. Arquivo → Salvar abre **Salvar como**: tipo **PDF** primeiro, depois Documento Word (`.doc`). Imprimir. Sem exportar HTML. Teclado virtual esconde a faixa. App em vertical.
+- **Word Online:** tabela `documentos_word` (RLS do próprio aluno). Folha sempre em papel (**A4** padrão; Carta, Ofício, A5, A3). Guia **Início** compacta (fonte, N/I/S, tachado, sobrescrito, efeitos de texto, cor, bordas, biblioteca de marcadores, alinhamento, espaçamento, estilos). Negrito e formatação de texto só no trecho selecionado; sem seleção mostra “Selecione o que quer alterar.” **Inserir**, **Design** e **Layout** no modelo Word (setinha). Autosave na conta. Arquivo → Salvar abre **Salvar como**: tipo **PDF** primeiro, depois Documento Word (`.doc`). Imprimir. Sem exportar HTML. Teclado virtual esconde a faixa. App em vertical.
 - **Áreas globais:** tabela `areas_app` (Loja, Computador Online, Snowboard). Super Painel (`/painel`) tem botão **Desbloquear / Bloquear**. Só `is_painel_dev`. Não mistura com `atividades` nem Arena. Informática Avançada continua pela regra da Fase 1 (por aluno).
+
+### PWA — aviso para instalar no celular
+
+- Detectar se o jogo já está instalado: `display-mode: standalone` / `navigator.standalone` (abre pelo ícone), evento `appinstalled`, e `getInstalledRelatedApps` quando o Chrome expõe.
+- Quem **já instalou** não vê o aviso. Quem abre no navegador do celular e **ainda não instalou** vê o modal (`InstallAppPrompt`) no login e no app.
+- **Agora não** esconde só nesta sessão (`sessionStorage`). Na próxima abertura, o aviso volta se ainda não estiver instalado.
+- Não exibir durante Arena em foco, Word Online em edição nem `/jogo/*`.
 
 ### Tutoriais por área (primeira visita)
 
@@ -59,14 +66,14 @@ Os alunos podem escolher por qual assunto querem navegar dentro destas 7 trilhas
 
 - **Rota:** `/jogo/snowboard` (acesso direto por URL; sem card no hub por enquanto).
 - **Stack:** React Three Fiber + Zustand em `src/features/snowboard-game/`.
-- **Gameplay:** freeride (sem 3 faixas) — `playerX` + `yaw` + speed com heightmap procedural; gates, fluxo (multiplicador), HUD km/h.
-- **Terreno híbrido:** WinterScene OBJ no lobby (`WinterSceneMap`); pista procedural larga na corrida (`ProceduralSlope`).
+- **Gameplay:** freeride — `playerX` + `yaw` + speed no heightmap. Prancha de lado (quase 90°) funciona como freio (hockey stop) e pode zerar a velocidade; gelo/neve é arremessado no sentido da derrapagem. Gates, fluxo, HUD km/h.
+- **Terreno híbrido:** WinterScene OBJ só no lobby (`WinterSceneMap`); na corrida a pista continua procedural (`ProceduralSlope` + heightmap), com visual de neve/gelo e pinheiros low poly (`LowPolyScenery`). Física endless inalterada.
 - **Assets:** catálogo em `config/assets.ts`; modelos em `public/models/` (characters, boards, collectibles, obstacles, environment, maps). Preload seletivo via `config/preload.ts`.
 - **Lobby:** seleção de personagem e prancha (`useSnowboardLoadout`, persist `infoplay-snowboard-loadout-v1`) na tela inicial antes de iniciar.
 - **Regra:** **Não** entra no pool da Arena, Duelo, Competição nem em `atividades`. Ranking e partidas são **próprios**.
 - **Tabelas:** `snowboard_partidas` (log), `snowboard_melhores` (recorde por aluno).
 - **RPCs:** `finalizar_snowboard_partida(p_pontuacao, p_itens, p_duracao_seg)` — XP (`fonte = snowboard`, até 150/run), moedas (+5 recorde pessoal; +10/+5/+3 top 3 semanal global); `listar_ranking_snowboard(p_escopo)` — escopos `global` e `turma`.
-- **UI:** fullscreen em `/jogo/*` (AppShell oculta nav/stats).
+- **UI:** fullscreen em `/jogo/*` (AppShell oculta nav/stats). Alvo visual: `docs/refs/snowboard/` (5 pilares: low poly, luz/névoa, VFX, física, HUD de vidro).
 
 ---
 

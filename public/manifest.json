@@ -2,8 +2,11 @@
   "name": "Infoway Duolingo",
   "short_name": "Infoway",
   "description": "Aprenda informática jogando com a turma do Prof. Leandro!",
+  "id": "/aprender",
   "start_url": "/aprender",
+  "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "background_color": "#121214",
   "theme_color": "#58cc02",
   "icons": [

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { keepWordFocus } from "@/components/word-online/WordRibbonChrome";
 import {
   WORD_STANDARD_COLORS,
   WORD_THEME_GRID,
@@ -65,7 +66,8 @@ function Swatch({
       title={hex}
       aria-label={hex}
       aria-pressed={active}
-      onMouseDown={(ev) => ev.preventDefault()}
+      onPointerDown={keepWordFocus}
+      onMouseDown={keepWordFocus}
       onClick={() => onPick(hex)}
       className={`h-[1.05rem] w-[1.05rem] border ${
         active ? "border-[#1b4f8a] ring-1 ring-[#1b4f8a]" : "border-black/15"
@@ -114,7 +116,8 @@ export function FontColorPicker({
           type="button"
           title="Cor do texto"
           aria-label="Cor do texto"
-          onMouseDown={(ev) => ev.preventDefault()}
+          onPointerDown={keepWordFocus}
+          onMouseDown={keepWordFocus}
           onClick={() => onPick(color)}
           className={`flex flex-col items-center justify-center ${
             mini ? "min-w-6 px-1" : "min-w-9 px-1.5"
@@ -137,7 +140,8 @@ export function FontColorPicker({
           title="Paleta de cores"
           aria-expanded={open}
           aria-label="Abrir paleta de cores"
-          onMouseDown={(ev) => ev.preventDefault()}
+          onPointerDown={keepWordFocus}
+          onMouseDown={keepWordFocus}
           onClick={() => setOpen((v) => !v)}
           className={`border-l border-[#d0d0d0] text-[#444] ${
             mini ? "px-0.5" : "px-1"

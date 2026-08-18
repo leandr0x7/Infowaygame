@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
+import { ContactShadows } from "@react-three/drei";
 import type { Group, Points } from "three";
 import * as THREE from "three";
 import { useSelectedBoard, useSelectedCharacter } from "../useSnowboardLoadout";
@@ -116,6 +117,37 @@ function GrindSparks({ physicsRef }: { physicsRef: PhysicsRef }) {
         sizeAttenuation
       />
     </points>
+  );
+}
+
+function AirAura({ physicsRef }: { physicsRef: PhysicsRef }) {
+  const mesh = useRef<THREE.Mesh>(null!);
+
+  useFrame((_, delta) => {
+    if (!mesh.current) return;
+    const p = physicsRef.current;
+    const on = p.airborne && p.airHeight > 0.35;
+    mesh.current.visible = on;
+    if (!on) return;
+    const s = 1.05 + Math.min(0.35, p.airHeight * 0.08);
+    mesh.current.scale.setScalar(s);
+    mesh.current.rotation.y += delta * 1.4;
+    const mat = mesh.current.material as THREE.MeshStandardMaterial;
+    mat.opacity = 0.16 + Math.min(0.14, p.airHeight * 0.03);
+  });
+
+  return (
+    <mesh ref={mesh} visible={false} position={[0, 0.7, 0]}>
+      <sphereGeometry args={[1.05, 10, 8]} />
+      <meshStandardMaterial
+        color="#7dd3fc"
+        transparent
+        opacity={0.2}
+        roughness={0.35}
+        metalness={0.05}
+        depthWrite={false}
+      />
+    </mesh>
   );
 }
 
@@ -235,7 +267,9 @@ export function Player({
       boardRef.current.position.set(0, 0, 0);
       boardRef.current.rotation.x +=
         (0 - boardRef.current.rotation.x) * Math.min(1, 14 * dt);
-      const edge = p.grinding ? 0 : p.lean * 0.06;
+      const edge = p.grinding
+        ? 0
+        : p.lean * 0.08 + p.brake * 0.28 * (p.yaw >= 0 ? 1 : -1);
       boardRef.current.rotation.z +=
         (edge - boardRef.current.rotation.z) * Math.min(1, 12 * dt);
       boardRef.current.scale.set(1, 1, 1);
@@ -260,6 +294,15 @@ export function Player({
           <SnowSpray physicsRef={physicsRef} />
           <JumpBurst physicsRef={physicsRef} />
           <GrindSparks physicsRef={physicsRef} />
+          <AirAura physicsRef={physicsRef} />
+          <ContactShadows
+            position={[0, 0.02, 0]}
+            opacity={0.32}
+            scale={5.5}
+            blur={2.2}
+            far={3.5}
+            color="#4b6b88"
+          />
         </>
       )}
     </group>

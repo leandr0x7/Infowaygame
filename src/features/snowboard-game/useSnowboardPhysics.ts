@@ -34,6 +34,9 @@ import {
   MAX_SPEED,
   MIN_SPEED,
   PLAYER_GROUND_OFFSET,
+  SIDE_BRAKE,
+  SIDE_BRAKE_STEER,
+  STOP_SPEED,
   POP_CHARGE_MIN,
   POP_CHARGE_RATE,
   POP_CROUCH,
@@ -105,6 +108,12 @@ export interface PhysicsSnapshot {
   normalY: number;
   normalZ: number;
   slip: number;
+  /** 0…1 prancha atravessada (freio) */
+  brake: number;
+  /** Intensidade do gelo arremessado */
+  spray: number;
+  /** Lado do spray (−1 esq / +1 dir) */
+  spraySide: number;
   /** Etapa 9 */
   snowType: SnowType;
   grinding: boolean;
@@ -143,6 +152,9 @@ function blankSnap(): PhysicsSnapshot {
     normalY: n.y,
     normalZ: -n.z,
     slip: 0,
+    brake: 0,
+    spray: 0,
+    spraySide: 1,
     snowType: "packed",
     grinding: false,
     inHalfpipe: false,
@@ -436,13 +448,14 @@ export function useSnowboardPhysics(enabled: boolean) {
     p.steer += (steerInput - p.steer) * Math.min(1, STEER_SMOOTH * dt);
     p.tuck = keys.current.tuck;
 
-    // —— Yaw com inércia ——
+    // —— Yaw com inércia (prancha de lado = freio) ——
     const edgeMul = p.airborne ? 0.25 : 1;
-    const speedFactor = 0.5 + 0.5 * (1 - Math.min(1, p.speed / MAX_SPEED));
-    p.yawVel += p.steer * STEER_RATE * edgeMul * speedFactor * dt;
+    const speedFactor = 0.72 + 0.28 * (1 - Math.min(1, p.speed / MAX_SPEED));
+    const pivot = !p.airborne && p.speed < 1.4 ? 1.85 : 1;
+    p.yawVel += p.steer * STEER_RATE * edgeMul * speedFactor * pivot * dt;
     p.yawVel *= Math.exp(-YAW_DAMP * dt);
     if (Math.abs(p.steer) < 0.08 && !p.airborne) {
-      p.yawVel += -p.yaw * 0.9 * dt;
+      p.yawVel += -p.yaw * (p.speed < 0.45 ? 0.4 : 0.9) * dt;
     }
     p.yaw += p.yawVel * dt;
     p.yaw = Math.max(-YAW_MAX, Math.min(YAW_MAX, p.yaw));
@@ -509,6 +522,7 @@ export function useSnowboardPhysics(enabled: boolean) {
     const skidWanted =
       steerMag > SKID_STEER_THRESH ||
       Math.abs(p.yawVel) > 1.6 ||
+      Math.abs(p.yaw) > 0.82 ||
       (steerMag > 0.35 && p.speed > MAX_SPEED * 0.72);
 
     // —— Tipo de neve + halfpipe (Etapa 9) ——
@@ -532,11 +546,23 @@ export function useSnowboardPhysics(enabled: boolean) {
 
     p.slip += ((1 - grip) - p.slip) * Math.min(1, 6 * dt);
 
+    const sideslip = Math.abs(Math.sin(p.yaw));
+    const hockey = sideslip * sideslip;
+    p.brake = p.airborne || p.grinding ? 0 : hockey * (0.4 + steerMag * 0.6);
+
     const gDown =
-      FALL_LINE_GRAVITY * Math.max(0.15, slope + 0.35) * Math.max(0.2, fallAlign);
+      FALL_LINE_GRAVITY * Math.max(0.15, slope + 0.35) * Math.max(0, fallAlign);
     const tuckBoost = p.tuck && !p.airborne && !p.grinding ? TUCK_SPEED_BONUS * 0.3 : 0;
     const skidDrag = p.slip * CUT_PENALTY * 0.55 * (p.speed / MAX_SPEED) * snowDrag;
-    const carveBoost = !p.airborne && !p.grinding && grip > 0.7 ? edgePress * 1.1 : 0;
+    const hockeyBrake =
+      !p.airborne && !p.grinding
+        ? hockey *
+          (SIDE_BRAKE + steerMag * SIDE_BRAKE_STEER) *
+          (0.35 + p.speed / MAX_SPEED) *
+          snowDrag
+        : 0;
+    const carveBoost =
+      !p.airborne && !p.grinding && grip > 0.7 && hockey < 0.45 ? edgePress * 1.1 : 0;
     // Wall-ride no halfpipe
     const wallRide =
       p.inHalfpipe && !p.airborne && Math.abs(p.slopeRoll) > 0.28
@@ -546,15 +572,44 @@ export function useSnowboardPhysics(enabled: boolean) {
     p.speed +=
       (gDown -
         DRAG * snowDrag * (p.speed / MAX_SPEED) -
-        skidDrag +
+        skidDrag -
+        hockeyBrake +
         carveBoost +
         tuckBoost +
         wallRide) *
       dt;
     if (p.airborne) p.speed *= Math.exp(-0.04 * dt);
     if (p.grinding) p.speed = Math.max(p.speed, GRIND_MIN_SPEED + 1);
+    if (p.speed < 0) p.speed = 0;
     const maxSp = p.tuck ? MAX_SPEED + 3 : MAX_SPEED + (p.inHalfpipe ? 2 : 0);
-    p.speed = Math.max(MIN_SPEED * (p.slip > 0.6 ? 0.7 : 1), Math.min(maxSp, p.speed));
+    p.speed = Math.min(maxSp, p.speed);
+    if (
+      !p.airborne &&
+      !p.grinding &&
+      p.speed < STOP_SPEED &&
+      (hockey > 0.52 || gDown < 1.35)
+    ) {
+      p.speed = MIN_SPEED;
+    }
+
+    p.spraySide =
+      Math.abs(p.yaw) > 0.04
+        ? Math.sign(p.yaw)
+        : p.steer !== 0
+          ? Math.sign(p.steer)
+          : p.spraySide;
+    p.spray =
+      p.airborne || p.grinding || p.speed < 0.35
+        ? 0
+        : Math.min(
+            2.6,
+            (p.speed / 11) *
+              (0.22 +
+                p.slip * 1.05 +
+                hockey * 1.55 +
+                Math.abs(p.lean) * 0.45 +
+                steerMag * 0.35)
+          );
 
     const fwdX = across * p.speed;
     const fwdZ = fallAlign * p.speed;
@@ -565,6 +620,7 @@ export function useSnowboardPhysics(enabled: boolean) {
     lateralVel.current +=
       (sideTarget - lateralVel.current) * Math.min(1, (0.8 + grip * 4) * dt);
     lateralVel.current *= Math.exp(-(1.2 + grip * 2.5) * dt);
+    if (p.speed < STOP_SPEED) lateralVel.current *= Math.exp(-10 * dt);
 
     // —— Grind ——
     const rail = sampleGrindRail(p.worldScroll);
@@ -613,7 +669,7 @@ export function useSnowboardPhysics(enabled: boolean) {
       p.playerX += lateralVel.current * dt * 0.05;
     }
     p.playerX = Math.max(-TRACK_HALF_WIDTH, Math.min(TRACK_HALF_WIDTH, p.playerX));
-    p.worldScroll += Math.max(MIN_SPEED * 0.5, fwdZ + Math.abs(lateralVel.current) * 0.15) * dt;
+    p.worldScroll += Math.max(0, fwdZ + Math.abs(lateralVel.current) * 0.12) * dt;
 
     const groundY = p.grinding && rail
       ? rail.y + PLAYER_GROUND_OFFSET
@@ -634,11 +690,12 @@ export function useSnowboardPhysics(enabled: boolean) {
     }
 
     const leanTarget =
-      -p.yaw * 0.75 -
+      -p.yaw * (0.75 + p.brake * 0.4) -
       p.steer * 0.4 -
       bank * 1.2 -
       lateralVel.current * 0.1 -
-      p.slip * p.steer * 0.35;
+      p.slip * p.steer * 0.35 -
+      p.brake * p.spraySide * 0.2;
     p.lean += (leanTarget - p.lean) * Math.min(1, 7 * dt);
 
     const pitchTarget = p.airborne
@@ -648,6 +705,9 @@ export function useSnowboardPhysics(enabled: boolean) {
 
     if (!popCharging.current) {
       p.compression = Math.max(0, p.compression - dt * 2.8);
+    }
+    if (!p.airborne && p.brake > 0.4 && p.speed > 3) {
+      p.compression = Math.max(p.compression, 0.1 + p.brake * 0.16);
     }
 
     if (p.airborne) {
@@ -746,6 +806,7 @@ export function useSnowboardPhysics(enabled: boolean) {
       displayAcc.current = 0;
       setPhysicsDisplay({
         playerX: p.playerX,
+        worldScroll: p.worldScroll,
         yaw: p.yaw,
         speed: p.speed,
         flow: p.flow,

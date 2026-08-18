@@ -2,11 +2,11 @@
 
 import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import type { Fog } from "three";
+import type { FogExp2 } from "three";
 import { MAX_SPEED } from "../constants";
 import type { PhysicsRef } from "../useSnowboardPhysics";
 
-/** Fog responde a velocidade / skid (slope atmosphere). */
+/** Névoa exp2: montanhas somem no horizonte (Pilar 1 / refs). */
 export function DynamicFog({
   physicsRef,
   playing,
@@ -14,20 +14,18 @@ export function DynamicFog({
   physicsRef: PhysicsRef;
   playing: boolean;
 }) {
-  const fogRef = useRef<Fog>(null!);
+  const fogRef = useRef<FogExp2>(null!);
 
   useFrame(() => {
     if (!fogRef.current) return;
     if (!playing) {
-      fogRef.current.near = 70;
-      fogRef.current.far = 180;
+      fogRef.current.density = 0.011;
       return;
     }
     const p = physicsRef.current;
     const speed01 = Math.min(1, p.speed / MAX_SPEED);
-    fogRef.current.near = 55 - speed01 * 12 - p.slip * 6;
-    fogRef.current.far = 165 - speed01 * 25 - (p.airborne ? 10 : 0);
+    fogRef.current.density = 0.009 + speed01 * 0.006 + (p.airborne ? 0.002 : 0);
   });
 
-  return <fog ref={fogRef} attach="fog" args={["#d7e2ec", 70, 180]} />;
+  return <fogExp2 ref={fogRef} attach="fog" args={["#dceaf4", 0.011]} />;
 }

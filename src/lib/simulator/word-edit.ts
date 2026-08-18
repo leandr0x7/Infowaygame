@@ -82,6 +82,102 @@ function selectionIsCollapsed(): boolean {
   return !sel || sel.rangeCount === 0 || sel.isCollapsed;
 }
 
+export type WordFormatScope = "inline" | "block" | "insert";
+
+export type WordRangeBookmark = {
+  startPath: number[];
+  startOffset: number;
+  endPath: number[];
+  endOffset: number;
+};
+
+function childIndex(node: Node): number {
+  const parent = node.parentNode;
+  if (!parent) return -1;
+  return Array.prototype.indexOf.call(parent.childNodes, node);
+}
+
+function pathTo(root: Node, node: Node): number[] | null {
+  const path: number[] = [];
+  let cur: Node | null = node;
+  while (cur && cur !== root) {
+    const idx = childIndex(cur);
+    if (idx < 0) return null;
+    path.unshift(idx);
+    cur = cur.parentNode;
+  }
+  return cur === root ? path : null;
+}
+
+function nodeFromPath(root: Node, path: number[]): Node | null {
+  let cur: Node = root;
+  for (const i of path) {
+    const next = cur.childNodes[i];
+    if (!next) return null;
+    cur = next;
+  }
+  return cur;
+}
+
+export function selectionIsInEditor(root: HTMLElement): boolean {
+  const sel = window.getSelection();
+  if (!sel || sel.rangeCount === 0 || !sel.anchorNode) return false;
+  return root.contains(sel.anchorNode);
+}
+
+export function selectionHasText(root: HTMLElement): boolean {
+  const sel = window.getSelection();
+  if (!sel || sel.rangeCount === 0) return false;
+  const range = sel.getRangeAt(0);
+  if (range.collapsed) return false;
+  if (!root.contains(range.commonAncestorContainer)) return false;
+  return range.toString().length > 0;
+}
+
+export function bookmarkFromRange(
+  root: HTMLElement,
+  range: Range
+): WordRangeBookmark | null {
+  const startPath = pathTo(root, range.startContainer);
+  const endPath = pathTo(root, range.endContainer);
+  if (!startPath || !endPath) return null;
+  return {
+    startPath,
+    startOffset: range.startOffset,
+    endPath,
+    endOffset: range.endOffset,
+  };
+}
+
+export function applyBookmark(
+  root: HTMLElement,
+  bm: WordRangeBookmark
+): boolean {
+  const start = nodeFromPath(root, bm.startPath);
+  const end = nodeFromPath(root, bm.endPath);
+  if (!start || !end) return false;
+  const maxStart =
+    start.nodeType === Node.TEXT_NODE
+      ? (start.textContent ?? "").length
+      : start.childNodes.length;
+  const maxEnd =
+    end.nodeType === Node.TEXT_NODE
+      ? (end.textContent ?? "").length
+      : end.childNodes.length;
+  const range = document.createRange();
+  try {
+    range.setStart(start, Math.min(bm.startOffset, maxStart));
+    range.setEnd(end, Math.min(bm.endOffset, maxEnd));
+  } catch {
+    return false;
+  }
+  const sel = window.getSelection();
+  if (!sel) return false;
+  sel.removeAllRanges();
+  sel.addRange(range);
+  return true;
+}
+
 export function withFormatSelection(root: HTMLElement, run: () => void) {
   root.focus();
   if (selectionIsCollapsed()) {
@@ -298,18 +394,18 @@ export function applyInlineTextStyle(css: Record<string, string>) {
   const sel = window.getSelection();
   if (!sel || sel.rangeCount === 0) return;
   const range = sel.getRangeAt(0);
+  if (range.collapsed) return;
   const span = document.createElement("span");
   applyCssRecord(span, css);
-  if (range.collapsed) {
-    const block = closestFormatTarget();
-    if (block) applyCssRecord(block, css);
-    return;
-  }
   try {
     range.surroundContents(span);
   } catch {
     span.appendChild(range.extractContents());
     range.insertNode(span);
+    const next = document.createRange();
+    next.selectNodeContents(span);
+    sel.removeAllRanges();
+    sel.addRange(next);
   }
 }
 

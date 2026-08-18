@@ -7,6 +7,7 @@ import { useSnowboardState } from "../useSnowboardState";
 import { useSnowboardPhysics } from "../useSnowboardPhysics";
 import { AtmosphereFX } from "./AtmosphereFX";
 import { CameraRig, ParallaxHorizon } from "./CameraRig";
+import { CarveTrail } from "./CarveTrail";
 import { DynamicFog } from "./DynamicFog";
 import { GrindRails } from "./GrindRails";
 import { Player } from "./Player";
@@ -26,15 +27,16 @@ function GameScene() {
 
   return (
     <>
-      <color attach="background" args={["#c5d4e3"]} />
+      <color attach="background" args={["#c5d8ea"]} />
       <DynamicFog physicsRef={snap} playing={playing} />
-      <ambientLight intensity={0.95} />
-      <directionalLight position={[12, 22, 6]} intensity={1.55} />
-      <hemisphereLight args={["#f0f9ff", "#94a3b8", 0.55]} />
+      <ambientLight intensity={0.72} color="#c5d8ee" />
+      <directionalLight position={[16, 26, 8]} intensity={1.65} color="#fff4e0" />
+      <hemisphereLight args={["#e8f4ff", "#8aa3b8", 0.72]} />
       <ParallaxHorizon physicsRef={snap} playing={playing} />
       <CameraRig physicsRef={snap} playing={playing} />
       <ProceduralSlope physicsRef={snap} playing={playing} />
       <StartLine physicsRef={snap} />
+      <CarveTrail physicsRef={snap} playing={playing} />
       <SnowTracks physicsRef={snap} playing={playing} />
       <GrindRails physicsRef={snap} playing={playing} />
       <AtmosphereFX physicsRef={snap} playing={playing} />

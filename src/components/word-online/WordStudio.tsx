@@ -15,8 +15,14 @@ import { WordInsertRibbon } from "@/components/word-online/WordInsertRibbon";
 import { WordDesignRibbon } from "@/components/word-online/WordDesignRibbon";
 import { WordHomeRibbon } from "@/components/word-online/WordHomeRibbon";
 import {
+  applyBookmark,
+  bookmarkFromRange,
   exec,
   readSelectionFormat,
+  selectionHasText,
+  selectionIsInEditor,
+  type WordFormatScope,
+  type WordRangeBookmark,
   type WordSelectionFormat,
 } from "@/lib/simulator/word-edit";
 import {
@@ -171,6 +177,10 @@ export function WordStudio({ doc }: WordStudioProps) {
   const imageInputRef = useRef<HTMLInputElement>(null);
   const cameraInputRef = useRef<HTMLInputElement>(null);
   const savedRange = useRef<Range | null>(null);
+  const savedBookmark = useRef<WordRangeBookmark | null>(null);
+  const savedTextBookmark = useRef<WordRangeBookmark | null>(null);
+  const ignoreCollapseRef = useRef(false);
+  const hintTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const htmlRef = useRef(doc.html);
   const tituloRef = useRef(doc.titulo);
@@ -192,6 +202,7 @@ export function WordStudio({ doc }: WordStudioProps) {
   const [saveKind, setSaveKind] = useState<SaveKind>("pdf");
   const [saveBusy, setSaveBusy] = useState(false);
   const [saveError, setSaveError] = useState("");
+  const [selectHint, setSelectHint] = useState(false);
 
   useEffect(() => {
     if (editorRef.current) {
@@ -200,16 +211,42 @@ export function WordStudio({ doc }: WordStudioProps) {
   }, [doc.id, doc.html]);
 
   const rememberRange = useCallback(() => {
+    const root = editorRef.current;
     const sel = window.getSelection();
-    if (sel && sel.rangeCount > 0) {
-      savedRange.current = sel.getRangeAt(0).cloneRange();
+    if (!root || !sel || sel.rangeCount === 0 || !sel.anchorNode) return;
+    if (!root.contains(sel.anchorNode)) return;
+    if (sel.isCollapsed && ignoreCollapseRef.current) return;
+    const range = sel.getRangeAt(0);
+    savedRange.current = range.cloneRange();
+    const bm = bookmarkFromRange(root, range);
+    savedBookmark.current = bm;
+    if (!sel.isCollapsed && sel.toString().length > 0) {
+      savedTextBookmark.current = bm;
+    } else if (!ignoreCollapseRef.current) {
+      savedTextBookmark.current = null;
     }
   }, []);
 
-  const restoreRange = useCallback(() => {
+  const restoreRange = useCallback((wantText: boolean) => {
     const root = editorRef.current;
-    if (!root || !savedRange.current) return;
-    root.focus();
+    if (!root) return;
+    root.focus({ preventScroll: true });
+    if (wantText) {
+      if (selectionHasText(root)) return;
+      if (
+        savedTextBookmark.current &&
+        applyBookmark(root, savedTextBookmark.current)
+      ) {
+        return;
+      }
+    } else if (selectionIsInEditor(root)) {
+      return;
+    }
+    const bm = wantText
+      ? savedTextBookmark.current ?? savedBookmark.current
+      : savedBookmark.current;
+    if (bm && applyBookmark(root, bm)) return;
+    if (!savedRange.current) return;
     const sel = window.getSelection();
     sel?.removeAllRanges();
     try {
@@ -217,6 +254,12 @@ export function WordStudio({ doc }: WordStudioProps) {
     } catch {
       /* ignore */
     }
+  }, []);
+
+  const showSelectHint = useCallback(() => {
+    setSelectHint(true);
+    if (hintTimer.current) clearTimeout(hintTimer.current);
+    hintTimer.current = setTimeout(() => setSelectHint(false), 2800);
   }, []);
 
   const persist = useCallback(
@@ -252,12 +295,30 @@ export function WordStudio({ doc }: WordStudioProps) {
     }, 900);
   }, [persist]);
 
-  function apply(run: (root: HTMLElement) => void) {
+  function apply(
+    run: (root: HTMLElement) => void,
+    scope: WordFormatScope = "inline"
+  ) {
     const root = editorRef.current;
     if (!root) return;
-    restoreRange();
-    root.focus();
+    ignoreCollapseRef.current = true;
+    restoreRange(scope === "inline");
+    if (scope === "inline" && !selectionHasText(root)) {
+      showSelectHint();
+      ignoreCollapseRef.current = false;
+      return;
+    }
+    if (scope === "block" && !selectionIsInEditor(root)) {
+      restoreRange(false);
+      if (!selectionIsInEditor(root)) {
+        showSelectHint();
+        ignoreCollapseRef.current = false;
+        return;
+      }
+    }
     run(root);
+    rememberRange();
+    ignoreCollapseRef.current = false;
     setFmt(readSelectionFormat());
     queueSave();
   }
@@ -297,9 +358,18 @@ export function WordStudio({ doc }: WordStudioProps) {
   }, []);
 
   useEffect(() => {
-    const onSel = () => setFmt(readSelectionFormat());
+    const onSel = () => {
+      rememberRange();
+      setFmt(readSelectionFormat());
+    };
     document.addEventListener("selectionchange", onSel);
     return () => document.removeEventListener("selectionchange", onSel);
+  }, [rememberRange]);
+
+  useEffect(() => {
+    return () => {
+      if (hintTimer.current) clearTimeout(hintTimer.current);
+    };
   }, []);
 
   async function onPickImage(file: File | undefined) {
@@ -307,13 +377,13 @@ export function WordStudio({ doc }: WordStudioProps) {
     const src = await fileToDataUrl(file);
     if (!src) return;
     apply((root) => {
-      root.focus();
+      root.focus({ preventScroll: true });
       document.execCommand(
         "insertHTML",
         false,
         `<img src="${src}" alt="" style="max-width:100%;height:auto" />`
       );
-    });
+    }, "insert");
     setSheet("none");
   }
 
@@ -322,25 +392,25 @@ export function WordStudio({ doc }: WordStudioProps) {
       `<td style="border:1px solid #999;padding:8px;min-width:2rem">&nbsp;</td>`;
     const tr = `<tr>${cell.repeat(cols)}</tr>`;
     apply((root) => {
-      root.focus();
+      root.focus({ preventScroll: true });
       document.execCommand(
         "insertHTML",
         false,
         `<table style="width:100%;border-collapse:collapse;margin:8px 0">${tr.repeat(rows)}</table><p><br></p>`
       );
-    });
+    }, "insert");
     setSheet("none");
   }
 
   function insertPageBreak() {
     apply((root) => {
-      root.focus();
+      root.focus({ preventScroll: true });
       document.execCommand(
         "insertHTML",
         false,
         `<div class="page-break" style="page-break-after:always;break-after:page;border-top:1px dashed #9bb7d4;margin:12px 0;height:8px"></div><p><br></p>`
       );
-    });
+    }, "insert");
     setSheet("none");
   }
 
@@ -385,7 +455,20 @@ export function WordStudio({ doc }: WordStudioProps) {
   const marginCm = WORD_MARGIN_CM[layout.margins]?.pad ?? 2.54;
 
   return (
-    <div className="word-studio relative flex h-full max-h-[100dvh] flex-col overflow-hidden bg-[#1b4f8a] text-[#222]">
+    <div
+      className="word-studio relative flex h-full max-h-[100dvh] flex-col overflow-hidden bg-[#1b4f8a] text-[#222]"
+      onPointerDownCapture={(e) => {
+        const t = e.target as HTMLElement;
+        if (t.closest(".word-studio-chrome, .word-studio-sheet")) {
+          ignoreCollapseRef.current = true;
+          rememberRange();
+          return;
+        }
+        if (t.closest(".word-studio-page")) {
+          ignoreCollapseRef.current = false;
+        }
+      }}
+    >
       <style>{`
         @media print {
           .word-studio-chrome, .word-studio-sheet { display: none !important; }
@@ -401,6 +484,10 @@ export function WordStudio({ doc }: WordStudioProps) {
           border: none !important;
           height: 0 !important;
           margin: 0 !important;
+        }
+        .word-studio-chrome {
+          user-select: none;
+          -webkit-user-select: none;
         }
       `}</style>
 
@@ -449,6 +536,7 @@ export function WordStudio({ doc }: WordStudioProps) {
               <button
                 key={id}
                 type="button"
+                onPointerDown={(e) => e.preventDefault()}
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => {
                   rememberRange();
@@ -530,6 +618,15 @@ export function WordStudio({ doc }: WordStudioProps) {
           />
         </div>
       </div>
+
+      {selectHint ? (
+        <div
+          className="pointer-events-none absolute bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-50 w-[min(100%-1.5rem,20rem)] -translate-x-1/2 rounded-lg bg-[#2b579a] px-3 py-2 text-center text-sm font-medium text-white shadow-lg"
+          role="status"
+        >
+          Selecione o que quer alterar.
+        </div>
+      ) : null}
 
       {sheet !== "none" && (
         <Sheet onClose={() => setSheet("none")}>

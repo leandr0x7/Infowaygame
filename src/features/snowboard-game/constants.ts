@@ -19,19 +19,23 @@ export const LINE_OFFSET_X = 16;
 export const TRACK_HALF_WIDTH = 42;
 export const PISTE_HALF_WIDTH = 9;
 
-export const MIN_SPEED = 6;
+export const MIN_SPEED = 0;
+export const STOP_SPEED = 0.32;
 export const MAX_SPEED = 24;
 export const INITIAL_SPEED = 9;
 export const SPEED_TO_KMH = 2.8;
 
 /** Resposta de direção (rad/s² efetivo via yawVel) */
-export const STEER_RATE = 2.1;
-export const YAW_MAX = Math.PI / 2.8;
-export const YAW_DAMP = 1.8;
-export const STEER_SMOOTH = 5.5;
+export const STEER_RATE = 2.65;
+export const YAW_MAX = Math.PI / 2.05;
+export const YAW_DAMP = 1.65;
+export const STEER_SMOOTH = 6.2;
 
 export const DRAG = 0.42;
 export const CUT_PENALTY = 2.4;
+/** Freio: prancha de lado (hockey stop). Desacelera até 0. */
+export const SIDE_BRAKE = 8;
+export const SIDE_BRAKE_STEER = 11;
 
 export const AIR_GRAVITY = 16;
 export const JUMP_IMPULSE = 7.2;
@@ -118,6 +122,8 @@ export const VFX_WIND_COUNT = 18;
 export const VFX_RUSH_COUNT = 28;
 export const VFX_TRACK_COUNT = 56;
 export const VFX_TRACK_SPAWN = 0.48;
+export const VFX_SPRAY_POWDER = 96;
+export const VFX_SPRAY_ICE = 32;
 
 /** Etapa 9 — neve / grind / halfpipe */
 export type SnowType = "powder" | "packed" | "ice" | "slush";

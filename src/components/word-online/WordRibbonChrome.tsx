@@ -3,6 +3,10 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
 
+export function keepWordFocus(e: { preventDefault: () => void }) {
+  e.preventDefault();
+}
+
 export function useRibbonMenu<T extends string>() {
   const [open, setOpen] = useState<T | null>(null);
   const box = useRef<HTMLDivElement>(null);
@@ -52,7 +56,8 @@ export function SetupBtn({
   return (
     <button
       type="button"
-      onMouseDown={(e) => e.preventDefault()}
+      onPointerDown={keepWordFocus}
+      onMouseDown={keepWordFocus}
       onClick={onClick}
       aria-expanded={open}
       className={`flex items-center rounded-md px-1.5 py-0.5 text-[#2b579a] hover:bg-[#e6e6e6] ${
@@ -110,7 +115,8 @@ export function MenuItem({
   return (
     <button
       type="button"
-      onMouseDown={(e) => e.preventDefault()}
+      onPointerDown={keepWordFocus}
+      onMouseDown={keepWordFocus}
       onClick={onClick}
       className={`block w-full px-3 py-1.5 text-left text-xs ${
         active

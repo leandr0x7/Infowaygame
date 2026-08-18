@@ -4,6 +4,44 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-08-18] — Snowboard: freio de lado, spray de gelo e parada real
+
+- **O que foi alterado:** Prancha quase a 90° vira hockey stop (`SIDE_BRAKE`) e a velocidade pode chegar a **0** (sumiu o piso `MIN_SPEED = 6`). O mundo não continua descendo parado. `SnowSpray` arremessa pó e pedaços de gelo para o lado/trás conforme o movimento. Prancha inclina mais no freio.
+- **Por que foi alterado:** Pedido para o giro lateral funcionar como freio, o gelo parecer jogado, e o rider parar de verdade ao desacelerar.
+- **Impacto no Sistema:** Só `/jogo/snowboard`. Sem migration.
+
+
+## [2026-08-18] — Snowboard: pista no estilo das refs (neve, pinheiros, teleférico)
+
+- **O que foi alterado:** `ProceduralSlope` pinta a pista de branco/gelo (menos pedra cinza) com `flatShading`. Decoração GLB mista trocada por `LowPolyScenery` (pinheiros de cones, pedras, teleférico simples). Estacas da linha sugerida ficam gelo/branco. Horizonte e céu/névoa mais claros.
+- **Por que foi alterado:** Pedido para seguir o caminho de restilizar a pista atual (física endless) em vez de usar o mapa 3D do lobby como pista.
+- **Impacto no Sistema:** Só `/jogo/snowboard`. Shadow map da pista continua off. Sem migration.
+
+
+## [2026-08-18] — Snowboard: lobby rolável no desktop
+
+- **O que foi alterado:** Tela do lobby deixa de centralizar com flex (isso cortava o topo). Agora rola do início. No desktop, preview 3D à esquerda e opções à direita; preview mais alto.
+- **Por que foi alterado:** No computador não dava para subir e ver título, ranking e todas as escolhas.
+- **Impacto no Sistema:** Só lobby de `/jogo/snowboard`. Sem migration.
+
+## [2026-08-18] — Snowboard: plano visual + 1ª leva rumo às refs
+
+- **O que foi alterado:** Refs em `docs/refs/snowboard/` + `PILARES.md`. Névoa exp2, luz azulada/sol quente, ContactShadows no rider, rastro de carve, spray mais visível, aura no salto, shake de câmera no pouso, HUD em barra de vidro embaixo (Pontos / Fluxo / Velocidade / tempo) e aviso **Fora do corredor**.
+- **Por que foi alterado:** Chegar no visual e no game feel das referências (low poly limpo, VFX, HUD premium), sem misturar com Arena/`atividades`.
+- **Impacto no Sistema:** Só `/jogo/snowboard`. Shadow map da pista continua off (celular). Sem migration.
+
+## [2026-08-18] — Word Online: formatação só na seleção
+
+- **O que foi alterado:** Negrito, fonte, cor e demais ações de texto aplicam só no trecho marcado. A faixa não apaga mais a seleção ao tocar (pointerdown). Sem seleção, aviso **Selecione o que quer alterar.** Alinhamento, listas e estilos de parágrafo seguem o parágrafo do cursor.
+- **Por que foi alterado:** Selecionar uma letra e tocar em N não respondia: o toque na barra desfazia a seleção.
+- **Impacto no Sistema:** Só editor Word Online. Sem migration.
+
+## [2026-08-18] — Aviso de instalar o app só para quem ainda não tem
+
+- **O que foi alterado:** Modal **Instale o Infoway** no login e no app (`InstallAppPrompt` + `usePwaInstall`). Some se o jogo já está instalado (ícone na tela inicial / `appinstalled`). No iPhone mostra o passo Compartilhar → Adicionar à Tela de Início; no Android usa o prompt nativo quando o Chrome oferece.
+- **Por que foi alterado:** Pedido para sempre lembrar quem ainda não instalou, sem incomodar quem já tem o app.
+- **Impacto no Sistema:** Só PWA/UI. Sem migration. Desktop não mostra. **Agora não** vale só até fechar a aba.
+
 ## [2026-08-18] — Fix: type check da Vercel (QuestaoTipo e efeitos de texto)
 
 - **O que foi alterado:** `ProfessorQuestoesView.tsx` importa `QuestaoTipo`. `TEXT_EFFECTS` na faixa Início tipado como `Record<string, string>`.

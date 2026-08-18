@@ -6,6 +6,7 @@ import { FontColorPicker } from "@/components/word-online/FontColorPicker";
 import {
   Menu,
   MenuItem,
+  keepWordFocus,
   useRibbonMenu,
 } from "@/components/word-online/WordRibbonChrome";
 import {
@@ -23,7 +24,10 @@ type MenuId = "underline" | "list" | "spacing" | "styles" | "borders" | "effects
 
 interface WordHomeRibbonProps {
   fmt: WordSelectionFormat;
-  apply: (run: (root: HTMLElement) => void) => void;
+  apply: (
+    run: (root: HTMLElement) => void,
+    scope?: "inline" | "block"
+  ) => void;
 }
 
 export function WordHomeRibbon({ fmt, apply }: WordHomeRibbonProps) {
@@ -43,7 +47,7 @@ export function WordHomeRibbon({ fmt, apply }: WordHomeRibbonProps) {
           : sel?.anchorNode?.parentElement;
       const block = el?.closest("p,h1,h2,li,div") as HTMLElement | null;
       if (block) block.style.lineHeight = String(sp);
-    });
+    }, "block");
     setOpen(null);
   }
 
@@ -181,7 +185,8 @@ export function WordHomeRibbon({ fmt, apply }: WordHomeRibbonProps) {
               title="Efeitos de texto"
               aria-label="Efeitos de texto"
               aria-expanded={open === "effects"}
-              onMouseDown={(e) => e.preventDefault()}
+              onPointerDown={keepWordFocus}
+              onMouseDown={keepWordFocus}
               onClick={() => setOpen(open === "effects" ? null : "effects")}
               className={`flex h-6 w-6 items-center justify-center rounded hover:bg-white ${
                 open === "effects" ? "bg-[#c5d3e8]" : ""
@@ -200,7 +205,8 @@ export function WordHomeRibbon({ fmt, apply }: WordHomeRibbonProps) {
                       key={i}
                       type="button"
                       title={p.label}
-                      onMouseDown={(e) => e.preventDefault()}
+                      onPointerDown={keepWordFocus}
+              onMouseDown={keepWordFocus}
                       onClick={() => {
                         apply(() => applyInlineTextStyle(p.css));
                         setOpen(null);
@@ -232,7 +238,8 @@ export function WordHomeRibbon({ fmt, apply }: WordHomeRibbonProps) {
             type="button"
             title="Limpar formatação"
             aria-label="Limpar formatação"
-            onMouseDown={(e) => e.preventDefault()}
+            onPointerDown={keepWordFocus}
+              onMouseDown={keepWordFocus}
             onClick={() => apply(() => exec("removeFormat"))}
             className="flex h-6 w-6 items-center justify-center rounded hover:bg-white"
           >
@@ -253,28 +260,28 @@ export function WordHomeRibbon({ fmt, apply }: WordHomeRibbonProps) {
           <IconMini
             title="Esquerda"
             active={fmt.align === "left"}
-            onClick={() => apply(() => exec("justifyLeft"))}
+            onClick={() => apply(() => exec("justifyLeft"), "block")}
           >
             <AlignLeft size={13} />
           </IconMini>
           <IconMini
             title="Centro"
             active={fmt.align === "center"}
-            onClick={() => apply(() => exec("justifyCenter"))}
+            onClick={() => apply(() => exec("justifyCenter"), "block")}
           >
             <AlignCenter size={13} />
           </IconMini>
           <IconMini
             title="Direita"
             active={fmt.align === "right"}
-            onClick={() => apply(() => exec("justifyRight"))}
+            onClick={() => apply(() => exec("justifyRight"), "block")}
           >
             <AlignRight size={13} />
           </IconMini>
           <IconMini
             title="Justificar"
             active={fmt.align === "justify"}
-            onClick={() => apply(() => exec("justifyFull"))}
+            onClick={() => apply(() => exec("justifyFull"), "block")}
           >
             <AlignJustify size={13} />
           </IconMini>
@@ -295,7 +302,7 @@ export function WordHomeRibbon({ fmt, apply }: WordHomeRibbonProps) {
                     <MenuItem
                       key={item.id}
                       onClick={() => {
-                        apply(() => applyWordBorder(item.id));
+                        apply(() => applyWordBorder(item.id), "block");
                         setOpen(null);
                       }}
                     >
@@ -314,7 +321,7 @@ export function WordHomeRibbon({ fmt, apply }: WordHomeRibbonProps) {
           <div className="relative flex">
             <IconMini
               title="Marcadores"
-              onClick={() => apply(() => applyBulletMarker("•"))}
+              onClick={() => apply(() => applyBulletMarker("•"), "block")}
             >
               <ListBulletsIcon />
             </IconMini>
@@ -334,9 +341,10 @@ export function WordHomeRibbon({ fmt, apply }: WordHomeRibbonProps) {
                       key={b.id}
                       type="button"
                       title={b.label}
-                      onMouseDown={(e) => e.preventDefault()}
+                      onPointerDown={keepWordFocus}
+              onMouseDown={keepWordFocus}
                       onClick={() => {
-                        apply(() => applyBulletMarker(b.marker));
+                        apply(() => applyBulletMarker(b.marker), "block");
                         setOpen(null);
                       }}
                       className="flex h-8 items-center justify-center rounded border border-[#ddd] bg-white text-sm hover:bg-[#eef3fa]"
@@ -348,7 +356,7 @@ export function WordHomeRibbon({ fmt, apply }: WordHomeRibbonProps) {
                 <div className="border-t border-[#ddd] pt-1">
                   <MenuItem
                     onClick={() => {
-                      apply(() => exec("insertOrderedList"));
+                      apply(() => exec("insertOrderedList"), "block");
                       setOpen(null);
                     }}
                   >
@@ -364,7 +372,8 @@ export function WordHomeRibbon({ fmt, apply }: WordHomeRibbonProps) {
               title="Espaçamento entre linhas"
               aria-label="Espaçamento entre linhas"
               aria-expanded={open === "spacing"}
-              onMouseDown={(e) => e.preventDefault()}
+              onPointerDown={keepWordFocus}
+              onMouseDown={keepWordFocus}
               onClick={() => setOpen(open === "spacing" ? null : "spacing")}
               className={`flex h-6 items-center gap-px rounded px-0.5 hover:bg-white ${
                 open === "spacing" ? "bg-[#c5d3e8]" : ""
@@ -389,7 +398,8 @@ export function WordHomeRibbon({ fmt, apply }: WordHomeRibbonProps) {
               title="Estilos"
               aria-label="Estilos"
               aria-expanded={open === "styles"}
-              onMouseDown={(e) => e.preventDefault()}
+              onPointerDown={keepWordFocus}
+              onMouseDown={keepWordFocus}
               onClick={() => setOpen(open === "styles" ? null : "styles")}
               className={`flex h-6 items-center gap-0.5 rounded px-1 text-[10px] font-semibold text-[#333] hover:bg-white ${
                 open === "styles" ? "bg-[#c5d3e8]" : ""
@@ -402,7 +412,7 @@ export function WordHomeRibbon({ fmt, apply }: WordHomeRibbonProps) {
               <Menu side="right">
                 <MenuItem
                   onClick={() => {
-                    apply(() => exec("formatBlock", "P"));
+                    apply(() => exec("formatBlock", "P"), "block");
                     setOpen(null);
                   }}
                 >
@@ -410,7 +420,7 @@ export function WordHomeRibbon({ fmt, apply }: WordHomeRibbonProps) {
                 </MenuItem>
                 <MenuItem
                   onClick={() => {
-                    apply(() => exec("formatBlock", "H1"));
+                    apply(() => exec("formatBlock", "H1"), "block");
                     setOpen(null);
                   }}
                 >
@@ -418,7 +428,7 @@ export function WordHomeRibbon({ fmt, apply }: WordHomeRibbonProps) {
                 </MenuItem>
                 <MenuItem
                   onClick={() => {
-                    apply(() => exec("formatBlock", "H2"));
+                    apply(() => exec("formatBlock", "H2"), "block");
                     setOpen(null);
                   }}
                 >
@@ -452,7 +462,8 @@ function LetterBtn({
       title={title}
       aria-label={title}
       aria-pressed={active}
-      onMouseDown={(e) => e.preventDefault()}
+      onPointerDown={keepWordFocus}
+      onMouseDown={keepWordFocus}
       onClick={onClick}
       className={`flex h-6 min-w-6 items-center justify-center rounded px-1 text-[13px] leading-none text-[#333] ${
         active ? "bg-[#c5d3e8] text-[#1b4f8a]" : "hover:bg-white"
@@ -480,7 +491,8 @@ function IconMini({
       title={title}
       aria-label={title}
       aria-pressed={active}
-      onMouseDown={(e) => e.preventDefault()}
+      onPointerDown={keepWordFocus}
+      onMouseDown={keepWordFocus}
       onClick={onClick}
       className={`flex h-6 w-6 items-center justify-center rounded text-[#333] ${
         active ? "bg-[#c5d3e8] text-[#1b4f8a]" : "hover:bg-white"
@@ -506,7 +518,8 @@ function SplitArrow({
       title={label}
       aria-label={label}
       aria-expanded={open}
-      onMouseDown={(e) => e.preventDefault()}
+      onPointerDown={keepWordFocus}
+      onMouseDown={keepWordFocus}
       onClick={onClick}
       className={`flex h-6 w-3 items-center justify-center rounded-r text-[#555] hover:bg-white ${
         open ? "bg-[#c5d3e8]" : ""

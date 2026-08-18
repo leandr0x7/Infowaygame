@@ -10,7 +10,6 @@ import {
   PISTE_HALF_WIDTH,
   TRACK_HALF_WIDTH,
 } from "../constants";
-import { ENVIRONMENT, ENVIRONMENT_BY_ID } from "../config/assets";
 import {
   sampleDecorHeight,
   sampleHeightFast,
@@ -20,7 +19,7 @@ import {
   sampleSteepnessFast,
 } from "../lib/heightmap";
 import type { PhysicsRef } from "../useSnowboardPhysics";
-import { GlbModel } from "./GlbModel";
+import { LowPolyScenery } from "./LowPolyScenery";
 
 interface ProceduralSlopeProps {
   physicsRef: PhysicsRef;
@@ -39,14 +38,15 @@ function fillChunkGeometry(geo: THREE.BufferGeometry, worldCenterZ: number) {
     colors = geo.attributes.color as THREE.BufferAttribute;
   }
 
-  const snow = new THREE.Color("#f5f8fc");
-  const valley = new THREE.Color("#e8eef5");
-  const flank = new THREE.Color("#c5d0dc");
-  const rock = new THREE.Color("#8b959f");
-  const ice = new THREE.Color("#b8d4f0");
+  const snow = new THREE.Color("#f8fcff");
+  const ice = new THREE.Color("#c4e0f4");
+  const iceLane = new THREE.Color("#b6d6f0");
   const powder = new THREE.Color("#ffffff");
-  const slush = new THREE.Color("#c5cdd6");
-  const packed = new THREE.Color("#e8eef5");
+  const slush = new THREE.Color("#d8e4ee");
+  const packed = new THREE.Color("#eef7fd");
+  const flank = new THREE.Color("#dceaf4");
+  const farFlank = new THREE.Color("#c8d8e8");
+  const rock = new THREE.Color("#b8c4d0");
   const tmp = new THREE.Color();
 
   for (let i = 0; i < pos.count; i++) {
@@ -65,25 +65,25 @@ function fillChunkGeometry(geo: THREE.BufferGeometry, worldCenterZ: number) {
     const pipe = sampleHalfpipeEnvelope(hmZ);
 
     if (pipe > 0.2 && absX < PISTE_HALF_WIDTH * 1.3) {
-      tmp.copy(ice).lerp(snow, 0.15 * (1 - pipe));
-    } else if (steep > 38) {
-      tmp.copy(rock).lerp(flank, 0.35);
+      tmp.copy(iceLane).lerp(snow, 0.22 * (1 - pipe));
+    } else if (steep > 48) {
+      tmp.copy(rock).lerp(flank, 0.5);
     } else if (st === "powder") {
-      tmp.copy(powder).lerp(snow, 0.2);
+      tmp.copy(powder);
     } else if (st === "ice") {
       tmp.copy(ice);
     } else if (st === "slush") {
-      tmp.copy(slush);
+      tmp.copy(slush).lerp(snow, 0.4);
     } else if (absX < PISTE_HALF_WIDTH * 1.2) {
-      tmp.copy(packed).lerp(ice, Math.min(1, steep / 50));
-    } else if (absX < TRACK_HALF_WIDTH * 0.55) {
-      tmp.copy(snow).lerp(flank, 0.25);
+      tmp.copy(packed).lerp(ice, Math.min(0.5, steep / 70));
+    } else if (absX < TRACK_HALF_WIDTH * 0.7) {
+      tmp.copy(snow).lerp(flank, 0.1);
     } else {
-      const u = Math.min(1, (absX - TRACK_HALF_WIDTH * 0.55) / 20);
-      tmp.copy(flank).lerp(rock, u * 0.7);
+      const u = Math.min(1, (absX - TRACK_HALF_WIDTH * 0.7) / 24);
+      tmp.copy(flank).lerp(farFlank, u);
     }
     const alt = Math.max(0, Math.min(1, (y + 8) / 20));
-    tmp.lerp(snow, alt * 0.15);
+    tmp.lerp(snow, alt * 0.22);
 
     colors.setXYZ(i, tmp.r, tmp.g, tmp.b);
   }
@@ -101,115 +101,7 @@ function makeChunkGeometry(worldCenterZ: number): THREE.BufferGeometry {
   return geo;
 }
 
-interface DecorSlot {
-  assetId: string;
-  side: -1 | 1;
-  worldZ0: number;
-  /** Distância do vale (montanha aberta) */
-  edge: number;
-  rotY: number;
-  group: THREE.Group | null;
-  lockedY: number;
-}
-
-const DECOR_COUNT = 14;
-const DECOR_SPACING = 24;
-const TREE_IDS = ENVIRONMENT.filter(
-  (e) =>
-    e.path.includes("/trees/") ||
-    e.id.includes("rock") ||
-    e.id.includes("bush")
-).map((e) => e.id);
-
-function MountainDecor({
-  physicsRef,
-  playing,
-}: {
-  physicsRef: PhysicsRef;
-  playing: boolean;
-}) {
-  const slots = useMemo(() => {
-    const list: DecorSlot[] = [];
-    const ids = TREE_IDS.length ? TREE_IDS : ["pine-tree-chris"];
-    for (let i = 0; i < DECOR_COUNT; i++) {
-      const side: -1 | 1 = i % 2 === 0 ? -1 : 1;
-      // Espalha nos flancos — longe do vale para sensação de montanha aberta
-      const edge =
-        PISTE_HALF_WIDTH + 8 + (i % 7) * 3.8 + (i % 3) * 1.2;
-      list.push({
-        assetId: ids[i % ids.length]!,
-        side,
-        worldZ0: -i * DECOR_SPACING - 12,
-        edge,
-        rotY: (i * 0.9) % (Math.PI * 2),
-        group: null,
-        lockedY: 0,
-      });
-    }
-    return list;
-  }, []);
-
-  useFrame(() => {
-    if (!playing) return;
-    const scroll = physicsRef.current.worldScroll;
-    const playerZ = -scroll;
-    const cycle = DECOR_COUNT * DECOR_SPACING;
-
-    for (const slot of slots) {
-      const g = slot.group;
-      if (!g) continue;
-
-      let threeZ = slot.worldZ0;
-      let wrapped = false;
-      while (threeZ > playerZ + 28) {
-        threeZ -= cycle;
-        wrapped = true;
-      }
-      while (threeZ < playerZ - cycle + 28) {
-        threeZ += cycle;
-        wrapped = true;
-      }
-
-      const hmZ = -threeZ;
-      const center = samplePisteCenterX(hmZ);
-      const x = center + slot.side * slot.edge;
-      const yTarget = sampleDecorHeight(x, hmZ);
-
-      if (wrapped || slot.lockedY === 0) slot.lockedY = yTarget;
-      else slot.lockedY += (yTarget - slot.lockedY) * 0.12;
-
-      g.position.set(x, slot.lockedY, threeZ);
-      g.visible = threeZ < playerZ + 30 && threeZ > playerZ - 110;
-    }
-  });
-
-  return (
-    <group>
-      {slots.map((slot, i) => {
-        const asset = ENVIRONMENT_BY_ID[slot.assetId];
-        if (!asset) return null;
-        return (
-          <group
-            key={i}
-            ref={(el) => {
-              slot.group = el;
-            }}
-            rotation={[0, slot.rotY, 0]}
-          >
-            <GlbModel
-              path={asset.path}
-              transform={asset.transform}
-              castShadow={false}
-              receiveShadow={false}
-            />
-          </group>
-        );
-      })}
-    </group>
-  );
-}
-
-/** Postes só marcam a linha sugerida (opcional) — montanha continua aberta. */
+/** Estacas discretas de gelo — sem vermelho/azul das refs de pista FIS. */
 function ValleyMarkers({
   physicsRef,
   playing,
@@ -252,11 +144,7 @@ function ValleyMarkers({
         {poles.map((_, i) => (
           <mesh key={`L${i}`}>
             <cylinderGeometry args={[0.06, 0.08, 1.0, 6]} />
-            <meshStandardMaterial
-              color="#ef4444"
-              emissive="#7f1d1d"
-              emissiveIntensity={0.2}
-            />
+            <meshStandardMaterial color="#e8f1f8" roughness={0.85} flatShading />
           </mesh>
         ))}
       </group>
@@ -264,11 +152,7 @@ function ValleyMarkers({
         {poles.map((_, i) => (
           <mesh key={`R${i}`}>
             <cylinderGeometry args={[0.06, 0.08, 1.0, 6]} />
-            <meshStandardMaterial
-              color="#3b82f6"
-              emissive="#1e3a8a"
-              emissiveIntensity={0.2}
-            />
+            <meshStandardMaterial color="#d2e4f2" roughness={0.85} flatShading />
           </mesh>
         ))}
       </group>
@@ -329,7 +213,7 @@ function SlopeChunks({
         receiveShadow
       >
         <planeGeometry args={[160, 400]} />
-        <meshStandardMaterial color="#dce4ec" roughness={1} metalness={0} />
+        <meshStandardMaterial color="#d8e8f4" roughness={1} metalness={0} />
       </mesh>
       {geos.current.map((geo, i) => (
         <mesh
@@ -342,9 +226,9 @@ function SlopeChunks({
         >
           <meshStandardMaterial
             vertexColors
-            roughness={0.9}
+            roughness={0.92}
             metalness={0}
-            flatShading={false}
+            flatShading
           />
         </mesh>
       ))}
@@ -357,7 +241,7 @@ export function ProceduralSlope({ physicsRef, playing }: ProceduralSlopeProps) {
     <group>
       <SlopeChunks physicsRef={physicsRef} playing={playing} />
       <ValleyMarkers physicsRef={physicsRef} playing={playing} />
-      <MountainDecor physicsRef={physicsRef} playing={playing} />
+      <LowPolyScenery physicsRef={physicsRef} playing={playing} />
     </group>
   );
 }

@@ -13,7 +13,7 @@ const BTN =
 
 export function ManeuverPad({ onTrigger, onRelease, trickLabel }: ManeuverPadProps) {
   return (
-    <div className="pointer-events-none absolute bottom-5 left-3 right-3 z-30 flex items-end justify-between md:bottom-6 md:left-6 md:right-6">
+    <div className="pointer-events-none absolute bottom-[5.4rem] left-3 right-3 z-30 flex items-end justify-between md:bottom-[5.8rem] md:left-6 md:right-6">
       <div className="flex flex-col gap-1.5">
         <div className="flex gap-2">
           <button

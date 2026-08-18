@@ -124,6 +124,7 @@ export function CameraRig({ physicsRef, playing }: CameraRigProps) {
         const slam =
           p.landingGrade === "slam" ? 14 : p.landingGrade === "shaky" ? 8 : 4;
         fovPunch.current = Math.max(fovPunch.current, slam + p.compression * 8);
+        vel.current.y -= 2.2 + p.compression * 6;
       } else if (wasAirborne.current && !p.airborne) {
         fovPunch.current = Math.max(fovPunch.current, 5 + p.compression * 10);
       }
@@ -230,19 +231,31 @@ export function ParallaxHorizon({
     <group ref={ref} position={[0, -2, -120]}>
       <mesh position={[-30, 10, -30]}>
         <coneGeometry args={[16, 26, 6]} />
-        <meshStandardMaterial color="#cbd5e1" flatShading />
+        <meshStandardMaterial color="#d4e4f0" flatShading />
+      </mesh>
+      <mesh position={[-30, 20.6, -30]}>
+        <coneGeometry args={[7.2, 8.4, 6]} />
+        <meshStandardMaterial color="#f7fbff" flatShading />
       </mesh>
       <mesh position={[6, 14, -45]}>
         <coneGeometry args={[20, 32, 6]} />
-        <meshStandardMaterial color="#e2e8f0" flatShading />
+        <meshStandardMaterial color="#e8f2fa" flatShading />
+      </mesh>
+      <mesh position={[6, 27.4, -45]}>
+        <coneGeometry args={[9, 10, 6]} />
+        <meshStandardMaterial color="#ffffff" flatShading />
       </mesh>
       <mesh position={[34, 9, -28]}>
         <coneGeometry args={[14, 22, 6]} />
-        <meshStandardMaterial color="#d6dee8" flatShading />
+        <meshStandardMaterial color="#dceaf4" flatShading />
+      </mesh>
+      <mesh position={[34, 18.2, -28]}>
+        <coneGeometry args={[6.2, 7.2, 6]} />
+        <meshStandardMaterial color="#f4f9fd" flatShading />
       </mesh>
       <mesh position={[-12, 7, -50]}>
         <coneGeometry args={[12, 18, 5]} />
-        <meshStandardMaterial color="#f1f5f9" flatShading />
+        <meshStandardMaterial color="#eef6fc" flatShading />
       </mesh>
     </group>
   );

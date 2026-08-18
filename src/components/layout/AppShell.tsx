@@ -11,6 +11,7 @@ import { BottomNav } from "./BottomNav";
 import { StreakAlertToast } from "@/components/notifications/StreakAlertToast";
 import { GlobalSocialOverlays } from "@/components/notifications/GlobalSocialOverlays";
 import { AreaTourHost } from "@/components/onboarding/AreaTourHost";
+import { InstallAppPrompt } from "@/components/pwa/InstallAppPrompt";
 import { usePresenceHeartbeat } from "@/hooks/usePresenceHeartbeat";
 
 interface AppShellProps {
@@ -175,6 +176,7 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
         </main>
       </div>
       <BottomNav hidden={hideChrome} />
+      <InstallAppPrompt blocked={hideChrome} />
       {!isGameRoute && !isWordEditor && <AreaTourHost />}
     </>
   );

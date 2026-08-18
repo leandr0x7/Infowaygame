@@ -1,3 +1,5 @@
+import { InstallAppPrompt } from "@/components/pwa/InstallAppPrompt";
+
 export default function AuthLayout({
   children,
 }: {
@@ -5,6 +7,7 @@ export default function AuthLayout({
 }) {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center px-4 py-12 bg-background">
+      <InstallAppPrompt />
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <h1 className="text-3xl font-black text-accent mb-2">Infoway</h1>

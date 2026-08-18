@@ -62,6 +62,7 @@ interface GameState {
   flow: number;
   speed: number;
   playerX: number;
+  worldScroll: number;
   yaw: number;
   trickLabel: string | null;
   combo: number;
@@ -85,6 +86,7 @@ interface GameState {
   setCameraZoom: (zoom: number) => void;
   setPhysicsDisplay: (p: {
     playerX: number;
+    worldScroll: number;
     yaw: number;
     speed: number;
     flow: number;
@@ -194,6 +196,7 @@ export const useSnowboardState = create<GameState>((set, get) => ({
   flow: 0.35,
   speed: INITIAL_SPEED,
   playerX: 0,
+  worldScroll: 0,
   yaw: 0,
   trickLabel: null,
   combo: 0,
@@ -227,6 +230,7 @@ export const useSnowboardState = create<GameState>((set, get) => ({
       flow: 0.35,
       speed: INITIAL_SPEED,
       playerX: 0,
+      worldScroll: 0,
       yaw: 0,
       trickLabel: null,
       combo: 0,
@@ -256,6 +260,7 @@ export const useSnowboardState = create<GameState>((set, get) => ({
       flow: 0.35,
       speed: INITIAL_SPEED,
       playerX: 0,
+      worldScroll: 0,
       yaw: 0,
       trickLabel: null,
       combo: 0,
@@ -287,6 +292,7 @@ export const useSnowboardState = create<GameState>((set, get) => ({
   setPhysicsDisplay: (p) =>
     set({
       playerX: p.playerX,
+      worldScroll: p.worldScroll,
       yaw: p.yaw,
       speed: p.speed,
       flow: p.flow,
