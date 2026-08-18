@@ -9,6 +9,7 @@ import { useSounds } from "@/contexts/SoundsContext";
 import { shakeError } from "@/lib/motion/presets";
 import { shuffleAlternativas } from "@/lib/quiz/shuffle-alternativas";
 import { validateQuestaoResposta } from "@/lib/quiz/validate-answer";
+import { QuestaoImagem } from "@/components/quiz/QuestaoImagem";
 import type { Alternativa, Questao } from "@/types/database";
 
 interface OrdenacaoBlocosCardProps {
@@ -105,6 +106,8 @@ export function OrdenacaoBlocosCard({
         <p className="text-lg font-semibold leading-snug whitespace-pre-wrap">
           {questao.enunciado}
         </p>
+
+        <QuestaoImagem src={questao.imagem_url} legenda={questao.imagem_legenda} />
 
         <div className="rounded-xl border border-surface-border bg-surface-elevated/60 px-3 py-2 space-y-1">
           <p className="text-sm font-medium text-foreground">

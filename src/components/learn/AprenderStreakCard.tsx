@@ -4,9 +4,9 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Flame } from "@/lib/icons/game";
 import { StreakFlame } from "@/components/rewards/StreakFlame";
-import { LOJA_BLOQUEADA } from "@/lib/config/features";
 import { bounceIn } from "@/lib/motion/presets";
 import { streakFlameState } from "@/lib/gamification/streak";
+import { useAreaBloqueada } from "@/hooks/useAreasApp";
 
 interface AprenderStreakCardProps {
   diasConsecutivos: number;
@@ -31,6 +31,7 @@ export function AprenderStreakCard({
   const lit = flames.showOrange;
   const blue = flames.showBlue;
   const podeRecuperar = blue && ofensivaPerdidaDias > 0;
+  const lojaBloqueada = useAreaBloqueada("loja");
 
   return (
     <motion.div
@@ -89,13 +90,13 @@ export function AprenderStreakCard({
             {blue && (
               <p className="mt-0.5 text-[11px] text-sky-400/90">
                 {podeRecuperar
-                  ? LOJA_BLOQUEADA
+                  ? lojaBloqueada
                     ? "Recuperação na loja em breve"
                     : `Você pode recuperar ${ofensivaPerdidaDias} dias na loja`
                   : "Jogue para reacender o foguinho laranja"}
               </p>
             )}
-            {podeRecuperar && !LOJA_BLOQUEADA && (
+            {podeRecuperar && !lojaBloqueada && (
               <Link
                 href="/loja"
                 className="mt-1.5 inline-flex rounded-full bg-yellow-400/15 border border-yellow-400/40 px-2.5 py-1 text-[11px] font-bold text-yellow-300 pointer-events-auto"
@@ -103,7 +104,7 @@ export function AprenderStreakCard({
                 Recuperar com moedas
               </Link>
             )}
-            {podeRecuperar && LOJA_BLOQUEADA && (
+            {podeRecuperar && lojaBloqueada && (
               <span className="mt-1.5 inline-flex rounded-full bg-surface-border/40 border border-surface-border px-2.5 py-1 text-[11px] font-bold text-muted pointer-events-none">
                 Loja indisponível
               </span>

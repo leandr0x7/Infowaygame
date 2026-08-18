@@ -14,6 +14,11 @@ import type {
 import { profilePublicName } from "@/lib/profile/display-name";
 import { ChevronDown, ChevronRight, Check, Minus } from "lucide-react";
 import Link from "next/link";
+import { QuestaoImagemEditor } from "@/components/quiz/QuestaoImagemEditor";
+import {
+  uploadQuestaoImagem,
+  validateQuestaoImagemFile,
+} from "@/lib/quiz/questao-imagem";
 
 interface QuestionFormProps {
   quizzes: { id: string; label: string }[];
@@ -50,6 +55,8 @@ export function QuestionForm({
   ]);
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
+  const [imagemFile, setImagemFile] = useState<File | null>(null);
+  const [imagemLegenda, setImagemLegenda] = useState("");
   const supabase = createClient();
 
   useEffect(() => {
@@ -172,6 +179,41 @@ export function QuestionForm({
       return;
     }
 
+    if (imagemFile) {
+      const invalid = validateQuestaoImagemFile(imagemFile);
+      if (invalid) {
+        setMessage(`Pergunta criada, mas a imagem não foi enviada: ${invalid}`);
+        setLoading(false);
+        onCreated?.();
+        return;
+      }
+      try {
+        const url = await uploadQuestaoImagem(supabase, questao.id, imagemFile);
+        const { error: imgErr } = await supabase
+          .from("questoes")
+          .update({
+            imagem_url: url,
+            imagem_legenda: imagemLegenda.trim() || null,
+          })
+          .eq("id", questao.id);
+        if (imgErr) {
+          setMessage(
+            "Pergunta criada, mas falhou ao vincular a imagem. Você pode anexar depois na lista."
+          );
+          setLoading(false);
+          onCreated?.();
+          return;
+        }
+      } catch {
+        setMessage(
+          "Pergunta criada, mas o upload da imagem falhou. Você pode anexar depois na lista."
+        );
+        setLoading(false);
+        onCreated?.();
+        return;
+      }
+    }
+
     const { error: altError } = await supabase.from("alternativas").insert(
       alts.map((a, i) => ({
         questao_id: questao.id,
@@ -190,6 +232,8 @@ export function QuestionForm({
     setMessage("Pergunta criada com sucesso!");
     setEnunciado("");
     setExplicacao("");
+    setImagemFile(null);
+    setImagemLegenda("");
     setAlternativas([
       { texto: "", correta: true },
       { texto: "", correta: false },
@@ -255,6 +299,12 @@ export function QuestionForm({
           value={enunciado}
           onChange={(e) => setEnunciado(e.target.value)}
           required
+        />
+        <QuestaoImagemEditor
+          supabase={supabase}
+          imagemLegenda={imagemLegenda}
+          onLegendaChange={setImagemLegenda}
+          onFilePicked={setImagemFile}
         />
         <Input
           label="Explicação (opcional)"

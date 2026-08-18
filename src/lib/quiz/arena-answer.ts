@@ -1,4 +1,5 @@
 import type { QuestaoCompetitiva } from "@/components/arena/arena-shared";
+import { safeArenaTempoMax } from "@/lib/gamification/arena-scoring";
 import {
   buildRespostaJson,
   validateQuestaoResposta,
@@ -38,7 +39,7 @@ export function buildTimeoutRpcParams(
   p_tempo_ms: number;
   p_resposta_json: Record<string, unknown>;
 } {
-  const maxMs = (questao.tempo_max_seg ?? 25) * 1000;
+  const maxMs = safeArenaTempoMax(questao.tempo_max_seg) * 1000;
   return {
     p_alternativa_id:
       questao.alternativas[0]?.id ?? "00000000-0000-0000-0000-000000000000",

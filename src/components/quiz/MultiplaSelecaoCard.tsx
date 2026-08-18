@@ -9,6 +9,7 @@ import { useSounds } from "@/contexts/SoundsContext";
 import { shakeError } from "@/lib/motion/presets";
 import { shuffleAlternativas } from "@/lib/quiz/shuffle-alternativas";
 import { validateQuestaoResposta } from "@/lib/quiz/validate-answer";
+import { QuestaoImagem } from "@/components/quiz/QuestaoImagem";
 import type { Questao } from "@/types/database";
 
 interface MultiplaSelecaoCardProps {
@@ -92,6 +93,7 @@ export function MultiplaSelecaoCard({
         }`}
       >
         <p className="text-lg font-semibold leading-snug">{questao.enunciado}</p>
+        <QuestaoImagem src={questao.imagem_url} legenda={questao.imagem_legenda} />
         <p className="text-xs text-muted">
           Marque todas as opções corretas e toque em Enviar
           {selectedIds.length > 0 ? ` (${selectedIds.length} marcada${selectedIds.length > 1 ? "s" : ""})` : ""}

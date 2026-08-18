@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Card } from "@/components/ui/Card";
 import { PainelMetricasPanel } from "@/components/painel/PainelMetricasPanel";
+import { PainelAreasPanel } from "@/components/painel/PainelAreasPanel";
 
 const MODULES = [
   {
@@ -60,6 +61,8 @@ export default function PainelHubPage() {
           professores usam os painéis deles — este é só seu.
         </p>
       </div>
+
+      <PainelAreasPanel />
 
       <PainelMetricasPanel />
 

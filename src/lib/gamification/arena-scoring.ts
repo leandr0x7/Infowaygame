@@ -3,13 +3,25 @@ import type { Dificuldade, QuestaoTipo } from "@/types/database";
 /**
  * Tempo máximo por dificuldade (cronômetro Arena).
  * Espelha `arena_tempo_max_seg` no Postgres — base 25s; difícil 30s.
- * Ordenação e enunciados longos (>3 linhas) → 40s.
+ * Ordenação, enunciados longos (>3 linhas) e referência visual → 40s.
  */
 export const ARENA_TEMPO_MAX: Record<Dificuldade, number> = {
   basico: 25,
   intermediario: 25,
   avancado: 30,
 };
+
+/** Fallback quando `tempo_max_seg` vem null/0/NaN (senão o timer expira na hora). */
+export const ARENA_TEMPO_PADRAO = 25;
+
+export function safeArenaTempoMax(
+  value: unknown,
+  fallback = ARENA_TEMPO_PADRAO
+): number {
+  const n = typeof value === "number" ? value : Number(value);
+  if (!Number.isFinite(n) || n <= 0) return fallback;
+  return Math.min(Math.round(n), 120);
+}
 
 /** Ordenação de blocos e enunciados grandes (>3 linhas). */
 export const ARENA_TEMPO_ORDENACAO_BLOCOS = 40;
@@ -37,13 +49,15 @@ export function arenaEnunciadoEGrande(
   return arenaEnunciadoLinhas(enunciado) > 3;
 }
 
-/** Espelha `arena_tempo_max_seg(dificuldade, tipo, enunciado)` no Postgres. */
+/** Espelha `arena_tempo_max_seg(dificuldade, tipo, enunciado, tem_imagem)` no Postgres. */
 export function arenaTempoMaxSeg(
   dificuldade: Dificuldade,
   tipo?: QuestaoTipo | string | null,
-  enunciado?: string | null
+  enunciado?: string | null,
+  temImagem?: boolean | null
 ): number {
   if (tipo === "ordenacao_blocos") return ARENA_TEMPO_ORDENACAO_BLOCOS;
+  if (temImagem) return ARENA_TEMPO_ENUNCIADO_GRANDE;
   if (arenaEnunciadoEGrande(enunciado)) return ARENA_TEMPO_ENUNCIADO_GRANDE;
   if (tipo === "multipla_selecao") return ARENA_TEMPO_MULTIPLA_SELECAO;
   return ARENA_TEMPO_MAX[dificuldade] ?? 25;

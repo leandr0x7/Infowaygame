@@ -9,7 +9,6 @@ import { useSounds } from "@/contexts/SoundsContext";
 import { formatXp } from "@/lib/gamification/xp";
 import { streakFlameState } from "@/lib/gamification/streak";
 import { getPatente } from "@/lib/gamification/patentes";
-import { LOJA_BLOQUEADA } from "@/lib/config/features";
 import { PatenteIcon } from "@/components/gamification/PatenteIcon";
 import { PatenteTrigger } from "@/components/gamification/PatenteTrigger";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
@@ -17,6 +16,7 @@ import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { ProfessorPanelLink } from "@/components/layout/ProfessorPanelLink";
 import { MoedaInfoBadge } from "@/components/gamification/MoedaInfoBadge";
 import { useNotifications } from "@/hooks/useNotifications";
+import { useAreaBloqueada } from "@/hooks/useAreasApp";
 import { feedbackSpring } from "@/lib/motion/presets";
 
 interface TopStatsBarProps {
@@ -106,6 +106,7 @@ export function TopStatsBar({
   const { enabled, toggle } = useSounds();
   const { unread } = useNotifications();
   const [menuOpen, setMenuOpen] = useState(false);
+  const lojaBloqueada = useAreaBloqueada("loja");
   const isTop3 = posicaoArena !== null && posicaoArena <= 3;
   const patente = getPatente(pontosArena, isTop3);
 
@@ -169,18 +170,18 @@ export function TopStatsBar({
           <Link
             href="/loja"
             className={
-              LOJA_BLOQUEADA
+              lojaBloqueada
                 ? "relative inline-flex items-center gap-1 rounded-full px-2 py-1.5 text-muted/70 opacity-70 transition-colors hover:bg-surface-elevated"
                 : "inline-flex items-center gap-1 rounded-full px-2 py-1.5 text-yellow-300 transition-colors hover:bg-yellow-400/10 hover:text-yellow-200"
             }
-            title={LOJA_BLOQUEADA ? "Loja temporariamente indisponível" : "Loja"}
+            title={lojaBloqueada ? "Loja temporariamente indisponível" : "Loja"}
             aria-label={
-              LOJA_BLOQUEADA ? "Loja temporariamente indisponível" : "Abrir loja"
+              lojaBloqueada ? "Loja temporariamente indisponível" : "Abrir loja"
             }
           >
             <span className="relative inline-flex">
               <Store size={18} strokeWidth={2.25} />
-              {LOJA_BLOQUEADA && (
+              {lojaBloqueada && (
                 <Lock
                   size={10}
                   className="absolute -bottom-0.5 -right-0.5 text-muted"
@@ -263,13 +264,13 @@ export function TopStatsBar({
                 >
                   <span
                     className={`relative flex size-9 items-center justify-center rounded-full ${
-                      LOJA_BLOQUEADA
+                      lojaBloqueada
                         ? "bg-surface-border text-muted"
                         : "bg-yellow-400/15 text-yellow-300"
                     }`}
                   >
                     <Store size={18} />
-                    {LOJA_BLOQUEADA && (
+                    {lojaBloqueada && (
                       <Lock
                         size={10}
                         className="absolute bottom-1 right-1 text-muted"
@@ -278,7 +279,7 @@ export function TopStatsBar({
                   </span>
                   <span className="flex-1">
                     Loja
-                    {LOJA_BLOQUEADA && (
+                    {lojaBloqueada && (
                       <span className="mt-0.5 block text-[11px] font-normal text-muted">
                         Temporariamente indisponível
                       </span>

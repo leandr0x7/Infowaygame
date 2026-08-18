@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Swords } from "@/lib/icons/game";
 import { createClient } from "@/lib/supabase/client";
-import { calcDueloPontos, arenaTempoMaxSeg } from "@/lib/gamification/arena-scoring";
+import { calcDueloPontos, arenaTempoMaxSeg, safeArenaTempoMax } from "@/lib/gamification/arena-scoring";
 import { dueloOponente } from "@/hooks/useArenaMatchmaking";
 import { useArenaMatchmakingContext } from "@/contexts/ArenaMatchmakingContext";
 import { useDueloWait } from "@/hooks/useDueloWait";
@@ -46,7 +46,6 @@ export function ArenaDueloGame() {
   const acertosRef = useRef(0);
   const historicoRef = useRef<ArenaReviewItem[]>([]);
   const questaoInicioRef = useRef(0);
-  const timerKeyRef = useRef(0);
   const timeoutAdvanceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const submitInFlightRef = useRef(false);
   const advancingRef = useRef(false);
@@ -228,7 +227,6 @@ export function ArenaDueloGame() {
   );
 
   const handleCountdownComplete = useCallback(() => {
-    timerKeyRef.current += 1;
     questaoInicioRef.current = Date.now();
     setTimerRunning(true);
     setFase("jogando");
@@ -345,7 +343,6 @@ export function ArenaDueloGame() {
         setIndex((i) => i + 1);
         setSelectedId(null);
         setShowResult(false);
-        timerKeyRef.current += 1;
         questaoInicioRef.current = Date.now();
         setTimerRunning(true);
         return;
@@ -619,7 +616,14 @@ export function ArenaDueloGame() {
 
     if (qComp) {
       const previewPontos = calcDueloPontos(qComp.dificuldade, true, {
-        tempoMaxSeg: qComp.tempo_max_seg ?? arenaTempoMaxSeg(qComp.dificuldade, qComp.tipo, qComp.enunciado),
+        tempoMaxSeg:
+          qComp.tempo_max_seg ??
+          arenaTempoMaxSeg(
+            qComp.dificuldade,
+            qComp.tipo,
+            qComp.enunciado,
+            Boolean(qComp.imagem_url)
+          ),
       });
 
       return (
@@ -653,10 +657,10 @@ export function ArenaDueloGame() {
           </div>
 
           <ArenaTimer
-            maxSeg={qComp.tempo_max_seg}
+            maxSeg={safeArenaTempoMax(qComp.tempo_max_seg)}
             running={timerRunning && !showResult}
             onExpire={handleTimerExpire}
-            resetKey={timerKeyRef.current}
+            resetKey={index}
           />
 
           <AnimatePresence mode="wait">

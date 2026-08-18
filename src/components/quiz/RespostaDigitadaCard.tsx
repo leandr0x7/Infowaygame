@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { useSounds } from "@/contexts/SoundsContext";
 import { shakeError } from "@/lib/motion/presets";
 import { validateQuestaoResposta } from "@/lib/quiz/validate-answer";
+import { QuestaoImagem } from "@/components/quiz/QuestaoImagem";
 import type { Questao } from "@/types/database";
 
 interface RespostaDigitadaCardProps {
@@ -69,6 +70,7 @@ export function RespostaDigitadaCard({
         }`}
       >
         <p className="text-lg font-semibold leading-snug">{questao.enunciado}</p>
+        <QuestaoImagem src={questao.imagem_url} legenda={questao.imagem_legenda} />
 
         <div className="space-y-2">
           <label

@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { QuizQuestionRenderer } from "@/components/quiz/QuizQuestionRenderer";
 import type { QuizAnswerPayload } from "@/components/quiz/QuizQuestionRenderer";
-import { calcDueloPontos, arenaTempoMaxSeg } from "@/lib/gamification/arena-scoring";
+import { calcDueloPontos, arenaTempoMaxSeg, safeArenaTempoMax } from "@/lib/gamification/arena-scoring";
 import { FeedbackCard } from "@/components/quiz/FeedbackCard";
 import { buildArenaRpcParams, buildTimeoutRpcParams } from "@/lib/quiz/arena-answer";
 import { ArenaDueloCountdown } from "@/components/arena/ArenaDueloCountdown";
@@ -59,7 +59,6 @@ export function SalaCustomGame({
   const questoes = (sala.questoes ?? []) as QuestaoCompetitiva[];
   const acertosRef = useRef(0);
   const questaoInicioRef = useRef(Date.now());
-  const timerKeyRef = useRef(0);
   const timeoutAdvanceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [fase, setFase] = useState<Fase>("countdown");
@@ -207,7 +206,6 @@ export function SalaCustomGame({
       setIndex((i) => i + 1);
       setSelectedId(null);
       setShowResult(false);
-      timerKeyRef.current += 1;
       questaoInicioRef.current = Date.now();
       setTimerRunning(true);
       return;
@@ -313,13 +311,13 @@ export function SalaCustomGame({
           </span>
         </div>
         <ArenaTimer
-          maxSeg={q.tempo_max_seg ?? 25}
+          maxSeg={safeArenaTempoMax(q.tempo_max_seg)}
           running={timerRunning && !showResult}
           onExpire={() => {
             if (showResult || loading) return;
             void submitAnswer({}, true);
           }}
-          resetKey={timerKeyRef.current}
+          resetKey={index}
         />
         <QuizQuestionRenderer
           questao={
@@ -357,7 +355,13 @@ export function SalaCustomGame({
             Até{" "}
             {calcDueloPontos(q.dificuldade, true, {
               tempoMaxSeg:
-                q.tempo_max_seg ?? arenaTempoMaxSeg(q.dificuldade, q.tipo, q.enunciado),
+                q.tempo_max_seg ??
+                  arenaTempoMaxSeg(
+                    q.dificuldade,
+                    q.tipo,
+                    q.enunciado,
+                    Boolean(q.imagem_url)
+                  ),
             })}{" "}
             pts se acertar rápido
             <span className="block text-[10px] text-muted/80">

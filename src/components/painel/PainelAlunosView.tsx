@@ -18,6 +18,10 @@ import {
   type PainelAluno,
   type PainelTurma,
 } from "@/lib/data/painel";
+import {
+  isValidAdminUsername,
+  normalizeUsernameInput,
+} from "@/lib/auth/username-from-name";
 
 const TURNO_LEGADO: Record<string, string> = {
   manha: "08:00",
@@ -63,6 +67,7 @@ export function PainelAlunosView() {
 
   const [displayName, setDisplayName] = useState("");
   const [nomeCompleto, setNomeCompleto] = useState("");
+  const [username, setUsername] = useState("");
   const [professor, setProfessor] = useState("");
   const [dia, setDia] = useState("Seg");
   const [turno, setTurno] = useState("08:00");
@@ -106,6 +111,7 @@ export function PainelAlunosView() {
     setEdit(a);
     setDisplayName(a.display_name ?? "");
     setNomeCompleto(a.nome_completo ?? "");
+    setUsername(a.username ?? "");
     setProfessor(normalizeProfessor(a.professor_nome));
     setDia(d);
     setTurno(normalizeTurno(a.turno, d));
@@ -120,6 +126,12 @@ export function PainelAlunosView() {
     setErro("");
     setMsg("");
     try {
+      const nextUsername = normalizeUsernameInput(username);
+      if (!isValidAdminUsername(nextUsername)) {
+        setErro("O @ precisa ter 1–20 caracteres (letras minúsculas, números e _).");
+        setSaving(false);
+        return;
+      }
       await painelAtualizarAluno(supabase, {
         profileId: edit.id,
         displayName,
@@ -127,6 +139,7 @@ export function PainelAlunosView() {
         professorNome: professor,
         diaSemana: dia,
         turno,
+        username: nextUsername,
       });
       setMsg("Aluno atualizado.");
       setEdit(null);
@@ -208,7 +221,7 @@ export function PainelAlunosView() {
       <div>
         <h2 className="text-xl font-bold">Alunos</h2>
         <p className="text-sm text-muted">
-          Edite dados de cadastro ou apague contas (confirmação por username).
+          Edite nome, @, turma ou apague contas (confirmação por username).
         </p>
       </div>
 
@@ -311,9 +324,26 @@ export function PainelAlunosView() {
           >
             <Card className="space-y-3 border-accent/30 shadow-xl">
               <h3 id="painel-edit-aluno-title" className="font-bold">
-                Editar @{edit.username}
+                Editar @{normalizeUsernameInput(username) || edit.username}
               </h3>
               {erro && <p className="text-sm text-red-400">{erro}</p>}
+              <label className="block text-xs">
+                @ do aluno
+                <input
+                  className="mt-1 w-full rounded-lg border border-surface-border bg-background px-3 py-2 text-sm"
+                  value={username}
+                  onChange={(e) =>
+                    setUsername(normalizeUsernameInput(e.target.value))
+                  }
+                  maxLength={20}
+                  autoComplete="off"
+                  spellCheck={false}
+                />
+                <span className="mt-1 block text-[11px] text-muted">
+                  Perfil, ranking e amizades usam este @. 1–20 caracteres
+                  (a-z, 0-9, _).
+                </span>
+              </label>
               <label className="block text-xs">
                 Nome de exibição
                 <input

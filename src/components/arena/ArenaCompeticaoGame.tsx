@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Play } from "@/lib/icons/game";
 import { createClient } from "@/lib/supabase/client";
-import { calcArenaPontos } from "@/lib/gamification/arena-scoring";
+import { calcArenaPontos, safeArenaTempoMax } from "@/lib/gamification/arena-scoring";
 import { useArenaRanking } from "@/hooks/useArenaRanking";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
@@ -39,7 +39,6 @@ export function ArenaCompeticaoGame() {
   const acertosRef = useRef(0);
   const historicoRef = useRef<ArenaReviewItem[]>([]);
   const questaoInicioRef = useRef(0);
-  const timerKeyRef = useRef(0);
   const timeoutAdvanceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const partidaIdRef = useRef<string | null>(null);
   const faseRef = useRef<FaseArena>("menu");
@@ -188,7 +187,6 @@ export function ArenaCompeticaoGame() {
   }
 
   const handleCountdownComplete = useCallback(() => {
-    timerKeyRef.current += 1;
     questaoInicioRef.current = Date.now();
     setTimerRunning(true);
     setFase("jogando");
@@ -293,7 +291,6 @@ export function ArenaCompeticaoGame() {
       setIndex((i) => i + 1);
       setSelectedId(null);
       setShowResult(false);
-      timerKeyRef.current += 1;
       questaoInicioRef.current = Date.now();
       setTimerRunning(true);
       return;
@@ -480,10 +477,10 @@ export function ArenaCompeticaoGame() {
           </div>
 
           <ArenaTimer
-            maxSeg={qComp.tempo_max_seg}
+            maxSeg={safeArenaTempoMax(qComp.tempo_max_seg)}
             running={timerRunning && !showResult}
             onExpire={handleTimerExpire}
-            resetKey={timerKeyRef.current}
+            resetKey={index}
           />
 
           <AnimatePresence mode="wait">

@@ -40,3 +40,20 @@ export async function allocateUniqueUsername(
 
   return `${base.slice(0, 12)}${Date.now().toString(36).slice(-4)}`;
 }
+
+export const USERNAME_PATTERN = /^[a-z0-9_]{3,20}$/;
+/** Painel Dev: @ pode ter 1 caractere. Cadastro de aluno continua 3–20. */
+export const ADMIN_USERNAME_PATTERN = /^[a-z0-9_]{1,20}$/;
+
+/** Remove @ inicial, espaços e deixa minúsculo. */
+export function normalizeUsernameInput(raw: string): string {
+  return raw.trim().replace(/^@+/g, "").toLowerCase();
+}
+
+export function isValidUsername(username: string): boolean {
+  return USERNAME_PATTERN.test(username);
+}
+
+export function isValidAdminUsername(username: string): boolean {
+  return ADMIN_USERNAME_PATTERN.test(username);
+}

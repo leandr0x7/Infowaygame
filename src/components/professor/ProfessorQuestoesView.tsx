@@ -19,7 +19,7 @@ import {
   type ProfessorConteudoTrilha,
   type ProfessorQuestaoItem,
 } from "@/lib/data/professor-questoes";
-import type { QuestaoTipo } from "@/types/database";
+import { QuestaoImagemEditor } from "@/components/quiz/QuestaoImagemEditor";
 
 type LessonCache = {
   items: ProfessorQuestaoItem[];
@@ -78,7 +78,7 @@ export function ProfessorQuestoesView({
       const { data, error } = await supabase
         .from("questoes")
         .select(
-          "id, enunciado, tipo, dificuldade, ordem, explicacao, alternativas (id, texto, correta, ordem)"
+          "id, enunciado, tipo, dificuldade, ordem, explicacao, imagem_url, imagem_legenda, alternativas (id, texto, correta, ordem)"
         )
         .eq("quiz_id", quizId)
         .order("ordem", { ascending: true })
@@ -106,6 +106,8 @@ export function ProfessorQuestoesView({
         dificuldade: q.dificuldade,
         ordem: q.ordem,
         explicacao: q.explicacao,
+        imagem_url: (q.imagem_url as string | null) ?? null,
+        imagem_legenda: (q.imagem_legenda as string | null) ?? null,
         alternativas: [...(q.alternativas ?? [])].sort(
           (a, b) => a.ordem - b.ordem
         ),
@@ -146,6 +148,26 @@ export function ProfessorQuestoesView({
     const visible =
       cache[licaoId]?.visible ?? QUESTOES_INICIAIS_POR_LICAO;
     void fetchLesson(licaoId, quizId, visible);
+  };
+
+  const patchQuestion = (
+    licaoId: string,
+    questaoId: string,
+    patch: Partial<ProfessorQuestaoItem>
+  ) => {
+    setCache((prev) => {
+      const lesson = prev[licaoId];
+      if (!lesson) return prev;
+      return {
+        ...prev,
+        [licaoId]: {
+          ...lesson,
+          items: lesson.items.map((item) =>
+            item.id === questaoId ? { ...item, ...patch } : item
+          ),
+        },
+      };
+    });
   };
 
   async function handleDelete(
@@ -403,6 +425,27 @@ export function ProfessorQuestoesView({
                                             )}
                                           </button>
                                         </div>
+
+                                        <QuestaoImagemEditor
+                                          compact
+                                          supabase={supabase}
+                                          questaoId={q.id}
+                                          imagemUrl={q.imagem_url}
+                                          imagemLegenda={q.imagem_legenda ?? ""}
+                                          onLegendaChange={(legenda) =>
+                                            patchQuestion(licao.id, q.id, {
+                                              imagem_legenda: legenda,
+                                            })
+                                          }
+                                          onUrlChange={(url) =>
+                                            patchQuestion(licao.id, q.id, {
+                                              imagem_url: url,
+                                              imagem_legenda: url
+                                                ? q.imagem_legenda
+                                                : null,
+                                            })
+                                          }
+                                        />
 
                                         {q.alternativas.length > 0 && (
                                           <ul className="space-y-1 pl-1 border-l-2 border-surface-border ml-0.5">

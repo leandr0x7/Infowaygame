@@ -1,6 +1,7 @@
 export type TourAreaId =
   | "aprender"
   | "aprender_trilhas"
+  | "aprender_computador"
   | "arena"
   | "arena_competicao"
   | "arena_treino"
@@ -36,7 +37,7 @@ export const TOUR_AREAS: Record<TourAreaId, TourArea> = {
     steps: [
       {
         title: "Para que serve?",
-        body: "Aqui você estuda o conteúdo do curso: trilhas essenciais e, no futuro, o Computador Online. É o caminho principal para ganhar XP e progresso.",
+        body: "Aqui você estuda o conteúdo do curso: trilhas essenciais e o Computador Online (simulador no celular). É o caminho principal para ganhar XP e progresso.",
       },
       {
         title: "Como usar",
@@ -44,7 +45,25 @@ export const TOUR_AREAS: Record<TourAreaId, TourArea> = {
       },
       {
         title: "Dica",
-        body: "Volte todo dia: a ofensiva (foguinho) e as notificações lembram você de estudar. Computador Online aparece bloqueado até ser liberado.",
+        body: "Volte todo dia: a ofensiva (foguinho) e as notificações lembram você de estudar. No Computador Online pratique Windows, teclado e Word.",
+      },
+    ],
+  },
+  aprender_computador: {
+    id: "aprender_computador",
+    nome: "Computador Online",
+    steps: [
+      {
+        title: "Para que serve?",
+        body: "Há duas áreas: Atividades com computador (práticas guiadas de Windows, teclado e Word) e o Word Online, para criar seus próprios documentos.",
+      },
+      {
+        title: "Como usar",
+        body: "Nas atividades, escolha um assunto e complete as sessões. No Word Online, crie um documento e edite: o texto fica salvo na conta. Em Arquivo → Salvar, escolha PDF (primeira opção) ou Word (.doc) para baixar no celular. Com o teclado aberto, as ferramentas somem para sobrar espaço na folha.",
+      },
+      {
+        title: "Fora da Arena",
+        body: "Essas práticas não entram na Competição nem no Duelo. O progresso fica só no Computador Online.",
       },
     ],
   },
@@ -265,6 +284,7 @@ export function resolveTourAreaId(
   if (path.startsWith("/pratica/duelo")) return "arena_duelo";
   if (path === "/pratica") return "arena";
 
+  if (path.startsWith("/aprender/computador")) return "aprender_computador";
   if (path.startsWith("/aprender/trilhas")) return "aprender_trilhas";
   if (path === "/aprender") return "aprender";
 

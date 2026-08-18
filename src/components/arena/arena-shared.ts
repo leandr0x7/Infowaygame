@@ -10,6 +10,8 @@ export interface QuestaoCompetitiva {
   tipo: Questao["tipo"];
   explicacao: string | null;
   ilustracao: string | null;
+  imagem_url?: string | null;
+  imagem_legenda?: string | null;
   dificuldade: Dificuldade;
   tempo_max_seg: number;
   alternativas: { id: string; texto: string; ordem: number }[];

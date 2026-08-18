@@ -40,6 +40,8 @@ export type ProfessorQuestaoItem = {
   dificuldade: string | null;
   ordem: number;
   explicacao: string | null;
+  imagem_url: string | null;
+  imagem_legenda: string | null;
   alternativas: ProfessorQuestaoAlternativa[];
 };
 

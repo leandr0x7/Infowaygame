@@ -4,6 +4,132 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-08-18] — Word Online: Salvar como PDF
+
+- **O que foi alterado:** Arquivo → **Salvar** abre **Salvar como** (nome + tipo). **PDF** é a primeira opção; Documento Word (`.doc`) vem em seguida. Dependências `jspdf` e `html2canvas`. Tour e `INFO_ARCH.md` atualizados.
+- **Por que foi alterado:** Pedido para baixar PDF e deixar esse formato em primeiro no tipo ao salvar.
+- **Impacto no Sistema:** Só Word Online. Autosave na conta continua. Sem migration.
+
+## [2026-08-18] — Word Online: aviso webkitTextStroke
+
+- **O que foi alterado:** Efeitos de texto usam `WebkitTextStroke` no React (e `-webkit-text-stroke` no DOM).
+- **Por que foi alterado:** O console acusava propriedade com prefixo inválida ao abrir a paleta de efeitos.
+- **Impacto no Sistema:** Só UI. Sem migration.
+
+## [2026-08-18] — Word Online: bordas, marcadores e efeitos na Início
+
+- **O que foi alterado:** Removido **subscrito**. Guia Início ganhou **Bordas** (inferior, superior, laterais, todas, externas, internas, linha horizontal), **Biblioteca de Marcadores** (nenhum, círculo, vazio, quadrado, cruz, losango, seta, visto) e **Efeitos de texto** (grade de estilos + contorno, sombra, reflexo, brilho).
+- **Por que foi alterado:** Pedido para as opções da faixa do Word no lugar do subscrito, com os marcadores da biblioteca.
+- **Impacto no Sistema:** Só editor Word Online. Sem migration.
+
+## [2026-08-18] — Word Online: menus da Início por cima da folha
+
+- **O que foi alterado:** Faixa **Início** deixa de recortar os menus (`overflow` visível + `z-index`). Listas, cor, sublinhado, espaçamento e estilos abrem por cima do documento, como na guia Layout.
+- **Por que foi alterado:** Os dropdowns da Início ficavam presos na barra e não cobriam a folha.
+- **Impacto no Sistema:** Só UI do Word Online. Sem migration.
+
+## [2026-08-18] — Super Painel: bloquear e desbloquear áreas
+
+- **O que foi alterado:** Tabela `areas_app` + RPC `definir_area_bloqueada`. No hub `/painel`, botões **Desbloquear** / **Bloquear** para Loja, Computador Online e Snowboard. O app lê o estado no banco (sem mudar código).
+- **Por que foi alterado:** Pedido para liberar áreas bloqueadas pelo painel admin e poder travar de novo.
+- **Impacto no Sistema:** Migration `20260818_areas_app_liberacao.sql` aplicada. Só a conta do Super Painel altera. Alunos autenticados só leem. Fora da Arena e de `atividades`.
+
+## [2026-08-18] — Word Online: Início compacta como o Word
+
+- **O que foi alterado:** Guia **Início** mostra as ferramentas na faixa, no grupo Fonte + Parágrafo: fonte e tamanho, N/I/S (setinha de sublinhado), tachado, subscrito, sobrescrito, limpar, cor, alinhamento, listas, espaçamento e estilos. Removido o botão **Mais**.
+- **Por que foi alterado:** Pedido para ver tudo organizado/abreviado, sem esconder ferramentas.
+- **Impacto no Sistema:** Só UI do Word Online. Sem migration.
+
+## [2026-08-18] — Word Online: paleta de cor da página
+
+- **O que foi alterado:** **Cor da página** (Design) usa o mesmo seletor da guia Início: grade de cores do tema + cores padrão.
+- **Por que foi alterado:** Pedido para escolher a cor do papel com a paleta já conhecida do Word.
+- **Impacto no Sistema:** Só UI do Word Online. Sem migration.
+
+## [2026-08-18] — Word Online: cor da página sem quebrar
+
+- **O que foi alterado:** Design deixa de chamar `toLowerCase` em campos vazios. Layout antigo (sem cor/borda) é preenchido com o padrão ao abrir e ao mudar a página.
+- **Por que foi alterado:** Documentos criados antes do Design quebravam ao escolher a cor da página.
+- **Impacto no Sistema:** Só Word Online. Sem migration.
+
+## [2026-08-18] — Word Online: Inserir e Design na faixa
+
+- **O que foi alterado:** Guia **Inserir** na mesma visualização da Layout (Imagens, Tabela, Quebra de página, Link, com setinha). Nova guia **Design**: temas prontos (Office, Facet, Integral, Íon, Orgânico, Retrospecto), cor da página, borda da página e fontes do tema.
+- **Por que foi alterado:** Pedido para as ferramentas de inserir e o visual da página ficarem no modelo Word, não num painel embaixo.
+- **Impacto no Sistema:** Campos de design gravados em `documentos_word.layout` (json). Sem migration.
+
+## [2026-08-18] — Word Online: Salvar no dispositivo
+
+- **O que foi alterado:** Arquivo → **Salvar** baixa o documento no celular (`.doc`). Removido **Exportar HTML**. Autosave na conta continua; ao sair da edição o texto pendente é gravado.
+- **Por que foi alterado:** O aluno pede salvar no aparelho, sem opção de HTML, e precisa saber que o doc não some se sair sem querer.
+- **Impacto no Sistema:** Só Word Online. Sem migration.
+
+## [2026-08-18] — Word Online: folha A4 e Layout tipo Word
+
+- **O que foi alterado:** Folha sempre visível como papel (A4 padrão). Guia Layout com **Margens**, **Orientação**, **Tamanho** (A4, Carta, Ofício, A5, A3) e **Colunas**, cada um com setinha e lista. Sem modo “mobile solto”.
+- **Por que foi alterado:** Deixar a página e as ferramentas de configuração iguais ao grupo Layout do Word.
+- **Impacto no Sistema:** Layout gravado em `documentos_word.layout` (json). Documentos antigos abrem como A4.
+
+## [2026-08-18] — Atividades com computador + Word Online
+
+- **O que foi alterado:** Hub do Computador Online com duas entradas: **Atividades com computador** (práticas guiadas) e **Word Online** (criar/editar/salvar/exportar). Tabela `documentos_word`. Editor com guias Arquivo, Início (B/I/U, cor, alinhamento, marcadores, Mais), Inserir (imagem, tabela, quebra, link) e Layout (mobile/A4, retrato/paisagem, margens). Com o teclado aberto, a faixa some para a folha ocupar a tela. App em vertical.
+- **Por que foi alterado:** Separar prática guiada do Word livre e usar o espaço do celular quando o teclado aparece.
+- **Impacto no Sistema:** Não mistura com `atividades`. Fora da Arena. Aplicar `20260818_documentos_word_online.sql`. Editor em tela cheia (esconde nav).
+
+## [2026-08-18] — Faixa Word: estado dos botões, paleta e fontes
+
+- **O que foi alterado:** N/I/S e alinhamento acendem (opacidade + fundo) quando o trecho está formatado. Seletor de cor no estilo Word (A + setinha, cores do tema e padrão). Tamanho de fonte até 48. Mais fontes comuns (Cambria, Comic Sans, Courier, Tahoma…).
+- **Por que foi alterado:** Pedido para deixar a faixa mais parecida com o Word e fácil de ver o que está ativo.
+- **Impacto no Sistema:** Só UI do simulador. Sem migration.
+
+## [2026-08-18] — Editor Word avançado (texto longo, seleção, página)
+
+- **O que foi alterado:** Simulador Word com documento longo, seleção por clique e arraste, fonte, cor, alinhamento, borda da página, cor do papel, cabeçalho e rodapé. Faixas Início / Inserir / Design. Vitória por trecho (`mustContain`) e estilo da página. Nova sessão Word “Documento longo” (título, cabeçalho/rodapé, ABNT + borda). Questões antigas da faixa Início continuam válidas.
+- **Por que foi alterado:** Chegar perto do Word no celular para práticas reais, sem clonar o Office (sem mala direta, estilos, revisão, etc.).
+- **Impacto no Sistema:** Fora da Arena. Aplicar `20260818_word_editor_avancado.sql`.
+
+## [2026-08-18] — Computador Online liberado + imagem de teste IPD removida
+
+- **O que foi alterado:** `COMPUTADOR_ONLINE_BLOQUEADO = false` (card do hub clicável, rotas `/aprender/computador` ativas). `imagem_url`/`imagem_legenda` da 1ª pergunta IPD (`a5a5a5a5-…0001`) voltaram a `NULL`; arquivo `public/questoes/teste-ipd-primeira.png` removido.
+- **Por que foi alterado:** Liberar o simulador para teste e tirar a figura de teste da primeira questão de IPD.
+- **Impacto no Sistema:** Aprender → Computador Online abre assuntos/sessões. A pergunta “O que significa a palavra informática?” volta a ser só texto. Rodar `20260818_remover_imagem_teste_ipd.sql` se o banco ainda tiver a URL.
+
+## [2026-08-17] — Simulador Word no Computador Online
+
+- **O que foi alterado:** `mode: "word"` em `pratica_windows` (faixa Início + página). `WordSimulator` + parse no Computador Online e no quiz. Hub `/aprender/computador` reaberto. Sessão Word “Faixa Início e página” (negrito, centralizar, itálico). Fora da Arena.
+- **Por que foi alterado:** Plano do editor Word no celular, na mesma área do Computador Online (o desktop Windows não serve bem no toque).
+- **Impacto no Sistema:** Flag `COMPUTADOR_ONLINE_BLOQUEADO = false`. Aplicar `20260817_simulador_word_computador.sql`. Lição placeholder da sessão fica `ativo=false` nas trilhas.
+
+## [2026-08-17] — Admin pode definir @ com 1 caractere
+
+- **O que foi alterado:** CHECK `username_format` e RPC `painel_atualizar_aluno` aceitam `^[a-z0-9_]{1,20}$`. Painel Dev valida 1–20. Cadastro do aluno continua mínimo 3.
+- **Por que foi alterado:** Pedido para o admin supremo poder colocar @ de 1 caractere.
+- **Impacto no Sistema:** `@a` passa a ser válido no banco; alunos novos ainda precisam de 3 caracteres no formulário de cadastro.
+
+## [2026-08-17] — Super admin pode alterar o @ dos alunos
+
+- **O que foi alterado:** `painel_atualizar_aluno` aceita `p_username`. Campo @ no modal de Editar aluno do painel Dev.
+- **Por que foi alterado:** O @ era só leitura; o admin supremo não conseguia corrigir username de aluno.
+- **Impacto no Sistema:** Só `is_painel_dev()`. Username 3–20 (`a-z0-9_`), único. O @ antigo deixa de abrir `/perfil/antigo`.
+
+## [2026-08-17] — Revisão só da mesma trilha + timer Arena
+
+- **O que foi alterado:** RPC `revisoes_pendentes` filtra por `trilha_slug` e devolve imagem. Quiz Aprender injeta só revisões da trilha atual. Timer da Arena ignora `tempo_max_seg` null/0 e reinicia pelo índice da questão (`safeArenaTempoMax`).
+- **Por que foi alterado:** A 1ª pergunta do IPD vinha como revisão de Word (“controle de visualização da folha”). `null * 1000 === 0` fazia o cronômetro expirar na hora e o sistema “responder sozinho”.
+- **Impacto no Sistema:** IPD começa pela lição de informática. Competição/Duelo/Sala não enviam timeout instantâneo. Rodar a migration `20260817_revisao_mesma_trilha.sql`.
+
+## [2026-08-17] — Imagem de teste na 1ª pergunta IPD
+
+- **O que foi alterado:** `public/questoes/teste-ipd-primeira.png` vinculada em `questoes.imagem_url` da primeira pergunta da trilha IPD (`O que significa a palavra "informática"?`).
+- **Por que foi alterado:** Pedido de print de teste para conferir a referência visual no Aprender.
+- **Impacto no Sistema:** Só essa questão passa a exibir figura; demais continuam só texto.
+
+## [2026-08-17] — Referência visual opcional nas questões das trilhas
+
+- **O que foi alterado:** Colunas `questoes.imagem_url` / `imagem_legenda` (nullable). Bucket Storage `questao-imagens`. RPCs da Arena (`arena_questoes`, `arena_questoes_por_trilha`, `iniciar_arena_competitiva`, `criar_duelo`, `sala_custom_payload`, `iniciar_sala_custom`) devolvem a imagem; tempo 40s se houver URL. UI `QuestaoImagem` nos cards de Aprender/Arena. Painel: upload na criação e vincular/trocar/remover em questão existente. Sem seed de imagens.
+- **Por que foi alterado:** Permitir prints junto do enunciado nas trilhas quando o conteúdo visual for definido.
+- **Impacto no Sistema:** Questões atuais continuam só texto. Professores/admins sobem os arquivos depois. `next.config` aceita `*.supabase.co` no Storage. Simulador Word no celular documentado só como fatia futura.
+
 ## [2026-08-15] — Largada/preview em área plana (fora do topo)
 
 - **O que foi alterado:** `START_SCROLL=82` + `startShelfBias` no heightmap (prateleira plana com declive suave). Lobby: câmera baixa, pad de neve plano, `WinterSceneMap` abaixado/recuado (pico fora do frame).

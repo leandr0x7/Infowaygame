@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { LojaLockedNotice } from "@/components/loja/LojaLockedNotice";
-import { LOJA_BLOQUEADA } from "@/lib/config/features";
+import { useAreaBloqueada } from "@/hooks/useAreasApp";
 import {
   comprarItemLoja,
   desequiparItemLoja,
@@ -25,7 +25,8 @@ const TABS: { id: Tab; label: string }[] = [
 ];
 
 export default function LojaPage() {
-  if (LOJA_BLOQUEADA) {
+  const lojaBloqueada = useAreaBloqueada("loja");
+  if (lojaBloqueada) {
     return <LojaLockedNotice />;
   }
   return <LojaPageContent />;

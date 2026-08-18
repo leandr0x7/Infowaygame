@@ -10,14 +10,19 @@ export interface RevisaoPendente {
   explicacao: string | null;
   dificuldade: Dificuldade;
   alternativas: Alternativa[];
+  trilha_slug?: string | null;
+  imagem_url?: string | null;
+  imagem_legenda?: string | null;
 }
 
 export async function fetchRevisoesPendentes(
   supabase: SupabaseClient,
-  limit = 2
+  limit = 2,
+  trilhaSlug?: string | null
 ): Promise<RevisaoPendente[]> {
   const { data, error } = await supabase.rpc("revisoes_pendentes", {
     p_limit: limit,
+    p_trilha_slug: trilhaSlug ?? undefined,
   });
 
   if (error) {

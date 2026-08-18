@@ -8,6 +8,7 @@ import { useSounds } from "@/contexts/SoundsContext";
 import { shakeError } from "@/lib/motion/presets";
 import { shuffleAlternativas } from "@/lib/quiz/shuffle-alternativas";
 import { validateQuestaoResposta } from "@/lib/quiz/validate-answer";
+import { QuestaoImagem } from "@/components/quiz/QuestaoImagem";
 import type { Questao } from "@/types/database";
 
 const LACUNA_MARKER = "_____";
@@ -120,6 +121,8 @@ export function CompleteLacunaCard({
             questao.enunciado
           )}
         </p>
+
+        <QuestaoImagem src={questao.imagem_url} legenda={questao.imagem_legenda} />
 
         {opcoes.length > 0 && (
           <div className="flex flex-wrap gap-2">

@@ -3,15 +3,17 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Timer } from "@/lib/icons/game";
+import { safeArenaTempoMax } from "@/lib/gamification/arena-scoring";
 
 interface ArenaTimerProps {
   maxSeg: number;
   running: boolean;
   onExpire: () => void;
-  resetKey: number;
+  resetKey: number | string;
 }
 
 export function ArenaTimer({ maxSeg, running, onExpire, resetKey }: ArenaTimerProps) {
+  const limit = safeArenaTempoMax(maxSeg);
   const [elapsed, setElapsed] = useState(0);
   const onExpireRef = useRef(onExpire);
   const expiredRef = useRef(false);
@@ -31,17 +33,17 @@ export function ArenaTimer({ maxSeg, running, onExpire, resetKey }: ArenaTimerPr
     const id = setInterval(() => {
       const ms = Date.now() - start;
       setElapsed(ms);
-      if (ms >= maxSeg * 1000 && !expiredRef.current) {
+      if (ms >= limit * 1000 && !expiredRef.current) {
         expiredRef.current = true;
         clearInterval(id);
         onExpireRef.current();
       }
     }, 50);
     return () => clearInterval(id);
-  }, [running, maxSeg, resetKey]);
+  }, [running, limit, resetKey]);
 
-  const remaining = Math.max(0, maxSeg - elapsed / 1000);
-  const pct = (remaining / maxSeg) * 100;
+  const remaining = Math.max(0, limit - elapsed / 1000);
+  const pct = limit > 0 ? (remaining / limit) * 100 : 0;
   const urgent = remaining <= 5;
 
   return (
@@ -51,7 +53,7 @@ export function ArenaTimer({ maxSeg, running, onExpire, resetKey }: ArenaTimerPr
           <Timer size={14} />
           {Math.ceil(remaining)}s
         </span>
-        <span className="text-muted">máx {maxSeg}s</span>
+        <span className="text-muted">máx {limit}s</span>
       </div>
       <div className="h-2 overflow-hidden rounded-full bg-surface-border">
         <motion.div

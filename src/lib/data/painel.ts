@@ -123,6 +123,7 @@ export async function painelAtualizarAluno(
     professorNome?: string;
     diaSemana?: string;
     turno?: string;
+    username?: string;
   }
 ) {
   const { data, error } = await supabase.rpc("painel_atualizar_aluno", {
@@ -132,6 +133,7 @@ export async function painelAtualizarAluno(
     p_professor_nome: payload.professorNome ?? null,
     p_dia_semana: payload.diaSemana ?? null,
     p_turno: payload.turno ?? null,
+    p_username: payload.username ?? null,
   });
   if (error) throw error;
   return data;

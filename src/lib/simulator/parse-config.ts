@@ -3,13 +3,28 @@ import { ALL_KEY_IDS } from "./keyboard-layout";
 import { parsePracticeMeta } from "./practice-meta";
 import type { PracticeConfig } from "./types";
 import { getScenario } from "./scenarios";
+import {
+  parseWordPage,
+  parseWordParagraph,
+  parseWordVictory,
+  type WordPracticeConfig,
+} from "./word-types";
 
-export type ParsedPracticeConfig = PracticeConfig | KeyboardPracticeConfig;
+export type ParsedPracticeConfig =
+  | PracticeConfig
+  | KeyboardPracticeConfig
+  | WordPracticeConfig;
 
 export function isKeyboardPractice(
   config: ParsedPracticeConfig
 ): config is KeyboardPracticeConfig {
   return (config as KeyboardPracticeConfig).mode === "keyboard";
+}
+
+export function isWordPractice(
+  config: ParsedPracticeConfig
+): config is WordPracticeConfig {
+  return (config as WordPracticeConfig).mode === "word";
 }
 
 function parseKeyIds(raw: unknown): KeyId[] | null {
@@ -61,27 +76,63 @@ function parseKeyboardConfig(
   };
 }
 
-function parseDesktopConfig(obj: Record<string, unknown>): PracticeConfig | null {
-  if (
-    typeof obj.mission === "string" &&
-    obj.victory &&
-    typeof obj.victory === "object"
-  ) {
-    return {
-      ...(obj as unknown as PracticeConfig),
-      ...parsePracticeMeta(obj),
-    };
+function parseWordConfig(
+  obj: Record<string, unknown>
+): WordPracticeConfig | null {
+  if (obj.mode !== "word") return null;
+  if (typeof obj.mission !== "string" || typeof obj.scenarioId !== "string") {
+    return null;
   }
-  return null;
+  const rawParas = Array.isArray(obj.paragraphs) ? obj.paragraphs : [];
+  const paragraphs = rawParas
+    .map(parseWordParagraph)
+    .filter((p): p is NonNullable<typeof p> => p != null);
+  const victory = parseWordVictory(obj.victory);
+  if (paragraphs.length === 0 || !victory) return null;
+
+  return {
+    mode: "word",
+    scenarioId: obj.scenarioId,
+    mission: obj.mission,
+    hint: typeof obj.hint === "string" ? obj.hint : undefined,
+    documentTitle:
+      typeof obj.documentTitle === "string" ? obj.documentTitle : undefined,
+    paragraphs,
+    header: typeof obj.header === "string" ? obj.header : undefined,
+    footer: typeof obj.footer === "string" ? obj.footer : undefined,
+    page: parseWordPage(obj.page),
+    victory,
+    ...parsePracticeMeta(obj),
+  };
 }
 
-/** Converte JSON do banco em config de prática (desktop ou teclado) */
+function parseDesktopConfig(obj: Record<string, unknown>): PracticeConfig | null {
+  if (obj.mode === "word" || obj.mode === "keyboard") return null;
+  const victory = obj.victory;
+  if (
+    typeof obj.mission !== "string" ||
+    !victory ||
+    typeof victory !== "object" ||
+    !Array.isArray((victory as { all?: unknown }).all)
+  ) {
+    return null;
+  }
+  return {
+    ...(obj as unknown as PracticeConfig),
+    ...parsePracticeMeta(obj),
+  };
+}
+
+/** Converte JSON do banco em config de prática (desktop, teclado ou Word). */
 export function parsePracticeConfig(raw: unknown): ParsedPracticeConfig | null {
   if (!raw || typeof raw !== "object") return null;
 
   const obj = raw as Record<string, unknown>;
   const keyboard = parseKeyboardConfig(obj);
   if (keyboard) return keyboard;
+
+  const word = parseWordConfig(obj);
+  if (word) return word;
 
   const desktop = parseDesktopConfig(obj);
   if (desktop) return desktop;

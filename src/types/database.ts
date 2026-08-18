@@ -157,6 +157,8 @@ export interface Questao {
   ordem: number;
   explicacao: string | null;
   ilustracao?: string | null;
+  imagem_url?: string | null;
+  imagem_legenda?: string | null;
   dificuldade?: Dificuldade;
   configuracao_pratica?: Record<string, unknown> | null;
   configuracao_variante?: Record<string, unknown> | null;
@@ -173,6 +175,8 @@ export interface ArenaQuestao {
   tipo: QuestaoTipo;
   explicacao: string | null;
   ilustracao: string | null;
+  imagem_url?: string | null;
+  imagem_legenda?: string | null;
   dificuldade: Dificuldade;
   alternativas: Alternativa[];
 }

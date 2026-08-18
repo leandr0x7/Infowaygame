@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { Card } from "@/components/ui/Card";
 import { shakeError } from "@/lib/motion/presets";
 import { shuffleAlternativas } from "@/lib/quiz/shuffle-alternativas";
+import { QuestaoImagem } from "@/components/quiz/QuestaoImagem";
 import type { Questao, Alternativa } from "@/types/database";
 
 
@@ -125,6 +126,8 @@ export function QuestionCard({
           {questao.enunciado}
 
         </motion.p>
+
+        <QuestaoImagem src={questao.imagem_url} legenda={questao.imagem_legenda} />
 
         <div className="flex flex-col gap-2">
 

@@ -8,16 +8,12 @@ import { useQuizSession, type QuizResumeState } from "@/hooks/useQuizSession";
 import { PracticeContextPanel } from "@/components/quiz/PracticeContextPanel";
 import { QuizQuestionRenderer } from "@/components/quiz/QuizQuestionRenderer";
 import { FeedbackCard } from "@/components/quiz/FeedbackCard";
-import { WindowsSimulator } from "@/components/quiz/windows/WindowsSimulator";
-import { KeyboardSimulator } from "@/components/quiz/keyboard/KeyboardSimulator";
+import { PracticeRuntime } from "@/components/quiz/PracticeRuntime";
 import { RewardScreen } from "@/components/rewards/RewardScreen";
 import { AprenderBackLink } from "@/components/learn/AprenderModeSelector";
 import { Button } from "@/components/ui/Button";
 import { slideInOut } from "@/lib/motion/presets";
-import {
-  isKeyboardPractice,
-  parsePracticeConfig,
-} from "@/lib/simulator/parse-config";
+import { parsePracticeConfig } from "@/lib/simulator/parse-config";
 import { sortQuestoesPorDificuldade } from "@/lib/quiz/dificuldade";
 import { isIpdRedesModulo } from "@/lib/quiz/redes-competicao";
 import { fetchRevisoesPendentes } from "@/lib/data/revisao";
@@ -171,20 +167,13 @@ function QuizRunner({
 
       {isPractice && practiceConfig ? (
         <div className="-mx-2 min-h-[70vh]">
-          {!session.showResult &&
-            (isKeyboardPractice(practiceConfig) ? (
-              <KeyboardSimulator
-                key={questao.id}
-                config={practiceConfig}
-                onSuccess={() => session.handlePracticeAnswer(true)}
-              />
-            ) : (
-              <WindowsSimulator
-                key={questao.id}
-                config={practiceConfig}
-                onSuccess={() => session.handlePracticeAnswer(true)}
-              />
-            ))}
+          {!session.showResult && (
+            <PracticeRuntime
+              config={practiceConfig}
+              questaoId={questao.id}
+              onSuccess={() => session.handlePracticeAnswer(true)}
+            />
+          )}
         </div>
       ) : (
         <AnimatePresence mode="wait" custom={direction}>
@@ -330,7 +319,7 @@ export default function QuizPage() {
           .select("*, alternativas(*)")
           .eq("quiz_id", quiz.id)
           .order("ordem"),
-        fetchRevisoesPendentes(supabase, 2),
+        fetchRevisoesPendentes(supabase, 2, slug),
       ]);
 
       const lessonQuestions: Questao[] = (qs ?? []).map((q) => ({
@@ -340,18 +329,22 @@ export default function QuizPage() {
         ),
       })) as Questao[];
 
-      const reviewQuestions: Questao[] = revisoes.map((r, i) => ({
-        id: r.variante_id ?? r.questao_origem_id,
-        quiz_id: quiz.id,
-        enunciado: r.enunciado,
-        tipo: r.formato,
-        ordem: -10 + i,
-        explicacao: r.explicacao,
-        dificuldade: r.dificuldade,
-        alternativas: r.alternativas,
-        revisao_id: r.revisao_id,
-        questao_origem_id: r.questao_origem_id,
-      }));
+      const reviewQuestions: Questao[] = revisoes
+        .filter((r) => !slug || r.trilha_slug === slug)
+        .map((r, i) => ({
+          id: r.variante_id ?? r.questao_origem_id,
+          quiz_id: quiz.id,
+          enunciado: r.enunciado,
+          tipo: r.formato,
+          ordem: -10 + i,
+          explicacao: r.explicacao,
+          dificuldade: r.dificuldade,
+          alternativas: r.alternativas,
+          revisao_id: r.revisao_id,
+          questao_origem_id: r.questao_origem_id,
+          imagem_url: r.imagem_url,
+          imagem_legenda: r.imagem_legenda,
+        }));
 
       const merged = sortQuestoesPorDificuldade([
         ...reviewQuestions,

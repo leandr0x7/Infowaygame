@@ -33,6 +33,7 @@ export function Button({
   className = "",
   children,
   onClick,
+  type = "button",
   ...props
 }: ButtonProps) {
   const { playTap } = useSounds();
@@ -40,6 +41,8 @@ export function Button({
 
   return (
     <button
+      {...props}
+      type={type}
       className={`inline-flex items-center justify-center font-medium transition-all duration-75 disabled:opacity-50 disabled:pointer-events-none ${
         isDuolingo ? "" : "active:scale-[0.98]"
       } ${variants[variant]} ${sizes[size]} ${fullWidth ? "w-full" : ""} ${className}`}
@@ -47,7 +50,6 @@ export function Button({
         playTap();
         onClick?.(e);
       }}
-      {...props}
     >
       {children}
     </button>

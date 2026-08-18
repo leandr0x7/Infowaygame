@@ -58,7 +58,7 @@ function AprenderHubContent() {
       <div>
         <h1 className="text-xl font-bold">Aprender</h1>
         <p className="text-sm text-muted mt-1">
-          Trilhas sequenciais — simulador de computador em breve
+          Trilhas sequenciais ou prática no Computador Online
         </p>
       </div>
 

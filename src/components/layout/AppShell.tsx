@@ -128,13 +128,17 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
     !toastDismissed && isDiaStreakAtRisk(streak, ultimoDiaAtivo);
 
   const isGameRoute = pathname.startsWith("/jogo/");
-  const hideChrome = arenaFocusActive || isGameRoute;
+  const isWordEditor =
+    pathname.startsWith("/aprender/computador/word-online/") &&
+    pathname !== "/aprender/computador/word-online";
+  const hideChrome = arenaFocusActive || isGameRoute || isWordEditor;
+  const isImmersive = isGameRoute || isWordEditor;
 
   return (
     <>
       <div
         className={`app-shell-viewport flex flex-col bg-background ${
-          isGameRoute ? "fixed inset-0 z-30 overflow-hidden" : ""
+          isImmersive ? "fixed inset-0 z-30 overflow-hidden" : ""
         }`}
       >
         <GlobalSocialOverlays />
@@ -156,10 +160,10 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
             />
           </header>
         )}
-        <main className={isGameRoute ? "flex-1 overflow-hidden" : "app-main-scroll flex-1"}>
+        <main className={isImmersive ? "flex-1 overflow-hidden" : "app-main-scroll flex-1"}>
           <div
             className={
-              isGameRoute
+              isImmersive
                 ? "h-full w-full"
                 : `mx-auto w-full max-w-lg px-4 ${
                     hideChrome ? "pb-4" : "app-main-with-nav"
@@ -171,7 +175,7 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
         </main>
       </div>
       <BottomNav hidden={hideChrome} />
-      {!isGameRoute && <AreaTourHost />}
+      {!isGameRoute && !isWordEditor && <AreaTourHost />}
     </>
   );
 }

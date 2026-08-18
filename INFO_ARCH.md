@@ -32,7 +32,7 @@ Os alunos podem escolher por qual assunto querem navegar dentro destas 7 trilhas
 | Modo | Regra de conteúdo | Regra de filtro |
 | :--- | :--- | :--- |
 | **Aprender — Trilhas** | Sequencial por lição | Fixo por lição. Ordem: Básico → Avançado |
-| **Aprender — Computador Online** | Prática hands-on por assunto | 7 assuntos (espelham Fase 1), todos abertos. Somente `pratica_windows` (desktop + teclado). Progresso independente em `progresso_modo_computador`. |
+| **Aprender — Computador Online** | Prática hands-on + Word livre | Hub com **Atividades com computador** (7 assuntos, `pratica_windows`) e **Word Online** (documentos livres). `pratica_windows` nunca entra na Arena. |
 | **Competição** | Global aleatório | Puxa **apenas** as 7 trilhas essenciais (Fase 1). Nível misto. |
 | **Treino** | Global aleatório | Filtra pelo nível de dificuldade escolhido pelo aluno. |
 | **Duelo** | Por assunto escolhido | Puxa 8 questões aleatórias da trilha selecionada. |
@@ -40,10 +40,13 @@ Os alunos podem escolher por qual assunto querem navegar dentro destas 7 trilhas
 ### Modo Computador Online (estrutura de dados)
 
 - **Tabelas:** `modo_computador_assuntos`, `modo_computador_sessoes`, `modo_computador_questoes`, `progresso_modo_computador`
-- **Rotas:** `/aprender/computador` → assuntos → sessões → `/aprender/computador/sessao/[id]`
-- **Regra:** Questões `pratica_windows` **nunca** entram na Arena. A trilha legada `aprendendo-pc` está **desativada** (`ativo = false`).
-- **XP:** Concedido na primeira conclusão de cada sessão via RPC `finalizar_sessao_computador` (fonte `modo_computador`).
+- **Rotas:** `/aprender/computador` (hub) → `/aprender/computador/atividades` (assuntos) → sessões; **Word Online:** `/aprender/computador/word-online` e `/aprender/computador/word-online/[id]`.
+- **Regra:** Questões `pratica_windows` **nunca** entram na Arena. A trilha legada `aprendendo-pc` está **desativada** (`ativo = false`). Word Online **não** mistura com a tabela `atividades`.
+- **XP:** Concedido na primeira conclusão de cada sessão via RPC `finalizar_sessao_computador` (fonte `modo_computador`). Word Online não gera XP.
 - **Prática avançada:** `configuracao_pratica` aceita `noVisualHints`, `contextImage`, `practiceKind: "typing"` com `expectedText`, e atalhos sem `highlightKeys`. Imagens em `public/simulador/`.
+- **Simulador Word (Atividades com computador):** `mode: "word"` em `pratica_windows`. Editor guiado com vitória. **Não entra na Arena.**
+- **Word Online:** tabela `documentos_word` (RLS do próprio aluno). Folha sempre em papel (**A4** padrão; Carta, Ofício, A5, A3). Guia **Início** compacta (fonte, N/I/S, tachado, sobrescrito, efeitos de texto, cor, bordas, biblioteca de marcadores, alinhamento, espaçamento, estilos). **Inserir**, **Design** e **Layout** no modelo Word (setinha). Autosave na conta. Arquivo → Salvar abre **Salvar como**: tipo **PDF** primeiro, depois Documento Word (`.doc`). Imprimir. Sem exportar HTML. Teclado virtual esconde a faixa. App em vertical.
+- **Áreas globais:** tabela `areas_app` (Loja, Computador Online, Snowboard). Super Painel (`/painel`) tem botão **Desbloquear / Bloquear**. Só `is_painel_dev`. Não mistura com `atividades` nem Arena. Informática Avançada continua pela regra da Fase 1 (por aluno).
 
 ### Tutoriais por área (primeira visita)
 
@@ -99,7 +102,7 @@ Para fixação profunda, a mesma competência técnica pode existir em formatos 
 ### Enunciados longos (regra de tempo Arena)
 
 - **Definição:** enunciado com **mais de 3 linhas** — `max(linhas por \\n, ceil(length/48)) > 3` (soft-wrap mobile ~48 chars).
-- **Tempo:** **40 segundos** em Competição / Duelo / Sala (mesmo valor da ordenação).
+- **Tempo:** **40 segundos** em Competição / Duelo / Sala (mesmo valor da ordenação). Também **40s** se `imagem_url` estiver preenchida.
 - Helper SQL: `arena_enunciado_e_grande(enunciado)`; JS: `arenaEnunciadoEGrande`.
 
 ### Formato 4: Resposta digitada (`resposta_digitada`)
@@ -118,11 +121,24 @@ Para fixação profunda, a mesma competência técnica pode existir em formatos 
 - **UI:** `MultiplaSelecaoCard`; payload JSON `{ "alternativa_ids": ["…"] }`.
 - **Arena:** incluída em `arena_tipos_questao()`; tempo máximo 32s (40s se enunciado grande).
 
+### Referência visual opcional (`imagem_url`)
+
+Não é um tipo novo. Qualquer formato pedagógico acima pode ter um print junto do enunciado.
+
+- **Colunas em `questoes`:** `imagem_url text NULL`, `imagem_legenda text NULL`. Vazias até o professor anexar.
+- **Seeds:** não precisam preencher imagem.
+- **Storage:** bucket público `questao-imagens` (PNG/JPEG/WebP/SVG, até 2 MB). Path `{questao_id}/{uuid}.ext`. Upload só `is_teacher_or_admin()`.
+- **UI aluno:** `QuestaoImagem` abaixo do enunciado; toque amplia. Sem URL = layout igual ao de hoje.
+- **Painel:** anexo na criação e vincular/trocar/remover em questão já existente.
+- **Arena:** RPCs devolvem `imagem_url` / `imagem_legenda`. Tempo **40s** se houver imagem (mesmo critério de enunciado longo).
+- **Atividades:** sem imagem (não misturar com Arena/trilhas).
+
 ### Revisão espaçada (obrigatório ao seedar variantes)
 
 - O trio pedagógico continua válido, mas **proibido** colocar 2+ formas do **mesmo conceito** na mesma lição ou em lições consecutivas.
 - Distância mínima: **≥ 3 lições** (ou módulo seguinte) entre variantes do mesmo conceito.
 - Primeira exposição: preferir `multipla_escolha` ou `resposta_digitada` (se básico). Formas seguintes = **revisão** mais à frente na trilha.
+- **Injeção no Aprender:** `revisoes_pendentes` só traz itens da **mesma** `trilha_slug` da lição aberta. Word/Excel não entram no início do IPD (nem o inverso).
 
 ### Títulos de lição
 
