@@ -1,0 +1,9 @@
+{
+  "name": "spider-verse-avatars",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Avatares Spider-Verse para Infoway Pro",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": { ".": "./index.ts" }
+}

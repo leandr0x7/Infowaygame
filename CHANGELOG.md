@@ -4,6 +4,19 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-08-20] — Avatares Homem-Aranha e Spider-Verse
+
+- **O que foi alterado:** Pacotes `spider-man-avatars` (MCU) e `spider-verse-avatars`; duas franquias novas na aba Séries / Filmes do `AvatarPicker`.
+- **Por que foi alterado:** Pedido de biblioteca de avatares do Homem-Aranha com pelo menos duas seções.
+- **Impacto no Sistema:** Deps `file:packages/*`; imagens via Fandom CDN (já permitido no Next).
+
+## [2026-08-20] — Material digital: card inteiro clicável
+
+
+- **O que foi alterado:** Em `/atividades/material`, o retângulo inteiro de cada assunto abre o link do Drive (não só o texto “Abrir material”).
+- **Por que foi alterado:** Facilita o toque no celular.
+- **Impacto no Sistema:** Só UI.
+
 ## [2026-08-20] — Perfil: remove seção Informações
 
 - **O que foi alterado:** Removida a seção Informações (ex-Matrícula) do perfil próprio e público. Turma continua só no chip do cabeçalho.

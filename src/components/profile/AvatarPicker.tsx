@@ -31,7 +31,10 @@ import { THUNDERMANS_AVATARS } from "thundermans-avatars";
 import { HENRY_DANGER_AVATARS } from "henry-danger-avatars";
 import { ADDAMS_FAMILY_AVATARS } from "addams-family-avatars";
 import { FANTASTIC_FOUR_AVATARS } from "fantastic-four-avatars";
+import { SPIDER_MAN_AVATARS } from "spider-man-avatars";
+import { SPIDER_VERSE_AVATARS } from "spider-verse-avatars";
 import { Button } from "@/components/ui/Button";
+
 import { Card } from "@/components/ui/Card";
 
 interface AvatarPickerProps {
@@ -165,6 +168,22 @@ const SERIES_FRANCHISES: FranchiseDef[] = [
     characters: AVENGERS_AVATARS,
   },
   {
+    id: "spider-man",
+    label: "Homem-Aranha",
+    accent: "red",
+    activeClass: "border-red-400 ring-2 ring-red-400/40 bg-red-500/10",
+    checkClass: "bg-red-500/30",
+    characters: SPIDER_MAN_AVATARS,
+  },
+  {
+    id: "spider-verse",
+    label: "Spider-Verse",
+    accent: "rose",
+    activeClass: "border-rose-400 ring-2 ring-rose-400/40 bg-rose-500/10",
+    checkClass: "bg-rose-500/30",
+    characters: SPIDER_VERSE_AVATARS,
+  },
+  {
     id: "fantastic-four",
     label: "Quarteto Fantástico",
     accent: "blue",
@@ -172,6 +191,7 @@ const SERIES_FRANCHISES: FranchiseDef[] = [
     checkClass: "bg-blue-500/30",
     characters: FANTASTIC_FOUR_AVATARS,
   },
+
   {
     id: "teen-titans",
     label: "Jovens Titãs",

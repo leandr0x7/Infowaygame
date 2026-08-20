@@ -47,6 +47,8 @@
     "react-icons": "^5.7.0",
     "seirei-gensouki-avatars": "file:packages/seirei-gensouki-avatars",
     "seven-deadly-sins-avatars": "file:packages/seven-deadly-sins-avatars",
+    "spider-man-avatars": "file:packages/spider-man-avatars",
+    "spider-verse-avatars": "file:packages/spider-verse-avatars",
     "teen-titans-avatars": "file:packages/teen-titans-avatars",
     "teen-wolf-avatars": "file:packages/teen-wolf-avatars",
     "three": "^0.185.1",
