@@ -7,6 +7,7 @@ import type { Group, Points } from "three";
 import * as THREE from "three";
 import { useSelectedBoard, useSelectedCharacter } from "../useSnowboardLoadout";
 import type { PhysicsRef } from "../useSnowboardPhysics";
+import { useCastShadows } from "../useShadowQuality";
 import { SnowboardBoard } from "./SnowboardBoard";
 import { SnowboardCharacter } from "./SnowboardCharacter";
 import { SnowSpray } from "./SnowSpray";
@@ -164,9 +165,11 @@ export function Player({
   const rootRef = useRef<Group>(null!);
   const alignRef = useRef<Group>(null!);
   const bodyRef = useRef<Group>(null!);
+  const torsoRef = useRef<Group>(null!);
   const boardRef = useRef<Group>(null!);
   const character = useSelectedCharacter();
   const board = useSelectedBoard();
+  const qualityShadows = useCastShadows();
   const sway = useRef(0);
   const wasPlaying = useRef(false);
 
@@ -177,7 +180,9 @@ export function Player({
   const mat = useRef(new THREE.Matrix4());
   const targetQuat = useRef(new THREE.Quaternion());
   const leanQuat = useRef(new THREE.Quaternion());
+  const torsoQuat = useRef(new THREE.Quaternion());
   const euler = useRef(new THREE.Euler());
+  const charLeanRef = useRef(0);
 
   useFrame((_, delta) => {
     if (!rootRef.current) return;
@@ -190,6 +195,7 @@ export function Player({
 
     if (!physicsRef || !alignRef.current || !bodyRef.current) return;
     const p = physicsRef.current;
+    charLeanRef.current = p.lean;
 
     rootRef.current.position.x = p.playerX;
     rootRef.current.position.y = p.playerY;
@@ -222,7 +228,11 @@ export function Player({
       }
       bodyRef.current.quaternion.identity();
       bodyRef.current.scale.set(1, 1, 1);
-      bodyRef.current.position.y = 0;
+      bodyRef.current.position.set(0, 0, 0);
+      if (torsoRef.current) {
+        torsoRef.current.quaternion.identity();
+        torsoRef.current.position.set(0, 0.42, 0);
+      }
       wasPlaying.current = playing;
       if (!playing) return;
     }
@@ -234,24 +244,37 @@ export function Player({
       1 - Math.exp(-alignSpeed * dt)
     );
 
-    // Body = só personagem (lean/flip/cork) — NÃO afunda a prancha
+    // Quadril (body) + coluna (torso): carve, não poste reto
     sway.current += dt * (1.8 + p.speed * 0.08);
     const idleSway = Math.sin(sway.current) * 0.02 * (p.airborne ? 0.2 : 1);
-    const roll =
-      (p.airborne ? p.cork : p.lean * 0.55) +
-      (!p.airborne ? idleSway : 0) +
-      (!p.airborne ? p.cork * 0.2 : 0);
+    const hipRoll =
+      (p.airborne ? p.cork * 0.45 : p.lean * 0.5) +
+      (!p.airborne ? idleSway : 0);
+    const torsoRoll = p.airborne ? p.cork * 0.55 : p.lean * 1.08 + idleSway * 0.4;
     const pitch =
       (p.airborne ? p.flip : p.pitch * 0.65) +
       (!p.airborne ? p.flip * 0.2 : 0);
 
-    euler.current.set(pitch, 0, roll, "XYZ");
+    euler.current.set(pitch * 0.55, 0, hipRoll, "XYZ");
     leanQuat.current.setFromEuler(euler.current);
-    const bodyBlend = p.airborne ? 18 : 10;
+    const bodyBlend = p.airborne ? 18 : 11;
     bodyRef.current.quaternion.slerp(
       leanQuat.current,
       1 - Math.exp(-bodyBlend * dt)
     );
+
+    if (torsoRef.current) {
+      euler.current.set(pitch * 0.45, p.airborne ? 0 : -p.lean * 0.12, torsoRoll, "XYZ");
+      torsoQuat.current.setFromEuler(euler.current);
+      torsoRef.current.quaternion.slerp(
+        torsoQuat.current,
+        1 - Math.exp(-bodyBlend * dt)
+      );
+      const inside = p.airborne ? 0 : -p.lean * 0.16;
+      torsoRef.current.position.x +=
+        (inside - torsoRef.current.position.x) * Math.min(1, 10 * dt);
+      torsoRef.current.position.y = 0.42;
+    }
 
     const crouch =
       (p.tuck && !p.airborne ? 0.1 : 0) +
@@ -259,17 +282,15 @@ export function Player({
       (!p.airborne ? p.popCharge * 0.06 : 0);
     const sy = 1 - crouch * 0.4;
     bodyRef.current.scale.y += (sy - bodyRef.current.scale.y) * Math.min(1, 10 * dt);
-    // Agacha sobre a prancha (para baixo a partir do deck), sem empurrar a board
     bodyRef.current.position.y = -(1 - bodyRef.current.scale.y) * 0.35;
 
-    // Prancha: só leve edge, sempre no align (nível da neve)
     if (boardRef.current) {
       boardRef.current.position.set(0, 0, 0);
       boardRef.current.rotation.x +=
         (0 - boardRef.current.rotation.x) * Math.min(1, 14 * dt);
       const edge = p.grinding
         ? 0
-        : p.lean * 0.08 + p.brake * 0.28 * (p.yaw >= 0 ? 1 : -1);
+        : p.lean * 0.14 + p.brake * 0.32 * (p.yaw >= 0 ? 1 : -1);
       boardRef.current.rotation.z +=
         (edge - boardRef.current.rotation.z) * Math.min(1, 12 * dt);
       boardRef.current.scale.set(1, 1, 1);
@@ -286,7 +307,11 @@ export function Player({
           <SnowboardBoard board={board} />
         </group>
         <group ref={bodyRef}>
-          <SnowboardCharacter character={character} />
+          <group ref={torsoRef} position={[0, 0.42, 0]}>
+            <group position={[0, -0.42, 0]}>
+              <SnowboardCharacter character={character} leanRef={charLeanRef} />
+            </group>
+          </group>
         </group>
       </group>
       {!preview && playing && physicsRef && (
@@ -295,14 +320,16 @@ export function Player({
           <JumpBurst physicsRef={physicsRef} />
           <GrindSparks physicsRef={physicsRef} />
           <AirAura physicsRef={physicsRef} />
-          <ContactShadows
-            position={[0, 0.02, 0]}
-            opacity={0.32}
-            scale={5.5}
-            blur={2.2}
-            far={3.5}
-            color="#4b6b88"
-          />
+          {qualityShadows ? null : (
+            <ContactShadows
+              position={[0, 0.02, 0]}
+              opacity={0.32}
+              scale={5.5}
+              blur={2.2}
+              far={3.5}
+              color="#4b6b88"
+            />
+          )}
         </>
       )}
     </group>

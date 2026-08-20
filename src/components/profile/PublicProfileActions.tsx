@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { UserPlus, UserCheck, Clock, Swords, MessageCircle } from "@/lib/icons/game";
+import { UserMinus } from "lucide-react";
 import { buildAmigosChatUrl } from "@/lib/social/chat-url";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/Button";
@@ -116,6 +117,27 @@ export function PublicProfileActions({
     }
   }
 
+  async function handleRemoverAmigo() {
+    setActionLoading(true);
+    setMsg("");
+    const { data, error } = await supabase.rpc("remover_amizade", {
+      p_amigo_id: profileId,
+    });
+    setActionLoading(false);
+    if (error) {
+      setMsg("Não foi possível remover o amigo.");
+      return;
+    }
+    const payload = data as { success: boolean; error?: string };
+    if (!payload.success) {
+      setMsg(payload.error ?? "Não foi possível remover.");
+      return;
+    }
+    setState("none");
+    setAmizadeId(null);
+    setMsg(`${displayName} foi removido dos amigos.`);
+  }
+
   if (loading || state === "self") return null;
 
   return (
@@ -132,10 +154,54 @@ export function PublicProfileActions({
           Adicionar amigo
         </Button>
       )}
+      {state === "friends" && (
+        <div className="space-y-2">
+          <div className="flex items-center justify-center gap-2 text-sm text-accent font-semibold">
+            <UserCheck size={16} />
+            Vocês são amigos
+          </div>
+          <Link
+            href={buildAmigosChatUrl(username)}
+            className="flex items-center justify-center gap-2 rounded-xl border border-surface-border bg-surface-elevated py-2.5 text-sm font-semibold text-foreground hover:bg-surface-elevated/80"
+          >
+            <MessageCircle size={16} />
+            Mandar mensagem
+          </Link>
+          <Link
+            href="/pratica"
+            className="flex items-center justify-center gap-2 rounded-xl border border-accent/30 bg-accent/10 py-2.5 text-sm font-semibold text-accent hover:bg-accent/15"
+          >
+            <Swords size={16} />
+            Desafiar na Arena
+          </Link>
+          <Button
+            type="button"
+            variant="ghost"
+            className="w-full gap-2 text-red-400 hover:text-red-300"
+            disabled={actionLoading}
+            onClick={() => void handleRemoverAmigo()}
+          >
+            <UserMinus size={16} />
+            Remover amigo
+          </Button>
+        </div>
+      )}
       {state === "pending_sent" && (
-        <div className="flex items-center justify-center gap-2 text-sm text-muted py-1">
-          <Clock size={16} />
-          Pedido de amizade enviado
+        <div className="space-y-2">
+          <div className="flex items-center justify-center gap-2 text-sm text-muted py-1">
+            <Clock size={16} />
+            Pedido de amizade enviado
+          </div>
+          <Button
+            type="button"
+            variant="ghost"
+            className="w-full gap-2 text-red-400 hover:text-red-300"
+            disabled={actionLoading}
+            onClick={() => void handleRemoverAmigo()}
+          >
+            <UserMinus size={16} />
+            Cancelar pedido
+          </Button>
         </div>
       )}
       {state === "pending_received" && (
@@ -163,28 +229,6 @@ export function PublicProfileActions({
               Aceitar
             </Button>
           </div>
-        </div>
-      )}
-      {state === "friends" && (
-        <div className="space-y-2">
-          <div className="flex items-center justify-center gap-2 text-sm text-accent font-semibold">
-            <UserCheck size={16} />
-            Vocês são amigos
-          </div>
-          <Link
-            href={buildAmigosChatUrl(username)}
-            className="flex items-center justify-center gap-2 rounded-xl border border-surface-border bg-surface-elevated py-2.5 text-sm font-semibold text-foreground hover:bg-surface-elevated/80"
-          >
-            <MessageCircle size={16} />
-            Mandar mensagem
-          </Link>
-          <Link
-            href="/pratica"
-            className="flex items-center justify-center gap-2 rounded-xl border border-accent/30 bg-accent/10 py-2.5 text-sm font-semibold text-accent hover:bg-accent/15"
-          >
-            <Swords size={16} />
-            Desafiar na Arena
-          </Link>
         </div>
       )}
       {msg && <p className="text-xs text-center text-muted">{msg}</p>}

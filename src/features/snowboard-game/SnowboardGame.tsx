@@ -11,7 +11,7 @@ export default function SnowboardGame() {
   const { status, tickTimer } = useSnowboardState();
   const { submitResult, submitLoading, submitError } = useSnowboardSubmit();
   const { ranking, loading: rankingLoading, loadRanking } = useSnowboardRanking();
-  const showWorld = status === "PLAYING";
+  const showWorld = status === "PLAYING" || status === "LIFTING";
 
   useEffect(() => {
     if (status !== "PLAYING") return;

@@ -4,6 +4,218 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-08-20] — Perfil: remove seção Informações
+
+- **O que foi alterado:** Removida a seção Informações (ex-Matrícula) do perfil próprio e público. Turma continua só no chip do cabeçalho.
+- **Por que foi alterado:** Pedido de simplificar o perfil.
+- **Impacto no Sistema:** Só UI.
+
+## [2026-08-20] — Perfil: Amigos abaixo de Informações
+
+- **O que foi alterado:** Ordem no perfil: Informações → Amigos (próprio e público).
+- **Por que foi alterado:** Ajuste de posição pedido.
+- **Impacto no Sistema:** Só UI.
+
+## [2026-08-20] — Perfil: biografia abaixo do ID
+
+- **O que foi alterado:** Biografia sai do cabeçalho e fica logo abaixo do card do ID (`CodigoAlunoCard`) no perfil próprio e público.
+- **Por que foi alterado:** Ajuste de posição pedido.
+- **Impacto no Sistema:** Só UI. Sem migration.
+
+## [2026-08-20] — Perfil: Informações + biografia
+
+- **O que foi alterado:** Seção **Matrícula** renomeada para **Informações**. Biografia abaixo da turma (borda/arredondado), máx. **40 palavras**; adicionar/editar no próprio perfil e exibir no perfil público.
+- **Por que foi alterado:** Pedido de UI do perfil.
+- **Impacto no Sistema:** Usa coluna `profiles.bio` já existente. Sem migration.
+
+## [2026-08-20] — Bloquear Atividades com computador (painel)
+
+- **O que foi alterado:** Nova área `computador_atividades` em `areas_app` (bloqueada por padrão). Rotas de atividades/sessões/assuntos trancadas; Word Online e o hub de Computador Online seguem liberados. Card no hub mostra bloqueio. Desbloqueio pelo Super Painel.
+- **Por que foi alterado:** Pausar só as práticas guiadas sem fechar o Word Online.
+- **Impacto no Sistema:** Migration `20260820_areas_computador_atividades.sql` (aplicada no remoto). No painel: **Desbloquear** em “Atividades com computador”.
+
+## [2026-08-20] — Amigos: remover só no perfil
+
+- **O que foi alterado:** Removido o botão Remover amigo da grade em `/amigos`. Continua disponível no perfil público do amigo.
+- **Por que foi alterado:** Pedido de centralizar a remoção no perfil.
+- **Impacto no Sistema:** Só UI. RPC `remover_amizade` inalterada.
+
+## [2026-08-20] — Word Online: Subtítulo, criar estilo e Referência/Sumário
+
+- **O que foi alterado:** Em Estilos: **Subtítulo** (H3) e **Criar um estilo…** (salva formatação atual em `layout.customStyles`). Nova guia **Referência** com **Sumário** (inserir/atualizar a partir de Título 1/2/Subtítulo).
+- **Por que foi alterado:** Faltavam subtítulo, estilos do usuário e sumário tipo Word.
+- **Impacto no Sistema:** Só Word Online. Estilos custom no JSON `layout` (sem migration).
+
+## [2026-08-20] — Amigos: opção de remover
+
+- **O que foi alterado:** RPC `remover_amizade(p_amigo_id)`. Botão **Remover amigo** (com confirmação) na grade de `/amigos` e no perfil público; também **Cancelar pedido** se o envio ainda estiver pendente.
+- **Por que foi alterado:** Não havia como desfazer amizade pela UI.
+- **Impacto no Sistema:** Migration `20260820_remover_amizade.sql` (já aplicada no remoto via MCP). Fora de Arena/`atividades`.
+
+## [2026-08-20] — Perfil/Trilhas: só porcentagem (sem contagem de lições)
+
+- **O que foi alterado:** Certificados no perfil e cards de trilhas/módulos deixam de mostrar `X/Y lições`; exibem só a porcentagem.
+- **Por que foi alterado:** Pedido de UI mais limpa, sem revelar quantidade de lições.
+- **Impacto no Sistema:** Só UI. Sem migration.
+
+## [2026-08-20] — Word Online: arrastar imagem + quebra justa
+
+- **O que foi alterado:** Quebra de texto ganhou **Justa** (esq/dir), **Na frente do texto** e **Atrás do texto**. Arrastar a imagem move no fluxo (soltar no ponto do texto) ou livre na página nos modos frente/atrás. Faixa de imagem com dica de uso.
+- **Por que foi alterado:** Não dava para reposicionar a figura nem usar quebra justa como no Word.
+- **Impacto no Sistema:** Só Word Online. Sem migration.
+
+## [2026-08-20] — Perfil: conquistas agrupadas por série
+
+- **O que foi alterado:** Em `ProfileSections` (`BadgesList`), conquistas do mesmo `criterio.tipo` (amigos, XP, lições, duelos, PA, ofensiva etc.) ficam empilhadas: a maior desbloqueada no topo; as menores sob “Ver outras N desta série”. Em “A desbloquear”, mostra a próxima meta e esconde o restante da série.
+- **Por que foi alterado:** A lista de 200+ badges repetia só a quantidade e ficava longa no perfil.
+- **Impacto no Sistema:** Só UI de `/perfil` (e perfil público). Sem migration. Contagem desbloqueadas/total e coleta de moedas inalteradas.
+
+## [2026-08-19] — Word Online: teclado, folha A4 e guia de imagem
+
+- **O que foi alterado:** Painel Arquivo/Salvar como sobe com `visualViewport` para não ficar atrás do teclado. Folha no celular usa a proporção real do papel e a área editável preenche a página. Clique na imagem abre **Formatar imagem** (tamanho, quebra de texto, avançar/recuar, estilos rápidos). PDF ignora sobra mínima para não gerar página fantasma.
+- **Por que foi alterado:** No celular o teclado cobria o nome ao salvar; a folha parecia duas páginas e a edição parava no meio; faltava ferramenta de figura.
+- **Impacto no Sistema:** Só `/aprender/computador/word-online`. Sem migration. Fora da Arena/`atividades`.
+
+## [2026-08-19] — Snowboard: etapa 14 (speedwing no céu)
+
+- **O que foi alterado:** 3 asas (laranja/amarelo/rosa) com piloto pendurado descem a montanha ao lado da pista. Mapa marca “Asa”. Ref `gma-14-speedwing.png`. Série GMA 14-ref concluída.
+- **Por que foi alterado:** Parte 14 de 14 — o print é speedwing rasante; o jogador não entra em voo nem HUD de alvo.
+- **Impacto no Sistema:** Só `/jogo/snowboard`. Sem modo de voo. Sem migration.
+
+## [2026-08-19] — Snowboard: etapa 13 (lifts cheios + casas coloridas)
+
+- **O que foi alterado:** T-bar duplo na borda da face groomed com dummies subindo. Mais cabines coloridas no teleférico visual. Casas coloridas no vilarejo e placa vermelha. Mapa marca “Lifts”. Ref `gma-13-busy-lifts.png`.
+- **Por que foi alterado:** Parte 13 da série de 14 — estância movimentada, sem misturar com o teleférico no clique nem Arena.
+- **Impacto no Sistema:** Só `/jogo/snowboard`. T-bar não embarca o jogador. Sem migration.
+
+## [2026-08-19] — Snowboard: etapa 12 (tiroline + estacionamento)
+
+- **O que foi alterado:** Zip visual sobre o lago (dummy azul/laranja no cabo). Estacionamento na margem com 5 carros Kenney. NPCs na beira. Estrada com mais carros. Mapa marca “Zip”. Ref `gma-12-zipline-lake.png`.
+- **Por que foi alterado:** Parte 12 da série de 14 — o print é zip + parking; o cabo não é jogável.
+- **Impacto no Sistema:** Só `/jogo/snowboard`. Sem zip ride. Sem migration.
+
+## [2026-08-19] — Snowboard: etapa 11 (lago cable park, visual)
+
+- **O que foi alterado:** Lago mais largo. Cabo de wake + 3 boxes menta na água. Casas coloridas e kicker na margem. Mapa marca “Wake”. Ref `gma-11-wake-lake.png`.
+- **Por que foi alterado:** Parte 11 da série de 14 — o print é cable park; aqui continua só décor ao lado da pista.
+- **Impacto no Sistema:** Só `/jogo/snowboard`. Água e floats não são jogáveis. Sem migration.
+
+## [2026-08-19] — Snowboard: etapa 10 (colinas + gates)
+
+- **O que foi alterado:** `sampleRollingHillsEnvelope` ondula a pista depois do park. 5 gates vermelhos com faixa xadrez (só visual). Arbustos nas bordas. Mapa marca “Colinas”. Ref `gma-10-rolling-hills.png`.
+- **Por que foi alterado:** Parte 10 da série de 14 — colinas abertas e portões; parapente fica na 14.
+- **Impacto no Sistema:** Só `/jogo/snowboard`. Gates não pontuam nem viram Race. Sem migration.
+
+## [2026-08-19] — Snowboard: etapa 09 (pista groomed)
+
+- **O que foi alterado:** Corduroy mais forte na face. 4 snowcats (borda da pista), NPCs e cercas nesse trecho, balão ao fundo. Mapa marca “Pista”. Ref `gma-09-groomers.png`.
+- **Por que foi alterado:** Parte 9 da série de 14 — pista trabalhada, máquinas e gente, sem virar Race nem Arena.
+- **Impacto no Sistema:** Só `/jogo/snowboard`. Cats/NPCs são só visual (sem colisão). Sem migration.
+
+## [2026-08-19] — Snowboard: etapa 08 (crista, drop, névoa)
+
+- **O que foi alterado:** Cânion mais fundo. Câmera aérea sobe e olha o precipício. `DynamicFog` mais densa na crista. `ValleyMist` no drop e no vale. Vilarejo/lago visíveis de mais longe. Arbustos na crista. Ref `gma-08-ridge-fog.png`.
+- **Por que foi alterado:** Parte 8 da série de 14 — altura, névoa no fundo e vilarejo distante.
+- **Impacto no Sistema:** Só `/jogo/snowboard`. Sem migration.
+
+## [2026-08-19] — Snowboard: etapa 07 (park: box, rail, kicker)
+
+- **O que foi alterado:** `TERRAIN_PARK` na montanha finita (início do vilarejo). Boxes menta e rail grindáveis; kickers no heightmap + mesh; lift extra em t≈0.59. Rails infinitos a cada 88 m saíram. Ref `gma-07-box-grind.png`.
+- **Por que foi alterado:** Parte 7 da série de 14 — parque no primeiro plano da foto, sem misturar com Arena/`atividades`.
+- **Impacto no Sistema:** Só `/jogo/snowboard`. Grind continua fora da Arena. Sem migration.
+
+## [2026-08-19] — Snowboard: etapa 06 (face aberta)
+
+- **O que foi alterado:** `sampleOpenFaceEnvelope` alarga a pista no trecho 9–31% da montanha. Pinheiros mais longe. Flags vermelho/azul na borda. Sulcos cruzados na cor do terreno e tubos `FaceGrooves`. Ref `gma-06-open-face.png`.
+- **Por que foi alterado:** Parte 6 da série de 14 — face larga com pegadas de outros riders e bandeiras, sem virar Race.
+- **Impacto no Sistema:** Só `/jogo/snowboard`. Flags não são gates. Sem migration.
+
+## [2026-08-19] — Snowboard: etapa 05 (mapa isométrico)
+
+- **O que foi alterado:** `ResortMap.tsx` — esquema da descida (SVG) no lobby e minimapa no HUD. Toque abre o mapa com rótulos. O ponto ciano segue `mountainProgress`; no teleférico anda no cabo. Ref `gma-05-map-fiedeljoch.png`.
+- **Por que foi alterado:** Parte 5 da série de 14 — o print do GMA é o mapa da estância; aqui vira orientação da montanha finita, sem abrir o mundo.
+- **Impacto no Sistema:** Só `/jogo/snowboard`. Sem teleport. Sem migration.
+
+## [2026-08-19] — Snowboard: etapa 04 (vilarejo slalom)
+
+- **O que foi alterado:** Trecho de vilarejo mais longo. `SlalomStreet`: chalés dos dois lados, cerca de madeira, flags azul/vermelho (só visual). NPCs/casas Kenney nessa rua. Golden hour um pouco mais quente. Ref `gma-04-slalom-houses.png`.
+- **Por que foi alterado:** Parte 4 da série de 14 — descer no meio das casas, não só no vale.
+- **Impacto no Sistema:** Só `/jogo/snowboard`. Flags não são gates da Race. Sem migration.
+
+## [2026-08-19] — Snowboard: montanha finita + teleférico no clique
+
+- **O que foi alterado:** Heightmap de uma descida (cume alto → vale plano). Décor fixa ao longo da montanha (sem wrap infinito). Chegada no vale: botão **Pegar teleférico** (não sobe sozinho). Biblioteca Kenney continua em `public/models/kenney/`.
+- **Por que foi alterado:** A pista parecia reta infinita e o lift era automático.
+- **Impacto no Sistema:** Só `/jogo/snowboard`. Sem migration.
+
+## [2026-08-19] — Snowboard: chegada + teleférico, texturas Kenney, menos peso
+
+- **O que foi alterado:** Linha de chegada (`FinishLine`) e status `LIFTING` com cabine subindo até a largada (`LiftRide`). Texturas `colormap.png` / `variation-*.png` em `public/models/kenney/**/Textures/` (corrigia o erro do GLTFLoader). Menos GLBs no wrap, preload menor, Kenney sem shadow map, `dpr` teto 1.15.
+- **Por que foi alterado:** O elevador precisa de um fim de pista para voltar a subir; os GLB Kenney pediam texturas externas; o packing de carros/casas deixou o canvas pesado.
+- **Impacto no Sistema:** Só `/jogo/snowboard`. Sem migration.
+
+## [2026-08-19] — Snowboard: assets Kenney (carros/casas) até a etapa 03
+
+- **O que foi alterado:** Pacote CC0 Kenney em `public/models/kenney/` (Car Kit, Holiday Kit, City Kit Suburban). Catálogo `config/kenney.ts`. Estrada com carros GLB ao lado da pista; carros/casa/trenó no vale do lago; casas e cercas Kenney no wrap. Docs em `gma-14/README.md` (o que falta até a 03).
+- **Por que foi alterado:** Os “carros” eram caixas; faltava biblioteca genérica só para representar o vilarejo.
+- **Impacto no Sistema:** Só `/jogo/snowboard`. Modelos extra no bundle. Sem migration.
+
+## [2026-08-19] — Snowboard: etapa 03 (vale, lago, chalés)
+
+- **O que foi alterado:** Heightmap com bacia de lago fora da pista (ilha no centro). Decoração wrap: água escura, chalés escuros, carros e cabo de lift sobre o vale. Luz/céu/névoa de golden hour. Ref `gma-03-valley-village.png`.
+- **Por que foi alterado:** Parte 3 da série de 14 — vale com água e vilarejo no outro lado, ainda no downhill endless.
+- **Impacto no Sistema:** Só `/jogo/snowboard`. Lago e chalés são só visual (não dá para entrar na água). Sem migration.
+
+## [2026-08-19] — Snowboard: etapa 02 (crista, cliff, ponte)
+
+- **O que foi alterado:** Heightmap com cânion lateral e crista estreita. Faces de pedra escuras. `LowPolyScenery`: falésias jagged, ponte laranja (só visual) e bandeira verde na crista. Ref `gma-02-ridge-rocks.png`.
+- **Por que foi alterado:** Parte 2 da série de 14 — precipício e ponte da referência.
+- **Impacto no Sistema:** Só `/jogo/snowboard`. Ponte não é jogável. Sem migration.
+
+## [2026-08-19] — Snowboard: 14 refs GMA + etapa 01 (face ondulada)
+
+- **O que foi alterado:** Refs em `docs/refs/snowboard/gma-14/`. Heightmap com mounds/bowls na pista, corredor mais largo, mesh mais densa, neve branca/lilás + corduroy/sulcos fantasma. Câmera aérea um pouco mais alta.
+- **Por que foi alterado:** Replicar as 14 imagens uma a uma, começando pela face da 01 — sem virar mapa aberto.
+- **Impacto no Sistema:** Só `/jogo/snowboard`. Próximo: 02 (cristas/pedra). Sem migration.
+
+## [2026-08-19] — Snowboard: casas maiores + morros na descida
+
+- **O que foi alterado:** Casas/iglus ~3× maiores. Heightmap com ondulação, vale em S e morros laterais (fora da pista). Trechos mata/vilarejo/bacia/crista na décor. Chunk mais largo.
+- **Por que foi alterado:** A pista parecia uma reta infinita; o pedido foi variar elevação e cenário, ainda endless downhill.
+- **Impacto no Sistema:** Só `/jogo/snowboard`. Sem mapa aberto jogável. Sem migration.
+
+## [2026-08-19] — Snowboard: câmera aérea (teste GIF) + neve azul
+
+- **O que foi alterado:** `CAM_AERIAL`: câmera alta atrás, look downhill, pouco yaw. Neve/névoa mais azul; sulcos mais longos. Steer em arco (S-carve). Decoração wrap mais longe. Ref `07-gma-aerial-carve.png`.
+- **Por que foi alterado:** Testar a vista de cima e o carve do GIF de referência.
+- **Impacto no Sistema:** Só `/jogo/snowboard`. Voltar à follow: `CAM_AERIAL = false`. Sem migration.
+
+## [2026-08-19] — Snowboard: sandbox aberto (sem competição)
+
+- **O que foi alterado:** Flag `SANDBOX_OPEN`. Timer e Race não encerram a run; ranking/submit desligados. Sem spawn de cristais, itens, obstáculos/animais e gates no meio da pista. Lobby esconde modo Race e ranking. HUD mostra “Aberto” + Sair.
+- **Por que foi alterado:** Construir o ambiente da pista primeiro; a competição volta depois.
+- **Impacto no Sistema:** Só `/jogo/snowboard`. Religar competição: `SANDBOX_OPEN = false` em `constants.ts`. Sem migration.
+
+## [2026-08-19] — Snowboard: décor de estância, lean e sulco no chão
+
+- **O que foi alterado:** Refs GMA em `docs/refs/snowboard/` (`04`–`06`). `Player` inclina quadril + torso; `SnowboardCharacter` aplica roll em ossos Hips/Spine se existirem. `LowPolyScenery` ganha casas/iglu, NPCs estáticos, cerca de ripas e estação de teleférico (pilares em T, cabines verde-água) — só visual, wrap endless. `SnowTracks` vira sulco mais longo (#8aa3b8 / #c5d4e0). Sol mais raso; pedra extra só nos flancos.
+- **Por que foi alterado:** Chegar mais perto das refs de Grand Mountain Adventure sem virar mapa aberto nem elevador jogável.
+- **Impacto no Sistema:** Só `/jogo/snowboard`. Fora da Arena/`atividades`. Sem migration.
+
+## [2026-08-19] — Snowboard: 2 botões + gestos e sombras adaptativas
+
+- **O que foi alterado:** Pad só com Esquerda/Direita. `RideGestures`: puxar para trás = freio (`PULL_BRAKE` + spray), toque duplo = pulo. Removido o swipe horizontal de direção. Sol baixo (`MountainSun`) e névoa azul-violeta. Shadow map (pinheiros/player, pista recebe) só no desktop; no celular permanece ContactShadows. `useShadowQuality.tsx` (JSX) no lugar do `.ts` que quebrava o build.
+- **Por que foi alterado:** Controles no estilo da referência e look de neve sem derrubar FPS no celular.
+- **Impacto no Sistema:** Só `/jogo/snowboard`. Fora da Arena/`atividades`. Sem migration.
+
+
+## [2026-08-19] — Snowboard: câmera follow nas costas + spray/rastro de velocidade
+
+- **O que foi alterado:** `CameraRig` passa a third-person follow: posição atrás do rider no eixo da prancha, `lookAt` na direção do deslize, heading com mola. Ângulo mais baixo. `SnowSpray` sai constante de trás da prancha em movimento (e mais forte no freio). `CarveTrail` só aparece em curva fechada, fita azul translúcida.
+- **Por que foi alterado:** Alinhar fluidez e câmera à referência (visão traseira presa ao giro + feedback de velocidade).
+- **Impacto no Sistema:** Só `/jogo/snowboard`. Sem migration.
+
+
 ## [2026-08-18] — Snowboard: freio de lado, spray de gelo e parada real
 
 - **O que foi alterado:** Prancha quase a 90° vira hockey stop (`SIDE_BRAKE`) e a velocidade pode chegar a **0** (sumiu o piso `MIN_SPEED = 6`). O mundo não continua descendo parado. `SnowSpray` arremessa pó e pedaços de gelo para o lado/trás conforme o movimento. Prancha inclina mais no freio.

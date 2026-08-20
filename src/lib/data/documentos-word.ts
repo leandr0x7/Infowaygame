@@ -13,6 +13,17 @@ export type WordThemeId =
   | "organic"
   | "retrospect";
 
+export interface WordCustomStyle {
+  id: string;
+  nome: string;
+  fontFamily: string;
+  fontSize: number;
+  color: string;
+  bold: boolean;
+  italic: boolean;
+  underline: boolean;
+}
+
 export interface WordDocLayout {
   paper: WordPaper;
   orientation: WordOrientation;
@@ -25,6 +36,7 @@ export interface WordDocLayout {
   headingFont: string;
   bodyFont: string;
   headingColor: string;
+  customStyles: WordCustomStyle[];
 }
 
 export interface WordDocTheme {
@@ -60,6 +72,7 @@ export const DEFAULT_WORD_LAYOUT: WordDocLayout = {
   headingFont: "Calibri",
   bodyFont: "Calibri",
   headingColor: "#1f4e79",
+  customStyles: [],
 };
 
 export const WORD_DOC_THEMES: WordDocTheme[] = [
@@ -190,6 +203,36 @@ function parseHex(value: unknown, fallback: string): string {
   return /^#[0-9a-f]{6}$/.test(hex) ? hex : fallback;
 }
 
+function parseCustomStyles(raw: unknown): WordCustomStyle[] {
+  if (!Array.isArray(raw)) return [];
+  const out: WordCustomStyle[] = [];
+  for (const item of raw) {
+    if (!item || typeof item !== "object") continue;
+    const o = item as Record<string, unknown>;
+    const id = typeof o.id === "string" ? o.id.trim() : "";
+    const nome = typeof o.nome === "string" ? o.nome.trim() : "";
+    if (!id || !nome) continue;
+    const fontSize = Number(o.fontSize);
+    out.push({
+      id,
+      nome: nome.slice(0, 40),
+      fontFamily:
+        typeof o.fontFamily === "string" && o.fontFamily.trim()
+          ? o.fontFamily
+          : "Calibri",
+      fontSize: Number.isFinite(fontSize)
+        ? Math.min(72, Math.max(8, Math.round(fontSize)))
+        : 12,
+      color: parseHex(o.color, "#222222"),
+      bold: Boolean(o.bold),
+      italic: Boolean(o.italic),
+      underline: Boolean(o.underline),
+    });
+    if (out.length >= 24) break;
+  }
+  return out;
+}
+
 export function normalizeWordLayout(raw: unknown): WordDocLayout {
   if (!raw || typeof raw !== "object") return { ...DEFAULT_WORD_LAYOUT };
   const o = raw as Record<string, unknown>;
@@ -232,6 +275,7 @@ export function normalizeWordLayout(raw: unknown): WordDocLayout {
         ? o.bodyFont
         : preset.bodyFont,
     headingColor: parseHex(o.headingColor, preset.headingColor),
+    customStyles: parseCustomStyles(o.customStyles),
   };
 }
 

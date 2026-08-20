@@ -10,8 +10,8 @@ import {
   StatsGrid,
   CertList,
   BadgesList,
-  ProfileTurmaInfo,
   CodigoAlunoCard,
+  ProfileBioBlock,
   type BadgeDisplay,
 } from "@/components/profile/ProfileSections";
 import { PublicProfileActions } from "@/components/profile/PublicProfileActions";
@@ -219,7 +219,6 @@ export default function PerfilPublicoPage() {
     );
   }
 
-  const isTeacher = profile.role === "teacher" || profile.role === "admin";
   const turmaInfo = buildTurmaDisplayInfo(profile, turma);
 
   return (
@@ -245,6 +244,7 @@ export default function PerfilPublicoPage() {
       {profile.codigo_aluno && (
         <CodigoAlunoCard codigo={profile.codigo_aluno} isOwn={false} />
       )}
+      <ProfileBioBlock bio={profile.bio} />
       <PublicProfileActions
         profileId={profile.id}
         username={profile.username}
@@ -252,11 +252,6 @@ export default function PerfilPublicoPage() {
         codigoAluno={profile.codigo_aluno}
       />
       <ProfileFriendsSection profileId={profile.id} />
-      <ProfileTurmaInfo
-        profile={profile}
-        turmaInfo={turmaInfo}
-        isTeacher={isTeacher}
-      />
       <StatsGrid
         streak={streak}
         xpTotal={profile.xp_total}

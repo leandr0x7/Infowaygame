@@ -5,19 +5,36 @@ import { useFrame, useThree } from "@react-three/fiber";
 import type { Group } from "three";
 import * as THREE from "three";
 import {
+  CAM_AERIAL,
+  CAM_AERIAL_BACK,
+  CAM_AERIAL_FOV,
+  CAM_AERIAL_HEIGHT,
+  CAM_AERIAL_LOOK_AHEAD,
+  CAM_AERIAL_LOOK_Y,
+  CAM_AERIAL_YAW_BLEND,
+  CAM_FOLLOW_BACK,
+  CAM_FOLLOW_HEIGHT,
   CAM_FOV_AIR,
   CAM_FOV_BASE,
   CAM_FOV_SKID,
   CAM_FOV_SPEED,
   CAM_FOV_SPRING_C,
   CAM_FOV_SPRING_K,
+  CAM_LOOK_AHEAD,
   CAM_LOOK_SPRING_C,
   CAM_LOOK_SPRING_K,
+  CAM_LOOK_Y,
   CAM_SPRING_C,
   CAM_SPRING_K,
+  CAM_YAW_SPRING_C,
+  CAM_YAW_SPRING_K,
   MAX_SPEED,
 } from "../constants";
 import { useSnowboardState } from "../useSnowboardState";
+import {
+  sampleCanyonEnvelope,
+  sampleCanyonSide,
+} from "../lib/heightmap";
 import type { PhysicsRef } from "../useSnowboardPhysics";
 
 interface CameraRigProps {
@@ -26,9 +43,15 @@ interface CameraRigProps {
 }
 
 /**
- * Etapa 4 — câmera com mola (spring-damper) + FOV dinâmico.
- * Reage a velocidade, ar, skid, compressão de pouso e lean.
+ * Follow: costas do rider. Aerial: vista de cima (GIF), pista à frente, yaw suave.
  */
+function shortestDelta(from: number, to: number) {
+  let d = to - from;
+  while (d > Math.PI) d -= Math.PI * 2;
+  while (d < -Math.PI) d += Math.PI * 2;
+  return d;
+}
+
 export function CameraRig({ physicsRef, playing }: CameraRigProps) {
   const { camera } = useThree();
   const initialized = useRef(false);
@@ -45,6 +68,9 @@ export function CameraRig({ physicsRef, playing }: CameraRigProps) {
   const wasAirborne = useRef(false);
   const roll = useRef(0);
   const rollVel = useRef(0);
+
+  const heading = useRef(0);
+  const headingVel = useRef(0);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -67,42 +93,76 @@ export function CameraRig({ physicsRef, playing }: CameraRigProps) {
 
   useFrame((_, delta) => {
     const p = physicsRef.current;
-    // Sempre atrás do rider olhando a descida (−Z)
     const travelZ = -p.worldScroll;
     const dt = Math.min(delta, 0.05);
     const zoom = cameraZoom;
 
-    // —— Alvo dinâmico ——
     const speed01 = playing ? Math.min(1, p.speed / MAX_SPEED) : 0;
-    const airLift = playing && p.airborne ? 0.7 + p.airHeight * 0.15 : 0;
-    const back =
-      (7.2 + speed01 * 1.4 + (playing && p.airborne ? 1.3 : 0) + p.slip * 0.6) *
-      zoom;
-    const height =
-      2.55 +
-      zoom * 1.15 +
-      airLift +
-      (playing ? p.compression * 0.55 : 0) +
-      speed01 * 0.35;
+    const airLift = playing && p.airborne ? 0.55 + p.airHeight * 0.12 : 0;
+    const targetHeading = CAM_AERIAL
+      ? playing
+        ? p.yaw * CAM_AERIAL_YAW_BLEND
+        : 0
+      : playing
+        ? p.yaw + (p.airborne ? p.spin * 0.18 : 0)
+        : 0;
+
+    if (!initialized.current || (playing && !wasPlaying.current)) {
+      heading.current = targetHeading;
+      headingVel.current = 0;
+    } else if (playing) {
+      const hd = shortestDelta(heading.current, targetHeading);
+      const ha = CAM_YAW_SPRING_K * hd - CAM_YAW_SPRING_C * headingVel.current;
+      headingVel.current += ha * dt;
+      heading.current += headingVel.current * dt;
+      if (heading.current > Math.PI) heading.current -= Math.PI * 2;
+      else if (heading.current < -Math.PI) heading.current += Math.PI * 2;
+    }
+
+    const h = heading.current;
+    const fx = Math.sin(h);
+    const fz = -Math.cos(h);
+    const riderX = p.playerX;
+    const riderY = p.playerY;
+    const riderZ = travelZ;
+
+    const drop = playing ? sampleCanyonEnvelope(p.worldScroll) : 0;
+    const dropSide = sampleCanyonSide(p.worldScroll);
+
+    const back = CAM_AERIAL
+      ? (CAM_AERIAL_BACK + speed01 * 3.5 + drop * 4) * zoom
+      : (CAM_FOLLOW_BACK +
+          speed01 * 1.25 +
+          (playing && p.airborne ? 1.05 : 0) +
+          p.slip * 0.35) *
+        zoom;
+    const height = CAM_AERIAL
+      ? CAM_AERIAL_HEIGHT * zoom + airLift * 0.35 + drop * 9
+      : CAM_FOLLOW_HEIGHT +
+        zoom * 0.42 +
+        airLift +
+        (playing ? p.compression * 0.28 : 0) +
+        speed01 * 0.12 +
+        (1 - Math.min(1, p.normalY)) * 1.4 +
+        drop * 3;
 
     const target = {
-      x: p.playerX * 0.42 + (playing ? p.lean * 0.75 + p.yaw * 0.4 : 0),
-      y: p.playerY + height,
-      z: travelZ + back,
+      x: riderX - fx * back,
+      y: riderY + height,
+      z: riderZ - fz * back,
     };
 
-    const lookTarget = {
-      x:
-        p.playerX * 0.55 +
-        (playing ? p.lean * 1.1 + Math.sin(p.yaw) * 2 : 0),
-      y:
-        p.playerY +
-        0.85 -
-        (playing ? p.compression * 0.15 : 0) +
-        (playing && p.airborne ? 0.35 : 0) -
-        0.55,
-      z: travelZ - (12 + zoom * 3.2 + speed01 * 2.5),
-    };
+    const lookTarget = CAM_AERIAL
+      ? {
+          x: riderX + fx * CAM_AERIAL_LOOK_AHEAD * 0.25 + dropSide * drop * 11,
+          y: riderY + CAM_AERIAL_LOOK_Y - drop * 6.5,
+          z: riderZ + fz * CAM_AERIAL_LOOK_AHEAD,
+        }
+      : {
+          x: riderX + fx * CAM_LOOK_AHEAD,
+          y: riderY + CAM_LOOK_Y - (playing ? p.compression * 0.08 : 0),
+          z: riderZ + fz * CAM_LOOK_AHEAD,
+        };
 
     // Re-snap na largada / primeira frame
     if (!initialized.current || (playing && !wasPlaying.current)) {
@@ -112,7 +172,7 @@ export function CameraRig({ physicsRef, playing }: CameraRigProps) {
       lookVel.current.set(0, 0, 0);
       camera.position.copy(pos.current);
       camera.lookAt(look.current.x, look.current.y, look.current.z);
-      fov.current = CAM_FOV_BASE;
+      fov.current = CAM_AERIAL ? CAM_AERIAL_FOV : CAM_FOV_BASE;
       initialized.current = true;
     }
     wasPlaying.current = playing;
@@ -166,7 +226,11 @@ export function CameraRig({ physicsRef, playing }: CameraRigProps) {
     camera.lookAt(look.current.x, look.current.y, look.current.z);
 
     // —— Roll com mola (carve) ——
-    const rollTarget = playing ? p.lean * 0.14 + p.slip * p.steer * 0.06 : 0;
+    const rollTarget = CAM_AERIAL
+      ? 0
+      : playing
+        ? p.lean * 0.1 + p.slip * p.steer * 0.04
+        : 0;
     const ra =
       CAM_SPRING_K * 0.7 * (rollTarget - roll.current) -
       CAM_SPRING_C * 0.85 * rollVel.current;
@@ -176,20 +240,26 @@ export function CameraRig({ physicsRef, playing }: CameraRigProps) {
 
     // —— FOV dinâmico com mola ——
     if (camera instanceof THREE.PerspectiveCamera) {
-      const fovTarget = playing
-        ? CAM_FOV_BASE +
-          speed01 * CAM_FOV_SPEED * MAX_SPEED * 0.35 +
-          (p.airborne ? CAM_FOV_AIR : 0) +
-          p.slip * CAM_FOV_SKID * 0.5 +
-          fovPunch.current +
-          (zoom - 1) * 7
-        : 54;
+      const fovTarget = CAM_AERIAL
+        ? CAM_AERIAL_FOV + speed01 * 2 + (zoom - 1) * 4
+        : playing
+          ? CAM_FOV_BASE +
+            speed01 * CAM_FOV_SPEED * MAX_SPEED * 0.35 +
+            (p.airborne ? CAM_FOV_AIR : 0) +
+            p.slip * CAM_FOV_SKID * 0.5 +
+            fovPunch.current +
+            (zoom - 1) * 7
+          : 52;
       const fa =
         CAM_FOV_SPRING_K * (fovTarget - fov.current) -
         CAM_FOV_SPRING_C * fovVel.current;
       fovVel.current += fa * dt;
       fov.current += fovVel.current * dt;
-      camera.fov = THREE.MathUtils.clamp(fov.current, 40, 78);
+      camera.fov = THREE.MathUtils.clamp(
+        fov.current,
+        CAM_AERIAL ? 36 : 40,
+        CAM_AERIAL ? 52 : 78
+      );
       camera.updateProjectionMatrix();
     }
   });
@@ -222,7 +292,7 @@ export function ParallaxHorizon({
     if (!ref.current) return;
     const scroll = physicsRef.current.worldScroll;
     // Horizonte bem à frente na descida (−Z), parallax suave
-    ref.current.position.z = -scroll - 120;
+    ref.current.position.z = -scroll - 180;
     ref.current.position.x = physicsRef.current.playerX * 0.06;
     ref.current.position.y = physicsRef.current.playerY - 8;
   });
@@ -231,7 +301,7 @@ export function ParallaxHorizon({
     <group ref={ref} position={[0, -2, -120]}>
       <mesh position={[-30, 10, -30]}>
         <coneGeometry args={[16, 26, 6]} />
-        <meshStandardMaterial color="#d4e4f0" flatShading />
+        <meshStandardMaterial color="#e4d4c4" flatShading />
       </mesh>
       <mesh position={[-30, 20.6, -30]}>
         <coneGeometry args={[7.2, 8.4, 6]} />
@@ -239,7 +309,7 @@ export function ParallaxHorizon({
       </mesh>
       <mesh position={[6, 14, -45]}>
         <coneGeometry args={[20, 32, 6]} />
-        <meshStandardMaterial color="#e8f2fa" flatShading />
+        <meshStandardMaterial color="#eddcc8" flatShading />
       </mesh>
       <mesh position={[6, 27.4, -45]}>
         <coneGeometry args={[9, 10, 6]} />
@@ -256,6 +326,18 @@ export function ParallaxHorizon({
       <mesh position={[-12, 7, -50]}>
         <coneGeometry args={[12, 18, 5]} />
         <meshStandardMaterial color="#eef6fc" flatShading />
+      </mesh>
+      <mesh position={[-48, 16, -55]}>
+        <coneGeometry args={[22, 38, 6]} />
+        <meshStandardMaterial color="#d4c4b4" flatShading />
+      </mesh>
+      <mesh position={[-48, 31, -55]}>
+        <coneGeometry args={[9.5, 11, 6]} />
+        <meshStandardMaterial color="#f4f8fc" flatShading />
+      </mesh>
+      <mesh position={[52, 13, -40]}>
+        <coneGeometry args={[18, 28, 5]} />
+        <meshStandardMaterial color="#d0e0ee" flatShading />
       </mesh>
     </group>
   );

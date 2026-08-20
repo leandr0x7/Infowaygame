@@ -67,8 +67,8 @@ export function ModuleSectionHeader({ modulo, index }: ModuleSectionHeaderProps)
               transition={{ duration: 0.6 }}
             />
           </div>
-          <p className="text-[10px] text-muted mt-1">
-            {modulo.licoesConcluidas}/{modulo.totalLicoes} lições
+          <p className="text-[10px] text-muted mt-1 tabular-nums">
+            {modulo.progressPercent}%
           </p>
         </div>
       </div>

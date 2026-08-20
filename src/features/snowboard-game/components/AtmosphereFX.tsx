@@ -5,10 +5,20 @@ import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import {
   MAX_SPEED,
+  PISTE_HALF_WIDTH,
+  RUN_FINISH_SCROLL,
+  START_SCROLL,
   VFX_RUSH_COUNT,
   VFX_SNOW_COUNT,
   VFX_WIND_COUNT,
 } from "../constants";
+import {
+  sampleCanyonEnvelope,
+  sampleCanyonSide,
+  sampleDecorHeight,
+  sampleLakeCenterX,
+  samplePisteCenterX,
+} from "../lib/heightmap";
 import type { PhysicsRef } from "../useSnowboardPhysics";
 
 /**
@@ -36,11 +46,14 @@ export function AtmosphereFX({
   });
 
   return (
-    <group ref={root}>
-      <AmbientSnow physicsRef={physicsRef} playing={playing} />
-      <WindStreaks physicsRef={physicsRef} playing={playing} />
-      <SlopeRush physicsRef={physicsRef} playing={playing} />
-    </group>
+    <>
+      <group ref={root}>
+        <AmbientSnow physicsRef={physicsRef} playing={playing} />
+        <WindStreaks physicsRef={physicsRef} playing={playing} />
+        <SlopeRush physicsRef={physicsRef} playing={playing} />
+      </group>
+      <ValleyMist physicsRef={physicsRef} playing={playing} />
+    </>
   );
 }
 
@@ -229,5 +242,72 @@ function SlopeRush({
         sizeAttenuation
       />
     </points>
+  );
+}
+
+/** Mar de névoa no cânion e no fundo do vale (gma-08). */
+function ValleyMist({
+  physicsRef,
+  playing,
+}: {
+  physicsRef: PhysicsRef;
+  playing: boolean;
+}) {
+  const canyon = useRef<THREE.Mesh>(null!);
+  const far = useRef<THREE.Mesh>(null!);
+
+  useFrame(() => {
+    if (!canyon.current || !far.current) return;
+    if (!playing) {
+      canyon.current.visible = false;
+      far.current.visible = false;
+      return;
+    }
+    const p = physicsRef.current;
+    const drop = sampleCanyonEnvelope(p.worldScroll);
+    const center = samplePisteCenterX(p.worldScroll);
+    const side = sampleCanyonSide(p.worldScroll);
+    const threeZ = -p.worldScroll;
+
+    canyon.current.visible = drop > 0.12;
+    if (drop > 0.12) {
+      const x = center + side * (PISTE_HALF_WIDTH + 22);
+      const y = sampleDecorHeight(center, p.worldScroll) - 7.5;
+      canyon.current.position.set(x, y, threeZ - 18);
+      const mat = canyon.current.material as THREE.MeshBasicMaterial;
+      mat.opacity = 0.28 + drop * 0.38;
+    }
+
+    const farZ = START_SCROLL + 0.78 * (RUN_FINISH_SCROLL - START_SCROLL);
+    far.current.visible = p.worldScroll < farZ - 30;
+    const fx = sampleLakeCenterX(farZ);
+    far.current.position.set(fx, sampleDecorHeight(fx, farZ) + 4, -farZ);
+    const fmat = far.current.material as THREE.MeshBasicMaterial;
+    fmat.opacity = 0.22 + drop * 0.2;
+  });
+
+  return (
+    <group>
+      <mesh ref={canyon} rotation={[-Math.PI / 2.15, 0, 0]} visible={false}>
+        <planeGeometry args={[54, 70]} />
+        <meshBasicMaterial
+          color="#e4d0b4"
+          transparent
+          opacity={0.4}
+          depthWrite={false}
+          side={THREE.DoubleSide}
+        />
+      </mesh>
+      <mesh ref={far} rotation={[-Math.PI / 2.08, 0, 0]} visible={false}>
+        <planeGeometry args={[90, 80]} />
+        <meshBasicMaterial
+          color="#dcc6ae"
+          transparent
+          opacity={0.28}
+          depthWrite={false}
+          side={THREE.DoubleSide}
+        />
+      </mesh>
+    </group>
   );
 }

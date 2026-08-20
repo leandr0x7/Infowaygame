@@ -14,8 +14,8 @@ import {
   StatsGrid,
   CertList,
   BadgesList,
-  ProfileTurmaInfo,
   CodigoAlunoCard,
+  ProfileBioBlock,
   type BadgeDisplay,
 } from "@/components/profile/ProfileSections";
 import { ProfileFriendsSection } from "@/components/profile/ProfileFriendsSection";
@@ -56,6 +56,10 @@ export default function PerfilPage() {
 
   const handleAvatarChange = useCallback((url: string) => {
     setProfile((p) => (p ? { ...p, avatar_url: url } : p));
+  }, []);
+
+  const handleBioChange = useCallback((bio: string | null) => {
+    setProfile((p) => (p ? { ...p, bio } : p));
   }, []);
 
   const refreshCosmetics = useCallback(
@@ -420,13 +424,13 @@ export default function PerfilPage() {
       {profile.codigo_aluno && (
         <CodigoAlunoCard codigo={profile.codigo_aluno} isOwn />
       )}
+      <ProfileBioBlock
+        bio={profile.bio}
+        isOwn
+        onBioChange={handleBioChange}
+      />
 
       <ProfileFriendsSection profileId={profile.id} isOwn />
-      <ProfileTurmaInfo
-        profile={profile}
-        turmaInfo={turmaInfo}
-        isTeacher={isTeacher}
-      />
       <StatsGrid
         streak={streak}
         xpTotal={profile.xp_total ?? 0}

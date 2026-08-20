@@ -252,6 +252,7 @@ export function AmigosGrid({
         const aguardando = conviteEnviadoPara === amigo.id;
         const bloquearDesafiar =
           desafiarDisabled || (aguardando && !podeReenviarConvite);
+        const amigoNome = profilePublicName(amigo);
 
         return (
         <Card
@@ -279,7 +280,7 @@ export function AmigosGrid({
             )}
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5 min-w-0">
-                <p className="font-semibold truncate">{profilePublicName(amigo)}</p>
+                <p className="font-semibold truncate">{amigoNome}</p>
                 {isTeacherAccount(amigo.role) ? (
                   <TeacherVerifiedBadge size={16} />
                 ) : null}

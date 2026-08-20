@@ -1,6 +1,10 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-export type AreaAppChave = "loja" | "computador_online" | "snowboard";
+export type AreaAppChave =
+  | "loja"
+  | "computador_atividades"
+  | "computador_online"
+  | "snowboard";
 
 export interface AreaApp {
   chave: AreaAppChave;
@@ -14,11 +18,17 @@ export interface AreaApp {
 /** Fallback se o banco não responder — igual ao estado atual do código. */
 export const DEFAULT_AREA_BLOQUEADA: Record<AreaAppChave, boolean> = {
   loja: true,
+  computador_atividades: true,
   computador_online: false,
   snowboard: false,
 };
 
-const CHAVES: AreaAppChave[] = ["loja", "computador_online", "snowboard"];
+const CHAVES: AreaAppChave[] = [
+  "loja",
+  "computador_atividades",
+  "computador_online",
+  "snowboard",
+];
 
 export function isAreaAppChave(value: string): value is AreaAppChave {
   return CHAVES.includes(value as AreaAppChave);

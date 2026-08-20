@@ -37,6 +37,7 @@ import {
   SIDE_BRAKE,
   SIDE_BRAKE_STEER,
   STOP_SPEED,
+  PULL_BRAKE,
   POP_CHARGE_MIN,
   POP_CHARGE_RATE,
   POP_CROUCH,
@@ -49,6 +50,8 @@ import {
   SPIN_RATE,
   START_SCROLL,
   STEER_RATE,
+  RUN_FINISH_SCROLL,
+  RUN_PLAZA_END,
   STEER_SMOOTH,
   TRACK_HALF_WIDTH,
   TUCK_SPEED_BONUS,
@@ -191,9 +194,8 @@ export function useSnowboardPhysics(enabled: boolean) {
     tuck: false,
     spinL: false,
     spinR: false,
+    brake: false,
   });
-  const touchSteer = useRef(0);
-  const touchOrigin = useRef<number | null>(null);
   const displayAcc = useRef(0);
   const vy = useRef(0);
   const cooldown = useRef(0);
@@ -250,6 +252,24 @@ export function useSnowboardPhysics(enabled: boolean) {
         popCharging.current = true;
         return;
       }
+      if (id === "jump_tap") {
+        if (p.airborne) return;
+        popCharging.current = false;
+        doPop(0.55, "Ollie!");
+        return;
+      }
+      if (id === "brake") {
+        keys.current.brake = true;
+        return;
+      }
+      if (id === "steer_left") {
+        keys.current.left = true;
+        return;
+      }
+      if (id === "steer_right") {
+        keys.current.right = true;
+        return;
+      }
 
       if (id === "spin_left") {
         keys.current.spinL = true;
@@ -292,6 +312,9 @@ export function useSnowboardPhysics(enabled: boolean) {
         keys.current.tuck = false;
         snap.current.tuck = false;
       }
+      if (id === "brake") keys.current.brake = false;
+      if (id === "steer_left") keys.current.left = false;
+      if (id === "steer_right") keys.current.right = false;
       if (id === "spin_left") keys.current.spinL = false;
       if (id === "spin_right") keys.current.spinR = false;
       if (id === "flip_front") keys.current.up = false;
@@ -325,6 +348,7 @@ export function useSnowboardPhysics(enabled: boolean) {
       }
       if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") {
         if (snap.current.airborne) keys.current.down = true;
+        else keys.current.brake = true;
       }
       if (e.key === " " ) {
         e.preventDefault();
@@ -338,7 +362,10 @@ export function useSnowboardPhysics(enabled: boolean) {
       if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.current.left = false;
       if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.current.right = false;
       if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") keys.current.up = false;
-      if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") keys.current.down = false;
+      if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") {
+        keys.current.down = false;
+        keys.current.brake = false;
+      }
       if (e.key === " ") {
         e.preventDefault();
         releaseManeuver("jump");
@@ -355,36 +382,6 @@ export function useSnowboardPhysics(enabled: boolean) {
     };
   }, [triggerManeuver, releaseManeuver]);
 
-  useEffect(() => {
-    const onStart = (e: TouchEvent) => {
-      if (!enabled) return;
-      const el = e.target as HTMLElement | null;
-      if (el?.closest?.("[data-maneuver]")) return;
-      touchOrigin.current = e.touches[0]?.clientX ?? null;
-    };
-    const onMove = (e: TouchEvent) => {
-      if (!enabled || touchOrigin.current == null) return;
-      const t = e.touches[0];
-      if (!t) return;
-      touchSteer.current = Math.max(
-        -1,
-        Math.min(1, (t.clientX - touchOrigin.current) / 140)
-      );
-    };
-    const onEnd = () => {
-      touchSteer.current = 0;
-      touchOrigin.current = null;
-    };
-    window.addEventListener("touchstart", onStart, { passive: true });
-    window.addEventListener("touchmove", onMove, { passive: true });
-    window.addEventListener("touchend", onEnd);
-    return () => {
-      window.removeEventListener("touchstart", onStart);
-      window.removeEventListener("touchmove", onMove);
-      window.removeEventListener("touchend", onEnd);
-    };
-  }, [enabled]);
-
   useFrame((_, delta) => {
     if (status === "PLAYING" && !playArmed.current) {
       snap.current = blankSnap();
@@ -399,6 +396,9 @@ export function useSnowboardPhysics(enabled: boolean) {
       grindScoreAcc.current = 0;
       lateralVel.current = 0;
       keys.current.tuck = false;
+      keys.current.brake = false;
+      keys.current.left = false;
+      keys.current.right = false;
       keys.current.spinL = false;
       keys.current.spinR = false;
       keys.current.up = false;
@@ -439,7 +439,7 @@ export function useSnowboardPhysics(enabled: boolean) {
     let steerInput = 0;
     if (keys.current.left) steerInput -= 1;
     if (keys.current.right) steerInput += 1;
-    if (Math.abs(touchSteer.current) > 0.04) steerInput = touchSteer.current;
+    const pullBrake = keys.current.brake && !p.airborne && !p.grinding;
     // No ar: A/D vira cork (roll), não steer forte
     if (p.airborne) {
       corkVel.current += steerInput * CORK_RATE * dt * 2.2;
@@ -520,6 +520,7 @@ export function useSnowboardPhysics(enabled: boolean) {
 
     const steerMag = Math.abs(p.steer);
     const skidWanted =
+      pullBrake ||
       steerMag > SKID_STEER_THRESH ||
       Math.abs(p.yawVel) > 1.6 ||
       Math.abs(p.yaw) > 0.82 ||
@@ -548,7 +549,7 @@ export function useSnowboardPhysics(enabled: boolean) {
 
     const sideslip = Math.abs(Math.sin(p.yaw));
     const hockey = sideslip * sideslip;
-    p.brake = p.airborne || p.grinding ? 0 : hockey * (0.4 + steerMag * 0.6);
+    p.brake = p.airborne || p.grinding ? 0 : Math.max(hockey * (0.4 + steerMag * 0.6), pullBrake ? 0.88 : 0);
 
     const gDown =
       FALL_LINE_GRAVITY * Math.max(0.15, slope + 0.35) * Math.max(0, fallAlign);
@@ -561,6 +562,9 @@ export function useSnowboardPhysics(enabled: boolean) {
           (0.35 + p.speed / MAX_SPEED) *
           snowDrag
         : 0;
+    const inputBrake = pullBrake
+      ? PULL_BRAKE * (0.45 + p.speed / MAX_SPEED) * snowDrag
+      : 0;
     const carveBoost =
       !p.airborne && !p.grinding && grip > 0.7 && hockey < 0.45 ? edgePress * 1.1 : 0;
     // Wall-ride no halfpipe
@@ -573,7 +577,8 @@ export function useSnowboardPhysics(enabled: boolean) {
       (gDown -
         DRAG * snowDrag * (p.speed / MAX_SPEED) -
         skidDrag -
-        hockeyBrake +
+        hockeyBrake -
+        inputBrake +
         carveBoost +
         tuckBoost +
         wallRide) *
@@ -587,7 +592,7 @@ export function useSnowboardPhysics(enabled: boolean) {
       !p.airborne &&
       !p.grinding &&
       p.speed < STOP_SPEED &&
-      (hockey > 0.52 || gDown < 1.35)
+      (hockey > 0.52 || gDown < 1.35 || pullBrake)
     ) {
       p.speed = MIN_SPEED;
     }
@@ -608,7 +613,8 @@ export function useSnowboardPhysics(enabled: boolean) {
                 p.slip * 1.05 +
                 hockey * 1.55 +
                 Math.abs(p.lean) * 0.45 +
-                steerMag * 0.35)
+                steerMag * 0.35 +
+                (pullBrake ? 1.35 : 0))
           );
 
     const fwdX = across * p.speed;
@@ -651,8 +657,11 @@ export function useSnowboardPhysics(enabled: boolean) {
     } else if (
       rail &&
       p.speed >= GRIND_MIN_SPEED &&
-      Math.abs(p.playerX - rail.x) < GRIND_MOUNT_DIST &&
-      (p.airborne ? p.airHeight < 1.15 : p.tuck || Math.abs(p.playerX - rail.x) < 0.9)
+      Math.abs(p.playerX - rail.x) <
+        (rail.kind === "box" ? 1.85 : GRIND_MOUNT_DIST) &&
+      (p.airborne
+        ? p.airHeight < 1.15
+        : p.tuck || Math.abs(p.playerX - rail.x) < (rail.kind === "box" ? 1.2 : 0.9))
     ) {
       p.grinding = true;
       p.airborne = false;
@@ -670,6 +679,17 @@ export function useSnowboardPhysics(enabled: boolean) {
     }
     p.playerX = Math.max(-TRACK_HALF_WIDTH, Math.min(TRACK_HALF_WIDTH, p.playerX));
     p.worldScroll += Math.max(0, fwdZ + Math.abs(lateralVel.current) * 0.12) * dt;
+    p.worldScroll = Math.max(
+      START_SCROLL - 10,
+      Math.min(RUN_PLAZA_END, p.worldScroll)
+    );
+
+    if (p.worldScroll >= RUN_FINISH_SCROLL - 8) {
+      p.speed = Math.max(0, p.speed - 9 * dt);
+      if (p.worldScroll >= RUN_FINISH_SCROLL) {
+        p.speed = Math.max(0, p.speed - 10 * dt);
+      }
+    }
 
     const groundY = p.grinding && rail
       ? rail.y + PLAYER_GROUND_OFFSET
@@ -696,7 +716,7 @@ export function useSnowboardPhysics(enabled: boolean) {
       lateralVel.current * 0.1 -
       p.slip * p.steer * 0.35 -
       p.brake * p.spraySide * 0.2;
-    p.lean += (leanTarget - p.lean) * Math.min(1, 7 * dt);
+    p.lean += (leanTarget - p.lean) * Math.min(1, 8 * dt);
 
     const pitchTarget = p.airborne
       ? 0.05
@@ -830,6 +850,7 @@ export function useSnowboardPhysics(enabled: boolean) {
     trickTimer.current = 0;
     lateralVel.current = 0;
     keys.current.tuck = false;
+    keys.current.brake = false;
   }, []);
 
   return { snap, reset, triggerManeuver, releaseManeuver };

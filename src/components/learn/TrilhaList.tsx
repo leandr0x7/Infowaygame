@@ -69,8 +69,8 @@ export function TrilhaList({ trilhas, onSelect }: TrilhaListProps) {
                       transition={{ duration: 0.6 }}
                     />
                   </div>
-                  <p className="mt-1.5 text-xs text-muted">
-                    {t.licoes_concluidas}/{t.total_licoes} lições · {t.percentual}%
+                  <p className="mt-1.5 text-xs text-muted tabular-nums">
+                    {t.percentual}%
                   </p>
                 </div>
                 <ChevronRight size={20} className="text-muted shrink-0" />
@@ -114,9 +114,7 @@ export function TrilhaList({ trilhas, onSelect }: TrilhaListProps) {
                     transition={{ duration: 0.6 }}
                   />
                 </div>
-                <p className="mt-1.5 text-xs text-red-300/70">
-                  {avancadaUnlocked.licoes_concluidas}/
-                  {avancadaUnlocked.total_licoes} lições ·{" "}
+                <p className="mt-1.5 text-xs text-red-300/70 tabular-nums">
                   {avancadaUnlocked.percentual}%
                 </p>
               </div>

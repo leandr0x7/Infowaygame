@@ -22,13 +22,14 @@ import {
   RACE_FINISH_BONUS,
   RACE_GATES_TOTAL,
   RACE_MISS_PENALTY_SEC,
+  SANDBOX_OPEN,
   SPEED_TO_KMH,
   type SnowboardGameMode,
   type SnowboardLineId,
   type SnowType,
 } from "./constants";
 
-export type GameStatus = "IDLE" | "PLAYING" | "GAME_OVER";
+export type GameStatus = "IDLE" | "PLAYING" | "LIFTING" | "GAME_OVER";
 
 export type EntityKind = "collectible" | "obstacle" | "gate";
 
@@ -81,7 +82,10 @@ interface GameState {
   setGameMode: (mode: SnowboardGameMode) => void;
   setLineId: (line: SnowboardLineId) => void;
   startGame: () => void;
+  beginLift: () => void;
+  finishLift: () => void;
   resetRun: () => void;
+  returnToLobby: () => void;
   nudgeCameraZoom: (delta: number) => void;
   setCameraZoom: (zoom: number) => void;
   setPhysicsDisplay: (p: {
@@ -212,13 +216,15 @@ export const useSnowboardState = create<GameState>((set, get) => ({
   grinding: false,
   inHalfpipe: false,
 
-  setGameMode: (mode) => set({ gameMode: mode }),
+  setGameMode: (mode) =>
+    set({ gameMode: SANDBOX_OPEN ? "freeride" : mode }),
   setLineId: (line) => set({ lineId: line }),
 
   startGame: () => {
-    const mode = get().gameMode;
+    const mode = SANDBOX_OPEN ? "freeride" : get().gameMode;
     const isRace = mode === "race";
     set({
+      gameMode: mode,
       score: 0,
       scorePopup: 0,
       timeLeft: isRace ? 0 : INITIAL_TIME,
@@ -245,6 +251,18 @@ export const useSnowboardState = create<GameState>((set, get) => ({
       inHalfpipe: false,
     });
   },
+
+  beginLift: () => {
+    if (get().status !== "PLAYING") return;
+    set({ status: "LIFTING", trickLabel: "Teleférico" });
+  },
+
+  finishLift: () => {
+    if (get().status !== "LIFTING") return;
+    set({ status: "PLAYING", trickLabel: null, speed: INITIAL_SPEED });
+  },
+
+  returnToLobby: () => set({ status: "IDLE" }),
 
   resetRun: () => {
     const mode = get().gameMode;
@@ -332,7 +350,7 @@ export const useSnowboardState = create<GameState>((set, get) => ({
       flow: Math.min(FLOW_MAX, get().flow + 0.08),
     });
     const s = get();
-    if (s.gameMode === "race" && nextPassed >= s.gatesTotal) {
+    if (s.gameMode === "race" && !SANDBOX_OPEN && nextPassed >= s.gatesTotal) {
       get().finishRace();
     }
   },
@@ -353,12 +371,13 @@ export const useSnowboardState = create<GameState>((set, get) => ({
       flow: Math.max(0, s.flow - 0.1),
       trickLabel: "Gate miss",
     });
-    if (s.gameMode === "race" && resolved >= s.gatesTotal) {
+    if (s.gameMode === "race" && !SANDBOX_OPEN && resolved >= s.gatesTotal) {
       get().finishRace();
     }
   },
 
   finishRace: () => {
+    if (SANDBOX_OPEN) return;
     const s = get();
     if (s.status !== "PLAYING" || s.gameMode !== "race") return;
     const clock = raceClockSec(s.elapsedSec, s.racePenaltySec);
@@ -388,7 +407,7 @@ export const useSnowboardState = create<GameState>((set, get) => ({
         };
       }
       const nextTime = Math.max(0, state.timeLeft - timePenalty);
-      if (nextTime <= 0) {
+      if (!SANDBOX_OPEN && nextTime <= 0) {
         return {
           timeLeft: 0,
           flow: nextFlow,
@@ -410,7 +429,7 @@ export const useSnowboardState = create<GameState>((set, get) => ({
   tickTimer: () =>
     set((state) => {
       if (state.status !== "PLAYING") return state;
-      if (state.gameMode === "race") return state;
+      if (SANDBOX_OPEN || state.gameMode === "race") return state;
       if (state.timeLeft <= 1) {
         return { timeLeft: 0, status: "GAME_OVER" };
       }

@@ -2,6 +2,13 @@
 
 export type { SpawnAssetId } from "./config/assets";
 
+/**
+ * Sandbox temporário: pista aberta para construir o ambiente.
+ * Sem timer, sem Race, sem ranking/submit, sem spawns de competição.
+ * Voltar a `false` quando a competição for redefinida.
+ */
+export const SANDBOX_OPEN = true;
+
 export const PLAYER_Z = 0;
 export const INITIAL_TIME = 75;
 export const GATES_TOTAL = 20;
@@ -16,8 +23,8 @@ export const RACE_FINISH_BONUS = 400;
 export const RACE_MISS_PENALTY_SEC = 2.5;
 export const LINE_OFFSET_X = 16;
 
-export const TRACK_HALF_WIDTH = 42;
-export const PISTE_HALF_WIDTH = 9;
+export const TRACK_HALF_WIDTH = 56;
+export const PISTE_HALF_WIDTH = 16;
 
 export const MIN_SPEED = 0;
 export const STOP_SPEED = 0.32;
@@ -26,16 +33,18 @@ export const INITIAL_SPEED = 9;
 export const SPEED_TO_KMH = 2.8;
 
 /** Resposta de direção (rad/s² efetivo via yawVel) */
-export const STEER_RATE = 2.65;
-export const YAW_MAX = Math.PI / 2.05;
-export const YAW_DAMP = 1.65;
-export const STEER_SMOOTH = 6.2;
+export const STEER_RATE = 2.2;
+export const YAW_MAX = Math.PI / 2.35;
+export const YAW_DAMP = 1.85;
+export const STEER_SMOOTH = 5.4;
 
 export const DRAG = 0.42;
 export const CUT_PENALTY = 2.4;
 /** Freio: prancha de lado (hockey stop). Desacelera até 0. */
 export const SIDE_BRAKE = 8;
 export const SIDE_BRAKE_STEER = 11;
+/** Freio ao puxar para trás / tecla S (sem exigir prancha a 90°). */
+export const PULL_BRAKE = 15;
 
 export const AIR_GRAVITY = 16;
 export const JUMP_IMPULSE = 7.2;
@@ -80,9 +89,9 @@ export const COMBO_MULT_STEP = 0.2;
 export const COMBO_MULT_MAX = 4;
 
 export const CHUNK_LENGTH = 56;
-export const CHUNK_COUNT = 6;
-export const CHUNK_WIDTH = 96;
-export const HEIGHT_AMP = 1.2;
+export const CHUNK_COUNT = 8;
+export const CHUNK_WIDTH = 176;
+export const HEIGHT_AMP = 2.45;
 
 export const PLAYER_GROUND_OFFSET = 0.28;
 /** Altura do deck da prancha (pés do personagem) */
@@ -90,26 +99,47 @@ export const BOARD_DECK_Y = 0.08;
 /** Distância downhill inicial (hmZ) — largada em prateleira mais plana */
 export const START_SCROLL = 82;
 
+/** Distância da descida até a chegada (vale / estação). */
+export const RUN_FINISH_SCROLL = START_SCROLL + 420;
+export const RUN_PLAZA_END = RUN_FINISH_SCROLL + 18;
+export const LIFT_DURATION_SEC = 9.5;
+export const LIFT_BOARD_MAX_SPEED = 5.5;
+
 /** Carve vs derrapagem (Etapa 2) */
 export const GRIP_CARVE = 0.92;
 export const GRIP_SKID = 0.28;
 export const SKID_STEER_THRESH = 0.55;
 export const EDGE_PRESSURE = 1.15;
-export const FALL_LINE_GRAVITY = 9.5;
+export const FALL_LINE_GRAVITY = 11.2;
 
 export const TUCK_SPEED_BONUS = 3.5;
 export const MANEUVER_COOLDOWN = 0.55;
 
-export const CAMERA_ZOOM_MIN = 0.55;
-export const CAMERA_ZOOM_MAX = 1.8;
+export const CAMERA_ZOOM_MIN = 0.7;
+export const CAMERA_ZOOM_MAX = 1.7;
 export const CAMERA_ZOOM_DEFAULT = 1;
 
-/** Câmera mola (Etapa 4) — accel = k*(target-pos) - c*vel */
-export const CAM_SPRING_K = 28;
-export const CAM_SPRING_C = 9.5;
-export const CAM_LOOK_SPRING_K = 36;
-export const CAM_LOOK_SPRING_C = 11;
-export const CAM_FOV_BASE = 48;
+/** Vista aérea (GIF GMA): câmera alta, pista à frente, carve em S. */
+export const CAM_AERIAL = true;
+export const CAM_AERIAL_HEIGHT = 28;
+export const CAM_AERIAL_BACK = 18;
+export const CAM_AERIAL_LOOK_AHEAD = 26;
+export const CAM_AERIAL_LOOK_Y = -4.5;
+export const CAM_AERIAL_YAW_BLEND = 0.14;
+export const CAM_AERIAL_FOV = 44;
+
+/** Câmera follow 3ª pessoa — ancorada nas costas, mola + heading */
+export const CAM_SPRING_K = 18;
+export const CAM_SPRING_C = 8.4;
+export const CAM_LOOK_SPRING_K = 22;
+export const CAM_LOOK_SPRING_C = 9;
+export const CAM_YAW_SPRING_K = 10;
+export const CAM_YAW_SPRING_C = 6.2;
+export const CAM_FOLLOW_BACK = 5.2;
+export const CAM_FOLLOW_HEIGHT = 1.06;
+export const CAM_LOOK_AHEAD = 2.65;
+export const CAM_LOOK_Y = 0.9;
+export const CAM_FOV_BASE = 50;
 export const CAM_FOV_SPEED = 0.55;
 export const CAM_FOV_AIR = 8;
 export const CAM_FOV_SKID = 6;
@@ -120,8 +150,8 @@ export const CAM_FOV_SPRING_C = 12;
 export const VFX_SNOW_COUNT = 64;
 export const VFX_WIND_COUNT = 18;
 export const VFX_RUSH_COUNT = 28;
-export const VFX_TRACK_COUNT = 56;
-export const VFX_TRACK_SPAWN = 0.48;
+export const VFX_TRACK_COUNT = 128;
+export const VFX_TRACK_SPAWN = 0.28;
 export const VFX_SPRAY_POWDER = 96;
 export const VFX_SPRAY_ICE = 32;
 

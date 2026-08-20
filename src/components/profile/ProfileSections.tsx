@@ -36,8 +36,8 @@ import {
   isTeacherAccount,
   TeacherVerifiedBadge,
 } from "@/components/profile/TeacherVerifiedBadge";
+import { createClient } from "@/lib/supabase/client";
 
-const COLLAPSED_BADGE_LIMIT = 6;
 const BADGE_ICONS: Record<string, AppIcon> = {
   star: Star,
   flame: Flame,
@@ -147,6 +147,151 @@ function ProfileAvatar({
   );
 }
 
+const BIO_MAX_WORDS = 40;
+
+function countBioWords(text: string): number {
+  return text
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+}
+
+export function ProfileBioBlock({
+  bio,
+  isOwn,
+  onBioChange,
+}: {
+  bio: string | null | undefined;
+  isOwn?: boolean;
+  onBioChange?: (bio: string | null) => void;
+}) {
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState(bio ?? "");
+  const [saving, setSaving] = useState(false);
+  const [erro, setErro] = useState("");
+  const words = countBioWords(draft);
+  const overLimit = words > BIO_MAX_WORDS;
+  const canEdit = Boolean(isOwn && onBioChange);
+
+  if (!bio && !canEdit) return null;
+
+  async function salvar() {
+    if (!onBioChange || overLimit) return;
+    const next = draft.trim() || null;
+    if (next && countBioWords(next) > BIO_MAX_WORDS) {
+      setErro(`Máximo de ${BIO_MAX_WORDS} palavras.`);
+      return;
+    }
+    setSaving(true);
+    setErro("");
+    const supabase = createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) {
+      setSaving(false);
+      setErro("Faça login novamente.");
+      return;
+    }
+    const { error } = await supabase
+      .from("profiles")
+      .update({ bio: next })
+      .eq("id", user.id);
+    setSaving(false);
+    if (error) {
+      setErro("Não foi possível salvar.");
+      return;
+    }
+    onBioChange(next);
+    setEditing(false);
+  }
+
+  if (editing && canEdit) {
+    return (
+      <div className="mx-auto mb-4 w-full max-w-sm rounded-2xl border border-surface-border bg-surface-elevated px-3 py-2.5">
+        <textarea
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          rows={3}
+          maxLength={280}
+          placeholder="Escreva uma biografia curta…"
+          className="w-full resize-none bg-transparent text-sm text-foreground outline-none placeholder:text-muted"
+          aria-label="Biografia"
+        />
+        <div className="mt-1.5 flex items-center justify-between gap-2">
+          <span
+            className={`text-[10px] tabular-nums ${
+              overLimit ? "font-bold text-red-400" : "text-muted"
+            }`}
+          >
+            {words}/{BIO_MAX_WORDS} palavras
+          </span>
+          <div className="flex gap-1.5">
+            <button
+              type="button"
+              disabled={saving}
+              onClick={() => {
+                setDraft(bio ?? "");
+                setEditing(false);
+                setErro("");
+              }}
+              className="rounded-full border border-surface-border px-3 py-1 text-[11px] font-semibold text-muted"
+            >
+              Cancelar
+            </button>
+            <button
+              type="button"
+              disabled={saving || overLimit}
+              onClick={() => void salvar()}
+              className="rounded-full border border-accent/40 bg-accent/15 px-3 py-1 text-[11px] font-bold text-accent disabled:opacity-50"
+            >
+              {saving ? "…" : "Salvar"}
+            </button>
+          </div>
+        </div>
+        {erro ? <p className="mt-1 text-[10px] text-red-400">{erro}</p> : null}
+      </div>
+    );
+  }
+
+  if (bio) {
+    return (
+      <div className="mx-auto mb-4 flex w-full max-w-sm flex-col items-center gap-1.5">
+        <div className="w-full rounded-2xl border border-surface-border bg-surface-elevated px-3 py-2 text-center text-sm leading-snug text-muted">
+          {bio}
+        </div>
+        {canEdit ? (
+          <button
+            type="button"
+            onClick={() => {
+              setDraft(bio);
+              setEditing(true);
+            }}
+            className="text-[11px] font-semibold text-accent"
+          >
+            Editar biografia
+          </button>
+        ) : null}
+      </div>
+    );
+  }
+
+  return (
+    <div className="mb-4 flex justify-center">
+      <button
+        type="button"
+        onClick={() => {
+          setDraft("");
+          setEditing(true);
+        }}
+        className="rounded-full border border-accent/50 bg-accent/10 px-4 py-1.5 text-sm font-semibold text-accent"
+      >
+        + Adicionar biografia
+      </button>
+    </div>
+  );
+}
+
 export function ProfileHeader({
   profile,
   isOwn,
@@ -232,14 +377,6 @@ export function ProfileHeader({
           currentUrl={profile.avatar_url}
           onSaved={onAvatarChange}
         />
-      )}
-      {isOwn && !profile.bio && !onAvatarChange && (
-        <button className="text-sm text-accent border border-accent/50 rounded-full px-4 py-1.5">
-          + Adicionar Biografia
-        </button>
-      )}
-      {profile.bio && (
-        <p className="text-sm text-muted text-center max-w-xs">{profile.bio}</p>
       )}
     </motion.div>
   );
@@ -364,7 +501,7 @@ export function ProfileTurmaInfo({
       animate={{ opacity: 1, y: 0 }}
       className="mb-6"
     >
-      <h2 className="text-lg font-bold mb-3">Matrícula</h2>
+      <h2 className="text-lg font-bold mb-3">Informações</h2>
       <Card className="space-y-2 text-sm">
         {rows.map((r) => (
           <InfoRow key={r.label} label={r.label} value={r.value} />
@@ -498,9 +635,7 @@ export function CertList({ trilhas }: CertListProps) {
             </div>
             <div className="flex-1">
               <p className="font-medium">{t.trilha_nome}</p>
-              <p className="text-xs text-muted">
-                {t.licoes_concluidas}/{t.total_licoes} lições
-              </p>
+              <p className="text-xs text-muted tabular-nums">{t.percentual}%</p>
             </div>
             <div className="relative h-12 w-12">
               <svg className="h-12 w-12 -rotate-90" viewBox="0 0 36 36">
@@ -551,30 +686,100 @@ function badgeUnlockTime(b: BadgeDisplay): number {
   return Number.isFinite(t) ? t : 0;
 }
 
+function badgeCriterioTipo(b: BadgeDisplay): string | null {
+  const c = b.criterio as { tipo?: unknown } | null;
+  return typeof c?.tipo === "string" && c.tipo ? c.tipo : null;
+}
+
+function badgeCriterioValor(b: BadgeDisplay): number {
+  const c = b.criterio as { valor?: unknown } | null;
+  const n = Number(c?.valor);
+  return Number.isFinite(n) ? n : 0;
+}
+
+/** Em ranking (posição), menor valor = melhor. */
+function badgeLowerIsBetter(tipo: string | null): boolean {
+  return tipo === "arena_posicao";
+}
+
+function sortBadgesByTier(
+  list: BadgeDisplay[],
+  preferHighest: boolean
+): BadgeDisplay[] {
+  return [...list].sort((a, b) => {
+    const tipo = badgeCriterioTipo(a) ?? badgeCriterioTipo(b);
+    const va = badgeCriterioValor(a);
+    const vb = badgeCriterioValor(b);
+    const lowerBetter = badgeLowerIsBetter(tipo);
+    if (preferHighest) {
+      if (lowerBetter) return va - vb;
+      return vb - va;
+    }
+    if (lowerBetter) return vb - va;
+    return va - vb;
+  });
+}
+
+type BadgeSeries = {
+  key: string;
+  featured: BadgeDisplay;
+  rest: BadgeDisplay[];
+};
+
 /**
- * Collapsed preview: 1ª conquista (mais antiga) + até 5 mais recentes,
- * sem duplicar; completa com as seguintes mais recentes até 6.
+ * Agrupa conquistas do mesmo `criterio.tipo` (só muda a quantidade).
+ * Desbloqueadas: maior no topo; bloqueadas: próxima meta no topo.
  */
-function selectCollapsedBadges(unlocked: BadgeDisplay[]): BadgeDisplay[] {
-  if (unlocked.length <= COLLAPSED_BADGE_LIMIT) return unlocked;
+function buildBadgeSeries(
+  list: BadgeDisplay[],
+  mode: "unlocked" | "locked"
+): BadgeSeries[] {
+  const buckets = new Map<string, BadgeDisplay[]>();
+  const singles: BadgeDisplay[] = [];
 
-  const byOldest = [...unlocked].sort(
-    (a, b) => badgeUnlockTime(a) - badgeUnlockTime(b)
-  );
-  const first = byOldest[0];
-  const byNewest = [...byOldest].reverse();
-
-  const selected: BadgeDisplay[] = [first];
-  const seen = new Set([first.id]);
-
-  for (const badge of byNewest) {
-    if (selected.length >= COLLAPSED_BADGE_LIMIT) break;
-    if (seen.has(badge.id)) continue;
-    selected.push(badge);
-    seen.add(badge.id);
+  for (const b of list) {
+    const tipo = badgeCriterioTipo(b);
+    if (!tipo) {
+      singles.push(b);
+      continue;
+    }
+    const arr = buckets.get(tipo) ?? [];
+    arr.push(b);
+    buckets.set(tipo, arr);
   }
 
-  return selected;
+  const series: BadgeSeries[] = [];
+  for (const [tipo, items] of buckets) {
+    if (items.length === 1) {
+      series.push({ key: tipo, featured: items[0]!, rest: [] });
+      continue;
+    }
+    const ordered = sortBadgesByTier(items, mode === "unlocked");
+    series.push({
+      key: tipo,
+      featured: ordered[0]!,
+      rest: ordered.slice(1),
+    });
+  }
+
+  for (const b of singles) {
+    series.push({ key: b.id, featured: b, rest: [] });
+  }
+
+  if (mode === "unlocked") {
+    series.sort(
+      (a, b) => badgeUnlockTime(b.featured) - badgeUnlockTime(a.featured)
+    );
+  } else {
+    series.sort((a, b) => {
+      const ta = badgeCriterioTipo(a.featured) ?? a.featured.slug;
+      const tb = badgeCriterioTipo(b.featured) ?? b.featured.slug;
+      if (ta !== tb) return ta.localeCompare(tb);
+      return badgeCriterioValor(a.featured) - badgeCriterioValor(b.featured);
+    });
+  }
+
+  return series;
 }
 
 interface BadgesListProps {
@@ -655,6 +860,78 @@ function LockedBadgeRow({ badge: b }: { badge: BadgeDisplay }) {
   );
 }
 
+function BadgeSeriesBlock({
+  series,
+  mode,
+  isOwn,
+  coletando,
+  onColetar,
+}: {
+  series: BadgeSeries;
+  mode: "unlocked" | "locked";
+  isOwn: boolean;
+  coletando: boolean;
+  onColetar?: (badgeId: string) => void | Promise<void>;
+}) {
+  const [open, setOpen] = useState(false);
+  const { featured, rest } = series;
+  const pendentesRest = rest.filter((b) => !b.moedas_coletadas).length;
+
+  return (
+    <div className="flex flex-col gap-1.5">
+      {mode === "unlocked" ? (
+        <UnlockedBadgeRow
+          badge={featured}
+          isOwn={isOwn}
+          coletando={coletando}
+          onColetar={onColetar}
+        />
+      ) : (
+        <LockedBadgeRow badge={featured} />
+      )}
+      {rest.length > 0 && (
+        <>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            className="mx-1 flex items-center justify-between gap-2 rounded-lg border border-surface-border/70 bg-surface/50 px-3 py-1.5 text-left text-[11px] font-semibold text-muted hover:text-foreground"
+            aria-expanded={open}
+          >
+            <span>
+              {open
+                ? "Ocultar níveis desta série"
+                : mode === "unlocked"
+                  ? `Ver outras ${rest.length} desta série`
+                  : `Ver outras ${rest.length} metas`}
+              {mode === "unlocked" && !open && pendentesRest > 0 && isOwn
+                ? ` · ${pendentesRest} p/ coletar`
+                : ""}
+            </span>
+            {open ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+          </button>
+          {open &&
+            rest.map((b) =>
+              mode === "unlocked" ? (
+                <motion.div key={b.id} variants={fadeInUp} layout>
+                  <UnlockedBadgeRow
+                    badge={b}
+                    isOwn={isOwn}
+                    coletando={coletando}
+                    onColetar={onColetar}
+                  />
+                </motion.div>
+              ) : (
+                <motion.div key={b.id} variants={fadeInUp} layout>
+                  <LockedBadgeRow badge={b} />
+                </motion.div>
+              )
+            )}
+        </>
+      )}
+    </div>
+  );
+}
+
 export function BadgesList({
   badges,
   totalCount,
@@ -663,16 +940,12 @@ export function BadgesList({
   onColetarTodas,
   coletando = false,
 }: BadgesListProps) {
-  const [expanded, setExpanded] = useState(false);
   const desbloqueadas = badges.filter((b) => b.desbloqueado);
   const bloqueadas = badges.filter((b) => !b.desbloqueado);
   const pendentes = desbloqueadas.filter((b) => !b.moedas_coletadas);
   const total = totalCount ?? badges.length;
-  const canCollapse = desbloqueadas.length > COLLAPSED_BADGE_LIMIT;
-  const visibleUnlocked =
-    expanded || !canCollapse
-      ? desbloqueadas
-      : selectCollapsedBadges(desbloqueadas);
+  const unlockedSeries = buildBadgeSeries(desbloqueadas, "unlocked");
+  const lockedSeries = buildBadgeSeries(bloqueadas, "locked");
 
   return (
     <motion.div
@@ -719,10 +992,11 @@ export function BadgesList({
                 Desbloqueadas
               </p>
               <div className="flex flex-col gap-2">
-                {visibleUnlocked.map((b) => (
-                  <motion.div key={b.id} variants={fadeInUp} layout>
-                    <UnlockedBadgeRow
-                      badge={b}
+                {unlockedSeries.map((s) => (
+                  <motion.div key={s.key} variants={fadeInUp} layout>
+                    <BadgeSeriesBlock
+                      series={s}
+                      mode="unlocked"
                       isOwn={isOwn}
                       coletando={coletando}
                       onColetar={onColetar}
@@ -730,26 +1004,6 @@ export function BadgesList({
                   </motion.div>
                 ))}
               </div>
-              {canCollapse && (
-                <button
-                  type="button"
-                  onClick={() => setExpanded((e) => !e)}
-                  className="mt-3 mx-auto flex items-center gap-1.5 text-sm font-medium text-accent"
-                  aria-expanded={expanded}
-                >
-                  {expanded ? (
-                    <>
-                      Ver menos
-                      <ChevronUp size={16} />
-                    </>
-                  ) : (
-                    <>
-                      Ver todas desbloqueadas
-                      <ChevronDown size={16} />
-                    </>
-                  )}
-                </button>
-              )}
             </div>
           )}
           {desbloqueadas.length === 0 && (
@@ -766,9 +1020,14 @@ export function BadgesList({
                 A desbloquear
               </p>
               <div className="flex flex-col gap-2">
-                {bloqueadas.map((b) => (
-                  <motion.div key={b.id} variants={fadeInUp} layout>
-                    <LockedBadgeRow badge={b} />
+                {lockedSeries.map((s) => (
+                  <motion.div key={s.key} variants={fadeInUp} layout>
+                    <BadgeSeriesBlock
+                      series={s}
+                      mode="locked"
+                      isOwn={isOwn}
+                      coletando={coletando}
+                    />
                   </motion.div>
                 ))}
               </div>

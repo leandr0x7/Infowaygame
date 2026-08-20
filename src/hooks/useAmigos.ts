@@ -135,6 +135,28 @@ export function useAmigos() {
     [supabase, refresh]
   );
 
+  const removerAmigo = useCallback(
+    async (amigoId: string) => {
+      setErro("");
+      const { data, error } = await supabase.rpc("remover_amizade", {
+        p_amigo_id: amigoId,
+      });
+      if (error) {
+        setErro("Não foi possível remover o amigo.");
+        return { success: false, error: "Não foi possível remover o amigo." };
+      }
+      const payload = data as { success: boolean; error?: string };
+      if (!payload.success) {
+        const msg = payload.error ?? "Não foi possível remover.";
+        setErro(msg);
+        return { success: false, error: msg };
+      }
+      await refresh();
+      return { success: true };
+    },
+    [supabase, refresh]
+  );
+
   return {
     amigos,
     pendentes,
@@ -144,6 +166,7 @@ export function useAmigos() {
     buscarPorCodigo,
     solicitarAmizade,
     responderPedido,
+    removerAmigo,
     clearErro: () => setErro(""),
   };
 }

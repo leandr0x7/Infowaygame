@@ -5,9 +5,13 @@ import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import type { PhysicsRef } from "../useSnowboardPhysics";
 
-const SEGMENTS = 36;
+const SEGMENTS = 40;
+const CARVE_ON = 0.36;
+const CARVE_OFF = 0.22;
 
-/** Fita translúcida atrás do rider (carve no chão, rastro no ar). Ref 01/02. */
+/**
+ * Ribbon azul translúcido só em curva fechada (carve), como gelo cortado.
+ */
 export function CarveTrail({
   physicsRef,
   playing,
@@ -32,59 +36,81 @@ export function CarveTrail({
   const history = useRef<{ x: number; y: number; z: number; yaw: number }[]>(
     []
   );
+  const carving = useRef(false);
+  const fade = useRef(0);
 
-  useFrame(() => {
+  useFrame((_, delta) => {
     if (!mesh.current) return;
     const p = physicsRef.current;
     if (!playing) {
       mesh.current.visible = false;
       history.current = [];
+      carving.current = false;
+      fade.current = 0;
       return;
     }
-    const speed01 = Math.min(1, p.speed / 22);
-    const carve = Math.abs(p.lean) + p.slip * 0.6 + p.brake * 0.8;
-    const show = speed01 > 0.05 || p.airborne || p.brake > 0.18;
-    mesh.current.visible = show;
-    if (!show) return;
 
-    history.current.push({
-      x: p.playerX,
-      y: p.playerY + (p.airborne ? 0.35 : 0.08),
-      z: -p.worldScroll,
-      yaw: p.yaw,
-    });
-    if (history.current.length > SEGMENTS) history.current.shift();
-    while (history.current.length < 2) {
-      history.current.unshift({ ...history.current[0]! });
+    const carveAmt =
+      Math.abs(p.lean) * 0.85 +
+      Math.abs(p.yaw) * 0.7 +
+      Math.abs(p.steer) * 0.55 +
+      p.brake * 0.35;
+    const want =
+      !p.airborne &&
+      !p.grinding &&
+      p.speed > 3.2 &&
+      carveAmt > (carving.current ? CARVE_OFF : CARVE_ON);
+    carving.current = want;
+
+    const fadeTarget = want ? Math.min(1, 0.35 + carveAmt * 0.7) : 0;
+    fade.current += (fadeTarget - fade.current) * Math.min(1, 10 * delta);
+
+    if (want) {
+      history.current.push({
+        x: p.playerX,
+        y: p.playerY + 0.06,
+        z: -p.worldScroll,
+        yaw: p.yaw,
+      });
+      if (history.current.length > SEGMENTS) history.current.shift();
+    } else if (fade.current < 0.04) {
+      history.current = [];
+      mesh.current.visible = false;
+      return;
     }
 
+    if (history.current.length < 2) {
+      mesh.current.visible = false;
+      return;
+    }
+
+    mesh.current.visible = true;
     const pos = mesh.current.geometry.attributes
       .position as THREE.BufferAttribute;
-    const halfW = p.airborne ? 0.22 + speed01 * 0.12 : 0.16 + carve * 0.28;
+    const halfW = 0.14 + carveAmt * 0.22;
+    const n = history.current.length;
     for (let i = 0; i < SEGMENTS; i++) {
       const src =
         history.current[
-          Math.min(
-            history.current.length - 1,
-            Math.floor((i / (SEGMENTS - 1)) * (history.current.length - 1))
-          )
+          Math.min(n - 1, Math.floor((i / (SEGMENTS - 1)) * (n - 1)))
         ]!;
       const nx = Math.cos(src.yaw);
       const nz = Math.sin(src.yaw);
-      pos.setXYZ(i * 2, src.x - nx * halfW, src.y, src.z - nz * halfW);
-      pos.setXYZ(i * 2 + 1, src.x + nx * halfW, src.y, src.z + nz * halfW);
+      const taper = i / (SEGMENTS - 1);
+      const w = halfW * (0.25 + taper * 0.75);
+      pos.setXYZ(i * 2, src.x - nx * w, src.y, src.z - nz * w);
+      pos.setXYZ(i * 2 + 1, src.x + nx * w, src.y, src.z + nz * w);
     }
     pos.needsUpdate = true;
-    mesh.current.geometry.computeVertexNormals();
     const mat = mesh.current.material as THREE.MeshBasicMaterial;
-    mat.opacity = p.airborne ? 0.22 + speed01 * 0.18 : 0.28 + carve * 0.25;
-    mat.color.set(p.airborne ? "#7dd3fc" : "#67e8f9");
+    mat.opacity = 0.18 + fade.current * 0.42;
+    mat.color.set("#5ee7f7");
   });
 
   return (
-    <mesh ref={mesh} geometry={geo} frustumCulled={false}>
+    <mesh ref={mesh} geometry={geo} frustumCulled={false} visible={false}>
       <meshBasicMaterial
-        color="#67e8f9"
+        color="#5ee7f7"
         transparent
         opacity={0.35}
         depthWrite={false}

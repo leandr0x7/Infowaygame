@@ -7,6 +7,9 @@ Referências oficiais (não apagar). O alvo visual é **low poly limpo**, não r
 | `01-carve-rastro-spray.png` | Alvo de **carve**: rastro em fita azul, spray de neve, luz dourada, sombras longas, HUD em barra de vidro. |
 | `02-salto-aura-combo.png` | Alvo de **salto**: aura no ar, partículas de movimento, câmera abaixo/atrás, combo flutuando, aviso no topo. |
 | `03-estado-atual.png` | Baseline recente: low poly e HUD já existem; falta spray, rastro, sombras e fluidez. |
+| `04-gma-estacao.png` | Estação / teleférico / pessoas (Grand Mountain Adventure). |
+| `05-gma-carve-rastro.png` | Sulco no chão + corpo inclinando na curva. |
+| `gma-14/` | Série de 14 prints GMA (`README.md` na pasta). Etapa atual: **01** face ondulada. |
 
 Fora da Arena e de `atividades`. Só `/jogo/snowboard`.
 

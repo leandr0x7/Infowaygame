@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import type { BoardAsset } from "../config/assets";
+import { useCastShadows } from "../useShadowQuality";
 
 interface SnowboardBoardProps {
   board: BoardAsset;
@@ -45,6 +46,7 @@ function pickFlatOrientation(inner: THREE.Group) {
 export function SnowboardBoard({ board }: SnowboardBoardProps) {
   const { scene } = useGLTF(board.path);
   const [ox, oy, oz] = board.boardOffset;
+  const cast = useCastShadows();
 
   const prepared = useMemo(() => {
     const root = new THREE.Group();
@@ -101,6 +103,13 @@ export function SnowboardBoard({ board }: SnowboardBoardProps) {
     void fitSize;
     return root;
   }, [scene, board.color]);
+
+  useEffect(() => {
+    prepared.traverse((child) => {
+      if (!(child as THREE.Mesh).isMesh) return;
+      (child as THREE.Mesh).castShadow = cast;
+    });
+  }, [prepared, cast]);
 
   return (
     <group position={[ox, oy, oz]} rotation={[0, 0, 0]}>

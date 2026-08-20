@@ -1,5 +1,9 @@
 export type ManeuverId =
   | "jump"
+  | "jump_tap"
+  | "brake"
+  | "steer_left"
+  | "steer_right"
   | "spin_left"
   | "spin_right"
   | "tuck"

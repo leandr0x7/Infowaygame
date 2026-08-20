@@ -19,6 +19,7 @@ import {
   HIT_Z,
   PISTE_HALF_WIDTH,
   RACE_GATE_INTERVAL_SEC,
+  SANDBOX_OPEN,
   SPAWN_INTERVAL_SEC,
 } from "../constants";
 import { sampleDecorHeight, sampleLineCenterX } from "../lib/heightmap";
@@ -85,7 +86,7 @@ export function WorldEntities({ physicsRef }: { physicsRef: PhysicsRef }) {
   }, [status, gameMode]);
 
   useFrame((_, delta) => {
-    if (status !== "PLAYING") return;
+    if (status !== "PLAYING" || SANDBOX_OPEN) return;
     const playerX = physicsRef.current.playerX;
     const scroll = physicsRef.current.worldScroll;
     const playerZ = -scroll;

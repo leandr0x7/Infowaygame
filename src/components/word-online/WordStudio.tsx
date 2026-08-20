@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import {
   FilePlus,
@@ -9,15 +9,22 @@ import {
   Save,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
-import { useKeyboardOpen } from "@/hooks/useKeyboardOpen";
+import { useKeyboardInset, useKeyboardOpen } from "@/hooks/useKeyboardOpen";
 import { WordPageSetup } from "@/components/word-online/WordPageSetup";
 import { WordInsertRibbon } from "@/components/word-online/WordInsertRibbon";
 import { WordDesignRibbon } from "@/components/word-online/WordDesignRibbon";
 import { WordHomeRibbon } from "@/components/word-online/WordHomeRibbon";
+import { WordPictureRibbon } from "@/components/word-online/WordPictureRibbon";
+import { WordReferencesRibbon } from "@/components/word-online/WordReferencesRibbon";
 import {
   applyBookmark,
   bookmarkFromRange,
   exec,
+  applyWordImageFreeOffset,
+  applyWordCustomStyle,
+  isWordImageFree,
+  insertOrUpdateWordToc,
+  moveWordImageToPoint,
   readSelectionFormat,
   selectionHasText,
   selectionIsInEditor,
@@ -37,7 +44,7 @@ import {
 } from "@/lib/data/documentos-word";
 
 type Sheet = "none" | "file" | "save";
-type RibbonTab = "inicio" | "inserir" | "design" | "layout";
+type RibbonTab = "inicio" | "inserir" | "design" | "layout" | "referencia";
 type SaveKind = "pdf" | "doc";
 
 async function fileToDataUrl(file: File): Promise<string> {
@@ -83,9 +90,13 @@ function wrapWordFile(
 <style>
 @page{size:${w}mm ${h}mm;margin:${marginCm}cm}
 body{font-family:${layout.bodyFont},Calibri,Arial,sans-serif;line-height:1.5;color:#222;background:${layout.pageColor};column-count:${layout.columns};column-gap:1.2rem${border ? `;border:${border}` : ""}}
-h1,h2{font-family:${layout.headingFont},Calibri,sans-serif;color:${layout.headingColor}}
+h1,h2,h3{font-family:${layout.headingFont},Calibri,sans-serif;color:${layout.headingColor}}
 img{max-width:100%;height:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px}
-h1{font-size:22pt}h2{font-size:16pt}.page-break{break-after:page;page-break-after:always}
+h1{font-size:22pt}h2{font-size:16pt}h3{font-size:14pt;font-weight:600;font-style:italic}
+.page-break{break-after:page;page-break-after:always}
+.word-toc{border:1px solid #c5d3e8;background:#f7faff;padding:10px 12px;margin:0 0 12px}
+.word-toc-title{margin:0 0 6px;font-size:12pt}
+.word-toc a{color:#1b4f8a;text-decoration:none}
 </style></head>
 <body>${inner}</body></html>`;
 }
@@ -126,8 +137,10 @@ async function exportPageToPdf(
     const pagePxH = canvas.width * (h / w);
     let y = 0;
     let pageIndex = 0;
-    while (y < canvas.height - 0.5) {
-      const sliceH = Math.min(pagePxH, canvas.height - y);
+    while (y < canvas.height - 2) {
+      const leftover = canvas.height - y;
+      if (leftover < pagePxH * 0.04) break;
+      const sliceH = Math.min(pagePxH, leftover);
       const slice = document.createElement("canvas");
       slice.width = canvas.width;
       slice.height = Math.max(1, Math.round(sliceH));
@@ -172,6 +185,7 @@ interface WordStudioProps {
 export function WordStudio({ doc }: WordStudioProps) {
   const router = useRouter();
   const keyboardOpen = useKeyboardOpen();
+  const keyboardInset = useKeyboardInset();
   const editorRef = useRef<HTMLDivElement>(null);
   const pageRef = useRef<HTMLDivElement>(null);
   const imageInputRef = useRef<HTMLInputElement>(null);
@@ -203,6 +217,40 @@ export function WordStudio({ doc }: WordStudioProps) {
   const [saveBusy, setSaveBusy] = useState(false);
   const [saveError, setSaveError] = useState("");
   const [selectHint, setSelectHint] = useState(false);
+  const [actionHint, setActionHint] = useState("");
+  const [selectedImg, setSelectedImg] = useState<HTMLImageElement | null>(
+    null
+  );
+  const [, setPicRev] = useState(0);
+  const measureRef = useRef<HTMLDivElement>(null);
+  const [pageBox, setPageBox] = useState({ h: 420, pad: 32 });
+  const imgDrag = useRef<{
+    img: HTMLImageElement;
+    startX: number;
+    startY: number;
+    origLeft: number;
+    origTop: number;
+    moved: boolean;
+    free: boolean;
+  } | null>(null);
+  const { w: pageW, h: pageH } = paperSizeMm(layout.paper, layout.orientation);
+  const marginCm = WORD_MARGIN_CM[layout.margins]?.pad ?? 2.54;
+
+  useLayoutEffect(() => {
+    const el = measureRef.current;
+    if (!el) return;
+    const sync = () => {
+      const w = el.clientWidth;
+      if (w < 8) return;
+      const h = Math.round(w * (pageH / pageW));
+      const pad = (marginCm * 10 / pageW) * w;
+      setPageBox({ h, pad });
+    };
+    sync();
+    const ro = new ResizeObserver(sync);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [pageW, pageH, marginCm]);
 
   useEffect(() => {
     if (editorRef.current) {
@@ -329,6 +377,49 @@ export function WordStudio({ doc }: WordStudioProps) {
     void persist({ layout: next });
   }
 
+  function createCustomStyle(nome: string) {
+    const id =
+      typeof crypto !== "undefined" && "randomUUID" in crypto
+        ? crypto.randomUUID()
+        : `st-${Date.now()}`;
+    const style = {
+      id,
+      nome: nome.slice(0, 40),
+      fontFamily: fmt.fontFamily || layout.bodyFont || "Calibri",
+      fontSize: Number(fmt.fontSize) || 12,
+      color: fmt.color || "#222222",
+      bold: Boolean(fmt.bold),
+      italic: Boolean(fmt.italic),
+      underline: Boolean(fmt.underline),
+    };
+    const nextStyles = [...(layout.customStyles ?? []), style].slice(0, 24);
+    patchLayout({ customStyles: nextStyles });
+    apply((root) => applyWordCustomStyle(style, root), "block");
+  }
+
+  function flashActionHint(msg: string) {
+    setActionHint(msg);
+    if (hintTimer.current) clearTimeout(hintTimer.current);
+    hintTimer.current = setTimeout(() => setActionHint(""), 3200);
+  }
+
+  function handleToc(updateOnly: boolean) {
+    const root = editorRef.current;
+    if (!root) return;
+    const existing = root.querySelector("[data-word-toc]");
+    if (updateOnly && !existing) {
+      flashActionHint("Insira um sumário primeiro.");
+      return;
+    }
+    const ok = insertOrUpdateWordToc(root);
+    if (!ok) {
+      flashActionHint("Coloque Título 1, 2 ou Subtítulo no texto.");
+      return;
+    }
+    htmlRef.current = root.innerHTML;
+    queueSave();
+  }
+
   useEffect(() => {
     tituloRef.current = titulo;
   }, [titulo]);
@@ -381,8 +472,11 @@ export function WordStudio({ doc }: WordStudioProps) {
       document.execCommand(
         "insertHTML",
         false,
-        `<img src="${src}" alt="" style="max-width:100%;height:auto" />`
+        `<img class="word-doc-img" src="${src}" alt="" style="width:50%;max-width:100%;height:auto;display:inline" data-wrap="inline" />`
       );
+      const imgs = root.querySelectorAll("img");
+      const last = imgs[imgs.length - 1];
+      if (last instanceof HTMLImageElement) selectPicture(last);
     }, "insert");
     setSheet("none");
   }
@@ -451,8 +545,63 @@ export function WordStudio({ doc }: WordStudioProps) {
     }
   }
 
-  const { w: pageW, h: pageH } = paperSizeMm(layout.paper, layout.orientation);
-  const marginCm = WORD_MARGIN_CM[layout.margins]?.pad ?? 2.54;
+  function selectPicture(img: HTMLImageElement | null) {
+    setSelectedImg((prev) => {
+      if (prev && prev !== img) prev.classList.remove("word-pic-on");
+      return img;
+    });
+    if (img) img.classList.add("word-pic-on");
+  }
+
+  function bumpPicture() {
+    setPicRev((n) => n + 1);
+    htmlRef.current = editorRef.current?.innerHTML ?? htmlRef.current;
+    queueSave();
+  }
+
+  useEffect(() => {
+    function onMove(e: PointerEvent) {
+      const d = imgDrag.current;
+      const root = editorRef.current;
+      if (!d || !root) return;
+      const dx = e.clientX - d.startX;
+      const dy = e.clientY - d.startY;
+      if (!d.moved && Math.hypot(dx, dy) < 6) return;
+      d.moved = true;
+      if (d.free) {
+        applyWordImageFreeOffset(root, d.img, d.origLeft + dx, d.origTop + dy);
+      } else {
+        d.img.style.opacity = "0.55";
+        d.img.style.pointerEvents = "none";
+      }
+      e.preventDefault();
+    }
+
+    function onUp(e: PointerEvent) {
+      const d = imgDrag.current;
+      const root = editorRef.current;
+      imgDrag.current = null;
+      if (!d || !root) return;
+      d.img.style.opacity = "";
+      d.img.style.pointerEvents = "";
+      if (!d.moved) return;
+      if (d.free) {
+        bumpPicture();
+        return;
+      }
+      const ok = moveWordImageToPoint(root, d.img, e.clientX, e.clientY);
+      if (ok) bumpPicture();
+    }
+
+    window.addEventListener("pointermove", onMove, { passive: false });
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+    };
+  }, []);
 
   return (
     <div
@@ -476,9 +625,28 @@ export function WordStudio({ doc }: WordStudioProps) {
           .word-studio-scroll { overflow: visible !important; background: white !important; padding: 0 !important; }
           .word-studio-page { box-shadow: none !important; margin: 0 !important; width: auto !important; min-height: auto !important; }
         }
-        .word-studio-page h1, .word-studio-page h2 {
+        .word-studio-page h1, .word-studio-page h2, .word-studio-page h3 {
           font-family: ${layout.headingFont}, Calibri, sans-serif;
           color: ${layout.headingColor};
+        }
+        .word-studio-page h3 {
+          font-size: 14pt;
+          font-weight: 600;
+          font-style: italic;
+        }
+        .word-studio-page .word-toc {
+          border: 1px solid #c5d3e8;
+          background: #f7faff;
+          padding: 10px 12px;
+          margin: 0 0 12px;
+        }
+        .word-studio-page .word-toc-title {
+          margin: 0 0 6px;
+          font-size: 12pt;
+        }
+        .word-studio-page .word-toc a {
+          color: #1b4f8a;
+          text-decoration: none;
         }
         .word-studio-capturing .page-break {
           border: none !important;
@@ -489,9 +657,25 @@ export function WordStudio({ doc }: WordStudioProps) {
           user-select: none;
           -webkit-user-select: none;
         }
+        .word-studio-page img.word-pic-on {
+          outline: 2px solid #2b579a;
+          outline-offset: 2px;
+          cursor: grab;
+          touch-action: none;
+        }
+        .word-studio-page img.word-pic-on:active {
+          cursor: grabbing;
+        }
+        .word-studio-capturing img.word-pic-on {
+          outline: none !important;
+          outline-offset: 0 !important;
+        }
+        .word-studio-page [contenteditable] {
+          position: relative;
+        }
       `}</style>
 
-      {!keyboardOpen && (
+      {(!keyboardOpen || sheet !== "none") && (
         <div className="word-studio-chrome shrink-0 bg-[#2b579a] text-white">
           <div className="flex items-center gap-1 px-2 py-1">
             <button
@@ -531,6 +715,7 @@ export function WordStudio({ doc }: WordStudioProps) {
                 ["inserir", "Inserir"],
                 ["design", "Design"],
                 ["layout", "Layout"],
+                ["referencia", "Referência"],
               ] as const
             ).map(([id, label]) => (
               <button
@@ -540,6 +725,7 @@ export function WordStudio({ doc }: WordStudioProps) {
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => {
                   rememberRange();
+                  selectPicture(null);
                   if (id === "file") setSheet("file");
                   else {
                     setSheet("none");
@@ -560,11 +746,16 @@ export function WordStudio({ doc }: WordStudioProps) {
         </div>
       )}
 
-      {!keyboardOpen && tab === "inicio" && sheet === "none" && (
-        <WordHomeRibbon fmt={fmt} apply={apply} />
+      {!keyboardOpen && !selectedImg && tab === "inicio" && sheet === "none" && (
+        <WordHomeRibbon
+          fmt={fmt}
+          customStyles={layout.customStyles ?? []}
+          onCreateStyle={createCustomStyle}
+          apply={apply}
+        />
       )}
 
-      {!keyboardOpen && tab === "inserir" && sheet === "none" && (
+      {!keyboardOpen && !selectedImg && tab === "inserir" && sheet === "none" && (
         <WordInsertRibbon
           onGallery={() => imageInputRef.current?.click()}
           onCamera={() => cameraInputRef.current?.click()}
@@ -574,27 +765,42 @@ export function WordStudio({ doc }: WordStudioProps) {
         />
       )}
 
-      {!keyboardOpen && tab === "design" && sheet === "none" && (
+      {!keyboardOpen && !selectedImg && tab === "design" && sheet === "none" && (
         <WordDesignRibbon layout={layout} onChange={patchLayout} />
       )}
 
-      {!keyboardOpen && tab === "layout" && sheet === "none" && (
+      {!keyboardOpen && !selectedImg && tab === "layout" && sheet === "none" && (
         <WordPageSetup layout={layout} onChange={patchLayout} />
+      )}
+
+      {!keyboardOpen && !selectedImg && tab === "referencia" && sheet === "none" && (
+        <WordReferencesRibbon
+          onInsertToc={() => handleToc(false)}
+          onUpdateToc={() => handleToc(true)}
+        />
+      )}
+
+      {selectedImg && sheet === "none" && (
+        <WordPictureRibbon img={selectedImg} onChange={bumpPicture} />
       )}
 
       <div className="word-studio-scroll min-h-0 flex-1 overflow-y-auto bg-[#cfcfcf] px-2 py-3">
         <div
-          ref={pageRef}
-          className="word-studio-page mx-auto"
-          style={{
-            width: `min(100%, ${pageW}mm)`,
-            minHeight: `max(70vh, calc(min(100%, ${pageW}mm) * ${pageH / pageW}))`,
-            padding: `${marginCm}cm`,
-            background: layout.pageColor,
-            border: wordPageBorderCss(layout.pageBorder, layout.pageBorderColor),
-            boxShadow: wordPageBoxShadow(layout.pageBorder),
-          }}
+          ref={measureRef}
+          className="mx-auto w-full"
+          style={{ maxWidth: `${pageW}mm` }}
         >
+          <div
+            ref={pageRef}
+            className="word-studio-page box-border w-full"
+            style={{
+              minHeight: pageBox.h,
+              padding: pageBox.pad,
+              background: layout.pageColor,
+              border: wordPageBorderCss(layout.pageBorder, layout.pageBorderColor),
+              boxShadow: wordPageBoxShadow(layout.pageBorder),
+            }}
+          >
           <div
             ref={editorRef}
             contentEditable
@@ -603,33 +809,68 @@ export function WordStudio({ doc }: WordStudioProps) {
             aria-label="Documento"
             onPointerUp={rememberRange}
             onKeyUp={rememberRange}
+            onPointerDown={(e) => {
+              const t = e.target;
+              if (t instanceof HTMLImageElement) {
+                e.preventDefault();
+                selectPicture(t);
+                const free = isWordImageFree(t.dataset.wrap);
+                if (free && t.style.position !== "absolute") {
+                  const root = editorRef.current;
+                  if (root) {
+                    const rb = root.getBoundingClientRect();
+                    const ib = t.getBoundingClientRect();
+                    t.style.position = "absolute";
+                    t.style.left = `${ib.left - rb.left}px`;
+                    t.style.top = `${ib.top - rb.top}px`;
+                    t.style.margin = "0";
+                  }
+                }
+                imgDrag.current = {
+                  img: t,
+                  startX: e.clientX,
+                  startY: e.clientY,
+                  origLeft: Number.parseFloat(t.style.left) || 0,
+                  origTop: Number.parseFloat(t.style.top) || 0,
+                  moved: false,
+                  free,
+                };
+                return;
+              }
+              selectPicture(null);
+            }}
             onInput={() => {
               htmlRef.current = editorRef.current?.innerHTML ?? htmlRef.current;
               setFmt(readSelectionFormat());
               queueSave();
+              if (selectedImg && !editorRef.current?.contains(selectedImg)) {
+                selectPicture(null);
+              }
             }}
             style={{
+              position: "relative",
               columnCount: layout.columns,
               columnGap: "1.2rem",
-              minHeight: "50vh",
+              minHeight: Math.max(48, pageBox.h - pageBox.pad * 2),
               fontFamily: `${layout.bodyFont}, Calibri, Arial, sans-serif`,
             }}
-            className="outline-none [&_a]:text-blue-700 [&_a]:underline [&_h1]:mb-2 [&_h1]:text-[22pt] [&_h1]:font-bold [&_h2]:mb-2 [&_h2]:text-[16pt] [&_h2]:font-bold [&_li]:ml-5 [&_p]:mb-2"
+            className="outline-none [&_a]:text-blue-700 [&_a]:underline [&_h1]:mb-2 [&_h1]:text-[22pt] [&_h1]:font-bold [&_h2]:mb-2 [&_h2]:text-[16pt] [&_h2]:font-bold [&_h3]:mb-2 [&_h3]:text-[14pt] [&_h3]:font-semibold [&_h3]:italic [&_li]:ml-5 [&_p]:mb-2"
           />
+          </div>
         </div>
       </div>
 
-      {selectHint ? (
+      {selectHint || actionHint ? (
         <div
           className="pointer-events-none absolute bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-50 w-[min(100%-1.5rem,20rem)] -translate-x-1/2 rounded-lg bg-[#2b579a] px-3 py-2 text-center text-sm font-medium text-white shadow-lg"
           role="status"
         >
-          Selecione o que quer alterar.
+          {actionHint || "Selecione o que quer alterar."}
         </div>
       ) : null}
 
       {sheet !== "none" && (
-        <Sheet onClose={() => setSheet("none")}>
+        <Sheet keyboardInset={keyboardInset} onClose={() => setSheet("none")}>
           {sheet === "file" && (
             <div className="grid grid-cols-2 gap-2">
               <SheetAction
@@ -741,19 +982,24 @@ export function WordStudio({ doc }: WordStudioProps) {
 function Sheet({
   children,
   onClose,
+  keyboardInset,
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
   onClose: () => void;
+  keyboardInset: number;
 }) {
   return (
-    <div className="word-studio-sheet absolute inset-0 z-40 flex flex-col justify-end bg-black/40">
+    <div
+      className="word-studio-sheet absolute inset-0 z-40 flex flex-col justify-end bg-black/40"
+      style={{ paddingBottom: keyboardInset }}
+    >
       <button
         type="button"
         className="flex-1"
         aria-label="Fechar"
         onClick={onClose}
       />
-      <div className="rounded-t-2xl bg-[#f7f7f7] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-2xl">
+      <div className="max-h-[min(70dvh,28rem)] overflow-y-auto rounded-t-2xl bg-[#f7f7f7] p-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-2xl">
         <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[#ccc]" />
         {children}
       </div>

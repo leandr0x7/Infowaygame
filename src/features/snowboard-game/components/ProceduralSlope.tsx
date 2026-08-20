@@ -8,13 +8,21 @@ import {
   CHUNK_LENGTH,
   CHUNK_WIDTH,
   PISTE_HALF_WIDTH,
+  RUN_FINISH_SCROLL,
+  START_SCROLL,
   TRACK_HALF_WIDTH,
 } from "../constants";
 import {
+  sampleCrossingGroove,
   sampleDecorHeight,
   sampleHeightFast,
   sampleHalfpipeEnvelope,
+  sampleGroomerEnvelope,
+  sampleLakeCenterX,
+  sampleLakeEnvelope,
+  sampleOpenFaceEnvelope,
   samplePisteCenterX,
+  samplePisteHalfAt,
   sampleSnowType,
   sampleSteepnessFast,
 } from "../lib/heightmap";
@@ -38,21 +46,25 @@ function fillChunkGeometry(geo: THREE.BufferGeometry, worldCenterZ: number) {
     colors = geo.attributes.color as THREE.BufferAttribute;
   }
 
-  const snow = new THREE.Color("#f8fcff");
-  const ice = new THREE.Color("#c4e0f4");
-  const iceLane = new THREE.Color("#b6d6f0");
-  const powder = new THREE.Color("#ffffff");
-  const slush = new THREE.Color("#d8e4ee");
-  const packed = new THREE.Color("#eef7fd");
-  const flank = new THREE.Color("#dceaf4");
-  const farFlank = new THREE.Color("#c8d8e8");
-  const rock = new THREE.Color("#b8c4d0");
+  const snow = new THREE.Color("#f3f6fb");
+  const ice = new THREE.Color("#c5d4e8");
+  const iceLane = new THREE.Color("#b8cbe0");
+  const powder = new THREE.Color("#f8f9fd");
+  const slush = new THREE.Color("#d0d8e8");
+  const packed = new THREE.Color("#e8eef6");
+  const flank = new THREE.Color("#d2dcec");
+  const rock = new THREE.Color("#5c564f");
+  const cliff = new THREE.Color("#2e2b28");
+  const cliffHi = new THREE.Color("#4a453f");
+  const lavender = new THREE.Color("#b8bfe0");
+  const grooveGhost = new THREE.Color("#9aabc0");
+  const water = new THREE.Color("#14304a");
+  const waterHi = new THREE.Color("#1e4a68");
   const tmp = new THREE.Color();
 
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i);
     const z = pos.getZ(i);
-    // threeZ no mundo; heightmap usa distância downhill = −threeZ
     const threeZ = worldCenterZ + z;
     const hmZ = -threeZ;
     const y = sampleHeightFast(x, hmZ);
@@ -63,27 +75,57 @@ function fillChunkGeometry(geo: THREE.BufferGeometry, worldCenterZ: number) {
     const steep = sampleSteepnessFast(x, hmZ);
     const st = sampleSnowType(x, hmZ);
     const pipe = sampleHalfpipeEnvelope(hmZ);
+    const half = samplePisteHalfAt(hmZ);
+    const cliffFace = steep > 30 && absX > half * 1.08;
+    const lakeEnv = sampleLakeEnvelope(hmZ);
+    const lakeDx = Math.abs(x - sampleLakeCenterX(hmZ));
+    const inLake = lakeEnv > 0.22 && lakeDx < 26;
 
-    if (pipe > 0.2 && absX < PISTE_HALF_WIDTH * 1.3) {
+    if (inLake) {
+      tmp.copy(water).lerp(waterHi, Math.min(1, lakeDx / 26));
+    } else if (cliffFace) {
+      tmp.copy(cliff).lerp(cliffHi, Math.min(1, (steep - 30) / 28));
+      if (steep < 38) tmp.lerp(flank, 0.22);
+      } else if (pipe > 0.2 && absX < PISTE_HALF_WIDTH * 1.3) {
       tmp.copy(iceLane).lerp(snow, 0.22 * (1 - pipe));
-    } else if (steep > 48) {
-      tmp.copy(rock).lerp(flank, 0.5);
     } else if (st === "powder") {
       tmp.copy(powder);
     } else if (st === "ice") {
       tmp.copy(ice);
     } else if (st === "slush") {
       tmp.copy(slush).lerp(snow, 0.4);
-    } else if (absX < PISTE_HALF_WIDTH * 1.2) {
-      tmp.copy(packed).lerp(ice, Math.min(0.5, steep / 70));
-    } else if (absX < TRACK_HALF_WIDTH * 0.7) {
-      tmp.copy(snow).lerp(flank, 0.1);
+    } else if (absX < half * 1.55) {
+      tmp.copy(packed).lerp(ice, Math.min(0.35, steep / 80));
+    } else if (absX < TRACK_HALF_WIDTH * 0.75) {
+      tmp.copy(snow).lerp(flank, 0.12);
     } else {
-      const u = Math.min(1, (absX - TRACK_HALF_WIDTH * 0.7) / 24);
-      tmp.copy(flank).lerp(farFlank, u);
+      const u = Math.min(1, (absX - TRACK_HALF_WIDTH * 0.75) / 28);
+      tmp.copy(flank).lerp(rock, u * 0.78);
+    }
+    if (!cliffFace && !inLake) {
+      tmp.lerp(lavender, Math.min(0.42, steep / 55));
+      const groom = sampleGroomerEnvelope(hmZ);
+      const cord =
+        0.5 +
+        0.5 * Math.sin(x * (2.35 + groom * 2.1) + hmZ * 0.12);
+      tmp.lerp(lavender, cord * (0.07 + groom * 0.16));
+      if (groom > 0.15 && absX < half * 1.5) {
+        const ribs = 0.5 + 0.5 * Math.sin(x * 5.4);
+        tmp.lerp(grooveGhost, ribs * groom * 0.28);
+        tmp.lerp(snow, (1 - ribs) * groom * 0.12);
+      }
+      const ghost =
+        Math.sin(x * 0.55 + hmZ * 0.31) * Math.sin(x * 1.1 - hmZ * 0.08);
+      if (ghost > 0.72 && absX < TRACK_HALF_WIDTH * 0.9) {
+        tmp.lerp(grooveGhost, (ghost - 0.72) * 1.4);
+      }
+      const cross = sampleCrossingGroove(x, hmZ);
+      if (cross > 0.12) {
+        tmp.lerp(grooveGhost, Math.min(0.72, cross * 0.95));
+      }
     }
     const alt = Math.max(0, Math.min(1, (y + 8) / 20));
-    tmp.lerp(snow, alt * 0.22);
+    tmp.lerp(snow, alt * 0.1);
 
     colors.setXYZ(i, tmp.r, tmp.g, tmp.b);
   }
@@ -93,8 +135,8 @@ function fillChunkGeometry(geo: THREE.BufferGeometry, worldCenterZ: number) {
 }
 
 function makeChunkGeometry(worldCenterZ: number): THREE.BufferGeometry {
-  const segX = 40;
-  const segZ = 20;
+  const segX = 56;
+  const segZ = 28;
   const geo = new THREE.PlaneGeometry(CHUNK_WIDTH, CHUNK_LENGTH, segX, segZ);
   geo.rotateX(-Math.PI / 2);
   fillChunkGeometry(geo, worldCenterZ);
@@ -125,11 +167,16 @@ function ValleyMarkers({
       if (!group) return;
       group.children.forEach((child, i) => {
         let threeZ = poles[i]!;
-        while (threeZ > playerZ + 22) threeZ -= cycle;
-        while (threeZ < playerZ - cycle + 22) threeZ += cycle;
+        while (threeZ > playerZ + 50) threeZ -= cycle;
+        while (threeZ < playerZ - cycle + 50) threeZ += cycle;
         const hmZ = -threeZ;
+        if (sampleOpenFaceEnvelope(hmZ) > 0.28) {
+          child.visible = false;
+          return;
+        }
+        child.visible = true;
         const center = samplePisteCenterX(hmZ);
-        const x = center + side * (PISTE_HALF_WIDTH + 0.4);
+        const x = center + side * (samplePisteHalfAt(hmZ) + 0.4);
         const y = sampleDecorHeight(x, hmZ) + 0.55;
         child.position.set(x, y, threeZ);
       });
@@ -213,7 +260,7 @@ function SlopeChunks({
         receiveShadow
       >
         <planeGeometry args={[160, 400]} />
-        <meshStandardMaterial color="#d8e8f4" roughness={1} metalness={0} />
+        <meshStandardMaterial color="#c8d8e8" roughness={1} metalness={0} />
       </mesh>
       {geos.current.map((geo, i) => (
         <mesh
@@ -223,6 +270,7 @@ function SlopeChunks({
           }}
           geometry={geo}
           position={[0, 0, worldCenters.current[i]!]}
+          receiveShadow
         >
           <meshStandardMaterial
             vertexColors
@@ -236,10 +284,49 @@ function SlopeChunks({
   );
 }
 
+/** Fitas de sulco na face aberta — cruzam a pista (só visual). */
+function FaceGrooves() {
+  const geos = useMemo(() => {
+    const span = RUN_FINISH_SCROLL - START_SCROLL;
+    return Array.from({ length: 5 }, (_, k) => {
+      const pts: THREE.Vector3[] = [];
+      for (let i = 0; i <= 36; i++) {
+        const t = 0.09 + (0.22 * i) / 36;
+        const worldZ = START_SCROLL + t * span;
+        const center = samplePisteCenterX(worldZ);
+        const path =
+          Math.sin(worldZ * 0.078 + k * 1.61) * (6.5 + k * 2.8) +
+          Math.sin(worldZ * 0.033 + k * 0.9) * 3.4;
+        const x = center + path;
+        pts.push(new THREE.Vector3(x, sampleDecorHeight(x, worldZ) + 0.04, -worldZ));
+      }
+      const curve = new THREE.CatmullRomCurve3(pts);
+      return new THREE.TubeGeometry(curve, 48, 0.11, 4, false);
+    });
+  }, []);
+
+  return (
+    <group>
+      {geos.map((geo, i) => (
+        <mesh key={i} geometry={geo}>
+          <meshStandardMaterial
+            color={i % 2 === 0 ? "#7d90a6" : "#9eafc0"}
+            roughness={1}
+            transparent
+            opacity={0.55}
+            depthWrite={false}
+          />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
 export function ProceduralSlope({ physicsRef, playing }: ProceduralSlopeProps) {
   return (
     <group>
       <SlopeChunks physicsRef={physicsRef} playing={playing} />
+      <FaceGrooves />
       <ValleyMarkers physicsRef={physicsRef} playing={playing} />
       <LowPolyScenery physicsRef={physicsRef} playing={playing} />
     </group>

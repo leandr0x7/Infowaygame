@@ -14,9 +14,11 @@ import {
   raceClockSec,
   useSnowboardState,
 } from "../useSnowboardState";
+import { SANDBOX_OPEN } from "../constants";
 import { FreerideHUD } from "./FreerideHUD";
 import { LobbySelector } from "./LobbySelector";
 import { ManeuverPad } from "./ManeuverPad";
+import { RideGestures } from "./RideGestures";
 
 interface GameUIProps {
   ranking: SnowboardLeaderboardEntry[];
@@ -92,6 +94,7 @@ export function GameUI({
   const [rankingScope, setRankingScope] = useState<"global" | "turma">("global");
 
   useEffect(() => {
+    if (SANDBOX_OPEN) return;
     if (status === "IDLE" || status === "GAME_OVER") {
       onLoadRanking(rankingScope);
     }
@@ -102,14 +105,17 @@ export function GameUI({
       <FreerideHUD />
 
       {status === "PLAYING" && (
-        <ManeuverPad
-          trickLabel={trickLabel}
-          onTrigger={triggerManeuverFromUI}
-          onRelease={releaseManeuverFromUI}
-        />
+        <>
+          <RideGestures />
+          <ManeuverPad
+            trickLabel={trickLabel}
+            onTrigger={triggerManeuverFromUI}
+            onRelease={releaseManeuverFromUI}
+          />
+        </>
       )}
 
-      {status !== "PLAYING" && (
+      {status !== "PLAYING" && status !== "LIFTING" && (
         <div className="pointer-events-auto absolute inset-0 overflow-y-auto overscroll-contain bg-slate-950 p-4 lg:p-6">
           <div className="mx-auto w-full max-w-5xl space-y-4 pb-8">
             <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5 text-center shadow-2xl lg:p-6 lg:text-left">
@@ -117,9 +123,18 @@ export function GameUI({
                 {status === "GAME_OVER" ? "FIM DA CORRIDA!" : "DATA AVALANCHE"}
               </h1>
               <p className="text-slate-400 text-sm mb-4">
-                Escolha o <strong className="text-cyan-400">modo</strong> e a{" "}
-                <strong className="text-sky-300">linha</strong> — Freeride (pontos) ou
-                Race (tempo + gates).
+                {SANDBOX_OPEN ? (
+                  <>
+                    Modo aberto temporário: explore a pista sem relógio, ranking
+                    nem itens. A competição volta depois.
+                  </>
+                ) : (
+                  <>
+                    Escolha o <strong className="text-cyan-400">modo</strong> e a{" "}
+                    <strong className="text-sky-300">linha</strong> — Freeride (pontos) ou
+                    Race (tempo + gates).
+                  </>
+                )}
               </p>
 
               {(status === "IDLE" || status === "GAME_OVER") && <LobbySelector />}
@@ -191,12 +206,15 @@ export function GameUI({
               >
                 {status === "GAME_OVER"
                   ? "JOGAR NOVAMENTE"
-                  : gameMode === "race"
+                  : SANDBOX_OPEN
+                    ? "EXPLORAR PISTA"
+                    : gameMode === "race"
                     ? "INICIAR RACE"
                     : "INICIAR FREERIDE"}
               </button>
             </div>
 
+            {!SANDBOX_OPEN && (
             <div className="p-4 bg-slate-900 border border-slate-800 rounded-2xl">
               <div className="flex items-center justify-between mb-3">
                 <h2 className="font-bold text-white">Ranking Snowboard</h2>
@@ -235,6 +253,7 @@ export function GameUI({
                 </div>
               )}
             </div>
+            )}
           </div>
         </div>
       )}

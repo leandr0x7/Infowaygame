@@ -8,6 +8,7 @@ import {
   BOARDS_BY_ID,
 } from "../config/assets";
 import type { SnowboardGameMode, SnowboardLineId } from "../constants";
+import { SANDBOX_OPEN } from "../constants";
 import {
   useSnowboardLoadout,
   useSelectedBoard,
@@ -15,6 +16,7 @@ import {
 } from "../useSnowboardLoadout";
 import { useSnowboardState } from "../useSnowboardState";
 import { LobbyPreview3D } from "./LobbyPreview3D";
+import { LobbyResortMap } from "./ResortMap";
 
 const MODES: { id: SnowboardGameMode; title: string; blurb: string }[] = [
   {
@@ -53,11 +55,13 @@ export function LobbySelector() {
 
   return (
     <div className="grid items-start gap-4 text-left lg:grid-cols-2">
-      <div className="lg:sticky lg:top-0">
+      <div className="space-y-3 lg:sticky lg:top-0">
         <LobbyPreview3D />
+        <LobbyResortMap />
       </div>
 
       <div className="space-y-4">
+        {!SANDBOX_OPEN && (
         <div className="rounded-xl border border-slate-700 bg-slate-800/50 p-3">
           <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
             Modo
@@ -88,6 +92,7 @@ export function LobbySelector() {
             ))}
           </div>
         </div>
+        )}
 
         <div className="rounded-xl border border-slate-700 bg-slate-800/50 p-3">
           <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-slate-400">

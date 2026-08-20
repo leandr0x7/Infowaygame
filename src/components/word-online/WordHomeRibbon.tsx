@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { AlignCenter, AlignJustify, AlignLeft, AlignRight, ChevronDown } from "lucide-react";
 import { FontColorPicker } from "@/components/word-online/FontColorPicker";
 import {
@@ -14,24 +14,36 @@ import {
   applyFontSizePx,
   applyInlineTextStyle,
   applyWordBorder,
+  applyWordCustomStyle,
+  applyWordSubtitle,
   exec,
   type WordBorderKind,
   type WordSelectionFormat,
 } from "@/lib/simulator/word-edit";
 import { WORD_FONTS, WORD_FONT_SIZES } from "@/lib/simulator/word-types";
+import type { WordCustomStyle } from "@/lib/data/documentos-word";
 
 type MenuId = "underline" | "list" | "spacing" | "styles" | "borders" | "effects";
 
 interface WordHomeRibbonProps {
   fmt: WordSelectionFormat;
+  customStyles: WordCustomStyle[];
+  onCreateStyle: (nome: string) => void;
   apply: (
     run: (root: HTMLElement) => void,
     scope?: "inline" | "block"
   ) => void;
 }
 
-export function WordHomeRibbon({ fmt, apply }: WordHomeRibbonProps) {
+export function WordHomeRibbon({
+  fmt,
+  customStyles,
+  onCreateStyle,
+  apply,
+}: WordHomeRibbonProps) {
   const { open, setOpen, box } = useRibbonMenu<MenuId>();
+  const [creating, setCreating] = useState(false);
+  const [newStyleName, setNewStyleName] = useState("");
   const fontValue = WORD_FONTS.includes(
     fmt.fontFamily as (typeof WORD_FONTS)[number]
   )
@@ -45,7 +57,7 @@ export function WordHomeRibbon({ fmt, apply }: WordHomeRibbonProps) {
         sel?.anchorNode instanceof HTMLElement
           ? sel.anchorNode
           : sel?.anchorNode?.parentElement;
-      const block = el?.closest("p,h1,h2,li,div") as HTMLElement | null;
+      const block = el?.closest("p,h1,h2,h3,li,div") as HTMLElement | null;
       if (block) block.style.lineHeight = String(sp);
     }, "block");
     setOpen(null);
@@ -409,11 +421,12 @@ export function WordHomeRibbon({ fmt, apply }: WordHomeRibbonProps) {
               <ChevronDown size={9} className="text-[#555]" />
             </button>
             {open === "styles" && (
-              <Menu side="right">
+              <Menu side="right" scroll>
                 <MenuItem
                   onClick={() => {
                     apply(() => exec("formatBlock", "P"), "block");
                     setOpen(null);
+                    setCreating(false);
                   }}
                 >
                   Normal
@@ -422,6 +435,7 @@ export function WordHomeRibbon({ fmt, apply }: WordHomeRibbonProps) {
                   onClick={() => {
                     apply(() => exec("formatBlock", "H1"), "block");
                     setOpen(null);
+                    setCreating(false);
                   }}
                 >
                   Título 1
@@ -430,10 +444,84 @@ export function WordHomeRibbon({ fmt, apply }: WordHomeRibbonProps) {
                   onClick={() => {
                     apply(() => exec("formatBlock", "H2"), "block");
                     setOpen(null);
+                    setCreating(false);
                   }}
                 >
                   Título 2
                 </MenuItem>
+                <MenuItem
+                  onClick={() => {
+                    apply(() => applyWordSubtitle(), "block");
+                    setOpen(null);
+                    setCreating(false);
+                  }}
+                >
+                  Subtítulo
+                </MenuItem>
+                {customStyles.map((s) => (
+                  <MenuItem
+                    key={s.id}
+                    onClick={() => {
+                      apply((root) => applyWordCustomStyle(s, root), "block");
+                      setOpen(null);
+                      setCreating(false);
+                    }}
+                  >
+                    {s.nome}
+                  </MenuItem>
+                ))}
+                <div className="my-1 border-t border-[#e5e5e5]" />
+                {creating ? (
+                  <div className="space-y-1.5 px-2 py-1.5">
+                    <p className="text-[10px] font-bold text-[#555]">
+                      Nome do estilo (usa a formatação atual)
+                    </p>
+                    <input
+                      value={newStyleName}
+                      onChange={(e) => setNewStyleName(e.target.value)}
+                      onPointerDown={(e) => e.stopPropagation()}
+                      className="h-8 w-full rounded border border-[#c5c5c5] px-2 text-xs"
+                      placeholder="Ex.: Destaque azul"
+                      maxLength={40}
+                    />
+                    <div className="flex gap-1">
+                      <button
+                        type="button"
+                        className="flex-1 rounded border border-[#ccc] py-1.5 text-[11px] font-semibold"
+                        onClick={() => {
+                          setCreating(false);
+                          setNewStyleName("");
+                        }}
+                      >
+                        Cancelar
+                      </button>
+                      <button
+                        type="button"
+                        className="flex-1 rounded bg-[#2b579a] py-1.5 text-[11px] font-bold text-white disabled:opacity-50"
+                        disabled={!newStyleName.trim()}
+                        onClick={() => {
+                          const nome = newStyleName.trim();
+                          if (!nome) return;
+                          onCreateStyle(nome);
+                          setNewStyleName("");
+                          setCreating(false);
+                          setOpen(null);
+                        }}
+                      >
+                        Salvar
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <MenuItem
+                    onClick={() => {
+                      setCreating(true);
+                      setNewStyleName("");
+                    }}
+                  >
+                    Criar um estilo…
+                  </MenuItem>
+                )}
               </Menu>
             )}
           </div>

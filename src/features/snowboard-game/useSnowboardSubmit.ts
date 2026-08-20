@@ -7,6 +7,7 @@ import type {
   SnowboardSubmitResult,
 } from "@/types/database";
 import { useSnowboardState } from "./useSnowboardState";
+import { SANDBOX_OPEN } from "./constants";
 
 export function useSnowboardSubmit() {
   const status = useSnowboardState((s) => s.status);
@@ -48,6 +49,7 @@ export function useSnowboardSubmit() {
   }, [score, itemsCollected, elapsedSec]);
 
   useEffect(() => {
+    if (SANDBOX_OPEN) return;
     if (status === "GAME_OVER" && !submittedRef.current) {
       submittedRef.current = true;
       void submitRun();
