@@ -266,14 +266,18 @@ export function Player({
     sway.current += dt * (1.8 + p.speed * 0.08);
     const idleSway = Math.sin(sway.current) * 0.02 * (p.airborne ? 0.2 : 1);
     const hipRoll =
-      (p.airborne ? p.cork * 0.45 : p.lean * 0.5) +
+      (p.airborne ? p.cork * 0.45 : p.lean * 0.85) +
       (!p.airborne ? idleSway : 0);
-    const torsoRoll = p.airborne ? p.cork * 0.55 : p.lean * 1.08 + idleSway * 0.4;
+    const torsoRoll = p.airborne
+      ? p.cork * 0.55
+      : p.lean * 1.35 + idleSway * 0.4;
+    // Ombros contra o yaw da prancha (GMA)
+    const torsoYaw = p.airborne ? 0 : -p.yaw * 0.55;
     const pitch =
       (p.airborne ? p.flip : p.pitch * 0.65) +
       (!p.airborne ? p.flip * 0.2 : 0);
 
-    euler.current.set(pitch * 0.55, 0, hipRoll, "XYZ");
+    euler.current.set(pitch * 0.55, torsoYaw || 0, hipRoll, "XYZ");
     leanQuat.current.setFromEuler(euler.current);
     const bodyBlend = p.airborne ? 18 : 11;
     bodyRef.current.quaternion.slerp(
@@ -282,7 +286,7 @@ export function Player({
     );
 
     if (torsoRef.current) {
-      euler.current.set(pitch * 0.45, p.airborne ? 0 : -p.lean * 0.12, torsoRoll, "XYZ");
+      euler.current.set(pitch * 0.45, p.airborne ? 0 : torsoYaw * 0.6 - p.lean * 0.1, torsoRoll, "XYZ");
       torsoQuat.current.setFromEuler(euler.current);
       torsoRef.current.quaternion.slerp(
         torsoQuat.current,
@@ -306,7 +310,7 @@ export function Player({
       boardRef.current.position.set(0, 0, 0);
       const edge = p.grinding
         ? 0
-        : p.lean * 0.14 + p.brake * 0.32 * (p.yaw >= 0 ? 1 : -1);
+        : -p.lean * 0.22 + p.brake * 0.28 * (p.yaw >= 0 ? 1 : -1);
       // boarder.braking.board_up_deg / edge_up via tip leve
       const tip = p.airborne ? 0 : -p.brake * 0.35;
       boardRef.current.rotation.x +=

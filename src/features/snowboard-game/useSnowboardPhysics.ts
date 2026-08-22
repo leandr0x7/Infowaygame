@@ -13,6 +13,7 @@ import {
   CUT_PENALTY,
   DRAG,
   EDGE_PRESSURE,
+  BOARD_GRADE_LOOKAHEAD,
   FALL_LINE_GRAVITY,
   FLIP_RATE,
   FLOW_GAIN_PER_SEC,
@@ -581,7 +582,7 @@ export function useSnowboardPhysics(enabled: boolean) {
     );
     if (Math.abs(p.steer) < 0.08 && !p.airborne) {
       // Auto-alinha leve — sem “puxar” a prancha de volta com força
-      p.yawVel += -p.yaw * (p.speed < 0.45 ? 0.22 : 0.38) * dt;
+      p.yawVel += -p.yaw * (Math.abs(p.speed) < 0.35 ? 0.08 : 0.12) * dt;
     }
     p.yaw += p.yawVel * dt;
     p.yaw = Math.max(-YAW_MAX, Math.min(YAW_MAX, p.yaw));
@@ -682,78 +683,63 @@ export function useSnowboardPhysics(enabled: boolean) {
     const steepPre = sampleSteepnessFast(p.playerX, p.worldScroll);
     const onWallFace =
       Math.abs(p.slopeRoll) > 0.2 || steepPre > 12 || p.inHalfpipe;
-    const skiAlign = onWallFace
-      ? Math.max(WALL_SKI_ALIGN, fallAlign)
-      : Math.max(0.12, fallAlign);
-    const gDown =
-      FALL_LINE_GRAVITY * Math.max(0.22, slope + 0.42) * skiAlign;
-    const tuckBoost = p.tuck && !p.airborne && !p.grinding ? TUCK_SPEED_BONUS * 0.3 : 0;
-    // Atrito suave — superfície quase não “segura” a prancha
+    // Grade ao longo do nariz da prancha (GMA): >0 = descida na direção atual
+    const look = BOARD_GRADE_LOOKAHEAD;
+    const hHere = sampleHeightFast(p.playerX, p.worldScroll);
+    const hNose = sampleHeightFast(
+      p.playerX + across * look,
+      p.worldScroll + fallAlign * look
+    );
+    const boardGrade = (hHere - hNose) / look;
+    // Sem piso mínimo — plano/subida não puxam sozinhas (acaba o “motor”)
+    const gAlong =
+      !p.airborne && !p.grinding
+        ? FALL_LINE_GRAVITY * boardGrade * (onWallFace ? Math.max(WALL_SKI_ALIGN, Math.abs(fallAlign)) : 1)
+        : 0;
+    const tuckBoost =
+      p.tuck && !p.airborne && !p.grinding && boardGrade > 0.04
+        ? TUCK_SPEED_BONUS * 0.25 * boardGrade
+        : 0;
+    const speedAbs = Math.abs(p.speed);
     const materialDrag =
       !p.airborne && !p.grinding
         ? surfaceFriction *
           MATERIAL_DRAG_SCALE *
-          (0.35 + (p.speed / MAX_SPEED) * 0.55)
-        : surfaceFriction * MATERIAL_DRAG_SCALE * 0.08;
+          (0.28 + (speedAbs / MAX_SPEED) * 0.5)
+        : surfaceFriction * MATERIAL_DRAG_SCALE * 0.06;
     const skidDrag =
-      p.slip * CUT_PENALTY * 0.22 * (p.speed / MAX_SPEED) * Math.min(1.4, surfaceFriction);
+      p.slip * CUT_PENALTY * 0.18 * (speedAbs / MAX_SPEED) * Math.min(1.2, surfaceFriction);
     const hockeyBrake =
       !p.airborne && !p.grinding && hockey > 0.04
         ? hockey *
           (SIDE_BRAKE + steerMag * SIDE_BRAKE_STEER) *
-          (0.22 + p.speed / MAX_SPEED) *
-          Math.min(1.6, 0.35 + surfaceFriction * 0.06)
+          (0.2 + speedAbs / MAX_SPEED) *
+          Math.min(1.4, 0.3 + surfaceFriction * 0.05)
         : 0;
     const inputBrake = pullBrake
-      ? BREAKING_POWER * (0.38 + p.speed / MAX_SPEED) * Math.min(1.55, 0.45 + surfaceFriction * 0.04)
+      ? BREAKING_POWER * (0.35 + speedAbs / MAX_SPEED) * Math.min(1.45, 0.4 + surfaceFriction * 0.04)
       : 0;
-    const carveBoost =
-      !p.airborne &&
-      !p.grinding &&
-      p.snowType !== "off" &&
-      grip > 0.65 &&
-      hockey < 0.55
-        ? edgePress * 1.35
-        : 0;
-    // Wall-ski: paredoes / faces — nao trava
-    const steepNow = sampleSteepnessFast(p.playerX, p.worldScroll);
-    const wallSki =
-      !p.airborne &&
-      !p.grinding &&
-      (Math.abs(p.slopeRoll) > 0.2 || steepNow > 12 || p.inHalfpipe)
-        ? Math.min(
-            WALL_SKI_BOOST,
-            steepNow * 0.11 +
-              Math.abs(p.slopeRoll) * 2.4 +
-              (p.inHalfpipe ? pipeEnv * 2.2 : 0)
-          )
-        : 0;
-    // Rebolada: impulso + vai pro lado mais baixo
+    // Sem carveBoost / wallSki de “motor” — só rebolada + gravidade
     let shimmyPush = 0;
     if (!p.airborne && !p.grinding && shimmyEnergy.current > 0.04) {
       const e = shimmyEnergy.current;
       const hL = sampleHeightFast(p.playerX - 2.8, p.worldScroll);
       const hR = sampleHeightFast(p.playerX + 2.8, p.worldScroll);
-      const hC = sampleHeightFast(p.playerX, p.worldScroll);
-      const hFwd = sampleHeightFast(p.playerX, p.worldScroll + 3.2);
       const seek = hL < hR - 0.12 ? -1 : hR < hL - 0.12 ? 1 : 0;
       lateralVel.current += seek * e * SHIMMY_SEEK_LATERAL * dt;
-      p.yaw += (0 - p.yaw) * Math.min(1, e * SHIMMY_SEEK_YAW * dt);
-      const downhillBoost = hFwd < hC - 0.08 ? 1.35 : 1;
-      shimmyPush =
-        e * SHIMMY_ACCEL * downhillBoost * (p.speed < 9 || gDown < 2.2 ? 1.45 : 0.95);
+      // Rebolada empurra na direção do nariz (sobe / plano / desce)
+      const needPush = speedAbs < 12 || boardGrade < 0.06;
+      shimmyPush = e * SHIMMY_ACCEL * (needPush ? 1.55 : 0.85);
     }
 
     p.speed +=
-      (gDown -
+      (gAlong -
         materialDrag -
-        DRAG * (p.speed / MAX_SPEED) * Math.min(0.85, 0.35 + surfaceFriction) -
+        DRAG * (speedAbs / MAX_SPEED) * Math.min(0.75, 0.3 + surfaceFriction) -
         skidDrag -
         hockeyBrake -
         inputBrake +
-        carveBoost +
         tuckBoost +
-        wallSki +
         shimmyPush) *
       dt;
     if (shimmyEnergy.current > 0) {
@@ -762,25 +748,24 @@ export function useSnowboardPhysics(enabled: boolean) {
         shimmyEnergy.current - SHIMMY_ENERGY_DECAY * dt
       );
     }
-    if (p.airborne) p.speed *= Math.exp(-AIR_FRICTION * 42 * dt);
-    // Fora da pista: freio bem leve (montanha aberta = neve/grama macia)
+    if (p.airborne) p.speed *= Math.exp(-AIR_FRICTION * 36 * dt);
     if (!p.airborne && !p.grinding && p.snowType === "off") {
-      p.speed *= Math.exp(-0.12 * dt);
+      p.speed *= Math.exp(-0.1 * dt);
     }
     if (p.grinding) p.speed = Math.max(p.speed, GRIND_MIN_SPEED + 1);
-    if (p.speed < 0) p.speed = 0;
+    // Velocidade assinada: negativa = ré / switch subindo
     const maxSp =
       p.snowType === "off"
-        ? Math.min(MAX_SPEED * 0.92, 22)
+        ? MAX_SPEED * 0.85
         : p.tuck
-          ? MAX_SPEED + 3
-          : MAX_SPEED + (p.inHalfpipe || p.snowType === "piste_fast" ? 2.5 : 0);
-    p.speed = Math.min(maxSp, p.speed);
+          ? MAX_SPEED + 4
+          : MAX_SPEED + (p.inHalfpipe || p.snowType === "piste_fast" ? 3 : 0);
+    p.speed = Math.max(-maxSp, Math.min(maxSp, p.speed));
     // Só zera quase parado se freio explícito — evita “travada” em curva lenta
     if (
       !p.airborne &&
       !p.grinding &&
-      p.speed < STOP_SPEED &&
+      Math.abs(p.speed) < STOP_SPEED &&
       pullBrake
     ) {
       p.speed = MIN_SPEED;
@@ -877,17 +862,17 @@ export function useSnowboardPhysics(enabled: boolean) {
         const over = ax - soft;
         lateralVel.current -=
           Math.sign(p.playerX || 1) * over * 4.2 * dt;
-        if (!p.airborne) p.speed = Math.max(p.speed, MIN_SPEED + 1.6);
+        /* borda suave — sem empurrar velocidade */
       }
       p.playerX = Math.max(-hard, Math.min(hard, p.playerX));
     }
-    p.worldScroll += Math.max(0, fwdZ + Math.abs(lateralVel.current) * 0.12) * dt;
+    p.worldScroll += (fwdZ + lateralVel.current * 0.08) * dt;
     p.worldScroll = Math.max(
       START_SCROLL - 10,
       Math.min(RUN_PLAZA_END, p.worldScroll)
     );
 
-    if (p.worldScroll >= RUN_FINISH_SCROLL - 8) {
+    if (p.worldScroll >= RUN_FINISH_SCROLL - 8 && fwdZ > 0.2) {
       p.speed = Math.max(0, p.speed - 9 * dt);
       if (p.worldScroll >= RUN_FINISH_SCROLL) {
         p.speed = Math.max(0, p.speed - 10 * dt);
@@ -915,12 +900,12 @@ export function useSnowboardPhysics(enabled: boolean) {
     }
 
     const leanTarget =
-      -p.yaw * (0.75 + p.brake * 0.4) -
-      p.steer * 0.4 -
-      bank * 1.2 -
-      lateralVel.current * 0.1 -
-      p.slip * p.steer * 0.35 -
-      p.brake * p.spraySide * 0.2;
+      -p.yaw * (1.35 + p.brake * 0.35) -
+      p.steer * 0.75 -
+      bank * 0.9 -
+      lateralVel.current * 0.12 -
+      p.slip * p.steer * 0.45 -
+      p.brake * p.spraySide * 0.15;
     p.lean += (leanTarget - p.lean) * Math.min(1, 8 * dt);
 
     const pitchTarget = p.airborne

@@ -4,6 +4,12 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-08-22] — Snowboard: física estilo GMA (sem motor)
+
+- **O que foi alterado:** `constants.ts` — largada `INITIAL_SPEED=0`, yaw ±180°, teto ~260 km/h, gravidade só por grade da prancha, rebolada mais forte. `useSnowboardPhysics.ts` — aceleração pelo nariz (desce/sobe), scroll assinado (dá pra voltar), lean contra a board. `Player.tsx` — torso contra-rota o yaw da prancha. `useSnowboardState.ts` — HUD com |velocidade|.
+- **Por que foi alterado:** Pedido para igualar Grand Mountain Adventure: jogador no controle, sem “motor”, velocidade na descida, rebolada pra andar no plano/subida.
+- **Impacto no Sistema:** Só feel do snowboard. Sem migration.
+
 ## [2026-08-22] — Snowboard: tira travadeira (glide liso)
 
 - **O que foi alterado:** `constants.ts` / `materials.ts` — menos drag, hockey brake leve, gravidade downhill maior, atrito de neve/off reduzido. `useSnowboardPhysics.ts` — dt capped 33ms, freio lateral só com prancha bem de lado, sem hard-stop em curva lenta, borda suave. `heightmap.ts` — ombros como powder (quase sem `off`).

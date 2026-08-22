@@ -77,9 +77,11 @@ export const TRACK_HALF_WIDTH = 120;
 export const PISTE_HALF_WIDTH = 22;
 
 export const MIN_SPEED = 0;
-export const STOP_SPEED = 0.32;
-export const MAX_SPEED = 24;
-export const INITIAL_SPEED = 9;
+export const STOP_SPEED = 0.28;
+/** ~260 km/h com SPEED_TO_KMH (estilo GMA em descidas íngremes) */
+export const MAX_SPEED = 93;
+/** Largada parado — sem “motor”; movimento vem de descida / rebolada */
+export const INITIAL_SPEED = 0;
 export const SPEED_TO_KMH = 2.8;
 
 /**
@@ -87,13 +89,14 @@ export const SPEED_TO_KMH = 2.8;
  * Acelera até `TURN_GROUND_MAX_RAD`; desacelera com `GROUND_DECELERATION`.
  */
 export const STEER_RATE = TURN_GROUND_MAX_RAD * 2.05;
-export const YAW_MAX = Math.PI / 2.35;
+/** Yaw livre (±180°) — aponta pra cima da montanha / volta o caminho */
+export const YAW_MAX = Math.PI;
 /** Fallback expo — o loop aplica ground_deceleration linear no solo */
 export const YAW_DAMP = 1.25;
 export const STEER_SMOOTH = 7.2;
 
-/** Atrito base no chão (player.ground_friction.base) — baixo = liso */
-export const DRAG = GROUND_FRICTION_BASE * 0.18;
+/** Atrito base no chão — sem puxar sozinho; só desacelera */
+export const DRAG = GROUND_FRICTION_BASE * 0.22;
 export const CUT_PENALTY = 0.95;
 /** Freio hockey automático — leve; freio forte só no S/pull */
 export const SIDE_BRAKE = BREAKING_POWER * 0.28;
@@ -117,17 +120,18 @@ export const POP_CROUCH = 0.42;
  * Controles touch: Esq+Dir juntos = pulo; alternar (rebolada) = impulso pra frente.
  * Janela em ms entre taps opostos; aceleração aplicada no loop de física.
  */
-export const SHIMMY_WINDOW_MS = 480;
-export const SHIMMY_ENERGY_STEP = 0.42;
-export const SHIMMY_ENERGY_MAX = 1.25;
-export const SHIMMY_ACCEL = 8.2;
-export const SHIMMY_ENERGY_DECAY = 1.15;
+export const SHIMMY_WINDOW_MS = 520;
+export const SHIMMY_ENERGY_STEP = 0.55;
+export const SHIMMY_ENERGY_MAX = 1.6;
+/** Impulso da rebolada — principal forma de andar no plano / subir */
+export const SHIMMY_ACCEL = 14.5;
+export const SHIMMY_ENERGY_DECAY = 0.95;
 /** Rebolada puxa pro lado mais baixo (sair de buracos). */
-export const SHIMMY_SEEK_LATERAL = 11;
-export const SHIMMY_SEEK_YAW = 2.8;
-/** Esqui em paredao: gravidade minima na face. */
-export const WALL_SKI_ALIGN = 0.32;
-export const WALL_SKI_BOOST = 3.6;
+export const SHIMMY_SEEK_LATERAL = 9;
+export const SHIMMY_SEEK_YAW = 1.6;
+/** Em paredão: ainda esquiável, sem boost de “motor”. */
+export const WALL_SKI_ALIGN = 0.2;
+export const WALL_SKI_BOOST = 0;
 /** Esq e Dir pressionados dentro desta janela = pulo (não confunde com rebolada) */
 export const BOTH_JUMP_WINDOW_MS = 140;
 /** Fração do pop ao pular com os dois botões ao mesmo tempo */
@@ -186,9 +190,15 @@ export const GRIP_CARVE = 0.94;
 export const GRIP_SKID = 0.42;
 export const SKID_STEER_THRESH = 0.78;
 export const EDGE_PRESSURE = 0.95;
-export const FALL_LINE_GRAVITY = 13.4;
+/**
+ * Gravidade ao longo da prancha (GMA): só acelera se o nariz aponta pra baixo.
+ * Sem piso mínimo — no plano/subida não há “motor”.
+ */
+export const FALL_LINE_GRAVITY = 28;
+/** Amostra de altura à frente da prancha p/ calcular grade */
+export const BOARD_GRADE_LOOKAHEAD = 2.6;
 
-export const TUCK_SPEED_BONUS = 3.5;
+export const TUCK_SPEED_BONUS = 1.2;
 export const MANEUVER_COOLDOWN = 0.55;
 
 export const CAMERA_ZOOM_MIN = 0.7;

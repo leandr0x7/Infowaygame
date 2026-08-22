@@ -139,7 +139,7 @@ export function totalScoreMultiplier(flow: number, combo: number) {
 }
 
 export function speedToKmh(speed: number) {
-  return Math.round(speed * SPEED_TO_KMH);
+  return Math.round(Math.abs(speed) * SPEED_TO_KMH);
 }
 
 /** Cronômetro Race: mm:ss.d */
