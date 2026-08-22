@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { AlignCenter, AlignJustify, AlignLeft, AlignRight, ChevronDown } from "lucide-react";
 import { FontColorPicker } from "@/components/word-online/FontColorPicker";
 import {
@@ -15,9 +15,11 @@ import {
   applyInlineTextStyle,
   applyWordBorder,
   applyWordCustomStyle,
-  applyWordSubtitle,
+  applyWordGalleryStyle,
+  clearWordBlockStyle,
   exec,
   type WordBorderKind,
+  type WordGalleryStyleId,
   type WordSelectionFormat,
 } from "@/lib/simulator/word-edit";
 import { WORD_FONTS, WORD_FONT_SIZES } from "@/lib/simulator/word-types";
@@ -44,6 +46,8 @@ export function WordHomeRibbon({
   const { open, setOpen, box } = useRibbonMenu<MenuId>();
   const [creating, setCreating] = useState(false);
   const [newStyleName, setNewStyleName] = useState("");
+  const [styleFilterOpen, setStyleFilterOpen] = useState(false);
+  const [styleFilter, setStyleFilter] = useState("");
   const fontValue = WORD_FONTS.includes(
     fmt.fontFamily as (typeof WORD_FONTS)[number]
   )
@@ -87,13 +91,13 @@ export function WordHomeRibbon({
   return (
     <div
       ref={box}
-      className="word-studio-chrome relative z-30 flex shrink-0 items-stretch gap-1 overflow-visible bg-[#f3f3f3] px-1.5 py-1"
+      className="word-studio-chrome relative z-40 flex shrink-0 items-stretch gap-1 overflow-visible bg-[#f3f3f3] px-1.5 py-1"
     >
-      <div className="flex min-w-[13.5rem] flex-1 flex-col justify-center gap-0.5">
+      <div className="flex w-auto shrink-0 flex-col justify-center gap-0.5">
         <div className="flex gap-1">
           <select
             aria-label="Fonte"
-            className="h-6 min-w-0 flex-1 rounded-sm border border-[#c5c5c5] bg-white px-1 text-[11px] text-[#222]"
+            className="h-6 w-[7.75rem] shrink-0 rounded-sm border border-[#c5c5c5] bg-white px-1 text-[11px] text-[#222]"
             value={fontValue}
             onChange={(e) => apply(() => exec("fontName", e.target.value))}
           >
@@ -153,16 +157,37 @@ export function WordHomeRibbon({
             />
             {open === "underline" && (
               <Menu>
-                <MenuItem onClick={() => {
+                <MenuItem
+                  icon={
+                    <span className="text-[11px] font-semibold underline text-[#2b579a]">
+                      U
+                    </span>
+                  }
+                  onClick={() => {
                   apply(() => exec("underline"));
                   setOpen(null);
                 }}>
                   Sublinhado
                 </MenuItem>
-                <MenuItem onClick={setDoubleUnderline}>
+                <MenuItem
+                  icon={
+                    <span
+                      className="text-[11px] font-semibold text-[#2b579a]"
+                      style={{ textDecoration: "underline double" }}
+                    >
+                      U
+                    </span>
+                  }
+                  onClick={setDoubleUnderline}
+                >
                   Sublinhado duplo
                 </MenuItem>
                 <MenuItem
+                  icon={
+                    <span className="text-[11px] font-semibold text-[#888]">
+                      U
+                    </span>
+                  }
                   onClick={() => {
                     if (fmt.underline) apply(() => exec("underline"));
                     setOpen(null);
@@ -421,107 +446,184 @@ export function WordHomeRibbon({
               <ChevronDown size={9} className="text-[#555]" />
             </button>
             {open === "styles" && (
-              <Menu side="right" scroll>
-                <MenuItem
-                  onClick={() => {
-                    apply(() => exec("formatBlock", "P"), "block");
-                    setOpen(null);
-                    setCreating(false);
-                  }}
-                >
-                  Normal
-                </MenuItem>
-                <MenuItem
-                  onClick={() => {
-                    apply(() => exec("formatBlock", "H1"), "block");
-                    setOpen(null);
-                    setCreating(false);
-                  }}
-                >
-                  Título 1
-                </MenuItem>
-                <MenuItem
-                  onClick={() => {
-                    apply(() => exec("formatBlock", "H2"), "block");
-                    setOpen(null);
-                    setCreating(false);
-                  }}
-                >
-                  Título 2
-                </MenuItem>
-                <MenuItem
-                  onClick={() => {
-                    apply(() => applyWordSubtitle(), "block");
-                    setOpen(null);
-                    setCreating(false);
-                  }}
-                >
-                  Subtítulo
-                </MenuItem>
-                {customStyles.map((s) => (
-                  <MenuItem
-                    key={s.id}
-                    onClick={() => {
-                      apply((root) => applyWordCustomStyle(s, root), "block");
-                      setOpen(null);
-                      setCreating(false);
-                    }}
-                  >
-                    {s.nome}
-                  </MenuItem>
-                ))}
-                <div className="my-1 border-t border-[#e5e5e5]" />
-                {creating ? (
-                  <div className="space-y-1.5 px-2 py-1.5">
-                    <p className="text-[10px] font-bold text-[#555]">
-                      Nome do estilo (usa a formatação atual)
-                    </p>
+              <Menu side="right" scroll minWidthClass="min-w-[17rem] sm:min-w-[22rem]">
+                {styleFilterOpen && (
+                  <div className="border-b border-[#e5e5e5] px-2 py-1.5">
                     <input
-                      value={newStyleName}
-                      onChange={(e) => setNewStyleName(e.target.value)}
+                      value={styleFilter}
+                      onChange={(e) => setStyleFilter(e.target.value)}
                       onPointerDown={(e) => e.stopPropagation()}
+                      placeholder="Aplicar estilos… digite o nome"
                       className="h-8 w-full rounded border border-[#c5c5c5] px-2 text-xs"
-                      placeholder="Ex.: Destaque azul"
-                      maxLength={40}
+                      autoFocus
                     />
-                    <div className="flex gap-1">
+                  </div>
+                )}
+                <div className="grid grid-cols-2 gap-1 p-2 sm:grid-cols-3 md:grid-cols-4">
+                  {WORD_STYLE_GALLERY.filter((s) =>
+                    styleFilter.trim()
+                      ? s.label
+                          .toLowerCase()
+                          .includes(styleFilter.trim().toLowerCase())
+                      : true
+                  ).map((s) => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      title={s.label}
+                      onPointerDown={keepWordFocus}
+                      onMouseDown={keepWordFocus}
+                      onClick={() => {
+                        apply(
+                          (root) => applyWordGalleryStyle(s.id, root),
+                          "block"
+                        );
+                        setOpen(null);
+                        setCreating(false);
+                        setStyleFilterOpen(false);
+                        setStyleFilter("");
+                      }}
+                      className="flex h-[3.1rem] items-center justify-center overflow-hidden rounded border border-[#ddd] bg-white px-1 text-center hover:border-[#2b579a] hover:bg-[#eef3fa]"
+                    >
+                      <span
+                        className="line-clamp-2 w-full leading-tight"
+                        style={s.preview}
+                      >
+                        {s.label}
+                      </span>
+                    </button>
+                  ))}
+                  {customStyles
+                    .filter((s) =>
+                      styleFilter.trim()
+                        ? s.nome
+                            .toLowerCase()
+                            .includes(styleFilter.trim().toLowerCase())
+                        : true
+                    )
+                    .map((s) => (
                       <button
+                        key={s.id}
                         type="button"
-                        className="flex-1 rounded border border-[#ccc] py-1.5 text-[11px] font-semibold"
+                        title={s.nome}
+                        onPointerDown={keepWordFocus}
+                        onMouseDown={keepWordFocus}
                         onClick={() => {
+                          apply(
+                            (root) => applyWordCustomStyle(s, root),
+                            "block"
+                          );
+                          setOpen(null);
                           setCreating(false);
+                          setStyleFilterOpen(false);
+                          setStyleFilter("");
+                        }}
+                        className="flex h-[3.1rem] items-center justify-center overflow-hidden rounded border border-[#c5d3e8] bg-[#f7faff] px-1 text-center hover:border-[#2b579a]"
+                      >
+                        <span
+                          className="line-clamp-2 w-full leading-tight"
+                          style={{
+                            fontFamily: s.fontFamily,
+                            fontSize: `${Math.min(14, s.fontSize)}pt`,
+                            color: s.color,
+                            fontWeight: s.bold ? 700 : 400,
+                            fontStyle: s.italic ? "italic" : "normal",
+                            textDecoration: s.underline ? "underline" : "none",
+                          }}
+                        >
+                          {s.nome}
+                        </span>
+                      </button>
+                    ))}
+                </div>
+                <div className="border-t border-[#e5e5e5] pt-1">
+                  {creating ? (
+                    <div className="space-y-1.5 px-2 py-1.5">
+                      <p className="text-[10px] font-bold text-[#555]">
+                        Nome do estilo (usa a formatação atual)
+                      </p>
+                      <input
+                        value={newStyleName}
+                        onChange={(e) => setNewStyleName(e.target.value)}
+                        onPointerDown={(e) => e.stopPropagation()}
+                        className="h-8 w-full rounded border border-[#c5c5c5] px-2 text-xs"
+                        placeholder="Ex.: Destaque azul"
+                        maxLength={40}
+                      />
+                      <div className="flex gap-1">
+                        <button
+                          type="button"
+                          className="flex-1 rounded border border-[#ccc] py-1.5 text-[11px] font-semibold"
+                          onClick={() => {
+                            setCreating(false);
+                            setNewStyleName("");
+                          }}
+                        >
+                          Cancelar
+                        </button>
+                        <button
+                          type="button"
+                          className="flex-1 rounded bg-[#2b579a] py-1.5 text-[11px] font-bold text-white disabled:opacity-50"
+                          disabled={!newStyleName.trim()}
+                          onClick={() => {
+                            const nome = newStyleName.trim();
+                            if (!nome) return;
+                            onCreateStyle(nome);
+                            setNewStyleName("");
+                            setCreating(false);
+                            setOpen(null);
+                          }}
+                        >
+                          Salvar
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      <MenuItem
+                        icon={
+                          <span className="text-[11px] font-bold text-[#2b579a]">
+                            +
+                          </span>
+                        }
+                        onClick={() => {
+                          setCreating(true);
                           setNewStyleName("");
+                          setStyleFilterOpen(false);
                         }}
                       >
-                        Cancelar
-                      </button>
-                      <button
-                        type="button"
-                        className="flex-1 rounded bg-[#2b579a] py-1.5 text-[11px] font-bold text-white disabled:opacity-50"
-                        disabled={!newStyleName.trim()}
+                        Criar um estilo…
+                      </MenuItem>
+                      <MenuItem
+                        icon={
+                          <span className="text-[10px] font-semibold text-[#c00]">
+                            ⌫
+                          </span>
+                        }
                         onClick={() => {
-                          const nome = newStyleName.trim();
-                          if (!nome) return;
-                          onCreateStyle(nome);
-                          setNewStyleName("");
-                          setCreating(false);
+                          apply((root) => clearWordBlockStyle(root), "block");
                           setOpen(null);
                         }}
                       >
-                        Salvar
-                      </button>
-                    </div>
-                  </div>
-                ) : (
-                  <MenuItem
-                    onClick={() => {
-                      setCreating(true);
-                      setNewStyleName("");
-                    }}
-                  >
-                    Criar um estilo…
-                  </MenuItem>
-                )}
+                        Limpar formatação
+                      </MenuItem>
+                      <MenuItem
+                        icon={
+                          <span className="text-[10px] font-semibold text-[#2b579a]">
+                            Aa
+                          </span>
+                        }
+                        onClick={() => {
+                          setStyleFilterOpen(true);
+                          setStyleFilter("");
+                          setCreating(false);
+                        }}
+                      >
+                        Aplicar estilos…
+                      </MenuItem>
+                    </>
+                  )}
+                </div>
               </Menu>
             )}
           </div>
@@ -530,6 +632,117 @@ export function WordHomeRibbon({
     </div>
   );
 }
+
+const WORD_STYLE_GALLERY: {
+  id: WordGalleryStyleId;
+  label: string;
+  preview: CSSProperties;
+}[] = [
+  { id: "normal", label: "Normal", preview: { fontSize: "12px", color: "#222" } },
+  {
+    id: "no-spacing",
+    label: "Sem Espaçamento",
+    preview: { fontSize: "12px", color: "#222", lineHeight: 1 },
+  },
+  {
+    id: "h1",
+    label: "Título 1",
+    preview: { fontSize: "16px", fontWeight: 700, color: "#2b579a" },
+  },
+  {
+    id: "h2",
+    label: "Título 2",
+    preview: { fontSize: "14px", fontWeight: 700, color: "#2b579a" },
+  },
+  {
+    id: "title",
+    label: "Título",
+    preview: { fontSize: "18px", fontWeight: 700, color: "#111" },
+  },
+  {
+    id: "subtitle",
+    label: "Subtítulo",
+    preview: { fontSize: "12px", fontStyle: "italic", color: "#666" },
+  },
+  {
+    id: "subtle-emphasis",
+    label: "Ênfase Sutil",
+    preview: { fontSize: "12px", fontStyle: "italic", color: "#5a5a5a" },
+  },
+  {
+    id: "emphasis",
+    label: "Ênfase",
+    preview: { fontSize: "12px", fontStyle: "italic", color: "#222" },
+  },
+  {
+    id: "intense-emphasis",
+    label: "Ênfase Intensa",
+    preview: {
+      fontSize: "12px",
+      fontStyle: "italic",
+      fontWeight: 700,
+      color: "#2b579a",
+    },
+  },
+  {
+    id: "strong",
+    label: "Forte",
+    preview: { fontSize: "12px", fontWeight: 700, color: "#111" },
+  },
+  {
+    id: "quote",
+    label: "Citação",
+    preview: { fontSize: "12px", fontStyle: "italic", color: "#333" },
+  },
+  {
+    id: "intense-quote",
+    label: "Citação Intensa",
+    preview: {
+      fontSize: "11px",
+      fontStyle: "italic",
+      color: "#2b579a",
+      borderTop: "1px solid #2b579a",
+      borderBottom: "1px solid #2b579a",
+      padding: "2px 0",
+    },
+  },
+  {
+    id: "subtle-ref",
+    label: "Referência Sutil",
+    preview: {
+      fontSize: "10px",
+      letterSpacing: "0.05em",
+      textTransform: "uppercase",
+      color: "#666",
+    },
+  },
+  {
+    id: "intense-ref",
+    label: "Referência Intensa",
+    preview: {
+      fontSize: "10px",
+      fontWeight: 700,
+      letterSpacing: "0.05em",
+      textTransform: "uppercase",
+      color: "#2b579a",
+    },
+  },
+  {
+    id: "book-title",
+    label: "Título do Livro",
+    preview: {
+      fontSize: "12px",
+      fontWeight: 700,
+      fontStyle: "italic",
+      color: "#111",
+    },
+  },
+  {
+    id: "list-paragraph",
+    label: "Parágrafo da Lista",
+    preview: { fontSize: "12px", color: "#222", paddingLeft: "0.4rem" },
+  },
+];
 
 function LetterBtn({
   title,

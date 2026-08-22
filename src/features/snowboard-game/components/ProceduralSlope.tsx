@@ -7,8 +7,10 @@ import {
   CHUNK_COUNT,
   CHUNK_LENGTH,
   CHUNK_WIDTH,
+  DESCENT_ONLY,
   PISTE_HALF_WIDTH,
   RUN_FINISH_SCROLL,
+  SCENERY_LIGHT,
   START_SCROLL,
   TRACK_HALF_WIDTH,
 } from "../constants";
@@ -52,11 +54,17 @@ function fillChunkGeometry(geo: THREE.BufferGeometry, worldCenterZ: number) {
   const powder = new THREE.Color("#f8f9fd");
   const slush = new THREE.Color("#d0d8e8");
   const packed = new THREE.Color("#e8eef6");
+  const pisteFast = new THREE.Color("#f2f6fc");
+  const asphalt = new THREE.Color("#5a5e66");
+  const asphaltHi = new THREE.Color("#6e737c");
+  const grassDirt = new THREE.Color("#6b7a5c");
   const flank = new THREE.Color("#d2dcec");
   const rock = new THREE.Color("#5c564f");
   const cliff = new THREE.Color("#2e2b28");
   const cliffHi = new THREE.Color("#4a453f");
   const lavender = new THREE.Color("#b8bfe0");
+  const valleyBlue = new THREE.Color("#9eb0d4");
+  const valleyViolet = new THREE.Color("#a89bc8");
   const grooveGhost = new THREE.Color("#9aabc0");
   const water = new THREE.Color("#14304a");
   const waterHi = new THREE.Color("#1e4a68");
@@ -88,13 +96,19 @@ function fillChunkGeometry(geo: THREE.BufferGeometry, worldCenterZ: number) {
       if (steep < 38) tmp.lerp(flank, 0.22);
       } else if (pipe > 0.2 && absX < PISTE_HALF_WIDTH * 1.3) {
       tmp.copy(iceLane).lerp(snow, 0.22 * (1 - pipe));
+    } else if (st === "off") {
+      const mottled = (Math.sin(x * 0.31 + hmZ * 0.17) + 1) * 0.5;
+      tmp.copy(asphalt).lerp(grassDirt, 0.28 + mottled * 0.35);
+      tmp.lerp(asphaltHi, Math.min(0.4, absX / (TRACK_HALF_WIDTH + 8)));
+    } else if (st === "piste_fast") {
+      tmp.copy(pisteFast).lerp(ice, 0.12);
     } else if (st === "powder") {
       tmp.copy(powder);
     } else if (st === "ice") {
       tmp.copy(ice);
     } else if (st === "slush") {
       tmp.copy(slush).lerp(snow, 0.4);
-    } else if (absX < half * 1.55) {
+    } else if (st === "packed" || absX < half * 1.55) {
       tmp.copy(packed).lerp(ice, Math.min(0.35, steep / 80));
     } else if (absX < TRACK_HALF_WIDTH * 0.75) {
       tmp.copy(snow).lerp(flank, 0.12);
@@ -103,6 +117,10 @@ function fillChunkGeometry(geo: THREE.BufferGeometry, worldCenterZ: number) {
       tmp.copy(flank).lerp(rock, u * 0.78);
     }
     if (!cliffFace && !inLake) {
+      // Sombra azulada/violeta nos vales (neve GMA)
+      const valleyShade = Math.exp(-(absX * absX) / (half * 3.4) ** 2);
+      tmp.lerp(valleyBlue, valleyShade * 0.28);
+      tmp.lerp(valleyViolet, valleyShade * 0.16 * (1 - Math.min(1, steep / 40)));
       tmp.lerp(lavender, Math.min(0.42, steep / 55));
       const groom = sampleGroomerEnvelope(hmZ);
       const cord =
@@ -135,8 +153,10 @@ function fillChunkGeometry(geo: THREE.BufferGeometry, worldCenterZ: number) {
 }
 
 function makeChunkGeometry(worldCenterZ: number): THREE.BufferGeometry {
-  const segX = 56;
-  const segZ = 28;
+  // DESCENT_ONLY: malha mais leve; senão subdivisão alta estilo GMA
+  // Com pista larga (CHUNK 320), precisa de mais segs senão fica “quadrado”
+  const segX = DESCENT_ONLY ? 56 : 96;
+  const segZ = DESCENT_ONLY ? 28 : 48;
   const geo = new THREE.PlaneGeometry(CHUNK_WIDTH, CHUNK_LENGTH, segX, segZ);
   geo.rotateX(-Math.PI / 2);
   fillChunkGeometry(geo, worldCenterZ);
@@ -260,7 +280,7 @@ function SlopeChunks({
         receiveShadow
       >
         <planeGeometry args={[160, 400]} />
-        <meshStandardMaterial color="#c8d8e8" roughness={1} metalness={0} />
+        <meshStandardMaterial color="#c8d8e8" roughness={1} metalness={0} side={THREE.DoubleSide} />
       </mesh>
       {geos.current.map((geo, i) => (
         <mesh
@@ -270,13 +290,15 @@ function SlopeChunks({
           }}
           geometry={geo}
           position={[0, 0, worldCenters.current[i]!]}
+          castShadow
           receiveShadow
         >
           <meshStandardMaterial
             vertexColors
-            roughness={0.92}
+            roughness={0.9}
             metalness={0}
-            flatShading
+            envMapIntensity={0.35}
+            side={THREE.DoubleSide}
           />
         </mesh>
       ))}
@@ -326,9 +348,13 @@ export function ProceduralSlope({ physicsRef, playing }: ProceduralSlopeProps) {
   return (
     <group>
       <SlopeChunks physicsRef={physicsRef} playing={playing} />
-      <FaceGrooves />
-      <ValleyMarkers physicsRef={physicsRef} playing={playing} />
-      <LowPolyScenery physicsRef={physicsRef} playing={playing} />
+      {!DESCENT_ONLY && !SCENERY_LIGHT && <FaceGrooves />}
+      {!DESCENT_ONLY && (
+        <ValleyMarkers physicsRef={physicsRef} playing={playing} />
+      )}
+      {!DESCENT_ONLY && (
+        <LowPolyScenery physicsRef={physicsRef} playing={playing} />
+      )}
     </group>
   );
 }

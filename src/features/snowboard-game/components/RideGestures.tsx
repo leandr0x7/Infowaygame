@@ -11,7 +11,8 @@ const TAP_MAX = 16;
 const DOUBLE_MS = 280;
 
 /**
- * Gestos na área de jogo: puxar para trás = freio; toque duplo = pulo.
+ * Gestos na área de jogo: puxar para trás = freio; toque duplo = pulo (extra).
+ * Pulo principal e rebolada ficam nos botões Esq/Dir (`ManeuverPad`).
  * Ignora botões `[data-maneuver]`.
  */
 export function RideGestures() {

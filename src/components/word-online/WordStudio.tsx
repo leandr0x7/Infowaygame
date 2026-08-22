@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   FilePlus,
   FileText,
+  Info,
   Printer,
   Save,
 } from "lucide-react";
@@ -12,40 +13,88 @@ import { createClient } from "@/lib/supabase/client";
 import { useKeyboardInset, useKeyboardOpen } from "@/hooks/useKeyboardOpen";
 import { WordPageSetup } from "@/components/word-online/WordPageSetup";
 import { WordInsertRibbon } from "@/components/word-online/WordInsertRibbon";
+import { WordInsertTableDialog } from "@/components/word-online/WordInsertTableDialog";
 import { WordDesignRibbon } from "@/components/word-online/WordDesignRibbon";
 import { WordHomeRibbon } from "@/components/word-online/WordHomeRibbon";
 import { WordPictureRibbon } from "@/components/word-online/WordPictureRibbon";
+import { WordShapeFormatRibbon } from "@/components/word-online/WordShapeFormatRibbon";
+import { WordObjectHandles } from "@/components/word-online/WordObjectHandles";
+import { WordTableLayoutRibbon } from "@/components/word-online/WordTableLayoutRibbon";
+import { WordTableChrome } from "@/components/word-online/WordTableChrome";
+import {
+  findWordTable,
+  findWordTableCell,
+} from "@/lib/simulator/word-table-ops";
+import { WordRuler } from "@/components/word-online/WordRuler";
 import { WordReferencesRibbon } from "@/components/word-online/WordReferencesRibbon";
+import { WordPageSheet, type WordChromeEdit } from "@/components/word-online/WordPageSheet";
+import { wordTextBoxHtml } from "@/lib/simulator/word-textbox-templates";
 import {
   applyBookmark,
   bookmarkFromRange,
   exec,
-  applyWordImageFreeOffset,
+  applyWordDropCap,
+  removeWordDropCap,
   applyWordCustomStyle,
+  ensureWordObjectFree,
+  applyWordObjectOffset,
+  findWordObject,
+  isWordShapeObject,
   isWordImageFree,
   insertOrUpdateWordToc,
   moveWordImageToPoint,
+  removeWordObject,
   readSelectionFormat,
   selectionHasText,
   selectionIsInEditor,
+  wordShapeHtml,
+  wordTableHtml,
+  wordPageNumberHtml,
+  refreshWordPageNumbers,
   type WordFormatScope,
+  type WordPageNumFormat,
   type WordRangeBookmark,
   type WordSelectionFormat,
+  type WordShapeKind,
+  type WordTableInsertOptions,
 } from "@/lib/simulator/word-edit";
+import {
+  freshPageChrome,
+  joinWordPageHtml,
+  newPageId,
+  normalizePageChromes,
+  splitWordPageHtml,
+  type WordPageChrome,
+} from "@/lib/simulator/word-pages";
 import {
   paperSizeMm,
   salvarDocumentoWord,
-  WORD_MARGIN_CM,
+  resolveWordMargins,
   wordPageBorderCss,
-  wordPageBoxShadow,
   normalizeWordLayout,
   type DocumentoWord,
   type WordDocLayout,
 } from "@/lib/data/documentos-word";
 
+const WORD_HISTORY_LIMIT = 25;
+
 type Sheet = "none" | "file" | "save";
 type RibbonTab = "inicio" | "inserir" | "design" | "layout" | "referencia";
 type SaveKind = "pdf" | "doc";
+
+/** Zona vazia ao ativar cabeçalho/rodapé (sem texto “Cabeçalho”/“Rodapé”). */
+const EMPTY_CHROME_HTML = "<p><br></p>";
+
+function isLegacyChromeLabel(html: string) {
+  const plain = html.replace(/<[^>]+>/g, "").trim().toLowerCase();
+  return plain === "cabeçalho" || plain === "rodapé";
+}
+
+function chromeHtmlOrEmpty(html: string | undefined) {
+  const raw = html?.trim() ?? "";
+  if (!raw || isLegacyChromeLabel(raw)) return EMPTY_CHROME_HTML;
+  return html!;
+}
 
 async function fileToDataUrl(file: File): Promise<string> {
   try {
@@ -82,13 +131,13 @@ function wrapWordFile(
 ): string {
   const safe = titulo.replace(/</g, "");
   const { w, h } = paperSizeMm(layout.paper, layout.orientation);
-  const marginCm = WORD_MARGIN_CM[layout.margins]?.pad ?? 2.54;
+  const m = resolveWordMargins(layout);
   const border = wordPageBorderCss(layout.pageBorder, layout.pageBorderColor);
   return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="pt-BR">
 <head><meta charset="utf-8"/><title>${safe}</title>
 <!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]-->
 <style>
-@page{size:${w}mm ${h}mm;margin:${marginCm}cm}
+@page{size:${w}mm ${h}mm;margin:${m.top}cm ${m.right}cm ${m.bottom}cm ${m.left}cm}
 body{font-family:${layout.bodyFont},Calibri,Arial,sans-serif;line-height:1.5;color:#222;background:${layout.pageColor};column-count:${layout.columns};column-gap:1.2rem${border ? `;border:${border}` : ""}}
 h1,h2,h3{font-family:${layout.headingFont},Calibri,sans-serif;color:${layout.headingColor}}
 img{max-width:100%;height:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px}
@@ -97,8 +146,15 @@ h1{font-size:22pt}h2{font-size:16pt}h3{font-size:14pt;font-weight:600;font-style
 .word-toc{border:1px solid #c5d3e8;background:#f7faff;padding:10px 12px;margin:0 0 12px}
 .word-toc-title{margin:0 0 6px;font-size:12pt}
 .word-toc a{color:#1b4f8a;text-decoration:none}
+.word-header,.word-footer{font-size:10pt;color:#555;border-color:#c5d3e8}
+.word-dropcap{float:left;font-size:3.2em;line-height:0.85;font-weight:700;padding:0 0.08em 0 0;margin:0 0.06em 0 0}
+.word-shape{vertical-align:middle}
 </style></head>
-<body>${inner}</body></html>`;
+<body>
+${layout.headerEnabled ? `<header class="word-header">${layout.headerHtml}</header>` : ""}
+${inner}
+${layout.footerEnabled ? `<footer class="word-footer">${layout.footerHtml}</footer>` : ""}
+</body></html>`;
 }
 
 function downloadBlob(filename: string, blob: Blob) {
@@ -110,8 +166,8 @@ function downloadBlob(filename: string, blob: Blob) {
   URL.revokeObjectURL(url);
 }
 
-async function exportPageToPdf(
-  pageEl: HTMLElement,
+async function exportPagesToPdf(
+  pageEls: HTMLElement[],
   filename: string,
   layout: WordDocLayout
 ) {
@@ -119,63 +175,63 @@ async function exportPageToPdf(
   const { jsPDF } = await import("jspdf");
   const { w, h } = paperSizeMm(layout.paper, layout.orientation);
   const orientation = layout.orientation === "landscape" ? "l" : "p";
+  const pdf = new jsPDF({
+    orientation,
+    unit: "mm",
+    format: [w, h],
+    compress: true,
+  });
 
-  pageEl.classList.add("word-studio-capturing");
-  try {
-    const canvas = await html2canvas(pageEl, {
-      scale: 2,
-      backgroundColor: layout.pageColor || "#ffffff",
-      useCORS: true,
-      logging: false,
-    });
-    const pdf = new jsPDF({
-      orientation,
-      unit: "mm",
-      format: [w, h],
-      compress: true,
-    });
-    const pagePxH = canvas.width * (h / w);
-    let y = 0;
-    let pageIndex = 0;
-    while (y < canvas.height - 2) {
-      const leftover = canvas.height - y;
-      if (leftover < pagePxH * 0.04) break;
-      const sliceH = Math.min(pagePxH, leftover);
-      const slice = document.createElement("canvas");
-      slice.width = canvas.width;
-      slice.height = Math.max(1, Math.round(sliceH));
-      const ctx = slice.getContext("2d");
-      if (!ctx) break;
-      ctx.fillStyle = layout.pageColor || "#ffffff";
-      ctx.fillRect(0, 0, slice.width, slice.height);
-      ctx.drawImage(
-        canvas,
-        0,
-        y,
-        canvas.width,
-        slice.height,
-        0,
-        0,
-        canvas.width,
-        slice.height
-      );
-      if (pageIndex > 0) pdf.addPage([w, h], orientation);
-      const sliceMmH = (slice.height / canvas.width) * w;
+  for (let i = 0; i < pageEls.length; i++) {
+    const pageEl = pageEls[i];
+    pageEl.classList.add("word-studio-capturing");
+    try {
+      const canvas = await html2canvas(pageEl, {
+        scale: 2,
+        backgroundColor: layout.pageColor || "#ffffff",
+        useCORS: true,
+        logging: false,
+      });
+      if (i > 0) pdf.addPage([w, h], orientation);
+      const imgH = (canvas.height / canvas.width) * w;
       pdf.addImage(
-        slice.toDataURL("image/jpeg", 0.92),
+        canvas.toDataURL("image/jpeg", 0.92),
         "JPEG",
         0,
         0,
         w,
-        sliceMmH
+        Math.min(imgH, h)
       );
-      y += pagePxH;
-      pageIndex += 1;
+    } finally {
+      pageEl.classList.remove("word-studio-capturing");
     }
-    pdf.save(filename);
-  } finally {
-    pageEl.classList.remove("word-studio-capturing");
   }
+  pdf.save(filename);
+}
+
+function bootPages(doc: DocumentoWord) {
+  const bodies = splitWordPageHtml(doc.html);
+  const chromes = normalizePageChromes(doc.layout.pageChromes, bodies.length, {
+    headerEnabled: doc.layout.headerEnabled,
+    footerEnabled: doc.layout.footerEnabled,
+    headerHtml: doc.layout.headerHtml,
+    footerHtml: doc.layout.footerHtml,
+  });
+  return {
+    pages: bodies.map((html) => ({ id: newPageId(), html })),
+    chromes,
+  };
+}
+
+function mirrorPage0(chromes: WordPageChrome[]): Partial<WordDocLayout> {
+  const p0 = chromes[0] ?? freshPageChrome();
+  return {
+    pageChromes: chromes,
+    headerEnabled: p0.headerEnabled,
+    footerEnabled: p0.footerEnabled,
+    headerHtml: p0.headerHtml,
+    footerHtml: p0.footerHtml,
+  };
 }
 
 interface WordStudioProps {
@@ -186,8 +242,12 @@ export function WordStudio({ doc }: WordStudioProps) {
   const router = useRouter();
   const keyboardOpen = useKeyboardOpen();
   const keyboardInset = useKeyboardInset();
-  const editorRef = useRef<HTMLDivElement>(null);
-  const pageRef = useRef<HTMLDivElement>(null);
+  const boot = bootPages(doc);
+  const editorRef = useRef<HTMLDivElement | null>(null);
+  const bodyRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const headerRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const footerRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const sheetRefs = useRef<(HTMLDivElement | null)[]>([]);
   const imageInputRef = useRef<HTMLInputElement>(null);
   const cameraInputRef = useRef<HTMLInputElement>(null);
   const savedRange = useRef<Range | null>(null);
@@ -196,14 +256,28 @@ export function WordStudio({ doc }: WordStudioProps) {
   const ignoreCollapseRef = useRef(false);
   const hintTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const htmlRef = useRef(doc.html);
+  const htmlRef = useRef(joinWordPageHtml(boot.pages.map((p) => p.html)));
   const tituloRef = useRef(doc.titulo);
-  const layoutRef = useRef(normalizeWordLayout(doc.layout));
+  const layoutRef = useRef(
+    normalizeWordLayout({ ...doc.layout, ...mirrorPage0(boot.chromes) })
+  );
   const persistRef = useRef<() => Promise<void>>(async () => {});
+  const historyRef = useRef<{ stack: string[]; index: number }>({
+    stack: [htmlRef.current],
+    index: 0,
+  });
+  const historyLock = useRef(false);
+  const historyDebounce = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [canUndo, setCanUndo] = useState(false);
+  const [canRedo, setCanRedo] = useState(false);
+  const [historyMenuOpen, setHistoryMenuOpen] = useState(false);
   const [titulo, setTitulo] = useState(doc.titulo);
   const [layout, setLayout] = useState<WordDocLayout>(() =>
-    normalizeWordLayout(doc.layout)
+    normalizeWordLayout({ ...doc.layout, ...mirrorPage0(boot.chromes) })
   );
+  const [pages, setPages] = useState(boot.pages);
+  const [activePage, setActivePage] = useState(0);
+  const activePageRef = useRef(0);
   const [sheet, setSheet] = useState<Sheet>("none");
   const [fmt, setFmt] = useState<WordSelectionFormat>(() =>
     readSelectionFormat()
@@ -218,23 +292,86 @@ export function WordStudio({ doc }: WordStudioProps) {
   const [saveError, setSaveError] = useState("");
   const [selectHint, setSelectHint] = useState(false);
   const [actionHint, setActionHint] = useState("");
-  const [selectedImg, setSelectedImg] = useState<HTMLImageElement | null>(
-    null
-  );
+  const [selectedObj, setSelectedObj] = useState<HTMLElement | null>(null);
+  const [selectedTable, setSelectedTable] = useState<HTMLTableElement | null>(null);
+  const [tableCell, setTableCell] = useState<HTMLTableCellElement | null>(null);
+  const [drawingTable, setDrawingTable] = useState(false);
+  const [insertTableOpen, setInsertTableOpen] = useState(false);
+  const [chromeEdit, setChromeEdit] = useState<WordChromeEdit>(null);
+  const [drawRect, setDrawRect] = useState<{
+    x: number;
+    y: number;
+    w: number;
+    h: number;
+  } | null>(null);
+  const tableDraw = useRef<{
+    startX: number;
+    startY: number;
+    active: boolean;
+    pageIndex: number;
+  } | null>(null);
   const [, setPicRev] = useState(0);
   const measureRef = useRef<HTMLDivElement>(null);
-  const [pageBox, setPageBox] = useState({ h: 420, pad: 32 });
-  const imgDrag = useRef<{
-    img: HTMLImageElement;
+  const [pageBox, setPageBox] = useState({
+    h: 420,
+    padT: 32,
+    padR: 32,
+    padB: 32,
+    padL: 32,
+  });
+  const objDrag = useRef<{
+    el: HTMLElement;
     startX: number;
     startY: number;
     origLeft: number;
     origTop: number;
     moved: boolean;
-    free: boolean;
+    freeImageFlow: boolean;
   } | null>(null);
   const { w: pageW, h: pageH } = paperSizeMm(layout.paper, layout.orientation);
-  const marginCm = WORD_MARGIN_CM[layout.margins]?.pad ?? 2.54;
+  const marginSides = resolveWordMargins(layout);
+  const pageChromes = layout.pageChromes?.length
+    ? layout.pageChromes
+    : [freshPageChrome()];
+  const activeChrome = pageChromes[activePage] ?? freshPageChrome();
+
+  function activatePage(index: number) {
+    activePageRef.current = index;
+    setActivePage(index);
+    editorRef.current = bodyRefs.current[index] ?? null;
+  }
+
+  function collectJoinedHtml() {
+    const parts = pages.map(
+      (p, i) => bodyRefs.current[i]?.innerHTML ?? p.html ?? "<p><br></p>"
+    );
+    return joinWordPageHtml(parts);
+  }
+
+  function collectChromesFromDom(): WordPageChrome[] {
+    return pages.map((_, i) => {
+      const prev = layoutRef.current.pageChromes?.[i] ?? freshPageChrome();
+      return {
+        headerEnabled: prev.headerEnabled,
+        footerEnabled: prev.footerEnabled,
+        headerHtml: headerRefs.current[i]?.innerHTML ?? prev.headerHtml,
+        footerHtml: footerRefs.current[i]?.innerHTML ?? prev.footerHtml,
+      };
+    });
+  }
+
+  function refreshAllPageNumbers() {
+    const total = pages.length;
+    pages.forEach((_, i) => {
+      refreshWordPageNumbers(
+        bodyRefs.current[i],
+        headerRefs.current[i],
+        footerRefs.current[i],
+        i + 1,
+        total
+      );
+    });
+  }
 
   useLayoutEffect(() => {
     const el = measureRef.current;
@@ -243,20 +380,165 @@ export function WordStudio({ doc }: WordStudioProps) {
       const w = el.clientWidth;
       if (w < 8) return;
       const h = Math.round(w * (pageH / pageW));
-      const pad = (marginCm * 10 / pageW) * w;
-      setPageBox({ h, pad });
+      const px = (cm: number) => (cm * 10 / pageW) * w;
+      setPageBox({
+        h,
+        padT: px(marginSides.top),
+        padR: px(marginSides.right),
+        padB: px(marginSides.bottom),
+        padL: px(marginSides.left),
+      });
     };
     sync();
     const ro = new ResizeObserver(sync);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [pageW, pageH, marginCm]);
+  }, [pageW, pageH, marginSides.top, marginSides.right, marginSides.bottom, marginSides.left]);
 
   useEffect(() => {
-    if (editorRef.current) {
-      editorRef.current.innerHTML = doc.html || "<p><br></p>";
-    }
+    const next = bootPages(doc);
+    setPages(next.pages);
+    const nextLayout = normalizeWordLayout({
+      ...doc.layout,
+      ...mirrorPage0(next.chromes),
+    });
+    setLayout(nextLayout);
+    layoutRef.current = nextLayout;
+    const joined = joinWordPageHtml(next.pages.map((p) => p.html));
+    htmlRef.current = joined;
+    historyRef.current = { stack: [joined], index: 0 };
+    setCanUndo(false);
+    setCanRedo(false);
+    setActivePage(0);
+    activePageRef.current = 0;
+    setChromeEdit(null);
   }, [doc.id, doc.html]);
+
+  useEffect(() => {
+    pages.forEach((p, i) => {
+      const body = bodyRefs.current[i];
+      if (body && body.dataset.pageId !== p.id) {
+        body.innerHTML = p.html || "<p><br></p>";
+        body.dataset.pageId = p.id;
+      }
+      const chrome = layoutRef.current.pageChromes?.[i] ?? freshPageChrome();
+      const header = headerRefs.current[i];
+      if (header && header.dataset.pageId !== p.id) {
+        header.innerHTML = chrome.headerEnabled
+          ? chromeHtmlOrEmpty(chrome.headerHtml)
+          : "";
+        header.dataset.ready = "1";
+        header.dataset.pageId = p.id;
+      }
+      const footer = footerRefs.current[i];
+      if (footer && footer.dataset.pageId !== p.id) {
+        footer.innerHTML = chrome.footerEnabled
+          ? chromeHtmlOrEmpty(chrome.footerHtml)
+          : "";
+        footer.dataset.ready = "1";
+        footer.dataset.pageId = p.id;
+      }
+    });
+    editorRef.current = bodyRefs.current[activePageRef.current] ?? null;
+    requestAnimationFrame(() => refreshAllPageNumbers());
+  }, [pages, layout.pageChromes]);
+
+  function syncHistoryButtons() {
+    const h = historyRef.current;
+    setCanUndo(h.index > 0);
+    setCanRedo(h.index < h.stack.length - 1);
+  }
+
+  function pushHistory(html?: string) {
+    if (historyLock.current) return;
+    const next = html ?? collectJoinedHtml();
+    const h = historyRef.current;
+    if (h.stack[h.index] === next) return;
+    const kept = h.stack.slice(0, h.index + 1);
+    kept.push(next);
+    while (kept.length > WORD_HISTORY_LIMIT + 1) kept.shift();
+    h.stack = kept;
+    h.index = kept.length - 1;
+    syncHistoryButtons();
+  }
+
+  function scheduleHistoryPush() {
+    if (historyLock.current) return;
+    if (historyDebounce.current) clearTimeout(historyDebounce.current);
+    historyDebounce.current = setTimeout(() => {
+      historyDebounce.current = null;
+      pushHistory();
+    }, 450);
+  }
+
+  function applyHistoryHtml(html: string) {
+    historyLock.current = true;
+    selectObject(null);
+    const bodies = splitWordPageHtml(html);
+    const chromes = normalizePageChromes(
+      layoutRef.current.pageChromes,
+      bodies.length,
+      layoutRef.current
+    );
+    const nextPages = bodies.map((bodyHtml) => ({
+      id: newPageId(),
+      html: bodyHtml,
+    }));
+    setPages(nextPages);
+    const nextLayout = normalizeWordLayout({
+      ...layoutRef.current,
+      ...mirrorPage0(chromes),
+    });
+    setLayout(nextLayout);
+    layoutRef.current = nextLayout;
+    htmlRef.current = joinWordPageHtml(bodies);
+    historyLock.current = false;
+    requestAnimationFrame(() => {
+      editorRef.current = bodyRefs.current[0] ?? null;
+      editorRef.current?.focus({ preventScroll: true });
+      setFmt(readSelectionFormat());
+      rememberRange();
+      refreshAllPageNumbers();
+    });
+    queueSave();
+    syncHistoryButtons();
+  }
+
+  function undoEditor() {
+    if (historyDebounce.current) {
+      clearTimeout(historyDebounce.current);
+      historyDebounce.current = null;
+      pushHistory();
+    }
+    const h = historyRef.current;
+    if (h.index <= 0) return;
+    h.index -= 1;
+    applyHistoryHtml(h.stack[h.index]);
+  }
+
+  function redoEditor() {
+    if (historyDebounce.current) {
+      clearTimeout(historyDebounce.current);
+      historyDebounce.current = null;
+      pushHistory();
+    }
+    const h = historyRef.current;
+    if (h.index >= h.stack.length - 1) return;
+    h.index += 1;
+    applyHistoryHtml(h.stack[h.index]);
+  }
+
+  function jumpHistory(index: number) {
+    if (historyDebounce.current) {
+      clearTimeout(historyDebounce.current);
+      historyDebounce.current = null;
+      pushHistory();
+    }
+    const h = historyRef.current;
+    if (index < 0 || index >= h.stack.length) return;
+    h.index = index;
+    applyHistoryHtml(h.stack[h.index]);
+  }
 
   const rememberRange = useCallback(() => {
     const root = editorRef.current;
@@ -313,12 +595,22 @@ export function WordStudio({ doc }: WordStudioProps) {
   const persist = useCallback(
     async (extra?: { titulo?: string; layout?: WordDocLayout }) => {
       const supabase = createClient();
-      const html = editorRef.current?.innerHTML ?? htmlRef.current;
+      const html = collectJoinedHtml();
       htmlRef.current = html;
+      const chromes = collectChromesFromDom();
+      const base = extra?.layout ?? layoutRef.current;
+      const nextLayout = normalizeWordLayout({
+        ...base,
+        ...mirrorPage0(
+          chromes.length === pages.length
+            ? chromes
+            : normalizePageChromes(base.pageChromes, pages.length, base)
+        ),
+      });
       const nextTitulo = extra?.titulo ?? tituloRef.current;
-      const nextLayout = extra?.layout ?? layoutRef.current;
       tituloRef.current = nextTitulo;
       layoutRef.current = nextLayout;
+      setLayout(nextLayout);
       try {
         await salvarDocumentoWord(supabase, doc.id, {
           html,
@@ -330,7 +622,7 @@ export function WordStudio({ doc }: WordStudioProps) {
         setSaveState("idle");
       }
     },
-    [doc.id]
+    [doc.id, pages]
   );
 
   persistRef.current = persist;
@@ -347,8 +639,9 @@ export function WordStudio({ doc }: WordStudioProps) {
     run: (root: HTMLElement) => void,
     scope: WordFormatScope = "inline"
   ) {
-    const root = editorRef.current;
+    const root = editorRef.current ?? bodyRefs.current[activePageRef.current];
     if (!root) return;
+    editorRef.current = root;
     ignoreCollapseRef.current = true;
     restoreRange(scope === "inline");
     if (scope === "inline" && !selectionHasText(root)) {
@@ -368,11 +661,14 @@ export function WordStudio({ doc }: WordStudioProps) {
     rememberRange();
     ignoreCollapseRef.current = false;
     setFmt(readSelectionFormat());
+    const joined = collectJoinedHtml();
+    htmlRef.current = joined;
+    pushHistory(joined);
     queueSave();
   }
 
   function patchLayout(patch: Partial<WordDocLayout>) {
-    const next = normalizeWordLayout({ ...layout, ...patch });
+    const next = normalizeWordLayout({ ...layoutRef.current, ...patch });
     setLayout(next);
     void persist({ layout: next });
   }
@@ -416,7 +712,9 @@ export function WordStudio({ doc }: WordStudioProps) {
       flashActionHint("Coloque Título 1, 2 ou Subtítulo no texto.");
       return;
     }
-    htmlRef.current = root.innerHTML;
+    const joined = collectJoinedHtml();
+    htmlRef.current = joined;
+    pushHistory(joined);
     queueSave();
   }
 
@@ -427,6 +725,18 @@ export function WordStudio({ doc }: WordStudioProps) {
   useEffect(() => {
     layoutRef.current = layout;
   }, [layout]);
+
+  useEffect(() => {
+    if (!chromeEdit) return;
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        exitChromeEdit();
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [chromeEdit]);
 
   useEffect(() => {
     const flush = () => {
@@ -476,33 +786,359 @@ export function WordStudio({ doc }: WordStudioProps) {
       );
       const imgs = root.querySelectorAll("img");
       const last = imgs[imgs.length - 1];
-      if (last instanceof HTMLImageElement) selectPicture(last);
+      if (last instanceof HTMLImageElement) selectObject(last);
     }, "insert");
     setSheet("none");
   }
 
-  function insertTable(rows: number, cols: number) {
-    const cell =
-      `<td style="border:1px solid #999;padding:8px;min-width:2rem">&nbsp;</td>`;
-    const tr = `<tr>${cell.repeat(cols)}</tr>`;
+  function insertTable(
+    rows: number,
+    cols: number,
+    options?: Omit<WordTableInsertOptions, "rows" | "cols">
+  ) {
     apply((root) => {
       root.focus({ preventScroll: true });
       document.execCommand(
         "insertHTML",
         false,
-        `<table style="width:100%;border-collapse:collapse;margin:8px 0">${tr.repeat(rows)}</table><p><br></p>`
+        wordTableHtml(rows, cols, options)
+      );
+      const tables = root.querySelectorAll("table");
+      const last = tables[tables.length - 1];
+      if (last instanceof HTMLTableElement) {
+        queueMicrotask(() => {
+          selectTable(
+            last,
+            last.querySelector("td,th") as HTMLTableCellElement | null
+          );
+        });
+      }
+    }, "insert");
+    setDrawingTable(false);
+    setDrawRect(null);
+    setSheet("none");
+  }
+
+  function insertTableFromDialog(opts: WordTableInsertOptions) {
+    insertTable(opts.rows, opts.cols, {
+      autofit: opts.autofit,
+      fixedWidth: opts.fixedWidth,
+    });
+  }
+
+  function startDrawTable() {
+    setDrawingTable(true);
+    setDrawRect(null);
+    flashActionHint("Arraste na folha para desenhar a tabela.");
+  }
+
+  function updatePageChrome(
+    pageIndex: number,
+    patch: Partial<WordPageChrome>
+  ) {
+    const chromes = normalizePageChromes(
+      layoutRef.current.pageChromes,
+      pages.length,
+      layoutRef.current
+    ).map((c, i) => (i === pageIndex ? { ...c, ...patch } : c));
+    const next = normalizeWordLayout({
+      ...layoutRef.current,
+      ...mirrorPage0(chromes),
+    });
+    layoutRef.current = next;
+    setLayout(next);
+    void persist({ layout: next });
+  }
+
+  function insertPageNumber(
+    format: WordPageNumFormat,
+    where: "footer" | "header" | "cursor"
+  ) {
+    const pageIndex = activePageRef.current;
+    const total = pages.length;
+    const html = wordPageNumberHtml(format, pageIndex + 1, total);
+
+    if (where === "cursor") {
+      apply((el) => {
+        el.focus({ preventScroll: true });
+        document.execCommand("insertHTML", false, `${html}&nbsp;`);
+        refreshAllPageNumbers();
+      }, "insert");
+      return;
+    }
+
+    const wrapped = `<p style="text-align:center">${html}</p>`;
+    if (where === "header") {
+      updatePageChrome(pageIndex, {
+        headerEnabled: true,
+        headerHtml: wrapped,
+      });
+      setChromeEdit({ page: pageIndex, zone: "header" });
+      requestAnimationFrame(() => {
+        const el = headerRefs.current[pageIndex];
+        if (!el) return;
+        el.innerHTML = wrapped;
+        el.dataset.ready = "1";
+        refreshAllPageNumbers();
+        el.focus();
+      });
+      return;
+    }
+
+    updatePageChrome(pageIndex, {
+      footerEnabled: true,
+      footerHtml: wrapped,
+    });
+    setChromeEdit({ page: pageIndex, zone: "footer" });
+    requestAnimationFrame(() => {
+      const el = footerRefs.current[pageIndex];
+      if (!el) return;
+      el.innerHTML = wrapped;
+      el.dataset.ready = "1";
+      refreshAllPageNumbers();
+      el.focus();
+    });
+  }
+
+  function addIndependentPage() {
+    const htmls = pages.map(
+      (p, i) => bodyRefs.current[i]?.innerHTML ?? p.html
+    );
+    const chromes = collectChromesFromDom();
+    const nextPages = [
+      ...pages.map((p, i) => ({ id: p.id, html: htmls[i] })),
+      { id: newPageId(), html: "<p><br></p>" },
+    ];
+    const nextChromes = [
+      ...normalizePageChromes(chromes, pages.length, layoutRef.current),
+      freshPageChrome(),
+    ];
+    const joined = joinWordPageHtml(nextPages.map((p) => p.html));
+    htmlRef.current = joined;
+    setPages(nextPages);
+    const nextLayout = normalizeWordLayout({
+      ...layoutRef.current,
+      ...mirrorPage0(nextChromes),
+    });
+    layoutRef.current = nextLayout;
+    setLayout(nextLayout);
+    pushHistory(joined);
+    queueSave();
+    const newIndex = nextPages.length - 1;
+    setSheet("none");
+    requestAnimationFrame(() => {
+      activatePage(newIndex);
+      refreshAllPageNumbers();
+      sheetRefs.current[newIndex]?.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+      });
+      bodyRefs.current[newIndex]?.focus({ preventScroll: true });
+    });
+  }
+
+  function insertPageBreak() {
+    addIndependentPage();
+    flashActionHint("Nova página — cabeçalho e rodapé próprios.");
+  }
+
+  function insertBlankPage() {
+    addIndependentPage();
+    flashActionHint("Página em branco com cabeçalho e rodapé independentes.");
+  }
+
+  function syncChromeHtml() {
+    const chromes = collectChromesFromDom();
+    layoutRef.current = normalizeWordLayout({
+      ...layoutRef.current,
+      ...mirrorPage0(chromes),
+    });
+  }
+
+  function exitChromeEdit() {
+    syncChromeHtml();
+    setLayout(normalizeWordLayout(layoutRef.current));
+    setChromeEdit(null);
+    queueSave();
+    requestAnimationFrame(() => {
+      editorRef.current =
+        bodyRefs.current[activePageRef.current] ?? null;
+      editorRef.current?.focus({ preventScroll: true });
+    });
+  }
+
+  function enterChromeEdit(
+    zone: "header" | "footer",
+    pageIndex = activePageRef.current
+  ) {
+    syncChromeHtml();
+    selectObject(null);
+    activatePage(pageIndex);
+    const chromes = normalizePageChromes(
+      layoutRef.current.pageChromes,
+      pages.length,
+      layoutRef.current
+    );
+    const cur = chromes[pageIndex] ?? freshPageChrome();
+    const raw =
+      zone === "header" ? cur.headerHtml : cur.footerHtml;
+    const html = chromeHtmlOrEmpty(raw);
+    const patch =
+      zone === "header"
+        ? { headerEnabled: true, headerHtml: html }
+        : { footerEnabled: true, footerHtml: html };
+    updatePageChrome(pageIndex, patch);
+    setChromeEdit({ page: pageIndex, zone });
+    flashActionHint(
+      zone === "header"
+        ? `Editando cabeçalho da página ${pageIndex + 1} — 2 cliques no texto para sair.`
+        : `Editando rodapé da página ${pageIndex + 1} — 2 cliques no texto para sair.`
+    );
+    requestAnimationFrame(() => {
+      const el =
+        zone === "header"
+          ? headerRefs.current[pageIndex]
+          : footerRefs.current[pageIndex];
+      if (!el) return;
+      el.innerHTML = html;
+      el.dataset.ready = "1";
+      el.focus();
+    });
+  }
+
+  function applyHeaderTemplate(html: string) {
+    const pageIndex = activePageRef.current;
+    updatePageChrome(pageIndex, { headerEnabled: true, headerHtml: html });
+    setChromeEdit({ page: pageIndex, zone: "header" });
+    requestAnimationFrame(() => {
+      const el = headerRefs.current[pageIndex];
+      if (!el) return;
+      el.innerHTML = html;
+      el.dataset.ready = "1";
+      refreshAllPageNumbers();
+      el.focus();
+    });
+    flashActionHint(
+      `Cabeçalho na página ${pageIndex + 1} — 2 cliques no texto para sair.`
+    );
+  }
+
+  function applyFooterTemplate(html: string) {
+    const pageIndex = activePageRef.current;
+    updatePageChrome(pageIndex, { footerEnabled: true, footerHtml: html });
+    setChromeEdit({ page: pageIndex, zone: "footer" });
+    requestAnimationFrame(() => {
+      const el = footerRefs.current[pageIndex];
+      if (!el) return;
+      el.innerHTML = html;
+      el.dataset.ready = "1";
+      refreshAllPageNumbers();
+      el.focus();
+    });
+    flashActionHint(
+      `Rodapé na página ${pageIndex + 1} — 2 cliques no texto para sair.`
+    );
+  }
+
+  function setHeaderEnabled(enable: boolean) {
+    const pageIndex = activePageRef.current;
+    if (!enable) {
+      syncChromeHtml();
+      setChromeEdit((c) =>
+        c?.page === pageIndex && c.zone === "header" ? null : c
+      );
+      updatePageChrome(pageIndex, { headerEnabled: false });
+      const el = headerRefs.current[pageIndex];
+      if (el) el.innerHTML = "";
+      return;
+    }
+    enterChromeEdit("header", pageIndex);
+  }
+
+  function setFooterEnabled(enable: boolean) {
+    const pageIndex = activePageRef.current;
+    if (!enable) {
+      syncChromeHtml();
+      setChromeEdit((c) =>
+        c?.page === pageIndex && c.zone === "footer" ? null : c
+      );
+      updatePageChrome(pageIndex, { footerEnabled: false });
+      const el = footerRefs.current[pageIndex];
+      if (el) el.innerHTML = "";
+      return;
+    }
+    enterChromeEdit("footer", pageIndex);
+  }
+
+  function toggleDropCap(enable: boolean) {
+    apply((root) => {
+      const ok = enable ? applyWordDropCap(root) : removeWordDropCap(root);
+      if (!ok) {
+        flashActionHint(
+          enable
+            ? "Coloque o cursor em um parágrafo com texto."
+            : "Não há letra capitular neste parágrafo."
+        );
+      }
+    }, "block");
+  }
+
+  function insertShape(kind: WordShapeKind) {
+    apply((root) => {
+      root.focus({ preventScroll: true });
+      document.execCommand("insertHTML", false, wordShapeHtml(kind));
+      const shapes = root.querySelectorAll(".word-shape");
+      const last = shapes[shapes.length - 1];
+      if (last instanceof HTMLElement) selectObject(last);
+    }, "insert");
+    setSheet("none");
+  }
+
+  function insertTextBox(templateId?: string) {
+    apply((root) => {
+      root.focus({ preventScroll: true });
+      document.execCommand(
+        "insertHTML",
+        false,
+        wordTextBoxHtml(templateId ?? "simple")
+      );
+      const boxes = root.querySelectorAll(".word-textbox, .word-shape");
+      const last = boxes[boxes.length - 1];
+      if (last instanceof HTMLElement) selectObject(last);
+    }, "insert");
+    setSheet("none");
+  }
+
+  function insertWordArt(style: "fill" | "outline" | "gradient" = "fill") {
+    const styles: Record<typeof style, string> = {
+      fill: "font-family:Impact,Arial Black,sans-serif;font-size:28pt;color:#5b9bd5;font-weight:700",
+      outline:
+        "font-family:Impact,Arial Black,sans-serif;font-size:28pt;color:transparent;-webkit-text-stroke:1.5px #2b579a;font-weight:700",
+      gradient:
+        "font-family:Impact,Arial Black,sans-serif;font-size:28pt;font-weight:700;background:linear-gradient(180deg,#5b9bd5,#2b579a);-webkit-background-clip:text;background-clip:text;color:transparent",
+    };
+    apply((root) => {
+      root.focus({ preventScroll: true });
+      document.execCommand(
+        "insertHTML",
+        false,
+        `<span class="word-wordart" style="${styles[style]}">WordArt</span>&nbsp;`
       );
     }, "insert");
     setSheet("none");
   }
 
-  function insertPageBreak() {
+  function insertDateTime() {
+    const label = new Date().toLocaleString("pt-BR", {
+      dateStyle: "long",
+      timeStyle: "short",
+    });
     apply((root) => {
       root.focus({ preventScroll: true });
       document.execCommand(
         "insertHTML",
         false,
-        `<div class="page-break" style="page-break-after:always;break-after:page;border-top:1px dashed #9bb7d4;margin:12px 0;height:8px"></div><p><br></p>`
+        `<span class="word-datetime" contenteditable="false">${label}</span>&nbsp;`
       );
     }, "insert");
     setSheet("none");
@@ -527,11 +1163,11 @@ export function WordStudio({ doc }: WordStudioProps) {
       await persist();
       const name = safeDocName(saveName || titulo);
       if (saveKind === "pdf") {
-        const page = pageRef.current;
-        if (!page) throw new Error("folha");
-        await exportPageToPdf(page, `${name}.pdf`, layout);
+        const sheets = sheetRefs.current.filter(Boolean) as HTMLElement[];
+        if (!sheets.length) throw new Error("folha");
+        await exportPagesToPdf(sheets, `${name}.pdf`, layout);
       } else {
-        const inner = editorRef.current?.innerHTML ?? htmlRef.current;
+        const inner = collectJoinedHtml();
         const blob = new Blob([wrapWordFile(titulo, inner, layout)], {
           type: "application/msword",
         });
@@ -545,52 +1181,170 @@ export function WordStudio({ doc }: WordStudioProps) {
     }
   }
 
-  function selectPicture(img: HTMLImageElement | null) {
-    setSelectedImg((prev) => {
-      if (prev && prev !== img) prev.classList.remove("word-pic-on");
-      return img;
+  function clearTableSelection() {
+    setSelectedTable((prev) => {
+      if (prev) prev.classList.remove("word-table-on");
+      return null;
     });
-    if (img) img.classList.add("word-pic-on");
+    setTableCell(null);
   }
 
-  function bumpPicture() {
-    setPicRev((n) => n + 1);
-    htmlRef.current = editorRef.current?.innerHTML ?? htmlRef.current;
+  function selectTable(
+    table: HTMLTableElement | null,
+    cell: HTMLTableCellElement | null = null
+  ) {
+    if (table) {
+      setSelectedObj((prev) => {
+        if (prev) prev.classList.remove("word-obj-on");
+        return null;
+      });
+      setSelectedTable((prev) => {
+        if (prev && prev !== table) prev.classList.remove("word-table-on");
+        return table;
+      });
+      table.classList.add("word-table-on");
+      setTableCell(cell);
+      return;
+    }
+    clearTableSelection();
+  }
+
+  function selectObject(el: HTMLElement | null) {
+    if (el) clearTableSelection();
+    setSelectedObj((prev) => {
+      if (prev && prev !== el) prev.classList.remove("word-obj-on");
+      return el;
+    });
+    if (el) el.classList.add("word-obj-on");
+  }
+
+  function bumpTableEdit() {
+    bumpPicture();
+  }
+
+  function removeSelectedObject() {
+    const el = selectedObj;
+    if (!el) return;
+    selectObject(null);
+    removeWordObject(el);
+    htmlRef.current = collectJoinedHtml();
+    pushHistory(htmlRef.current);
     queueSave();
   }
 
   useEffect(() => {
+    function onSel() {
+      /* table-selectionchange */
+      const sel = window.getSelection();
+      const node = sel?.anchorNode;
+      if (!node) return;
+      const el = node instanceof Element ? node : node.parentElement;
+      const table = findWordTable(el);
+      if (!table) return;
+      if (selectedTable && selectedTable !== table) return;
+      const cell = findWordTableCell(el);
+      if (!selectedTable) {
+        selectTable(table, cell);
+        return;
+      }
+      if (cell) setTableCell(cell);
+    }
+    document.addEventListener("selectionchange", onSel);
+    return () => document.removeEventListener("selectionchange", onSel);
+  }, [selectedTable]);
+
+  function bumpPicture() {
+    setPicRev((n) => n + 1);
+    htmlRef.current = collectJoinedHtml();
+    pushHistory(htmlRef.current);
+    queueSave();
+  }
+
+  const undoEditorRef = useRef(undoEditor);
+  const redoEditorRef = useRef(redoEditor);
+  undoEditorRef.current = undoEditor;
+  redoEditorRef.current = redoEditor;
+
+  useEffect(() => {
+    if (!historyMenuOpen) return;
+    function close(e: MouseEvent) {
+      const t = e.target as Element | null;
+      if (t?.closest("[data-word-ribbon-menu]")) return;
+      if (t?.closest('[aria-label="Histórico de alterações"]')) return;
+      setHistoryMenuOpen(false);
+    }
+    document.addEventListener("mousedown", close);
+    return () => document.removeEventListener("mousedown", close);
+  }, [historyMenuOpen]);
+
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      const mod = e.ctrlKey || e.metaKey;
+      if (mod && e.key.toLowerCase() === "z") {
+        e.preventDefault();
+        if (e.shiftKey) redoEditorRef.current();
+        else undoEditorRef.current();
+        return;
+      }
+      if (mod && e.key.toLowerCase() === "y") {
+        e.preventDefault();
+        redoEditorRef.current();
+        return;
+      }
+      if (e.key !== "Delete" && e.key !== "Backspace") return;
+      if (!selectedObj) return;
+      const t = e.target as HTMLElement | null;
+      if (t?.closest("input, textarea, [contenteditable=true]")) {
+        if (
+          selectedObj.classList.contains("word-textbox") &&
+          t &&
+          selectedObj.contains(t)
+        ) {
+          return;
+        }
+        if (t?.closest(".word-studio-chrome input, .word-studio-chrome textarea")) {
+          return;
+        }
+      }
+      e.preventDefault();
+      removeSelectedObject();
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selectedObj]);
+
+  useEffect(() => {
     function onMove(e: PointerEvent) {
-      const d = imgDrag.current;
+      const d = objDrag.current;
       const root = editorRef.current;
       if (!d || !root) return;
       const dx = e.clientX - d.startX;
       const dy = e.clientY - d.startY;
-      if (!d.moved && Math.hypot(dx, dy) < 6) return;
+      if (!d.moved && Math.hypot(dx, dy) < 5) return;
       d.moved = true;
-      if (d.free) {
-        applyWordImageFreeOffset(root, d.img, d.origLeft + dx, d.origTop + dy);
+      if (d.freeImageFlow && d.el instanceof HTMLImageElement) {
+        d.el.style.opacity = "0.55";
+        d.el.style.pointerEvents = "none";
       } else {
-        d.img.style.opacity = "0.55";
-        d.img.style.pointerEvents = "none";
+        applyWordObjectOffset(root, d.el, d.origLeft + dx, d.origTop + dy);
       }
       e.preventDefault();
     }
 
     function onUp(e: PointerEvent) {
-      const d = imgDrag.current;
+      const d = objDrag.current;
       const root = editorRef.current;
-      imgDrag.current = null;
+      objDrag.current = null;
       if (!d || !root) return;
-      d.img.style.opacity = "";
-      d.img.style.pointerEvents = "";
+      d.el.style.opacity = "";
+      d.el.style.pointerEvents = "";
       if (!d.moved) return;
-      if (d.free) {
-        bumpPicture();
+      if (d.freeImageFlow && d.el instanceof HTMLImageElement) {
+        const ok = moveWordImageToPoint(root, d.el, e.clientX, e.clientY);
+        if (ok) bumpPicture();
         return;
       }
-      const ok = moveWordImageToPoint(root, d.img, e.clientX, e.clientY);
-      if (ok) bumpPicture();
+      bumpPicture();
     }
 
     window.addEventListener("pointermove", onMove, { passive: false });
@@ -611,6 +1365,10 @@ export function WordStudio({ doc }: WordStudioProps) {
         if (t.closest(".word-studio-chrome, .word-studio-sheet")) {
           ignoreCollapseRef.current = true;
           rememberRange();
+          return;
+        }
+        if (t.closest("[data-word-object-handles]")) {
+          ignoreCollapseRef.current = true;
           return;
         }
         if (t.closest(".word-studio-page")) {
@@ -648,27 +1406,176 @@ export function WordStudio({ doc }: WordStudioProps) {
           color: #1b4f8a;
           text-decoration: none;
         }
-        .word-studio-capturing .page-break {
-          border: none !important;
+        .word-studio-capturing .page-break,
+        .word-studio-capturing .word-page-filler {
+          display: none !important;
           height: 0 !important;
           margin: 0 !important;
+          box-shadow: none !important;
+          background: transparent !important;
         }
-        .word-studio-chrome {
+        .word-studio-capturing .word-blank-page {
+          min-height: 0 !important;
+          height: auto !important;
+        }
+        .word-studio-page .page-break {
+          display: block !important;
+          box-sizing: border-box;
+          height: 1.75rem !important;
+          margin: 1.75rem calc(-1 * var(--word-page-pad, 32px)) !important;
+          width: calc(100% + 2 * var(--word-page-pad, 32px)) !important;
+          max-width: none !important;
+          border: none !important;
+          border-top: none !important;
+          background: #cfcfcf !important;
+          box-shadow:
+            0 -1px 0 #c4c4c4,
+            0 1px 0 #c4c4c4,
+            0 -14px 18px -14px rgba(0, 0, 0, 0.4),
+            0 14px 18px -14px rgba(0, 0, 0, 0.34) !important;
+          pointer-events: none;
           user-select: none;
-          -webkit-user-select: none;
+          page-break-after: always;
+          break-after: page;
         }
-        .word-studio-page img.word-pic-on {
+        .word-studio-page .word-page-filler {
+          display: block !important;
+          box-sizing: border-box;
+          width: 100%;
+          pointer-events: none;
+          user-select: none;
+        }
+        .word-studio-page .word-blank-page {
+          box-sizing: border-box;
+          min-height: calc(
+            var(--word-page-h, 420px) - var(--word-page-pad-t, 32px) -
+              var(--word-page-pad-b, 32px)
+          );
+          width: 100%;
+        }
+        .word-studio-page .word-header,
+        .word-studio-page .word-footer {
+          font-size: 10pt;
+          color: #555;
+          min-height: 2rem;
+          outline: none;
+          position: relative;
+        }
+        .word-studio-page .word-header:not(.word-chrome-hidden) {
+          border-bottom: 1px dashed #c5d3e8;
+          margin-bottom: 10px;
+          padding-bottom: 6px;
+        }
+        .word-studio-page .word-footer:not(.word-chrome-hidden) {
+          border-top: 1px dashed #c5d3e8;
+          margin-top: 10px;
+          padding-top: 6px;
+        }
+        .word-studio-page .word-chrome-hidden {
+          opacity: 0;
+          border: none !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          min-height: 1.15rem;
+          background: transparent !important;
+          box-shadow: none !important;
+        }
+        .word-studio-page .word-chrome-hidden::before,
+        .word-studio-page .word-chrome-hidden::after {
+          content: none !important;
+          display: none !important;
+        }
+        .word-studio-page .word-chrome-idle {
+          cursor: default;
+          opacity: 1;
+        }
+        .word-studio-page .word-chrome-idle:empty::before {
+          content: attr(data-placeholder);
+          color: #9aa8bc;
+          font-size: 10px;
+          font-style: italic;
+          pointer-events: none;
+        }
+        .word-studio-page .word-chrome-active {
+          opacity: 1;
+          background: #f7faff;
+          box-shadow: inset 0 0 0 1px #9bb7d4;
+          border-radius: 2px;
+          padding-left: 4px;
+          padding-right: 4px;
+        }
+        .word-studio-page .word-chrome-active::after {
+          content: attr(data-chrome-label);
+          position: absolute;
+          right: 0;
+          top: -0.95rem;
+          font-size: 9px;
+          font-weight: 700;
+          color: #2b579a;
+          letter-spacing: 0.02em;
+        }
+        .word-studio-page .word-body-dimmed {
+          opacity: 0.45;
+        }
+        .word-studio-page .word-dropcap {
+          float: left;
+          font-size: 3.2em;
+          line-height: 0.85;
+          font-weight: 700;
+          padding: 0 0.08em 0 0;
+          margin: 0 0.06em 0 0;
+        }
+        .word-studio-page .word-page-num {
+          display: inline-block;
+          min-width: 1ch;
+          font-variant-numeric: tabular-nums;
+          user-select: none;
+        }
+        .word-studio-page.word-drawing-table {
+          cursor: crosshair;
+        }
+        .word-studio-page .word-shape {
+          user-select: none;
+          cursor: grab;
+          touch-action: none;
+        }
+        .word-studio-page .word-obj-on {
           outline: 2px solid #2b579a;
           outline-offset: 2px;
           cursor: grab;
           touch-action: none;
         }
-        .word-studio-page img.word-pic-on:active {
+        .word-studio-page .word-table-on {
+          outline: 2px solid #2b579a;
+          outline-offset: 2px;
+        }
+        .word-studio-capturing .word-table-on {
+          outline: none !important;
+        }
+        .word-studio-capturing [data-word-table-chrome] {
+          display: none !important;
+        }
+        .word-studio-page .word-obj-on:active {
           cursor: grabbing;
         }
-        .word-studio-capturing img.word-pic-on {
+        .word-studio-chrome {
+          user-select: none;
+          -webkit-user-select: none;
+        }
+        .word-studio-capturing .word-obj-on {
           outline: none !important;
           outline-offset: 0 !important;
+        }
+        .word-studio-capturing [data-word-object-handles] {
+          display: none !important;
+        }
+        .word-studio-ruler {
+          box-shadow: 0 1px 0 #bbb;
+        }
+        @media print {
+          .word-studio-ruler {
+            display: none !important;
+          }
         }
         .word-studio-page [contenteditable] {
           position: relative;
@@ -677,10 +1584,10 @@ export function WordStudio({ doc }: WordStudioProps) {
 
       {(!keyboardOpen || sheet !== "none") && (
         <div className="word-studio-chrome shrink-0 bg-[#2b579a] text-white">
-          <div className="flex items-center gap-1 px-2 py-1">
+          <div className="flex items-center gap-2 px-2 py-1">
             <button
               type="button"
-              className="rounded px-1.5 text-lg leading-none text-white/80"
+              className="shrink-0 rounded px-1.5 text-lg leading-none text-white/80"
               aria-label="Voltar"
               onClick={() => {
                 void persist();
@@ -689,6 +1596,117 @@ export function WordStudio({ doc }: WordStudioProps) {
             >
               ←
             </button>
+            <div className="relative flex shrink-0 items-center gap-0 border-r border-white/25 pr-2.5">
+              <button
+                type="button"
+                title="Desfazer (Ctrl+Z)"
+                aria-label="Desfazer"
+                disabled={!canUndo}
+                className="flex h-7 w-7 items-center justify-center rounded text-white hover:bg-white/15 disabled:cursor-default disabled:opacity-45 disabled:hover:bg-transparent"
+                onPointerDown={(e) => e.preventDefault()}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={undoEditor}
+              >
+                <UndoArrowIcon />
+              </button>
+              <div className="relative">
+                <button
+                  type="button"
+                  title="Histórico de alterações"
+                  aria-label="Histórico de alterações"
+                  aria-expanded={historyMenuOpen}
+                  disabled={historyRef.current.stack.length <= 1}
+                  className="flex h-7 w-4 items-center justify-center rounded text-white hover:bg-white/15 disabled:cursor-default disabled:opacity-45 disabled:hover:bg-transparent"
+                  onPointerDown={(e) => e.preventDefault()}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => setHistoryMenuOpen((v) => !v)}
+                >
+                  <HistoryChevronIcon />
+                </button>
+                {historyMenuOpen ? (
+                  <div
+                    className="absolute left-0 top-full z-50 mt-1 max-h-56 min-w-[11rem] overflow-y-auto rounded border border-[#c5c5c5] bg-white py-1 shadow-xl"
+                    data-word-ribbon-menu
+                  >
+                    <p className="px-2.5 pb-1 pt-0.5 text-[10px] font-bold text-[#555]">
+                      Histórico (até {WORD_HISTORY_LIMIT})
+                    </p>
+                    {historyRef.current.stack.map((_, i) => {
+                      const stepsBack = historyRef.current.index - i;
+                      if (stepsBack < 0) return null;
+                      const label =
+                        stepsBack === 0
+                          ? "Estado atual"
+                          : stepsBack === 1
+                            ? "Desfazer 1 ação"
+                            : `Desfazer ${stepsBack} ações`;
+                      return (
+                        <button
+                          key={i}
+                          type="button"
+                          className={`block w-full px-2.5 py-1.5 text-left text-[11px] ${
+                            i === historyRef.current.index
+                              ? "bg-[#c5d3e8] font-semibold text-[#1b4f8a]"
+                              : "text-[#333] hover:bg-[#eee]"
+                          }`}
+                          onPointerDown={(e) => e.preventDefault()}
+                          onMouseDown={(e) => e.preventDefault()}
+                          onClick={() => {
+                            jumpHistory(i);
+                            setHistoryMenuOpen(false);
+                          }}
+                        >
+                          {label}
+                        </button>
+                      );
+                    })}
+                    {historyRef.current.index <
+                    historyRef.current.stack.length - 1 ? (
+                      <>
+                        <div className="my-1 border-t border-[#ddd]" />
+                        <p className="px-2.5 pb-1 pt-0.5 text-[10px] font-bold text-[#555]">
+                          Refazer
+                        </p>
+                        {historyRef.current.stack.map((_, i) => {
+                          if (i <= historyRef.current.index) return null;
+                          const steps =
+                            i - historyRef.current.index;
+                          return (
+                            <button
+                              key={`r-${i}`}
+                              type="button"
+                              className="block w-full px-2.5 py-1.5 text-left text-[11px] text-[#333] hover:bg-[#eee]"
+                              onPointerDown={(e) => e.preventDefault()}
+                              onMouseDown={(e) => e.preventDefault()}
+                              onClick={() => {
+                                jumpHistory(i);
+                                setHistoryMenuOpen(false);
+                              }}
+                            >
+                              {steps === 1
+                                ? "Refazer 1 ação"
+                                : `Refazer ${steps} ações`}
+                            </button>
+                          );
+                        })}
+                      </>
+                    ) : null}
+                  </div>
+                ) : null}
+              </div>
+              <button
+                type="button"
+                title="Refazer (Ctrl+Y)"
+                aria-label="Refazer"
+                disabled={!canRedo}
+                className="flex h-7 w-7 items-center justify-center rounded text-white hover:bg-white/15 disabled:cursor-default disabled:opacity-45 disabled:hover:bg-transparent"
+                onPointerDown={(e) => e.preventDefault()}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={redoEditor}
+              >
+                <RedoArrowIcon />
+              </button>
+            </div>
             <input
               value={titulo}
               onChange={(e) => {
@@ -696,16 +1714,19 @@ export function WordStudio({ doc }: WordStudioProps) {
                 queueSave();
               }}
               onBlur={() => void persist({ titulo })}
-              className="min-w-0 flex-1 bg-transparent text-sm font-semibold outline-none placeholder:text-white/50"
+              className="min-w-0 flex-1 bg-transparent pl-1 text-sm font-semibold outline-none placeholder:text-white/50"
               aria-label="Título do documento"
+              placeholder="Documento sem título"
             />
-            <span className="text-[10px] text-white/70">
-              {saveState === "saving"
-                ? "Salvando…"
-                : saveState === "saved"
-                  ? "Salvo"
-                  : ""}
-            </span>
+            <button
+              type="button"
+              onClick={abrirSalvarComo}
+              className="shrink-0 rounded px-2 py-1 text-[11px] font-semibold text-white/90 hover:bg-white/15"
+              title="Salvar no dispositivo"
+              aria-label="Salvar no dispositivo"
+            >
+              Salvar
+            </button>
           </div>
           <div className="flex gap-0.5 overflow-x-auto px-2 text-[11px] font-semibold">
             {(
@@ -725,7 +1746,8 @@ export function WordStudio({ doc }: WordStudioProps) {
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => {
                   rememberRange();
-                  selectPicture(null);
+                  selectObject(null);
+                  clearTableSelection();
                   if (id === "file") setSheet("file");
                   else {
                     setSheet("none");
@@ -733,8 +1755,9 @@ export function WordStudio({ doc }: WordStudioProps) {
                   }
                 }}
                 className={`rounded-t-md px-2 py-1 ${
-                  (id !== "file" && tab === id && sheet === "none") ||
-                  (id === "file" && (sheet === "file" || sheet === "save"))
+                  !selectedObj &&
+                  ((id !== "file" && tab === id && sheet === "none") ||
+                    (id === "file" && (sheet === "file" || sheet === "save")))
                     ? "bg-[#f3f3f3] text-[#2b579a]"
                     : "text-white/80"
                 }`}
@@ -742,11 +1765,22 @@ export function WordStudio({ doc }: WordStudioProps) {
                 {label}
               </button>
             ))}
+            {selectedTable ? (
+              <span className="rounded-t-md bg-[#f3f3f3] px-2 py-1 text-[#2b579a]">
+                Layout
+              </span>
+            ) : selectedObj ? (
+              <span className="rounded-t-md bg-[#f3f3f3] px-2 py-1 text-[#2b579a]">
+                {selectedObj instanceof HTMLImageElement
+                  ? "Formato da Imagem"
+                  : "Formato de Forma"}
+              </span>
+            ) : null}
           </div>
         </div>
       )}
 
-      {!keyboardOpen && !selectedImg && tab === "inicio" && sheet === "none" && (
+      {!keyboardOpen && !selectedObj && !selectedTable && tab === "inicio" && sheet === "none" && (
         <WordHomeRibbon
           fmt={fmt}
           customStyles={layout.customStyles ?? []}
@@ -755,108 +1789,305 @@ export function WordStudio({ doc }: WordStudioProps) {
         />
       )}
 
-      {!keyboardOpen && !selectedImg && tab === "inserir" && sheet === "none" && (
+      {!keyboardOpen && !selectedObj && !selectedTable && tab === "inserir" && sheet === "none" && (
         <WordInsertRibbon
           onGallery={() => imageInputRef.current?.click()}
           onCamera={() => cameraInputRef.current?.click()}
           onTable={insertTable}
+          onInsertTableDialog={() => setInsertTableOpen(true)}
+          onDrawTable={startDrawTable}
           onPageBreak={insertPageBreak}
+          onBlankPage={insertBlankPage}
+          onHeader={setHeaderEnabled}
+          onFooter={setFooterEnabled}
+          onApplyHeaderTemplate={applyHeaderTemplate}
+          onApplyFooterTemplate={applyFooterTemplate}
+          onPageNumber={insertPageNumber}
+          onDropCap={toggleDropCap}
+          onShape={insertShape}
           onLink={applyLink}
+          onTextBox={insertTextBox}
+          onWordArt={insertWordArt}
+          onDateTime={insertDateTime}
+          headerEnabled={activeChrome.headerEnabled}
+          footerEnabled={activeChrome.footerEnabled}
+          drawingTable={drawingTable}
         />
       )}
 
-      {!keyboardOpen && !selectedImg && tab === "design" && sheet === "none" && (
+      {!keyboardOpen && !selectedObj && !selectedTable && tab === "design" && sheet === "none" && (
         <WordDesignRibbon layout={layout} onChange={patchLayout} />
       )}
 
-      {!keyboardOpen && !selectedImg && tab === "layout" && sheet === "none" && (
+      {!keyboardOpen && !selectedObj && !selectedTable && tab === "layout" && sheet === "none" && (
         <WordPageSetup layout={layout} onChange={patchLayout} />
       )}
 
-      {!keyboardOpen && !selectedImg && tab === "referencia" && sheet === "none" && (
+      {!keyboardOpen && !selectedObj && !selectedTable && tab === "referencia" && sheet === "none" && (
         <WordReferencesRibbon
           onInsertToc={() => handleToc(false)}
           onUpdateToc={() => handleToc(true)}
         />
       )}
 
-      {selectedImg && sheet === "none" && (
-        <WordPictureRibbon img={selectedImg} onChange={bumpPicture} />
+      {selectedObj instanceof HTMLImageElement && sheet === "none" && (
+        <WordPictureRibbon
+          img={selectedObj}
+          onChange={bumpPicture}
+          onRemove={removeSelectedObject}
+        />
       )}
+      {selectedObj &&
+        isWordShapeObject(selectedObj) &&
+        sheet === "none" && (
+          <WordShapeFormatRibbon
+            el={selectedObj}
+            onChange={bumpPicture}
+            onRemove={removeSelectedObject}
+            onInsertShape={() => {
+              selectObject(null);
+              setTab("inserir");
+              flashActionHint("Abra Formas em Inserir para adicionar outra.");
+            }}
+          />
+        )}
+      {selectedTable && sheet === "none" && (
+        <WordTableLayoutRibbon
+          table={selectedTable}
+          cell={tableCell}
+          onChange={bumpTableEdit}
+          onDeleted={() => {
+            clearTableSelection();
+            bumpTableEdit();
+          }}
+        />
+      )}
+      {selectedTable && sheet === "none" ? (
+        <WordTableChrome table={selectedTable} onChange={bumpTableEdit} />
+      ) : null}
+      {selectedObj && editorRef.current && sheet === "none" ? (
+        <WordObjectHandles
+          target={selectedObj}
+          root={editorRef.current}
+          onChange={bumpPicture}
+        />
+      ) : null}
 
-      <div className="word-studio-scroll min-h-0 flex-1 overflow-y-auto bg-[#cfcfcf] px-2 py-3">
+      <div className="word-studio-scroll relative z-0 min-h-0 flex-1 overflow-y-auto bg-[#cfcfcf] px-2 py-3">
         <div
           ref={measureRef}
           className="mx-auto w-full"
           style={{ maxWidth: `${pageW}mm` }}
         >
-          <div
-            ref={pageRef}
-            className="word-studio-page box-border w-full"
-            style={{
-              minHeight: pageBox.h,
-              padding: pageBox.pad,
-              background: layout.pageColor,
-              border: wordPageBorderCss(layout.pageBorder, layout.pageBorderColor),
-              boxShadow: wordPageBoxShadow(layout.pageBorder),
-            }}
-          >
-          <div
-            ref={editorRef}
-            contentEditable
-            suppressContentEditableWarning
-            role="textbox"
-            aria-label="Documento"
-            onPointerUp={rememberRange}
-            onKeyUp={rememberRange}
-            onPointerDown={(e) => {
-              const t = e.target;
-              if (t instanceof HTMLImageElement) {
-                e.preventDefault();
-                selectPicture(t);
-                const free = isWordImageFree(t.dataset.wrap);
-                if (free && t.style.position !== "absolute") {
-                  const root = editorRef.current;
-                  if (root) {
-                    const rb = root.getBoundingClientRect();
-                    const ib = t.getBoundingClientRect();
-                    t.style.position = "absolute";
-                    t.style.left = `${ib.left - rb.left}px`;
-                    t.style.top = `${ib.top - rb.top}px`;
-                    t.style.margin = "0";
+          {!keyboardOpen && sheet === "none" ? (
+            <WordRuler
+              pagePadLeftPx={pageBox.padL}
+              pagePadRightPx={pageBox.padR}
+              contentWidthCm={Math.max(
+                1,
+                pageW / 10 - marginSides.left - marginSides.right
+              )}
+              editorRef={editorRef}
+              onChange={() => {
+                htmlRef.current = collectJoinedHtml();
+                queueSave();
+              }}
+            />
+          ) : null}
+          {pages.map((page, pageIndex) => {
+            const chrome = pageChromes[pageIndex] ?? freshPageChrome();
+            return (
+              <WordPageSheet
+                key={page.id}
+                pageIndex={pageIndex}
+                pageCount={pages.length}
+                pageId={page.id}
+                chrome={chrome}
+                layout={layout}
+                pageBox={pageBox}
+                chromeEdit={chromeEdit}
+                drawingTable={drawingTable}
+                bodyDimmed={chromeEdit !== null}
+                sheetRef={(el) => {
+                  sheetRefs.current[pageIndex] = el;
+                }}
+                bodyRef={(el) => {
+                  bodyRefs.current[pageIndex] = el;
+                  if (pageIndex === activePageRef.current) {
+                    editorRef.current = el;
                   }
+                }}
+                headerRef={(el) => {
+                  headerRefs.current[pageIndex] = el;
+                }}
+                footerRef={(el) => {
+                  footerRefs.current[pageIndex] = el;
+                }}
+                onActivate={() => activatePage(pageIndex)}
+                onEnterChrome={(zone) => enterChromeEdit(zone, pageIndex)}
+                onChromeInput={(zone, html) => {
+                  const chromes = normalizePageChromes(
+                    layoutRef.current.pageChromes,
+                    pages.length,
+                    layoutRef.current
+                  );
+                  const next = chromes.map((c, i) =>
+                    i === pageIndex
+                      ? zone === "header"
+                        ? {
+                            ...c,
+                            headerEnabled: true,
+                            headerHtml: html,
+                          }
+                        : {
+                            ...c,
+                            footerEnabled: true,
+                            footerHtml: html,
+                          }
+                      : c
+                  );
+                  layoutRef.current = normalizeWordLayout({
+                    ...layoutRef.current,
+                    ...mirrorPage0(next),
+                  });
+                  queueSave();
+                }}
+                onBodyInput={() => {
+                  htmlRef.current = collectJoinedHtml();
+                  setFmt(readSelectionFormat());
+                  refreshAllPageNumbers();
+                  scheduleHistoryPush();
+                  queueSave();
+                  if (
+                    selectedObj &&
+                    !bodyRefs.current.some((b) => b?.contains(selectedObj))
+                  ) {
+                    selectObject(null);
+                  }
+                }}
+                onBodyPointerUp={rememberRange}
+                onBodyKeyUp={rememberRange}
+                onBodyDoubleClick={() => {
+                  if (chromeEdit) exitChromeEdit();
+                }}
+                onBodyPointerDown={(e) => {
+                  activatePage(pageIndex);
+                  const obj = findWordObject(e.target);
+                  if (obj) {
+                    e.preventDefault();
+                    selectObject(obj);
+                    const root = bodyRefs.current[pageIndex];
+                    if (!root) return;
+
+                    const isImg = obj instanceof HTMLImageElement;
+                    const freeWrap =
+                      isImg && isWordImageFree(obj.dataset.wrap);
+                    const alreadyFree = obj.style.position === "absolute";
+
+                    if (isImg && !freeWrap && !alreadyFree) {
+                      objDrag.current = {
+                        el: obj,
+                        startX: e.clientX,
+                        startY: e.clientY,
+                        origLeft: 0,
+                        origTop: 0,
+                        moved: false,
+                        freeImageFlow: true,
+                      };
+                      return;
+                    }
+
+                    ensureWordObjectFree(root, obj);
+                    objDrag.current = {
+                      el: obj,
+                      startX: e.clientX,
+                      startY: e.clientY,
+                      origLeft: Number.parseFloat(obj.style.left) || 0,
+                      origTop: Number.parseFloat(obj.style.top) || 0,
+                      moved: false,
+                      freeImageFlow: false,
+                    };
+                    return;
+                  }
+                  const tableHit = findWordTable(e.target);
+                  if (tableHit) {
+                    selectTable(tableHit, findWordTableCell(e.target));
+                    return;
+                  }
+                  selectObject(null);
+                  clearTableSelection();
+                }}
+                drawRect={
+                  drawingTable && tableDraw.current?.pageIndex === pageIndex
+                    ? drawRect
+                    : null
                 }
-                imgDrag.current = {
-                  img: t,
-                  startX: e.clientX,
-                  startY: e.clientY,
-                  origLeft: Number.parseFloat(t.style.left) || 0,
-                  origTop: Number.parseFloat(t.style.top) || 0,
-                  moved: false,
-                  free,
-                };
-                return;
-              }
-              selectPicture(null);
-            }}
-            onInput={() => {
-              htmlRef.current = editorRef.current?.innerHTML ?? htmlRef.current;
-              setFmt(readSelectionFormat());
-              queueSave();
-              if (selectedImg && !editorRef.current?.contains(selectedImg)) {
-                selectPicture(null);
-              }
-            }}
-            style={{
-              position: "relative",
-              columnCount: layout.columns,
-              columnGap: "1.2rem",
-              minHeight: Math.max(48, pageBox.h - pageBox.pad * 2),
-              fontFamily: `${layout.bodyFont}, Calibri, Arial, sans-serif`,
-            }}
-            className="outline-none [&_a]:text-blue-700 [&_a]:underline [&_h1]:mb-2 [&_h1]:text-[22pt] [&_h1]:font-bold [&_h2]:mb-2 [&_h2]:text-[16pt] [&_h2]:font-bold [&_h3]:mb-2 [&_h3]:text-[14pt] [&_h3]:font-semibold [&_h3]:italic [&_li]:ml-5 [&_p]:mb-2"
-          />
-          </div>
+                onSheetPointerDown={(e) => {
+                  if (!drawingTable) return;
+                  const pageEl = sheetRefs.current[pageIndex];
+                  if (!pageEl) return;
+                  e.preventDefault();
+                  const r = pageEl.getBoundingClientRect();
+                  const x = e.clientX - r.left;
+                  const y = e.clientY - r.top;
+                  tableDraw.current = {
+                    startX: x,
+                    startY: y,
+                    active: true,
+                    pageIndex,
+                  };
+                  setDrawRect({ x, y, w: 0, h: 0 });
+                  pageEl.setPointerCapture(e.pointerId);
+                }}
+                onSheetPointerMove={(e) => {
+                  if (!drawingTable || !tableDraw.current?.active) return;
+                  if (tableDraw.current.pageIndex !== pageIndex) return;
+                  const pageEl = sheetRefs.current[pageIndex];
+                  if (!pageEl) return;
+                  const r = pageEl.getBoundingClientRect();
+                  const x = e.clientX - r.left;
+                  const y = e.clientY - r.top;
+                  const { startX, startY } = tableDraw.current;
+                  setDrawRect({
+                    x: Math.min(startX, x),
+                    y: Math.min(startY, y),
+                    w: Math.abs(x - startX),
+                    h: Math.abs(y - startY),
+                  });
+                }}
+                onSheetPointerUp={(e) => {
+                  if (!drawingTable || !tableDraw.current?.active) return;
+                  if (tableDraw.current.pageIndex !== pageIndex) return;
+                  const pageEl = sheetRefs.current[pageIndex];
+                  if (pageEl?.hasPointerCapture(e.pointerId)) {
+                    pageEl.releasePointerCapture(e.pointerId);
+                  }
+                  const { startX, startY } = tableDraw.current;
+                  const r = pageEl?.getBoundingClientRect();
+                  tableDraw.current = null;
+                  setDrawRect(null);
+                  setDrawingTable(false);
+                  if (!r) return;
+                  const x = e.clientX - r.left;
+                  const y = e.clientY - r.top;
+                  const w = Math.abs(x - startX);
+                  const h = Math.abs(y - startY);
+                  if (w < 24 || h < 18) {
+                    flashActionHint("Área muito pequena. Arraste de novo.");
+                    return;
+                  }
+                  const cols = Math.max(1, Math.min(8, Math.round(w / 48)));
+                  const rows = Math.max(1, Math.min(8, Math.round(h / 32)));
+                  insertTable(rows, cols);
+                }}
+                onSheetPointerCancel={() => {
+                  tableDraw.current = null;
+                  setDrawRect(null);
+                  setDrawingTable(false);
+                }}
+              />
+            );
+          })}
         </div>
       </div>
 
@@ -869,95 +2100,41 @@ export function WordStudio({ doc }: WordStudioProps) {
         </div>
       ) : null}
 
+      <WordInsertTableDialog
+        open={insertTableOpen}
+        onClose={() => setInsertTableOpen(false)}
+        onConfirm={insertTableFromDialog}
+      />
+
       {sheet !== "none" && (
-        <Sheet keyboardInset={keyboardInset} onClose={() => setSheet("none")}>
-          {sheet === "file" && (
-            <div className="grid grid-cols-2 gap-2">
-              <SheetAction
-                icon={<FilePlus size={18} />}
-                label="Novo"
-                onClick={() =>
-                  router.push("/aprender/computador/word-online?novo=1")
-                }
-              />
-              <SheetAction
-                icon={<Save size={18} />}
-                label="Salvar"
-                onClick={abrirSalvarComo}
-              />
-              <SheetAction
-                icon={<Printer size={18} />}
-                label="Imprimir"
-                onClick={() => {
-                  setSheet("none");
-                  window.print();
-                }}
-              />
-              <SheetAction
-                icon={<FileText size={18} />}
-                label="Meus docs"
-                onClick={() => {
-                  void persist();
-                  router.push("/aprender/computador/word-online");
-                }}
-              />
-            </div>
-          )}
-          {sheet === "save" && (
-            <form
-              className="space-y-3"
-              onSubmit={(e) => {
-                e.preventDefault();
-                if (!saveBusy) void salvarNoDispositivo();
-              }}
-            >
-              <h2 className="text-sm font-semibold text-[#222]">Salvar como</h2>
-              <label className="block text-xs font-medium text-[#555]">
-                Nome
-                <input
-                  value={saveName}
-                  onChange={(e) => setSaveName(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#ccc] bg-white px-3 py-2 text-sm text-[#222] outline-none focus:border-[#2b579a]"
-                  autoComplete="off"
-                />
-              </label>
-              <label className="block text-xs font-medium text-[#555]">
-                Tipo
-                <select
-                  value={saveKind}
-                  onChange={(e) => setSaveKind(e.target.value as SaveKind)}
-                  className="mt-1 w-full rounded-lg border border-[#ccc] bg-white px-3 py-2 text-sm text-[#222] outline-none focus:border-[#2b579a]"
-                >
-                  <option value="pdf">PDF (*.pdf)</option>
-                  <option value="doc">Documento Word (*.doc)</option>
-                </select>
-              </label>
-              {saveError ? (
-                <p className="text-xs text-red-600">{saveError}</p>
-              ) : null}
-              <div className="flex gap-2 pt-1">
-                <button
-                  type="button"
-                  onClick={() => setSheet("file")}
-                  className="flex-1 rounded-xl border border-[#ddd] bg-white py-2.5 text-sm font-medium text-[#333]"
-                >
-                  Voltar
-                </button>
-                <button
-                  type="submit"
-                  disabled={saveBusy}
-                  className="flex-1 rounded-xl bg-[#2b579a] py-2.5 text-sm font-semibold text-white disabled:opacity-60"
-                >
-                  {saveBusy
-                    ? saveKind === "pdf"
-                      ? "Gerando PDF…"
-                      : "Salvando…"
-                    : "Salvar"}
-                </button>
-              </div>
-            </form>
-          )}
-        </Sheet>
+        <FileBackstage
+          mode={sheet}
+          titulo={titulo}
+          saveName={saveName}
+          saveKind={saveKind}
+          saveBusy={saveBusy}
+          saveError={saveError}
+          keyboardInset={keyboardInset}
+          onClose={() => setSheet("none")}
+          onInfo={() => setSheet("file")}
+          onNovo={() =>
+            router.push("/aprender/computador/word-online?novo=1")
+          }
+          onSalvar={abrirSalvarComo}
+          onImprimir={() => {
+            setSheet("none");
+            window.print();
+          }}
+          onMeusDocs={() => {
+            void persist();
+            router.push("/aprender/computador/word-online");
+          }}
+          onSaveName={setSaveName}
+          onSaveKind={setSaveKind}
+          onSubmitSave={() => {
+            if (!saveBusy) void salvarNoDispositivo();
+          }}
+        />
       )}
 
       <input
@@ -979,51 +2156,231 @@ export function WordStudio({ doc }: WordStudioProps) {
   );
 }
 
-function Sheet({
-  children,
-  onClose,
-  keyboardInset,
-}: {
-  children: ReactNode;
-  onClose: () => void;
-  keyboardInset: number;
-}) {
+function UndoArrowIcon() {
   return (
-    <div
-      className="word-studio-sheet absolute inset-0 z-40 flex flex-col justify-end bg-black/40"
-      style={{ paddingBottom: keyboardInset }}
-    >
-      <button
-        type="button"
-        className="flex-1"
-        aria-label="Fechar"
-        onClick={onClose}
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path
+        d="M8.5 8.2H4.8V4.6"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
-      <div className="max-h-[min(70dvh,28rem)] overflow-y-auto rounded-t-2xl bg-[#f7f7f7] p-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-2xl">
-        <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[#ccc]" />
-        {children}
-      </div>
-    </div>
+      <path
+        d="M5.2 8.5c1.1-3.2 4.4-5.4 8-5.1 4.2.3 7.5 3.8 7.5 8.1S17.4 19.4 13.2 19.7c-3.1.2-5.9-1.2-7.5-3.6"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+      />
+    </svg>
   );
 }
 
-function SheetAction({
-  icon,
-  label,
-  onClick,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  onClick: () => void;
-}) {
+function HistoryChevronIcon() {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="flex items-center gap-2 rounded-xl border border-[#ddd] bg-white px-3 py-3 text-left text-sm font-medium text-[#333]"
+    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden>
+      <path
+        d="M2 3.5L5 6.5L8 3.5"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function RedoArrowIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path
+        d="M15.5 8.2h3.7V4.6"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M18.8 8.5c-1.1-3.2-4.4-5.4-8-5.1C6.6 3.7 3.3 7.2 3.3 11.5s3.3 7.9 7.5 8.2c3.1.2 5.9-1.2 7.5-3.6"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function FileBackstage({
+  mode,
+  titulo,
+  saveName,
+  saveKind,
+  saveBusy,
+  saveError,
+  keyboardInset,
+  onClose,
+  onInfo,
+  onNovo,
+  onSalvar,
+  onImprimir,
+  onMeusDocs,
+  onSaveName,
+  onSaveKind,
+  onSubmitSave,
+}: {
+  mode: "file" | "save";
+  titulo: string;
+  saveName: string;
+  saveKind: SaveKind;
+  saveBusy: boolean;
+  saveError: string;
+  keyboardInset: number;
+  onClose: () => void;
+  onInfo: () => void;
+  onNovo: () => void;
+  onSalvar: () => void;
+  onImprimir: () => void;
+  onMeusDocs: () => void;
+  onSaveName: (v: string) => void;
+  onSaveKind: (v: SaveKind) => void;
+  onSubmitSave: () => void;
+}) {
+  const nav = [
+    {
+      id: "info" as const,
+      label: "Informações",
+      icon: <Info size={18} />,
+      onClick: onInfo,
+    },
+    { id: "novo" as const, label: "Novo", icon: <FilePlus size={18} />, onClick: onNovo },
+    { id: "salvar" as const, label: "Salvar", icon: <Save size={18} />, onClick: onSalvar },
+    {
+      id: "imprimir" as const,
+      label: "Imprimir",
+      icon: <Printer size={18} />,
+      onClick: onImprimir,
+    },
+    {
+      id: "docs" as const,
+      label: "Meus docs",
+      icon: <FileText size={18} />,
+      onClick: onMeusDocs,
+    },
+  ];
+
+  return (
+    <div
+      className="word-studio-sheet absolute inset-0 z-40 flex bg-[#1b4f8a]"
+      style={{ paddingBottom: keyboardInset }}
+      role="dialog"
+      aria-label="Arquivo"
     >
-      <span className="text-[#2b579a]">{icon}</span>
-      {label}
-    </button>
+      <aside className="flex w-[9.5rem] shrink-0 flex-col bg-[#1b4f8a] pt-2 sm:w-[11.5rem]">
+        <button
+          type="button"
+          onClick={onClose}
+          className="mb-2 mx-2 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-lg text-white hover:bg-white/25"
+          aria-label="Voltar ao documento"
+          title="Voltar"
+        >
+          ←
+        </button>
+        <nav className="flex flex-col gap-0.5 px-1">
+          {nav.map((item) => {
+            const active =
+              (item.id === "info" && mode === "file") ||
+              (item.id === "salvar" && mode === "save");
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={item.onClick}
+                className={`flex items-center gap-2.5 rounded-sm px-3 py-2.5 text-left text-[13px] font-medium ${
+                  active
+                    ? "bg-white text-[#1b4f8a]"
+                    : "text-white/90 hover:bg-white/10"
+                }`}
+              >
+                <span className={active ? "text-[#2b579a]" : "text-white/90"}>
+                  {item.icon}
+                </span>
+                {item.label}
+              </button>
+            );
+          })}
+        </nav>
+      </aside>
+
+      <div className="min-w-0 flex-1 overflow-y-auto bg-[#f3f3f3] px-4 py-5 sm:px-8">
+        {mode === "save" ? (
+          <form
+            className="mx-auto w-full max-w-md space-y-3"
+            onSubmit={(e) => {
+              e.preventDefault();
+              onSubmitSave();
+            }}
+          >
+            <h2 className="text-lg font-semibold text-[#222]">Salvar como</h2>
+            <label className="block text-xs font-medium text-[#555]">
+              Nome
+              <input
+                value={saveName}
+                onChange={(e) => onSaveName(e.target.value)}
+                className="mt-1 w-full rounded-lg border border-[#ccc] bg-white px-3 py-2 text-sm text-[#222] outline-none focus:border-[#2b579a]"
+                autoComplete="off"
+              />
+            </label>
+            <label className="block text-xs font-medium text-[#555]">
+              Tipo
+              <select
+                value={saveKind}
+                onChange={(e) => onSaveKind(e.target.value as SaveKind)}
+                className="mt-1 w-full rounded-lg border border-[#ccc] bg-white px-3 py-2 text-sm text-[#222] outline-none focus:border-[#2b579a]"
+              >
+                <option value="pdf">PDF (*.pdf)</option>
+                <option value="doc">Documento Word (*.doc)</option>
+              </select>
+            </label>
+            {saveError ? (
+              <p className="text-xs text-red-600">{saveError}</p>
+            ) : null}
+            <div className="flex gap-2 pt-1">
+              <button
+                type="button"
+                onClick={onClose}
+                className="flex-1 rounded-xl border border-[#ddd] bg-white py-2.5 text-sm font-medium text-[#333]"
+              >
+                Cancelar
+              </button>
+              <button
+                type="submit"
+                disabled={saveBusy}
+                className="flex-1 rounded-xl bg-[#2b579a] py-2.5 text-sm font-semibold text-white disabled:opacity-60"
+              >
+                {saveBusy
+                  ? saveKind === "pdf"
+                    ? "Gerando PDF…"
+                    : "Salvando…"
+                  : "Salvar"}
+              </button>
+            </div>
+          </form>
+        ) : (
+          <div className="mx-auto w-full max-w-lg">
+            <h2 className="text-lg font-semibold text-[#222]">Informações</h2>
+            <p className="mt-2 text-sm text-[#555]">
+              Documento:{" "}
+              <span className="font-medium text-[#222]">
+                {titulo.trim() || "Sem título"}
+              </span>
+            </p>
+            <p className="mt-4 text-xs text-[#777]">
+              Use o menu à esquerda para criar, salvar, imprimir ou abrir seus
+              documentos.
+            </p>
+          </div>
+        )}
+      </div>
+    </div>
   );
 }

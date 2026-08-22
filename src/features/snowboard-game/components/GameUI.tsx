@@ -15,6 +15,7 @@ import {
   useSnowboardState,
 } from "../useSnowboardState";
 import { SANDBOX_OPEN } from "../constants";
+import { challengeTracker, CHALLENGE_GOALS } from "../lib/freerideChallenge";
 import { FreerideHUD } from "./FreerideHUD";
 import { LobbySelector } from "./LobbySelector";
 import { ManeuverPad } from "./ManeuverPad";
@@ -92,6 +93,19 @@ export function GameUI({
   const startGame = useSnowboardState((s) => s.startGame);
   const trickLabel = useSnowboardState((s) => s.trickLabel);
   const [rankingScope, setRankingScope] = useState<"global" | "turma">("global");
+  const [challengeGrade, setChallengeGrade] = useState<string | null>(null);
+  const [challengeStars, setChallengeStars] = useState(0);
+
+  useEffect(() => {
+    if (status === "GAME_OVER" && gameMode === "freeride") {
+      const r = challengeTracker.evaluate(score);
+      setChallengeGrade(r.grade);
+      setChallengeStars(r.stars);
+    } else if (status === "IDLE") {
+      setChallengeGrade(null);
+      setChallengeStars(0);
+    }
+  }, [status, gameMode, score]);
 
   useEffect(() => {
     if (SANDBOX_OPEN) return;
@@ -162,6 +176,18 @@ export function GameUI({
                         <>
                           Gates: {gatesPassed} · Itens: {itemsCollected}
                           {maxCombo > 0 ? ` · Max combo ×${maxCombo}` : ""}
+                          {challengeGrade && (
+                            <>
+                              {" · "}
+                              Desafio {challengeGrade}
+                              {" ★".repeat(challengeStars)}
+                              <span className="text-slate-500">
+                                {" "}
+                                (meta {CHALLENGE_GOALS.scoreTarget} pts · vel{" "}
+                                {CHALLENGE_GOALS.speedMin}–{CHALLENGE_GOALS.speedMax})
+                              </span>
+                            </>
+                          )}
                         </>
                       )}
                     </p>

@@ -3,7 +3,7 @@
 import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-import { PISTE_HALF_WIDTH, RUN_FINISH_SCROLL, START_SCROLL } from "../constants";
+import { PISTE_HALF_WIDTH, RUN_FINISH_SCROLL, SCENERY_LIGHT, START_SCROLL } from "../constants";
 import {
   sampleBiome,
   sampleCanyonEnvelope,
@@ -970,31 +970,31 @@ function alongMountain(t01: number) {
   return -(START_SCROLL + t * (RUN_FINISH_SCROLL - START_SCROLL));
 }
 
-const PINE_COUNT = 36;
+const PINE_COUNT = SCENERY_LIGHT ? 14 : 36;
 const PINE_SPACING = 10;
-const ROCK_COUNT = 12;
-const CLIFF_COUNT = 8;
-const BRIDGE_COUNT = 1;
-const FLAG_COUNT = 3;
-const FACE_FLAG_COUNT = 12;
-const SHRUB_COUNT = 10;
+const ROCK_COUNT = SCENERY_LIGHT ? 5 : 12;
+const CLIFF_COUNT = SCENERY_LIGHT ? 3 : 8;
+const BRIDGE_COUNT = SCENERY_LIGHT ? 0 : 1;
+const FLAG_COUNT = SCENERY_LIGHT ? 1 : 3;
+const FACE_FLAG_COUNT = SCENERY_LIGHT ? 4 : 12;
+const SHRUB_COUNT = SCENERY_LIGHT ? 4 : 10;
 const LIFT_SPACING = 92;
-const LAKE_COUNT = 2;
+const LAKE_COUNT = SCENERY_LIGHT ? 1 : 2;
 const LAKE_SPACING = 168;
-const ROAD_COUNT = 2;
+const ROAD_COUNT = SCENERY_LIGHT ? 1 : 2;
 const ROAD_SPACING = 96;
-const KENNEY_TREE_COUNT = 8;
-const STREET_COUNT = 6;
-const TBAR_COUNT = 3;
-const COLOR_HUT_COUNT = 5;
-const HOUSE_COUNT = 4;
-const NPC_COUNT = 4;
-const FENCE_COUNT = 8;
-const SNOWCAT_COUNT = 4;
-const GROOM_NPC_COUNT = 8;
-const GROOM_FENCE_COUNT = 8;
-const HILL_GATE_COUNT = 5;
-const HILL_SHRUB_COUNT = 8;
+const KENNEY_TREE_COUNT = SCENERY_LIGHT ? 3 : 8;
+const STREET_COUNT = SCENERY_LIGHT ? 2 : 6;
+const TBAR_COUNT = SCENERY_LIGHT ? 1 : 3;
+const COLOR_HUT_COUNT = SCENERY_LIGHT ? 2 : 5;
+const HOUSE_COUNT = SCENERY_LIGHT ? 2 : 4;
+const NPC_COUNT = SCENERY_LIGHT ? 1 : 4;
+const FENCE_COUNT = SCENERY_LIGHT ? 3 : 8;
+const SNOWCAT_COUNT = SCENERY_LIGHT ? 1 : 4;
+const GROOM_NPC_COUNT = SCENERY_LIGHT ? 2 : 8;
+const GROOM_FENCE_COUNT = SCENERY_LIGHT ? 3 : 8;
+const HILL_GATE_COUNT = SCENERY_LIGHT ? 2 : 5;
+const HILL_SHRUB_COUNT = SCENERY_LIGHT ? 3 : 8;
 
 const HOUSES: { path: string; scale: number }[] = [
   { path: KENNEY_BUILDINGS[0]!.path, scale: KENNEY_BUILDINGS[0]!.scale },

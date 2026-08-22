@@ -182,7 +182,16 @@ export function Player({
   const leanQuat = useRef(new THREE.Quaternion());
   const torsoQuat = useRef(new THREE.Quaternion());
   const euler = useRef(new THREE.Euler());
-  const charLeanRef = useRef(0);
+  const poseDriveRef = useRef({
+    airborne: false,
+    airHeight: 0,
+    lean: 0,
+    slip: 0,
+    brake: 0,
+    grinding: false,
+    justJumped: false,
+    compression: 0,
+  });
 
   useFrame((_, delta) => {
     if (!rootRef.current) return;
@@ -195,7 +204,16 @@ export function Player({
 
     if (!physicsRef || !alignRef.current || !bodyRef.current) return;
     const p = physicsRef.current;
-    charLeanRef.current = p.lean;
+    poseDriveRef.current = {
+      airborne: p.airborne,
+      airHeight: p.airHeight,
+      lean: p.lean,
+      slip: p.slip,
+      brake: p.brake,
+      grinding: p.grinding,
+      justJumped: p.justJumped,
+      compression: p.compression,
+    };
 
     rootRef.current.position.x = p.playerX;
     rootRef.current.position.y = p.playerY;
@@ -286,11 +304,13 @@ export function Player({
 
     if (boardRef.current) {
       boardRef.current.position.set(0, 0, 0);
-      boardRef.current.rotation.x +=
-        (0 - boardRef.current.rotation.x) * Math.min(1, 14 * dt);
       const edge = p.grinding
         ? 0
         : p.lean * 0.14 + p.brake * 0.32 * (p.yaw >= 0 ? 1 : -1);
+      // boarder.braking.board_up_deg / edge_up via tip leve
+      const tip = p.airborne ? 0 : -p.brake * 0.35;
+      boardRef.current.rotation.x +=
+        (tip - boardRef.current.rotation.x) * Math.min(1, 14 * dt);
       boardRef.current.rotation.z +=
         (edge - boardRef.current.rotation.z) * Math.min(1, 12 * dt);
       boardRef.current.scale.set(1, 1, 1);
@@ -309,7 +329,7 @@ export function Player({
         <group ref={bodyRef}>
           <group ref={torsoRef} position={[0, 0.42, 0]}>
             <group position={[0, -0.42, 0]}>
-              <SnowboardCharacter character={character} leanRef={charLeanRef} />
+              <SnowboardCharacter character={character} poseRef={poseDriveRef} />
             </group>
           </group>
         </group>

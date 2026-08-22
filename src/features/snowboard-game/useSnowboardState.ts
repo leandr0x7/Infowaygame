@@ -28,6 +28,7 @@ import {
   type SnowboardLineId,
   type SnowType,
 } from "./constants";
+import { DRAGLIFT_RELEASE_SPEED } from "./lib/lift";
 
 export type GameStatus = "IDLE" | "PLAYING" | "LIFTING" | "GAME_OVER";
 
@@ -100,7 +101,7 @@ interface GameState {
     inHalfpipe?: boolean;
   }) => void;
   addScore: (rawPoints: number, opts?: ScoreOpts) => void;
-  grantBonus: (rawPoints: number, opts?: ScoreOpts) => void;
+  grantBonus: (rawPoints: number, opts?: ScoreOpts) => number;
   breakCombo: () => void;
   tickCombo: (dt: number) => void;
   passGate: () => void;
@@ -259,7 +260,8 @@ export const useSnowboardState = create<GameState>((set, get) => ({
 
   finishLift: () => {
     if (get().status !== "LIFTING") return;
-    set({ status: "PLAYING", trickLabel: null, speed: INITIAL_SPEED });
+    // draglift.release_speed
+    set({ status: "PLAYING", trickLabel: null, speed: DRAGLIFT_RELEASE_SPEED });
   },
 
   returnToLobby: () => set({ status: "IDLE" }),
@@ -340,7 +342,7 @@ export const useSnowboardState = create<GameState>((set, get) => ({
   },
 
   grantBonus: (rawPoints, opts) => {
-    applyPoints(get, set, rawPoints, opts);
+    return applyPoints(get, set, rawPoints, opts);
   },
 
   passGate: () => {

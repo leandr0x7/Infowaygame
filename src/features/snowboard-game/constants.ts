@@ -2,12 +2,62 @@
 
 export type { SpawnAssetId } from "./config/assets";
 
+import {
+  AIR_FRICTION,
+  BREAKING_POWER,
+  FLIP_ACCELERATION,
+  FLIP_DECELERATION,
+  GROUND_DECELERATION,
+  GROUND_FRICTION_BASE,
+  GROUND_PULL_FORCE,
+  JUMP_STRENGTH,
+  ROLL_ACCELERATION,
+  ROLL_DECELERATION,
+  SPIN_ACCELERATION,
+  SPIN_DECELERATION,
+  TURN_AROUND_SPEED,
+  TURN_GROUND_MAX_RAD,
+  turnAroundRadPerSec,
+} from "./usePlayerPhysics";
+import {
+  MATERIAL_DRAG_SCALE,
+  MATERIAL_FRICTION,
+  MATERIAL_SPRAY,
+} from "./lib/materials";
+
+export {
+  AIR_FRICTION,
+  BREAKING_POWER,
+  FLIP_ACCELERATION,
+  FLIP_DECELERATION,
+  GROUND_DECELERATION,
+  GROUND_FRICTION_BASE,
+  GROUND_PULL_FORCE,
+  JUMP_STRENGTH,
+  ROLL_ACCELERATION,
+  ROLL_DECELERATION,
+  SPIN_ACCELERATION,
+  SPIN_DECELERATION,
+  TURN_AROUND_SPEED,
+  TURN_GROUND_MAX_RAD,
+  turnAroundRadPerSec,
+  MATERIAL_DRAG_SCALE,
+  MATERIAL_FRICTION,
+  MATERIAL_SPRAY,
+};
+
 /**
  * Sandbox temporário: pista aberta para construir o ambiente.
  * Sem timer, sem Race, sem ranking/submit, sem spawns de competição.
  * Voltar a `false` quando a competição for redefinida.
  */
 export const SANDBOX_OPEN = true;
+
+/**
+ * Só a descida: sem rampas/kickers/rails, sem obstáculos/itens,
+ * sem décor pesado. Liga enquanto o freeride estiver lento.
+ */
+export const DESCENT_ONLY = true;
 
 export const PLAYER_Z = 0;
 export const INITIAL_TIME = 75;
@@ -23,8 +73,8 @@ export const RACE_FINISH_BONUS = 400;
 export const RACE_MISS_PENALTY_SEC = 2.5;
 export const LINE_OFFSET_X = 16;
 
-export const TRACK_HALF_WIDTH = 56;
-export const PISTE_HALF_WIDTH = 16;
+export const TRACK_HALF_WIDTH = 120;
+export const PISTE_HALF_WIDTH = 22;
 
 export const MIN_SPEED = 0;
 export const STOP_SPEED = 0.32;
@@ -32,36 +82,62 @@ export const MAX_SPEED = 24;
 export const INITIAL_SPEED = 9;
 export const SPEED_TO_KMH = 2.8;
 
-/** Resposta de direção (rad/s² efetivo via yawVel) */
-export const STEER_RATE = 2.2;
+/**
+ * Direção / freio / pulo — mapeados de player.yaml (valores exatos GMA).
+ * Acelera até `TURN_GROUND_MAX_RAD`; desacelera com `GROUND_DECELERATION`.
+ */
+export const STEER_RATE = TURN_GROUND_MAX_RAD * 2.05;
 export const YAW_MAX = Math.PI / 2.35;
-export const YAW_DAMP = 1.85;
-export const STEER_SMOOTH = 5.4;
+/** Fallback expo — o loop aplica ground_deceleration linear no solo */
+export const YAW_DAMP = 1.25;
+export const STEER_SMOOTH = 7.2;
 
-export const DRAG = 0.42;
-export const CUT_PENALTY = 2.4;
-/** Freio: prancha de lado (hockey stop). Desacelera até 0. */
-export const SIDE_BRAKE = 8;
-export const SIDE_BRAKE_STEER = 11;
-/** Freio ao puxar para trás / tecla S (sem exigir prancha a 90°). */
-export const PULL_BRAKE = 15;
+/** Atrito base no chão (player.ground_friction.base) — baixo = liso */
+export const DRAG = GROUND_FRICTION_BASE * 0.18;
+export const CUT_PENALTY = 0.95;
+/** Freio hockey automático — leve; freio forte só no S/pull */
+export const SIDE_BRAKE = BREAKING_POWER * 0.28;
+export const SIDE_BRAKE_STEER = BREAKING_POWER * 0.4;
+/** Freio S / pull — player.breaking.power */
+export const PULL_BRAKE = BREAKING_POWER;
 
 export const AIR_GRAVITY = 16;
-export const JUMP_IMPULSE = 7.2;
+/** player.jump_strenght */
+export const JUMP_IMPULSE = JUMP_STRENGTH;
 export const LANDING_COMPRESS = 0.22;
 
-/** Pop / ollie (Etapa 5) */
+/** Pop / ollie — ancorado no jump_strenght GMA */
 export const POP_CHARGE_RATE = 2.4;
 export const POP_CHARGE_MIN = 0.18;
-export const POP_IMPULSE_MIN = 5.2;
-export const POP_IMPULSE_MAX = 10.4;
+export const POP_IMPULSE_MIN = JUMP_STRENGTH;
+export const POP_IMPULSE_MAX = JUMP_STRENGTH * 1.55;
 export const POP_CROUCH = 0.42;
 
-/** Rotação aérea 3 eixos (rad/s) */
-export const SPIN_RATE = 6.5;
-export const FLIP_RATE = 5.8;
-export const CORK_RATE = 5.2;
-export const AIR_ROT_DAMP = 0.35;
+/**
+ * Controles touch: Esq+Dir juntos = pulo; alternar (rebolada) = impulso pra frente.
+ * Janela em ms entre taps opostos; aceleração aplicada no loop de física.
+ */
+export const SHIMMY_WINDOW_MS = 480;
+export const SHIMMY_ENERGY_STEP = 0.42;
+export const SHIMMY_ENERGY_MAX = 1.25;
+export const SHIMMY_ACCEL = 8.2;
+export const SHIMMY_ENERGY_DECAY = 1.15;
+/** Rebolada puxa pro lado mais baixo (sair de buracos). */
+export const SHIMMY_SEEK_LATERAL = 11;
+export const SHIMMY_SEEK_YAW = 2.8;
+/** Esqui em paredao: gravidade minima na face. */
+export const WALL_SKI_ALIGN = 0.32;
+export const WALL_SKI_BOOST = 3.6;
+/** Esq e Dir pressionados dentro desta janela = pulo (não confunde com rebolada) */
+export const BOTH_JUMP_WINDOW_MS = 140;
+/** Fração do pop ao pular com os dois botões ao mesmo tempo */
+export const BOTH_BUTTONS_JUMP_CHARGE = 0.62;
+
+/** Rotação aérea — player.spin / flip / roll (yaml) */
+export const SPIN_RATE = SPIN_ACCELERATION * 0.65;
+export const FLIP_RATE = FLIP_ACCELERATION * 0.72;
+export const CORK_RATE = ROLL_ACCELERATION * 0.65;
+export const AIR_ROT_DAMP = SPIN_DECELERATION * 0.025;
 
 /** Julgamento de aterrissagem (erro angular soma pitch+roll) */
 export const LAND_CLEAN_ERR = 0.42;
@@ -90,7 +166,7 @@ export const COMBO_MULT_MAX = 4;
 
 export const CHUNK_LENGTH = 56;
 export const CHUNK_COUNT = 8;
-export const CHUNK_WIDTH = 176;
+export const CHUNK_WIDTH = 320;
 export const HEIGHT_AMP = 2.45;
 
 export const PLAYER_GROUND_OFFSET = 0.28;
@@ -106,11 +182,11 @@ export const LIFT_DURATION_SEC = 9.5;
 export const LIFT_BOARD_MAX_SPEED = 5.5;
 
 /** Carve vs derrapagem (Etapa 2) */
-export const GRIP_CARVE = 0.92;
-export const GRIP_SKID = 0.28;
-export const SKID_STEER_THRESH = 0.55;
-export const EDGE_PRESSURE = 1.15;
-export const FALL_LINE_GRAVITY = 11.2;
+export const GRIP_CARVE = 0.94;
+export const GRIP_SKID = 0.42;
+export const SKID_STEER_THRESH = 0.78;
+export const EDGE_PRESSURE = 0.95;
+export const FALL_LINE_GRAVITY = 13.4;
 
 export const TUCK_SPEED_BONUS = 3.5;
 export const MANEUVER_COOLDOWN = 0.55;
@@ -119,62 +195,146 @@ export const CAMERA_ZOOM_MIN = 0.7;
 export const CAMERA_ZOOM_MAX = 1.7;
 export const CAMERA_ZOOM_DEFAULT = 1;
 
-/** Vista aérea (GIF GMA): câmera alta, pista à frente, carve em S. */
-export const CAM_AERIAL = true;
-export const CAM_AERIAL_HEIGHT = 28;
-export const CAM_AERIAL_BACK = 18;
-export const CAM_AERIAL_LOOK_AHEAD = 26;
-export const CAM_AERIAL_LOOK_Y = -4.5;
-export const CAM_AERIAL_YAW_BLEND = 0.14;
-export const CAM_AERIAL_FOV = 44;
+/**
+ * Constantes espelhadas de GMA Wonderlands `camera.yaml`
+ * (assets/config/_decoded/camera.yaml).
+ */
+export const CAM_FOV_BASE = 42; // tilt-shift / isométrico GMA
+export const CAM_NEAR = 0.1; // evita clipping perto do rider
+/** Far alto — sem “vazio/limbo” no horizonte da montanha */
+export const CAM_FAR = 3000;
+/** Pitch permitido (graus) — camera.degree_range */
+export const CAM_DEGREE_MIN = 40;
+export const CAM_DEGREE_MAX = 55;
+/** Offset isométrico GMA ≈ [0, 20, 20] (phi 45°, dist √800) */
+export const CAM_BEHIND_PHI_DEG = 45;
+export const CAM_BEHIND_DIST = 28.28;
+/** cam.behind.player_t — quanto o look-at puxa para o jogador */
+export const CAM_BEHIND_PLAYER_T = 0.65;
+/** camera.player_screen_y */
+export const CAM_PLAYER_SCREEN_Y = 0.15;
+/** camera.offset_dist_mul */
+export const CAM_OFFSET_DIST_MUL = 0.999;
+/** camera.rot_speed_mul */
+export const CAM_ROT_SPEED_MUL = 2;
+/**
+ * Interpolação tipo GMA (por frame ~60fps):
+ * halfpipecam.src_to_dst_eye_interpolation_t / topdown_focus_playerpos_t
+ */
+export const CAM_EYE_INTERP_T = 0.99;
+export const CAM_FOCUS_INTERP_T = 0.99;
+/** camera.topdown_offset_t — offset segue mais lento que o olho */
+export const CAM_OFFSET_INTERP_T = 0.6;
+/** camera.inclination_smoothener */
+export const CAM_INCLINATION_SMOOTH = 0.03;
+export const CAM_INCLINATION_OFFSET = 0.01;
+export const CAM_INCLINATION_MIN = -0.2;
+export const CAM_INCLINATION_MAX = 0.4;
+/** camera.flying_* */
+export const CAM_FLYING_DIST_MUL = -0.3;
+export const CAM_FLYING_OFFSET_MUL = -0.15;
+/** camera.shake.* */
+export const CAM_SHAKE_K = 0.9;
+export const CAM_SHAKE_START = 0.4;
+export const CAM_SHAKE_SPEED = 8;
+export const CAM_SHAKE_POWER = 0.7;
 
-/** Câmera follow 3ª pessoa — ancorada nas costas, mola + heading */
-export const CAM_SPRING_K = 18;
-export const CAM_SPRING_C = 8.4;
-export const CAM_LOOK_SPRING_K = 22;
-export const CAM_LOOK_SPRING_C = 9;
-export const CAM_YAW_SPRING_K = 10;
-export const CAM_YAW_SPRING_C = 6.2;
-export const CAM_FOLLOW_BACK = 5.2;
-export const CAM_FOLLOW_HEIGHT = 1.06;
-export const CAM_LOOK_AHEAD = 2.65;
-export const CAM_LOOK_Y = 0.9;
-export const CAM_FOV_BASE = 50;
-export const CAM_FOV_SPEED = 0.55;
+const CAM_PHI_RAD = (CAM_BEHIND_PHI_DEG * Math.PI) / 180;
+
+/** Vista isométrica / tilt-shift estilo Grand Mountain Adventure. */
+export const CAM_AERIAL = true;
+export const CAM_AERIAL_HEIGHT = CAM_BEHIND_DIST * Math.sin(CAM_PHI_RAD);
+export const CAM_AERIAL_BACK = CAM_BEHIND_DIST * Math.cos(CAM_PHI_RAD);
+export const CAM_AERIAL_LOOK_AHEAD = CAM_BEHIND_DIST * (1 - CAM_BEHIND_PLAYER_T);
+export const CAM_AERIAL_LOOK_Y = -CAM_BEHIND_DIST * CAM_PLAYER_SCREEN_Y;
+export const CAM_AERIAL_YAW_BLEND = 0.14;
+export const CAM_AERIAL_FOV = CAM_FOV_BASE;
+
+/** Springs (legado) — amortecimento derivado da inércia GMA */
+export const CAM_SPRING_K = 28 * CAM_ROT_SPEED_MUL;
+export const CAM_SPRING_C = 14;
+export const CAM_LOOK_SPRING_K = 32 * CAM_ROT_SPEED_MUL;
+export const CAM_LOOK_SPRING_C = 15;
+export const CAM_YAW_SPRING_K = 12 * CAM_ROT_SPEED_MUL;
+export const CAM_YAW_SPRING_C = 8;
+export const CAM_FOLLOW_BACK =
+  CAM_BEHIND_DIST * Math.cos(CAM_PHI_RAD) * CAM_OFFSET_DIST_MUL;
+export const CAM_FOLLOW_HEIGHT = CAM_BEHIND_DIST * Math.sin(CAM_PHI_RAD);
+export const CAM_LOOK_AHEAD = CAM_BEHIND_DIST * (1 - CAM_BEHIND_PLAYER_T) * 0.45;
+export const CAM_LOOK_Y = CAM_FOLLOW_HEIGHT * CAM_PLAYER_SCREEN_Y;
+export const CAM_FOV_SPEED = 0.35;
 export const CAM_FOV_AIR = 8;
 export const CAM_FOV_SKID = 6;
 export const CAM_FOV_SPRING_K = 40;
 export const CAM_FOV_SPRING_C = 12;
 
 /** VFX leves (Etapa 8) — contagens baixas de propósito */
-export const VFX_SNOW_COUNT = 64;
-export const VFX_WIND_COUNT = 18;
-export const VFX_RUSH_COUNT = 28;
-export const VFX_TRACK_COUNT = 128;
-export const VFX_TRACK_SPAWN = 0.28;
-export const VFX_SPRAY_POWDER = 96;
-export const VFX_SPRAY_ICE = 32;
+export const VFX_SNOW_COUNT = 40;
+export const VFX_WIND_COUNT = 12;
+export const VFX_RUSH_COUNT = 18;
+export const VFX_TRACK_COUNT = 72;
+export const VFX_TRACK_SPAWN = 0.38;
+export const VFX_SPRAY_POWDER = 48;
+export const VFX_SPRAY_ICE = 16;
 
-/** Etapa 9 — neve / grind / halfpipe */
-export type SnowType = "powder" | "packed" | "ice" | "slush";
+/** Em desenvolvimento o cenário fica mais leve (menos meshes/frame). */
+export const SCENERY_LIGHT =
+  typeof process !== "undefined" && process.env.NODE_ENV === "development";
+
+/** Etapa 9 — neve / grind / halfpipe (+ materiais GMA) */
+export type SnowType =
+  | "piste_fast"
+  | "packed"
+  | "powder"
+  | "ice"
+  | "slush"
+  | "off";
+
+/** Atrito por superfície — valores baixos = glide contínuo */
+export const SURFACE_FRICTION: Record<SnowType, number> = {
+  piste_fast: MATERIAL_FRICTION.piste_fast, // 0.1
+  packed: MATERIAL_FRICTION.snow_normal * 0.85, // ~0.17
+  powder: MATERIAL_FRICTION.snow_rough * 0.7, // ~0.21
+  slush: MATERIAL_FRICTION.snow_rough * 0.75, // ~0.22
+  ice: MATERIAL_FRICTION.ice, // 0.1
+  off: MATERIAL_FRICTION.off_piste, // 0.55 — leve, sem matar velocidade
+};
 
 export const SNOW_GRIP_MUL: Record<SnowType, number> = {
-  powder: 0.78,
+  piste_fast: 1.05,
+  powder: 0.88,
   packed: 1,
-  ice: 0.48,
-  slush: 0.62,
+  ice: 0.62,
+  slush: 0.78,
+  off: 0.72,
 };
+
+/** Multiplicador legado — preferir SURFACE_FRICTION no integrador */
 export const SNOW_DRAG_MUL: Record<SnowType, number> = {
-  powder: 1.25,
-  packed: 1,
-  ice: 0.72,
-  slush: 1.45,
+  piste_fast: 0.45,
+  powder: 0.95,
+  packed: 0.8,
+  ice: 0.55,
+  slush: 1.05,
+  off: 1.35,
 };
+
 export const SNOW_FLOW_MUL: Record<SnowType, number> = {
+  piste_fast: 1.12,
   powder: 0.85,
   packed: 1,
   ice: 1.15,
   slush: 0.7,
+  off: 0.25,
+};
+
+export const SNOW_SPRAY_MUL: Record<SnowType, number> = {
+  piste_fast: MATERIAL_SPRAY.piste_fast / 2,
+  packed: MATERIAL_SPRAY.snow_normal / 2,
+  powder: MATERIAL_SPRAY.snow_rough / 2,
+  slush: MATERIAL_SPRAY.snow_rough / 2,
+  ice: MATERIAL_SPRAY.ice / 2,
+  off: MATERIAL_SPRAY.off_piste / 2,
 };
 export const HALFPIPE_CYCLE = 140;
 export const HALFPIPE_START = 52;

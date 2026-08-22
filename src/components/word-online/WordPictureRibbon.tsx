@@ -22,11 +22,12 @@ const WRAPS: { id: WordImgWrap; label: string }[] = [
   { id: "inline", label: "Alinhado ao texto" },
   { id: "left", label: "Quadrado — esquerda" },
   { id: "right", label: "Quadrado — direita" },
-  { id: "justa", label: "Justa — esquerda" },
-  { id: "justa-right", label: "Justa — direita" },
-  { id: "top", label: "Acima e abaixo" },
-  { id: "front", label: "Na frente do texto (livre)" },
-  { id: "behind", label: "Atrás do texto (livre)" },
+  { id: "justa", label: "Justo — esquerda" },
+  { id: "justa-right", label: "Justo — direita" },
+  { id: "through", label: "Através" },
+  { id: "top", label: "Superior e inferior" },
+  { id: "front", label: "Em frente ao texto" },
+  { id: "behind", label: "Atrás do texto" },
 ];
 
 const QUICK: { id: WordImgQuickStyle; label: string }[] = [
@@ -41,9 +42,10 @@ const QUICK: { id: WordImgQuickStyle; label: string }[] = [
 interface WordPictureRibbonProps {
   img: HTMLImageElement;
   onChange: () => void;
+  onRemove?: () => void;
 }
 
-export function WordPictureRibbon({ img, onChange }: WordPictureRibbonProps) {
+export function WordPictureRibbon({ img, onChange, onRemove }: WordPictureRibbonProps) {
   const { open, setOpen, box } = useRibbonMenu<MenuId>();
   const pct = imageWidthPct(img);
   const wrap = (img.dataset.wrap as WordImgWrap) || "inline";
@@ -60,11 +62,11 @@ export function WordPictureRibbon({ img, onChange }: WordPictureRibbonProps) {
       className="word-studio-chrome relative z-30 flex shrink-0 flex-col gap-1 bg-[#eef3fa] px-2 py-1.5"
     >
       <p className="text-[10px] font-bold uppercase tracking-wide text-[#2b579a]">
-        Formatar imagem
+        Formato da Imagem
       </p>
       <p className="text-[10px] leading-snug text-[#555]">
-        Arraste a imagem para mover. Em “Na frente/Atrás” fica livre na página;
-        nas outras quebras, solte no ponto do texto.
+        Use as bolinhas para redimensionar. Arraste a imagem (ou a moldura) para
+        mover. Em “Na frente/Atrás” fica livre na página.
       </p>
       <div className="flex items-center gap-2">
         <span className="shrink-0 text-[10px] font-semibold text-[#333]">
@@ -203,7 +205,29 @@ export function WordPictureRibbon({ img, onChange }: WordPictureRibbonProps) {
             </Menu>
           )}
         </div>
+        <button
+          type="button"
+          onPointerDown={keepWordFocus}
+          onMouseDown={keepWordFocus}
+          onClick={() => onRemove?.()}
+          className="flex h-8 shrink-0 items-center gap-1 rounded-md border border-[#c5c5c5] bg-white px-2 text-[10px] font-semibold text-[#c00000] hover:bg-[#fce4e4]"
+          title="Remover imagem (Delete)"
+          aria-label="Remover"
+        >
+          <DeletePicIcon />
+          Remover
+        </button>
       </div>
     </div>
+  );
+}
+
+function DeletePicIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden>
+      <rect x="1" y="3" width="10" height="10" fill="#deebf7" stroke="#2b579a" />
+      <circle cx="12" cy="5" r="3.2" fill="#fff" stroke="#c00000" />
+      <path d="M10.5 5h3" stroke="#c00000" strokeWidth="1.3" strokeLinecap="round" />
+    </svg>
   );
 }

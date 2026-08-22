@@ -1,9 +1,33 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import {
+  clonePageChrome,
+  DEFAULT_PAGE_CHROME,
+  normalizePageChromes,
+  type WordPageChrome,
+} from "@/lib/simulator/word-pages";
+
+export type { WordPageChrome } from "@/lib/simulator/word-pages";
+export {
+  DEFAULT_PAGE_CHROME,
+  freshPageChrome,
+  joinWordPageHtml,
+  newPageId,
+  splitWordPageHtml,
+  WORD_PAGE_SEP,
+} from "@/lib/simulator/word-pages";
 
 export type WordOrientation = "portrait" | "landscape";
-export type WordMargins = "normal" | "narrow" | "moderate" | "wide";
+export type WordMargins = "normal" | "narrow" | "moderate" | "wide" | "custom";
+
+export type WordMarginSides = {
+  top: number;
+  bottom: number;
+  left: number;
+  right: number;
+};
 export type WordPaper = "a4" | "letter" | "legal" | "a5" | "a3" | "oficio";
-export type WordColumns = 1 | 2 | 3;
+export type WordColumns = 1 | 2 | 3 | 4 | 5 | 6;
+
 export type WordPageBorder = "none" | "box" | "shadow" | "double";
 export type WordThemeId =
   | "office"
@@ -28,6 +52,8 @@ export interface WordDocLayout {
   paper: WordPaper;
   orientation: WordOrientation;
   margins: WordMargins;
+  /** Usado quando margins === "custom" (valores em cm). */
+  marginCustom: WordMarginSides;
   columns: WordColumns;
   pageColor: string;
   pageBorder: WordPageBorder;
@@ -37,6 +63,12 @@ export interface WordDocLayout {
   bodyFont: string;
   headingColor: string;
   customStyles: WordCustomStyle[];
+  headerEnabled: boolean;
+  footerEnabled: boolean;
+  headerHtml: string;
+  footerHtml: string;
+  /** Cabeçalho/rodapé por folha (independentes). Espelha página 0 nos campos legacy acima. */
+  pageChromes: WordPageChrome[];
 }
 
 export interface WordDocTheme {
@@ -64,6 +96,7 @@ export const DEFAULT_WORD_LAYOUT: WordDocLayout = {
   paper: "a4",
   orientation: "portrait",
   margins: "normal",
+  marginCustom: { top: 2.54, bottom: 2.54, left: 2.54, right: 2.54 },
   columns: 1,
   pageColor: "#ffffff",
   pageBorder: "none",
@@ -73,6 +106,11 @@ export const DEFAULT_WORD_LAYOUT: WordDocLayout = {
   bodyFont: "Calibri",
   headingColor: "#1f4e79",
   customStyles: [],
+  headerEnabled: false,
+  footerEnabled: false,
+  headerHtml: "",
+  footerHtml: "",
+  pageChromes: [{ ...DEFAULT_PAGE_CHROME }],
 };
 
 export const WORD_DOC_THEMES: WordDocTheme[] = [
@@ -179,14 +217,55 @@ export const WORD_PAPER_MM: Record<
 };
 
 export const WORD_MARGIN_CM: Record<
-  WordMargins,
-  { pad: number; label: string }
+  Exclude<WordMargins, "custom">,
+  { pad: number; label: string; sides: WordMarginSides }
 > = {
-  narrow: { pad: 1.27, label: "Estreita" },
-  moderate: { pad: 1.91, label: "Moderada" },
-  normal: { pad: 2.54, label: "Normal" },
-  wide: { pad: 3.81, label: "Larga" },
+  narrow: {
+    pad: 1.27,
+    label: "Estreita",
+    sides: { top: 1.27, bottom: 1.27, left: 1.27, right: 1.27 },
+  },
+  moderate: {
+    pad: 1.91,
+    label: "Moderada",
+    sides: { top: 2.54, bottom: 2.54, left: 1.91, right: 1.91 },
+  },
+  normal: {
+    pad: 2.54,
+    label: "Normal",
+    sides: { top: 2.54, bottom: 2.54, left: 2.54, right: 2.54 },
+  },
+  wide: {
+    pad: 3.81,
+    label: "Larga",
+    sides: { top: 2.54, bottom: 2.54, left: 5.08, right: 5.08 },
+  },
 };
+
+function clampMarginCm(n: unknown, fallback: number): number {
+  const v = Number(n);
+  if (!Number.isFinite(v)) return fallback;
+  return Math.min(8, Math.max(0, Math.round(v * 100) / 100));
+}
+
+export function resolveWordMargins(layout: WordDocLayout): WordMarginSides {
+  if (layout.margins === "custom") {
+    const c = layout.marginCustom ?? DEFAULT_WORD_LAYOUT.marginCustom;
+    return {
+      top: clampMarginCm(c.top, 2.54),
+      bottom: clampMarginCm(c.bottom, 2.54),
+      left: clampMarginCm(c.left, 2.54),
+      right: clampMarginCm(c.right, 2.54),
+    };
+  }
+  return (
+    WORD_MARGIN_CM[layout.margins]?.sides ?? WORD_MARGIN_CM.normal.sides
+  );
+}
+
+export function formatMarginCm(n: number): string {
+  return `${n.toFixed(2).replace(".", ",")} cm`;
+}
 
 export function paperSizeMm(
   paper: WordPaper,
@@ -247,16 +326,58 @@ export function normalizeWordLayout(raw: unknown): WordDocLayout {
     ? (o.theme as WordThemeId)
     : "office";
   const preset = WORD_DOC_THEMES.find((t) => t.id === theme) ?? WORD_DOC_THEMES[0];
+  const marginsRaw = o.margins;
+  const margins: WordMargins =
+    marginsRaw === "narrow" ||
+    marginsRaw === "wide" ||
+    marginsRaw === "moderate" ||
+    marginsRaw === "custom"
+      ? marginsRaw
+      : "normal";
+  const mc =
+    o.marginCustom && typeof o.marginCustom === "object"
+      ? (o.marginCustom as Record<string, unknown>)
+      : null;
+  const marginCustom: WordMarginSides = {
+    top: clampMarginCm(mc?.top, DEFAULT_WORD_LAYOUT.marginCustom.top),
+    bottom: clampMarginCm(mc?.bottom, DEFAULT_WORD_LAYOUT.marginCustom.bottom),
+    left: clampMarginCm(mc?.left, DEFAULT_WORD_LAYOUT.marginCustom.left),
+    right: clampMarginCm(mc?.right, DEFAULT_WORD_LAYOUT.marginCustom.right),
+  };
+  const headerEnabled = o.headerEnabled === true;
+  const footerEnabled = o.footerEnabled === true;
+  const headerHtml =
+    typeof o.headerHtml === "string"
+      ? o.headerHtml
+      : DEFAULT_WORD_LAYOUT.headerHtml;
+  const footerHtml =
+    typeof o.footerHtml === "string"
+      ? o.footerHtml
+      : DEFAULT_WORD_LAYOUT.footerHtml;
+  const rawChromes = Array.isArray(o.pageChromes) ? o.pageChromes : [];
+  const pageChromes = normalizePageChromes(
+    o.pageChromes,
+    Math.max(1, rawChromes.length),
+    {
+      headerEnabled,
+      footerEnabled,
+      headerHtml,
+      footerHtml,
+    }
+  );
+  const page0 = pageChromes[0] ?? clonePageChrome({
+    headerEnabled,
+    footerEnabled,
+    headerHtml,
+    footerHtml,
+  });
   return {
     paper,
     orientation: o.orientation === "landscape" ? "landscape" : "portrait",
-    margins:
-      o.margins === "narrow" ||
-      o.margins === "wide" ||
-      o.margins === "moderate"
-        ? o.margins
-        : "normal",
-    columns: cols === 2 || cols === 3 ? cols : 1,
+    margins,
+    marginCustom,
+    columns:
+      cols >= 2 && cols <= 6 ? (Math.round(cols) as WordColumns) : 1,
     pageColor: parseHex(o.pageColor, DEFAULT_WORD_LAYOUT.pageColor),
     pageBorder: borders.includes(o.pageBorder as WordPageBorder)
       ? (o.pageBorder as WordPageBorder)
@@ -276,6 +397,11 @@ export function normalizeWordLayout(raw: unknown): WordDocLayout {
         : preset.bodyFont,
     headingColor: parseHex(o.headingColor, preset.headingColor),
     customStyles: parseCustomStyles(o.customStyles),
+    headerEnabled: page0.headerEnabled,
+    footerEnabled: page0.footerEnabled,
+    headerHtml: page0.headerHtml,
+    footerHtml: page0.footerHtml,
+    pageChromes,
   };
 }
 

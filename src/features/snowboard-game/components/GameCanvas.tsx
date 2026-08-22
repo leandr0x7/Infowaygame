@@ -6,7 +6,8 @@ import { preloadSnowboardAssets } from "../config/preload";
 import { ShadowQualityProvider, useShadowQuality } from "../useShadowQuality";
 import { useSnowboardState } from "../useSnowboardState";
 import { useSnowboardPhysics } from "../useSnowboardPhysics";
-import { SANDBOX_OPEN } from "../constants";
+import { DESCENT_ONLY, SANDBOX_OPEN } from "../constants";
+import { ACTIVE_LIGHTING } from "../lib/postprocess";
 import { AtmosphereFX } from "./AtmosphereFX";
 import { CameraRig, ParallaxHorizon } from "./CameraRig";
 import { CarveTrail } from "./CarveTrail";
@@ -33,11 +34,20 @@ function GameScene({ shadows }: { shadows: boolean }) {
 
   return (
     <>
-      <color attach="background" args={["#e8c39a"]} />
+      <color attach="background" args={[ACTIVE_LIGHTING.clearHex]} />
       <DynamicFog physicsRef={snap} playing={inWorld} />
-      <ambientLight intensity={0.64} color="#c9a07a" />
+      <ambientLight
+        intensity={ACTIVE_LIGHTING.ambientIntensity * 0.85}
+        color={ACTIVE_LIGHTING.ambientHex}
+      />
       <MountainSun physicsRef={snap} shadows={shadows} />
-      <hemisphereLight args={["#f6d8b4", "#6a5344", 0.7]} />
+      <hemisphereLight
+        args={[
+          ACTIVE_LIGHTING.hemiSky,
+          ACTIVE_LIGHTING.hemiGround,
+          ACTIVE_LIGHTING.hemiIntensity,
+        ]}
+      />
       <ParallaxHorizon physicsRef={snap} playing={inWorld} />
       <CameraRig physicsRef={snap} playing={inWorld} />
       <ProceduralSlope physicsRef={snap} playing={inWorld} />
@@ -46,10 +56,12 @@ function GameScene({ shadows }: { shadows: boolean }) {
       <LiftRide physicsRef={snap} />
       <CarveTrail physicsRef={snap} playing={riding} />
       <SnowTracks physicsRef={snap} playing={riding} />
-      <GrindRails physicsRef={snap} playing={inWorld} />
+      {!DESCENT_ONLY && <GrindRails physicsRef={snap} playing={inWorld} />}
       <AtmosphereFX physicsRef={snap} playing={inWorld} />
       <Player physicsRef={snap} playing={inWorld} />
-      {!SANDBOX_OPEN && <WorldEntities physicsRef={snap} />}
+      {!DESCENT_ONLY && !SANDBOX_OPEN && (
+        <WorldEntities physicsRef={snap} />
+      )}
     </>
   );
 }
@@ -63,13 +75,13 @@ export function GameCanvas() {
 
   return (
     <Canvas
-      camera={{ position: [0, 24, 16], fov: 44 }}
-      dpr={[1, 1.15]}
-      shadows={shadows ? "soft" : false}
+      camera={{ position: [0, 20, 20], fov: 42, near: 0.1, far: 3000 }}
+      dpr={[1, DESCENT_ONLY ? 1.1 : 1.25]}
+      shadows={shadows && !DESCENT_ONLY ? "soft" : false}
     >
-      <ShadowQualityProvider value={shadows}>
+      <ShadowQualityProvider value={shadows && !DESCENT_ONLY}>
         <Suspense fallback={null}>
-          <GameScene shadows={shadows} />
+          <GameScene shadows={shadows && !DESCENT_ONLY} />
         </Suspense>
       </ShadowQualityProvider>
     </Canvas>

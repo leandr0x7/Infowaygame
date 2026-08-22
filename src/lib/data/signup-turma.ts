@@ -12,6 +12,8 @@ export const PROFESSORES_CADASTRO = [
   "Luis",
   "Lailson",
   "Milton",
+  "Makissuel",
+  "Jonas",
 ] as const;
 
 /** Nomes antigos/teste que não devem aparecer no select. */

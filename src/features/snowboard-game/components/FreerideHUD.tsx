@@ -1,6 +1,6 @@
 "use client";
 
-import { Gauge, Snowflake, Timer } from "lucide-react";
+import { useEffect, useState } from "react";
 import {
   comboMultiplier,
   flowMultiplier,
@@ -9,29 +9,92 @@ import {
   speedToKmh,
   useSnowboardState,
 } from "../useSnowboardState";
+import { CHALLENGE_GOALS } from "../lib/freerideChallenge";
+import {
+  CHALLENGE_HUD,
+  INGAME_GUI,
+  MINIMAP_HUD,
+  fontFromHeight01,
+  hudPct,
+} from "../lib/hudLayout";
 import { LIFT_BOARD_MAX_SPEED, SANDBOX_OPEN } from "../constants";
 import { isNearLiftStation, isOnPiste } from "../lib/heightmap";
 import { HudResortMap } from "./ResortMap";
 
 const ZOOM_BTN =
-  "pointer-events-auto flex h-8 w-8 items-center justify-center rounded-lg border border-white/20 bg-slate-950/50 text-sm font-bold text-white/90 backdrop-blur-md active:scale-95 select-none touch-none";
+  "pointer-events-auto flex items-center justify-center rounded-md border border-white/25 bg-black/55 text-sm font-bold text-white/95 backdrop-blur-md active:scale-95 select-none touch-none";
 
-const PANEL =
-  "flex min-w-0 flex-1 flex-col justify-center rounded-xl bg-black/25 px-2.5 py-1.5";
+function HudStat({
+  label,
+  value,
+  txt,
+  val,
+  accent,
+}: {
+  label: string;
+  value: string;
+  txt: { x: number; y: number };
+  val: { x: number; y: number };
+  accent?: string;
+}) {
+  return (
+    <>
+      <p
+        className="pointer-events-none absolute z-20 -translate-x-full text-right font-semibold uppercase tracking-[0.12em] text-white/70"
+        style={{
+          left: hudPct(txt.x),
+          top: hudPct(txt.y),
+          fontSize: fontFromHeight01(CHALLENGE_HUD.textHeight),
+        }}
+      >
+        {label}
+      </p>
+      <p
+        className="pointer-events-none absolute z-20 -translate-x-full text-right font-bold tabular-nums leading-none"
+        style={{
+          left: hudPct(val.x),
+          top: hudPct(val.y),
+          fontSize: fontFromHeight01(CHALLENGE_HUD.valHeight),
+          color: accent ?? CHALLENGE_HUD.colorNeutral,
+          textShadow: "0 1px 8px rgba(0,0,0,0.55)",
+        }}
+      >
+        {value}
+      </p>
+    </>
+  );
+}
 
-function FlowMeter({ flow, mult }: { flow: number; mult: number }) {
+function FlowMeterGma({ flow, mult }: { flow: number; mult: number }) {
   const pct = Math.max(0, Math.min(1, flow)) * 100;
+  const f = CHALLENGE_HUD.flowTexts;
   const hot = flow > 0.72;
 
   return (
-    <div className="flex min-w-0 flex-1 items-center gap-2">
-      <div className="min-w-0 flex-1">
-        <p className="text-[8px] font-semibold uppercase tracking-[0.14em] text-white/55">
+    <div
+      className="pointer-events-none absolute z-20"
+      style={{
+        left: hudPct(MINIMAP_HUD.left),
+        top: `calc(${hudPct(MINIMAP_HUD.top)} + ${MINIMAP_HUD.heightRem + 1.35}rem)`,
+        width: `min(28vw, 9.5rem)`,
+      }}
+    >
+      <div
+        className="rounded-md border border-white/15 bg-black/45 px-2 backdrop-blur-md"
+        style={{
+          paddingTop: "0.35rem",
+          paddingBottom: `calc(0.35rem * ${f.bkgRectScale.y})`,
+        }}
+      >
+        <p
+          className="font-semibold uppercase tracking-[0.14em] text-white/60"
+          style={{ fontSize: fontFromHeight01(CHALLENGE_HUD.textHeight * f.textHeightMul) }}
+        >
           Fluxo
         </p>
         <div className="relative mt-1 h-1.5 overflow-hidden rounded-full bg-white/15">
           <div
-            className={`h-full rounded-full transition-[width] duration-200 ease-out ${
+            className={`h-full rounded-full transition-[width] duration-200 ${
               hot
                 ? "bg-gradient-to-r from-orange-400 via-cyan-300 to-sky-400"
                 : "bg-gradient-to-r from-sky-500 to-cyan-300"
@@ -39,15 +102,49 @@ function FlowMeter({ flow, mult }: { flow: number; mult: number }) {
             style={{ width: `${pct}%` }}
           />
         </div>
+        <p
+          className={`mt-1 font-bold tabular-nums ${hot ? "text-cyan-200" : "text-white/90"}`}
+          style={{ fontSize: fontFromHeight01(CHALLENGE_HUD.valHeight * 0.85) }}
+        >
+          x{mult.toFixed(1)}
+        </p>
       </div>
-      <span
-        className={`shrink-0 text-sm font-semibold tabular-nums ${
-          hot ? "text-cyan-200" : "text-white/85"
-        }`}
-      >
-        x{mult.toFixed(1)}
-      </span>
     </div>
+  );
+}
+
+function TrickPopup({ label }: { label: string }) {
+  const [pos, setPos] = useState(CHALLENGE_HUD.trickText.start);
+  useEffect(() => {
+    setPos(CHALLENGE_HUD.trickText.start);
+    const t = window.setTimeout(() => setPos(CHALLENGE_HUD.trickText.stop), 30);
+    return () => window.clearTimeout(t);
+  }, [label]);
+
+  const positive =
+    label.startsWith("Perfect") ||
+    label.startsWith("Clean") ||
+    label.startsWith("Good");
+  const negative = label.startsWith("Bail") || label.startsWith("Slam");
+
+  return (
+    <p
+      className="pointer-events-none absolute z-30 max-w-[40vw] -translate-x-1/2 text-center font-black tracking-wide transition-all ease-out"
+      style={{
+        left: hudPct(pos.x),
+        top: hudPct(pos.y),
+        fontSize: fontFromHeight01(CHALLENGE_HUD.trickText.largeHeight),
+        color: negative
+          ? CHALLENGE_HUD.colorNegative
+          : positive
+            ? CHALLENGE_HUD.colorPositive
+            : CHALLENGE_HUD.colorCompleted,
+        textShadow: "0 2px 12px rgba(0,0,0,0.65)",
+        transitionDuration: `${CHALLENGE_HUD.trickText.interpSec * 1000}ms`,
+      }}
+    >
+      {label}
+    </p>
   );
 }
 
@@ -70,6 +167,7 @@ export function FreerideHUD() {
   const grinding = useSnowboardState((s) => s.grinding);
   const playerX = useSnowboardState((s) => s.playerX);
   const worldScroll = useSnowboardState((s) => s.worldScroll);
+  const trickLabel = useSnowboardState((s) => s.trickLabel);
   const nudgeCameraZoom = useSnowboardState((s) => s.nudgeCameraZoom);
   const returnToLobby = useSnowboardState((s) => s.returnToLobby);
   const beginLift = useSnowboardState((s) => s.beginLift);
@@ -89,28 +187,83 @@ export function FreerideHUD() {
     isNearLiftStation(playerX, worldScroll) &&
     speed < LIFT_BOARD_MAX_SPEED;
 
+  const freeride = CHALLENGE_HUD.freerideSlots;
+  const gTarget = CHALLENGE_HUD.grp[freeride.target]!;
+  const gTime = CHALLENGE_HUD.grp[freeride.timeLeft]!;
+  const gCurrent = CHALLENGE_HUD.grp[freeride.current]!;
+  const gVel = CHALLENGE_HUD.grp[3]!;
+
+  const timeDisplay = SANDBOX_OPEN
+    ? "∞"
+    : isRace
+      ? clock
+      : `${timeLeft}s`;
+
+  const qm = INGAME_GUI.hotkeyTip;
+  const btnH = `calc(${hudPct(INGAME_GUI.hudPady)} + 0.35rem)`;
+
   return (
     <>
-      <HudResortMap
-        worldScroll={worldScroll}
-        lifting={status === "LIFTING"}
+      <HudResortMap worldScroll={worldScroll} lifting={status === "LIFTING"} />
+
+      <FlowMeterGma flow={flow} mult={flowMult * (combo > 0 ? comboMult : 1)} />
+
+      {/* Stats topo-direita — challenge_hud grp* / freeride_grp */}
+      <HudStat
+        label="Meta"
+        value={`${CHALLENGE_GOALS.scoreTarget}`}
+        txt={gTarget.txt}
+        val={gTarget.val}
+        accent={CHALLENGE_HUD.colorNeutral}
+      />
+      <HudStat
+        label={isRace ? "Tempo" : "Relógio"}
+        value={timeDisplay}
+        txt={gTime.txt}
+        val={gTime.val}
+      />
+      <HudStat
+        label="Pontos"
+        value={`${score}`}
+        txt={gCurrent.txt}
+        val={gCurrent.val}
+        accent={
+          score >= CHALLENGE_GOALS.scoreTarget
+            ? CHALLENGE_HUD.colorCompleted
+            : CHALLENGE_HUD.colorPositive
+        }
+      />
+      <HudStat
+        label="km/h"
+        value={`${kmh}`}
+        txt={gVel.txt}
+        val={{ x: gVel.val.x, y: gVel.val.y + 0.04 }}
+        accent={
+          speed >= CHALLENGE_GOALS.speedMin &&
+          speed <= CHALLENGE_GOALS.speedMax
+            ? CHALLENGE_HUD.colorPositive
+            : CHALLENGE_HUD.colorNeutral
+        }
       />
 
-      {offPiste && (
-        <div className="pointer-events-none absolute top-3 left-1/2 z-20 -translate-x-1/2">
-          <p className="rounded-full border border-white/20 bg-slate-950/50 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/90 backdrop-blur-md">
-            Fora do corredor
-          </p>
-        </div>
-      )}
-
-      <div className="pointer-events-none absolute top-3 right-3 z-20 flex flex-col items-end gap-1 md:top-4 md:right-5">
-        <div className="flex gap-1">
+      {/* Quick menu / hotkey tip — gui.yaml canto direito */}
+      <div
+        className="pointer-events-none absolute z-20 flex flex-col items-end gap-[0.35rem]"
+        style={{
+          right: hudPct(1 - qm.x + Math.abs(INGAME_GUI.quickmenuOffset.x) * 0.15),
+          top: hudPct(qm.y + 0.12),
+        }}
+      >
+        <div
+          className="flex flex-col gap-[0.35rem]"
+          style={{ gap: hudPct(INGAME_GUI.quickmenuSpacing.y) }}
+        >
           <button
             type="button"
             data-maneuver
             aria-label="Câmera mais perto"
             className={ZOOM_BTN}
+            style={{ width: btnH, height: btnH, fontSize: fontFromHeight01(INGAME_GUI.hotkeyFontSz) }}
             onPointerDown={(e) => {
               e.preventDefault();
               e.stopPropagation();
@@ -124,6 +277,7 @@ export function FreerideHUD() {
             data-maneuver
             aria-label="Câmera mais longe"
             className={ZOOM_BTN}
+            style={{ width: btnH, height: btnH, fontSize: fontFromHeight01(INGAME_GUI.hotkeyFontSz) }}
             onPointerDown={(e) => {
               e.preventDefault();
               e.stopPropagation();
@@ -136,7 +290,12 @@ export function FreerideHUD() {
             <button
               type="button"
               data-maneuver
-              className={`${ZOOM_BTN} w-auto px-2 text-[10px] font-semibold uppercase tracking-wide`}
+              className={`${ZOOM_BTN} px-2`}
+              style={{
+                height: btnH,
+                fontSize: fontFromHeight01(INGAME_GUI.hotkeyFontSz * 0.9),
+                color: INGAME_GUI.hudColor,
+              }}
               onPointerDown={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
@@ -147,24 +306,55 @@ export function FreerideHUD() {
             </button>
           )}
         </div>
-        <p className="rounded-md bg-white/40 px-1.5 text-[8px] font-semibold uppercase tracking-wide text-slate-700">
+        <p
+          className="rounded bg-black/40 px-1.5 py-0.5 font-semibold uppercase tracking-wide text-white/75"
+          style={{ fontSize: fontFromHeight01(INGAME_GUI.hudFontSz * 0.85) }}
+        >
           {status === "LIFTING"
-            ? "teleférico"
+            ? "lift"
             : isRace
               ? "race"
               : SANDBOX_OPEN
-                ? "aberto"
+                ? "sandbox"
                 : "freeride"}{" "}
           · {lineLabel}
         </p>
+        {!SANDBOX_OPEN && (
+          <p
+            className="text-right tabular-nums text-white/65"
+            style={{ fontSize: fontFromHeight01(INGAME_GUI.hudFontSz) }}
+          >
+            {gatesPassed}/{gatesTotal}
+            {gatesMissed > 0 ? ` · −${gatesMissed}` : ""}
+          </p>
+        )}
       </div>
 
+      {offPiste && (
+        <div className="pointer-events-none absolute top-[12%] left-1/2 z-20 -translate-x-1/2">
+          <p className="rounded-full border border-white/20 bg-black/50 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/90 backdrop-blur-md">
+            Fora do corredor
+          </p>
+        </div>
+      )}
+
       {canBoardLift && (
-        <div className="pointer-events-auto absolute bottom-[5.8rem] left-1/2 z-30 w-[min(100%-1.5rem,20rem)] -translate-x-1/2">
+        <div
+          className="pointer-events-auto absolute z-30 w-[min(100%-1.5rem,20rem)] -translate-x-1/2"
+          style={{
+            left: hudPct(INGAME_GUI.ingameButton.pos.x),
+            top: hudPct(INGAME_GUI.ingameButton.pos.y - 0.06),
+          }}
+        >
           <button
             type="button"
             data-maneuver
-            className="w-full rounded-2xl border border-cyan-300/50 bg-cyan-500 px-4 py-3 text-sm font-black uppercase tracking-wide text-slate-950 shadow-lg active:scale-[0.98]"
+            className="w-full rounded-2xl border border-white/30 px-4 py-3 font-black uppercase tracking-wide shadow-lg active:scale-[0.98]"
+            style={{
+              fontSize: fontFromHeight01(INGAME_GUI.ingameButton.fontSz),
+              color: "#0f172a",
+              background: INGAME_GUI.ingameButton.color,
+            }}
             onPointerDown={(e) => {
               e.preventDefault();
               e.stopPropagation();
@@ -173,14 +363,11 @@ export function FreerideHUD() {
           >
             Pegar teleférico
           </button>
-          <p className="mt-1 text-center text-[10px] text-white/80">
-            Clique na estação azul do vale para subir
-          </p>
         </div>
       )}
 
       {status === "LIFTING" && (
-        <div className="pointer-events-none absolute top-[4.4rem] left-1/2 z-20 -translate-x-1/2 rounded-xl bg-black/40 px-4 py-2 text-center backdrop-blur-md">
+        <div className="pointer-events-none absolute top-[18%] left-1/2 z-20 -translate-x-1/2 rounded-xl bg-black/45 px-4 py-2 text-center backdrop-blur-md">
           <p className="text-sm font-black uppercase tracking-wide text-cyan-200">
             Teleférico
           </p>
@@ -189,16 +376,33 @@ export function FreerideHUD() {
       )}
 
       {grinding && (
-        <div className="pointer-events-none absolute top-[4.4rem] left-1/2 z-20 -translate-x-1/2">
-          <p className="text-xl font-black tracking-wide text-amber-300">
-            GRIND!
-          </p>
-        </div>
+        <p
+          className="pointer-events-none absolute z-30 -translate-x-1/2 font-black tracking-wide"
+          style={{
+            left: hudPct(CHALLENGE_HUD.trickText.start.x),
+            top: hudPct(CHALLENGE_HUD.trickText.start.y),
+            fontSize: fontFromHeight01(CHALLENGE_HUD.trickText.largeHeight),
+            color: CHALLENGE_HUD.colorCompleted,
+          }}
+        >
+          GRIND!
+        </p>
       )}
 
+      {trickLabel && !grinding && <TrickPopup label={trickLabel} />}
+
       {combo > 0 && !grinding && (
-        <div className="pointer-events-none absolute top-[4.6rem] left-1/2 z-20 -translate-x-1/2">
-          <p className="text-center text-sm font-semibold text-white/90">
+        <div
+          className="pointer-events-none absolute z-20 -translate-x-1/2"
+          style={{
+            left: hudPct(CHALLENGE_HUD.distanceTexts.x),
+            top: hudPct(CHALLENGE_HUD.distanceTexts.y),
+          }}
+        >
+          <p
+            className="text-center font-semibold text-white/90"
+            style={{ fontSize: fontFromHeight01(CHALLENGE_HUD.trickText.smallHeight) }}
+          >
             combo ×{combo}
           </p>
           <div className="mx-auto mt-1 h-0.5 w-24 overflow-hidden rounded-full bg-white/20">
@@ -211,53 +415,18 @@ export function FreerideHUD() {
       )}
 
       {scorePopup > 0 && (
-        <div className="pointer-events-none absolute bottom-[5.6rem] left-1/2 z-20 -translate-x-1/2">
-          <p className="text-[11px] font-semibold text-white/80">
-            combo fechado +{scorePopup}
-          </p>
-        </div>
+        <p
+          className="pointer-events-none absolute z-20 -translate-x-1/2 font-semibold"
+          style={{
+            left: hudPct(CHALLENGE_HUD.trickText.stop.x),
+            top: hudPct(CHALLENGE_HUD.trickText.stop.y + 0.06),
+            fontSize: fontFromHeight01(CHALLENGE_HUD.textHeight),
+            color: CHALLENGE_HUD.colorPositive,
+          }}
+        >
+          +{scorePopup}
+        </p>
       )}
-
-      <div className="pointer-events-none absolute bottom-[max(0.55rem,env(safe-area-inset-bottom))] left-1/2 z-20 w-[min(100%-0.7rem,40rem)] -translate-x-1/2">
-        <div className="flex items-stretch gap-1 rounded-2xl border border-white/20 bg-slate-950/40 p-1 backdrop-blur-md">
-          <div className={PANEL}>
-            <p className="flex items-center gap-1 text-[8px] font-semibold uppercase tracking-[0.14em] text-white/55">
-              <Snowflake size={10} /> Pontos
-            </p>
-            <p className="mt-0.5 text-lg font-semibold leading-none tabular-nums text-white transition-all duration-150">
-              {score}
-            </p>
-          </div>
-          <div className={`${PANEL} max-w-[11rem] sm:max-w-[14rem]`}>
-            <FlowMeter flow={flow} mult={flowMult} />
-          </div>
-          <div className={PANEL}>
-            <p className="flex items-center gap-1 text-[8px] font-semibold uppercase tracking-[0.14em] text-white/55">
-              <Gauge size={10} /> Velocidade
-            </p>
-            <p className="mt-0.5 text-lg font-semibold leading-none tabular-nums text-white">
-              {kmh}
-              <span className="ml-0.5 text-[9px] font-medium text-white/50">
-                km/h
-              </span>
-            </p>
-          </div>
-          <div className={`${PANEL} text-right`}>
-            <p className="flex items-center justify-end gap-1 text-[8px] font-semibold uppercase tracking-[0.14em] text-white/55">
-              <Timer size={10} />
-              {SANDBOX_OPEN ? "Aberto" : isRace ? clock : `${timeLeft}s`}
-            </p>
-            {!SANDBOX_OPEN && (
-            <p className="mt-0.5 text-[10px] font-medium tabular-nums text-white/80">
-              {gatesPassed}/{gatesTotal}
-              {gatesMissed > 0 ? (
-                <span className="text-red-300"> · {gatesMissed} perdidos</span>
-              ) : null}
-            </p>
-            )}
-          </div>
-        </div>
-      </div>
     </>
   );
 }

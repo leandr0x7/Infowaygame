@@ -1,10 +1,15 @@
-"use client";
+﻿"use client";
 
 import { useMemo, useState } from "react";
 import { Map as MapIcon, X } from "lucide-react";
 import { mountainProgress } from "../lib/heightmap";
+import {
+  MINIMAP,
+  MINIMAP_HUD,
+  fontFromHeight01,
+  hudPct,
+} from "../lib/hudLayout";
 
-/** Mesma meandra da pista (sem o ruído por Z). */
 function pisteXAt(t: number) {
   return Math.sin(t * Math.PI) * 24 + Math.sin(t * Math.PI * 2.05 + 0.35) * 11;
 }
@@ -98,18 +103,12 @@ export function ResortMapSvg({
           <stop offset="55%" stopColor="#d5e0ec" />
           <stop offset="100%" stopColor="#9eb0c4" />
         </linearGradient>
-        <linearGradient id="ip-piste" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#e8f4ff" />
-          <stop offset="50%" stopColor="#ffffff" />
-          <stop offset="100%" stopColor="#dceeff" />
-        </linearGradient>
       </defs>
 
       <polygon points={massif} fill="url(#ip-snow)" stroke="#8aa0b8" strokeWidth="1.2" />
       <polygon points={forestL} fill="#4d6a55" opacity="0.55" />
       <polygon points={forestR} fill="#4d6a55" opacity="0.5" />
 
-      {/* Cânion */}
       <polyline
         points={`${mapPt(0.38, 8).x},${mapPt(0.38, 8).y} ${mapPt(0.48, 10).x},${mapPt(0.48, 10).y} ${mapPt(0.52, 22).x},${mapPt(0.52, 22).y}`}
         fill="none"
@@ -122,18 +121,18 @@ export function ResortMapSvg({
       <path
         d={pisteD}
         fill="none"
-        stroke="url(#ip-piste)"
-        strokeWidth="9"
+        stroke={MINIMAP.pisteColor}
+        strokeWidth={MINIMAP.pisteWidth}
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
         d={pisteD}
         fill="none"
-        stroke="#7dd3fc"
-        strokeWidth="1.4"
+        stroke="rgba(255,255,255,0.55)"
+        strokeWidth="1.6"
         strokeLinecap="round"
-        opacity="0.7"
+        opacity="0.85"
       />
 
       <rect
@@ -146,15 +145,7 @@ export function ResortMapSvg({
         transform={`rotate(-28 ${bridge.x} ${bridge.y})`}
       />
 
-      <ellipse
-        cx={lake.x}
-        cy={lake.y}
-        rx="16"
-        ry="9"
-        fill="#2f6d7e"
-        opacity="0.85"
-      />
-      <ellipse cx={lake.x - 2} cy={lake.y - 1.5} rx="7" ry="3.2" fill="#9fd4e0" opacity="0.35" />
+      <ellipse cx={lake.x} cy={lake.y} rx="16" ry="9" fill="#2f6d7e" opacity="0.85" />
 
       {village.map((h, i) => (
         <rect
@@ -172,7 +163,7 @@ export function ResortMapSvg({
         d={liftD}
         fill="none"
         stroke="#c2410c"
-        strokeWidth="1.6"
+        strokeWidth={1.6 * MINIMAP.iconLiftSize}
         strokeDasharray="4 3.5"
         opacity="0.9"
       />
@@ -195,8 +186,20 @@ export function ResortMapSvg({
           );
         })}
 
-      <circle cx={rider.x} cy={rider.y} r="5.2" fill="#0e7490" opacity="0.35" />
-      <circle cx={rider.x} cy={rider.y} r="3.4" fill="#22d3ee" stroke="#0f172a" strokeWidth="1.1" />
+      <circle
+        cx={rider.x}
+        cy={rider.y}
+        r={5.2 * MINIMAP.featureSpotFlagSize * 0.55}
+        fill={MINIMAP.featureSpotFill}
+      />
+      <circle
+        cx={rider.x}
+        cy={rider.y}
+        r={3.4 * MINIMAP.iconShadowScale * 0.85}
+        fill="#22d3ee"
+        stroke={MINIMAP.featureSpotEdge}
+        strokeWidth="1.4"
+      />
     </svg>
   );
 }
@@ -208,8 +211,7 @@ export function LobbyResortMap() {
         Mapa da descida
       </p>
       <p className="mb-2 text-[10px] leading-snug text-slate-500">
-        Uma montanha, cume → vale. O ponto ciano é a largada. Não é o mapa
-        aberto do GMA.
+        Uma montanha, cume → vale. O ponto ciano é a largada.
       </p>
       <div className="mx-auto aspect-[240/280] w-full max-w-[16rem]">
         <ResortMapSvg progress={0} showLabels />
@@ -230,12 +232,25 @@ export function HudResortMap({
 
   return (
     <>
-      <div className="pointer-events-auto absolute top-3 left-3 z-20 flex flex-col items-start gap-1 md:top-4 md:left-5">
+      <div
+        className="pointer-events-auto absolute z-20 flex flex-col items-start"
+        style={{
+          left: hudPct(MINIMAP_HUD.left),
+          top: hudPct(MINIMAP_HUD.top),
+          gap: "0.35rem",
+        }}
+      >
         <button
           type="button"
           data-maneuver
           aria-label="Abrir mapa"
-          className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/20 bg-slate-950/50 text-white/90 backdrop-blur-md active:scale-95"
+          className="flex items-center justify-center rounded-md border border-white/20 text-white/90 backdrop-blur-md active:scale-95"
+          style={{
+            width: "2rem",
+            height: "2rem",
+            background: MINIMAP.colorLeft,
+            opacity: MINIMAP.alphaLeft + 0.15,
+          }}
           onPointerDown={(e) => {
             e.preventDefault();
             e.stopPropagation();
@@ -248,7 +263,15 @@ export function HudResortMap({
           type="button"
           data-maneuver
           aria-label="Mapa da descida"
-          className="h-[7.4rem] w-[6.4rem] overflow-hidden rounded-xl border border-white/25 bg-sky-100/80 shadow-lg backdrop-blur-sm"
+          className="overflow-hidden rounded-xl border shadow-lg backdrop-blur-sm"
+          style={{
+            width: `${MINIMAP_HUD.widthRem}rem`,
+            height: `${MINIMAP_HUD.heightRem}rem`,
+            borderColor: MINIMAP.colorLeftLine,
+            background: `linear-gradient(180deg, ${MINIMAP.leftBkgRgbMul}, rgba(200,220,240,0.75))`,
+            opacity: MINIMAP.alphaLeft + 0.2,
+            boxShadow: `0 0 0 1px rgba(0,0,0,${MINIMAP.iconShadowAlpha})`,
+          }}
           onPointerDown={(e) => {
             e.preventDefault();
             e.stopPropagation();
@@ -257,6 +280,16 @@ export function HudResortMap({
         >
           <ResortMapSvg progress={progress} lifting={lifting} />
         </button>
+        <p
+          className="max-w-[7rem] font-semibold uppercase tracking-wide"
+          style={{
+            fontSize: fontFromHeight01(MINIMAP.row0Height01),
+            color: MINIMAP.sceneNameColor,
+            textShadow: "0 1px 4px rgba(0,0,0,0.5)",
+          }}
+        >
+          Data Avalanche
+        </p>
       </div>
 
       {open && (
@@ -269,7 +302,8 @@ export function HudResortMap({
           }}
         >
           <div
-            className="relative w-full max-w-sm rounded-2xl border border-white/20 bg-gradient-to-b from-sky-100 to-slate-300 p-4 shadow-2xl"
+            className="relative w-full max-w-sm rounded-2xl border border-white/20 p-4 shadow-2xl"
+            style={{ background: "linear-gradient(180deg, #e8f0f8, #b8c8d8)" }}
             onPointerDown={(e) => e.stopPropagation()}
           >
             <button
@@ -285,15 +319,32 @@ export function HudResortMap({
             >
               <X size={16} />
             </button>
-            <p className="pr-10 text-sm font-black uppercase tracking-wide text-slate-800">
+            <p
+              className="pr-10 font-black uppercase tracking-wide text-slate-800"
+              style={{ fontSize: fontFromHeight01(MINIMAP.sceneNameHeight01 * 0.55) }}
+            >
               Data Avalanche
             </p>
-            <p className="mt-0.5 text-[11px] text-slate-600">
-              {lifting ? "No teleférico, de volta ao cume." : "Você está no ponto ciano."}{" "}
-              Sem atalho — só orientação.
+            <p
+              className="mt-0.5 text-slate-600"
+              style={{ fontSize: fontFromHeight01(MINIMAP.listHeight01 * 0.7) }}
+            >
+              {lifting ? "No teleférico, de volta ao cume." : "Você está no ponto ciano."}
             </p>
             <div className="mx-auto mt-2 aspect-[240/280] w-full max-w-[18rem]">
               <ResortMapSvg progress={progress} lifting={lifting} showLabels />
+            </div>
+            <div
+              className="mx-auto mt-3 flex items-center justify-center rounded-lg"
+              style={{
+                width: "70%",
+                minHeight: "2.2rem",
+                background: `rgba(0,0,0,${1 - MINIMAP.lowerCenterAlpha})`,
+                color: MINIMAP.listColor,
+                fontSize: fontFromHeight01(MINIMAP.listHeight01 * 0.65),
+              }}
+            >
+              Toque para fechar · orientação só
             </div>
           </div>
         </div>

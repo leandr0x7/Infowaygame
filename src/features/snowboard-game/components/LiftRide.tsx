@@ -5,6 +5,7 @@ import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { LIFT_DURATION_SEC, PLAYER_GROUND_OFFSET, RUN_FINISH_SCROLL, START_SCROLL } from "../constants";
 import { sampleHeightFast, samplePisteCenterX } from "../lib/heightmap";
+import { applyDragliftRelease, DRAGLIFT_GROUND_OFFSET, DRAGLIFT_RELEASE_SPEED, dragliftRideHeight } from "../lib/lift";
 import { useSnowboardState } from "../useSnowboardState";
 import type { PhysicsRef } from "../useSnowboardPhysics";
 
@@ -44,7 +45,12 @@ export function LiftRide({ physicsRef }: { physicsRef: PhysicsRef }) {
 
     const board = Math.min(1, t / 0.14);
     const hang = t < 0.14 ? board : t > 0.88 ? 1 - (t - 0.88) / 0.12 : 1;
-    const cableH = 11.5 * Math.max(0, Math.min(1, hang));
+    // Cabine alta + trecho estilo draglift (ground_offset) no meio
+    const gondolaH = 11.5;
+    const dragH = dragliftRideHeight("bygel", "player");
+    const cableH =
+      (gondolaH * 0.72 + DRAGLIFT_GROUND_OFFSET * 0.35 + dragH * 0.15) *
+      Math.max(0, Math.min(1, hang));
 
     const scroll = THREE.MathUtils.lerp(fromScroll.current, START_SCROLL, e);
     const center = samplePisteCenterX(scroll);
@@ -85,6 +91,8 @@ export function LiftRide({ physicsRef }: { physicsRef: PhysicsRef }) {
     });
 
     if (t >= 1) {
+      applyDragliftRelease(p);
+      p.speed = DRAGLIFT_RELEASE_SPEED;
       finishLift();
     }
   });

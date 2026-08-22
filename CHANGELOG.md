@@ -4,6 +4,324 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-08-22] — Snowboard: tira travadeira (glide liso)
+
+- **O que foi alterado:** `constants.ts` / `materials.ts` — menos drag, hockey brake leve, gravidade downhill maior, atrito de neve/off reduzido. `useSnowboardPhysics.ts` — dt capped 33ms, freio lateral só com prancha bem de lado, sem hard-stop em curva lenta, borda suave. `heightmap.ts` — ombros como powder (quase sem `off`).
+- **Por que foi alterado:** Pedido para eliminar a sensação de travadeira e deixar a descida lisa e estável.
+- **Impacto no Sistema:** Só física/feel do snowboard. Freio S/pull continua forte. Sem migration.
+
+## [2026-08-22] — Snowboard: far plane + DoubleSide (sem limbo)
+
+- **O que foi alterado:** `constants.ts` — `CAM_FAR` 320→3000, `CAM_NEAR` 0.1. `GameCanvas.tsx` — `camera.far/near`. `ProceduralSlope.tsx` — terreno com `side={THREE.DoubleSide}`.
+- **Por que foi alterado:** Eliminar vazio/limbo no horizonte e paredes invisíveis em ângulos íngremes.
+- **Impacto no Sistema:** Só render/câmera. Sem migration.
+
+## [2026-08-22] — Snowboard: rebolada busca o baixo + esqui em paredao
+
+- **O que foi alterado:** `useSnowboardPhysics.ts` — rebolada empurra ao lado mais baixo e alinha downhill; wall-ski em faces ingremes; borda suave. `heightmap.ts` — ombros skiaveis. `materials.ts` — off_piste 10→1.65.
+- **Por que foi alterado:** Pedido: L/R para sair de lugares ruins indo ao mais baixo; em ambientres ingremes nao parar de vez.
+- **Impacto no Sistema:** Freeride mais permissivo nas laterais. Sem migration.
+
+## [2026-08-22] — Snowboard: pista aberta estilo GMA (sair do vale)
+
+- **O que foi alterado:** `constants.ts` — `CHUNK_WIDTH` 320, `TRACK_HALF_WIDTH` 120, `PISTE_HALF_WIDTH` 22. `heightmap.ts` — vale raso, flancos baixos, ombros/plateaus escalaveis com saidas laterais; canion vira bowl raso.
+- **Por que foi alterado:** Pedido para montanha aberta como Grand Mountain Adventure e poder ir para os lados / sair do vale eterno.
+- **Impacto no Sistema:** Continua heightmap procedural (nao arquivo de mapa). Sem migration.
+
+## [2026-08-22] — Snowboard: só descida (sem rampas/obstáculos)
+
+- **O que foi alterado:** Flag `DESCENT_ONLY` em `constants.ts`. `GameCanvas` sem GrindRails/WorldEntities/sombras. `ProceduralSlope` sem décor e malha 36×18. `heightmap` sem park/kickers/halfpipe.
+- **Por que foi alterado:** Pedido: jogo travando — retirar rampas e obstáculos, deixar só a descida.
+- **Impacto no Sistema:** Freeride mais leve. Religar com `DESCENT_ONLY = false`. Sem migration.
+
+## [2026-08-22] — Snowboard: visual/física estilo Grand Mountain Adventure
+
+- **O que foi alterado:** `ProceduralSlope.tsx` — subdivisão 96×48, remove `flatShading`, neve `roughness: 0.9`, `castShadow`/`receiveShadow`, cores azul/violeta nos vales. `heightmap.ts` — vale central suave + cânions laterais mais profundos (física + mesh). `MountainSun.tsx` — sol mais alto/forte, shadow map 2048. `GameCanvas.tsx` — lighting `ACTIVE_LIGHTING` (neve), câmera inicial `[0,20,20]` FOV 42. `constants.ts` + `CameraFollow.tsx` — modo isométrico GMA (`CAM_AERIAL`). `INFO_ARCH.md` atualizado.
+- **Por que foi alterado:** Pedido para aproximar aparência e terreno do Grand Mountain Adventure (neve suave, vales/cânions, sombras, câmera tilt-shift).
+- **Impacto no Sistema:** Física do heightmap muda o ride (vales/cânions). Sombras continuam só em desktop (`useShadowQuality`). Sem migration.
+
+## [2026-08-22] — Snowboard: pulo com dois botões + rebolada
+
+- **O que foi alterado:** `useSnowboardPhysics.ts` — `applySteer`: Esq+Dir juntos dispara ollie; alternar Esq/Dir gera energia de rebolada e acelera pra frente (mais forte quando lento/subida). Constantes em `constants.ts`. Hint em `ManeuverPad.tsx`. `INFO_ARCH.md` atualizado.
+- **Por que foi alterado:** Pedido de controle: pulo clicando os dois botões ao mesmo tempo e rebolada alternando para passar em locais difíceis / subir.
+- **Impacto no Sistema:** Toque e teclado (A/D) usam a mesma lógica. Toque duplo na pista e Espaço continuam como pulo alternativo. Sem migration.
+
+## [2026-08-22] — Snowboard: corrige GameCanvas travado no preview da montanha
+
+- **O que foi alterado:** `GameCanvas.tsx` — remove o ramo que, com `SANDBOX_OPEN`, substituía a cena jogável por `MountainTerrain` + `OrbitControls` (sem player/física).
+- **Por que foi alterado:** O jogo ficava “parado”: só a malha estática, sem descida.
+- **Impacto no Sistema:** Freeride volta a usar `ProceduralSlope` + player. `MountainTerrain.tsx` permanece no repo para integração futura sem bloquear o jogo.
+
+## [2026-08-22] — Snowboard: GameCanvas preview da MountainTerrain
+
+- **O que foi alterado:** `GameCanvas.tsx` — com `SANDBOX_OPEN`, cena de inspeção (luz diurna, `Sky`, `MountainTerrain` 250×800, `OrbitControls`); jogo completo preservado quando sandbox off.
+- **Por que foi alterado:** Passo seguinte para visualizar o relevo procedural na montanha.
+- **Impacto no Sistema:** Em sandbox o freeride mostra só o preview da malha (sem física/pista antiga). Sem migration.
+
+## [2026-08-22] — Snowboard: componente MountainTerrain (relevo procedural)
+
+- **O que foi alterado:** `src/components/MountainTerrain.tsx` — malha PlaneGeometry com Simplex Noise (inclinação, lombadas, vale central, cores por vértice neve/sombra).
+- **Por que foi alterado:** Passo 2 da montanha procedural para o minigame.
+- **Impacto no Sistema:** Componente ainda não montado na cena; depende de `simplex-noise` (já no package). Sem migration.
+
+## [2026-08-22] — Word Online: régua mais fina
+
+- **O que foi alterado:** `WordRuler.tsx` — altura ~22→14px; ticks, números e marcadores de recuo mais compactos.
+- **Por que foi alterado:** Pedido para a régua ocupar menos altura vertical.
+- **Impacto no Sistema:** Só UI do Word Online. Sem migration.
+
+## [2026-08-22] — Word Online: guia Layout de tabela + botões +
+
+- **O que foi alterado:** `src/lib/simulator/word-table-ops.ts` (inserir/excluir linhas e colunas, alinhamento). `WordTableLayoutRibbon.tsx` / `WordTableChrome.tsx`. `WordStudio.tsx` seleciona a tabela ao clicar/inserir e mostra a guia Layout.
+- **Por que foi alterado:** Pedido para editar tabela como no Word (nova guia ao clicar + adicionar linhas/colunas pelo +).
+- **Impacto no Sistema:** UX do Word Online; sem migration.
+
+## [2026-08-22] — Word Online: folha em branco sem rótulos de cabeçalho/rodapé
+
+- **O que foi alterado:** Defaults vazios em `word-pages.ts` / `documentos-word.ts`; `WordStudio` e `WordPageSheet` ocultam a faixa (`word-chrome-hidden`) até duplo clique ou Inserir; remove texto legado “Cabeçalho”/“Rodapé”; templates “Em Branco” sem placeholder; `INFO_ARCH.md` atualizado.
+- **Por que foi alterado:** A folha deve parecer totalmente em branco; cabeçalho/rodapé só ao ativar (2 cliques ou menu Inserir).
+- **Impacto no Sistema:** Documentos antigos com o rótulo padrão são limpos no normalize. Sem migration.
+
+## [2026-08-21] — Snowboard: áudio de ride + poses GMA
+
+- **O que foi alterado:** `lib/rideAudio.ts` + `RideAudio` (volumes/intervals de `audio.yaml`: vento, esqui/neve, curva, freio; one-shots de pulo/pouso). `lib/posture.ts` + `SnowboardCharacter` aplicam articulações de `posture_snowboard` / `posture_ski` (basic, jump, brake, turn, sharp/slide, rail). `Player` alimenta `poseRef`; montado em `GameCanvas`.
+- **Por que foi alterado:** Pedido para SFX por ação e poses padrão snowboard/esqui.
+- **Impacto no Sistema:** Áudio sintético (Web Audio); mute global do SoundsContext. Sem migration.
+
+## [2026-08-21] — Snowboard: NPCs, lifts e obstáculos no caminho
+
+- **O que foi alterado:** `lib/lift.ts` + `MountainLifts` (cabo/torres/T-bar/`release_speed` do `lift.yaml`). `lib/ingameElements.ts` + `PathHazards` (rochas, cercas, banners, snowbanks com colisão). `LiftRide`/`finishLift` usam offsets e release do draglift. `MountainNpcs` já cobria `npc.yaml`. Montado em `GameCanvas`.
+- **Por que foi alterado:** Povoar a montanha com bots, teleféricos e obstáculos interativos dos YAMLs de referência.
+- **Impacto no Sistema:** Mais geometria na pista; colisão de PathHazards reduz speed/fluxo. Sem migration.
+
+## [2026-08-21] — Snowboard: HUD GMA (minimap / challenge / gui)
+
+- **O que foi alterado:** `lib/hudLayout.ts` com coords de `minimap_modern`, `challenge_hud`, `gui`. `FreerideHUD` reposiciona pontos/vel/meta/relógio no topo-direita; fluxo sob o mapa; trick popups animados. `HudResortMap` escala/cores da pista; `ManeuverPad` em `ingamebutton` 0.5/0.85.
+- **Por que foi alterado:** Pedido para mapear escala e posições da UI de referência.
+- **Impacto no Sistema:** HUD durante partida muda de layout (barra inferior removida). Sem migration.
+
+## [2026-08-21] — Snowboard: desafio freeride + score system
+
+- **O que foi alterado:** `lib/freerideChallenge.ts` com params exatos do yaml (speed 15–30, scoretotal 450, drops, landings, penalties). `challengeTracker` compartilhado. `useScoreSystem` atualizado (tricks + combos + metas). Física registra tick; GAME_OVER mostra nota do desafio.
+- **Por que foi alterado:** Pedido para pontuação de manobras e metas de tempo/pontos dos desafios.
+- **Impacto no Sistema:** Freeride avalia grade S–D / 0–3★. Sem migration.
+
+## [2026-08-21] — Snowboard: EffectComposer cinematográfico (neve / mountains)
+
+- **O que foi alterado:** `lib/postprocess.ts` — bloom com `dothighlight_th` 0.95 e `power_range` 0.45; saturação 0.35; vinheta; filmgrain/chroma exatos; paleta `mountains` (skybox_idx 3). `PostFX` + BrightnessContrast. `SkyboxAtmosphere`, fog/sol/horizonte alinhados ao skybox.
+- **Por que foi alterado:** Pedido para visual cinematográfico de neve com params de postprocess/render/scene_skyboxes.
+- **Impacto no Sistema:** Look mais frio/azul (mountains) no lugar do pêssego puro. Sem migration.
+
+## [2026-08-21] — Snowboard: NPCs descendo a pista (npc.yaml)
+
+- **O que foi alterado:** `lib/npc.ts` com velocidades/física do yaml (`npc.speed` 10, `ai.gravity` 20, groomer 5, swing, scale 1.33). Componente `MountainNpcs` — bots low-poly em rotas S na piste, reciclados à frente do rider.
+- **Por que foi alterado:** Pedido para bots descerem a montanha com as velocidades do original.
+- **Impacto no Sistema:** Em `SCENERY_LIGHT` (dev) só 2 skiers. Sem migration.
+
+## [2026-08-21] — Snowboard: pontuação GMA (trick_score.yaml)
+
+- **O que foi alterado:** `lib/trickScore.ts` com bases/graus exatos (spin/flip/roll/rodeomisty, rail, press, bonk, duration, length, landing params). Hook `useScoreSystem.ts`. Física de pouso/grind usa o hook; combo continua no Zustand (flow×combo).
+- **Por que foi alterado:** Pedido para calcular pontos de manobras aéreas e combos com os multiplicadores do yaml original.
+- **Impacto no Sistema:** Scores de trick ficam na escala GMA (maiores). Sem migration.
+
+## [2026-08-21] — Snowboard: pós-processamento GMA (EffectComposer)
+
+- **O que foi alterado:** `lib/postprocess.ts` (valores de `postprocess.yaml` / `scene_skyboxes.yaml` + `render.yaml` filmgrain/chroma/fog + lightenv saturação). `PostFX` com Bloom, HueSaturation, Vignette, Noise, ChromaticAberration. `DynamicFog` usa `clear_color.fog_t01` e `renderer.various.fog`. Pacotes `@react-three/postprocessing` + `postprocessing`.
+- **Por que foi alterado:** Portar a pilha visual do GMA Wonderlands para R3F.
+- **Impacto no Sistema:** Em `development` a pilha fica mais leve (sem grain/chroma). Pode custar FPS em GPUs fracas.
+
+## [2026-08-21] — Snowboard: correção de FPS (dev + custo real)
+
+- **O que foi alterado:** Corrigido export duplicado em `constants` (HMR quebrava). Spray limitado; terreno com menos segmentos; cenário light no `development`; DPR 1; less React setState (combo/HUD).
+- **Por que foi alterado:** FPS caindo / travando no `npm run dev`.
+- **Impacto no Sistema:** Em produção o cenário volta ao completo. Sem migration.
+
+## [2026-08-21] — Snowboard: partículas de neve (particles.yaml)
+
+- **O que foi alterado:** `lib/particles.ts` com `player_trail` / `powderblow` (emit_vel 10, turn_power 5, emit_size, max_size 2, turbulence 30, emit_dist 0.3). `SnowSpray` emite mais e maior ao fazer curvas/frear na neve; sem spray em `off`.
+- **Por que foi alterado:** Pedido para usar taxa, velocidade e tamanho do yaml nas partículas atrás da prancha.
+- **Impacto no Sistema:** Só snowboard-game. Sem migration.
+
+## [2026-08-21] — Snowboard: atrito por superfície (materials.yaml)
+
+- **O que foi alterado:** `lib/materials.ts` com friction GMA (pista rápida 0.1, neve 0.2, fora/asfalto 10). `SnowType` ganhou `piste_fast` e `off`. `sampleSnowType` marca fora da pista como `off`. Física aplica `SURFACE_FRICTION` — saída da neve freia forte. Visual da pista diferencia asfalto/grama e corduroy rápida.
+- **Por que foi alterado:** Pedido para variar atrito por superfície como no jogo original.
+- **Impacto no Sistema:** Só snowboard-game. Sem migration.
+
+## [2026-08-21] — Snowboard: física GMA (player.yaml)
+
+- **O que foi alterado:** Novo `usePlayerPhysics.ts` com constantes exatas (`turn_around_speed` 800, `ground_pull_force` 5, `jump_strenght` 4, `breaking.power` 2.5, `ground_deceleration` 150, atrito ar 0.006). `useSnowboardPhysics` usa turn-around, pull ao chão, freio e desaceleração de yaw com esses valores.
+- **Por que foi alterado:** Pedido para alinhar a física ao jogo de referência.
+- **Impacto no Sistema:** Só snowboard-game. Sem migration.
+
+## [2026-08-21] — Snowboard: câmera GMA (camera.yaml)
+
+- **O que foi alterado:** Novo `CameraFollow.tsx` com FOV 60, pitch behind 35°, dist/offset, near/far 5–270, interpolação eye 0.99 / offset 0.6 / focus 0.99, inclinação e shake do `camera.yaml` do GMA Wonderlands. Constantes em `constants.ts`; `GameCanvas` usa FOV 60.
+- **Por que foi alterado:** Pedido para igualar o enquadramento do jogo de referência.
+- **Impacto no Sistema:** Só snowboard-game. Sem migration.
+
+## [2026-08-21] — Word Online: cabeçalho/rodapé por página
+
+- **O que foi alterado:** Cada folha é independente (`WordPageSheet`): corpo, cabeçalho e rodapé próprios. `layout.pageChromes[]` + separador `<!--word:page-->` no HTML. Inserir página em branco / quebra cria nova folha com chrome vazio. Números de página usam índice da folha.
+- **Por que foi alterado:** Com duas páginas, o usuário precisa editar cabeçalho/rodapé (e inserir número) em cada uma sem afetar a outra.
+- **Impacto no Sistema:** Documentos antigos com quebras legadas são convertidos ao abrir. Sem migration SQL.
+
+## [2026-08-21] — Word Online: página em branco com duas folhas iguais
+
+- **O que foi alterado:** Ao inserir **Página em branco**, a folha atual é preenchida até a altura A4 e a nova folha tem a mesma altura; gap entre folhas maior; rolagem cresce com as páginas.
+- **Por que foi alterado:** As duas folhas ficavam com tamanhos diferentes e pouco separadas.
+- **Impacto no Sistema:** Só Word Online. Sem migration.
+
+## [2026-08-21] — Word Online: ícones Desfazer/Refazer + histórico
+
+- **O que foi alterado:** Ícones no estilo Word (seta curva esquerda, chevron, seta curva direita). Chevron abre lista do histórico (até 25). Refazer mais visível (opacidade desabilitado 45%).
+- **Por que foi alterado:** Referência visual enviada pelo usuário.
+- **Impacto no Sistema:** Só Word Online. Sem migration.
+
+## [2026-08-21] — Word Online: margens em cm + personalizadas
+
+- **O que foi alterado:** Menu Margens mostra dimensões em cm; opção **Margens personalizadas…** abre diálogo (Superior/Inferior/Esquerda/Direita + orientação). Layout guarda `marginCustom`; página usa padding por lado.
+- **Por que foi alterado:** Referência do Word e pedido do usuário.
+- **Impacto no Sistema:** Só Word Online. Sem migration.
+
+## [2026-08-21] — Word Online: mais opções de Colunas (até 6)
+
+- **O que foi alterado:** Layout → Colunas agora oferece 1 a 6 colunas (antes só até 3), com ícone de prévia. `WordColumns` e `normalizeWordLayout` atualizados.
+- **Por que foi alterado:** Pedido para exibir mais quantidade de colunas.
+- **Impacto no Sistema:** Só Word Online. Sem migration.
+
+## [2026-08-21] — Word Online: Inserir mais responsivo no mobile
+
+- **O que foi alterado:** Chips de grupo + busca no mobile; faixa de ferramentas com scroll horizontal (snap/touch); rótulos curtos (Caixa/Capitular/Data); menus limitados à viewport.
+- **Por que foi alterado:** Muitas ferramentas em Inserir apertavam no celular.
+- **Impacto no Sistema:** Só UI Word Online. Sem migration.
+
+## [2026-08-21] — Word Online: histórico Desfazer/Refazer (25) + título
+
+- **O que foi alterado:** Pilha de histórico do documento com até **25** ações (digitação com debounce, formatação, inserir/remover). Botões e Ctrl+Z / Ctrl+Y / Ctrl+Shift+Z. Título deslocado à direita dos botões (separador + gap).
+- **Por que foi alterado:** Pedido de histórico confiável e de não sobrepor o título às setas.
+- **Impacto no Sistema:** Só Word Online. Sem migration.
+
+## [2026-08-21] — Word Online: botão Remover em Formato
+
+- **O que foi alterado:** Em Formato de Forma / Formato da Imagem, botão **Remover** exclui o objeto selecionado (forma, imagem ou caixa). Tecla Delete/Backspace também remove com objeto selecionado.
+- **Por que foi alterado:** Pedido do usuário para apagar qualquer elemento selecionado.
+- **Impacto no Sistema:** Só Word Online. Sem migration.
+
+## [2026-08-21] — Word Online: Desfazer / Refazer na barra do título
+
+- **O que foi alterado:** Duas setas curvas ao lado do título (Desfazer = Ctrl+Z, Refazer = Ctrl+Y) via `document.execCommand`.
+- **Por que foi alterado:** Pedido do usuário para atalhos visuais como no Word.
+- **Impacto no Sistema:** Só Word Online. Sem migration.
+
+## [2026-08-21] — Word Online: Opções de Layout (quebra de texto)
+
+- **O que foi alterado:** Botão flutuante ao lado do objeto selecionado abre **Opções de Layout** com ícones (Alinhado, Quadrado, Justo, Através, Superior/Inferior, Atrás, Em frente) + rádios “Mover com o texto” / “Corrigir posição na página”. `applyWordObjectWrap` vale para imagem e forma.
+- **Por que foi alterado:** Referência visual do Word enviada pelo usuário.
+- **Impacto no Sistema:** Só Word Online. Sem migration.
+
+## [2026-08-21] — Word Online: régua com marcadores de recuo
+
+- **O que foi alterado:** Régua horizontal no topo do documento (estilo Word), com escala em cm e marcadores arrastáveis: primeira linha, recuo esquerdo/deslocado e recuo direito. Aplica `margin-left` / `text-indent` / `margin-right` no parágrafo do cursor.
+- **Por que foi alterado:** Pedido do usuário com referência visual da régua do Word.
+- **Impacto no Sistema:** Só Word Online. Sem migration.
+
+## [2026-08-21] — Word Online: Formato de Forma + bolinhas de redimensionar
+
+- **O que foi alterado:** Seleção de formas/caixas/imagens abre guia contextual (**Formato de Forma** / **Formato da Imagem**) com estilos, preenchimento, contorno, organizar e tamanho. Overlay com 8 bolinhas para redimensionar e arrastar para mover (`WordObjectHandles`).
+- **Por que foi alterado:** Referência visual da guia Formato de Forma do Word e pedido de alças + arrastar.
+- **Impacto no Sistema:** Só Word Online. Sem migration.
+
+## [2026-08-21] — Word Online: galeria Caixa de Texto + ícones nos menus
+
+- **O que foi alterado:** Grupo Texto com botões separados (Caixa de Texto, WordArt, Letra Capitular, Data e Hora). Galeria “Inserido” com prévias de caixas/barras laterais. `MenuItem` aceita ícone; menus de Inserir (e sublinhado na Início) passam a mostrar miniaturas.
+- **Por que foi alterado:** Referência visual do Word e pedido de ícones ao lado de cada opção de texto.
+- **Impacto no Sistema:** Só Word Online. Sem migration.
+
+## [2026-08-21] — Word Online: diálogo Inserir tabela
+
+- **O que foi alterado:** Menu Tabela → **Inserir tabela…** abre diálogo (colunas/linhas, ajuste automático fixo/conteúdo/janela, lembrar dimensões). `wordTableHtml` passa a respeitar o autofit.
+- **Por que foi alterado:** Referência visual do diálogo do Word enviada pelo usuário.
+- **Impacto no Sistema:** Só Word Online. Sem migration.
+
+## [2026-08-21] — Word Online: galeria de Formas (estilo Word)
+
+- **O que foi alterado:** Inserir → **Imagens** e **Formas** separados. Galeria com ícones por categoria (Recentes, Linhas, Retângulos, Formas Básicas, Setas Largas) + opção de caixa de texto. Catálogo em `word-shapes.ts`.
+- **Por que foi alterado:** Referência visual do menu de formas do Word enviada pelo usuário.
+- **Impacto no Sistema:** Só Word Online. Sem migration.
+
+## [2026-08-21] — Word Online: galeria visual de cabeçalho/rodapé
+
+- **O que foi alterado:** Inserir → **Cabeçalho**, **Rodapé** e **Nº página** separados. Galeria com prévias (Em Branco, 3 colunas, Título, Linha, Animação, etc.) + Editar/Remover.
+- **Por que foi alterado:** Referência visual do Word enviada pelo usuário.
+- **Impacto no Sistema:** Só Word Online. Sem migration.
+
+## [2026-08-21] — Word Online: duplo clique cabeçalho/rodapé
+
+- **O que foi alterado:** 2 cliques no cabeçalho/rodapé entram na edição; 2 cliques no corpo do texto (ou Esc) saem. Corpo fica escurecido enquanto edita o chrome.
+- **Por que foi alterado:** Comportamento igual ao Word, pedido pelo usuário.
+- **Impacto no Sistema:** Só UI do Word Online. Sem migration.
+
+## [2026-08-21] — Word Online: galeria de Estilos (referência Word)
+
+- **O que foi alterado:** Menu **Aa / Estilos** vira galeria com prévia visual (Normal, Sem Espaçamento, Títulos, Ênfases, Citação, Referência, etc.), mais Criar estilo, Limpar formatação e Aplicar estilos…
+- **Por que foi alterado:** Referência visual do Word enviada pelo usuário.
+- **Impacto no Sistema:** Só Word Online. Sem migration.
+
+## [2026-08-21] — Word Online: Inserir organizado + mobile
+
+- **O que foi alterado:** Faixa **Inserir** em grupos estilo Word (Páginas, Tabelas, Ilustrações, Links, Cab./Rodapé, Texto), com busca e filtro por grupo. Inclui caixa de texto e data/hora. Botões compactos + scroll horizontal no mobile.
+- **Por que foi alterado:** Caber, achar e editar as ferramentas também no celular.
+- **Impacto no Sistema:** Só UI do Word Online. Sem migration.
+
+## [2026-08-21] — Word Online: personalizar/desenhar tabela + nº página
+
+- **O que foi alterado:** Inserir → Tabela com grade 8×8 (personalizar) e **Desenhar tabela** (arrastar na folha). Nova ferramenta **Nº página** (rodapé/cabeçalho/cursor, formatos 1 / Página 1 / Página 1 de N).
+- **Por que foi alterado:** Pedido de opções iguais ao Word.
+- **Impacto no Sistema:** Só Word Online. Sem migration.
+
+## [2026-08-21] — Word Online: páginas separadas na quebra
+
+- **O que foi alterado:** Quebra/página em branco vira faixa cinza entre folhas (vão + sombra), com página em branco na altura da folha. No PDF a faixa some.
+- **Por que foi alterado:** Novas páginas ficavam coladas no mesmo bloco branco.
+- **Impacto no Sistema:** Só visual do Word Online. Sem migration.
+
+## [2026-08-21] — Word Online: Salvar abre dispositivo + menus sobre o doc
+
+- **O que foi alterado:** Botão **Salvar** do cabeçalho abre Salvar como (PDF/DOC + nome). Menus da faixa (`Menu` em portal `fixed`) passam a sobrepor o documento.
+- **Por que foi alterado:** Pedido de exportar no botão Salvar; dropdowns de Inserir ficavam cortados atrás da folha.
+- **Impacto no Sistema:** Só UI do Word Online. Autosave na conta segue ativo.
+
+## [2026-08-21] — Word Online: Inserir páginas, cabeçalho, rodapé, capitular e formas
+
+- **O que foi alterado:** Guia **Inserir** ganha Páginas (em branco / quebra), Cabeçalho, Rodapé, Letra capitular e Formas. Layout do doc guarda `headerEnabled`/`footerEnabled`/`headerHtml`/`footerHtml`.
+- **Por que foi alterado:** Pedido de opções no estilo Word na faixa Inserir.
+- **Impacto no Sistema:** Só Word Online (JSON `layout`). Sem migration SQL.
+
+## [2026-08-21] — Word Online: botão Salvar no cabeçalho
+
+- **O que foi alterado:** O texto “Salvo/Salvando…” à direita do título vira botão **Salvar** (atalho de `persist`). Autosave continua.
+- **Por que foi alterado:** Pedido de atalho manual sem remover o salvamento automático.
+- **Impacto no Sistema:** Só UI do Word Online. Sem migration.
+
+## [2026-08-21] — Word Online: menu Arquivo estilo Backstage
+
+- **O que foi alterado:** Ao clicar em Arquivo, abre tela cheia com botões verticais à esquerda (Informações, Novo, Salvar, Imprimir, Meus docs) e painel à direita — como o Word.
+- **Por que foi alterado:** Pedido de UX igual ao Word (botões à esquerda em cima, não sheet embaixo).
+- **Impacto no Sistema:** Só UI do Word Online. Sem migration.
+
+## [2026-08-21] — Word Online: faixa Fonte compacta no desktop
+
+- **O que foi alterado:** Em `WordHomeRibbon`, a seção Fonte deixa de usar `flex-1`/`min-w` largo; select de fonte com largura fixa (~7.75rem) à esquerda.
+- **Por que foi alterado:** No desktop a faixa esticava e empurrava alinhamento/listas/estilos para a direita.
+- **Impacto no Sistema:** Só UI do Word Online. Sem migration.
+
+## [2026-08-21] — Professores Makissuel e Jonas no cadastro
+
+- **O que foi alterado:** Inclusão de `Makissuel` e `Jonas` em `PROFESSORES_CADASTRO` (`src/lib/data/signup-turma.ts`).
+- **Por que foi alterado:** Disponibilizar esses nomes no cadastro de aluno, sugestões do cadastro de professor, completar cadastro e edição de alunos no painel.
+- **Impacto no Sistema:** Só lista de opções de UI. Sem migration.
+
 ## [2026-08-20] — Avatares Homem-Aranha e Spider-Verse
 
 - **O que foi alterado:** Pacotes `spider-man-avatars` (MCU) e `spider-verse-avatars`; duas franquias novas na aba Séries / Filmes do `AvatarPicker`.
