@@ -401,21 +401,25 @@ export function Menu({
       const vh = window.innerHeight;
       const maxW = Math.min(vw - 16, 360);
       const top = Math.min(r.bottom + 4, vh - 24);
+      // Prefere alinhar à esquerda do botão; se não couber, empurra para caber na tela.
+      let left = r.left;
+      if (left + maxW > vw - 8) left = Math.max(8, vw - maxW - 8);
+      if (left < 8) left = 8;
+      if (side === "right") {
+        // Ancora na direita do botão, mas nunca corta fora da viewport.
+        const rightEdge = r.right;
+        left = Math.max(8, Math.min(rightEdge - maxW, vw - maxW - 8));
+      }
       const next: CSSProperties = {
         position: "fixed",
         top,
-        zIndex: 80,
+        left,
+        right: "auto",
+        zIndex: 90,
         visibility: "visible",
         maxWidth: maxW,
         maxHeight: `min(62vh, ${Math.max(160, vh - top - 12)}px)`,
       };
-      if (side === "right") {
-        next.right = Math.max(8, vw - r.right);
-        next.left = "auto";
-      } else {
-        next.left = Math.max(8, Math.min(r.left, vw - maxW - 8));
-        next.right = "auto";
-      }
       setStyle(next);
     }
 

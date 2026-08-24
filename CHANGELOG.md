@@ -4,6 +4,12 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-08-24] — Word Online: cor da página, temas, formas e cor do texto
+
+- **O que foi alterado:** Design → **Cor da Página** abre via `Menu` (portal) por cima da folha. Temas/Cores atualizam pageColor, fontes, headingColor, borda e esquema. Menu **Formas** à esquerda com clamp na viewport. `FontColorPicker` com portal (z-index alto); no modo mini o botão A também abre a paleta.
+- **Por que foi alterado:** Paletas ficavam atrás/cortadas pelo overflow da faixa; formas saíam da tela; cor do texto na Início não abria.
+- **Impacto no Sistema:** Só UI do Word Online. Sem migration.
+
 ## [2026-08-24] — Word Online: corrige rolagem horizontal Inserir/Design
 
 - **O que foi alterado:** `RibbonHScrollBar` — remove snap obrigatório que “puxava” de volta o scroll; seta `scrollLeft` direto; mede o trilho com mais confiabilidade. Classes de overflow alinhadas em Inserir/Referência/Revisão.

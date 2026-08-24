@@ -429,9 +429,9 @@ export function WordInsertRibbon({
                 </SetupBtn>
                 {open === "formas" && (
                 <Menu
-                  side="right"
+                  side="left"
                   scroll
-                  minWidthClass="min-w-[min(16.5rem,92vw)] sm:min-w-[19rem]"
+                  minWidthClass="min-w-[min(15rem,calc(100vw-1rem))] sm:min-w-[19rem]"
                 >
                     {recentShapes.length > 0 && (
                       <>

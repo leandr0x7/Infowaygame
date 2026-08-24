@@ -64,6 +64,12 @@ export function WordDesignRibbon({
   function applyTheme(id: WordThemeId) {
     const theme = WORD_DOC_THEMES.find((t) => t.id === id);
     if (!theme) return;
+    const matchedScheme =
+      WORD_THEME_COLOR_SCHEMES.find(
+        (c) =>
+          c.headingColor.toLowerCase() === theme.headingColor.toLowerCase() ||
+          c.accent.toLowerCase() === theme.accent.toLowerCase()
+      )?.id ?? "office";
     onChange({
       theme: theme.id,
       pageColor: theme.pageColor,
@@ -72,8 +78,10 @@ export function WordDesignRibbon({
       headingFont: theme.headingFont,
       bodyFont: theme.bodyFont,
       headingColor: theme.headingColor,
+      themeColorScheme: matchedScheme,
     });
     setOpen(null);
+    onHint?.(`Tema “${theme.label}” aplicado.`);
   }
 
   function applyColorScheme(id: WordThemeColorSchemeId) {
@@ -82,8 +90,10 @@ export function WordDesignRibbon({
     onChange({
       themeColorScheme: scheme.id,
       headingColor: scheme.headingColor,
+      pageBorderColor: scheme.accent,
     });
     setOpen(null);
+    onHint?.(`Cores “${scheme.label}” aplicadas.`);
   }
 
   const pageColor = layout.pageColor ?? "#ffffff";
@@ -397,10 +407,7 @@ export function WordDesignRibbon({
               <CorPaginaStackedIcon fill={pageColor} />
             </SetupBtn>
             {open === "cor" && (
-              <div
-                data-word-ribbon-menu
-                className="absolute left-0 z-50 mt-1 rounded-md border border-[#c5c5c5] bg-white shadow-xl"
-              >
+              <Menu side="left" wide>
                 <WordColorPalette
                   selected={pageColor}
                   onPick={(hex) => {
@@ -408,7 +415,17 @@ export function WordDesignRibbon({
                     setOpen(null);
                   }}
                 />
-              </div>
+                <div className="border-t border-[#ddd] px-2 py-1.5">
+                  <MenuItem
+                    onClick={() => {
+                      onChange({ pageColor: "#ffffff" });
+                      setOpen(null);
+                    }}
+                  >
+                    Sem cor (branco)
+                  </MenuItem>
+                </div>
+              </Menu>
             )}
           </div>
 
