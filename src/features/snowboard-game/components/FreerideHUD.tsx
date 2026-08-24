@@ -114,7 +114,9 @@ function FlowMeterGma({ flow, mult }: { flow: number; mult: number }) {
 }
 
 function TrickPopup({ label }: { label: string }) {
-  const [pos, setPos] = useState(CHALLENGE_HUD.trickText.start);
+  const [pos, setPos] = useState<{ x: number; y: number }>(
+    CHALLENGE_HUD.trickText.start
+  );
   useEffect(() => {
     setPos(CHALLENGE_HUD.trickText.start);
     const t = window.setTimeout(() => setPos(CHALLENGE_HUD.trickText.stop), 30);

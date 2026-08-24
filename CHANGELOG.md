@@ -4,6 +4,12 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-08-24] — Fix build Vercel: FreerideHUD trickText pos
+
+- **O que foi alterado:** `FreerideHUD.tsx` — estado `pos` tipado como `{ x: number; y: number }` (não literais de `as const`).
+- **Por que foi alterado:** Type check na Vercel falhava ao passar `trickText.stop` para `setPos` inferido de `start`.
+- **Impacto no Sistema:** Só types do HUD. Sem migration.
+
 ## [2026-08-24] — Fix build Vercel: WordInsertTableDialog types
 
 - **O que foi alterado:** `WordInsertTableDialog.tsx` — `fixedWidth` salvo nas prefs usa valor local tipado (`"auto" | number`), sem `undefined` vindo de `WordTableInsertOptions`.
