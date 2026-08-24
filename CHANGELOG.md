@@ -4,6 +4,12 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-08-24] — Fix build Vercel: WordInsertTableDialog types
+
+- **O que foi alterado:** `WordInsertTableDialog.tsx` — `fixedWidth` salvo nas prefs usa valor local tipado (`"auto" | number`), sem `undefined` vindo de `WordTableInsertOptions`.
+- **Por que foi alterado:** `next build` na Vercel falhava no type check (`undefined` não assignable a `number | "auto"`).
+- **Impacto no Sistema:** Só type-safety no diálogo Inserir tabela. Sem migration.
+
 ## [2026-08-22] — Snowboard: física estilo GMA (sem motor)
 
 - **O que foi alterado:** `constants.ts` — largada `INITIAL_SPEED=0`, yaw ±180°, teto ~260 km/h, gravidade só por grade da prancha, rebolada mais forte. `useSnowboardPhysics.ts` — aceleração pelo nariz (desce/sobe), scroll assinado (dá pra voltar), lean contra a board. `Player.tsx` — torso contra-rota o yaw da prancha. `useSnowboardState.ts` — HUD com |velocidade|.

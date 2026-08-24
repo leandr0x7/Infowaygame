@@ -82,11 +82,13 @@ export function WordInsertTableDialog({
   if (!open || typeof document === "undefined") return null;
 
   function submit() {
+    const width: Prefs["fixedWidth"] =
+      autofit === "fixed" ? fixedWidth : "auto";
     const opts: WordTableInsertOptions = {
       rows,
       cols,
       autofit,
-      fixedWidth: autofit === "fixed" ? fixedWidth : "auto",
+      fixedWidth: width,
     };
     if (remember) {
       try {
@@ -96,7 +98,7 @@ export function WordInsertTableDialog({
             cols,
             rows,
             autofit,
-            fixedWidth: opts.fixedWidth,
+            fixedWidth: width,
             remember: true,
           } satisfies Prefs)
         );
