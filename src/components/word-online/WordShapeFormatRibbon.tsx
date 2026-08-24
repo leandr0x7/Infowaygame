@@ -15,6 +15,7 @@ import {
   RibbonBar,
   RibbonDivider,
   RibbonGroup,
+  RibbonToolsScroll,
   SetupBtn,
   keepWordFocus,
   useRibbonMenu,
@@ -83,7 +84,7 @@ export function WordShapeFormatRibbon({
   }
 
   return (
-    <div className="word-studio-chrome relative z-30 flex shrink-0 flex-col bg-[#eef3fa]">
+    <div className="word-studio-chrome relative z-30 flex min-w-0 shrink-0 flex-col bg-[#eef3fa]">
       <div className="flex items-center gap-2 border-b border-[#c5d3e8] px-2 py-1">
         <p className="text-[10px] font-bold uppercase tracking-wide text-[#2b579a]">
           Formato de Forma
@@ -93,6 +94,7 @@ export function WordShapeFormatRibbon({
         </p>
       </div>
       <RibbonBar boxRef={box}>
+        <RibbonToolsScroll>
         <RibbonGroup label="Inserir Formas">
           <button
             type="button"
@@ -335,6 +337,7 @@ export function WordShapeFormatRibbon({
             <span className="text-[9px] font-semibold text-[#333]">Remover</span>
           </button>
         </RibbonGroup>
+        </RibbonToolsScroll>
       </RibbonBar>
     </div>
   );

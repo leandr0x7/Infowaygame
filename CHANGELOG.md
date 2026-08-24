@@ -4,6 +4,108 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-08-24] — Word Online: corrige rolagem horizontal Inserir/Design
+
+- **O que foi alterado:** `RibbonHScrollBar` — remove snap obrigatório que “puxava” de volta o scroll; seta `scrollLeft` direto; mede o trilho com mais confiabilidade. Classes de overflow alinhadas em Inserir/Referência/Revisão.
+- **Por que foi alterado:** Barras de Inserir e Design não moviam as ferramentas (snap-mandatory + medição do polegar).
+- **Impacto no Sistema:** Só UX mobile do ribbon. Sem migration.
+
+## [2026-08-24] — Word Online mobile: barra de rolagem horizontal clássica
+
+- **O que foi alterado:** `RibbonHScrollBar` (setas + trilho + polegar) substitui o botão “Mais ferramentas →” em Início, Inserir, Design, Layout, Referência, Revisão e faixas que usam `RibbonToolsScroll`.
+- **Por que foi alterado:** Indicar no mobile que há mais ferramentas escondidas, com a mesma linguagem visual de uma barra de rolagem.
+- **Impacto no Sistema:** Só UX mobile do ribbon. Sem migration.
+
+## [2026-08-24] — Word Online: régua sticky + rolagem na página
+
+- **O que foi alterado:** Régua voltou para a coluna do documento (`word-studio-scroll`) com `position: sticky; top: 0` — acompanha as ferramentas ao rolar e a barra de rolagem fica de novo na área da página.
+- **Por que foi alterado:** Ao tirar a régua do scroll, a barra de rolagem saiu do contexto da folha; pedido para restaurar a rolagem na página sem a régua ficar presa só na 1ª folha.
+- **Impacto no Sistema:** Só layout do Word Studio. Sem migration.
+
+## [2026-08-24] — Word Online: régua fixa na faixa de ferramentas
+
+- **O que foi alterado:** `WordRuler` saiu da área rolável das páginas e ficou no chrome, logo abaixo das guias/ferramentas.
+- **Por que foi alterado:** Ao descer para outras páginas a régua sumia com a 1ª folha; deve acompanhar a barra de ferramentas.
+- **Impacto no Sistema:** Só layout do Word Studio. Sem migration.
+
+## [2026-08-24] — Word Online Design: temas e ferramentas completas
+
+- **O que foi alterado:** Guia **Design** no layout Word — Temas (grade com 20 temas Office), Cores, Fontes, Espaçamento entre Parágrafos, Efeitos, Definir como Padrão; grupo **Plano de Fundo da Página** (Marca-d'água, Cor da Página, Bordas). Campos novos em `WordDocLayout` + aplicação na folha/CSS.
+- **Por que foi alterado:** Completar ferramentas e temas que faltavam em relação ao Word.
+- **Impacto no Sistema:** Layout de documento ganha campos persistidos no JSON `layout`. Sem migration SQL. “Definir como Padrão” usa `localStorage`.
+
+## [2026-08-24] — Word Online Início: Fonte em 3 fileiras
+
+- **O que foi alterado:** Grupo **Fonte** na `WordHomeRibbon` — 3 linhas: (1) nome + tamanho + A↑/A↓/limpar; (2) N/I/S/ab/x₂/x²; (3) efeitos/realce/cor/Aa. Alinhado ao topo com Área de Transferência.
+- **Por que foi alterado:** Pedido para subir fonte/tamanho e organizar a seção em 3 fileiras.
+- **Impacto no Sistema:** Só layout da guia Início. Sem migration.
+
+## [2026-08-24] — Word Online mobile: rolagem lateral em todas as faixas
+
+- **O que foi alterado:** `RibbonToolsScroll` em `WordRibbonChrome` (rolar + “Mais ferramentas →”). Aplicado em Início, Design, Layout, Tabela e Formas. `RibbonBar` em coluna com `min-w-0`.
+- **Por que foi alterado:** Pedido para as barras no mobile rolarem para o lado como na página inicial / Inserir.
+- **Impacto no Sistema:** Só UX mobile do Word Online. Sem migration.
+
+## [2026-08-24] — Word Online: Salvar como com tipos do Word
+
+- **O que foi alterado:** `word-export.ts` com a lista de tipos do Word (docx, docm, doc, modelos, PDF, XPS, MHT, HTML, RTF, TXT, XML, ODT…). `WordStudio` Salvar como usa essa lista; padrão **.docx**.
+- **Por que foi alterado:** Pedido para baixar em outros tipos como o Word permite.
+- **Impacto no Sistema:** Só exportação local. Conteúdo rico vira texto/estrutura simples em OOXML/ODT; PDF continua por captura das folhas. Sem migration.
+
+## [2026-08-24] — Word Online: formatação só no trecho / estilo ao digitar
+
+- **O que foi alterado:** `WordStudio.apply` permite formato com cursor (sem exigir seleção de texto). Fora do editor a faixa volta ao padrão e limpa o range salvo. `applyFontSizePx` só altera tags novas da seleção; com cursor cria span para o próximo texto.
+- **Por que foi alterado:** Pedido: alteração só no selecionado; ao desmarcar, UI padrão; se configurar antes de escrever, o texto novo herda o estilo.
+- **Impacto no Sistema:** Só comportamento de formatação do Word Online. Sem migration.
+
+## [2026-08-24] — Word Online Início: Área de Transferência + Fonte
+
+- **O que foi alterado:** `WordHomeRibbon` — grupo **Área de Transferência** (Colar/Recortar/Copiar/Pincel) e **Fonte** no layout de 2 linhas do Word (incl. subscrito, realce, maiúsculas/minúsculas, A↑/A↓). Helpers de formato/caso/realce em `word-edit.ts`.
+- **Por que foi alterado:** Pedido para organizar a página inicial como no print do Word.
+- **Impacto no Sistema:** Só UI Word Online. Sem migration.
+
+## [2026-08-24] — Word Online Início: grupo Parágrafo estilo Word
+
+- **O que foi alterado:** `WordHomeRibbon` — grupo **Parágrafo** em 3 linhas (listas/recuo; alinhamento/espaçamento; sombreamento/bordas/classificar/¶) + diálogo de parágrafo. Helpers em `word-edit.ts`. Estilos separados. CSS de marcas ¶.
+- **Por que foi alterado:** Pedido para espelhar a estrutura Parágrafo do Word e incluir ferramentas que faltavam.
+- **Impacto no Sistema:** Só UI Word Online. Sem migration.
+
+## [2026-08-24] — Word Online: fontes com preview e tamanho digitável até 120
+
+- **O que foi alterado:** `WordHomeRibbon` — lista de fontes mostra o nome no próprio tipo; tamanho com menu + **dois cliques** (ou “Digitar…”) até **120**. `WORD_FONT_SIZES` ampliado; `applyFontSizePx` com clamp 1–120. Design → Fontes também com preview tipográfico.
+- **Por que foi alterado:** Pedido para ver o modelo da fonte e editar o tamanho digitando.
+- **Impacto no Sistema:** Só UI/helpers do Word Online. Sem migration.
+
+## [2026-08-24] — Word Online Arquivo: Salvar primeiro, Informações por último
+
+- **O que foi alterado:** Menu lateral de **Arquivo** — ordem: Salvar, Novo, Imprimir, Meus docs, Informações. Abrir Arquivo inicia em Salvar.
+- **Por que foi alterado:** Pedido de UX: Salvar como primeira opção; Informações por último.
+- **Impacto no Sistema:** Só UI do backstage Arquivo. Sem migration.
+
+## [2026-08-24] — Word Online: guia Revisão
+
+- **O que foi alterado:** Nova guia **Revisão** (`WordReviewRibbon`) com Ortografia, Sinônimos, Contagem, Ler em voz alta, Acessibilidade, Idioma, Comentários, Marcação/Controle, Comparar, Proteger e Tinta. Helpers em `word-review.ts`; `WordPageSheet` aceita `bodyLocked`.
+- **Por que foi alterado:** Pedido para criar a guia Revisão espelhando a faixa do Word.
+- **Impacto no Sistema:** Só Word Online. Sinônimos são um dicionário curto local; comparar é hint pedagógico. Sem migration.
+
+## [2026-08-24] — Word Online Referência: notas, citações e legendas
+
+- **O que foi alterado:** `WordReferencesRibbon` com Sumário, Notas de Rodapé, Citações/Bibliografia e Legendas. Helpers em `word-references.ts` + diálogo `WordManageSourcesDialog`. `WordStudio` liga as ações; busca de ferramentas inclui itens de Referência.
+- **Por que foi alterado:** Pedido para espelhar a faixa Referências do Word (print).
+- **Impacto no Sistema:** Só Word Online. Fontes bibliográficas ficam no `localStorage` do navegador. Sem migration.
+
+## [2026-08-24] — Word Online Layout: grupo Organizar
+
+- **O que foi alterado:** `WordPageSetup` — grupo **Organizar** (Posição, Quebra de texto, Avançar/Recuar, Painel de seleção, Alinhar, Agrupar desabilitado, Girar). Helpers em `word-edit.ts`. `WordStudio` mantém seleção ao abrir Layout e usa Organizar no objeto.
+- **Por que foi alterado:** Pedido para espelhar as ferramentas Organizar do Word na guia Layout.
+- **Impacto no Sistema:** Só Word Online. Agrupar ainda não implementado (UI desabilitada). Sem migration.
+
+## [2026-08-24] — Word Online mobile: lupa, sem chips, rolagem Inserir
+
+- **O que foi alterado:** `WordToolSearch` + catálogo `word-tool-search.ts` (lupa ao lado de Salvar com sugestões). `WordInsertRibbon` — remove chips/busca mobile; botão “Mais ferramentas” com seta. `RibbonGroup` — rótulos de categoria ocultos no mobile. `WordStudio` abre guia + menu ao confirmar busca.
+- **Por que foi alterado:** Pedido UX mobile: menos clutter no topo; busca global; hint de que há ferramentas à direita na guia Inserir.
+- **Impacto no Sistema:** Só UI Word Online. Sem migration.
+
 ## [2026-08-24] — Fix build Vercel: FreerideHUD trickText pos
 
 - **O que foi alterado:** `FreerideHUD.tsx` — estado `pos` tipado como `{ x: number; y: number }` (não literais de `as const`).

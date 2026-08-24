@@ -1,12 +1,13 @@
 "use client";
 
-import { useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import {
   Menu,
   MenuItem,
   RibbonBar,
   RibbonDivider,
   RibbonGroup,
+  RibbonHScrollBar,
   SetupBtn,
   keepWordFocus,
   useRibbonMenu,
@@ -29,6 +30,7 @@ import {
   type WordShapeId,
 } from "@/lib/simulator/word-shapes";
 import { WORD_TEXTBOX_TEMPLATES } from "@/lib/simulator/word-textbox-templates";
+import type { WordInsertFocusTool } from "@/lib/simulator/word-tool-search";
 
 type MenuId =
   | "paginas"
@@ -90,6 +92,9 @@ interface WordInsertRibbonProps {
   headerEnabled: boolean;
   footerEnabled: boolean;
   drawingTable: boolean;
+  /** Abre o menu da ferramenta (vindo da busca global). */
+  focusTool?: WordInsertFocusTool | null;
+  onFocusToolConsumed?: () => void;
 }
 
 export function WordInsertRibbon({
@@ -114,6 +119,8 @@ export function WordInsertRibbon({
   headerEnabled,
   footerEnabled,
   drawingTable,
+  focusTool = null,
+  onFocusToolConsumed,
 }: WordInsertRibbonProps) {
   const { open, setOpen, box } = useRibbonMenu<MenuId>();
   const [linkUrl, setLinkUrl] = useState("https://");
@@ -121,6 +128,7 @@ export function WordInsertRibbon({
   const [group, setGroup] = useState<GroupId>("all");
   const [filter, setFilter] = useState("");
   const [recentShapes, setRecentShapes] = useState<WordShapeId[]>([]);
+  const toolsScrollRef = useRef<HTMLDivElement>(null);
 
   const q = filter.trim().toLowerCase();
 
@@ -162,6 +170,23 @@ export function WordInsertRibbon({
     };
   }, [group, q]);
 
+  useEffect(() => {
+    if (!focusTool) return;
+    setGroup("all");
+    setFilter("");
+    setOpen(focusTool);
+    if (focusTool === "tabela") setGridHover({ rows: 0, cols: 0 });
+    if (focusTool === "formas") setRecentShapes(readRecentWordShapes());
+    requestAnimationFrame(() => {
+      const root = toolsScrollRef.current;
+      const btn = root?.querySelector<HTMLElement>(
+        `[data-insert-tool="${focusTool}"]`
+      );
+      btn?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+    });
+    onFocusToolConsumed?.();
+  }, [focusTool, onFocusToolConsumed, setOpen]);
+
   function toggle(id: MenuId) {
     const next = open === id ? null : id;
     setOpen(next);
@@ -179,68 +204,34 @@ export function WordInsertRibbon({
   return (
     <RibbonBar boxRef={box}>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
-        {/* Mobile: chips de grupo + busca. Desktop: select + busca. */}
-        <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-1.5">
-          <div className="flex gap-1 overflow-x-auto pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] sm:hidden [&::-webkit-scrollbar]:hidden">
+        {/* Desktop: filtro por grupo. Busca global fica na lupa ao lado de Salvar. */}
+        <div className="hidden items-center gap-1.5 sm:flex sm:min-w-0">
+          <label className="sr-only" htmlFor="word-insert-group">
+            Grupo Inserir
+          </label>
+          <select
+            id="word-insert-group"
+            value={group}
+            onChange={(e) => setGroup(e.target.value as GroupId)}
+            className="h-7 shrink-0 rounded border border-[#c5c5c5] bg-white px-1.5 text-[11px] text-[#222]"
+          >
             {GROUPS.map((g) => (
-              <button
-                key={g.id}
-                type="button"
-                onPointerDown={keepWordFocus}
-                onMouseDown={keepWordFocus}
-                onClick={() => {
-                  setGroup(g.id);
-                  setOpen(null);
-                }}
-                className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
-                  group === g.id
-                    ? "bg-[#2b579a] text-white"
-                    : "bg-white text-[#333] ring-1 ring-[#c5c5c5]"
-                }`}
-              >
+              <option key={g.id} value={g.id}>
                 {g.label}
-              </button>
+              </option>
             ))}
-          </div>
-          <div className="hidden items-center gap-1.5 sm:flex sm:min-w-0 sm:flex-1">
-            <label className="sr-only" htmlFor="word-insert-group">
-              Grupo Inserir
-            </label>
-            <select
-              id="word-insert-group"
-              value={group}
-              onChange={(e) => setGroup(e.target.value as GroupId)}
-              className="h-7 shrink-0 rounded border border-[#c5c5c5] bg-white px-1.5 text-[11px] text-[#222]"
-            >
-              {GROUPS.map((g) => (
-                <option key={g.id} value={g.id}>
-                  {g.label}
-                </option>
-              ))}
-            </select>
-            <input
-              value={filter}
-              onChange={(e) => setFilter(e.target.value)}
-              placeholder="Buscar ferramenta…"
-              className="h-7 min-w-0 flex-1 rounded border border-[#c5c5c5] bg-white px-2 text-[11px] text-[#222] outline-none focus:border-[#2b579a]"
-              aria-label="Buscar ferramenta de inserir"
-            />
-          </div>
-          <input
-            value={filter}
-            onChange={(e) => setFilter(e.target.value)}
-            placeholder="Buscar…"
-            className="h-7 w-full rounded border border-[#c5c5c5] bg-white px-2 text-[11px] text-[#222] outline-none focus:border-[#2b579a] sm:hidden"
-            aria-label="Buscar ferramenta de inserir"
-          />
+          </select>
         </div>
 
         <div className="relative min-w-0">
-          <div className="flex min-w-0 items-stretch gap-0.5 overflow-x-auto overflow-y-visible overscroll-x-contain pb-0.5 touch-pan-x snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div
+            ref={toolsScrollRef}
+            className="flex min-w-0 items-stretch gap-0.5 overflow-x-auto overflow-y-hidden overscroll-x-contain pb-0.5 touch-pan-x [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
         {show.paginas && (
           <>
             <RibbonGroup label="Páginas">
-              <div className="relative snap-start">
+              <div className="relative snap-start" data-insert-tool="paginas">
                 <SetupBtn
                   compact
                   stacked
@@ -281,7 +272,7 @@ export function WordInsertRibbon({
         {show.tabelas && (
           <>
             <RibbonGroup label="Tabelas">
-              <div className="relative">
+              <div className="relative" data-insert-tool="tabela">
                 <SetupBtn
                   compact
                   stacked
@@ -392,7 +383,7 @@ export function WordInsertRibbon({
         {show.ilustracoes && (
           <>
             <RibbonGroup label="Ilustrações">
-              <div className="relative">
+              <div className="relative" data-insert-tool="imagens">
                 <SetupBtn
                   compact
                   stacked
@@ -426,7 +417,7 @@ export function WordInsertRibbon({
                 )}
               </div>
 
-              <div className="relative">
+              <div className="relative" data-insert-tool="formas">
                 <SetupBtn
                   compact
                   stacked
@@ -488,7 +479,7 @@ export function WordInsertRibbon({
         {show.links && (
           <>
             <RibbonGroup label="Links">
-              <div className="relative">
+              <div className="relative" data-insert-tool="link">
                 <SetupBtn
                   compact
                   stacked
@@ -534,7 +525,7 @@ export function WordInsertRibbon({
         {show.cabrod && (
           <>
             <RibbonGroup label="Cab. e Rodapé">
-              <div className="relative">
+              <div className="relative" data-insert-tool="cabecalho">
                 <SetupBtn
                   compact
                   stacked
@@ -621,7 +612,7 @@ export function WordInsertRibbon({
                 )}
               </div>
 
-              <div className="relative">
+              <div className="relative" data-insert-tool="rodape">
                 <SetupBtn
                   compact
                   stacked
@@ -708,7 +699,7 @@ export function WordInsertRibbon({
                 )}
               </div>
 
-              <div className="relative">
+              <div className="relative" data-insert-tool="numpagina">
                 <SetupBtn
                   compact
                   stacked
@@ -778,7 +769,7 @@ export function WordInsertRibbon({
 
         {show.texto && (
           <RibbonGroup label="Texto">
-            <div className="relative">
+            <div className="relative" data-insert-tool="caixa">
               <SetupBtn
                 compact
                 stacked
@@ -827,7 +818,7 @@ export function WordInsertRibbon({
               )}
             </div>
 
-            <div className="relative">
+            <div className="relative" data-insert-tool="wordart">
               <SetupBtn
                 compact
                 stacked
@@ -870,7 +861,7 @@ export function WordInsertRibbon({
               )}
             </div>
 
-            <div className="relative">
+            <div className="relative" data-insert-tool="capitular">
               <SetupBtn
                 compact
                 stacked
@@ -905,7 +896,7 @@ export function WordInsertRibbon({
               )}
             </div>
 
-            <div className="relative">
+            <div className="relative" data-insert-tool="datetime">
               <SetupBtn
                 compact
                 stacked
@@ -936,6 +927,8 @@ export function WordInsertRibbon({
           </div>
           <p className="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-[#f3f3f3] to-transparent sm:hidden" aria-hidden />
         </div>
+
+        <RibbonHScrollBar scrollRef={toolsScrollRef} />
       </div>
     </RibbonBar>
   );

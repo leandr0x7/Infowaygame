@@ -6,7 +6,9 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type PointerEvent as ReactPointerEvent,
   type ReactNode,
+  type RefObject,
 } from "react";
 import { createPortal } from "react-dom";
 import { ChevronDown } from "lucide-react";
@@ -43,20 +45,251 @@ export function RibbonBar({
   boxRef,
   children,
 }: {
-  boxRef: React.RefObject<HTMLDivElement | null>;
+  boxRef: RefObject<HTMLDivElement | null>;
   children: ReactNode;
 }) {
   return (
     <div
       ref={boxRef}
-      className="word-studio-chrome relative z-40 flex shrink-0 items-stretch gap-1 overflow-visible bg-[#f3f3f3] px-2 py-1"
+      className="word-studio-chrome relative z-40 flex w-full min-w-0 max-w-full shrink-0 flex-col bg-[#f3f3f3] px-2 py-1"
     >
       {children}
     </div>
   );
 }
 
-/** Grupo da faixa (rótulo embaixo, como no Word). */
+const TOOLS_SCROLL_CLASS =
+  "flex min-w-0 items-stretch gap-0.5 overflow-x-auto overflow-y-hidden overscroll-x-contain pb-0.5 touch-pan-x [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
+
+/**
+ * Barra de rolagem horizontal estilo clássico (setas + trilho + polegar).
+ * No mobile, indica que há mais ferramentas escondidas à esquerda/direita.
+ */
+export function RibbonHScrollBar({
+  scrollRef,
+}: {
+  scrollRef: RefObject<HTMLElement | null>;
+}) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [max, setMax] = useState(0);
+  const [scrollLeft, setScrollLeft] = useState(0);
+  const [clientW, setClientW] = useState(0);
+  const [scrollW, setScrollW] = useState(0);
+  const [trackW, setTrackW] = useState(0);
+  const drag = useRef<{ startX: number; startScroll: number } | null>(null);
+
+  const sync = () => {
+    const node = scrollRef.current;
+    if (!node) return;
+    const nextMax = Math.max(0, node.scrollWidth - node.clientWidth);
+    setMax(nextMax);
+    setScrollLeft(node.scrollLeft);
+    setClientW(node.clientWidth);
+    setScrollW(node.scrollWidth);
+    const track = trackRef.current;
+    if (track) {
+      const w = track.clientWidth;
+      if (w > 0) setTrackW(w);
+    }
+  };
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    sync();
+    const onScroll = () => sync();
+    el.addEventListener("scroll", onScroll, { passive: true });
+    const ro = new ResizeObserver(() => sync());
+    ro.observe(el);
+    // Conteúdo interno (ícones) muda largura após o 1º paint
+    const mo = new MutationObserver(() => sync());
+    mo.observe(el, { childList: true, subtree: true, attributes: true });
+    window.addEventListener("resize", sync);
+    const t = window.setTimeout(sync, 50);
+    const t2 = window.setTimeout(sync, 200);
+    return () => {
+      el.removeEventListener("scroll", onScroll);
+      ro.disconnect();
+      mo.disconnect();
+      window.removeEventListener("resize", sync);
+      window.clearTimeout(t);
+      window.clearTimeout(t2);
+    };
+  }, [scrollRef]);
+
+  useLayoutEffect(() => {
+    if (max <= 8) return;
+    const track = trackRef.current;
+    if (!track) return;
+    const w = track.clientWidth;
+    if (w > 0) setTrackW(w);
+  }, [max, clientW, scrollW]);
+
+  function setScrollLeftTo(next: number) {
+    const el = scrollRef.current;
+    if (!el) return;
+    const capped = Math.max(0, Math.min(el.scrollWidth - el.clientWidth, next));
+    el.scrollLeft = capped;
+    setScrollLeft(capped);
+    setMax(Math.max(0, el.scrollWidth - el.clientWidth));
+  }
+
+  function scrollByDir(dx: number) {
+    const el = scrollRef.current;
+    if (!el) return;
+    const step = Math.max(80, Math.round(el.clientWidth * 0.45));
+    setScrollLeftTo(el.scrollLeft + (dx < 0 ? -step : step));
+  }
+
+  function onTrackPointerDown(e: ReactPointerEvent<HTMLDivElement>) {
+    if ((e.target as HTMLElement).dataset.thumb === "1") return;
+    const el = scrollRef.current;
+    const track = trackRef.current;
+    if (!el || !track) return;
+    e.preventDefault();
+    const rect = track.getBoundingClientRect();
+    const tw = track.clientWidth || trackW;
+    const thumb =
+      tw > 0 && scrollW > 0
+        ? Math.max(28, Math.min(tw, (clientW / scrollW) * tw))
+        : 28;
+    const travelLocal = Math.max(1, tw - thumb);
+    const x = e.clientX - rect.left - thumb / 2;
+    const ratio = Math.max(0, Math.min(1, x / travelLocal));
+    setScrollLeftTo(ratio * Math.max(0, el.scrollWidth - el.clientWidth));
+  }
+
+  function onThumbPointerDown(e: ReactPointerEvent<HTMLDivElement>) {
+    const el = scrollRef.current;
+    if (!el) return;
+    e.preventDefault();
+    e.stopPropagation();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    drag.current = { startX: e.clientX, startScroll: el.scrollLeft };
+  }
+
+  function onThumbPointerMove(e: ReactPointerEvent<HTMLDivElement>) {
+    const el = scrollRef.current;
+    if (!el || !drag.current) return;
+    const tw = trackRef.current?.clientWidth || trackW;
+    const thumb =
+      tw > 0 && scrollW > 0
+        ? Math.max(28, Math.min(tw, (clientW / scrollW) * tw))
+        : 28;
+    const travelLocal = Math.max(1, tw - thumb);
+    const dx = e.clientX - drag.current.startX;
+    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    setScrollLeftTo(
+      drag.current.startScroll + (dx / travelLocal) * maxScroll
+    );
+  }
+
+  function onThumbPointerUp(e: ReactPointerEvent<HTMLDivElement>) {
+    drag.current = null;
+    try {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    } catch {
+      /* already released */
+    }
+  }
+
+  if (max <= 8) return null;
+
+  const measuredTrack = trackW > 0 ? trackW : 1;
+  const thumbW = Math.max(
+    28,
+    Math.min(
+      measuredTrack,
+      scrollW > 0 ? (clientW / scrollW) * measuredTrack : 28
+    )
+  );
+  const travel = Math.max(0, measuredTrack - thumbW);
+  const thumbLeft = max > 0 && travel > 0 ? (scrollLeft / max) * travel : 0;
+
+  return (
+    <div
+      className="flex h-[15px] w-full shrink-0 items-stretch overflow-hidden border border-[#b8b8b8] bg-[#f0f0f0] sm:hidden"
+      role="scrollbar"
+      aria-orientation="horizontal"
+      aria-valuemin={0}
+      aria-valuemax={Math.round(max)}
+      aria-valuenow={Math.round(scrollLeft)}
+      aria-label="Rolagem das ferramentas"
+    >
+      <button
+        type="button"
+        title="Rolar para a esquerda"
+        aria-label="Rolar ferramentas para a esquerda"
+        onMouseDown={(e) => e.preventDefault()}
+        onClick={() => scrollByDir(-1)}
+        className="flex w-[15px] shrink-0 items-center justify-center border-r border-[#b8b8b8] bg-[#e8e8e8] text-[#444] active:bg-[#d0d0d0]"
+      >
+        <span
+          className="block h-0 w-0 border-y-[4px] border-r-[5px] border-y-transparent border-r-[#555]"
+          aria-hidden
+        />
+      </button>
+
+      <div
+        ref={trackRef}
+        className="relative min-w-0 flex-1 bg-[#e4e4e4]"
+        onPointerDown={onTrackPointerDown}
+      >
+        <div
+          data-thumb="1"
+          className="absolute top-[2px] bottom-[2px] touch-none cursor-grab rounded-full border border-[#888] bg-[#a8a8a8] active:cursor-grabbing active:bg-[#909090]"
+          style={{ left: thumbLeft, width: thumbW }}
+          onPointerDown={onThumbPointerDown}
+          onPointerMove={onThumbPointerMove}
+          onPointerUp={onThumbPointerUp}
+          onPointerCancel={onThumbPointerUp}
+        />
+      </div>
+
+      <button
+        type="button"
+        title="Rolar para a direita"
+        aria-label="Rolar ferramentas para a direita"
+        onMouseDown={(e) => e.preventDefault()}
+        onClick={() => scrollByDir(1)}
+        className="flex w-[15px] shrink-0 items-center justify-center border-l border-[#b8b8b8] bg-[#e8e8e8] text-[#444] active:bg-[#d0d0d0]"
+      >
+        <span
+          className="block h-0 w-0 border-y-[4px] border-l-[5px] border-y-transparent border-l-[#555]"
+          aria-hidden
+        />
+      </button>
+    </div>
+  );
+}
+
+/** Faixa rolável no mobile: arrasta para o lado + barra de rolagem horizontal clássica. */
+export function RibbonToolsScroll({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  const toolsScrollRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <div className={`flex min-w-0 flex-1 flex-col gap-0.5 ${className}`}>
+      <div className="relative min-w-0">
+        <div ref={toolsScrollRef} className={TOOLS_SCROLL_CLASS}>
+          {children}
+        </div>
+        <p
+          className="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-[#f3f3f3] to-transparent sm:hidden"
+          aria-hidden
+        />
+      </div>
+      <RibbonHScrollBar scrollRef={toolsScrollRef} />
+    </div>
+  );
+}
+
+/** Grupo da faixa (rótulo embaixo, como no Word). No mobile o rótulo some p/ ganhar espaço. */
 export function RibbonGroup({
   label,
   children,
@@ -67,7 +300,7 @@ export function RibbonGroup({
   return (
     <div className="flex shrink-0 flex-col items-center justify-end gap-0.5 px-0.5">
       <div className="flex items-stretch gap-0.5">{children}</div>
-      <span className="max-w-[5.5rem] truncate text-center text-[9px] font-semibold uppercase tracking-wide text-[#666]">
+      <span className="hidden max-w-[5.5rem] truncate text-center text-[9px] font-semibold uppercase tracking-wide text-[#666] sm:block">
         {label}
       </span>
     </div>

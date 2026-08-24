@@ -27,7 +27,18 @@ import {
 } from "@/lib/simulator/word-table-ops";
 import { WordRuler } from "@/components/word-online/WordRuler";
 import { WordReferencesRibbon } from "@/components/word-online/WordReferencesRibbon";
+import {
+  WordA11yDialog,
+  WordCountDialog,
+  WordReviewRibbon,
+  WordThesaurusDialog,
+} from "@/components/word-online/WordReviewRibbon";
+import { WordToolSearch } from "@/components/word-online/WordToolSearch";
 import { WordPageSheet, type WordChromeEdit } from "@/components/word-online/WordPageSheet";
+import type {
+  WordInsertFocusTool,
+  WordToolSearchItem,
+} from "@/lib/simulator/word-tool-search";
 import { wordTextBoxHtml } from "@/lib/simulator/word-textbox-templates";
 import {
   applyBookmark,
@@ -41,9 +52,11 @@ import {
   findWordObject,
   isWordShapeObject,
   isWordImageFree,
+  applyWordGalleryStyle,
   insertOrUpdateWordToc,
   moveWordImageToPoint,
   removeWordObject,
+  defaultWordSelectionFormat,
   readSelectionFormat,
   selectionHasText,
   selectionIsInEditor,
@@ -59,6 +72,40 @@ import {
   type WordTableInsertOptions,
 } from "@/lib/simulator/word-edit";
 import {
+  insertOrUpdateWordFiguresIndex,
+  insertWordBibliography,
+  insertWordCaption,
+  insertWordCitation,
+  insertWordEndnote,
+  insertWordFootnote,
+  nextWordFootnote,
+  removeWordCaptionNearSelection,
+  type WordBibSource,
+  type WordCitationStyle,
+} from "@/lib/simulator/word-references";
+import {
+  checkWordAccessibility,
+  collectRootsText,
+  countWordDocumentStats,
+  ensureDemoInk,
+  getSelectedWord,
+  insertWordComment,
+  insertWordTrackedSample,
+  lookupWordSynonyms,
+  replaceSelectedText,
+  setWordCommentsVisible,
+  setWordEditorsLanguage,
+  setWordEditorsSpellcheck,
+  setWordInkHidden,
+  setWordMarkupMode,
+  speakWordText,
+  stopWordSpeech,
+  type WordA11yIssue,
+  type WordCountStats,
+  type WordDocLanguage,
+  type WordMarkupMode,
+} from "@/lib/simulator/word-review";
+import {
   freshPageChrome,
   joinWordPageHtml,
   newPageId,
@@ -70,17 +117,27 @@ import {
   paperSizeMm,
   salvarDocumentoWord,
   resolveWordMargins,
-  wordPageBorderCss,
   normalizeWordLayout,
   type DocumentoWord,
   type WordDocLayout,
 } from "@/lib/data/documentos-word";
+import {
+  buildWordExportBlob,
+  isWordSaveKind,
+  WORD_SAVE_OPTIONS,
+  type WordSaveKind,
+} from "@/lib/simulator/word-export";
 
 const WORD_HISTORY_LIMIT = 25;
 
 type Sheet = "none" | "file" | "save";
-type RibbonTab = "inicio" | "inserir" | "design" | "layout" | "referencia";
-type SaveKind = "pdf" | "doc";
+type RibbonTab =
+  | "inicio"
+  | "inserir"
+  | "design"
+  | "layout"
+  | "referencia"
+  | "revisao";
 
 /** Zona vazia ao ativar cabeçalho/rodapé (sem texto “Cabeçalho”/“Rodapé”). */
 const EMPTY_CHROME_HTML = "<p><br></p>";
@@ -122,39 +179,6 @@ async function fileToDataUrl(file: File): Promise<string> {
 
 function safeDocName(titulo: string) {
   return titulo.replace(/[^\wÀ-ÿ ]+/g, "").trim() || "documento";
-}
-
-function wrapWordFile(
-  titulo: string,
-  inner: string,
-  layout: WordDocLayout
-): string {
-  const safe = titulo.replace(/</g, "");
-  const { w, h } = paperSizeMm(layout.paper, layout.orientation);
-  const m = resolveWordMargins(layout);
-  const border = wordPageBorderCss(layout.pageBorder, layout.pageBorderColor);
-  return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="pt-BR">
-<head><meta charset="utf-8"/><title>${safe}</title>
-<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]-->
-<style>
-@page{size:${w}mm ${h}mm;margin:${m.top}cm ${m.right}cm ${m.bottom}cm ${m.left}cm}
-body{font-family:${layout.bodyFont},Calibri,Arial,sans-serif;line-height:1.5;color:#222;background:${layout.pageColor};column-count:${layout.columns};column-gap:1.2rem${border ? `;border:${border}` : ""}}
-h1,h2,h3{font-family:${layout.headingFont},Calibri,sans-serif;color:${layout.headingColor}}
-img{max-width:100%;height:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px}
-h1{font-size:22pt}h2{font-size:16pt}h3{font-size:14pt;font-weight:600;font-style:italic}
-.page-break{break-after:page;page-break-after:always}
-.word-toc{border:1px solid #c5d3e8;background:#f7faff;padding:10px 12px;margin:0 0 12px}
-.word-toc-title{margin:0 0 6px;font-size:12pt}
-.word-toc a{color:#1b4f8a;text-decoration:none}
-.word-header,.word-footer{font-size:10pt;color:#555;border-color:#c5d3e8}
-.word-dropcap{float:left;font-size:3.2em;line-height:0.85;font-weight:700;padding:0 0.08em 0 0;margin:0 0.06em 0 0}
-.word-shape{vertical-align:middle}
-</style></head>
-<body>
-${layout.headerEnabled ? `<header class="word-header">${layout.headerHtml}</header>` : ""}
-${inner}
-${layout.footerEnabled ? `<footer class="word-footer">${layout.footerHtml}</footer>` : ""}
-</body></html>`;
 }
 
 function downloadBlob(filename: string, blob: Blob) {
@@ -286,8 +310,24 @@ export function WordStudio({ doc }: WordStudioProps) {
     "idle"
   );
   const [tab, setTab] = useState<RibbonTab>("inicio");
+  const [insertFocusTool, setInsertFocusTool] =
+    useState<WordInsertFocusTool | null>(null);
+  const [refFocusTool, setRefFocusTool] = useState<string | null>(null);
+  const [reviewFocusTool, setReviewFocusTool] = useState<string | null>(null);
+  const [docLanguage, setDocLanguage] = useState<WordDocLanguage>("pt-BR");
+  const [markupMode, setMarkupMode] = useState<WordMarkupMode>("all");
+  const [trackChanges, setTrackChanges] = useState(false);
+  const [docProtected, setDocProtected] = useState(false);
+  const [inkHidden, setInkHidden] = useState(false);
+  const [speaking, setSpeaking] = useState(false);
+  const [countStats, setCountStats] = useState<WordCountStats | null>(null);
+  const [a11yIssues, setA11yIssues] = useState<WordA11yIssue[] | null>(null);
+  const [thesaurus, setThesaurus] = useState<{
+    word: string;
+    synonyms: string[];
+  } | null>(null);
   const [saveName, setSaveName] = useState(doc.titulo);
-  const [saveKind, setSaveKind] = useState<SaveKind>("pdf");
+  const [saveKind, setSaveKind] = useState<WordSaveKind>("docx");
   const [saveBusy, setSaveBusy] = useState(false);
   const [saveError, setSaveError] = useState("");
   const [selectHint, setSelectHint] = useState(false);
@@ -588,8 +628,12 @@ export function WordStudio({ doc }: WordStudioProps) {
 
   const showSelectHint = useCallback(() => {
     setSelectHint(true);
+    setActionHint("Clique no texto ou selecione um trecho.");
     if (hintTimer.current) clearTimeout(hintTimer.current);
-    hintTimer.current = setTimeout(() => setSelectHint(false), 2800);
+    hintTimer.current = setTimeout(() => {
+      setSelectHint(false);
+      setActionHint("");
+    }, 2800);
   }, []);
 
   const persist = useCallback(
@@ -643,21 +687,31 @@ export function WordStudio({ doc }: WordStudioProps) {
     if (!root) return;
     editorRef.current = root;
     ignoreCollapseRef.current = true;
-    restoreRange(scope === "inline");
-    if (scope === "inline" && !selectionHasText(root)) {
+    restoreRange(scope === "inline" || scope === "insert");
+
+    const inEditor = selectionIsInEditor(root);
+    if (!inEditor) {
+      restoreRange(false);
+    }
+    const stillIn =
+      selectionIsInEditor(root) ||
+      bodyRefs.current.some((el) => el != null && selectionIsInEditor(el));
+
+    if (!stillIn) {
       showSelectHint();
       ignoreCollapseRef.current = false;
       return;
     }
-    if (scope === "block" && !selectionIsInEditor(root)) {
-      restoreRange(false);
-      if (!selectionIsInEditor(root)) {
-        showSelectHint();
-        ignoreCollapseRef.current = false;
-        return;
-      }
+
+    // Garante foco no corpo ativo (cursor pode estar em outra folha).
+    const activeRoot =
+      bodyRefs.current.find((el) => el && selectionIsInEditor(el)) ?? root;
+    editorRef.current = activeRoot;
+    if (activeRoot !== root) {
+      // seleção já está em outra página
     }
-    run(root);
+
+    run(activeRoot);
     rememberRange();
     ignoreCollapseRef.current = false;
     setFmt(readSelectionFormat());
@@ -699,23 +753,251 @@ export function WordStudio({ doc }: WordStudioProps) {
     hintTimer.current = setTimeout(() => setActionHint(""), 3200);
   }
 
-  function handleToc(updateOnly: boolean) {
-    const root = editorRef.current;
+  function mutateDocument(run: (root: HTMLElement) => boolean | void) {
+    const root = editorRef.current ?? bodyRefs.current[activePageRef.current];
     if (!root) return;
-    const existing = root.querySelector("[data-word-toc]");
-    if (updateOnly && !existing) {
-      flashActionHint("Insira um sumário primeiro.");
-      return;
-    }
-    const ok = insertOrUpdateWordToc(root);
-    if (!ok) {
-      flashActionHint("Coloque Título 1, 2 ou Subtítulo no texto.");
-      return;
-    }
+    editorRef.current = root;
+    ignoreCollapseRef.current = true;
+    restoreRange(false);
+    const ok = run(root);
+    ignoreCollapseRef.current = false;
+    if (ok === false) return;
+    rememberRange();
     const joined = collectJoinedHtml();
     htmlRef.current = joined;
     pushHistory(joined);
     queueSave();
+  }
+
+  function handleToc(updateOnly: boolean) {
+    mutateDocument((root) => {
+      const existing = root.querySelector("[data-word-toc]");
+      if (updateOnly && !existing) {
+        flashActionHint("Insira um sumário primeiro.");
+        return false;
+      }
+      const ok = insertOrUpdateWordToc(root);
+      if (!ok) {
+        flashActionHint("Coloque Título 1, 2 ou Subtítulo no texto.");
+        return false;
+      }
+    });
+  }
+
+  function handleMarkHeading(level: "h1" | "h2" | "h3") {
+    apply((root) => {
+      applyWordGalleryStyle(
+        level === "h1" ? "h1" : level === "h2" ? "h2" : "subtitle",
+        root
+      );
+    }, "block");
+  }
+
+  function handleFootnote(kind: "footnote" | "endnote") {
+    mutateDocument((root) => {
+      if (kind === "endnote") insertWordEndnote(root);
+      else insertWordFootnote(root);
+    });
+  }
+
+  function handleNextFootnote() {
+    const root = editorRef.current ?? bodyRefs.current[activePageRef.current];
+    if (!root) return;
+    if (!nextWordFootnote(root)) {
+      flashActionHint("Nenhuma nota de rodapé neste documento.");
+    }
+  }
+
+  function handleShowFootnotes() {
+    const root = editorRef.current ?? bodyRefs.current[activePageRef.current];
+    if (!root) return;
+    const section = root.querySelector<HTMLElement>("[data-word-footnotes]");
+    if (!section) {
+      flashActionHint("Insira uma nota de rodapé primeiro.");
+      return;
+    }
+    section.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+
+  function handleInsertCitation(source: WordBibSource, style: WordCitationStyle) {
+    mutateDocument((root) => {
+      insertWordCitation(root, source, style);
+    });
+  }
+
+  function handleBibliography(
+    sources: WordBibSource[],
+    style: WordCitationStyle
+  ) {
+    mutateDocument((root) => {
+      const ok = insertWordBibliography(root, sources, style);
+      if (!ok) {
+        flashActionHint("Cadastre fontes em Gerenciar Fontes Bibliográficas.");
+        return false;
+      }
+    });
+  }
+
+  function handleInsertCaption(kind: "figura" | "tabela") {
+    mutateDocument((root) => {
+      const after =
+        selectedObj instanceof HTMLImageElement
+          ? selectedObj
+          : selectedObj?.closest("table") ??
+            (kind === "tabela"
+              ? (root.querySelector("table:last-of-type") as HTMLElement | null)
+              : null);
+      insertWordCaption(root, { kind, afterEl: after });
+    });
+  }
+
+  function handleFiguresIndex() {
+    mutateDocument((root) => {
+      const ok = insertOrUpdateWordFiguresIndex(root);
+      if (!ok) {
+        flashActionHint("Insira legendas de figura primeiro.");
+        return false;
+      }
+    });
+  }
+
+  function handleDeleteCaption() {
+    mutateDocument((root) => {
+      const ok = removeWordCaptionNearSelection(root);
+      if (!ok) {
+        flashActionHint("Selecione uma legenda para excluir.");
+        return false;
+      }
+    });
+  }
+
+  function editorRoots(): HTMLElement[] {
+    return bodyRefs.current.filter((el): el is HTMLDivElement => el != null);
+  }
+
+  function handleSpellcheck() {
+    const roots = editorRoots();
+    setWordEditorsSpellcheck(roots, true);
+    flashActionHint("Verificação ortográfica do navegador ativada.");
+  }
+
+  function handleThesaurus() {
+    const word = getSelectedWord();
+    setThesaurus({
+      word,
+      synonyms: word ? lookupWordSynonyms(word) : [],
+    });
+  }
+
+  function handleWordCount() {
+    setCountStats(countWordDocumentStats(editorRoots(), pages.length));
+  }
+
+  function handleReadAloud() {
+    const roots = editorRoots();
+    const sel = window.getSelection()?.toString().trim();
+    const text = sel || collectRootsText(roots);
+    const ok = speakWordText(text, docLanguage);
+    if (!ok) {
+      flashActionHint("Nada para ler ou voz indisponível neste dispositivo.");
+      return;
+    }
+    setSpeaking(true);
+    const done = () => setSpeaking(false);
+    window.speechSynthesis?.addEventListener("end", done, { once: true });
+    setTimeout(done, Math.min(120000, Math.max(4000, text.length * 60)));
+  }
+
+  function handleStopSpeech() {
+    stopWordSpeech();
+    setSpeaking(false);
+  }
+
+  function handleAccessibility() {
+    setA11yIssues(checkWordAccessibility(editorRoots()));
+  }
+
+  function handleLanguage(lang: WordDocLanguage) {
+    setDocLanguage(lang);
+    setWordEditorsLanguage(editorRoots(), lang);
+    flashActionHint(
+      lang === "pt-BR"
+        ? "Idioma: Português (Brasil)"
+        : lang === "en-US"
+          ? "Language: English"
+          : "Idioma: Español"
+    );
+  }
+
+  function handleNewComment() {
+    const note =
+      typeof window !== "undefined"
+        ? window.prompt("Texto do comentário:", "Comentário")
+        : "Comentário";
+    if (note == null) return;
+    mutateDocument((root) => {
+      insertWordComment(root, note);
+    });
+  }
+
+  function handleToggleComments(show: boolean) {
+    setWordCommentsVisible(editorRoots(), show);
+    flashActionHint(show ? "Comentários visíveis." : "Comentários ocultos.");
+  }
+
+  function handleMarkupMode(mode: WordMarkupMode) {
+    setMarkupMode(mode);
+    setWordMarkupMode(editorRoots(), mode);
+  }
+
+  function handleToggleTrack() {
+    setTrackChanges((v) => {
+      const next = !v;
+      flashActionHint(
+        next
+          ? "Controle de alterações ativo (use o exemplo de revisão)."
+          : "Controle de alterações desativado."
+      );
+      return next;
+    });
+  }
+
+  function handleTrackSample() {
+    mutateDocument((root) => {
+      insertWordTrackedSample(root);
+    });
+  }
+
+  function handleCompare() {
+    flashActionHint(
+      "Comparar versões: use o histórico local (Desfazer) neste simulador."
+    );
+  }
+
+  function handleToggleProtect() {
+    setDocProtected((v) => {
+      const next = !v;
+      flashActionHint(
+        next
+          ? "Documento protegido — edição restrita."
+          : "Documento desprotegido."
+      );
+      return next;
+    });
+  }
+
+  function handleToggleInk() {
+    setInkHidden((v) => {
+      const next = !v;
+      setWordInkHidden(editorRoots(), next);
+      return next;
+    });
+  }
+
+  function handleEnsureInk() {
+    mutateDocument((root) => {
+      ensureDemoInk(root);
+    });
   }
 
   useEffect(() => {
@@ -760,6 +1042,21 @@ export function WordStudio({ doc }: WordStudioProps) {
 
   useEffect(() => {
     const onSel = () => {
+      if (ignoreCollapseRef.current) return;
+      const roots = bodyRefs.current.filter(
+        (el): el is HTMLDivElement => el != null
+      );
+      const active = roots.find((r) => selectionIsInEditor(r));
+      if (!active) {
+        savedRange.current = null;
+        savedBookmark.current = null;
+        savedTextBookmark.current = null;
+        setFmt(
+          defaultWordSelectionFormat(layoutRef.current.bodyFont || "Calibri")
+        );
+        return;
+      }
+      editorRef.current = active;
       rememberRange();
       setFmt(readSelectionFormat());
     };
@@ -1151,7 +1448,7 @@ export function WordStudio({ doc }: WordStudioProps) {
 
   function abrirSalvarComo() {
     setSaveName(titulo);
-    setSaveKind("pdf");
+    setSaveKind("docx");
     setSaveError("");
     setSheet("save");
   }
@@ -1168,10 +1465,13 @@ export function WordStudio({ doc }: WordStudioProps) {
         await exportPagesToPdf(sheets, `${name}.pdf`, layout);
       } else {
         const inner = collectJoinedHtml();
-        const blob = new Blob([wrapWordFile(titulo, inner, layout)], {
-          type: "application/msword",
+        const built = buildWordExportBlob(saveKind, {
+          titulo: saveName || titulo,
+          innerHtml: inner,
+          layout,
         });
-        downloadBlob(`${name}.doc`, blob);
+        if (!built) throw new Error("tipo");
+        downloadBlob(`${name}.${built.filenameExt}`, built.blob);
       }
       setSheet("none");
     } catch {
@@ -1386,11 +1686,60 @@ export function WordStudio({ doc }: WordStudioProps) {
         .word-studio-page h1, .word-studio-page h2, .word-studio-page h3 {
           font-family: ${layout.headingFont}, Calibri, sans-serif;
           color: ${layout.headingColor};
+          ${(() => {
+            const e = layout.themeEffect ?? "none";
+            if (e === "subtle")
+              return "text-shadow: 0 1px 0 rgba(0,0,0,0.12); letter-spacing: 0.01em;";
+            if (e === "moderate")
+              return "text-shadow: 1px 1px 0 rgba(0,0,0,0.18); letter-spacing: 0.02em;";
+            if (e === "intense")
+              return "text-shadow: 2px 2px 0 rgba(0,0,0,0.22); letter-spacing: 0.04em;";
+            return "";
+          })()}
         }
         .word-studio-page h3 {
           font-size: 14pt;
           font-weight: 600;
           font-style: italic;
+        }
+        .word-studio-page [contenteditable] p {
+          line-height: ${
+            layout.paragraphSpacing === "tight"
+              ? 1
+              : layout.paragraphSpacing === "compact"
+                ? 1.15
+                : layout.paragraphSpacing === "relaxed"
+                  ? 1.75
+                  : layout.paragraphSpacing === "double"
+                    ? 2
+                    : layout.paragraphSpacing === "no_space"
+                      ? 1.15
+                      : 1.5
+          };
+          margin-top: ${
+            layout.paragraphSpacing === "no_space" ||
+            layout.paragraphSpacing === "tight"
+              ? "0"
+              : layout.paragraphSpacing === "compact"
+                ? "0.2em"
+                : layout.paragraphSpacing === "relaxed"
+                  ? "0.7em"
+                  : layout.paragraphSpacing === "double"
+                    ? "0.9em"
+                    : "0.55em"
+          };
+          margin-bottom: ${
+            layout.paragraphSpacing === "no_space" ||
+            layout.paragraphSpacing === "tight"
+              ? "0"
+              : layout.paragraphSpacing === "compact"
+                ? "0.2em"
+                : layout.paragraphSpacing === "relaxed"
+                  ? "0.7em"
+                  : layout.paragraphSpacing === "double"
+                    ? "0.9em"
+                    : "0.55em"
+          };
         }
         .word-studio-page .word-toc {
           border: 1px solid #c5d3e8;
@@ -1405,6 +1754,20 @@ export function WordStudio({ doc }: WordStudioProps) {
         .word-studio-page .word-toc a {
           color: #1b4f8a;
           text-decoration: none;
+        }
+        .word-studio-page .word-show-marks p::after,
+        .word-studio-page .word-show-marks h1::after,
+        .word-studio-page .word-show-marks h2::after,
+        .word-studio-page .word-show-marks h3::after,
+        .word-studio-page .word-show-marks li::after {
+          content: "¶";
+          color: #5b9bd5;
+          font-size: 0.85em;
+          margin-left: 2px;
+          user-select: none;
+        }
+        .word-studio-page .word-show-marks {
+          caret-color: #2b579a;
         }
         .word-studio-capturing .page-break,
         .word-studio-capturing .word-page-filler {
@@ -1718,6 +2081,24 @@ export function WordStudio({ doc }: WordStudioProps) {
               aria-label="Título do documento"
               placeholder="Documento sem título"
             />
+            <WordToolSearch
+              onPick={(item: WordToolSearchItem) => {
+                rememberRange();
+                selectObject(null);
+                clearTableSelection();
+                setSheet("none");
+                setTab(item.tab);
+                if (item.insertFocus) {
+                  setInsertFocusTool(item.insertFocus);
+                }
+                if (item.tab === "referencia") {
+                  setRefFocusTool(item.id);
+                }
+                if (item.tab === "revisao") {
+                  setReviewFocusTool(item.id);
+                }
+              }}
+            />
             <button
               type="button"
               onClick={abrirSalvarComo}
@@ -1737,6 +2118,7 @@ export function WordStudio({ doc }: WordStudioProps) {
                 ["design", "Design"],
                 ["layout", "Layout"],
                 ["referencia", "Referência"],
+                ["revisao", "Revisão"],
               ] as const
             ).map(([id, label]) => (
               <button
@@ -1746,18 +2128,19 @@ export function WordStudio({ doc }: WordStudioProps) {
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => {
                   rememberRange();
-                  selectObject(null);
+                  if (id !== "layout") {
+                    selectObject(null);
+                  }
                   clearTableSelection();
-                  if (id === "file") setSheet("file");
+                  if (id === "file") setSheet("save");
                   else {
                     setSheet("none");
                     setTab(id);
                   }
                 }}
                 className={`rounded-t-md px-2 py-1 ${
-                  !selectedObj &&
-                  ((id !== "file" && tab === id && sheet === "none") ||
-                    (id === "file" && (sheet === "file" || sheet === "save")))
+                  (id !== "file" && tab === id && sheet === "none") ||
+                  (id === "file" && (sheet === "file" || sheet === "save"))
                     ? "bg-[#f3f3f3] text-[#2b579a]"
                     : "text-white/80"
                 }`}
@@ -1767,9 +2150,12 @@ export function WordStudio({ doc }: WordStudioProps) {
             ))}
             {selectedTable ? (
               <span className="rounded-t-md bg-[#f3f3f3] px-2 py-1 text-[#2b579a]">
-                Layout
+                Layout tabela
               </span>
-            ) : selectedObj ? (
+            ) : selectedObj &&
+              tab !== "layout" &&
+              tab !== "referencia" &&
+              tab !== "revisao" ? (
               <span className="rounded-t-md bg-[#f3f3f3] px-2 py-1 text-[#2b579a]">
                 {selectedObj instanceof HTMLImageElement
                   ? "Formato da Imagem"
@@ -1812,25 +2198,90 @@ export function WordStudio({ doc }: WordStudioProps) {
           headerEnabled={activeChrome.headerEnabled}
           footerEnabled={activeChrome.footerEnabled}
           drawingTable={drawingTable}
+          focusTool={insertFocusTool}
+          onFocusToolConsumed={() => setInsertFocusTool(null)}
         />
       )}
 
       {!keyboardOpen && !selectedObj && !selectedTable && tab === "design" && sheet === "none" && (
-        <WordDesignRibbon layout={layout} onChange={patchLayout} />
-      )}
-
-      {!keyboardOpen && !selectedObj && !selectedTable && tab === "layout" && sheet === "none" && (
-        <WordPageSetup layout={layout} onChange={patchLayout} />
-      )}
-
-      {!keyboardOpen && !selectedObj && !selectedTable && tab === "referencia" && sheet === "none" && (
-        <WordReferencesRibbon
-          onInsertToc={() => handleToc(false)}
-          onUpdateToc={() => handleToc(true)}
+        <WordDesignRibbon
+          layout={layout}
+          onChange={patchLayout}
+          onHint={flashActionHint}
         />
       )}
 
-      {selectedObj instanceof HTMLImageElement && sheet === "none" && (
+      {!keyboardOpen && !selectedTable && tab === "layout" && sheet === "none" && (
+        <WordPageSetup
+          layout={layout}
+          onChange={patchLayout}
+          selectedObj={selectedObj}
+          getEditorRoots={() =>
+            bodyRefs.current.filter(
+              (el): el is HTMLDivElement => el != null
+            )
+          }
+          onSelectObject={(el) => {
+            selectObject(el);
+            if (el) setTab("layout");
+          }}
+          onObjectChange={bumpPicture}
+        />
+      )}
+
+      {!keyboardOpen && !selectedTable && tab === "referencia" && sheet === "none" && (
+        <WordReferencesRibbon
+          onInsertToc={() => handleToc(false)}
+          onUpdateToc={() => handleToc(true)}
+          onMarkHeading={handleMarkHeading}
+          onInsertFootnote={() => handleFootnote("footnote")}
+          onInsertEndnote={() => handleFootnote("endnote")}
+          onNextFootnote={handleNextFootnote}
+          onShowFootnotes={handleShowFootnotes}
+          onInsertCitation={handleInsertCitation}
+          onInsertBibliography={handleBibliography}
+          onInsertCaption={handleInsertCaption}
+          onInsertFiguresIndex={handleFiguresIndex}
+          onDeleteCaption={handleDeleteCaption}
+          focusTool={refFocusTool}
+          onFocusToolConsumed={() => setRefFocusTool(null)}
+        />
+      )}
+
+      {!keyboardOpen && !selectedTable && tab === "revisao" && sheet === "none" && (
+        <WordReviewRibbon
+          language={docLanguage}
+          markupMode={markupMode}
+          trackOn={trackChanges}
+          protectedDoc={docProtected}
+          inkHidden={inkHidden}
+          speaking={speaking}
+          onSpellcheck={handleSpellcheck}
+          onThesaurus={handleThesaurus}
+          onWordCount={handleWordCount}
+          onReadAloud={handleReadAloud}
+          onStopSpeech={handleStopSpeech}
+          onAccessibility={handleAccessibility}
+          onLanguage={handleLanguage}
+          onNewComment={handleNewComment}
+          onToggleComments={handleToggleComments}
+          onMarkupMode={handleMarkupMode}
+          onToggleTrack={handleToggleTrack}
+          onInsertTrackSample={handleTrackSample}
+          onCompare={handleCompare}
+          onToggleProtect={handleToggleProtect}
+          onToggleInk={handleToggleInk}
+          onEnsureInk={handleEnsureInk}
+          focusTool={reviewFocusTool}
+          onFocusToolConsumed={() => setReviewFocusTool(null)}
+        />
+      )}
+
+      {selectedObj instanceof HTMLImageElement &&
+        sheet === "none" &&
+        tab !== "layout" &&
+        tab !== "referencia" &&
+        tab !== "revisao" && (
         <WordPictureRibbon
           img={selectedObj}
           onChange={bumpPicture}
@@ -1839,7 +2290,10 @@ export function WordStudio({ doc }: WordStudioProps) {
       )}
       {selectedObj &&
         isWordShapeObject(selectedObj) &&
-        sheet === "none" && (
+        sheet === "none" &&
+        tab !== "layout" &&
+        tab !== "referencia" &&
+        tab !== "revisao" && (
           <WordShapeFormatRibbon
             el={selectedObj}
             onChange={bumpPicture}
@@ -1880,19 +2334,21 @@ export function WordStudio({ doc }: WordStudioProps) {
           style={{ maxWidth: `${pageW}mm` }}
         >
           {!keyboardOpen && sheet === "none" ? (
-            <WordRuler
-              pagePadLeftPx={pageBox.padL}
-              pagePadRightPx={pageBox.padR}
-              contentWidthCm={Math.max(
-                1,
-                pageW / 10 - marginSides.left - marginSides.right
-              )}
-              editorRef={editorRef}
-              onChange={() => {
-                htmlRef.current = collectJoinedHtml();
-                queueSave();
-              }}
-            />
+            <div className="word-studio-chrome sticky top-0 z-30 -mx-0 mb-0 bg-[#cfcfcf] pb-0">
+              <WordRuler
+                pagePadLeftPx={pageBox.padL}
+                pagePadRightPx={pageBox.padR}
+                contentWidthCm={Math.max(
+                  1,
+                  pageW / 10 - marginSides.left - marginSides.right
+                )}
+                editorRef={editorRef}
+                onChange={() => {
+                  htmlRef.current = collectJoinedHtml();
+                  queueSave();
+                }}
+              />
+            </div>
           ) : null}
           {pages.map((page, pageIndex) => {
             const chrome = pageChromes[pageIndex] ?? freshPageChrome();
@@ -1908,6 +2364,7 @@ export function WordStudio({ doc }: WordStudioProps) {
                 chromeEdit={chromeEdit}
                 drawingTable={drawingTable}
                 bodyDimmed={chromeEdit !== null}
+                bodyLocked={docProtected}
                 sheetRef={(el) => {
                   sheetRefs.current[pageIndex] = el;
                 }}
@@ -2106,6 +2563,32 @@ export function WordStudio({ doc }: WordStudioProps) {
         onConfirm={insertTableFromDialog}
       />
 
+      {countStats ? (
+        <WordCountDialog stats={countStats} onClose={() => setCountStats(null)} />
+      ) : null}
+      {a11yIssues ? (
+        <WordA11yDialog
+          issues={a11yIssues}
+          onClose={() => setA11yIssues(null)}
+        />
+      ) : null}
+      {thesaurus ? (
+        <WordThesaurusDialog
+          word={thesaurus.word}
+          synonyms={thesaurus.synonyms}
+          onClose={() => setThesaurus(null)}
+          onPick={(s) => {
+            if (replaceSelectedText(s)) {
+              const joined = collectJoinedHtml();
+              htmlRef.current = joined;
+              pushHistory(joined);
+              queueSave();
+            }
+            setThesaurus(null);
+          }}
+        />
+      ) : null}
+
       {sheet !== "none" && (
         <FileBackstage
           mode={sheet}
@@ -2231,7 +2714,7 @@ function FileBackstage({
   mode: "file" | "save";
   titulo: string;
   saveName: string;
-  saveKind: SaveKind;
+  saveKind: WordSaveKind;
   saveBusy: boolean;
   saveError: string;
   keyboardInset: number;
@@ -2242,18 +2725,12 @@ function FileBackstage({
   onImprimir: () => void;
   onMeusDocs: () => void;
   onSaveName: (v: string) => void;
-  onSaveKind: (v: SaveKind) => void;
+  onSaveKind: (v: WordSaveKind) => void;
   onSubmitSave: () => void;
 }) {
   const nav = [
-    {
-      id: "info" as const,
-      label: "Informações",
-      icon: <Info size={18} />,
-      onClick: onInfo,
-    },
-    { id: "novo" as const, label: "Novo", icon: <FilePlus size={18} />, onClick: onNovo },
     { id: "salvar" as const, label: "Salvar", icon: <Save size={18} />, onClick: onSalvar },
+    { id: "novo" as const, label: "Novo", icon: <FilePlus size={18} />, onClick: onNovo },
     {
       id: "imprimir" as const,
       label: "Imprimir",
@@ -2265,6 +2742,12 @@ function FileBackstage({
       label: "Meus docs",
       icon: <FileText size={18} />,
       onClick: onMeusDocs,
+    },
+    {
+      id: "info" as const,
+      label: "Informações",
+      icon: <Info size={18} />,
+      onClick: onInfo,
     },
   ];
 
@@ -2334,11 +2817,17 @@ function FileBackstage({
               Tipo
               <select
                 value={saveKind}
-                onChange={(e) => onSaveKind(e.target.value as SaveKind)}
+                onChange={(e) => {
+                  const v = e.target.value;
+                  if (isWordSaveKind(v)) onSaveKind(v);
+                }}
                 className="mt-1 w-full rounded-lg border border-[#ccc] bg-white px-3 py-2 text-sm text-[#222] outline-none focus:border-[#2b579a]"
               >
-                <option value="pdf">PDF (*.pdf)</option>
-                <option value="doc">Documento Word (*.doc)</option>
+                {WORD_SAVE_OPTIONS.map((o) => (
+                  <option key={o.id} value={o.id}>
+                    {o.label}
+                  </option>
+                ))}
               </select>
             </label>
             {saveError ? (

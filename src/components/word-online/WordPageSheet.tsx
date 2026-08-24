@@ -3,6 +3,7 @@
 import type { PointerEvent as ReactPointerEvent, Ref } from "react";
 import type { WordDocLayout } from "@/lib/data/documentos-word";
 import {
+  resolveWatermarkText,
   wordPageBorderCss,
   wordPageBoxShadow,
 } from "@/lib/data/documentos-word";
@@ -30,6 +31,8 @@ type Props = {
   chromeEdit: WordChromeEdit;
   drawingTable: boolean;
   bodyDimmed: boolean;
+  /** Documento protegido (somente leitura). */
+  bodyLocked?: boolean;
   sheetRef: Ref<HTMLDivElement>;
   bodyRef: Ref<HTMLDivElement>;
   headerRef: Ref<HTMLDivElement>;
@@ -59,6 +62,7 @@ export function WordPageSheet({
   chromeEdit,
   drawingTable,
   bodyDimmed,
+  bodyLocked = false,
   sheetRef,
   bodyRef,
   headerRef,
@@ -81,7 +85,8 @@ export function WordPageSheet({
     chromeEdit?.page === pageIndex && chromeEdit.zone === "header";
   const editingFooter =
     chromeEdit?.page === pageIndex && chromeEdit.zone === "footer";
-  const bodyEditable = chromeEdit === null;
+  const bodyEditable = chromeEdit === null && !bodyLocked;
+  const watermarkText = resolveWatermarkText(layout);
 
   return (
     <div
@@ -116,6 +121,23 @@ export function WordPageSheet({
       onPointerUp={onSheetPointerUp}
       onPointerCancel={onSheetPointerCancel}
     >
+      {watermarkText ? (
+        <div
+          className="pointer-events-none absolute inset-0 z-[1] flex items-center justify-center overflow-hidden"
+          aria-hidden
+        >
+          <span
+            className="select-none whitespace-nowrap text-[clamp(2.4rem,9vw,4.5rem)] font-bold uppercase tracking-[0.12em]"
+            style={{
+              color: "rgba(180, 180, 180, 0.28)",
+              transform: "rotate(-36deg)",
+              fontFamily: `${layout.headingFont}, Calibri, sans-serif`,
+            }}
+          >
+            {watermarkText}
+          </span>
+        </div>
+      ) : null}
       {drawRect && drawingTable ? (
         <div
           className="pointer-events-none absolute z-20 border-2 border-dashed border-[#2b579a] bg-[#2b579a]/15"

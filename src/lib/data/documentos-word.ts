@@ -29,13 +29,59 @@ export type WordPaper = "a4" | "letter" | "legal" | "a5" | "a3" | "oficio";
 export type WordColumns = 1 | 2 | 3 | 4 | 5 | 6;
 
 export type WordPageBorder = "none" | "box" | "shadow" | "double";
+
 export type WordThemeId =
   | "office"
+  | "office_theme"
+  | "cacho"
   | "facet"
+  | "fatia"
+  | "galeria"
   | "integral"
   | "ion"
+  | "ion_boardroom"
   | "organic"
-  | "retrospect";
+  | "retrospect"
+  | "ardosia"
+  | "base"
+  | "berlim"
+  | "circuito"
+  | "citavel"
+  | "cortar"
+  | "damasco"
+  | "dividendo"
+  | "em_tiras";
+
+export type WordWatermarkId =
+  | "none"
+  | "confidential"
+  | "draft"
+  | "sample"
+  | "do_not_copy"
+  | "urgent"
+  | "custom";
+
+export type WordParagraphSpacingId =
+  | "no_space"
+  | "compact"
+  | "tight"
+  | "open"
+  | "relaxed"
+  | "double";
+
+export type WordThemeEffectId = "none" | "subtle" | "moderate" | "intense";
+
+export type WordThemeColorSchemeId =
+  | "office"
+  | "grayscale"
+  | "blue_warm"
+  | "orange"
+  | "green"
+  | "red"
+  | "violet"
+  | "paper"
+  | "aqua"
+  | "gold";
 
 export interface WordCustomStyle {
   id: string;
@@ -62,6 +108,12 @@ export interface WordDocLayout {
   headingFont: string;
   bodyFont: string;
   headingColor: string;
+  /** Paleta de cores do tema (guia Design → Cores). */
+  themeColorScheme: WordThemeColorSchemeId;
+  paragraphSpacing: WordParagraphSpacingId;
+  themeEffect: WordThemeEffectId;
+  watermark: WordWatermarkId;
+  watermarkText: string;
   customStyles: WordCustomStyle[];
   headerEnabled: boolean;
   footerEnabled: boolean;
@@ -81,6 +133,23 @@ export interface WordDocTheme {
   bodyFont: string;
   headingColor: string;
   accent: string;
+  /** Faixa de cores no cartão do tema (como no Word). */
+  colors: string[];
+}
+
+export interface WordThemeColorScheme {
+  id: WordThemeColorSchemeId;
+  label: string;
+  headingColor: string;
+  accent: string;
+  colors: string[];
+}
+
+export interface WordParagraphSpacingPreset {
+  id: WordParagraphSpacingId;
+  label: string;
+  lineHeight: number;
+  paraMarginEm: number;
 }
 
 export interface DocumentoWord {
@@ -105,6 +174,11 @@ export const DEFAULT_WORD_LAYOUT: WordDocLayout = {
   headingFont: "Calibri",
   bodyFont: "Calibri",
   headingColor: "#1f4e79",
+  themeColorScheme: "office",
+  paragraphSpacing: "open",
+  themeEffect: "none",
+  watermark: "none",
+  watermarkText: "",
   customStyles: [],
   headerEnabled: false,
   footerEnabled: false,
@@ -112,6 +186,18 @@ export const DEFAULT_WORD_LAYOUT: WordDocLayout = {
   footerHtml: "",
   pageChromes: [{ ...DEFAULT_PAGE_CHROME }],
 };
+
+function themeColors(
+  a: string,
+  b: string,
+  c: string,
+  d: string,
+  e: string,
+  f: string,
+  g = "#ffffff"
+): string[] {
+  return [a, b, c, d, e, f, g];
+}
 
 export const WORD_DOC_THEMES: WordDocTheme[] = [
   {
@@ -124,10 +210,35 @@ export const WORD_DOC_THEMES: WordDocTheme[] = [
     bodyFont: "Calibri",
     headingColor: "#1f4e79",
     accent: "#2b579a",
+    colors: themeColors("#ffffff", "#000000", "#1f4e79", "#5b9bd5", "#ed7d31", "#70ad47"),
+  },
+  {
+    id: "office_theme",
+    label: "Tema do Office",
+    pageColor: "#ffffff",
+    pageBorder: "none",
+    pageBorderColor: "#2b579a",
+    headingFont: "Calibri Light",
+    bodyFont: "Calibri",
+    headingColor: "#2b579a",
+    accent: "#5b9bd5",
+    colors: themeColors("#ffffff", "#44546a", "#5b9bd5", "#ed7d31", "#a5a5a5", "#ffc000"),
+  },
+  {
+    id: "cacho",
+    label: "Cacho",
+    pageColor: "#ffffff",
+    pageBorder: "none",
+    pageBorderColor: "#833c0c",
+    headingFont: "Georgia",
+    bodyFont: "Calibri",
+    headingColor: "#833c0c",
+    accent: "#c65911",
+    colors: themeColors("#ffffff", "#1e1e1e", "#833c0c", "#c65911", "#ed7d31", "#f4b183"),
   },
   {
     id: "facet",
-    label: "Facet",
+    label: "Facetado",
     pageColor: "#ffffff",
     pageBorder: "box",
     pageBorderColor: "#4f81bd",
@@ -135,6 +246,31 @@ export const WORD_DOC_THEMES: WordDocTheme[] = [
     bodyFont: "Calibri",
     headingColor: "#2b579a",
     accent: "#4f81bd",
+    colors: themeColors("#ffffff", "#212121", "#2b579a", "#4f81bd", "#9bbb59", "#8064a2"),
+  },
+  {
+    id: "fatia",
+    label: "Fatia",
+    pageColor: "#ffffff",
+    pageBorder: "none",
+    pageBorderColor: "#c00000",
+    headingFont: "Arial",
+    bodyFont: "Arial",
+    headingColor: "#c00000",
+    accent: "#ff5050",
+    colors: themeColors("#ffffff", "#000000", "#c00000", "#ff5050", "#ffc000", "#92d050"),
+  },
+  {
+    id: "galeria",
+    label: "Galeria",
+    pageColor: "#ffffff",
+    pageBorder: "none",
+    pageBorderColor: "#7030a0",
+    headingFont: "Century Gothic",
+    bodyFont: "Calibri",
+    headingColor: "#7030a0",
+    accent: "#9e5bc7",
+    colors: themeColors("#ffffff", "#262626", "#7030a0", "#9e5bc7", "#00b0f0", "#00b050"),
   },
   {
     id: "integral",
@@ -146,6 +282,7 @@ export const WORD_DOC_THEMES: WordDocTheme[] = [
     bodyFont: "Georgia",
     headingColor: "#c65911",
     accent: "#f4b183",
+    colors: themeColors("#fff8e7", "#3b3838", "#c65911", "#ed7d31", "#f4b183", "#9bbb59"),
   },
   {
     id: "ion",
@@ -157,6 +294,19 @@ export const WORD_DOC_THEMES: WordDocTheme[] = [
     bodyFont: "Calibri",
     headingColor: "#1b4f8a",
     accent: "#5b9bd5",
+    colors: themeColors("#deebf7", "#1f4e79", "#1b4f8a", "#5b9bd5", "#9dc3e6", "#70ad47"),
+  },
+  {
+    id: "ion_boardroom",
+    label: "Íon - Sala de Reunião",
+    pageColor: "#ffffff",
+    pageBorder: "none",
+    pageBorderColor: "#0d47a1",
+    headingFont: "Calibri Light",
+    bodyFont: "Calibri",
+    headingColor: "#0d47a1",
+    accent: "#1976d2",
+    colors: themeColors("#ffffff", "#212121", "#0d47a1", "#1976d2", "#42a5f5", "#90caf9"),
   },
   {
     id: "organic",
@@ -168,10 +318,11 @@ export const WORD_DOC_THEMES: WordDocTheme[] = [
     bodyFont: "Garamond",
     headingColor: "#548235",
     accent: "#9bbb59",
+    colors: themeColors("#f4f7f0", "#1e1e1e", "#548235", "#70ad47", "#9bbb59", "#c6e0b4"),
   },
   {
     id: "retrospect",
-    label: "Retrospecto",
+    label: "Retrospectiva",
     pageColor: "#ffffff",
     pageBorder: "double",
     pageBorderColor: "#222222",
@@ -179,8 +330,314 @@ export const WORD_DOC_THEMES: WordDocTheme[] = [
     bodyFont: "Times New Roman",
     headingColor: "#000000",
     accent: "#7f7f7f",
+    colors: themeColors("#ffffff", "#000000", "#595959", "#7f7f7f", "#a6a6a6", "#c00000"),
+  },
+  {
+    id: "ardosia",
+    label: "Ardósia",
+    pageColor: "#ffffff",
+    pageBorder: "none",
+    pageBorderColor: "#44546a",
+    headingFont: "Calibri",
+    bodyFont: "Calibri",
+    headingColor: "#44546a",
+    accent: "#5b9bd5",
+    colors: themeColors("#ffffff", "#0d0d0d", "#44546a", "#5b9bd5", "#70ad47", "#ed7d31"),
+  },
+  {
+    id: "base",
+    label: "Base",
+    pageColor: "#ffffff",
+    pageBorder: "none",
+    pageBorderColor: "#1f4e79",
+    headingFont: "Arial",
+    bodyFont: "Arial",
+    headingColor: "#1f4e79",
+    accent: "#2e75b6",
+    colors: themeColors("#ffffff", "#000000", "#1f4e79", "#2e75b6", "#5b9bd5", "#9dc3e6"),
+  },
+  {
+    id: "berlim",
+    label: "Berlim",
+    pageColor: "#f2f2f2",
+    pageBorder: "box",
+    pageBorderColor: "#000000",
+    headingFont: "Arial Narrow",
+    bodyFont: "Arial",
+    headingColor: "#000000",
+    accent: "#c00000",
+    colors: themeColors("#f2f2f2", "#000000", "#404040", "#c00000", "#ffc000", "#70ad47"),
+  },
+  {
+    id: "circuito",
+    label: "Circuito",
+    pageColor: "#ffffff",
+    pageBorder: "none",
+    pageBorderColor: "#00b050",
+    headingFont: "Consolas",
+    bodyFont: "Calibri",
+    headingColor: "#00b050",
+    accent: "#00b0f0",
+    colors: themeColors("#ffffff", "#1e1e1e", "#00b050", "#00b0f0", "#7030a0", "#ffc000"),
+  },
+  {
+    id: "citavel",
+    label: "Citável",
+    pageColor: "#ffffff",
+    pageBorder: "none",
+    pageBorderColor: "#833c0c",
+    headingFont: "Cambria",
+    bodyFont: "Cambria",
+    headingColor: "#833c0c",
+    accent: "#c65911",
+    colors: themeColors("#ffffff", "#1e1e1e", "#833c0c", "#c65911", "#548235", "#2b579a"),
+  },
+  {
+    id: "cortar",
+    label: "Cortar",
+    pageColor: "#ffffff",
+    pageBorder: "shadow",
+    pageBorderColor: "#c00000",
+    headingFont: "Impact",
+    bodyFont: "Arial",
+    headingColor: "#c00000",
+    accent: "#ed7d31",
+    colors: themeColors("#ffffff", "#000000", "#c00000", "#ed7d31", "#ffc000", "#70ad47"),
+  },
+  {
+    id: "damasco",
+    label: "Damasco",
+    pageColor: "#fffaf0",
+    pageBorder: "none",
+    pageBorderColor: "#c45911",
+    headingFont: "Georgia",
+    bodyFont: "Georgia",
+    headingColor: "#c45911",
+    accent: "#ed7d31",
+    colors: themeColors("#fffaf0", "#3b3838", "#c45911", "#ed7d31", "#f4b183", "#9bbb59"),
+  },
+  {
+    id: "dividendo",
+    label: "Dividendo",
+    pageColor: "#ffffff",
+    pageBorder: "none",
+    pageBorderColor: "#1f4e79",
+    headingFont: "Calibri Light",
+    bodyFont: "Calibri",
+    headingColor: "#1f4e79",
+    accent: "#70ad47",
+    colors: themeColors("#ffffff", "#000000", "#1f4e79", "#5b9bd5", "#70ad47", "#ed7d31"),
+  },
+  {
+    id: "em_tiras",
+    label: "Em Tiras",
+    pageColor: "#ffffff",
+    pageBorder: "box",
+    pageBorderColor: "#2b579a",
+    headingFont: "Verdana",
+    bodyFont: "Verdana",
+    headingColor: "#2b579a",
+    accent: "#5b9bd5",
+    colors: themeColors("#ffffff", "#1e1e1e", "#2b579a", "#5b9bd5", "#ed7d31", "#70ad47"),
   },
 ];
+
+export const WORD_THEME_COLOR_SCHEMES: WordThemeColorScheme[] = [
+  {
+    id: "office",
+    label: "Office",
+    headingColor: "#1f4e79",
+    accent: "#2b579a",
+    colors: themeColors("#ffffff", "#000000", "#1f4e79", "#5b9bd5", "#ed7d31", "#70ad47"),
+  },
+  {
+    id: "grayscale",
+    label: "Escala de cinza",
+    headingColor: "#404040",
+    accent: "#7f7f7f",
+    colors: themeColors("#ffffff", "#000000", "#404040", "#7f7f7f", "#a6a6a6", "#d9d9d9"),
+  },
+  {
+    id: "blue_warm",
+    label: "Azul",
+    headingColor: "#1b4f8a",
+    accent: "#5b9bd5",
+    colors: themeColors("#ffffff", "#1e1e1e", "#1b4f8a", "#5b9bd5", "#9dc3e6", "#00b0f0"),
+  },
+  {
+    id: "orange",
+    label: "Laranja",
+    headingColor: "#c65911",
+    accent: "#ed7d31",
+    colors: themeColors("#ffffff", "#1e1e1e", "#c65911", "#ed7d31", "#f4b183", "#ffc000"),
+  },
+  {
+    id: "green",
+    label: "Verde",
+    headingColor: "#548235",
+    accent: "#70ad47",
+    colors: themeColors("#ffffff", "#1e1e1e", "#548235", "#70ad47", "#9bbb59", "#c6e0b4"),
+  },
+  {
+    id: "red",
+    label: "Vermelho",
+    headingColor: "#c00000",
+    accent: "#ff5050",
+    colors: themeColors("#ffffff", "#000000", "#c00000", "#ff5050", "#ffc000", "#7030a0"),
+  },
+  {
+    id: "violet",
+    label: "Violeta",
+    headingColor: "#7030a0",
+    accent: "#9e5bc7",
+    colors: themeColors("#ffffff", "#1e1e1e", "#7030a0", "#9e5bc7", "#00b0f0", "#ed7d31"),
+  },
+  {
+    id: "paper",
+    label: "Papel",
+    headingColor: "#833c0c",
+    accent: "#c65911",
+    colors: themeColors("#fff8e7", "#3b3838", "#833c0c", "#c65911", "#ed7d31", "#9bbb59"),
+  },
+  {
+    id: "aqua",
+    label: "Água",
+    headingColor: "#0070c0",
+    accent: "#00b0f0",
+    colors: themeColors("#ffffff", "#1e1e1e", "#0070c0", "#00b0f0", "#00b050", "#7030a0"),
+  },
+  {
+    id: "gold",
+    label: "Ouro",
+    headingColor: "#bf8f00",
+    accent: "#ffc000",
+    colors: themeColors("#ffffff", "#1e1e1e", "#bf8f00", "#ffc000", "#ed7d31", "#70ad47"),
+  },
+];
+
+export const WORD_PARAGRAPH_SPACING: WordParagraphSpacingPreset[] = [
+  { id: "no_space", label: "Sem espaçamento de parágrafo", lineHeight: 1.15, paraMarginEm: 0 },
+  { id: "compact", label: "Compacto", lineHeight: 1.15, paraMarginEm: 0.2 },
+  { id: "tight", label: "Apertado", lineHeight: 1, paraMarginEm: 0.1 },
+  { id: "open", label: "Aberto", lineHeight: 1.5, paraMarginEm: 0.55 },
+  { id: "relaxed", label: "Relaxado", lineHeight: 1.75, paraMarginEm: 0.7 },
+  { id: "double", label: "Duplo", lineHeight: 2, paraMarginEm: 0.9 },
+];
+
+export const WORD_THEME_EFFECTS: { id: WordThemeEffectId; label: string }[] = [
+  { id: "none", label: "Nenhum" },
+  { id: "subtle", label: "Sutil" },
+  { id: "moderate", label: "Moderado" },
+  { id: "intense", label: "Intenso" },
+];
+
+export const WORD_WATERMARKS: {
+  id: WordWatermarkId;
+  label: string;
+  text?: string;
+}[] = [
+  { id: "none", label: "Remover marca-d'água" },
+  { id: "confidential", label: "CONFIDENCIAL", text: "CONFIDENCIAL" },
+  { id: "draft", label: "RASCUNHO", text: "RASCUNHO" },
+  { id: "sample", label: "AMOSTRA", text: "AMOSTRA" },
+  { id: "do_not_copy", label: "NÃO COPIAR", text: "NÃO COPIAR" },
+  { id: "urgent", label: "URGENTE", text: "URGENTE" },
+  { id: "custom", label: "Texto personalizado…" },
+];
+
+export function resolveWatermarkText(layout: WordDocLayout): string | null {
+  if (layout.watermark === "none") return null;
+  if (layout.watermark === "custom") {
+    const t = layout.watermarkText?.trim();
+    return t || null;
+  }
+  return WORD_WATERMARKS.find((w) => w.id === layout.watermark)?.text ?? null;
+}
+
+export function resolveParagraphSpacing(layout: WordDocLayout): WordParagraphSpacingPreset {
+  return (
+    WORD_PARAGRAPH_SPACING.find((p) => p.id === layout.paragraphSpacing) ??
+    WORD_PARAGRAPH_SPACING.find((p) => p.id === "open")!
+  );
+}
+
+export function themeEffectCss(effect: WordThemeEffectId): string {
+  if (effect === "subtle") {
+    return "text-shadow: 0 1px 0 rgba(0,0,0,0.12); letter-spacing: 0.01em;";
+  }
+  if (effect === "moderate") {
+    return "text-shadow: 1px 1px 0 rgba(0,0,0,0.18); letter-spacing: 0.02em;";
+  }
+  if (effect === "intense") {
+    return "text-shadow: 2px 2px 0 rgba(0,0,0,0.22), 0 0 8px rgba(0,0,0,0.08); letter-spacing: 0.04em; text-transform: none;";
+  }
+  return "";
+}
+
+const DESIGN_DEFAULT_KEY = "infoplay-word-design-default-v1";
+
+export type WordDesignDefaultSnapshot = {
+  theme: WordThemeId;
+  themeColorScheme: WordThemeColorSchemeId;
+  headingFont: string;
+  bodyFont: string;
+  headingColor: string;
+  pageColor: string;
+  pageBorder: WordPageBorder;
+  pageBorderColor: string;
+  paragraphSpacing: WordParagraphSpacingId;
+  themeEffect: WordThemeEffectId;
+  watermark: WordWatermarkId;
+  watermarkText: string;
+};
+
+export function saveWordDesignDefault(layout: WordDocLayout): void {
+  if (typeof window === "undefined") return;
+  const snap: WordDesignDefaultSnapshot = {
+    theme: layout.theme,
+    themeColorScheme: layout.themeColorScheme,
+    headingFont: layout.headingFont,
+    bodyFont: layout.bodyFont,
+    headingColor: layout.headingColor,
+    pageColor: layout.pageColor,
+    pageBorder: layout.pageBorder,
+    pageBorderColor: layout.pageBorderColor,
+    paragraphSpacing: layout.paragraphSpacing,
+    themeEffect: layout.themeEffect,
+    watermark: layout.watermark,
+    watermarkText: layout.watermarkText,
+  };
+  try {
+    localStorage.setItem(DESIGN_DEFAULT_KEY, JSON.stringify(snap));
+  } catch {
+    /* ignore quota */
+  }
+}
+
+export function loadWordDesignDefault(): Partial<WordDocLayout> | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = localStorage.getItem(DESIGN_DEFAULT_KEY);
+    if (!raw) return null;
+    const o = JSON.parse(raw) as Partial<WordDesignDefaultSnapshot>;
+    return {
+      theme: o.theme,
+      themeColorScheme: o.themeColorScheme,
+      headingFont: o.headingFont,
+      bodyFont: o.bodyFont,
+      headingColor: o.headingColor,
+      pageColor: o.pageColor,
+      pageBorder: o.pageBorder,
+      pageBorderColor: o.pageBorderColor,
+      paragraphSpacing: o.paragraphSpacing,
+      themeEffect: o.themeEffect,
+      watermark: o.watermark,
+      watermarkText: o.watermarkText,
+    };
+  } catch {
+    return null;
+  }
+}
 
 export const WORD_BORDER_FILLS = [
   { hex: "#1b4f8a", label: "Azul" },
@@ -300,7 +757,7 @@ function parseCustomStyles(raw: unknown): WordCustomStyle[] {
           ? o.fontFamily
           : "Calibri",
       fontSize: Number.isFinite(fontSize)
-        ? Math.min(72, Math.max(8, Math.round(fontSize)))
+        ? Math.min(120, Math.max(8, Math.round(fontSize)))
         : 12,
       color: parseHex(o.color, "#222222"),
       bold: Boolean(o.bold),
@@ -326,6 +783,33 @@ export function normalizeWordLayout(raw: unknown): WordDocLayout {
     ? (o.theme as WordThemeId)
     : "office";
   const preset = WORD_DOC_THEMES.find((t) => t.id === theme) ?? WORD_DOC_THEMES[0];
+  const colorSchemes = WORD_THEME_COLOR_SCHEMES.map((c) => c.id);
+  const themeColorScheme = colorSchemes.includes(
+    o.themeColorScheme as WordThemeColorSchemeId
+  )
+    ? (o.themeColorScheme as WordThemeColorSchemeId)
+    : "office";
+  const spacingIds = WORD_PARAGRAPH_SPACING.map((p) => p.id);
+  const paragraphSpacing = spacingIds.includes(
+    o.paragraphSpacing as WordParagraphSpacingId
+  )
+    ? (o.paragraphSpacing as WordParagraphSpacingId)
+    : "open";
+  const effectIds: WordThemeEffectId[] = [
+    "none",
+    "subtle",
+    "moderate",
+    "intense",
+  ];
+  const themeEffect = effectIds.includes(o.themeEffect as WordThemeEffectId)
+    ? (o.themeEffect as WordThemeEffectId)
+    : "none";
+  const watermarkIds = WORD_WATERMARKS.map((w) => w.id);
+  const watermark = watermarkIds.includes(o.watermark as WordWatermarkId)
+    ? (o.watermark as WordWatermarkId)
+    : "none";
+  const watermarkText =
+    typeof o.watermarkText === "string" ? o.watermarkText.slice(0, 48) : "";
   const marginsRaw = o.margins;
   const margins: WordMargins =
     marginsRaw === "narrow" ||
@@ -396,6 +880,11 @@ export function normalizeWordLayout(raw: unknown): WordDocLayout {
         ? o.bodyFont
         : preset.bodyFont,
     headingColor: parseHex(o.headingColor, preset.headingColor),
+    themeColorScheme,
+    paragraphSpacing,
+    themeEffect,
+    watermark,
+    watermarkText,
     customStyles: parseCustomStyles(o.customStyles),
     headerEnabled: page0.headerEnabled,
     footerEnabled: page0.footerEnabled,

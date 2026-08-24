@@ -61,8 +61,12 @@ export interface WordPracticeConfig extends PracticeMeta {
 }
 
 export const WORD_FONT_SIZES = [
-  8, 9, 10, 11, 12, 14, 16, 18, 20, 22, 24, 26, 28, 36, 48,
+  8, 9, 10, 11, 12, 14, 16, 18, 20, 22, 24, 26, 28, 36, 48, 72, 96, 120,
 ] as const;
+
+/** Tamanho mínimo/máximo digitável na guia Início. */
+export const WORD_FONT_SIZE_MIN = 1;
+export const WORD_FONT_SIZE_MAX = 120;
 
 export const WORD_FONTS = [
   "Calibri",
@@ -272,7 +276,7 @@ export function parseWordParagraph(raw: unknown): WordParagraph | null {
     italic: obj.italic === true,
     underline: obj.underline === true,
     align: isWordAlign(obj.align) ? obj.align : "left",
-    fontSize: fontSize && fontSize >= 8 && fontSize <= 48 ? fontSize : 12,
+    fontSize: fontSize && fontSize >= 8 && fontSize <= 120 ? fontSize : 12,
     fontFamily,
     color: normalizeHexColor(
       typeof obj.color === "string" ? obj.color : undefined

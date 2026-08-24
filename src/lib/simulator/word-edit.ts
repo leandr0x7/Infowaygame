@@ -1,5 +1,7 @@
 import {
   WORD_FONT_SIZES,
+  WORD_FONT_SIZE_MAX,
+  WORD_FONT_SIZE_MIN,
   cssColorToHex,
   type WordAlign,
 } from "./word-types";
@@ -249,24 +251,183 @@ export function withFormatSelection(root: HTMLElement, run: () => void) {
 }
 
 export function exec(command: string, value?: string) {
+  try {
+    if (
+      command === "fontName" ||
+      command === "foreColor" ||
+      command === "hiliteColor" ||
+      command === "backColor"
+    ) {
+      document.execCommand("styleWithCSS", false, "true");
+    }
+  } catch {
+    /* ignore */
+  }
   document.execCommand(command, false, value);
 }
 
 export function applyFontSizePx(px: number, root?: ParentNode) {
-  document.execCommand("fontSize", false, "7");
-  const fonts = (root ?? document).querySelectorAll('font[size="7"]');
-  fonts.forEach((font) => {
+  const size = Math.min(
+    WORD_FONT_SIZE_MAX,
+    Math.max(WORD_FONT_SIZE_MIN, Math.round(px))
+  );
+  const sel = window.getSelection();
+  const collapsed = !sel || sel.rangeCount === 0 || sel.isCollapsed;
+
+  try {
+    document.execCommand("styleWithCSS", false, "true");
+  } catch {
+    /* ignore */
+  }
+
+  // Cursor sem seleção: prepara estilo para o próximo texto digitado.
+  if (collapsed && sel && sel.rangeCount > 0) {
+    const range = sel.getRangeAt(0);
     const span = document.createElement("span");
-    span.style.fontSize = `${px}px`;
+    span.style.fontSize = `${size}px`;
+    span.appendChild(document.createTextNode("\u200b"));
+    range.insertNode(span);
+    const next = document.createRange();
+    next.setStart(span.firstChild!, 1);
+    next.collapse(true);
+    sel.removeAllRanges();
+    sel.addRange(next);
+    return;
+  }
+
+  const scope = root ?? document;
+  const preexisting = new Set(
+    Array.from(scope.querySelectorAll('font[size="7"]'))
+  );
+  document.execCommand("fontSize", false, "7");
+  scope.querySelectorAll('font[size="7"]').forEach((font) => {
+    if (preexisting.has(font)) return;
+    const span = document.createElement("span");
+    span.style.fontSize = `${size}px`;
     span.innerHTML = font.innerHTML;
     font.parentNode?.replaceChild(span, font);
   });
 }
 
 export function nextFontSize(current: number, dir: 1 | -1): number {
-  const idx = WORD_FONT_SIZES.findIndex((s) => s >= current);
-  const i = idx < 0 ? 1 : idx;
-  return WORD_FONT_SIZES[i + dir] ?? WORD_FONT_SIZES[i];
+  const sizes = WORD_FONT_SIZES as readonly number[];
+  if (dir > 0) {
+    const next = sizes.find((s) => s > current);
+    if (next != null) return next;
+    return Math.min(WORD_FONT_SIZE_MAX, current + 2);
+  }
+  const prev = [...sizes].reverse().find((s) => s < current);
+  if (prev != null) return prev;
+  return Math.max(WORD_FONT_SIZE_MIN, current - 2);
+}
+
+export type WordTextCase =
+  | "upper"
+  | "lower"
+  | "title"
+  | "sentence"
+  | "toggle";
+
+/** Altera maiúsculas/minúsculas do texto selecionado. */
+export function applyWordTextCase(mode: WordTextCase) {
+  const sel = window.getSelection();
+  if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
+  const text = sel.toString();
+  if (!text) return;
+  let next = text;
+  if (mode === "upper") next = text.toLocaleUpperCase("pt-BR");
+  else if (mode === "lower") next = text.toLocaleLowerCase("pt-BR");
+  else if (mode === "title") {
+    next = text
+      .toLocaleLowerCase("pt-BR")
+      .replace(/(^|[\s([{])(\p{L})/gu, (_, a, b) => a + b.toLocaleUpperCase("pt-BR"));
+  } else if (mode === "sentence") {
+    next = text.toLocaleLowerCase("pt-BR").replace(/(^\s*\p{L}|[.!?]\s+\p{L})/gu, (m) =>
+      m.toLocaleUpperCase("pt-BR")
+    );
+  } else if (mode === "toggle") {
+    next = [...text]
+      .map((ch) => {
+        const up = ch.toLocaleUpperCase("pt-BR");
+        const lo = ch.toLocaleLowerCase("pt-BR");
+        if (ch === up && ch !== lo) return lo;
+        if (ch === lo && ch !== up) return up;
+        return ch;
+      })
+      .join("");
+  }
+  document.execCommand("insertText", false, next);
+}
+
+export type WordCopiedFormat = {
+  bold: boolean;
+  italic: boolean;
+  underline: boolean;
+  strike: boolean;
+  fontSize: number;
+  fontFamily: string;
+  color: string;
+  highlight: string | null;
+};
+
+export function captureWordSelectionFormat(): WordCopiedFormat | null {
+  const sel = window.getSelection();
+  if (!sel || sel.rangeCount === 0) return null;
+  const node = sel.anchorNode;
+  const el =
+    node?.nodeType === Node.ELEMENT_NODE
+      ? (node as HTMLElement)
+      : node?.parentElement;
+  if (!el) return null;
+  const cs = getComputedStyle(el);
+  const bg = cs.backgroundColor;
+  const highlight =
+    bg && bg !== "rgba(0, 0, 0, 0)" && bg !== "transparent" ? bg : null;
+  return {
+    bold: cs.fontWeight === "bold" || Number(cs.fontWeight) >= 600,
+    italic: cs.fontStyle === "italic",
+    underline: cs.textDecorationLine.includes("underline"),
+    strike: cs.textDecorationLine.includes("line-through"),
+    fontSize: Math.round(parseFloat(cs.fontSize)) || 12,
+    fontFamily: (cs.fontFamily.split(",")[0] ?? "Calibri").replace(/["']/g, ""),
+    color: cssColorToHex(cs.color) || "#222222",
+    highlight,
+  };
+}
+
+export function applyWordCopiedFormat(fmt: WordCopiedFormat) {
+  const sel = window.getSelection();
+  if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
+  exec("fontName", fmt.fontFamily);
+  applyFontSizePx(fmt.fontSize);
+  if (fmt.bold !== cmdState("bold")) exec("bold");
+  if (fmt.italic !== cmdState("italic")) exec("italic");
+  if (fmt.underline !== cmdState("underline")) exec("underline");
+  if (fmt.strike !== cmdState("strikeThrough")) exec("strikeThrough");
+  exec("foreColor", fmt.color);
+  if (fmt.highlight) {
+    try {
+      document.execCommand("hiliteColor", false, fmt.highlight);
+    } catch {
+      document.execCommand("backColor", false, fmt.highlight);
+    }
+  }
+}
+
+export function applyWordHighlight(color: string | null) {
+  if (!color || color === "transparent") {
+    try {
+      document.execCommand("hiliteColor", false, "transparent");
+    } catch {
+      document.execCommand("backColor", false, "transparent");
+    }
+    return;
+  }
+  try {
+    document.execCommand("hiliteColor", false, color);
+  } catch {
+    document.execCommand("backColor", false, color);
+  }
 }
 
 export function readSelectionFontSize(): number {
@@ -333,6 +494,24 @@ export function readSelectionFormat(): WordSelectionFormat {
     fontSize: readSelectionFontSize(),
     fontFamily: fontRaw || "Calibri",
     color: cssColorToHex(cmdValue("foreColor")) ?? "#000000",
+  };
+}
+
+/** Formatação padrão da faixa (fora do editor / sem foco). */
+export function defaultWordSelectionFormat(
+  bodyFont = "Calibri"
+): WordSelectionFormat {
+  return {
+    bold: false,
+    italic: false,
+    underline: false,
+    strike: false,
+    subscript: false,
+    superscript: false,
+    align: "left",
+    fontSize: 12,
+    fontFamily: bodyFont || "Calibri",
+    color: "#000000",
   };
 }
 
@@ -450,6 +629,105 @@ export function applyBulletMarker(marker: string | null) {
   const li = closestFormatTarget()?.closest("li");
   const ul = li?.closest("ul");
   if (ul) (ul as HTMLElement).style.listStyleType = `"${marker}"`;
+}
+
+/** Lista numerada com estilo (decimal, letras, romanos). */
+export function applyNumberedListStyle(style: string) {
+  const inOl = Boolean(closestFormatTarget()?.closest("ol"));
+  if (!inOl) document.execCommand("insertOrderedList");
+  const li = closestFormatTarget()?.closest("li");
+  const ol = li?.closest("ol") as HTMLElement | null;
+  if (ol) ol.style.listStyleType = style;
+}
+
+/** Lista multinível simples: numera e aumenta o recuo. */
+export function applyMultilevelList() {
+  applyNumberedListStyle("decimal");
+  document.execCommand("indent");
+}
+
+const INDENT_STEP_CM = 0.75;
+
+/** Aumenta/diminui o recuo do parágrafo (ou usa indent/outdent em lista). */
+export function adjustWordIndent(root: HTMLElement, dir: 1 | -1): boolean {
+  const target = closestFormatTarget();
+  if (target?.closest("li")) {
+    document.execCommand(dir > 0 ? "indent" : "outdent");
+    return true;
+  }
+  const cur = readWordParaIndents(root);
+  const nextLeft = Math.max(0, Math.round((cur.leftCm + dir * INDENT_STEP_CM) * 100) / 100);
+  return applyWordParaIndents(root, { ...cur, leftCm: nextLeft });
+}
+
+/** Sombreamento (fundo) do parágrafo. */
+export function applyParagraphShading(color: string | null) {
+  const el = closestFormatTarget()?.closest("p,h1,h2,h3,li,div") as HTMLElement | null;
+  if (!el) return;
+  el.style.backgroundColor = color && color !== "transparent" ? color : "";
+}
+
+/** Ordena alfabéticamente os parágrafos selecionados (ou itens de lista). */
+export function sortWordBlocks(root: HTMLElement): boolean {
+  const sel = window.getSelection();
+  if (!sel || sel.rangeCount === 0) return false;
+  const range = sel.getRangeAt(0);
+  const li = closestFormatTarget()?.closest("li");
+  const list = li?.closest("ul,ol");
+  if (list && root.contains(list)) {
+    const items = Array.from(list.children).filter(
+      (c) => c.tagName === "LI"
+    ) as HTMLElement[];
+    if (items.length < 2) return false;
+    const sorted = items
+      .slice()
+      .sort((a, b) =>
+        (a.textContent ?? "").localeCompare(b.textContent ?? "", "pt", {
+          sensitivity: "base",
+        })
+      );
+    sorted.forEach((item) => list.appendChild(item));
+    return true;
+  }
+
+  const blocks = Array.from(
+    root.querySelectorAll("p,h1,h2,h3")
+  ) as HTMLElement[];
+  const inRange = blocks.filter((b) => {
+    if (!root.contains(b)) return false;
+    if (range.collapsed) {
+      const n = range.startContainer;
+      return n === b || b.contains(n);
+    }
+    try {
+      return range.intersectsNode(b);
+    } catch {
+      return false;
+    }
+  });
+  const target = inRange.length >= 2 ? inRange : blocks.slice(0, Math.min(blocks.length, 8));
+  if (target.length < 2) return false;
+  const parent = target[0]!.parentElement;
+  if (!parent || target.some((b) => b.parentElement !== parent)) return false;
+  const sorted = target
+    .slice()
+    .sort((a, b) =>
+      (a.textContent ?? "").localeCompare(b.textContent ?? "", "pt", {
+        sensitivity: "base",
+      })
+    );
+  const anchor = target[target.length - 1]!.nextSibling;
+  sorted.forEach((b) => parent.insertBefore(b, anchor));
+  return true;
+}
+
+/** Alterna marcas de formatação (¶) no editor. */
+export function toggleWordShowMarks(roots: HTMLElement[]): boolean {
+  const on = !roots.some((r) => r.classList.contains("word-show-marks"));
+  roots.forEach((r) => {
+    r.classList.toggle("word-show-marks", on);
+  });
+  return on;
 }
 
 export function applyInlineTextStyle(css: Record<string, string>) {
@@ -844,6 +1122,131 @@ export function applyWordObjectLayer(el: HTMLElement, dir: 1 | -1) {
   const cur = Number.parseInt(el.style.zIndex || "1", 10);
   const z = Number.isFinite(cur) ? cur : 1;
   el.style.zIndex = String(Math.max(-2, Math.min(20, z + dir)));
+}
+
+export type WordObjPositionId =
+  | "tl"
+  | "tc"
+  | "tr"
+  | "ml"
+  | "mc"
+  | "mr"
+  | "bl"
+  | "bc"
+  | "br";
+
+/** Posição livre na página (como Layout → Posição no Word). */
+export function applyWordObjectPosition(
+  root: HTMLElement,
+  el: HTMLElement,
+  pos: WordObjPositionId
+) {
+  applyWordObjectWrap(el, "front");
+  el.dataset.formAnchor = "page";
+  const pad = 8;
+  const rw = Math.max(1, root.clientWidth);
+  const rh = Math.max(1, root.clientHeight || root.scrollHeight);
+  const ew = Math.max(24, el.offsetWidth || 120);
+  const eh = Math.max(24, el.offsetHeight || 80);
+  const xMap = { l: pad, c: (rw - ew) / 2, r: rw - ew - pad } as const;
+  const yMap = { t: pad, m: (rh - eh) / 2, b: Math.max(pad, rh - eh - pad) } as const;
+  const x = xMap[pos[1] as "l" | "c" | "r"] ?? pad;
+  const y = yMap[pos[0] as "t" | "m" | "b"] ?? pad;
+  applyWordObjectOffset(root, el, x, y);
+}
+
+export type WordObjAlignId = "left" | "center" | "right" | "top" | "middle" | "bottom";
+
+export function applyWordObjectAlign(
+  root: HTMLElement,
+  el: HTMLElement,
+  align: WordObjAlignId
+) {
+  const free = isWordImageFree(el.dataset.wrap);
+  if (!free) {
+    if (align === "left") applyWordObjectWrap(el, "left");
+    else if (align === "right") applyWordObjectWrap(el, "right");
+    else if (align === "center") {
+      applyWordObjectWrap(el, "top");
+      el.style.marginLeft = "auto";
+      el.style.marginRight = "auto";
+    }
+    return;
+  }
+  const rw = Math.max(1, root.clientWidth);
+  const rh = Math.max(1, root.clientHeight || root.scrollHeight);
+  const ew = Math.max(24, el.offsetWidth || 120);
+  const eh = Math.max(24, el.offsetHeight || 80);
+  let left = Number.parseFloat(el.style.left || "0") || 0;
+  let top = Number.parseFloat(el.style.top || "0") || 0;
+  if (align === "left") left = 8;
+  if (align === "center") left = (rw - ew) / 2;
+  if (align === "right") left = rw - ew - 8;
+  if (align === "top") top = 8;
+  if (align === "middle") top = (rh - eh) / 2;
+  if (align === "bottom") top = Math.max(8, rh - eh - 8);
+  applyWordObjectOffset(root, el, left, top);
+}
+
+export function applyWordObjectRotate(el: HTMLElement, degrees: number) {
+  const cur = Number.parseFloat(el.dataset.rotate || "0") || 0;
+  let next = (cur + degrees) % 360;
+  if (next < 0) next += 360;
+  el.dataset.rotate = String(next);
+  const base = (el.style.transform || "")
+    .replace(/rotate\([^)]*\)/g, "")
+    .trim();
+  el.style.transform = `${base} rotate(${next}deg)`.trim();
+}
+
+export function setWordObjectRotateAbsolute(el: HTMLElement, degrees: number) {
+  let next = degrees % 360;
+  if (next < 0) next += 360;
+  el.dataset.rotate = String(next);
+  const base = (el.style.transform || "")
+    .replace(/rotate\([^)]*\)/g, "")
+    .trim();
+  el.style.transform = `${base} rotate(${next}deg)`.trim();
+}
+
+export type WordSelectableObject = {
+  el: HTMLElement;
+  label: string;
+  kind: "image" | "shape" | "textbox";
+};
+
+/** Lista objetos selecionáveis no documento (painel de seleção). */
+export function listWordSelectableObjects(
+  root: HTMLElement | null
+): WordSelectableObject[] {
+  if (!root) return [];
+  const nodes = root.querySelectorAll<HTMLElement>(
+    "img.word-doc-img, .word-shape, .word-textbox"
+  );
+  const out: WordSelectableObject[] = [];
+  let imgN = 0;
+  let shapeN = 0;
+  let boxN = 0;
+  nodes.forEach((el) => {
+    if (el instanceof HTMLImageElement || el.classList.contains("word-doc-img")) {
+      imgN += 1;
+      out.push({ el, kind: "image", label: `Imagem ${imgN}` });
+      return;
+    }
+    if (el.classList.contains("word-textbox")) {
+      boxN += 1;
+      out.push({ el, kind: "textbox", label: `Caixa de texto ${boxN}` });
+      return;
+    }
+    shapeN += 1;
+    const name = el.dataset.shape || "forma";
+    out.push({
+      el,
+      kind: "shape",
+      label: `Forma ${shapeN} (${name})`,
+    });
+  });
+  return out;
 }
 
 const SHAPE_QUICK: Record<string, { fill: string; stroke: string }> = {
