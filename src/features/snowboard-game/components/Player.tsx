@@ -5,6 +5,13 @@ import { useFrame } from "@react-three/fiber";
 import { ContactShadows } from "@react-three/drei";
 import type { Group, Points } from "three";
 import * as THREE from "three";
+import {
+  PLAYER_FRAME_INTERP,
+  PLAYER_LEAN_MAX,
+  PLAYER_SLOPE_TILT_MAX,
+  YAW_MAX,
+} from "../constants";
+import { wrapPi } from "../lib/trickScore";
 import { useSelectedBoard, useSelectedCharacter } from "../useSnowboardLoadout";
 import type { PhysicsRef } from "../useSnowboardPhysics";
 import { useCastShadows } from "../useShadowQuality";
@@ -153,9 +160,8 @@ function AirAura({ physicsRef }: { physicsRef: PhysicsRef }) {
 }
 
 /**
- * root (superfície) → align (normal+yaw)
- *   → board (cola na neve, sem compressão)
- *   → body (só o boneco: lean/tuck/flip)
+ * root → align (terreno + yaw travado) → board / body (lean leve)
+ * Orientação estável: up nunca invertido; yaw ±YAW_MAX; spin no ar só em torno do up.
  */
 export function Player({
   preview = false,
@@ -179,9 +185,10 @@ export function Player({
   const forward = useRef(new THREE.Vector3(0, 0, -1));
   const mat = useRef(new THREE.Matrix4());
   const targetQuat = useRef(new THREE.Quaternion());
+  const spinQuat = useRef(new THREE.Quaternion());
   const leanQuat = useRef(new THREE.Quaternion());
   const torsoQuat = useRef(new THREE.Quaternion());
-  const euler = useRef(new THREE.Euler());
+  const euler = useRef(new THREE.Euler(0, 0, 0, "YXZ"));
   const poseDriveRef = useRef({
     airborne: false,
     airHeight: 0,
@@ -217,13 +224,19 @@ export function Player({
 
     rootRef.current.position.x = p.playerX;
     rootRef.current.position.y = p.playerY;
-    // Avança na montanha (mapa estático) — descida em −Z
     rootRef.current.position.z = -p.worldScroll;
     rootRef.current.rotation.set(0, 0, 0);
 
-    up.current.set(p.normalX, p.normalY, p.normalZ).normalize();
-    const yaw = p.yaw + p.spin;
-    // yaw=0 → nariz da prancha aponta para a descida (−Z)
+    // —— Up do terreno (nunca de cabeça pra baixo) ——
+    up.current.set(p.normalX, p.normalY, p.normalZ);
+    if (up.current.y < 0.2) {
+      up.current.y = Math.max(up.current.y, 0.35);
+    }
+    up.current.normalize();
+    if (up.current.y < 0) up.current.negate();
+
+    // Y: só esquerda/direita (cap GMA turn_cap)
+    const yaw = THREE.MathUtils.clamp(p.yaw, -YAW_MAX, YAW_MAX);
     forwardHint.current.set(Math.sin(yaw), 0, -Math.cos(yaw));
     const dot = forwardHint.current.dot(up.current);
     forwardHint.current.addScaledVector(up.current, -dot);
@@ -232,12 +245,31 @@ export function Player({
     } else {
       forwardHint.current.normalize();
     }
-    right.current.crossVectors(up.current, forwardHint.current).normalize();
+
+    right.current.crossVectors(up.current, forwardHint.current);
+    if (right.current.lengthSq() < 1e-6) {
+      right.current.set(1, 0, 0);
+    } else {
+      right.current.normalize();
+    }
     forward.current.crossVectors(right.current, up.current).normalize();
+
     mat.current.makeBasis(right.current, up.current, forward.current);
+    if (mat.current.determinant() < 0) {
+      right.current.negate();
+      mat.current.makeBasis(right.current, up.current, forward.current);
+    }
     targetQuat.current.setFromRotationMatrix(mat.current);
 
-    // Largada / idle / 1º frame de play: alinha na hora
+    // No ar: spin só em torno do up (não emborca pelo yaw acumulado)
+    if (p.airborne && Math.abs(p.spin) > 1e-4) {
+      spinQuat.current.setFromAxisAngle(up.current, wrapPi(p.spin));
+      targetQuat.current.premultiply(spinQuat.current);
+    }
+
+    const alignLerp =
+      1 - Math.exp(-PLAYER_FRAME_INTERP * (p.airborne ? 0.55 : 1.1) * dt);
+
     if (!playing || !wasPlaying.current) {
       alignRef.current.quaternion.copy(targetQuat.current);
       if (boardRef.current) {
@@ -256,43 +288,54 @@ export function Player({
     }
     wasPlaying.current = playing;
 
-    const alignSpeed = p.airborne ? 5 : 22;
-    alignRef.current.quaternion.slerp(
-      targetQuat.current,
-      1 - Math.exp(-alignSpeed * dt)
-    );
+    alignRef.current.quaternion.slerp(targetQuat.current, alignLerp);
 
-    // Quadril (body) + coluna (torso): carve, não poste reto
-    sway.current += dt * (1.8 + p.speed * 0.08);
+    // —— Corpo: X pitch leve / Z lean leve (nunca flip) ——
+    sway.current += dt * (1.8 + Math.abs(p.speed) * 0.08);
     const idleSway = Math.sin(sway.current) * 0.02 * (p.airborne ? 0.2 : 1);
-    const hipRoll =
-      (p.airborne ? p.cork * 0.45 : p.lean * 0.85) +
-      (!p.airborne ? idleSway : 0);
-    const torsoRoll = p.airborne
-      ? p.cork * 0.55
-      : p.lean * 1.35 + idleSway * 0.4;
-    // Ombros contra o yaw da prancha (GMA)
-    const torsoYaw = p.airborne ? 0 : -p.yaw * 0.55;
-    const pitch =
-      (p.airborne ? p.flip : p.pitch * 0.65) +
-      (!p.airborne ? p.flip * 0.2 : 0);
-
-    euler.current.set(pitch * 0.55, torsoYaw || 0, hipRoll, "XYZ");
-    leanQuat.current.setFromEuler(euler.current);
-    const bodyBlend = p.airborne ? 18 : 11;
-    bodyRef.current.quaternion.slerp(
-      leanQuat.current,
-      1 - Math.exp(-bodyBlend * dt)
+    const lean = THREE.MathUtils.clamp(p.lean, -PLAYER_LEAN_MAX, PLAYER_LEAN_MAX);
+    const hipRoll = THREE.MathUtils.clamp(
+      (p.airborne
+        ? THREE.MathUtils.clamp(p.cork, -0.6, 0.6) * 0.35
+        : lean * 0.55) + (!p.airborne ? idleSway : 0),
+      -PLAYER_LEAN_MAX,
+      PLAYER_LEAN_MAX
     );
+    const torsoRoll = THREE.MathUtils.clamp(
+      p.airborne
+        ? THREE.MathUtils.clamp(p.cork, -0.6, 0.6) * 0.4
+        : lean * 0.75 + idleSway * 0.35,
+      -PLAYER_LEAN_MAX,
+      PLAYER_LEAN_MAX
+    );
+    const torsoYaw = p.airborne
+      ? 0
+      : THREE.MathUtils.clamp(-yaw * 0.35, -0.2, 0.2);
+    const pitch = THREE.MathUtils.clamp(
+      p.airborne
+        ? THREE.MathUtils.clamp(p.flip, -0.85, 0.85) * 0.55
+        : THREE.MathUtils.clamp(p.pitch, -PLAYER_SLOPE_TILT_MAX, PLAYER_SLOPE_TILT_MAX) *
+            0.45 +
+          THREE.MathUtils.clamp(p.flip, -0.35, 0.35) * 0.15,
+      -PLAYER_SLOPE_TILT_MAX,
+      PLAYER_SLOPE_TILT_MAX
+    );
+
+    euler.current.set(pitch, torsoYaw, hipRoll, "YXZ");
+    leanQuat.current.setFromEuler(euler.current);
+    const bodyBlend = 1 - Math.exp(-(p.airborne ? 14 : 11) * dt);
+    bodyRef.current.quaternion.slerp(leanQuat.current, bodyBlend);
 
     if (torsoRef.current) {
-      euler.current.set(pitch * 0.45, p.airborne ? 0 : torsoYaw * 0.6 - p.lean * 0.1, torsoRoll, "XYZ");
-      torsoQuat.current.setFromEuler(euler.current);
-      torsoRef.current.quaternion.slerp(
-        torsoQuat.current,
-        1 - Math.exp(-bodyBlend * dt)
+      euler.current.set(
+        pitch * 0.7,
+        p.airborne ? 0 : torsoYaw * 0.5,
+        torsoRoll,
+        "YXZ"
       );
-      const inside = p.airborne ? 0 : -p.lean * 0.16;
+      torsoQuat.current.setFromEuler(euler.current);
+      torsoRef.current.quaternion.slerp(torsoQuat.current, bodyBlend);
+      const inside = p.airborne ? 0 : -lean * 0.12;
       torsoRef.current.position.x +=
         (inside - torsoRef.current.position.x) * Math.min(1, 10 * dt);
       torsoRef.current.position.y = 0.42;
@@ -308,15 +351,27 @@ export function Player({
 
     if (boardRef.current) {
       boardRef.current.position.set(0, 0, 0);
-      const edge = p.grinding
+      const edge = THREE.MathUtils.clamp(
+        p.grinding
+          ? 0
+          : -lean * 0.18 + p.brake * 0.2 * (yaw >= 0 ? 1 : -1),
+        -0.35,
+        0.35
+      );
+      const tip = p.airborne
         ? 0
-        : -p.lean * 0.22 + p.brake * 0.28 * (p.yaw >= 0 ? 1 : -1);
-      // boarder.braking.board_up_deg / edge_up via tip leve
-      const tip = p.airborne ? 0 : -p.brake * 0.35;
-      boardRef.current.rotation.x +=
-        (tip - boardRef.current.rotation.x) * Math.min(1, 14 * dt);
-      boardRef.current.rotation.z +=
-        (edge - boardRef.current.rotation.z) * Math.min(1, 12 * dt);
+        : THREE.MathUtils.clamp(-p.brake * 0.28, -0.35, 0.1);
+      boardRef.current.rotation.x = THREE.MathUtils.lerp(
+        boardRef.current.rotation.x,
+        tip,
+        Math.min(1, 14 * dt)
+      );
+      boardRef.current.rotation.y = 0;
+      boardRef.current.rotation.z = THREE.MathUtils.lerp(
+        boardRef.current.rotation.z,
+        edge,
+        Math.min(1, 12 * dt)
+      );
       boardRef.current.scale.set(1, 1, 1);
     }
   });

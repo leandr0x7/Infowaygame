@@ -217,6 +217,258 @@ export function deleteWordTable(table: HTMLTableElement): void {
   table.remove();
 }
 
+function caretAtPointLocal(
+  x: number,
+  y: number
+): { node: Node; offset: number } | null {
+  const doc = document as Document & {
+    caretPositionFromPoint?: (
+      x: number,
+      y: number
+    ) => { offsetNode: Node; offset: number } | null;
+    caretRangeFromPoint?: (x: number, y: number) => Range | null;
+  };
+  if (typeof doc.caretPositionFromPoint === "function") {
+    const pos = doc.caretPositionFromPoint(x, y);
+    if (!pos?.offsetNode) return null;
+    return { node: pos.offsetNode, offset: pos.offset };
+  }
+  const range = doc.caretRangeFromPoint?.(x, y);
+  if (!range) return null;
+  return { node: range.startContainer, offset: range.startOffset };
+}
+
+/** Move a tabela para a posição do caret sob o ponteiro (fora da própria tabela). */
+export function moveWordTableToPoint(
+  root: HTMLElement,
+  table: HTMLTableElement,
+  clientX: number,
+  clientY: number
+): boolean {
+  const prevTablePe = table.style.pointerEvents;
+  table.style.pointerEvents = "none";
+  const chrome = document.querySelector(
+    "[data-word-table-chrome]"
+  ) as HTMLElement | null;
+  const prevChromePe = chrome?.style.pointerEvents;
+  if (chrome) chrome.style.pointerEvents = "none";
+
+  try {
+    let caret = caretAtPointLocal(clientX, clientY);
+    if (
+      !caret ||
+      !root.contains(caret.node) ||
+      table.contains(caret.node)
+    ) {
+      const hit = document
+        .elementsFromPoint(clientX, clientY)
+        .find((el) => {
+          if (!(el instanceof Element)) return false;
+          if (!root.contains(el) || table.contains(el)) return false;
+          if (el.closest("[data-word-table-chrome]")) return false;
+          return el.closest("[contenteditable]") === root;
+        });
+      if (!hit) return false;
+      const block =
+        (hit.closest("p,h1,h2,h3,li,div,table") as HTMLElement | null) ??
+        (hit as HTMLElement);
+      if (
+        !block ||
+        !root.contains(block) ||
+        table.contains(block) ||
+        block === table
+      ) {
+        return false;
+      }
+      const br = block.getBoundingClientRect();
+      const before = clientY < br.top + br.height / 2;
+      if (before) block.parentNode?.insertBefore(table, block);
+      else block.parentNode?.insertBefore(table, block.nextSibling);
+      return true;
+    }
+
+    const range = document.createRange();
+    try {
+      range.setStart(caret.node, caret.offset);
+      range.collapse(true);
+    } catch {
+      return false;
+    }
+
+    const marker = document.createElement("span");
+    marker.setAttribute("data-table-drop", "1");
+    try {
+      range.insertNode(marker);
+    } catch {
+      return false;
+    }
+    if (!root.contains(marker) || table.contains(marker)) {
+      marker.remove();
+      return false;
+    }
+    marker.parentNode?.insertBefore(table, marker);
+    marker.remove();
+    return true;
+  } finally {
+    table.style.pointerEvents = prevTablePe;
+    if (chrome) chrome.style.pointerEvents = prevChromePe ?? "";
+  }
+}
+
+function ensureFixedLayout(table: HTMLTableElement) {
+  table.style.tableLayout = "fixed";
+  table.dataset.autofit = "fixed";
+  const w = table.getBoundingClientRect().width;
+  if (w > 0) table.style.width = `${Math.round(w)}px`;
+}
+
+function columnWidthsPx(table: HTMLTableElement): number[] {
+  const cols = wordTableColumnCount(table);
+  const widths = new Array(cols).fill(0);
+  const row = table.rows[0];
+  if (!row) {
+    const tw = table.getBoundingClientRect().width || cols * 80;
+    return new Array(cols).fill(tw / cols);
+  }
+  let idx = 0;
+  for (const cell of Array.from(row.cells)) {
+    const span = cell.colSpan || 1;
+    const w = cell.getBoundingClientRect().width / span;
+    for (let s = 0; s < span; s++) {
+      if (idx < cols) widths[idx++] = w;
+    }
+  }
+  while (idx < cols) {
+    widths[idx++] = 48;
+  }
+  return widths;
+}
+
+function applyColumnWidths(table: HTMLTableElement, widths: number[]) {
+  ensureFixedLayout(table);
+  const total = widths.reduce((a, b) => a + b, 0);
+  table.style.width = `${Math.round(total)}px`;
+  for (const row of Array.from(table.rows)) {
+    let idx = 0;
+    for (const cell of Array.from(row.cells)) {
+      const span = cell.colSpan || 1;
+      let w = 0;
+      for (let s = 0; s < span && idx + s < widths.length; s++) {
+        w += widths[idx + s];
+      }
+      cell.style.width = `${Math.round(w)}px`;
+      idx += span;
+    }
+  }
+}
+
+/** Redimensiona a coluna à esquerda da borda `edgeIndex` (1..cols). */
+export function resizeWordTableColumnAtEdge(
+  table: HTMLTableElement,
+  edgeIndex: number,
+  deltaPx: number
+): void {
+  const widths = columnWidthsPx(table);
+  if (edgeIndex <= 0 || widths.length === 0) return;
+
+  // Borda direita externa: só a última coluna.
+  if (edgeIndex >= widths.length) {
+    const last = widths.length - 1;
+    widths[last] = Math.max(28, widths[last]! + deltaPx);
+    applyColumnWidths(table, widths);
+    return;
+  }
+
+  const left = edgeIndex - 1;
+  const right = edgeIndex;
+  const minW = 28;
+  let d = deltaPx;
+  if (widths[left]! + d < minW) d = minW - widths[left]!;
+  if (widths[right]! - d < minW) d = widths[right]! - minW;
+  widths[left]! += d;
+  widths[right]! -= d;
+  applyColumnWidths(table, widths);
+}
+
+/** Redimensiona a linha acima da borda `edgeIndex` (1..rows). */
+export function resizeWordTableRowAtEdge(
+  table: HTMLTableElement,
+  edgeIndex: number,
+  deltaPx: number
+): void {
+  const rowIndex = Math.min(edgeIndex - 1, table.rows.length - 1);
+  if (rowIndex < 0) return;
+  const row = table.rows[rowIndex];
+  if (!row) return;
+  const h = Math.max(22, Math.round(row.getBoundingClientRect().height + deltaPx));
+  row.style.height = `${h}px`;
+  for (const cell of Array.from(row.cells)) {
+    cell.style.height = `${h}px`;
+  }
+}
+
+/** Redimensiona a caixa da tabela a partir do canto (mantém proporção das colunas/linhas). */
+export type WordTableBoxSnapshot = {
+  widths: number[];
+  rowHeights: number[];
+  width: number;
+  height: number;
+};
+
+export function snapshotWordTableBox(
+  table: HTMLTableElement
+): WordTableBoxSnapshot {
+  const box = table.getBoundingClientRect();
+  return {
+    widths: columnWidthsPx(table),
+    rowHeights: Array.from(table.rows).map(
+      (r) => r.getBoundingClientRect().height
+    ),
+    width: box.width,
+    height: box.height,
+  };
+}
+
+export function resizeWordTableBoxFrom(
+  table: HTMLTableElement,
+  snap: WordTableBoxSnapshot,
+  newWidthPx: number,
+  newHeightPx: number
+): void {
+  if (snap.width < 2 || snap.height < 2) return;
+
+  // Escala uniforme (proporcional) — o canto diagonal não distorce a tabela.
+  const sx = Math.max(40, newWidthPx) / snap.width;
+  const sy = Math.max(40, newHeightPx) / snap.height;
+  const scale = Math.max(0.2, Math.min(5, (sx + sy) / 2));
+
+  applyColumnWidths(
+    table,
+    snap.widths.map((x) => Math.max(28, x * scale))
+  );
+
+  let totalH = 0;
+  Array.from(table.rows).forEach((row, i) => {
+    const nh = Math.max(22, Math.round((snap.rowHeights[i] ?? 28) * scale));
+    totalH += nh;
+    row.style.height = `${nh}px`;
+    for (const cell of Array.from(row.cells)) {
+      cell.style.height = `${nh}px`;
+      cell.style.minHeight = `${nh}px`;
+    }
+  });
+  table.style.height = `${totalH}px`;
+}
+
+/** @deprecated use resizeWordTableBoxFrom + snapshot */
+export function resizeWordTableBox(
+  table: HTMLTableElement,
+  newWidthPx: number,
+  newHeightPx: number
+): void {
+  resizeWordTableBoxFrom(table, snapshotWordTableBox(table), newWidthPx, newHeightPx);
+}
+
 export type WordTableCellAlignH = "left" | "center" | "right";
 export type WordTableCellAlignV = "top" | "middle" | "bottom";
 

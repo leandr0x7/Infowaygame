@@ -28,7 +28,37 @@ export type WordMarginSides = {
 export type WordPaper = "a4" | "letter" | "legal" | "a5" | "a3" | "oficio";
 export type WordColumns = 1 | 2 | 3 | 4 | 5 | 6;
 
-export type WordPageBorder = "none" | "box" | "shadow" | "double";
+export type WordPageBorder =
+  | "none"
+  | "box"
+  | "shadow"
+  | "double"
+  | "three_d"
+  | "custom";
+
+export type WordPageBorderLineStyle =
+  | "solid"
+  | "dashed"
+  | "dotted"
+  | "double"
+  | "dash_dot";
+
+export type WordPageBorderWidthPt =
+  | 0.5
+  | 0.75
+  | 1
+  | 1.5
+  | 2.25
+  | 3
+  | 4.5
+  | 6;
+
+export type WordPageBorderSides = {
+  top: boolean;
+  right: boolean;
+  bottom: boolean;
+  left: boolean;
+};
 
 export type WordThemeId =
   | "office"
@@ -104,6 +134,9 @@ export interface WordDocLayout {
   pageColor: string;
   pageBorder: WordPageBorder;
   pageBorderColor: string;
+  pageBorderLineStyle: WordPageBorderLineStyle;
+  pageBorderWidthPt: WordPageBorderWidthPt;
+  pageBorderSides: WordPageBorderSides;
   theme: WordThemeId;
   headingFont: string;
   bodyFont: string;
@@ -170,6 +203,9 @@ export const DEFAULT_WORD_LAYOUT: WordDocLayout = {
   pageColor: "#ffffff",
   pageBorder: "none",
   pageBorderColor: "#1b4f8a",
+  pageBorderLineStyle: "solid",
+  pageBorderWidthPt: 0.5,
+  pageBorderSides: { top: false, right: false, bottom: false, left: false },
   theme: "office",
   headingFont: "Calibri",
   bodyFont: "Calibri",
@@ -640,24 +676,144 @@ export function loadWordDesignDefault(): Partial<WordDocLayout> | null {
 }
 
 export const WORD_BORDER_FILLS = [
+  { hex: "#000000", label: "Automático" },
   { hex: "#1b4f8a", label: "Azul" },
   { hex: "#222222", label: "Preto" },
   { hex: "#c00000", label: "Vermelho" },
   { hex: "#548235", label: "Verde" },
   { hex: "#7030a0", label: "Roxo" },
+  { hex: "#ed7d31", label: "Laranja" },
+  { hex: "#5b9bd5", label: "Azul claro" },
 ] as const;
 
-export function wordPageBorderCss(
-  style: WordPageBorder,
-  color: string
-): string | undefined {
-  if (style === "none") return undefined;
-  if (style === "double") return `4px double ${color}`;
-  return `2px solid ${color}`;
+export const WORD_PAGE_BORDER_WIDTHS: WordPageBorderWidthPt[] = [
+  0.5, 0.75, 1, 1.5, 2.25, 3, 4.5, 6,
+];
+
+export const WORD_PAGE_BORDER_LINE_STYLES: {
+  id: WordPageBorderLineStyle;
+  label: string;
+}[] = [
+  { id: "solid", label: "Contínua" },
+  { id: "dashed", label: "Tracejada" },
+  { id: "dotted", label: "Pontilhada" },
+  { id: "double", label: "Dupla" },
+  { id: "dash_dot", label: "Traço-ponto" },
+];
+
+export const ALL_PAGE_BORDER_SIDES: WordPageBorderSides = {
+  top: true,
+  right: true,
+  bottom: true,
+  left: true,
+};
+
+export const NO_PAGE_BORDER_SIDES: WordPageBorderSides = {
+  top: false,
+  right: false,
+  bottom: false,
+  left: false,
+};
+
+function borderWidthCss(pt: WordPageBorderWidthPt): string {
+  // 1pt ≈ 1.33px em tela
+  return `${Math.max(1, Math.round(pt * 1.33))}px`;
 }
 
-export function wordPageBoxShadow(style: WordPageBorder): string | undefined {
+function borderLineCss(
+  line: WordPageBorderLineStyle,
+  widthPt: WordPageBorderWidthPt,
+  color: string
+): string {
+  const w = borderWidthCss(widthPt);
+  if (line === "double") return `${Math.max(3, Math.round(widthPt * 2))}px double ${color}`;
+  if (line === "dashed") return `${w} dashed ${color}`;
+  if (line === "dotted") return `${w} dotted ${color}`;
+  if (line === "dash_dot") return `${w} dashed ${color}`;
+  return `${w} solid ${color}`;
+}
+
+export function resolvePageBorderSides(layout: WordDocLayout): WordPageBorderSides {
+  if (layout.pageBorder === "none") return { ...NO_PAGE_BORDER_SIDES };
+  if (layout.pageBorder === "custom") {
+    return layout.pageBorderSides ?? { ...ALL_PAGE_BORDER_SIDES };
+  }
+  return { ...ALL_PAGE_BORDER_SIDES };
+}
+
+export function wordPageBorderCss(
+  layout: Pick<
+    WordDocLayout,
+    | "pageBorder"
+    | "pageBorderColor"
+    | "pageBorderLineStyle"
+    | "pageBorderWidthPt"
+    | "pageBorderSides"
+  >
+): string | undefined {
+  const style = layout.pageBorder;
+  if (style === "none") return undefined;
+  const color = layout.pageBorderColor || "#1b4f8a";
+  const line = layout.pageBorderLineStyle || "solid";
+  const width = layout.pageBorderWidthPt || 0.5;
+  const sides = resolvePageBorderSides(layout as WordDocLayout);
+  if (!sides.top && !sides.right && !sides.bottom && !sides.left) {
+    return undefined;
+  }
+  // Prefer shorthand when all sides match
+  if (sides.top && sides.right && sides.bottom && sides.left) {
+    if (style === "double" || line === "double") {
+      return borderLineCss("double", width, color);
+    }
+    return borderLineCss(line, width, color);
+  }
+  return undefined;
+}
+
+/** Estilos por lado quando a borda é personalizada (nem todos os lados). */
+export function wordPageBorderSideStyles(
+  layout: Pick<
+    WordDocLayout,
+    | "pageBorder"
+    | "pageBorderColor"
+    | "pageBorderLineStyle"
+    | "pageBorderWidthPt"
+    | "pageBorderSides"
+  >
+): {
+  borderTop?: string;
+  borderRight?: string;
+  borderBottom?: string;
+  borderLeft?: string;
+} {
+  if (layout.pageBorder === "none") return {};
+  const sides = resolvePageBorderSides(layout as WordDocLayout);
+  const color = layout.pageBorderColor || "#1b4f8a";
+  const line =
+    layout.pageBorder === "double"
+      ? "double"
+      : layout.pageBorderLineStyle || "solid";
+  const width = layout.pageBorderWidthPt || 0.5;
+  const css = borderLineCss(
+    line as WordPageBorderLineStyle,
+    width,
+    color
+  );
+  return {
+    borderTop: sides.top ? css : "none",
+    borderRight: sides.right ? css : "none",
+    borderBottom: sides.bottom ? css : "none",
+    borderLeft: sides.left ? css : "none",
+  };
+}
+
+export function wordPageBoxShadow(
+  style: WordPageBorder
+): string | undefined {
   if (style === "shadow") return "4px 4px 0 rgba(0,0,0,0.28)";
+  if (style === "three_d") {
+    return "inset 0 0 0 1px rgba(255,255,255,0.7), 3px 3px 0 rgba(0,0,0,0.22)";
+  }
   return "0 2px 10px rgba(0,0,0,0.22)";
 }
 
@@ -777,7 +933,42 @@ export function normalizeWordLayout(raw: unknown): WordDocLayout {
     ? (o.paper as WordPaper)
     : "a4";
   const cols = Number(o.columns);
-  const borders: WordPageBorder[] = ["none", "box", "shadow", "double"];
+  const borders: WordPageBorder[] = [
+    "none",
+    "box",
+    "shadow",
+    "double",
+    "three_d",
+    "custom",
+  ];
+  const lineStyles: WordPageBorderLineStyle[] = [
+    "solid",
+    "dashed",
+    "dotted",
+    "double",
+    "dash_dot",
+  ];
+  const pageBorderLineStyle = lineStyles.includes(
+    o.pageBorderLineStyle as WordPageBorderLineStyle
+  )
+    ? (o.pageBorderLineStyle as WordPageBorderLineStyle)
+    : "solid";
+  const widthRaw = Number(o.pageBorderWidthPt);
+  const pageBorderWidthPt = (
+    WORD_PAGE_BORDER_WIDTHS as number[]
+  ).includes(widthRaw)
+    ? (widthRaw as WordPageBorderWidthPt)
+    : 0.5;
+  const sidesRaw =
+    o.pageBorderSides && typeof o.pageBorderSides === "object"
+      ? (o.pageBorderSides as Record<string, unknown>)
+      : null;
+  const pageBorderSides: WordPageBorderSides = {
+    top: sidesRaw ? sidesRaw.top === true : false,
+    right: sidesRaw ? sidesRaw.right === true : false,
+    bottom: sidesRaw ? sidesRaw.bottom === true : false,
+    left: sidesRaw ? sidesRaw.left === true : false,
+  };
   const themes = WORD_DOC_THEMES.map((t) => t.id);
   const theme = themes.includes(o.theme as WordThemeId)
     ? (o.theme as WordThemeId)
@@ -870,6 +1061,14 @@ export function normalizeWordLayout(raw: unknown): WordDocLayout {
       o.pageBorderColor,
       DEFAULT_WORD_LAYOUT.pageBorderColor
     ),
+    pageBorderLineStyle,
+    pageBorderWidthPt,
+    pageBorderSides:
+      borders.includes(o.pageBorder as WordPageBorder) &&
+      (o.pageBorder as WordPageBorder) !== "none" &&
+      (o.pageBorder as WordPageBorder) !== "custom"
+        ? { ...ALL_PAGE_BORDER_SIDES }
+        : pageBorderSides,
     theme,
     headingFont:
       typeof o.headingFont === "string" && o.headingFont.trim()

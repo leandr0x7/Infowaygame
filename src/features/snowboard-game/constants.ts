@@ -78,10 +78,10 @@ export const PISTE_HALF_WIDTH = 22;
 
 export const MIN_SPEED = 0;
 export const STOP_SPEED = 0.28;
-/** ~260 km/h com SPEED_TO_KMH (estilo GMA em descidas íngremes) */
-export const MAX_SPEED = 93;
-/** Largada parado — sem “motor”; movimento vem de descida / rebolada */
-export const INITIAL_SPEED = 0;
+/** ~280 km/h com SPEED_TO_KMH em faces íngremes */
+export const MAX_SPEED = 100;
+/** Empurrão inicial — sai da largada já na face (sem ficar parado) */
+export const INITIAL_SPEED = 14;
 export const SPEED_TO_KMH = 2.8;
 
 /**
@@ -89,14 +89,23 @@ export const SPEED_TO_KMH = 2.8;
  * Acelera até `TURN_GROUND_MAX_RAD`; desacelera com `GROUND_DECELERATION`.
  */
 export const STEER_RATE = TURN_GROUND_MAX_RAD * 2.05;
-/** Yaw livre (±180°) — aponta pra cima da montanha / volta o caminho */
-export const YAW_MAX = Math.PI;
+/**
+ * Cap de virada no solo — GMA `turn_cap_deg` (~30° standard / 50° sharp).
+ * ±π/4 evita acumular yaw até inverter o personagem.
+ */
+export const YAW_MAX = Math.PI / 4;
+/** Lean corporal (roll) — leve, nunca flip */
+export const PLAYER_LEAN_MAX = 0.55;
+/** Inclinação máx. acompanhando o terreno (pitch/roll da normal) */
+export const PLAYER_SLOPE_TILT_MAX = 0.85;
+/** player.frame_interpolation — base do slerp visual */
+export const PLAYER_FRAME_INTERP = 10;
 /** Fallback expo — o loop aplica ground_deceleration linear no solo */
 export const YAW_DAMP = 1.25;
 export const STEER_SMOOTH = 7.2;
 
-/** Atrito base no chão — sem puxar sozinho; só desacelera */
-export const DRAG = GROUND_FRICTION_BASE * 0.22;
+/** Atrito base no chão — baixo pra manter velocidade na face */
+export const DRAG = GROUND_FRICTION_BASE * 0.12;
 export const CUT_PENALTY = 0.95;
 /** Freio hockey automático — leve; freio forte só no S/pull */
 export const SIDE_BRAKE = BREAKING_POWER * 0.28;
@@ -115,6 +124,11 @@ export const POP_CHARGE_MIN = 0.18;
 export const POP_IMPULSE_MIN = JUMP_STRENGTH;
 export const POP_IMPULSE_MAX = JUMP_STRENGTH * 1.55;
 export const POP_CROUCH = 0.42;
+/**
+ * Fração do impulso vertical convertida em empurrão horizontal no nariz
+ * (pulo segue o lado pra onde a prancha aponta).
+ */
+export const POP_FORWARD_FRAC = 0.55;
 
 /**
  * Controles touch: Esq+Dir juntos = pulo; alternar (rebolada) = impulso pra frente.
@@ -169,18 +183,18 @@ export const COMBO_MULT_STEP = 0.2;
 export const COMBO_MULT_MAX = 4;
 
 export const CHUNK_LENGTH = 56;
-export const CHUNK_COUNT = 8;
-export const CHUNK_WIDTH = 320;
-export const HEIGHT_AMP = 2.45;
+export const CHUNK_COUNT = 12;
+export const CHUNK_WIDTH = 360;
+export const HEIGHT_AMP = 3.8;
 
 export const PLAYER_GROUND_OFFSET = 0.28;
 /** Altura do deck da prancha (pés do personagem) */
 export const BOARD_DECK_Y = 0.08;
-/** Distância downhill inicial (hmZ) — largada em prateleira mais plana */
+/** Distância downhill inicial (hmZ) — largada no alto da face */
 export const START_SCROLL = 82;
 
 /** Distância da descida até a chegada (vale / estação). */
-export const RUN_FINISH_SCROLL = START_SCROLL + 420;
+export const RUN_FINISH_SCROLL = START_SCROLL + 480;
 export const RUN_PLAZA_END = RUN_FINISH_SCROLL + 18;
 export const LIFT_DURATION_SEC = 9.5;
 export const LIFT_BOARD_MAX_SPEED = 5.5;
@@ -192,11 +206,11 @@ export const SKID_STEER_THRESH = 0.78;
 export const EDGE_PRESSURE = 0.95;
 /**
  * Gravidade ao longo da prancha (GMA): só acelera se o nariz aponta pra baixo.
- * Sem piso mínimo — no plano/subida não há “motor”.
+ * Valor alto = sensação de descida de montanha.
  */
-export const FALL_LINE_GRAVITY = 28;
+export const FALL_LINE_GRAVITY = 48;
 /** Amostra de altura à frente da prancha p/ calcular grade */
-export const BOARD_GRADE_LOOKAHEAD = 2.6;
+export const BOARD_GRADE_LOOKAHEAD = 3.2;
 
 export const TUCK_SPEED_BONUS = 1.2;
 export const MANEUVER_COOLDOWN = 0.55;

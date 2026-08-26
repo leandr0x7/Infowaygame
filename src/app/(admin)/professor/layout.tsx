@@ -31,6 +31,7 @@ export default async function AdminLayout({
   const items: PanelNavItem[] = [
     { href: "/professor", label: "Painel", icon: "dashboard", exact: true },
     { href: "/professor/atividades", label: "Atividades", icon: "clipboard" },
+    { href: "/professor/liberar", label: "Liberar aulas", icon: "key" },
     { href: "/professor/turmas", label: "Turmas", icon: "users" },
   ];
 

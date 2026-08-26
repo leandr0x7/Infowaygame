@@ -251,6 +251,24 @@ export function withFormatSelection(root: HTMLElement, run: () => void) {
 }
 
 export function exec(command: string, value?: string) {
+  const sel = window.getSelection();
+  const hasText =
+    !!sel &&
+    sel.rangeCount > 0 &&
+    !sel.isCollapsed &&
+    (sel.toString()?.length ?? 0) > 0;
+
+  // Com seleção parcial (mesma linha / estilos mistos), aplica via span
+  // para o novo estilo sobrescrever o que já existe no trecho.
+  if (hasText && command === "foreColor" && value) {
+    applyInlineTextStyle({ color: value });
+    return;
+  }
+  if (hasText && command === "fontName" && value) {
+    applyInlineTextStyle({ fontFamily: `"${value}", sans-serif` });
+    return;
+  }
+
   try {
     if (
       command === "fontName" ||
@@ -292,6 +310,12 @@ export function applyFontSizePx(px: number, root?: ParentNode) {
     next.collapse(true);
     sel.removeAllRanges();
     sel.addRange(next);
+    return;
+  }
+
+  // Seleção com texto: wrap com span (respeita trechos já estilizados na linha).
+  if (!collapsed) {
+    applyInlineTextStyle({ fontSize: `${size}px` });
     return;
   }
 
@@ -405,28 +429,108 @@ export function applyWordCopiedFormat(fmt: WordCopiedFormat) {
   if (fmt.underline !== cmdState("underline")) exec("underline");
   if (fmt.strike !== cmdState("strikeThrough")) exec("strikeThrough");
   exec("foreColor", fmt.color);
-  if (fmt.highlight) {
-    try {
-      document.execCommand("hiliteColor", false, fmt.highlight);
-    } catch {
-      document.execCommand("backColor", false, fmt.highlight);
-    }
-  }
+  if (fmt.highlight) applyWordHighlight(fmt.highlight);
 }
 
+/**
+ * Fundo só no trecho selecionado (caractere a caractere).
+ * Adapta-se ao tamanho da fonte (padding em em) e cobre o glifo inteiro.
+ */
 export function applyWordHighlight(color: string | null) {
+  const sel = window.getSelection();
+  if (!sel || sel.rangeCount === 0) return;
+  const range = sel.getRangeAt(0);
+
   if (!color || color === "transparent") {
+    clearBackgroundInRange(range);
+    return;
+  }
+
+  if (range.collapsed) {
+    const span = document.createElement("span");
+    paintWordShading(span, color);
+    span.appendChild(document.createTextNode("\u200b"));
+    range.insertNode(span);
+    const next = document.createRange();
+    next.setStart(span.firstChild!, 1);
+    next.collapse(true);
+    sel.removeAllRanges();
+    sel.addRange(next);
+    return;
+  }
+
+  applyInlineTextStyle({ backgroundColor: color });
+}
+
+/** Estilo visual do sombreamento: cresce/encolhe com a fonte e cobre o texto. */
+export function paintWordShading(el: HTMLElement, color: string) {
+  el.classList.add("word-shading");
+  el.style.backgroundColor = color;
+  el.style.setProperty("-webkit-box-decoration-break", "clone");
+  el.style.boxDecorationBreak = "clone";
+  // em → acompanha font-size; cobre ascendentes/descendentes (g, j, y…)
+  el.style.padding = "0.18em 0.1em";
+  el.style.margin = "0";
+  el.style.borderRadius = "0";
+  el.style.lineHeight = "inherit";
+  el.style.verticalAlign = "baseline";
+  el.style.display = "inline";
+}
+
+function clearWordShadingStyles(el: HTMLElement) {
+  el.classList.remove("word-shading");
+  if (el.style.backgroundColor) el.style.backgroundColor = "";
+  if (el.hasAttribute("bgcolor")) el.removeAttribute("bgcolor");
+  el.style.removeProperty("padding");
+  el.style.removeProperty("-webkit-box-decoration-break");
+  el.style.removeProperty("box-decoration-break");
+}
+
+function clearBackgroundInRange(range: Range) {
+  const sel = window.getSelection();
+  const clearEl = (el: HTMLElement) => clearWordShadingStyles(el);
+
+  if (range.collapsed) {
+    const el =
+      range.startContainer.nodeType === Node.ELEMENT_NODE
+        ? (range.startContainer as HTMLElement)
+        : range.startContainer.parentElement;
+    let cur: HTMLElement | null = el;
+    while (cur && !cur.isContentEditable) {
+      clearEl(cur);
+      if (cur.matches("p,h1,h2,h3,li,td,th,div")) break;
+      cur = cur.parentElement;
+    }
     try {
+      document.execCommand("styleWithCSS", false, "true");
       document.execCommand("hiliteColor", false, "transparent");
     } catch {
-      document.execCommand("backColor", false, "transparent");
+      /* ignore */
     }
     return;
   }
+
+  const ancestor = range.commonAncestorContainer;
+  const rootEl =
+    ancestor.nodeType === Node.ELEMENT_NODE
+      ? (ancestor as HTMLElement)
+      : ancestor.parentElement;
+  if (rootEl) {
+    clearEl(rootEl);
+    rootEl.querySelectorAll<HTMLElement>("*").forEach((el) => {
+      try {
+        if (sel?.containsNode(el, true)) clearEl(el);
+      } catch {
+        /* containsNode pode falhar em alguns nós */
+      }
+    });
+  }
+
   try {
-    document.execCommand("hiliteColor", false, color);
+    document.execCommand("styleWithCSS", false, "true");
+    document.execCommand("hiliteColor", false, "transparent");
   } catch {
-    document.execCommand("backColor", false, color);
+    /* ignore */
   }
 }
 
@@ -660,11 +764,17 @@ export function adjustWordIndent(root: HTMLElement, dir: 1 | -1): boolean {
   return applyWordParaIndents(root, { ...cur, leftCm: nextLeft });
 }
 
-/** Sombreamento (fundo) do parágrafo. */
+/**
+ * Sombreamento do trecho selecionado (não do parágrafo inteiro).
+ * Uma letra selecionada → fundo só nessa letra.
+ */
 export function applyParagraphShading(color: string | null) {
-  const el = closestFormatTarget()?.closest("p,h1,h2,h3,li,div") as HTMLElement | null;
-  if (!el) return;
-  el.style.backgroundColor = color && color !== "transparent" ? color : "";
+  // Remove sombreamento legado aplicado no bloco inteiro.
+  const block = closestFormatTarget()?.closest(
+    "p,h1,h2,h3,li,div"
+  ) as HTMLElement | null;
+  if (block?.style.backgroundColor) block.style.backgroundColor = "";
+  applyWordHighlight(color);
 }
 
 /** Ordena alfabéticamente os parágrafos selecionados (ou itens de lista). */
@@ -734,19 +844,109 @@ export function applyInlineTextStyle(css: Record<string, string>) {
   const sel = window.getSelection();
   if (!sel || sel.rangeCount === 0) return;
   const range = sel.getRangeAt(0);
-  if (range.collapsed) return;
-  const span = document.createElement("span");
-  applyCssRecord(span, css);
-  try {
-    range.surroundContents(span);
-  } catch {
-    span.appendChild(range.extractContents());
+  const isShading = Boolean(css.backgroundColor);
+
+  // Cursor sem seleção: prepara estilo para o próximo texto digitado na mesma linha.
+  if (range.collapsed) {
+    const span = document.createElement("span");
+    if (isShading && css.backgroundColor) {
+      paintWordShading(span, css.backgroundColor);
+    } else {
+      applyCssRecord(span, css);
+    }
+    span.appendChild(document.createTextNode("\u200b"));
     range.insertNode(span);
     const next = document.createRange();
-    next.selectNodeContents(span);
+    next.setStart(span.firstChild!, 1);
+    next.collapse(true);
     sel.removeAllRanges();
     sel.addRange(next);
+    return;
   }
+
+  const span = document.createElement("span");
+  if (isShading && css.backgroundColor) {
+    paintWordShading(span, css.backgroundColor);
+  } else {
+    applyCssRecord(span, css);
+  }
+
+  // Sempre extract+insert: funciona com seleção parcial sobre spans já estilizados.
+  let contents: DocumentFragment;
+  try {
+    contents = range.extractContents();
+  } catch {
+    try {
+      range.surroundContents(span);
+      const next = document.createRange();
+      next.selectNodeContents(span);
+      sel.removeAllRanges();
+      sel.addRange(next);
+      return;
+    } catch {
+      return;
+    }
+  }
+
+  // Remove propriedades conflitantes nos descendentes para o novo estilo prevalecer.
+  stripConflictingInlineStyles(contents, css);
+  span.appendChild(contents);
+  range.insertNode(span);
+
+  // Une nós de texto vizinhos e limpa spans vazios gerados pelo split.
+  span.normalize();
+  const parent = span.parentElement;
+  parent?.normalize();
+
+  const next = document.createRange();
+  next.selectNodeContents(span);
+  sel.removeAllRanges();
+  sel.addRange(next);
+}
+
+/** Limpa nos filhos as mesmas props que estamos aplicando no wrapper. */
+function stripConflictingInlineStyles(
+  root: DocumentFragment | HTMLElement,
+  css: Record<string, string>
+) {
+  const clearOn = (el: HTMLElement) => {
+    if (css.backgroundColor != null) {
+      clearWordShadingStyles(el);
+    }
+    if (css.color != null) {
+      el.style.color = "";
+      if (el.tagName === "FONT" && el.hasAttribute("color")) {
+        el.removeAttribute("color");
+      }
+    }
+    if (css.fontSize != null) {
+      el.style.fontSize = "";
+      if (el.tagName === "FONT" && el.hasAttribute("size")) {
+        el.removeAttribute("size");
+      }
+    }
+    if (css.fontFamily != null) {
+      el.style.fontFamily = "";
+      if (el.tagName === "FONT" && el.hasAttribute("face")) {
+        el.removeAttribute("face");
+      }
+    }
+    if (css.fontWeight != null) el.style.fontWeight = "";
+    if (css.fontStyle != null) el.style.fontStyle = "";
+    if (css.textDecoration != null || css.textDecorationLine != null) {
+      el.style.textDecoration = "";
+      el.style.textDecorationLine = "";
+      el.style.textDecorationStyle = "";
+    }
+  };
+
+  const walk = (node: Node) => {
+    if (node.nodeType === Node.ELEMENT_NODE) {
+      clearOn(node as HTMLElement);
+      Array.from(node.childNodes).forEach(walk);
+    }
+  };
+  Array.from(root.childNodes).forEach(walk);
 }
 
 export type WordImgWrap =
@@ -1329,6 +1529,45 @@ export function applyWordGalleryStyle(
   id: WordGalleryStyleId,
   root?: HTMLElement | null
 ) {
+  const sel = window.getSelection();
+  const hasText =
+    !!sel &&
+    sel.rangeCount > 0 &&
+    !sel.isCollapsed &&
+    (sel.toString()?.length ?? 0) > 0;
+
+  /** Estilos de caractere: com seleção parcial, não forçam o parágrafo inteiro. */
+  const charStyles: Partial<Record<WordGalleryStyleId, Record<string, string>>> =
+    {
+      strong: { fontWeight: "bold" },
+      emphasis: { fontStyle: "italic" },
+      "subtle-emphasis": { fontStyle: "italic", color: "#5a5a5a" },
+      "intense-emphasis": {
+        fontStyle: "italic",
+        fontWeight: "bold",
+        color: "#2b579a",
+      },
+      "book-title": { fontWeight: "bold", fontStyle: "italic" },
+      "subtle-ref": {
+        fontSize: "9pt",
+        letterSpacing: "0.06em",
+        textTransform: "uppercase",
+        color: "#666",
+      },
+      "intense-ref": {
+        fontSize: "9pt",
+        fontWeight: "bold",
+        letterSpacing: "0.06em",
+        textTransform: "uppercase",
+        color: "#2b579a",
+      },
+    };
+
+  if (hasText && charStyles[id]) {
+    applyInlineTextStyle(charStyles[id]!);
+    return;
+  }
+
   const mapFormat: Partial<Record<WordGalleryStyleId, string>> = {
     normal: "P",
     "no-spacing": "P",
@@ -1443,6 +1682,23 @@ export function applyWordCustomStyle(
   },
   root?: HTMLElement | null
 ) {
+  const sel = window.getSelection();
+  const hasText =
+    !!sel &&
+    sel.rangeCount > 0 &&
+    !sel.isCollapsed &&
+    (sel.toString()?.length ?? 0) > 0;
+
+  if (hasText) {
+    exec("fontName", style.fontFamily);
+    applyFontSizePx(style.fontSize, root ?? undefined);
+    exec("foreColor", style.color);
+    if (style.bold !== cmdState("bold")) exec("bold");
+    if (style.italic !== cmdState("italic")) exec("italic");
+    if (style.underline !== cmdState("underline")) exec("underline");
+    return;
+  }
+
   exec("formatBlock", "P");
   const block = currentStyleBlock(root);
   if (!block) return;

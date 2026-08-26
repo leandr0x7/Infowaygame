@@ -3,7 +3,7 @@ import { createClient, getSessionUser } from "@/lib/supabase/server";
 import { fetchProfessorAlunosChecklist } from "@/lib/data/professor-alunos-checklist";
 import { Card } from "@/components/ui/Card";
 import Link from "next/link";
-import { ClipboardList, Users } from "@/lib/icons/game";
+import { ClipboardList, Lock, Users } from "@/lib/icons/game";
 
 export default async function ProfessorDashboardPage() {
   const user = await getSessionUser();
@@ -48,6 +48,19 @@ export default async function ProfessorDashboardPage() {
               <p className="font-semibold">Entregas e respostas</p>
               <p className="text-sm text-muted">
                 Ver o que cada aluno enviou nas atividades
+              </p>
+            </div>
+          </Card>
+        </Link>
+        <Link href="/professor/liberar">
+          <Card className="flex items-start gap-3 p-4 hover:border-accent/50 transition-colors h-full">
+            <div className="h-10 w-10 rounded-xl bg-accent/10 flex items-center justify-center shrink-0">
+              <Lock size={20} className="text-accent" />
+            </div>
+            <div>
+              <p className="font-semibold">Liberar até a aula</p>
+              <p className="text-sm text-muted">
+                Libera e marca entregues só na turma escolhida
               </p>
             </div>
           </Card>

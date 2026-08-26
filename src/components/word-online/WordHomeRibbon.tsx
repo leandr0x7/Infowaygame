@@ -246,13 +246,46 @@ export function WordHomeRibbon({
                 <MenuItem
                   onClick={() => {
                     setOpen(null);
-                    apply(() => {
+                    void (async () => {
                       try {
-                        document.execCommand("paste");
+                        if (navigator.clipboard?.read) {
+                          const items = await navigator.clipboard.read();
+                          for (const item of items) {
+                            if (item.types.includes("text/html")) {
+                              const html = await (
+                                await item.getType("text/html")
+                              ).text();
+                              if (html.trim()) {
+                                apply(
+                                  () =>
+                                    document.execCommand(
+                                      "insertHTML",
+                                      false,
+                                      html
+                                    ),
+                                  "insert"
+                                );
+                                return;
+                              }
+                            }
+                          }
+                        }
+                        const text = await navigator.clipboard.readText();
+                        if (text) {
+                          apply(() => exec("insertText", text), "insert");
+                          return;
+                        }
                       } catch {
-                        /* clipboard pode exigir permissão */
+                        /* permissão / API */
                       }
-                    }, "insert");
+                      apply(() => {
+                        try {
+                          document.execCommand("paste");
+                        } catch {
+                          /* clipboard pode exigir permissão */
+                        }
+                      }, "insert");
+                    })();
                   }}
                 >
                   Colar
@@ -1033,7 +1066,7 @@ export function WordHomeRibbon({
                 <Menu side="right" scroll minWidthClass="min-w-[12rem]">
                   <MenuItem
                     onClick={() => {
-                      apply(() => applyParagraphShading(null), "block");
+                      apply(() => applyParagraphShading(null));
                       setOpen(null);
                     }}
                   >
@@ -1048,7 +1081,7 @@ export function WordHomeRibbon({
                         onPointerDown={keepWordFocus}
                         onMouseDown={keepWordFocus}
                         onClick={() => {
-                          apply(() => applyParagraphShading(hex), "block");
+                          apply(() => applyParagraphShading(hex));
                           setOpen(null);
                         }}
                         className="h-4 w-4 rounded-sm border border-[#bbb]"
@@ -1197,10 +1230,7 @@ export function WordHomeRibbon({
                     onPointerDown={keepWordFocus}
                     onMouseDown={keepWordFocus}
                     onClick={() => {
-                      apply(
-                        (root) => applyWordGalleryStyle(s.id, root),
-                        "block"
-                      );
+                      apply((root) => applyWordGalleryStyle(s.id, root));
                       setOpen(null);
                       setCreating(false);
                       setStyleFilterOpen(false);
@@ -1232,10 +1262,7 @@ export function WordHomeRibbon({
                       onPointerDown={keepWordFocus}
                       onMouseDown={keepWordFocus}
                       onClick={() => {
-                        apply(
-                          (root) => applyWordCustomStyle(s, root),
-                          "block"
-                        );
+                        apply((root) => applyWordCustomStyle(s, root));
                         setOpen(null);
                         setCreating(false);
                         setStyleFilterOpen(false);

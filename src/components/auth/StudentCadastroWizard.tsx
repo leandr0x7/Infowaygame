@@ -497,6 +497,9 @@ export function StudentCadastroWizard({
                 {form.username
                   ? `@${form.username}`
                   : "Preencha o nome completo para gerar"}
+                {form.username.includes(".")
+                  ? " · ponto + inicial porque esse nome já existia"
+                  : ""}
               </p>
             </div>
             <Input

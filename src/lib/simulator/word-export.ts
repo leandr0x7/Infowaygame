@@ -117,7 +117,7 @@ export function wrapWordHtmlFile(
   const safe = xmlEscape(titulo.replace(/</g, ""));
   const { w, h } = paperSizeMm(layout.paper, layout.orientation);
   const m = resolveWordMargins(layout);
-  const border = wordPageBorderCss(layout.pageBorder, layout.pageBorderColor);
+  const border = wordPageBorderCss(layout);
   const bodyInner = opts?.filtered ? stripScripts(inner) : inner;
   return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="pt-BR">
 <head><meta charset="utf-8"/><title>${safe}</title>

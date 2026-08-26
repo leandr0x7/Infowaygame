@@ -150,13 +150,16 @@ function fillChunkGeometry(geo: THREE.BufferGeometry, worldCenterZ: number) {
   pos.needsUpdate = true;
   colors.needsUpdate = true;
   geo.computeVertexNormals();
+  // Obrigatório após deslocar Y: senão o frustum culling usa o bounds
+  // do plano flat e os chunks somem (buracos / “através do gelo”).
+  geo.computeBoundingBox();
+  geo.computeBoundingSphere();
 }
 
 function makeChunkGeometry(worldCenterZ: number): THREE.BufferGeometry {
-  // DESCENT_ONLY: malha mais leve; senão subdivisão alta estilo GMA
-  // Com pista larga (CHUNK 320), precisa de mais segs senão fica “quadrado”
-  const segX = DESCENT_ONLY ? 56 : 96;
-  const segZ = DESCENT_ONLY ? 28 : 48;
+  // Malha densa o bastante pra face íngreme (sem buracos entre triângulos)
+  const segX = DESCENT_ONLY ? 80 : 112;
+  const segZ = DESCENT_ONLY ? 40 : 56;
   const geo = new THREE.PlaneGeometry(CHUNK_WIDTH, CHUNK_LENGTH, segX, segZ);
   geo.rotateX(-Math.PI / 2);
   fillChunkGeometry(geo, worldCenterZ);
@@ -256,13 +259,13 @@ function SlopeChunks({
     }
     wasPlaying.current = playing;
 
+    // Também um chunk atrás (i=0 relativo a base-1) pra câmera atrás não ver buraco
     for (let i = 0; i < CHUNK_COUNT; i++) {
       const mesh = meshes.current[i];
       const geo = geos.current[i];
       if (!mesh || !geo) continue;
 
-      // Segmentos à frente + um sob os pés (descida −Z)
-      const seg = base + i;
+      const seg = base - 1 + i;
       const threeCenter = -seg * CHUNK_LENGTH;
       if (worldCenters.current[i] !== threeCenter) {
         worldCenters.current[i] = threeCenter;
@@ -274,13 +277,19 @@ function SlopeChunks({
 
   return (
     <>
+      {/* Fundo bem abaixo da montanha — não atravessa a neve */}
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}
-        position={[0, -14, -60]}
+        position={[0, -420, -200]}
         receiveShadow
       >
-        <planeGeometry args={[160, 400]} />
-        <meshStandardMaterial color="#c8d8e8" roughness={1} metalness={0} side={THREE.DoubleSide} />
+        <planeGeometry args={[420, 900]} />
+        <meshStandardMaterial
+          color="#9eb0c8"
+          roughness={1}
+          metalness={0}
+          side={THREE.DoubleSide}
+        />
       </mesh>
       {geos.current.map((geo, i) => (
         <mesh
@@ -290,15 +299,18 @@ function SlopeChunks({
           }}
           geometry={geo}
           position={[0, 0, worldCenters.current[i]!]}
+          frustumCulled
           castShadow
           receiveShadow
         >
           <meshStandardMaterial
             vertexColors
-            roughness={0.9}
+            roughness={0.92}
             metalness={0}
-            envMapIntensity={0.35}
+            envMapIntensity={0.28}
             side={THREE.DoubleSide}
+            depthWrite
+            transparent={false}
           />
         </mesh>
       ))}

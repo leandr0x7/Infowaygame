@@ -421,14 +421,14 @@ export default function PerfilPage() {
         tagTone={tagTone}
         molduraCssClass={molduraCss}
       />
-      {profile.codigo_aluno && (
-        <CodigoAlunoCard codigo={profile.codigo_aluno} isOwn />
-      )}
       <ProfileBioBlock
         bio={profile.bio}
         isOwn
         onBioChange={handleBioChange}
       />
+      {profile.codigo_aluno && (
+        <CodigoAlunoCard codigo={profile.codigo_aluno} isOwn />
+      )}
 
       <ProfileFriendsSection profileId={profile.id} isOwn />
       <StatsGrid

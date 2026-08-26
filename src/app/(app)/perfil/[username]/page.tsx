@@ -241,10 +241,10 @@ export default function PerfilPublicoPage() {
         tagTone={tagTone}
         molduraCssClass={molduraCss}
       />
+      <ProfileBioBlock bio={profile.bio} />
       {profile.codigo_aluno && (
         <CodigoAlunoCard codigo={profile.codigo_aluno} isOwn={false} />
       )}
-      <ProfileBioBlock bio={profile.bio} />
       <PublicProfileActions
         profileId={profile.id}
         username={profile.username}

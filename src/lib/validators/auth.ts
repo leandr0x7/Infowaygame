@@ -19,7 +19,10 @@ export const cadastroSchema = z.object({
     .string()
     .min(3, "Mínimo 3 caracteres")
     .max(20)
-    .regex(/^[a-z0-9_]+$/, "Use apenas letras minúsculas, números e _"),
+    .regex(
+      /^(?:[a-z0-9_]{3,20}|[a-z0-9_]{2,18}\.[a-z0-9_]{1,17})$/,
+      "Use letras minúsculas, números, _ ou um ponto (ex.: joaopedro.s)"
+    ),
   inviteCode: z.string().min(4, "Código inválido"),
   turmaId: z.string().uuid().optional().nullable().or(z.literal("")),
 });

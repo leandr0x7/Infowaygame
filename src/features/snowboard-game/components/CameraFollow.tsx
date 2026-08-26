@@ -119,7 +119,10 @@ export function CameraFollow({ physicsRef, playing }: CameraFollowProps) {
 
     const speed01 = playing ? Math.min(1, p.speed / MAX_SPEED) : 0;
     const targetHeading = playing
-      ? p.yaw + (p.airborne ? p.spin * 0.18 : 0)
+      ? THREE.MathUtils.clamp(p.yaw, -Math.PI / 4, Math.PI / 4) +
+        (p.airborne
+          ? THREE.MathUtils.clamp(p.spin * 0.18, -Math.PI / 4, Math.PI / 4)
+          : 0)
       : 0;
 
     if (!initialized.current || (playing && !wasPlaying.current)) {
@@ -212,7 +215,9 @@ export function CameraFollow({ physicsRef, playing }: CameraFollowProps) {
       offsetPos.current.copy(pos.current);
       look.current.set(lookTarget.x, lookTarget.y, lookTarget.z);
       camera.position.copy(pos.current);
+      camera.up.set(0, 1, 0);
       camera.lookAt(look.current.x, look.current.y, look.current.z);
+      roll.current = 0;
       fov.current = CAM_FOV_BASE;
       shake.current = 0;
       initialized.current = true;
@@ -271,13 +276,23 @@ export function CameraFollow({ physicsRef, playing }: CameraFollowProps) {
     look.current.x += (lookTarget.x - look.current.x) * focusA;
     look.current.y += (lookTarget.y - look.current.y) * focusA;
     look.current.z += (lookTarget.z - look.current.z) * focusA;
+
+    // lookAt + up fixo evita flip “de cabeça pra baixo” (singularidade / Euler)
+    camera.up.set(0, 1, 0);
     camera.lookAt(look.current.x, look.current.y, look.current.z);
 
     const rollTarget = playing
-      ? p.lean * 0.1 + p.slip * p.steer * 0.04
+      ? THREE.MathUtils.clamp(
+          p.lean * 0.1 + p.slip * p.steer * 0.04,
+          -0.18,
+          0.18
+        )
       : 0;
     roll.current += (rollTarget - roll.current) * Math.min(1, 10 * dt);
-    camera.rotation.z = roll.current;
+    // rotateZ local (pós-lookAt) — NÃO usar rotation.z= (gimbal / invertido)
+    if (Math.abs(roll.current) > 1e-5) {
+      camera.rotateZ(roll.current);
+    }
 
     if (camera instanceof THREE.PerspectiveCamera) {
       const fovTarget = playing

@@ -32,6 +32,8 @@ import {
   MAX_SPEED,
   MIN_SPEED,
   PLAYER_GROUND_OFFSET,
+  PLAYER_LEAN_MAX,
+  PLAYER_SLOPE_TILT_MAX,
   MATERIAL_DRAG_SCALE,
   SHIMMY_ACCEL,
   SHIMMY_ENERGY_DECAY,
@@ -48,6 +50,7 @@ import {
   POP_CHARGE_MIN,
   POP_CHARGE_RATE,
   POP_CROUCH,
+  POP_FORWARD_FRAC,
   POP_IMPULSE_MAX,
   POP_IMPULSE_MIN,
   SKID_STEER_THRESH,
@@ -233,7 +236,15 @@ export function useSnowboardPhysics(enabled: boolean) {
       p.justJumped = true;
       p.justLanded = false;
       p.landingGrade = null;
-      vy.current = impulse * (0.85 + (p.speed / MAX_SPEED) * 0.4) * grindBoost;
+      vy.current = impulse * (0.85 + (Math.abs(p.speed) / MAX_SPEED) * 0.4) * grindBoost;
+      // Cancela derrapagem: no ar o deslocamento segue só o nariz da prancha
+      lateralVel.current = 0;
+      // Empurrão horizontal na direção que a prancha aponta (yaw)
+      const noseDir = Math.abs(p.speed) > 0.2 ? Math.sign(p.speed) : 1;
+      const forwardBoost = impulse * POP_FORWARD_FRAC * grindBoost;
+      p.speed =
+        noseDir *
+        Math.max(Math.abs(p.speed) + forwardBoost * 0.35, forwardBoost);
       p.airHeight = 0.06;
       p.popCharge = 0;
       p.compression = 0;
@@ -623,14 +634,15 @@ export function useSnowboardPhysics(enabled: boolean) {
     const slope = sampleSlope(p.playerX, p.worldScroll);
     const bank = sampleBank(p.worldScroll);
 
-    // No ar / grind: upright; solo: normal do terreno
+    // No ar / grind: upright; solo: normal do terreno (nunca invertida)
     const nSample = sampleNormal(p.playerX, p.worldScroll);
     const nBlend = p.airborne ? 0.06 : p.grinding ? 0.25 : Math.min(1, 14 * dt);
     const flat = p.airborne || p.grinding;
     // Heightmap Z → Three.js Z (hmZ = −threeZ ⇒ flip nz)
-    const nTx = flat ? 0 : nSample.x;
-    const nTy = flat ? 1 : nSample.y;
-    const nTz = flat ? 0 : -nSample.z;
+    let nTx = flat ? 0 : nSample.x;
+    let nTy = flat ? 1 : nSample.y;
+    let nTz = flat ? 0 : -nSample.z;
+    if (!flat && nTy < 0.2) nTy = 0.35;
     p.normalX += (nTx - p.normalX) * nBlend;
     p.normalY += (nTy - p.normalY) * nBlend;
     p.normalZ += (nTz - p.normalZ) * nBlend;
@@ -638,9 +650,20 @@ export function useSnowboardPhysics(enabled: boolean) {
     p.normalX /= nLen;
     p.normalY /= nLen;
     p.normalZ /= nLen;
+    if (p.normalY < 0) {
+      p.normalX *= -1;
+      p.normalY *= -1;
+      p.normalZ *= -1;
+    }
 
-    p.slopePitch = Math.atan2(-p.normalZ, p.normalY);
-    p.slopeRoll = Math.atan2(-p.normalX, p.normalY);
+    p.slopePitch = Math.max(
+      -PLAYER_SLOPE_TILT_MAX,
+      Math.min(PLAYER_SLOPE_TILT_MAX, Math.atan2(-p.normalZ, p.normalY))
+    );
+    p.slopeRoll = Math.max(
+      -PLAYER_SLOPE_TILT_MAX,
+      Math.min(PLAYER_SLOPE_TILT_MAX, Math.atan2(-p.normalX, p.normalY))
+    );
 
     const fallAlign = Math.cos(p.yaw);
     const across = Math.sin(p.yaw);
@@ -792,16 +815,23 @@ export function useSnowboardPhysics(enabled: boolean) {
                 (pullBrake ? 1.35 : 0))
           );
 
+    // No ar: deslocamento só no eixo do nariz (yaw travado — sem spin acumulado)
     const fwdX = across * p.speed;
     const fwdZ = fallAlign * p.speed;
 
-    const carveSide = -p.yawVel * p.speed * 0.12 * grip;
-    const skidPush = p.steer * p.speed * 0.35 * p.slip;
-    const sideTarget = carveSide + skidPush - bank * 4;
-    lateralVel.current +=
-      (sideTarget - lateralVel.current) * Math.min(1, (0.55 + grip * 2.8) * dt);
-    lateralVel.current *= Math.exp(-(0.75 + grip * 1.6) * dt);
-    if (p.speed < STOP_SPEED) lateralVel.current *= Math.exp(-4 * dt);
+    if (p.airborne) {
+      // Sem derrapagem no ar — mantém a trajetória no lado apontado
+      lateralVel.current *= Math.exp(-10 * dt);
+      if (Math.abs(lateralVel.current) < 0.05) lateralVel.current = 0;
+    } else {
+      const carveSide = -p.yawVel * p.speed * 0.12 * grip;
+      const skidPush = p.steer * p.speed * 0.35 * p.slip;
+      const sideTarget = carveSide + skidPush - bank * 4;
+      lateralVel.current +=
+        (sideTarget - lateralVel.current) * Math.min(1, (0.55 + grip * 2.8) * dt);
+      lateralVel.current *= Math.exp(-(0.75 + grip * 1.6) * dt);
+      if (p.speed < STOP_SPEED) lateralVel.current *= Math.exp(-4 * dt);
+    }
 
     // —— Grind ——
     const rail = sampleGrindRail(p.worldScroll);
@@ -890,6 +920,14 @@ export function useSnowboardPhysics(enabled: boolean) {
       p.justJumped = true;
       p.landingGrade = null;
       vy.current = JUMP_IMPULSE;
+      lateralVel.current = 0;
+      const noseDir = Math.abs(p.speed) > 0.2 ? Math.sign(p.speed) : 1;
+      p.speed =
+        noseDir *
+        Math.max(
+          Math.abs(p.speed) + JUMP_IMPULSE * POP_FORWARD_FRAC * 0.35,
+          JUMP_IMPULSE * POP_FORWARD_FRAC
+        );
       p.airHeight = 0.04;
       airSpins.current = 0;
       airTime.current = 0;
@@ -907,11 +945,16 @@ export function useSnowboardPhysics(enabled: boolean) {
       p.slip * p.steer * 0.45 -
       p.brake * p.spraySide * 0.15;
     p.lean += (leanTarget - p.lean) * Math.min(1, 8 * dt);
+    p.lean = Math.max(-PLAYER_LEAN_MAX, Math.min(PLAYER_LEAN_MAX, p.lean));
 
     const pitchTarget = p.airborne
       ? 0.05
       : (p.tuck ? 0.14 : 0.02) - p.speed * 0.003 + p.popCharge * 0.2;
     p.pitch += (pitchTarget - p.pitch) * Math.min(1, 6 * dt);
+    p.pitch = Math.max(
+      -PLAYER_SLOPE_TILT_MAX,
+      Math.min(PLAYER_SLOPE_TILT_MAX, p.pitch)
+    );
 
     if (!popCharging.current) {
       p.compression = Math.max(0, p.compression - dt * 2.8);

@@ -24,6 +24,7 @@ import { MY_HERO_ACADEMIA_AVATARS } from "my-hero-academia-avatars";
 import { FNAF_AVATARS } from "fnaf-avatars";
 import { MENTALIST_AVATARS } from "mentalist-avatars";
 import { TEEN_TITANS_AVATARS } from "teen-titans-avatars";
+import { ADVENTURE_TIME_AVATARS } from "adventure-time-avatars";
 import { HARRY_POTTER_AVATARS } from "harry-potter-avatars";
 import { PERCY_JACKSON_AVATARS } from "percy-jackson-avatars";
 import { ICARLY_AVATARS } from "icarly-avatars";
@@ -42,7 +43,7 @@ interface AvatarPickerProps {
   onSaved: (url: string) => void;
 }
 
-type CategoryId = "anime" | "series" | "games" | "classic";
+type CategoryId = "anime" | "cartoons" | "series" | "games" | "classic";
 
 interface FranchiseChar {
   id: string;
@@ -158,6 +159,33 @@ const ANIME_FRANCHISES: FranchiseDef[] = [
   },
 ];
 
+const CARTOON_FRANCHISES: FranchiseDef[] = [
+  {
+    id: "teen-titans",
+    label: "Jovens Titãs",
+    accent: "purple",
+    activeClass: "border-purple-400 ring-2 ring-purple-400/40 bg-purple-500/10",
+    checkClass: "bg-purple-500/30",
+    characters: TEEN_TITANS_AVATARS,
+  },
+  {
+    id: "adventure-time",
+    label: "Hora da Aventura",
+    accent: "yellow",
+    activeClass: "border-yellow-400 ring-2 ring-yellow-400/40 bg-yellow-500/10",
+    checkClass: "bg-yellow-500/30",
+    characters: ADVENTURE_TIME_AVATARS,
+  },
+  {
+    id: "coraline",
+    label: "Coraline",
+    accent: "fuchsia",
+    activeClass: "border-fuchsia-400 ring-2 ring-fuchsia-400/40 bg-fuchsia-500/10",
+    checkClass: "bg-fuchsia-500/30",
+    characters: CORALINE_AVATARS,
+  },
+];
+
 const SERIES_FRANCHISES: FranchiseDef[] = [
   {
     id: "avengers",
@@ -190,15 +218,6 @@ const SERIES_FRANCHISES: FranchiseDef[] = [
     activeClass: "border-blue-400 ring-2 ring-blue-400/40 bg-blue-500/10",
     checkClass: "bg-blue-500/30",
     characters: FANTASTIC_FOUR_AVATARS,
-  },
-
-  {
-    id: "teen-titans",
-    label: "Jovens Titãs",
-    accent: "purple",
-    activeClass: "border-purple-400 ring-2 ring-purple-400/40 bg-purple-500/10",
-    checkClass: "bg-purple-500/30",
-    characters: TEEN_TITANS_AVATARS,
   },
   {
     id: "teen-wolf",
@@ -264,14 +283,6 @@ const SERIES_FRANCHISES: FranchiseDef[] = [
     checkClass: "bg-violet-500/30",
     characters: ADDAMS_FAMILY_AVATARS,
   },
-  {
-    id: "coraline",
-    label: "Coraline",
-    accent: "fuchsia",
-    activeClass: "border-fuchsia-400 ring-2 ring-fuchsia-400/40 bg-fuchsia-500/10",
-    checkClass: "bg-fuchsia-500/30",
-    characters: CORALINE_AVATARS,
-  },
 ];
 
 const GAMES_FRANCHISES: FranchiseDef[] = [
@@ -287,6 +298,7 @@ const GAMES_FRANCHISES: FranchiseDef[] = [
 
 const CATEGORIES: { id: CategoryId; label: string }[] = [
   { id: "anime", label: "Anime" },
+  { id: "cartoons", label: "Desenhos" },
   { id: "series", label: "Séries / Filmes" },
   { id: "games", label: "Games" },
   { id: "classic", label: "Estilos" },
@@ -294,6 +306,7 @@ const CATEGORIES: { id: CategoryId; label: string }[] = [
 
 function franchisesFor(category: CategoryId): FranchiseDef[] {
   if (category === "anime") return ANIME_FRANCHISES;
+  if (category === "cartoons") return CARTOON_FRANCHISES;
   if (category === "series") return SERIES_FRANCHISES;
   if (category === "games") return GAMES_FRANCHISES;
   return [];

@@ -3,14 +3,12 @@
 import { useState } from "react";
 import {
   WORD_DOC_THEMES,
-  WORD_BORDER_FILLS,
   WORD_THEME_COLOR_SCHEMES,
   WORD_PARAGRAPH_SPACING,
   WORD_THEME_EFFECTS,
   WORD_WATERMARKS,
   saveWordDesignDefault,
   type WordDocLayout,
-  type WordPageBorder,
   type WordThemeId,
   type WordThemeColorSchemeId,
   type WordParagraphSpacingId,
@@ -18,6 +16,7 @@ import {
   type WordWatermarkId,
 } from "@/lib/data/documentos-word";
 import { WordColorPalette } from "@/components/word-online/FontColorPicker";
+import { WordPageBordersDialog } from "@/components/word-online/WordPageBordersDialog";
 import {
   Menu,
   MenuItem,
@@ -37,21 +36,13 @@ type MenuId =
   | "espacamento"
   | "efeitos"
   | "marca"
-  | "cor"
-  | "borda";
+  | "cor";
 
 interface WordDesignRibbonProps {
   layout: WordDocLayout;
   onChange: (patch: Partial<WordDocLayout>) => void;
   onHint?: (msg: string) => void;
 }
-
-const BORDAS: { id: WordPageBorder; label: string }[] = [
-  { id: "none", label: "Nenhuma" },
-  { id: "box", label: "Caixa" },
-  { id: "shadow", label: "Sombra" },
-  { id: "double", label: "Dupla" },
-];
 
 export function WordDesignRibbon({
   layout,
@@ -60,6 +51,7 @@ export function WordDesignRibbon({
 }: WordDesignRibbonProps) {
   const { open, setOpen, box } = useRibbonMenu<MenuId>();
   const [customWm, setCustomWm] = useState(layout.watermarkText || "");
+  const [bordersOpen, setBordersOpen] = useState(false);
 
   function applyTheme(id: WordThemeId) {
     const theme = WORD_DOC_THEMES.find((t) => t.id === id);
@@ -435,58 +427,27 @@ export function WordDesignRibbon({
               compact
               label="Bordas de Página"
               shortLabel="Bordas"
-              open={open === "borda"}
-              onClick={() => setOpen(open === "borda" ? null : "borda")}
+              open={bordersOpen}
+              onClick={() => {
+                setOpen(null);
+                setBordersOpen(true);
+              }}
             >
               <BordaStackedIcon color={pageBorderColor} />
             </SetupBtn>
-            {open === "borda" && (
-              <Menu>
-                {BORDAS.map((b) => (
-                  <MenuItem
-                    key={b.id}
-                    active={layout.pageBorder === b.id}
-                    onClick={() => {
-                      onChange({ pageBorder: b.id });
-                      setOpen(null);
-                    }}
-                  >
-                    {b.label}
-                  </MenuItem>
-                ))}
-                <div className="my-1 border-t border-[#ddd]" />
-                <p className="px-3 pb-1 pt-0.5 text-[10px] font-bold text-[#555]">
-                  Cor da borda
-                </p>
-                {WORD_BORDER_FILLS.map((c) => (
-                  <MenuItem
-                    key={c.hex}
-                    active={pageBorderColor.toLowerCase() === c.hex}
-                    onClick={() => {
-                      onChange({
-                        pageBorder:
-                          layout.pageBorder === "none"
-                            ? "box"
-                            : layout.pageBorder,
-                        pageBorderColor: c.hex,
-                      });
-                      setOpen(null);
-                    }}
-                  >
-                    <span className="flex items-center gap-2">
-                      <span
-                        className="h-4 w-4 rounded-sm border border-[#bbb]"
-                        style={{ background: c.hex }}
-                      />
-                      {c.label}
-                    </span>
-                  </MenuItem>
-                ))}
-              </Menu>
-            )}
           </div>
         </RibbonGroup>
       </RibbonToolsScroll>
+
+      <WordPageBordersDialog
+        open={bordersOpen}
+        layout={layout}
+        onClose={() => setBordersOpen(false)}
+        onConfirm={(patch) => {
+          onChange(patch);
+          onHint?.("Borda da página atualizada.");
+        }}
+      />
     </RibbonBar>
   );
 }

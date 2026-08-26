@@ -4,6 +4,120 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-08-26] — Snowboard: buracos no gelo / mapa sumindo
+
+- **O que foi alterado:** `ProceduralSlope` — `computeBoundingBox/Sphere` após deslocar a neve (culling quebrado com montanha alta); malha mais densa; 12 chunks (+1 atrás); plano de fundo em y=-420 (não atravessa a pista); material opaco.
+- **Por que foi alterado:** Após a descida mais alta, chunks eram cullados e dava pra ver “através do gelo”.
+- **Impacto no Sistema:** Só render do terreno; reiniciar a partida.
+
+## [2026-08-26] — Snowboard: descida mais alta e íngreme
+
+- **O que foi alterado:** `mountainGrade` queda ~−235 (antes −82), face mais íngreme no início; prateleira de largada mais curta; cânion mais fundo. `FALL_LINE_GRAVITY` 28→48, `HEIGHT_AMP` 2.45→3.8, `INITIAL_SPEED` 14, menos drag, pista +60 de comprimento, `PLAYER_SLOPE_TILT_MAX` ↑.
+- **Por que foi alterado:** Pedido — estava lento, pouco íngreme e sem sensação de descida alta.
+- **Impacto no Sistema:** Só terreno/física do snowboard; recarregar a partida.
+
+## [2026-08-26] — Snowboard: rotação sem inverter o personagem
+
+- **O que foi alterado:** `YAW_MAX` → ±π/4 (GMA turn_cap). `Player.tsx` — up nunca invertido, base com det>0, spin no ar só em torno do up, lean/pitch clamp + slerp (`PLAYER_FRAME_INTERP`). Física: lean/pitch/normals clampados.
+- **Por que foi alterado:** Virar para o outro lado acumulava rotação e o boneco ficava de cabeça pra baixo.
+- **Impacto no Sistema:** Virada no solo limitada a ~45° (estilo GMA); descida/velocidade mantidas.
+
+## [2026-08-26] — Snowboard: câmera de cabeça pra baixo
+
+- **O que foi alterado:** `CameraFollow` — `camera.up` resetado antes do `lookAt`; roll via `rotateZ` (remove `rotation.z =` que invertia a vista).
+- **Por que foi alterado:** Câmera aparecia de cabeça para baixo (gimbal após lookAt).
+- **Impacto no Sistema:** Só câmera do snowboard.
+
+## [2026-08-26] — Snowboard: pulo na direção da prancha
+
+- **O que foi alterado:** Em `doPop`, impulso horizontal no nariz (`POP_FORWARD_FRAC`) e zera derrapagem; no ar o deslocamento segue yaw (com leve spin) sem lateral de carve.
+- **Por que foi alterado:** Ao pular, a trajetória deve ir para o lado que a prancha está apontando.
+- **Impacto no Sistema:** Só física do snowboard; sem migration.
+
+## [2026-08-26] — Liberar aulas: só turmas do próprio professor
+
+- **O que foi alterado:** `professor_listar_minhas_turmas` e `professor_pode_gerir_turma` passam a filtrar sempre por `display_name` = `turmas.professor_nome` (sem listar/alterar turmas de outros, mesmo para painel_dev). Migration `20260826_professor_liberar_somente_turmas_proprias`.
+- **Por que foi alterado:** Pedido para o professor ver e liberar apenas as turmas dele.
+- **Impacto no Sistema:** Quem precisar liberar outra turma continua usando o Super Painel.
+
+## [2026-08-26] — Professor: liberar e marcar atividades até a aula
+
+- **O que foi alterado:** RPCs `professor_listar_minhas_turmas`, `professor_listar_atividades`, `professor_preview_ate_aula`, `professor_liberar_e_marcar_ate_aula` (+ helper `professor_pode_gerir_turma`). UI em `/professor/liberar` (menu e card no hub). Migration `20260826_professor_liberar_ate_aula`.
+- **Por que foi alterado:** Professores precisam liberar o bypass e marcar entregas até a aula em que a turma parou, sem afetar outras turmas.
+- **Impacto no Sistema:** Só teacher/admin (ou painel_dev). Escopo estrito por `turma_id`; professor comum só nas turmas com `professor_nome` igual ao `display_name`. Não mistura Arena/Duelo.
+
+## [2026-08-26] — Perfil: biografia acima do ID do jogador
+
+- **O que foi alterado:** Em `/perfil` e `/perfil/[username]`, `ProfileBioBlock` fica acima de `CodigoAlunoCard`.
+- **Por que foi alterado:** Pedido de layout.
+- **Impacto no Sistema:** Só UI do perfil.
+
+## [2026-08-26] — Username: pula da/de/do no sobrenome
+
+- **O que foi alterado:** `baseUsernameFromDisplayName` usa só nomes significativos (ignora da/de/do/das/dos…). Ex.: "Kaique de Sales" → `kaiquesales`; "José da Silva" → `josesilva`.
+- **Por que foi alterado:** Pedido para não usar partícula como sobrenome no @ do jogo.
+- **Impacto no Sistema:** Só cadastro/alocação de username novos. Usernames já criados não mudam.
+
+## [2026-08-26] — Super Painel: editar próprios pontos da Arena
+
+- **O que foi alterado:** `painel_listar_ranking_arena` / `painel_set_pontos_arena` passam a incluir a conta do `is_painel_dev` (mesmo sem role aluno). UI marca a linha com selo **você**.
+- **Por que foi alterado:** Pedido para alterar também os próprios pontos no ranking.
+- **Impacto no Sistema:** Migration `20260826_painel_pontos_proprios` (aplicada no remoto).
+
+## [2026-08-26] — Super Painel: alterar pontos do ranking Arena
+
+- **O que foi alterado:** RPCs `painel_listar_ranking_arena` e `painel_set_pontos_arena` (migration `20260826_painel_set_pontos_arena`). Página `/painel/ranking` com busca e edição de `pontos_temporada`. Link no hub e no menu lateral.
+- **Por que foi alterado:** Pedido para o painel supremo ajustar pontos dos usuários no ranking da Arena.
+- **Impacto no Sistema:** Só `is_painel_dev`. Auditoria via `painel_audit`. Migration já aplicada no remoto.
+
+## [2026-08-26] — Avatar Estelar: imagem alternativa
+
+- **O que foi alterado:** URL da Estelar em `teen-titans-avatars` → `Tt_starfire_174x252.png` (retrato do desenho 2003).
+- **Por que foi alterado:** A imagem anterior (`Star_fly.png`) não carregava.
+- **Impacto no Sistema:** Só pacote de avatares.
+
+## [2026-08-26] — Avatares: Desenhos separados + Jovens Titãs cartoon
+
+- **O que foi alterado:** Nova categoria **Desenhos** no `AvatarPicker` (separada de Anime). Pacote `teen-titans-avatars` atualizado para o desenho animado 2003 (wiki `teentitans`, 15 personagens). Inclui **Hora da Aventura** e Coraline em Desenhos; remove Jovens Titãs live-action de Séries/Filmes.
+- **Por que foi alterado:** Pedido para separar anime de desenho e biblioteca de Jovens Titãs em estilo cartoon.
+- **Impacto no Sistema:** Só UI de escolha de avatar. Sem migration.
+
+## [2026-08-25] — Word Online: sombreamento adaptável + estilo na seleção
+
+- **O que foi alterado:** Sombreamento com classe `word-shading` (padding em `em`, `box-decoration-break: clone`) cobre o texto independente do tamanho da fonte. `applyInlineTextStyle` / cor / fonte / tamanho extraem o trecho selecionado e sobrescrevem estilos já existentes na mesma linha.
+- **Por que foi alterado:** Pedido para o fundo acompanhar o glifo (como no Word) e permitir mudar estilo de trechos já formatados na mesma linha.
+- **Impacto no Sistema:** Só editor Word Online.
+
+## [2026-08-25] — Word Online: tabela — mover e resize proporcional
+
+- **O que foi alterado:** Remove botões `+` inserir linha/coluna do chrome (conflito com o handle de mover). Handle de mover mais à esquerda. `moveWordTableToPoint` ignora hit na própria tabela/chrome. Canto diagonal redimensiona com **escala uniforme** (largura+altura juntas).
+- **Por que foi alterado:** Sobreposição dos controles; arrastar não movia; resize só horizontal.
+- **Impacto no Sistema:** Só Word Online.
+
+## [2026-08-25] — Word Online: arrastar e redimensionar tabela
+
+- **O que foi alterado:** `WordTableChrome` — ícone de setas (canto superior esquerdo) arrasta a tabela no documento; ao passar o mouse entre colunas/linhas aparece o ícone de redimensionar célula; o quadradinho do canto inferior direito redimensiona a tabela inteira. Ops em `word-table-ops` (`moveWordTableToPoint`, resize de coluna/linha/caixa).
+- **Por que foi alterado:** Pedido para mover a tabela e ajustar largura/altura como no Word.
+- **Impacto no Sistema:** Só UI/edição do Word Online. Sem migration.
+
+## [2026-08-25] — Word Online: sombreamento e formatação na mesma linha
+
+- **O que foi alterado:** Sombreamento (Início) aplica fundo só no trecho/letra selecionada (`applyParagraphShading` → highlight por span). Realce deixa de usar `backColor` (que pintava o parágrafo no Chromium). Estilos de caractere da galeria e estilos personalizados respeitam seleção parcial na mesma linha; Colar tenta HTML da área de transferência.
+- **Por que foi alterado:** Pedido para sombreamento atrás apenas do selecionado e para misturar cor/fonte/tamanho/colar com estilos diferentes na mesma linha.
+- **Impacto no Sistema:** Só editor Word Online. Sombreamentos antigos no parágrafo inteiro são limpos ao usar Sem cor / nova cor no trecho.
+
+## [2026-08-25] — Word Online: diálogo Bordas e sombreamento
+
+- **O que foi alterado:** `WordPageBordersDialog` (definição Nenhuma/Caixa/Sombra/3D/Outra, estilo, cor, largura, visualização com lados, sombreamento). Design → Bordas de Página abre o diálogo. Layout ganha `pageBorderLineStyle`, `pageBorderWidthPt`, `pageBorderSides`, tipo `three_d`/`custom`.
+- **Por que foi alterado:** Pedido para configurações de borda no modelo do Word.
+- **Impacto no Sistema:** Campos novos no JSON `layout` do documento. Sem migration SQL.
+
+## [2026-08-25] — Username: ponto + inicial em vez de número
+
+- **O que foi alterado:** `allocateUniqueUsername` — se `joaopedro` já existir, gera `joaopedro.s` (letra do próximo nome, pulando da/de/do). Constraint `username_format` e painel aceitam ponto. Validadores TS alinhados.
+- **Por que foi alterado:** Pedido para não usar sufixo 2/3/4 quando nome+sobrenome colidem.
+- **Impacto no Sistema:** Migration `20260825_username_dot_initial` (já aplicada no remoto via MCP). Cadastros novos usam o novo padrão; usernames antigos com número continuam válidos.
+
 ## [2026-08-24] — Word Online: cor da página, temas, formas e cor do texto
 
 - **O que foi alterado:** Design → **Cor da Página** abre via `Menu` (portal) por cima da folha. Temas/Cores atualizam pageColor, fontes, headingColor, borda e esquema. Menu **Formas** à esquerda com clamp na viewport. `FontColorPicker` com portal (z-index alto); no modo mini o botão A também abre a paleta.

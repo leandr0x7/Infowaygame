@@ -249,6 +249,70 @@ export async function painelListarCodigos(supabase: SupabaseClient) {
   return (data as PainelCodigo[]) ?? [];
 }
 
+export type PainelRankingArenaItem = {
+  posicao: number;
+  profile_id: string;
+  username: string;
+  display_name: string;
+  avatar_url: string | null;
+  turma_id: string | null;
+  professor_nome: string | null;
+  dia_semana: string | null;
+  turno: string | null;
+  pontos_temporada: number;
+  partidas_jogadas: number;
+  melhor_rodada_pontos: number;
+  tem_ranking: boolean;
+  eu?: boolean;
+};
+
+export type PainelRankingArenaResult = {
+  temporada: {
+    id: string;
+    slug: string;
+    inicio: string;
+    fim: string;
+    ativa: boolean;
+  } | null;
+  itens: PainelRankingArenaItem[];
+};
+
+export async function painelListarRankingArena(
+  supabase: SupabaseClient,
+  opts?: { busca?: string; limit?: number }
+) {
+  const { data, error } = await supabase.rpc("painel_listar_ranking_arena", {
+    p_busca: opts?.busca?.trim() || null,
+    p_limit: opts?.limit ?? 100,
+  });
+  if (error) throw error;
+  const row = data as PainelRankingArenaResult | null;
+  return {
+    temporada: row?.temporada ?? null,
+    itens: row?.itens ?? [],
+  };
+}
+
+export async function painelSetPontosArena(
+  supabase: SupabaseClient,
+  profileId: string,
+  pontos: number
+) {
+  const { data, error } = await supabase.rpc("painel_set_pontos_arena", {
+    p_profile_id: profileId,
+    p_pontos: pontos,
+  });
+  if (error) throw error;
+  return data as {
+    profile_id: string;
+    username: string;
+    temporada_id: string;
+    temporada_slug: string;
+    pontos_antes: number;
+    pontos_temporada: number;
+  };
+}
+
 export async function resgatarCodigoPainel(
   supabase: SupabaseClient,
   codigo: string

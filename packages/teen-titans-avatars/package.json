@@ -1,8 +1,8 @@
 {
   "name": "teen-titans-avatars",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "Avatares Jovens Titãs para Infoway Pro",
+  "description": "Avatares Jovens Titãs (desenho animado 2003) para Infoway Pro",
   "main": "./index.ts",
   "types": "./index.ts",
   "exports": { ".": "./index.ts" }

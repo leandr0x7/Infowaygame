@@ -87,21 +87,23 @@ export function mountainProgress(worldZ: number) {
 function mountainGrade(worldZ: number) {
   const t = Math.max(-0.12, Math.min(1.12, mountainProgress(worldZ)));
   const u = Math.max(0, Math.min(1, t));
-  const s = u * u * (3 - 2 * u);
-  const drop = s * -82;
+  // Face alta: cai forte no começo (não smoothstep “preguiçoso”)
+  const steepFace = 1 - Math.pow(1 - u, 1.42);
+  const drop = steepFace * -235;
   const bowls =
-    Math.sin(u * Math.PI * 3.1) * 4.6 + Math.sin(u * Math.PI * 6.4 + 0.7) * 2.1;
-  const mid = u > 0.08 && u < 0.88 ? 1 : 0.28;
+    Math.sin(u * Math.PI * 3.1) * 7.2 + Math.sin(u * Math.PI * 6.4 + 0.7) * 3.4;
+  const mid = u > 0.04 && u < 0.92 ? 1 : 0.32;
   return drop + bowls * mid;
 }
 
 function startShelfBias(worldZ: number) {
   const d = worldZ - START_SCROLL;
-  const env = Math.exp(-(d * d) / (30 * 30));
+  // Prateleira curta — logo pega a face íngreme
+  const env = Math.exp(-(d * d) / (16 * 16));
   if (env < 0.02) return 0;
   const actual = mountainGrade(worldZ);
-  const shelf = mountainGrade(START_SCROLL) + (d < 0 ? d * -0.006 : d * -0.01);
-  return (shelf - actual) * env;
+  const shelf = mountainGrade(START_SCROLL) + (d < 0 ? d * -0.02 : d * -0.055);
+  return (shelf - actual) * env * 0.55;
 }
 
 function valleyFloorBias(worldZ: number) {
@@ -250,7 +252,7 @@ function canyonDrop(
   for (const uSide of [center - x, x - center]) {
     if (uSide < inner) continue;
     const tt = Math.min(1, (uSide - inner) / 42);
-    drop = Math.min(drop, -8.5 * Math.pow(tt, 1.2) * env);
+    drop = Math.min(drop, -18 * Math.pow(tt, 1.15) * env);
   }
   return drop;
 }

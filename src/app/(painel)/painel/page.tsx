@@ -35,6 +35,11 @@ const MODULES = [
     desc: "Pontos Arena, códigos de moedas e placeholder QR de prêmios.",
   },
   {
+    href: "/painel/ranking",
+    title: "Ranking Arena",
+    desc: "Buscar alunos e alterar pontos da temporada no ranking.",
+  },
+  {
     href: "/professor",
     title: "Painel Professor",
     desc: "Abrir a área de professor (atalho).",

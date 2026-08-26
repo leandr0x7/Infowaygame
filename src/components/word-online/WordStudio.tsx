@@ -744,7 +744,7 @@ export function WordStudio({ doc }: WordStudioProps) {
     };
     const nextStyles = [...(layout.customStyles ?? []), style].slice(0, 24);
     patchLayout({ customStyles: nextStyles });
-    apply((root) => applyWordCustomStyle(style, root), "block");
+    apply((root) => applyWordCustomStyle(style, root));
   }
 
   function flashActionHint(msg: string) {
@@ -1942,6 +1942,14 @@ export function WordStudio({ doc }: WordStudioProps) {
         }
         .word-studio-page [contenteditable] {
           position: relative;
+        }
+        .word-studio-page [contenteditable] .word-shading {
+          -webkit-box-decoration-break: clone;
+          box-decoration-break: clone;
+          padding: 0.18em 0.1em;
+          border-radius: 0;
+          line-height: inherit;
+          vertical-align: baseline;
         }
       `}</style>
 

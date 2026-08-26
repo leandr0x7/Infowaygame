@@ -4,7 +4,7 @@ import type { PointerEvent as ReactPointerEvent, Ref } from "react";
 import type { WordDocLayout } from "@/lib/data/documentos-word";
 import {
   resolveWatermarkText,
-  wordPageBorderCss,
+  wordPageBorderSideStyles,
   wordPageBoxShadow,
 } from "@/lib/data/documentos-word";
 import type { WordPageChrome } from "@/lib/simulator/word-pages";
@@ -103,7 +103,7 @@ export function WordPageSheet({
         paddingBottom: pageBox.padB,
         paddingLeft: pageBox.padL,
         background: layout.pageColor,
-        border: wordPageBorderCss(layout.pageBorder, layout.pageBorderColor),
+        ...wordPageBorderSideStyles(layout),
         boxShadow: wordPageBoxShadow(layout.pageBorder),
         ["--word-page-pad" as string]: `${pageBox.padL}px`,
         ["--word-page-pad-r" as string]: `${pageBox.padR}px`,
