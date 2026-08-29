@@ -33,9 +33,20 @@ Os alunos podem escolher por qual assunto querem navegar dentro destas 7 trilhas
 | :--- | :--- | :--- |
 | **Aprender — Trilhas** | Sequencial por lição | Fixo por lição. Ordem: Básico → Avançado |
 | **Aprender — Computador Online** | Prática hands-on + Word livre | Hub com **Atividades com computador** (7 assuntos, `pratica_windows`) e **Word Online** (documentos livres). `pratica_windows` nunca entra na Arena. |
-| **Competição** | Global aleatório | Puxa **apenas** as 7 trilhas essenciais (Fase 1). Nível misto. |
+| **Competição** | Global aleatório sem reposição até esgotar | Puxa **apenas** as 7 trilhas essenciais (Fase 1). Nível misto. Cada aluno tem um ciclo “riscado” (`arena_competicao_visto`). Com menos de **1000 PA** na temporada: 8 mistas (sem redes). Com **1000 PA ou mais** (`arena_competicao_redes_min_pa`): 7 mistas + 1 redes (Q8). Quando o pool acaba, o riscado daquele pool reseta e recomeça. |
 | **Treino** | Global aleatório | Filtra pelo nível de dificuldade escolhido pelo aluno. |
 | **Duelo** | Por assunto escolhido | Puxa 8 questões aleatórias da trilha selecionada. |
+
+### Clãs (duelos entre clãs da escola)
+
+- **Tabelas:** `clans`, `clan_membros`, `clan_ranking_temporada`, `clan_duelo_registros`, `clan_solicitacoes`.
+- **Área:** `areas_app.chave = 'clan'` (bloqueada por padrão; liberação no Super Painel — todos ou usuários selecionados). Rota `/cla`.
+- **Campos do clã:** `nome`, `tag`, `avatar_url`, `descricao`, `privacidade` (`aberto` | `fechado`), `max_membros` (8 padrão).
+- **Hierarquia (`clan_membros.papel`):** `lider` > `vice_lider` > `anciao` > `membro`. Líder edita clã e cargos; vice-líder+ expulsam abaixo; ancião+ aprovam pedidos.
+- **Entrada:** clã aberto → `clan_entrar`; fechado → `clan_solicitar_entrada` + aprovação (`clan_responder_solicitacao`).
+- **Pontuação:** só **vitórias em duelo 1x1** quando vencedor e perdedor estão em **clãs diferentes**. **+1 ponto** por vitória inter-clã na temporada ativa.
+- **RPCs:** `clan_criar`, `obter_meu_clan`, `clan_buscar`, `clan_obter`, `clan_entrar`, `clan_solicitar_entrada`, `clan_responder_solicitacao`, `clan_sair`, `clan_expulsar`, `clan_alterar_papel`, `clan_transferir_lideranca`, `clan_atualizar`, `listar_ranking_clans`. **Não** mistura com Competição/Arena PA.
+- **UI:** `/cla` → abas Meu clã · Explorar · Ranking · Criar (`ClanHub`).
 
 ### Modo Computador Online (estrutura de dados)
 
@@ -46,7 +57,7 @@ Os alunos podem escolher por qual assunto querem navegar dentro destas 7 trilhas
 - **Prática avançada:** `configuracao_pratica` aceita `noVisualHints`, `contextImage`, `practiceKind: "typing"` com `expectedText`, e atalhos sem `highlightKeys`. Imagens em `public/simulador/`.
 - **Simulador Word (Atividades com computador):** `mode: "word"` em `pratica_windows`. Editor guiado com vitória. **Não entra na Arena.**
 - **Word Online:** tabela `documentos_word` (RLS do próprio aluno). Folha sempre em papel (**A4** padrão; Carta, Ofício, A5, A3). No celular a altura da folha segue a proporção do papel (não `vh`/`mm` misturados). Guia **Início** compacta (fonte, N/I/S, tachado, sobrescrito, efeitos de texto, cor, bordas, biblioteca de marcadores, alinhamento, espaçamento, estilos com **Subtítulo** e **Criar um estilo**). Guia **Design** no modelo Word: **Temas** (grade Office), **Cores**, **Fontes**, espaçamento entre parágrafos, efeitos, definir como padrão; **Plano de Fundo da Página** (marca-d'água, cor, bordas). Guia **Referência** com **Sumário**, **Notas de Rodapé**, **Citações e Bibliografia** (APA/ABNT/MLA, fontes no navegador) e **Legendas**. Guia **Revisão** com ortografia, sinônimos, contagem, ler em voz alta, acessibilidade, idioma, comentários, marcação/controle, comparar, proteger e tinta. Negrito e formatação de texto só no trecho selecionado; sem seleção mostra “Selecione o que quer alterar.” Clique numa imagem abre a guia **Formatar imagem** (redimensionar, quebra de texto incl. **justa**/frente/atrás, avançar/recuar, estilos rápidos); **arrastar** a imagem reposiciona (fluxo ou livre). No **mobile**: rótulos de categoria da faixa ocultos; busca global (lupa ao lado de **Salvar**) com sugestões; nas guias com muitas ferramentas, **barra de rolagem horizontal** (estilo clássico) abaixo da faixa indica itens à esquerda/direita. Guia **Inserir**: imagens, **Páginas** (cada folha é independente: página em branco / quebra cria nova folha com **cabeçalho** e **rodapé** próprios), tabela com **grade personalizada** e **desenhar tabela**; clique na tabela abre a guia **Layout** das ferramentas de tabela (inserir/excluir linhas e colunas; botão **+** nas bordas), **cabeçalho** / **rodapé** (folha começa sem texto nem rótulos; só aparecem no **duplo clique** no topo/fundo ou em Inserir), **número de página** (da folha ativa), **letra capitular**, **formas** (retângulo, elipse, triângulo, linha) e link. **Layout** no modelo Word (setinha). Autosave na conta + botão **Salvar** no cabeçalho. Arquivo → menu estilo Backstage à esquerda. Salvar como: lista de tipos do Word (**.docx**, .doc, PDF, HTML, RTF, TXT, ODT, XML, XPS, modelos…). Sem exportar HTML cru na UI principal. Teclado virtual esconde a faixa (exceto com Arquivo aberto). App em vertical.
-- **Áreas globais:** tabela reas_app (Loja, **Atividades com computador**, Computador Online/Word Online, Snowboard). Super Painel (/painel) tem botão **Desbloquear / Bloquear**. Só is_painel_dev. Word Online pode ficar liberado com Atividades bloqueadas (computador_atividades). Não mistura com tividades escolares nem Arena. Informática Avançada continua pela regra da Fase 1 (por aluno).
+- **Áreas globais:** tabela `areas_app` (Loja, **Atividades com computador**, Computador Online/Word Online, Snowboard, Clã). Coluna `modo_liberacao`: `todos` | `bloqueado` | `selecionados`. Whitelist em `areas_app_liberacao_usuario` (profile_id + chave). Helper `area_bloqueada_para(chave, profile_id)`; app usa RPC `listar_areas_app_usuario` (bloqueio efetivo por aluno). Super Painel (`/painel` → Áreas do app): **Todos** / **Bloquear** / **Selecionados** + busca via `painel_buscar_usuarios_liberacao` (aluno, professor e admin) + atalho **Liberar minha conta**. Só `is_painel_dev`. Word Online pode ficar liberado com Atividades bloqueadas (`computador_atividades`). Não mistura com `atividades` escolares nem Arena. Informática Avançada continua pela regra da Fase 1 (por aluno).
 
 ### PWA — aviso para instalar no celular
 
@@ -62,6 +73,13 @@ Os alunos podem escolher por qual assunto querem navegar dentro destas 7 trilhas
 - **Avançar** sempre disponível; **Pular** bloqueado por **15 segundos**, com aviso para não pular e não ficar perdido.
 - Progresso em `localStorage` (`infoplay-area-tours-v1`). Não exibir durante foco de partida da Arena.
 
+### Super Painel — picos de uso simultâneo
+
+- **Tabelas:** `uso_simultaneo_amostras` (série temporal ~1/min), `uso_simultaneo_picos` (recorde por hora / dia / global, fuso `America/Sao_Paulo`).
+- **Fonte:** heartbeat `touch_last_seen` → `registrar_uso_simultaneo_amostra` (online = `last_seen_at` nos últimos 3 min; breakdown alunos/professores/outros).
+- **RPC:** `painel_uso_simultaneo(p_dias)` só `is_painel_dev`.
+- **UI:** `/painel` (bloco) e `/painel/engajamento`.
+
 ### Minigame Snowboard Data Run (isolado)
 
 - **Rota:** `/jogo/snowboard` (acesso direto por URL; sem card no hub por enquanto).
@@ -69,15 +87,22 @@ Os alunos podem escolher por qual assunto querem navegar dentro destas 7 trilhas
 - **Performance temp:** DESCENT_ONLY = true — só descida (sem rampas/rails/obstáculos/décor pesado; malha leve). Voltar a alse depois.\n- **Gameplay (estilo GMA):** freeride — `playerX` + `yaw` (±180°) + velocidade **assinada** no heightmap. **Sem motor:** largada parado; acelera só se o nariz aponta pra descida (até ~260 km/h); dá pra tentar subir de volta. No toque: 2 botões (esq/dir); **os dois juntos = pulo**; **alternar (rebolada) = impulso** (plano/subida); puxar pra trás = freio; toque duplo na pista = pulo extra. No PC: A/D virar (A+D = pulo; alternar = rebolada), S freio, Espaço pulo. Corpo lean/contra-rota oposto à prancha. Spray no movimento/freio. **Pontuação** (`useScoreSystem` / `trick_score.yaml` + `freeride_challenge.yaml`): spins/flips/combos; metas score 450, vel 15–30, drops; nota S–D ao fim.
 - **Câmera:** isométrica / tilt-shift estilo Grand Mountain Adventure (`CAM_AERIAL = true`): offset ~`[0, 20, 20]` (phi 45°, dist 28.28), FOV 42. `CAM_AERIAL = false` volta ao follow 3ª pessoa clássico.
 - **Luz:** skybox **mountains** (`postprocess.skybox_idx: 3`) via `SkyboxAtmosphere` + `MountainSun` (direcional forte, shadow map 2048 no desktop). Cena usa `ACTIVE_LIGHTING` (ambient/hemi frios de neve). **Pós** (`PostFX`): Bloom, HueSaturation, BrightnessContrast, Vignette, filmgrain, chroma; névoa `fog_t01=1` / alpha 0.5.
-- **Terreno:** heightmap **procedural** aberto (GMA): face larga (`CHUNK_WIDTH≈320`), ombros escalaveis, vale raso.  Malha suave (96×48 segs, **sem** `flatShading`, roughness 0.9, `castShadow`/`receiveShadow`). Heightmap com **vale central largo** + **cânions laterais**; vertex colors com sombra azul/violeta nos vales. Trechos gma-01…14 (face, cânion, lago, vilarejo, park, etc.). **NPCs** / **Lifts** / **Obstáculos** como antes. Fora da Arena/`atividades`.
+- **Terreno:** heightmap **procedural** aberto (GMA): face larga (`CHUNK_WIDTH≈320`), ombros escalaveis, vale raso. Malha suave. Corduroy leve em `DESCENT_ONLY` (cor de vértice). **Rastro:** `SnowTracks` com canal afundado + bermas (`MATERIAL_DEPTH` + spray/clumps nas bordas). NPCs / Lifts / Obstáculos como antes. Fora da Arena/`atividades`.
 - **Teleférico:** no vale, o jogador **clica** em **Pegar teleférico** (estação azul). Status `LIFTING` sobe até a largada; soltura com `draglift.release_speed`. Não é automático.
 - **Rider:** lean de quadril + coluna (`Player` + ossos Mixamo em `SnowboardCharacter` com poses de `posture_snowboard`/`posture_ski`). Áudio de ride (`RideAudio` / `audio.yaml`): vento, neve, curva, pulo/pouso.
 - **Assets:** catálogo em `config/assets.ts` + dressing CC0 Kenney (`config/kenney.ts`, `public/models/kenney/` — carros, casas, pinheiros com neve, cercas). Modelos em `public/models/`. Preload seletivo via `config/preload.ts`.
-- **Lobby:** seleção de personagem e prancha (`useSnowboardLoadout`, persist `infoplay-snowboard-loadout-v1`) na tela inicial antes de iniciar.
+- **Lobby:** overlay arcade em `LobbyScreen`; seleção em `CharacterSelectScreen` (Personagens / Pranchas com grade + preview); catálogo de pranchas com meshes `classic-surf`, Kenney Mini Skate e trenó Holiday (CC0); loadout em `useSnowboardLoadout` (persist `infoplay-snowboard-loadout-v1`).
 - **Regra:** **Não** entra no pool da Arena, Duelo, Competição nem em `atividades`. Ranking e partidas são **próprios**.
 - **Tabelas:** `snowboard_partidas` (log), `snowboard_melhores` (recorde por aluno).
 - **RPCs:** `finalizar_snowboard_partida(p_pontuacao, p_itens, p_duracao_seg)` — XP (`fonte = snowboard`, até 150/run), moedas (+5 recorde pessoal; +10/+5/+3 top 3 semanal global); `listar_ranking_snowboard(p_escopo)` — escopos `global` e `turma`.
 - **UI:** fullscreen em `/jogo/*` (AppShell oculta nav/stats). HUD in-game alinhado a GMA (`hudLayout.ts`: minimap esquerdo, stats topo-direita, quickmenu canto, botões em 0.85). Alvo visual: `docs/refs/snowboard/`.
+
+### Área Diversão (arcade na Arena)
+
+- **Hub:** card retangular `ArenaDiversaoCard` abaixo do INFO ICE (mesmo padrão visual de Competição/Treino/Duelo).
+- **Rota:** `/pratica/diversao` — grade de jogos (`ArenaDiversaoSection` + `arcade-catalog.ts`).
+- **Play:** toque no card abre o jogo na Poki em **nova aba** (sem tela intermediária). Iframe removido — Poki bloqueia embed (tela preta, principalmente no celular).
+- **Regra:** **Não** gera XP, PA, ranking da Arena nem mistura com `atividades` / Competição / Duelo. Só lazer no intervalo.
 
 ---
 

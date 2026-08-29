@@ -33,6 +33,20 @@ const GANHA = [
       "Você pode jogar até 3 rodadas por dia. Os pontos de cada uma somam no ranking da temporada.",
     destaque: "Quanto mais você joga (até o limite), mais pontos acumula!",
   },
+  {
+    icon: Target,
+    titulo: "Perguntas sem repetir cedo",
+    texto:
+      "As questões que já apareceram pra você ficam “riscadas” e só voltam depois que o banco daquele tipo (mistas ou redes) tiver sido todo usado.",
+    destaque: "O sorteio continua aleatório — só entre as que ainda não saíram no ciclo.",
+  },
+  {
+    icon: Trophy,
+    titulo: "Redes a partir de 1000 PA",
+    texto:
+      "Enquanto você tem menos de 1000 pontos na temporada, a rodada é só com perguntas mistas. A questão de redes entra como a 8ª depois dessa marca.",
+    destaque: "Assim o banco pequeno de redes não se esgota no começo da temporada.",
+  },
 ] as const;
 
 const PERDE = [

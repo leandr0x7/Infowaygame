@@ -76,8 +76,9 @@ export function GameCanvas() {
   return (
     <Canvas
       camera={{ position: [0, 20, 20], fov: 42, near: 0.1, far: 3000 }}
-      dpr={[1, DESCENT_ONLY ? 1.1 : 1.25]}
-      shadows={shadows && !DESCENT_ONLY ? "soft" : false}
+      dpr={[1, DESCENT_ONLY ? 1 : 1.25]}
+      performance={{ min: 0.5 }}
+      shadows={false}
     >
       <ShadowQualityProvider value={shadows && !DESCENT_ONLY}>
         <Suspense fallback={null}>

@@ -73,7 +73,12 @@ export function LobbyPreview3D({
     <div
       className={`h-52 w-full overflow-hidden rounded-xl border border-slate-700 bg-slate-950 lg:h-[min(28rem,46vh)] ${className}`}
     >
-      <Canvas camera={{ position: [0.35, 1.45, 3.55], fov: 38 }} dpr={[1, 1.5]}>
+      <Canvas
+        camera={{ position: [0.35, 1.45, 3.55], fov: 38 }}
+        dpr={[1, 1.5]}
+        className="!h-full !w-full"
+        style={{ width: "100%", height: "100%" }}
+      >
         <Suspense fallback={null}>
           <LobbyScene />
         </Suspense>

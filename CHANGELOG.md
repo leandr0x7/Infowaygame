@@ -4,6 +4,234 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-08-28] — Arena Diversão: abrir jogo direto em nova aba
+
+- **O que foi alterado:** `ArenaDiversaoSection` — removido modal de confirmação; cards viram links `target="_blank"` para a Poki; removido `arcadeHeroThumb`.
+- **Por que foi alterado:** Pedido de ir direto ao jogo sem página intermediária.
+- **Impacto no Sistema:** Só UX em `/pratica/diversao`.
+
+## [2026-08-28] — Arena: Área Diversão como card + página
+
+- **O que foi alterado:** Hub mostra só `ArenaDiversaoCard` (estilo Competição/Duelo); grade de jogos em `/pratica/diversao` (`ArenaDiversaoSection`).
+- **Por que foi alterado:** Pedido de botão retangular igual aos outros modos, abrindo página dedicada.
+- **Impacto no Sistema:** Nova rota `/pratica/diversao`; catálogo inalterado.
+
+## [2026-08-28] — Arena Diversão: capas Poki + UI limpa
+
+- **O que foi alterado:** `arcade-catalog.ts` — `thumbUrl` oficiais (CDN Poki); cards e tela de lançamento com capas reais; removido aviso técnico sobre iframe; `img.poki.com` em `next.config.ts`.
+- **Por que foi alterado:** Pedido de ícones/logos reais e tela sem texto explicativo.
+- **Impacto no Sistema:** Só UI `/pratica/diversao`; imagens hotlink Poki.
+
+## [2026-08-28] — Arena Diversão: Ir para jogo (sem iframe Poki)
+
+- **O que foi alterado:** `ArenaDiversaoSection` — remove iframe (Poki bloqueia → tela preta no mobile); botão central **Ir para jogo** abre no navegador; texto explicativo mobile-first.
+- **Por que foi alterado:** Jogos Poki não funcionam embutidos; no celular precisa abrir aba externa.
+- **Impacto no Sistema:** Só UI `/pratica/diversao`.
+
+## [2026-08-28] — INFO ICE: personagem Boneco Teste (GLB rigged + clips)
+
+- **O que foi alterado:** `public/models/characters/boneco-teste.glb` (Quaternius/Mixamo); entrada em `CHARACTERS` com `clipGameplay`; intro loja Walk/Wave; corrida usa Idle/Run/Jump do GLB; miniatura na loja.
+- **Por que foi alterado:** Modelo de teste com esqueleto editável e animações embutidas.
+- **Impacto no Sistema:** Só loadout INFO ICE; arquivo ~1 MB em `public/models/characters/`.
+
+## [2026-08-28] — Arena: Área Diversão (arcade online)
+
+- **O que foi alterado:** Seção abaixo do INFO ICE em `ArenaHub` — grade de jogos (`arcade-catalog.ts`) + player fullscreen com iframe (`ArenaDiversaoSection`); docs em `INFO_ARCH.md`.
+- **Por que foi alterado:** Cantinho de jogos online para o intervalo dos alunos.
+- **Impacto no Sistema:** Só UI na Arena; embeds externos (Poki). Sem XP/PA. Se o portal bloquear iframe, usar **Nova aba**.
+
+## [2026-08-28] — INFO ICE: fix import skeletonClone (Three.js)
+
+- **O que foi alterado:** `SnowboardCharacter` importa `{ clone as skeletonClone }` de `SkeletonUtils.js` (API atual do Three; não há export `SkeletonUtils`).
+- **Por que foi alterado:** Build Turbopack falhava: `Export SkeletonUtils doesn't exist`.
+- **Impacto no Sistema:** Só corrige o build do snowboard.
+
+## [2026-08-28] — INFO ICE: intro Walk/Wave nos chars com armature
+
+- **O que foi alterado:** Intro da loja em **Executivo**, **Santa** e **Esqueleto** via `AnimationMixer` (clips Walk / Wave / Idle do GLB). `SkeletonUtils.clone` + finder Quaternius; braços mais baixos na pose de ski; pinguim sem intro falsa (mesh rígido).
+- **Por que foi alterado:** Pedido para aplicar andar/tchau onde o modelo permite; esses três têm skins + animações.
+- **Impacto no Sistema:** Só preview/loja; na corrida continua pose procedural. Executivo usa clip **Wave**; Santa/Esqueleto usam Wave procedural se não houver clip.
+
+## [2026-08-28] — INFO ICE: pinguim é mesh rígido (sem ossos)
+
+- **O que foi alterado:** Confirmado `penguin.glb` = 1 malha, 0 skins/anims — braços/pernas **não** são editáveis por código. Intro passa a waddle/tchau no **root** do Player; `SnowboardCharacter` ignora poses ósseas se não houver armature. Finder de ossos ampliado p/ Quaternius (`UpperArm.L`, etc.).
+- **Por que foi alterado:** Animações procedurais de braço/passo não tinham efeito; usuário pediu abaixar braços.
+- **Impacto no Sistema:** Para abaixar braços / walk real / wave de mão, precisa **trocar** o GLB por um pinguim *rigged* (Mixamo/Quaternius). Personagens com armature (`business-man`, `santa`, `skeleton`) passam a poder usar poses.
+
+## [2026-08-28] — INFO ICE: pinguim anda de verdade + tchau na loja
+
+- **O que foi alterado:** Intro refeita — 6 passos discretos sincronizados com o gait nos ossos Mixamo (sem deslize/hop); hold → virada suave pra câmera → wave; `lobbyAnim.stand` ereto. `Player` + `SnowboardCharacter`.
+- **Por que foi alterado:** A intro anterior deslizava o root e parecia um pulo lateral.
+- **Impacto no Sistema:** Só preview/loja do pinguim; corrida inalterada.
+
+## [2026-08-28] — INFO ICE: pinguim entra andando e dá tchau na loja
+
+- **O que foi alterado:** Intro procedural no preview — ao escolher o pinguim, anda da esquerda até o centro (`walk`) e acena pra câmera (`wave`); depois volta ao idle de ski. Ossos em `SnowboardCharacter`; sequência em `Player` (preview).
+- **Por que foi alterado:** Pedido de animação de entrada/tchau quando o pinguim é selecionado na loja.
+- **Impacto no Sistema:** Só no lobby/preview 3D; corrida inalterada. Outros personagens sem intro especial.
+
+## [2026-08-28] — INFO ICE: tamanho padrão de riders e pranchas
+
+- **O que foi alterado:** Fit por bounding box — `RIDER_TARGET_HEIGHT` (1.45) em `SnowboardCharacter`; `BOARD_TARGET_LENGTH` (1.85) único para surf/skate/trenó em `SnowboardBoard`; scales do catálogo em `assets.ts` resetados para `1` (só fine-tune relativo).
+- **Por que foi alterado:** Modelos GLB vinham com escalas nativas diferentes; scales manuais por personagem/prancha deixavam uns gigantes e outros minúsculos.
+- **Impacto no Sistema:** Só visual 3D do loadout; para variar de propósito, use `transform.scale` ≠ 1 como multiplicador após o fit.
+
+## [2026-08-28] — INFO ICE: pose de ski mais viva (pinguim/riders)
+
+- **O que foi alterado:** `posture.ts` — torso inclinado, braços abertos, poses de curva/ar/freio; `SnowboardCharacter` — blend “corpo mole”, sway de equilíbrio, braços mais abertos (extra no pinguim); `Player` — `speed01` na pose + idle animado no lobby.
+- **Por que foi alterado:** Rider parecia estático; pedido de animação estilo ski (coluna, braços, fluidês).
+- **Impacto no Sistema:** Só animação procedural dos ossos Mixamo; sem assets novos.
+
+## [2026-08-28] — INFO ICE: neve/rastro MVP estilo GMA
+
+- **O que foi alterado:** `SnowTracks` com canal afundado + bermas elevadas + `MATERIAL_DEPTH` por snowType; `SnowSpray` com mais spray nas bordas e clumps de neve no carve; corduroy leve + specular no path `DESCENT_ONLY` de `ProceduralSlope`; constants `TRACK_BERM_HEIGHT` / `TRACK_GROOVE_SINK` / `VFX_TRACK_EDGE_CLUMPS`.
+- **Por que foi alterado:** Fechar o gap visual vs referência GMA (sulco 3D + superfície) sem tessellation pesada.
+- **Impacto no Sistema:** Só VFX/terreno visual do snowboard; sem migration.
+
+## [2026-08-28] — INFO ICE: pranchas Magma/Frost sob os pés
+
+- **O que foi alterado:** `SnowboardBoard` — meshes Kenney (skate/trenó) usam orientação manual em vez do auto-rotator; offsets zerados; escala adequada sob o rider.
+- **Por que foi alterado:** Auto-orientação tombava Magma Deck e Frost Sled de lado, coladas no corpo.
+- **Impacto no Sistema:** Só render 3D das pranchas Kenney; surf clássico inalterado.
+
+## [2026-08-28] — INFO ICE: liberado só para @leandroz7
+
+- **O que foi alterado:** Allowlist em `src/lib/games/info-ice-access.ts`; `ArenaInfoIceCard` e `/jogo/snowboard` liberam só se `profiles.username` = `leandroz7`; demais usuários continuam com “Estará disponível em breve!!” + cadeado na tag Jogar.
+- **Por que foi alterado:** Acesso antecipado só para a conta admin do dono.
+- **Impacto no Sistema:** Só cliente; para liberar mais contas, acrescente usernames em `INFO_ICE_ALLOWED_USERNAMES`.
+
+## [2026-08-28] — Arena: INFO ICE bloqueado para todos
+
+- **O que foi alterado:** `ArenaInfoIceCard` sem link, texto “Estará disponível em breve!!”, cadeado ao lado da tag **Jogar** (sem opacidade/fade); `/jogo/snowboard` retorna tela de bloqueio.
+- **Por que foi alterado:** Manter o card visível na Arena, mas indisponível para jogar.
+- **Impacto no Sistema:** Só UI/rota; para liberar de novo, restaurar o card com link e a página dinâmica do jogo.
+
+## [2026-08-28] — INFO ICE: loja de pranchas + assets Kenney
+
+- **O que foi alterado:** Catálogo `BOARDS` expandido (16 pranchas: surf coloridas, skate Kenney Mini Skate, trenós Holiday); assets em `public/models/boards/kenney-*.glb`; UI de **Pranchas** no `CharacterSelectScreen` (preview, habilidades, Selecionar / Oferta, grade com badges); docs Kenney.
+- **Por que foi alterado:** Referência visual da loja de pranchas e falta de variedades de mesh além do `classic-surf`.
+- **Impacto no Sistema:** Novos GLB CC0 locais; sem migration. Loadouts antigos com ids válidos continuam ok.
+
+## [2026-08-28] — INFO ICE: tela de personagens com miniaturas
+
+- **O que foi alterado:** `CharacterSelectScreen` — preview 3D + nome, grade de miniaturas clicáveis, busca, abas Personagens/Pranchas/Melhorias/Coleções; aberta por **Eu** / **Loja** no `LobbyScreen`.
+- **Por que foi alterado:** Referência de seleção estilo Subway Surfers (thumbnails → preview → selecionar).
+- **Impacto no Sistema:** Só UI do lobby snowboard; sem migration.
+
+## [2026-08-28] — INFO ICE: lobby arcade reestruturado
+
+- **O que foi alterado:** Novo `LobbyScreen` (preview 3D fullscreen, topo com moedas/posição, laterais, “Toque para jogar”, bottom nav Missões/Eu/Loja/Mapa + sheets); `GameUI` usa só esse overlay no IDLE/GAME_OVER; `LobbySelector` reexporta `LobbyScreen`; docs em `INFO_ARCH.md`.
+- **Por que foi alterado:** Organizar o lobby com base na referência de interface tipo Subway Surfers (hierarquia clara, CTA central, ações nas bordas).
+- **Impacto no Sistema:** Só UI do jogo `/jogo/snowboard`; sem migration.
+
+## [2026-08-28] — Arena INFO ICE: nova miniatura do personagem
+
+- **O que foi alterado:** `public/games/info-ice/character-v2.jpg`; `ArenaInfoIceCard` aponta para o novo arquivo.
+- **Por que foi alterado:** Substituir a miniatura pela arte atualizada enviada pelo usuário.
+- **Impacto no Sistema:** Só asset/UI; sem migration.
+
+## [2026-08-28] — Arena INFO ICE: correção thumb + fundo para cima
+
+- **O que foi alterado:** Miniatura em `public/games/info-ice/character.jpg` (novo nome para evitar cache); fundo com `object-[50%_22%]` (foco mais alto); `unoptimized` na thumb local.
+- **Por que foi alterado:** Thumb antiga ainda aparecia por cache do Next Image; fundo deveria subir, não descer.
+- **Impacto no Sistema:** Só UI/assets; sem migration.
+
+## [2026-08-28] — Arena INFO ICE: layout do card (fundo, thumb, tags)
+
+- **O que foi alterado:** `ArenaInfoIceCard` — fundo com `object-position` mais baixo; nova miniatura em `public/games/info-ice/thumb.jpg`; badges **Jogar** e **Arcade** no canto superior direito.
+- **Por que foi alterado:** Evitar tags sobre o personagem no arte de fundo e usar a arte promocional correta na miniatura.
+- **Impacto no Sistema:** Só UI/assets; sem migration.
+
+## [2026-08-28] — Clãs: RPCs aplicadas no Supabase remoto
+
+- **O que foi alterado:** Migrations `clans_hub_rpcs_a` e `clans_hub_rpcs_b` aplicadas no projeto remoto; `DROP FUNCTION clan_criar(text,text)` no arquivo local; CTAs rápidos no `ClanHub` e botões de entrada no detalhe do `ClanExplorePanel`.
+- **Por que foi alterado:** Schema já existia, mas as RPCs (buscar, entrar, solicitar, hierarquia) ainda não estavam no banco — a UI falhava ao carregar.
+- **Impacto no Sistema:** `/cla` funcional com área `clan` liberada; sem ação extra se o remoto já recebeu as duas migrations.
+
+## [2026-08-28] — Clãs: hub completo (criar, explorar, hierarquia, avatar)
+
+- **O que foi alterado:** Migration `20260828_clans_hub_completo` — `avatar_url`, `descricao`, `privacidade`, papéis `vice_lider`/`anciao`, tabela `clan_solicitacoes`, RPCs de busca/entrada/gestão; UI `ClanHub` com abas Meu clã · Explorar · Ranking · Criar; emblemas em `clan-avatars.ts`; docs em `INFO_ARCH.md`.
+- **Por que foi alterado:** Área de clã precisava de fluxo real: criar, ver outros clãs, pedir entrada, avatar e administração por hierarquia.
+- **Impacto no Sistema:** Rodar migration `20260828_clans_hub_completo.sql` no Supabase. Requer área `clan` liberada no painel.
+
+## [2026-08-28] — Arena: card INFO ICE com arte promocional
+
+- **O que foi alterado:** `ArenaInfoIceCard` na hub `/pratica` (abaixo de Duelo, acima do ranking); imagens em `public/games/info-ice/bg.jpg` e `thumb.jpg`; link para `/jogo/snowboard`; respeita trava `areas_app.snowboard`.
+- **Por que foi alterado:** Dar acesso visual destacado ao jogo INFO ICE dentro da Arena.
+- **Impacto no Sistema:** Só UI/assets; sem migration.
+
+## [2026-08-28] — Painel: busca de admin/professor para liberar áreas
+
+- **O que foi alterado:** RPC `painel_buscar_usuarios_liberacao` (todos os roles); `PainelAreasPanel` usa essa busca, mostra badge de role e botão **Liberar minha conta**; docs em `INFO_ARCH.md`.
+- **Por que foi alterado:** A busca antiga (`painel_listar_alunos`) só listava `role = student`, então a conta de admin/professor não aparecia.
+- **Impacto no Sistema:** Migration `20260828_painel_buscar_usuarios_liberacao` aplicada no remoto.
+
+## [2026-08-28] — Áreas do app: cache atualiza após liberação no painel
+
+- **O que foi alterado:** `useAreasApp` recarrega ao trocar de rota, voltar à aba e mudar sessão; exporta `invalidateAreasAppCache()`.
+- **Por que foi alterado:** Liberação no painel (ex.: clã para usuário selecionado) não aparecia sem recarregar a página inteira.
+- **Impacto no Sistema:** Só cliente; sem migration.
+
+## [2026-08-28] — Menu inferior: ícone Arena brilha na cor da patente
+
+- **O que foi alterado:** `BottomNav` recebe PA e posição da temporada; ícone de Arena usa `getPatente` + animação `arena-nav-icon-glow` com `--arena-patente-rgb`; indicador ativo também segue a cor da patente; `AppShell` repassa os dados já carregados.
+- **Por que foi alterado:** Destaque visual da patente atual do jogador no menu principal.
+- **Impacto no Sistema:** Só UI/CSS; sem migration.
+
+## [2026-08-28] — Super Painel: liberação de áreas por usuário ou para todos
+
+- **O que foi alterado:** Coluna `modo_liberacao` em `areas_app`; tabela `areas_app_liberacao_usuario`; funções `area_bloqueada_para`, `listar_areas_app_usuario`, `painel_listar_areas_config`, `painel_definir_area_modo`, `painel_area_liberar_usuario`, `painel_area_revogar_usuario`; `clan_area_liberada` passa a usar o helper; UI `PainelAreasPanel` com modos Todos / Selecionados / Bloquear + busca de alunos; cliente `listarAreasApp` via RPC por usuário; docs em `INFO_ARCH.md`.
+- **Por que foi alterado:** Admin supremo precisa liberar áreas bloqueadas para todos ou só para alunos escolhidos (beta, turma piloto, etc.).
+- **Impacto no Sistema:** Migration `20260828_areas_app_liberacao_usuario`. Modo legado `bloqueado` boolean continua sincronizado via trigger. Efeito imediato no app após alteração no painel.
+
+## [2026-08-28] — Clãs: modal “em breve” visível no menu
+
+- **O que foi alterado:** `ClanNavItem` — modal renderizado via `createPortal` no `document.body` com `z-[70/71]` (antes ficava preso/clipped dentro do `bottom-nav` com `contain: paint`).
+- **Por que foi alterado:** Ao tocar em Clã no menu inferior, a mensagem de “em breve” não aparecia.
+- **Impacto no Sistema:** Só UI; sem migration.
+
+## [2026-08-28] — Clãs: schema + pontos por duelo inter-clã (UI bloqueada)
+
+- **O que foi alterado:** Tabelas `clans`, `clan_membros`, `clan_ranking_temporada`, `clan_duelo_registros`; RPCs `clan_criar`, `obter_meu_clan`, `listar_ranking_clans`; hook em `finalizar_duelo` → `clan_registrar_vitoria_duelo`; área `clan` em `areas_app`; UI `/cla`, `ClanNavItem` no menu (bloqueado + modal), `src/lib/data/clans.ts`; docs em `INFO_ARCH.md`.
+- **Por que foi alterado:** Preparar clãs da escola com pontuação só por vitórias em duelos contra outros clãs; mesma escola, sem contar duelos internos.
+- **Impacto no Sistema:** Migration `20260828_clans_duelo_pontuacao`. Criação de clã bloqueada até liberar em `/painel` → Áreas do app. Pontos do clã já acumulam quando existirem clãs e duelos finalizados.
+
+## [2026-08-27] — Competição: redes só após 1000 PA
+
+- **O que foi alterado:** `iniciar_arena_competitiva` — abaixo de 1000 `pontos_temporada` monta 8 mistas; a partir de 1000 libera Q8 de redes (`arena_competicao_redes_min_pa`). Textos em `INFO_ARCH.md`, `ArenaCompeticaoRegrasCard` e subtítulo do jogo.
+- **Por que foi alterado:** Poucas perguntas de redes; evitar esgotar o pool cedo na temporada.
+- **Impacto no Sistema:** Migration `20260827_arena_competicao_redes_apos_1000pa`. Quem já tem ≥1000 PA continua com 7+1 redes.
+
+## [2026-08-27] — Super Painel: picos de uso simultâneo
+
+- **O que foi alterado:** Tabelas `uso_simultaneo_amostras` / `uso_simultaneo_picos`; amostragem em `touch_last_seen` via `registrar_uso_simultaneo_amostra`; RPC `painel_uso_simultaneo`; UI `PainelPicosUsoPanel` no hub e em `/painel/engajamento`; docs em `INFO_ARCH.md`.
+- **Por que foi alterado:** Mapear engajamento com picos de usuários online ao mesmo tempo (dia, hora, alunos/profs).
+- **Impacto no Sistema:** Migration `20260827_uso_simultaneo_picos` já aplicada no remoto. Histórico começa a partir desta data (amostras ~1/min enquanto houver heartbeat). Retenção ~90 dias (amostras) / 180 dias (picos horários).
+
+## [2026-08-27] — Competição: ciclo anti-repetição (riscado)
+
+- **O que foi alterado:** Tabela `arena_competicao_visto`; helpers `arena_competicao_ids_pool_mistas/redes` e `arena_competicao_sortear`; `iniciar_arena_competitiva` passa a sortear 7 mistas + 1 redes só entre não vistas, resetando o pool quando esgota; backfill do histórico competitivo; regra em `INFO_ARCH.md` e texto em `ArenaCompeticaoRegrasCard`.
+- **Por que foi alterado:** Evitar que o aluno pegue de novo, em pouco tempo, perguntas que já viu na Competição, mantendo aleatoriedade.
+- **Impacto no Sistema:** Rodar a migration `20260827_arena_competicao_visto_ciclo`. Não muda o limite de 3 rodadas/dia. Treino/Duelo não usam este riscado.
+
+## [2026-08-26] — Snowboard: ritmo controlável + rastro no gelo
+
+- **O que foi alterado:** Física mais lenta (`FALL_LINE_GRAVITY` 26, `MAX_SPEED` 58, `INITIAL_SPEED` 5.5, steer mais responsivo). `SnowTracks` com sulco + mancha que se espalha; spray de gelo/neve mais frequente ao passar a prancha.
+- **Por que foi alterado:** Pedido de leveza, controle e fluidez do gelo (esq/dir), com rastro e gelo se espalhando.
+- **Impacto no Sistema:** Só física/VFX do snowboard.
+
+## [2026-08-26] — Snowboard HUD mobile: stats + mapa
+
+- **O que foi alterado:** Stats à direita em coluna no mobile (`HudStatsColumn`); slots desktop espaçados. Minimapa esquerdo oculto — só botão **Mapa** abre o overlay.
+- **Por que foi alterado:** No mobile os nomes ficavam um em cima do outro; mapa sempre aberto ocupava a esquerda.
+- **Impacto no Sistema:** Só HUD do freeride.
+
+## [2026-08-26] — Snowboard: fluidez (menos hitch no terreno)
+
+- **O que foi alterado:** Chunks 12→9, malha 64×32, cor leve em `DESCENT_ONLY` (sem steep/snowType×vértice), rebuild máx. 1–2 chunks/frame, bounds manuais, `sampleHeightMesh` 1 octave, menos VFX, `dpr` 1, sem shadow no canvas.
+- **Por que foi alterado:** Travava após densificar o mapa; o custo era rebuild + amostras por vértice.
+- **Impacto no Sistema:** Mantém bounds corretos (sem buracos); performance bem melhor.
+
 ## [2026-08-26] — Snowboard: buracos no gelo / mapa sumindo
 
 - **O que foi alterado:** `ProceduralSlope` — `computeBoundingBox/Sphere` após deslocar a neve (culling quebrado com montanha alta); malha mais densa; 12 chunks (+1 atrás); plano de fundo em y=-420 (não atravessa a pista); material opaco.

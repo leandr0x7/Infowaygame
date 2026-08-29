@@ -101,6 +101,88 @@ export async function painelMetricas(supabase: SupabaseClient) {
   return data as PainelMetricas;
 }
 
+export type UsoPicoDetalhe = {
+  online_count: number;
+  alunos_count: number;
+  professores_count: number;
+  outros_count: number;
+  amostrado_em: string;
+  periodo_chave?: string;
+  tipo?: string;
+};
+
+export type PainelUsoSimultaneo = {
+  gerado_em: string;
+  timezone: string;
+  janela_online_min: number;
+  amostra_intervalo_seg: number;
+  online_agora: number;
+  pico_hoje: UsoPicoDetalhe | null;
+  pico_global: UsoPicoDetalhe | null;
+  pico_7d: UsoPicoDetalhe | null;
+  amostras_24h: Array<{
+    amostrado_em: string;
+    online_count: number;
+    alunos_count: number;
+    professores_count: number;
+    outros_count: number;
+    rotulo: string;
+  }>;
+  picos_por_hora: Array<{
+    periodo_chave: string;
+    periodo_inicio: string;
+    online_count: number;
+    alunos_count: number;
+    professores_count: number;
+    outros_count: number;
+    amostrado_em: string;
+    dia_label: string;
+    hora_label: string;
+    pico_em_label: string;
+  }>;
+  picos_por_dia: Array<{
+    periodo_chave: string;
+    periodo_inicio: string;
+    online_count: number;
+    alunos_count: number;
+    professores_count: number;
+    outros_count: number;
+    amostrado_em: string;
+    dia_label: string;
+    pico_em_label: string;
+  }>;
+  top_picos_hora: Array<{
+    periodo_chave: string;
+    online_count: number;
+    alunos_count: number;
+    professores_count: number;
+    outros_count: number;
+    amostrado_em: string;
+    dia_label: string;
+    hora_label: string;
+    pico_em_label: string;
+  }>;
+  resumo_dias: Array<{
+    dia: string;
+    dia_label: string;
+    pico: number;
+    media: number;
+    pico_alunos: number;
+    amostras: number;
+  }>;
+};
+
+export async function painelUsoSimultaneo(
+  supabase: SupabaseClient,
+  dias = 14
+) {
+  const { data, error } = await supabase.rpc("painel_uso_simultaneo", {
+    p_dias: dias,
+  });
+  if (error) throw error;
+  return data as PainelUsoSimultaneo;
+}
+
 export async function painelListarAlunos(
   supabase: SupabaseClient,
   opts?: { busca?: string; turmaId?: string | null }

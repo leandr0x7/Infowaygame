@@ -4,13 +4,12 @@ import { useEffect, useMemo } from "react";
 import { useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import type { BoardAsset } from "../config/assets";
+import { BOARD_TARGET_LENGTH } from "../constants";
 import { useCastShadows } from "../useShadowQuality";
 
 interface SnowboardBoardProps {
   board: BoardAsset;
 }
-
-const TARGET_LENGTH = 1.85;
 
 const ORIENT_CANDIDATES: [number, number, number][] = [
   [Math.PI / 2, 0, Math.PI / 2],
@@ -20,6 +19,10 @@ const ORIENT_CANDIDATES: [number, number, number][] = [
   [Math.PI / 2, 0, 0],
   [0, 0, Math.PI / 2],
   [0, Math.PI / 2, Math.PI / 2],
+  [0, 0, 0],
+  [0, Math.PI, 0],
+  [-Math.PI / 2, 0, 0],
+  [Math.PI, 0, 0],
 ];
 
 /**
@@ -33,7 +36,6 @@ function pickFlatOrientation(inner: THREE.Group) {
     inner.rotation.set(rot[0], rot[1], rot[2]);
     inner.updateMatrixWorld(true);
     new THREE.Box3().setFromObject(inner).getSize(size);
-    // Deitada: Y fino; comprimento no Z (frente)
     const score = size.z * 3 + size.x - size.y * 8;
     if (score > bestScore) {
       bestScore = score;
@@ -43,10 +45,23 @@ function pickFlatOrientation(inner: THREE.Group) {
   inner.rotation.set(best[0], best[1], best[2]);
 }
 
+/** Skate/trenó Kenney já vêm no eixo certo — auto-orient tomba o modelo. */
+function usesManualOrient(path: string) {
+  return (
+    path.includes("kenney-skateboard") ||
+    path.includes("kenney-sled") ||
+    path.includes("skateboard") ||
+    path.includes("sled")
+  );
+}
+
 export function SnowboardBoard({ board }: SnowboardBoardProps) {
   const { scene } = useGLTF(board.path);
   const [ox, oy, oz] = board.boardOffset;
   const cast = useCastShadows();
+  const manual = usesManualOrient(board.path);
+  /** Multiplicador fino opcional (padrão 1 = mesmo tamanho para todas) */
+  const fineTune = board.transform.scale || 1;
 
   const prepared = useMemo(() => {
     const root = new THREE.Group();
@@ -71,38 +86,45 @@ export function SnowboardBoard({ board }: SnowboardBoardProps) {
     });
 
     const box = new THREE.Box3().setFromObject(model);
-    const size0 = box.getSize(new THREE.Vector3());
     const center = box.getCenter(new THREE.Vector3());
     model.position.set(-center.x, -center.y, -center.z);
 
     const inner = new THREE.Group();
     inner.add(model);
-    pickFlatOrientation(inner);
 
-    const longest = Math.max(size0.x, size0.y, size0.z);
-    const scale = TARGET_LENGTH / longest;
-    root.scale.setScalar(scale);
+    if (manual) {
+      const [rx, ry, rz] = board.transform.rotation ?? [0, 0, 0];
+      inner.rotation.set(rx, ry, rz);
+    } else {
+      pickFlatOrientation(inner);
+    }
+
+    // Mede depois da orientação e força o mesmo comprimento no eixo longo (Z)
     root.add(inner);
-
     root.updateMatrixWorld(true);
-    const fitted = new THREE.Box3().setFromObject(root);
-    const fitCenter = fitted.getCenter(new THREE.Vector3());
-    // Apoia a base da prancha em y≈0 (não o centro)
-    const fitSize = fitted.getSize(new THREE.Vector3());
-    root.position.set(-fitCenter.x, -fitted.min.y, -fitCenter.z);
+    const oriented = new THREE.Box3().setFromObject(root);
+    const size = oriented.getSize(new THREE.Vector3());
+    const length = Math.max(size.z, size.x, 0.001);
+    const scale = fineTune * (BOARD_TARGET_LENGTH / length);
+    root.scale.setScalar(scale);
 
-    // Garante que não ficou de lado após o fit
-    pickFlatOrientation(inner);
-    root.updateMatrixWorld(true);
-    const again = new THREE.Box3().setFromObject(root);
-    const c2 = again.getCenter(new THREE.Vector3());
-    root.position.x -= c2.x;
-    root.position.z -= c2.z;
-    root.position.y -= again.min.y;
+    const settle = () => {
+      root.updateMatrixWorld(true);
+      const fitted = new THREE.Box3().setFromObject(root);
+      const c = fitted.getCenter(new THREE.Vector3());
+      root.position.x -= c.x;
+      root.position.z -= c.z;
+      root.position.y -= fitted.min.y;
+    };
+    settle();
 
-    void fitSize;
+    if (!manual) {
+      pickFlatOrientation(inner);
+      settle();
+    }
+
     return root;
-  }, [scene, board.color]);
+  }, [scene, board.color, board.path, board.transform, manual, fineTune]);
 
   useEffect(() => {
     prepared.traverse((child) => {
@@ -113,9 +135,11 @@ export function SnowboardBoard({ board }: SnowboardBoardProps) {
 
   return (
     <group position={[ox, oy, oz]} rotation={[0, 0, 0]}>
-      <primitive key={`${board.id}-${board.color}`} object={prepared} />
+      <primitive key={`${board.id}-${board.color}-${board.path}`} object={prepared} />
     </group>
   );
 }
 
 useGLTF.preload("/models/boards/classic-surf.glb");
+useGLTF.preload("/models/boards/kenney-skateboard.glb");
+useGLTF.preload("/models/boards/kenney-sled.glb");

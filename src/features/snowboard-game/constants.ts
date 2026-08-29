@@ -77,18 +77,18 @@ export const TRACK_HALF_WIDTH = 120;
 export const PISTE_HALF_WIDTH = 22;
 
 export const MIN_SPEED = 0;
-export const STOP_SPEED = 0.28;
-/** ~280 km/h com SPEED_TO_KMH em faces íngremes */
-export const MAX_SPEED = 100;
-/** Empurrão inicial — sai da largada já na face (sem ficar parado) */
-export const INITIAL_SPEED = 14;
-export const SPEED_TO_KMH = 2.8;
+export const STOP_SPEED = 0.22;
+/** Ritmo controlável — fluidez no gelo, não foguete */
+export const MAX_SPEED = 58;
+/** Largada suave — o jogador sente a prancha pegar no gelo */
+export const INITIAL_SPEED = 5.5;
+export const SPEED_TO_KMH = 2.55;
 
 /**
  * Direção / freio / pulo — mapeados de player.yaml (valores exatos GMA).
  * Acelera até `TURN_GROUND_MAX_RAD`; desacelera com `GROUND_DECELERATION`.
  */
-export const STEER_RATE = TURN_GROUND_MAX_RAD * 2.05;
+export const STEER_RATE = TURN_GROUND_MAX_RAD * 2.35;
 /**
  * Cap de virada no solo — GMA `turn_cap_deg` (~30° standard / 50° sharp).
  * ±π/4 evita acumular yaw até inverter o personagem.
@@ -101,11 +101,11 @@ export const PLAYER_SLOPE_TILT_MAX = 0.85;
 /** player.frame_interpolation — base do slerp visual */
 export const PLAYER_FRAME_INTERP = 10;
 /** Fallback expo — o loop aplica ground_deceleration linear no solo */
-export const YAW_DAMP = 1.25;
-export const STEER_SMOOTH = 7.2;
+export const YAW_DAMP = 1.05;
+export const STEER_SMOOTH = 9.5;
 
-/** Atrito base no chão — baixo pra manter velocidade na face */
-export const DRAG = GROUND_FRICTION_BASE * 0.12;
+/** Atrito base — leve o bastante pra planar, com controle */
+export const DRAG = GROUND_FRICTION_BASE * 0.18;
 export const CUT_PENALTY = 0.95;
 /** Freio hockey automático — leve; freio forte só no S/pull */
 export const SIDE_BRAKE = BREAKING_POWER * 0.28;
@@ -183,13 +183,18 @@ export const COMBO_MULT_STEP = 0.2;
 export const COMBO_MULT_MAX = 4;
 
 export const CHUNK_LENGTH = 56;
-export const CHUNK_COUNT = 12;
-export const CHUNK_WIDTH = 360;
+/** 1 atrás + 8 à frente — cobertura sem custo dos 12 */
+export const CHUNK_COUNT = 9;
+export const CHUNK_WIDTH = 320;
 export const HEIGHT_AMP = 3.8;
 
 export const PLAYER_GROUND_OFFSET = 0.28;
 /** Altura do deck da prancha (pés do personagem) */
 export const BOARD_DECK_Y = 0.08;
+/** Comprimento padronizado de todas as pranchas (mundo) */
+export const BOARD_TARGET_LENGTH = 1.85;
+/** Altura padronizada dos riders após fit do bounding box */
+export const RIDER_TARGET_HEIGHT = 1.45;
 /** Distância downhill inicial (hmZ) — largada no alto da face */
 export const START_SCROLL = 82;
 
@@ -205,12 +210,11 @@ export const GRIP_SKID = 0.42;
 export const SKID_STEER_THRESH = 0.78;
 export const EDGE_PRESSURE = 0.95;
 /**
- * Gravidade ao longo da prancha (GMA): só acelera se o nariz aponta pra baixo.
- * Valor alto = sensação de descida de montanha.
+ * Gravidade ao longo da prancha — ritmo de descida controlável.
  */
-export const FALL_LINE_GRAVITY = 48;
+export const FALL_LINE_GRAVITY = 26;
 /** Amostra de altura à frente da prancha p/ calcular grade */
-export const BOARD_GRADE_LOOKAHEAD = 3.2;
+export const BOARD_GRADE_LOOKAHEAD = 2.8;
 
 export const TUCK_SPEED_BONUS = 1.2;
 export const MANEUVER_COOLDOWN = 0.55;
@@ -293,13 +297,22 @@ export const CAM_FOV_SPRING_K = 40;
 export const CAM_FOV_SPRING_C = 12;
 
 /** VFX leves (Etapa 8) — contagens baixas de propósito */
-export const VFX_SNOW_COUNT = 40;
-export const VFX_WIND_COUNT = 12;
-export const VFX_RUSH_COUNT = 18;
-export const VFX_TRACK_COUNT = 72;
-export const VFX_TRACK_SPAWN = 0.38;
-export const VFX_SPRAY_POWDER = 48;
-export const VFX_SPRAY_ICE = 16;
+export const VFX_SNOW_COUNT = DESCENT_ONLY ? 18 : 40;
+export const VFX_WIND_COUNT = DESCENT_ONLY ? 6 : 12;
+export const VFX_RUSH_COUNT = DESCENT_ONLY ? 8 : 18;
+export const VFX_TRACK_COUNT = 96;
+/** Distância entre sulcos — menor = rastro contínuo no gelo */
+export const VFX_TRACK_SPAWN = 0.22;
+/** Altura das bermas (lábios de neve empurrada) acima da superfície */
+export const TRACK_BERM_HEIGHT = 0.048;
+/** Afundamento base do canal do sulco (além de MATERIAL_DEPTH) */
+export const TRACK_GROOVE_SINK = 0.035;
+/** Vida do sulco (segundos) */
+export const TRACK_LIFE_SEC = 24;
+export const VFX_SPRAY_POWDER = 64;
+export const VFX_SPRAY_ICE = 28;
+/** Clumps de neve na borda do rastro (carve) */
+export const VFX_TRACK_EDGE_CLUMPS = 36;
 
 /** Em desenvolvimento o cenário fica mais leve (menos meshes/frame). */
 export const SCENERY_LIGHT =
@@ -320,7 +333,7 @@ export const SURFACE_FRICTION: Record<SnowType, number> = {
   packed: MATERIAL_FRICTION.snow_normal * 0.85, // ~0.17
   powder: MATERIAL_FRICTION.snow_rough * 0.7, // ~0.21
   slush: MATERIAL_FRICTION.snow_rough * 0.75, // ~0.22
-  ice: MATERIAL_FRICTION.ice, // 0.1
+  ice: MATERIAL_FRICTION.ice * 0.75, // planar no gelo
   off: MATERIAL_FRICTION.off_piste, // 0.55 — leve, sem matar velocidade
 };
 
@@ -353,12 +366,12 @@ export const SNOW_FLOW_MUL: Record<SnowType, number> = {
 };
 
 export const SNOW_SPRAY_MUL: Record<SnowType, number> = {
-  piste_fast: MATERIAL_SPRAY.piste_fast / 2,
-  packed: MATERIAL_SPRAY.snow_normal / 2,
-  powder: MATERIAL_SPRAY.snow_rough / 2,
-  slush: MATERIAL_SPRAY.snow_rough / 2,
-  ice: MATERIAL_SPRAY.ice / 2,
-  off: MATERIAL_SPRAY.off_piste / 2,
+  piste_fast: MATERIAL_SPRAY.piste_fast * 0.85,
+  packed: MATERIAL_SPRAY.snow_normal * 0.7,
+  powder: MATERIAL_SPRAY.snow_rough * 0.75,
+  slush: MATERIAL_SPRAY.snow_rough * 0.65,
+  ice: MATERIAL_SPRAY.ice * 1.35,
+  off: 0.15,
 };
 export const HALFPIPE_CYCLE = 140;
 export const HALFPIPE_START = 52;

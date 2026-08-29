@@ -175,7 +175,11 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
           </div>
         </main>
       </div>
-      <BottomNav hidden={hideChrome} />
+      <BottomNav
+        hidden={hideChrome}
+        pontosArena={pontosArena}
+        posicaoArena={posicaoArena}
+      />
       <InstallAppPrompt blocked={hideChrome} />
       {!isGameRoute && !isWordEditor && <AreaTourHost />}
     </>

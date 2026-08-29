@@ -515,6 +515,11 @@ export function sampleHeightFast(x: number, worldZ: number): number {
   return heightCore(x, worldZ, 2, false);
 }
 
+/** Só para rebuild de chunk — 1 octave em DESCENT_ONLY (bem mais fluido). */
+export function sampleHeightMesh(x: number, worldZ: number): number {
+  return heightCore(x, worldZ, DESCENT_ONLY ? 1 : 2, false);
+}
+
 export function sampleDecorHeight(x: number, worldZ: number): number {
   return heightCore(x, worldZ, 2, false);
 }

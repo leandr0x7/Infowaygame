@@ -617,7 +617,7 @@ export function ArenaCompeticaoGame() {
           </div>
           <h2 className="font-bold text-lg">Rodada competitiva</h2>
           <p className="text-xs text-muted px-2">
-            8 questões mistas · cronômetro por pergunta · até 3 rodadas por dia
+            8 questões · redes só após 1000 PA · até 3 rodadas por dia
           </p>
         </div>
 

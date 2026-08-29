@@ -33,6 +33,32 @@ export const MATERIAL_DEPTH: Record<MaterialId, number> = {
   off_piste: -0.1,
 };
 
+/** Mapeia SnowType do jogo → depth visual do sulco (valores negativos). */
+export function materialDepthForSnow(
+  snowType:
+    | "piste_fast"
+    | "packed"
+    | "powder"
+    | "ice"
+    | "slush"
+    | "off"
+): number {
+  switch (snowType) {
+    case "piste_fast":
+      return MATERIAL_DEPTH.piste_fast;
+    case "powder":
+      return MATERIAL_DEPTH.snow_rough;
+    case "ice":
+      return MATERIAL_DEPTH.ice;
+    case "off":
+      return MATERIAL_DEPTH.off_piste;
+    case "slush":
+    case "packed":
+    default:
+      return MATERIAL_DEPTH.snow_normal;
+  }
+}
+
 /** material.spray.* */
 export const MATERIAL_SPRAY: Record<MaterialId, number> = {
   piste_fast: 1.5,

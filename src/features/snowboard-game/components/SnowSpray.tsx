@@ -3,7 +3,7 @@
 import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-import { MAX_SPEED, VFX_SPRAY_ICE, VFX_SPRAY_POWDER } from "../constants";
+import { MAX_SPEED, VFX_SPRAY_ICE, VFX_SPRAY_POWDER, VFX_TRACK_EDGE_CLUMPS } from "../constants";
 import {
   PARTICLE_WORLD_SCALE,
   POWDERBLOW_ALPHA,
@@ -76,7 +76,8 @@ function spawnParticle(
 
   const back = TRAIL_EMIT_DIST + Math.random() * 0.08;
   const lateral =
-    (0.06 + Math.random() * 0.14) * (1 + turnAmt * 0.55 + p.brake * 0.4);
+    (0.14 + Math.random() * 0.32) *
+    (1 + turnAmt * 1.15 + p.brake * 0.55 + p.spray * 0.3);
 
   out.x = bx * back + sx * lateral + (Math.random() - 0.5) * 0.06;
   out.y = 0.02 + Math.random() * 0.05;
@@ -183,6 +184,21 @@ export function SnowSpray({ physicsRef }: { physicsRef: PhysicsRef }) {
     })) as SprayParticle[];
   }, []);
 
+  /** Clumps que pousam na borda do sulco (carve) */
+  const clumps = useMemo(() => {
+    return Array.from({ length: VFX_TRACK_EDGE_CLUMPS }, () => ({
+      x: 0,
+      y: -4,
+      z: 0,
+      life: 0,
+      maxLife: 1.2,
+      size: 0.08,
+      side: 1 as -1 | 1,
+    }));
+  }, []);
+  const clumpRef = useRef<THREE.InstancedMesh>(null!);
+  const clumpAcc = useRef(0);
+
   const spawnAcc = useRef(0);
   const landPulse = useRef(0);
   const wasAirborne = useRef(false);
@@ -193,7 +209,7 @@ export function SnowSpray({ physicsRef }: { physicsRef: PhysicsRef }) {
     const speed01 = Math.min(1, p.speed / MAX_SPEED);
     const onSnow = p.snowType !== "off";
     const moving =
-      !p.airborne && !p.grinding && onSnow && p.speed > 0.85;
+      !p.airborne && !p.grinding && onSnow && Math.abs(p.speed) > 0.4;
 
     if (TRAIL_ENABLED_LANDED && wasAirborne.current && p.justLanded) {
       landPulse.current = Math.max(
@@ -210,7 +226,6 @@ export function SnowSpray({ physicsRef }: { physicsRef: PhysicsRef }) {
     wasAirborne.current = p.airborne;
     landPulse.current = Math.max(0, landPulse.current - dt * 2.2);
 
-    // Potência por velocidade (vel_power) + curvas (turn_power)
     const emitPower = remapClamp(
       speed01,
       TRAIL_VEL_POWER.in0,
@@ -223,41 +238,60 @@ export function SnowSpray({ physicsRef }: { physicsRef: PhysicsRef }) {
       Math.abs(p.steer) * 0.55 +
         Math.abs(p.lean) * 0.85 +
         Math.abs(p.yaw) * 0.7 +
-        p.spray * 0.45
+        p.spray * 0.55
     );
 
-    // Taxa limitada: turn_power do yaml entra na direção/força, não multiplica milhares de spawns
-    const turnEmit = 1 + turnAmt * Math.min(2.2, TRAIL_TURN_POWER * 0.28);
+    const turnEmit = 1 + turnAmt * Math.min(2.6, TRAIL_TURN_POWER * 0.34);
     const brakeEmit =
       TRAIL_ENABLED_BREAKING &&
       p.brake > 0.15 &&
       speed01 >= TRAIL_BRAKE_MIN_VEL_RATE
         ? 1 + p.brake * 1.4
         : 1;
+    // Sempre um pouco de pó ao deslizar — gelo “se espalha”
+    const glideEmit =
+      moving && (p.snowType === "ice" || p.snowType === "piste_fast")
+        ? 1.55
+        : moving
+          ? 1.15
+          : 1;
+    /** Carve forte → mais spray nas bermas do sulco */
+    const carveEdge =
+      moving && turnAmt > 0.28
+        ? 1 + (turnAmt - 0.28) * 2.4 + p.slip * 0.9
+        : 1;
     const powderRate = moving
       ? Math.min(
-          56,
-          (14 + emitPower * 28 + landPulse.current * 22) * turnEmit * brakeEmit
+          96,
+          (18 + emitPower * 32 + landPulse.current * 22 + p.spray * 10) *
+            turnEmit *
+            brakeEmit *
+            glideEmit *
+            carveEdge
         )
       : landPulse.current > 0.05
         ? 28 * landPulse.current
         : 0;
 
     spawnAcc.current += dt * powderRate;
-    let powderSpawn = Math.min(4, Math.floor(spawnAcc.current));
+    let powderSpawn = Math.min(8, Math.floor(spawnAcc.current));
     spawnAcc.current -= powderSpawn;
 
     const iceOn =
       moving &&
-      (p.brake > 0.22 ||
-        turnAmt > 0.4 ||
-        p.spray > 0.5 ||
+      (p.brake > 0.12 ||
+        turnAmt > 0.18 ||
+        p.spray > 0.28 ||
         p.snowType === "ice" ||
-        p.snowType === "piste_fast");
+        p.snowType === "piste_fast" ||
+        p.snowType === "packed");
     const iceSpawn = iceOn
       ? Math.min(
-          2,
-          1 + Math.floor(turnAmt * 1.2 + p.brake * 1.5 + speed01)
+          5,
+          1 +
+            Math.floor(
+              turnAmt * 2.1 + p.brake * 1.5 + speed01 + p.spray * 0.8 + p.slip * 1.2
+            )
         )
       : landPulse.current > 0.2
         ? 1
@@ -377,6 +411,54 @@ export function SnowSpray({ physicsRef }: { physicsRef: PhysicsRef }) {
       iceRef.current.instanceMatrix.needsUpdate = true;
       iceRef.current.visible = any;
     }
+
+    // Clumps nas bermas — carve/slip alto
+    if (clumpRef.current) {
+      const carveHard = moving && (turnAmt > 0.32 || p.slip > 0.25 || p.brake > 0.35);
+      if (carveHard) {
+        clumpAcc.current += dt * (4 + turnAmt * 10 + p.slip * 6);
+      }
+      let toSpawn = Math.min(2, Math.floor(clumpAcc.current));
+      clumpAcc.current -= toSpawn;
+
+      const fx = Math.sin(p.yaw);
+      const fz = -Math.cos(p.yaw);
+      let anyClump = false;
+      for (let i = 0; i < clumps.length; i++) {
+        const c = clumps[i]!;
+        if (c.life <= 0 && toSpawn > 0 && carveHard) {
+          const side = (Math.random() > 0.5 ? 1 : -1) as -1 | 1;
+          const sx = Math.cos(p.yaw) * side;
+          const sz = Math.sin(p.yaw) * side;
+          const back = 0.15 + Math.random() * 0.35;
+          const lat = 0.28 + turnAmt * 0.35 + Math.random() * 0.2;
+          c.x = -fx * back + sx * lat;
+          c.z = -fz * back + sz * lat;
+          c.y = 0.03 + Math.random() * 0.04;
+          c.size = 0.06 + Math.random() * 0.07 + turnAmt * 0.04;
+          c.maxLife = 0.9 + Math.random() * 0.7;
+          c.life = c.maxLife;
+          c.side = side;
+          toSpawn -= 1;
+        }
+        if (c.life > 0) {
+          c.life -= dt;
+          c.y = Math.max(0.015, c.y - dt * 0.04);
+          anyClump = true;
+          const t = c.life / c.maxLife;
+          dummy.position.set(c.x, c.y, c.z);
+          dummy.rotation.set(0.2 * c.side, c.life * 2, 0.15);
+          dummy.scale.setScalar(c.size * (0.7 + t * 0.4));
+        } else {
+          dummy.position.set(0, -8, 0);
+          dummy.scale.setScalar(0.001);
+        }
+        dummy.updateMatrix();
+        clumpRef.current.setMatrixAt(i, dummy.matrix);
+      }
+      clumpRef.current.instanceMatrix.needsUpdate = true;
+      clumpRef.current.visible = anyClump;
+    }
   });
 
   return (
@@ -412,6 +494,23 @@ export function SnowSpray({ physicsRef }: { physicsRef: PhysicsRef }) {
           flatShading
           transparent
           opacity={0.9}
+        />
+      </instancedMesh>
+      <instancedMesh
+        ref={clumpRef}
+        args={[undefined, undefined, VFX_TRACK_EDGE_CLUMPS]}
+        visible={false}
+        frustumCulled={false}
+      >
+        <dodecahedronGeometry args={[0.11, 0]} />
+        <meshStandardMaterial
+          color="#eef6fc"
+          roughness={0.92}
+          metalness={0.02}
+          flatShading
+          transparent
+          opacity={0.88}
+          depthWrite={false}
         />
       </instancedMesh>
     </group>

@@ -801,18 +801,19 @@ export function useSnowboardPhysics(enabled: boolean) {
           ? Math.sign(p.steer)
           : p.spraySide;
     p.spray =
-      p.airborne || p.grinding || p.speed < 0.35 || p.snowType === "off"
+      p.airborne || p.grinding || Math.abs(p.speed) < 0.2 || p.snowType === "off"
         ? 0
         : Math.min(
-            2.6,
-            (p.speed / 11) *
+            3.2,
+            (0.35 + Math.abs(p.speed) / 9) *
               sprayMul *
-              (0.22 +
-                p.slip * 1.05 +
-                hockey * 1.55 +
-                Math.abs(p.lean) * 0.45 +
-                steerMag * 0.35 +
-                (pullBrake ? 1.35 : 0))
+              (0.45 +
+                p.slip * 1.15 +
+                hockey * 1.65 +
+                Math.abs(p.lean) * 0.55 +
+                steerMag * 0.5 +
+                (pullBrake ? 1.45 : 0) +
+                (p.snowType === "ice" || p.snowType === "piste_fast" ? 0.55 : 0))
           );
 
     // No ar: deslocamento só no eixo do nariz (yaw travado — sem spin acumulado)

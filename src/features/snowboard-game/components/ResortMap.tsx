@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useMemo, useState } from "react";
 import { Map as MapIcon, X } from "lucide-react";
@@ -232,65 +232,26 @@ export function HudResortMap({
 
   return (
     <>
-      <div
-        className="pointer-events-auto absolute z-20 flex flex-col items-start"
+      {/* Só o botão — minimapa oculto até abrir */}
+      <button
+        type="button"
+        data-maneuver
+        aria-label="Abrir mapa"
+        className="pointer-events-auto absolute z-20 flex items-center gap-1.5 rounded-md border border-white/25 bg-black/55 px-2.5 py-1.5 text-white/95 backdrop-blur-md active:scale-95"
         style={{
           left: hudPct(MINIMAP_HUD.left),
           top: hudPct(MINIMAP_HUD.top),
-          gap: "0.35rem",
+          fontSize: fontFromHeight01(MINIMAP.row0Height01 * 1.15),
+        }}
+        onPointerDown={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          setOpen(true);
         }}
       >
-        <button
-          type="button"
-          data-maneuver
-          aria-label="Abrir mapa"
-          className="flex items-center justify-center rounded-md border border-white/20 text-white/90 backdrop-blur-md active:scale-95"
-          style={{
-            width: "2rem",
-            height: "2rem",
-            background: MINIMAP.colorLeft,
-            opacity: MINIMAP.alphaLeft + 0.15,
-          }}
-          onPointerDown={(e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            setOpen(true);
-          }}
-        >
-          <MapIcon size={14} />
-        </button>
-        <button
-          type="button"
-          data-maneuver
-          aria-label="Mapa da descida"
-          className="overflow-hidden rounded-xl border shadow-lg backdrop-blur-sm"
-          style={{
-            width: `${MINIMAP_HUD.widthRem}rem`,
-            height: `${MINIMAP_HUD.heightRem}rem`,
-            borderColor: MINIMAP.colorLeftLine,
-            background: `linear-gradient(180deg, ${MINIMAP.leftBkgRgbMul}, rgba(200,220,240,0.75))`,
-            opacity: MINIMAP.alphaLeft + 0.2,
-            boxShadow: `0 0 0 1px rgba(0,0,0,${MINIMAP.iconShadowAlpha})`,
-          }}
-          onPointerDown={(e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            setOpen(true);
-          }}
-        >
-          <ResortMapSvg progress={progress} lifting={lifting} />
-        </button>
-        <p
-          className="max-w-[7rem] font-semibold uppercase tracking-wide"
-          style={{
-            fontSize: fontFromHeight01(MINIMAP.row0Height01),
-            color: MINIMAP.sceneNameColor,
-            textShadow: "0 1px 4px rgba(0,0,0,0.5)",
-          }}
-        >
-          Data Avalanche
-        </p>
-      </div>
+        <MapIcon size={14} />
+        <span className="font-semibold uppercase tracking-wide">Mapa</span>
+      </button>
 
       {open && (
         <div

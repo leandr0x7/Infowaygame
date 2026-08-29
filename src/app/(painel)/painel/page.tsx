@@ -1,9 +1,15 @@
 import Link from "next/link";
 import { Card } from "@/components/ui/Card";
 import { PainelMetricasPanel } from "@/components/painel/PainelMetricasPanel";
+import { PainelPicosUsoPanel } from "@/components/painel/PainelPicosUsoPanel";
 import { PainelAreasPanel } from "@/components/painel/PainelAreasPanel";
 
 const MODULES = [
+  {
+    href: "/painel/engajamento",
+    title: "Engajamento / picos",
+    desc: "Uso simultâneo: picos por dia/hora, gráfico 24h e recordes.",
+  },
   {
     href: "/painel/turmas",
     title: "Turmas + checklist",
@@ -68,6 +74,8 @@ export default function PainelHubPage() {
       </div>
 
       <PainelAreasPanel />
+
+      <PainelPicosUsoPanel />
 
       <PainelMetricasPanel />
 

@@ -40,7 +40,7 @@ function HudStat({
   return (
     <>
       <p
-        className="pointer-events-none absolute z-20 -translate-x-full text-right font-semibold uppercase tracking-[0.12em] text-white/70"
+        className="pointer-events-none absolute z-20 -translate-x-full text-right font-semibold uppercase tracking-[0.12em] text-white/70 max-sm:hidden"
         style={{
           left: hudPct(txt.x),
           top: hudPct(txt.y),
@@ -50,7 +50,7 @@ function HudStat({
         {label}
       </p>
       <p
-        className="pointer-events-none absolute z-20 -translate-x-full text-right font-bold tabular-nums leading-none"
+        className="pointer-events-none absolute z-20 -translate-x-full text-right font-bold tabular-nums leading-none max-sm:hidden"
         style={{
           left: hudPct(val.x),
           top: hudPct(val.y),
@@ -65,6 +65,45 @@ function HudStat({
   );
 }
 
+/** Coluna compacta no mobile — evita labels empilhados um em cima do outro */
+function HudStatsColumn({
+  items,
+}: {
+  items: { label: string; value: string; accent?: string }[];
+}) {
+  return (
+    <div
+      className="pointer-events-none absolute z-20 flex flex-col items-end gap-1.5 rounded-lg border border-white/15 bg-black/45 px-2.5 py-2 backdrop-blur-md sm:hidden"
+      style={{
+        right: "0.55rem",
+        top: "0.55rem",
+        maxWidth: "42vw",
+      }}
+    >
+      {items.map((it) => (
+        <div key={it.label} className="flex w-full flex-col items-end leading-tight">
+          <span
+            className="font-semibold uppercase tracking-[0.14em] text-white/60"
+            style={{ fontSize: "0.58rem" }}
+          >
+            {it.label}
+          </span>
+          <span
+            className="font-bold tabular-nums"
+            style={{
+              fontSize: "0.95rem",
+              color: it.accent ?? CHALLENGE_HUD.colorNeutral,
+              textShadow: "0 1px 6px rgba(0,0,0,0.55)",
+            }}
+          >
+            {it.value}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function FlowMeterGma({ flow, mult }: { flow: number; mult: number }) {
   const pct = Math.max(0, Math.min(1, flow)) * 100;
   const f = CHALLENGE_HUD.flowTexts;
@@ -75,8 +114,9 @@ function FlowMeterGma({ flow, mult }: { flow: number; mult: number }) {
       className="pointer-events-none absolute z-20"
       style={{
         left: hudPct(MINIMAP_HUD.left),
-        top: `calc(${hudPct(MINIMAP_HUD.top)} + ${MINIMAP_HUD.heightRem + 1.35}rem)`,
-        width: `min(28vw, 9.5rem)`,
+        // Abaixo do botão Mapa (minimapa oculto)
+        top: "calc(0.55rem + 2.6rem)",
+        width: `min(36vw, 9.5rem)`,
       }}
     >
       <div
@@ -201,6 +241,15 @@ export function FreerideHUD() {
       ? clock
       : `${timeLeft}s`;
 
+  const scoreAccent =
+    score >= CHALLENGE_GOALS.scoreTarget
+      ? CHALLENGE_HUD.colorCompleted
+      : CHALLENGE_HUD.colorPositive;
+  const velAccent =
+    speed >= CHALLENGE_GOALS.speedMin && speed <= CHALLENGE_GOALS.speedMax
+      ? CHALLENGE_HUD.colorPositive
+      : CHALLENGE_HUD.colorNeutral;
+
   const qm = INGAME_GUI.hotkeyTip;
   const btnH = `calc(${hudPct(INGAME_GUI.hudPady)} + 0.35rem)`;
 
@@ -210,7 +259,7 @@ export function FreerideHUD() {
 
       <FlowMeterGma flow={flow} mult={flowMult * (combo > 0 ? comboMult : 1)} />
 
-      {/* Stats topo-direita — challenge_hud grp* / freeride_grp */}
+      {/* Desktop: slots GMA */}
       <HudStat
         label="Meta"
         value={`${CHALLENGE_GOALS.scoreTarget}`}
@@ -229,31 +278,32 @@ export function FreerideHUD() {
         value={`${score}`}
         txt={gCurrent.txt}
         val={gCurrent.val}
-        accent={
-          score >= CHALLENGE_GOALS.scoreTarget
-            ? CHALLENGE_HUD.colorCompleted
-            : CHALLENGE_HUD.colorPositive
-        }
+        accent={scoreAccent}
       />
       <HudStat
         label="km/h"
         value={`${kmh}`}
         txt={gVel.txt}
-        val={{ x: gVel.val.x, y: gVel.val.y + 0.04 }}
-        accent={
-          speed >= CHALLENGE_GOALS.speedMin &&
-          speed <= CHALLENGE_GOALS.speedMax
-            ? CHALLENGE_HUD.colorPositive
-            : CHALLENGE_HUD.colorNeutral
-        }
+        val={gVel.val}
+        accent={velAccent}
       />
 
-      {/* Quick menu / hotkey tip — gui.yaml canto direito */}
+      {/* Mobile: coluna organizada (sem overlap) */}
+      <HudStatsColumn
+        items={[
+          { label: "Meta", value: `${CHALLENGE_GOALS.scoreTarget}` },
+          { label: isRace ? "Tempo" : "Relógio", value: timeDisplay },
+          { label: "Pontos", value: `${score}`, accent: scoreAccent },
+          { label: "km/h", value: `${kmh}`, accent: velAccent },
+        ]}
+      />
+
+      {/* Quick menu — abaixo das stats no mobile */}
       <div
-        className="pointer-events-none absolute z-20 flex flex-col items-end gap-[0.35rem]"
+        className="pointer-events-none absolute z-20 flex flex-col items-end gap-[0.35rem] max-sm:top-auto max-sm:bottom-[7.5rem]"
         style={{
-          right: hudPct(1 - qm.x + Math.abs(INGAME_GUI.quickmenuOffset.x) * 0.15),
-          top: hudPct(qm.y + 0.12),
+          right: "0.55rem",
+          top: hudPct(qm.y + 0.22),
         }}
       >
         <div

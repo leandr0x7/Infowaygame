@@ -1,11 +1,12 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { ContactShadows } from "@react-three/drei";
 import type { Group, Points } from "three";
 import * as THREE from "three";
 import {
+  MAX_SPEED,
   PLAYER_FRAME_INTERP,
   PLAYER_LEAN_MAX,
   PLAYER_SLOPE_TILT_MAX,
@@ -16,8 +17,46 @@ import { useSelectedBoard, useSelectedCharacter } from "../useSnowboardLoadout";
 import type { PhysicsRef } from "../useSnowboardPhysics";
 import { useCastShadows } from "../useShadowQuality";
 import { SnowboardBoard } from "./SnowboardBoard";
-import { SnowboardCharacter } from "./SnowboardCharacter";
+import {
+  LOBBY_CLIP_INTRO_IDS,
+  SnowboardCharacter,
+  type LobbyAnimKind,
+} from "./SnowboardCharacter";
 import { SnowSpray } from "./SnowSpray";
+
+/** Intro loja (chars com clips): passos → para → vira → tchau → idle */
+const INTRO_STEP_COUNT = 6;
+const INTRO_STEP_SEC = 0.32;
+const INTRO_WALK_SEC = INTRO_STEP_COUNT * INTRO_STEP_SEC;
+const INTRO_HOLD_SEC = 0.4;
+const INTRO_TURN_SEC = 0.45;
+const INTRO_WAVE_SEC = 2.0;
+const INTRO_WALK_START_X = 2.2;
+/** Modelo já tem Y=π; +π no root = frente pra câmera (+Z) */
+const FACE_CAMERA_Y = Math.PI;
+/** Andar de +X até o centro: frente pra −X */
+const WALK_FACE_Y = FACE_CAMERA_Y + Math.PI / 2;
+
+function idlePoseDrive(
+  lean: number,
+  compression: number,
+  speed01: number,
+  lobbyKind: LobbyAnimKind = "none",
+  lobbyPhase = 0
+) {
+  return {
+    airborne: false,
+    airHeight: 0,
+    lean,
+    slip: lobbyKind === "none" ? 0.08 : 0,
+    brake: 0,
+    grinding: false,
+    justJumped: false,
+    compression,
+    speed01,
+    lobbyAnim: { kind: lobbyKind, phase: lobbyPhase },
+  };
+}
 
 interface PlayerProps {
   preview?: boolean;
@@ -189,23 +228,133 @@ export function Player({
   const leanQuat = useRef(new THREE.Quaternion());
   const torsoQuat = useRef(new THREE.Quaternion());
   const euler = useRef(new THREE.Euler(0, 0, 0, "YXZ"));
-  const poseDriveRef = useRef({
-    airborne: false,
-    airHeight: 0,
-    lean: 0,
-    slip: 0,
-    brake: 0,
-    grinding: false,
-    justJumped: false,
-    compression: 0,
-  });
+  const poseDriveRef = useRef(idlePoseDrive(0, 0, 0.35));
+  const previewT = useRef(0);
+  const introT = useRef(0);
+  const introActive = useRef(false);
+  const spinY = useRef(0);
+
+  useEffect(() => {
+    if (!preview) {
+      introActive.current = false;
+      return;
+    }
+    if (LOBBY_CLIP_INTRO_IDS.has(character.id)) {
+      introT.current = 0;
+      introActive.current = true;
+      spinY.current = FACE_CAMERA_Y;
+      if (rootRef.current) {
+        rootRef.current.position.set(INTRO_WALK_START_X, 0, 0);
+        rootRef.current.rotation.set(0, WALK_FACE_Y, 0);
+      }
+      if (boardRef.current) boardRef.current.visible = false;
+    } else {
+      introActive.current = false;
+      introT.current = 0;
+      if (rootRef.current) {
+        rootRef.current.position.set(0, 0, 0);
+        rootRef.current.rotation.x = 0;
+        rootRef.current.rotation.z = 0;
+      }
+    }
+  }, [preview, character.id]);
 
   useFrame((_, delta) => {
     if (!rootRef.current) return;
     const dt = Math.min(delta, 0.05);
 
     if (preview) {
-      rootRef.current.rotation.y += dt * 0.8;
+      previewT.current += dt;
+      const useClipIntro = LOBBY_CLIP_INTRO_IDS.has(character.id);
+
+      if (introActive.current && useClipIntro) {
+        introT.current += dt;
+        const t = introT.current;
+        rootRef.current.position.y = 0;
+        rootRef.current.rotation.x = 0;
+        rootRef.current.rotation.z = 0;
+
+        const holdEnd = INTRO_WALK_SEC + INTRO_HOLD_SEC;
+        const turnEnd = holdEnd + INTRO_TURN_SEC;
+        const waveEnd = turnEnd + INTRO_WAVE_SEC;
+
+        if (t < INTRO_WALK_SEC) {
+          const stepIndex = Math.min(
+            INTRO_STEP_COUNT - 1,
+            Math.floor(t / INTRO_STEP_SEC)
+          );
+          const stepPhase = (t - stepIndex * INTRO_STEP_SEC) / INTRO_STEP_SEC;
+          const moveU = 0.5 - 0.5 * Math.cos(Math.min(1, stepPhase) * Math.PI);
+          const x0 = THREE.MathUtils.lerp(
+            INTRO_WALK_START_X,
+            0,
+            stepIndex / INTRO_STEP_COUNT
+          );
+          const x1 = THREE.MathUtils.lerp(
+            INTRO_WALK_START_X,
+            0,
+            (stepIndex + 1) / INTRO_STEP_COUNT
+          );
+          const gait = (stepIndex + stepPhase) * Math.PI;
+          rootRef.current.position.x = THREE.MathUtils.lerp(x0, x1, moveU);
+          rootRef.current.rotation.y = WALK_FACE_Y;
+          if (boardRef.current) boardRef.current.visible = false;
+          poseDriveRef.current = idlePoseDrive(0, 0, 0.2, "walk", gait);
+        } else if (t < holdEnd) {
+          rootRef.current.position.x = 0;
+          rootRef.current.rotation.y = WALK_FACE_Y;
+          if (boardRef.current) boardRef.current.visible = true;
+          poseDriveRef.current = idlePoseDrive(0, 0.04, 0.15, "stand", 0);
+        } else if (t < turnEnd) {
+          const u = (t - holdEnd) / INTRO_TURN_SEC;
+          const ease = u * u * (3 - 2 * u);
+          rootRef.current.position.x = 0;
+          rootRef.current.rotation.y = THREE.MathUtils.lerp(
+            WALK_FACE_Y,
+            FACE_CAMERA_Y,
+            ease
+          );
+          if (boardRef.current) boardRef.current.visible = true;
+          poseDriveRef.current = idlePoseDrive(0, 0.04, 0.15, "stand", 0);
+        } else if (t < waveEnd) {
+          const wavePhase = t - turnEnd;
+          rootRef.current.position.x = 0;
+          rootRef.current.rotation.y = FACE_CAMERA_Y;
+          spinY.current = FACE_CAMERA_Y;
+          if (boardRef.current) boardRef.current.visible = true;
+          poseDriveRef.current = idlePoseDrive(0, 0.05, 0.2, "wave", wavePhase);
+        } else {
+          introActive.current = false;
+          rootRef.current.position.x = 0;
+          rootRef.current.rotation.y = FACE_CAMERA_Y;
+          spinY.current = FACE_CAMERA_Y;
+          if (boardRef.current) boardRef.current.visible = true;
+          // Fica em Idle (braços naturais do clip), não pose de ski
+          poseDriveRef.current = idlePoseDrive(0, 0.04, 0.25, "stand", 0);
+        }
+        return;
+      }
+
+      if (boardRef.current) boardRef.current.visible = true;
+      rootRef.current.position.x = 0;
+      rootRef.current.position.y = 0;
+      rootRef.current.rotation.x = 0;
+      rootRef.current.rotation.z = 0;
+      spinY.current += dt * 0.55;
+      rootRef.current.rotation.y = spinY.current;
+
+      if (useClipIntro) {
+        // Após intro: Idle em loop enquanto gira
+        poseDriveRef.current = idlePoseDrive(0, 0.04, 0.25, "stand", previewT.current);
+      } else {
+        poseDriveRef.current = idlePoseDrive(
+          Math.sin(previewT.current * 1.15) * 0.28,
+          0.05 + Math.sin(previewT.current * 2.2) * 0.04,
+          0.4,
+          "none",
+          0
+        );
+      }
       return;
     }
 
@@ -220,6 +369,8 @@ export function Player({
       grinding: p.grinding,
       justJumped: p.justJumped,
       compression: p.compression,
+      speed01: Math.min(1, Math.abs(p.speed) / MAX_SPEED),
+      lobbyAnim: { kind: "none", phase: 0 },
     };
 
     rootRef.current.position.x = p.playerX;

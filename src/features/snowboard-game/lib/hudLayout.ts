@@ -73,14 +73,14 @@ export const CHALLENGE_HUD = {
   colorPositive: rgb01(0.8, 1, 0.6),
   colorNegative: rgb01(1, 0, 0),
   colorNeutral: rgb01(1, 1, 1),
-  /** grupos topo-direita (txt / val) */
+  /** grupos topo-direita (txt / val) — espaçados p/ desktop */
   grp: [
-    { txt: { x: 0.8, y: 0.03 }, val: { x: 0.8, y: 0.07 } },
-    { txt: { x: 0.88, y: 0.03 }, val: { x: 0.88, y: 0.07 } },
-    { txt: { x: 0.96, y: 0.03 }, val: { x: 0.96, y: 0.07 } },
-    { txt: { x: 0.76, y: 0.03 }, val: { x: 0.76, y: 0.07 } },
-    { txt: { x: 0.8, y: 0.03 }, val: { x: 0.8, y: 0.11 } },
-    { txt: { x: 0.76, y: 0.03 }, val: { x: 0.76, y: 0.07 } },
+    { txt: { x: 0.78, y: 0.025 }, val: { x: 0.78, y: 0.065 } },
+    { txt: { x: 0.89, y: 0.025 }, val: { x: 0.89, y: 0.065 } },
+    { txt: { x: 0.78, y: 0.12 }, val: { x: 0.78, y: 0.16 } },
+    { txt: { x: 0.89, y: 0.12 }, val: { x: 0.89, y: 0.16 } },
+    { txt: { x: 0.78, y: 0.215 }, val: { x: 0.78, y: 0.255 } },
+    { txt: { x: 0.89, y: 0.215 }, val: { x: 0.89, y: 0.255 } },
   ] as const,
   /** freeride_grp: target→0, time_left→1, current→2 */
   freerideSlots: { target: 0, timeLeft: 1, current: 2 } as const,

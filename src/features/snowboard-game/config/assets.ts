@@ -16,17 +16,28 @@ export interface CharacterAsset {
   description: string;
   path: string;
   transform: ModelTransform;
+  /** Corrida usa clips do GLB (Idle/Run/Jump) em vez de pose ski procedural. */
+  clipGameplay?: boolean;
 }
 
 export interface BoardAsset {
   id: string;
   name: string;
+  /** Linha secundária sob o nome (estilo “Prancha Subway / Classic”) */
+  subtitle: string;
   color: string;
   description: string;
   path: string;
   transform: ModelTransform;
   /** Offset da prancha em relação ao personagem */
   boardOffset: [number, number, number];
+  /** Habilidade de vitrine (UI da loja) */
+  ability?: string;
+  badge?: "gift" | "event" | "timed" | "new";
+  /** 0 = gratuita / já desbloqueada */
+  priceMoedas: number;
+  /** Miniatura 2D opcional */
+  thumbUrl?: string;
 }
 
 export interface CollectibleAsset {
@@ -62,7 +73,8 @@ export interface EnvironmentAsset {
 export type SpawnAssetId = CollectibleAsset["id"] | ObstacleAsset["id"];
 
 const DEFAULT_CHAR_TRANSFORM: ModelTransform = {
-  scale: 0.28,
+  /** 1 = altura padrão (RIDER_TARGET_HEIGHT). Só use ≠1 para variação intencional. */
+  scale: 1,
   rotation: [0, Math.PI, 0],
   position: [0, 0, 0],
 };
@@ -74,7 +86,8 @@ export const CHARACTERS: CharacterAsset[] = [
     skin: "Arctic Coder",
     description: "Equilibrado — ideal para iniciantes.",
     path: "/models/characters/penguin.glb",
-    transform: { ...DEFAULT_CHAR_TRANSFORM, scale: 0.35 },
+    /** Mesh rígido (sem skin/ossos): braços não são poseáveis até trocar o GLB. */
+    transform: DEFAULT_CHAR_TRANSFORM,
   },
   {
     id: "carl",
@@ -90,7 +103,7 @@ export const CHARACTERS: CharacterAsset[] = [
     skin: "Corporate",
     description: "Postura séria, curvas precisas.",
     path: "/models/characters/business-man.glb",
-    transform: { ...DEFAULT_CHAR_TRANSFORM, scale: 0.4 },
+    transform: DEFAULT_CHAR_TRANSFORM,
   },
   {
     id: "snowman",
@@ -98,7 +111,7 @@ export const CHARACTERS: CharacterAsset[] = [
     skin: "Frostbyte",
     description: "Resistente ao gelo extremo.",
     path: "/models/characters/snowman.glb",
-    transform: { ...DEFAULT_CHAR_TRANSFORM, scale: 0.5 },
+    transform: DEFAULT_CHAR_TRANSFORM,
   },
   {
     id: "santa",
@@ -106,7 +119,7 @@ export const CHARACTERS: CharacterAsset[] = [
     skin: "Holiday Hack",
     description: "Entrega periféricos em alta velocidade.",
     path: "/models/characters/santa.glb",
-    transform: { ...DEFAULT_CHAR_TRANSFORM, scale: 0.42 },
+    transform: DEFAULT_CHAR_TRANSFORM,
   },
   {
     id: "gnome",
@@ -114,7 +127,7 @@ export const CHARACTERS: CharacterAsset[] = [
     skin: "Kernel Dwarf",
     description: "Baixo centro de gravidade.",
     path: "/models/characters/gnome.glb",
-    transform: { ...DEFAULT_CHAR_TRANSFORM, scale: 0.38 },
+    transform: DEFAULT_CHAR_TRANSFORM,
   },
   {
     id: "skeleton",
@@ -122,7 +135,7 @@ export const CHARACTERS: CharacterAsset[] = [
     skin: "Debug Mode",
     description: "Modo hardcore desbloqueado.",
     path: "/models/characters/skeleton.glb",
-    transform: { ...DEFAULT_CHAR_TRANSFORM, scale: 0.48 },
+    transform: DEFAULT_CHAR_TRANSFORM,
   },
   {
     id: "orangutan",
@@ -130,46 +143,251 @@ export const CHARACTERS: CharacterAsset[] = [
     skin: "Chaos Monkey",
     description: "Imprevisível e divertido.",
     path: "/models/characters/orangutan.glb",
-    transform: { ...DEFAULT_CHAR_TRANSFORM, scale: 0.32 },
+    transform: DEFAULT_CHAR_TRANSFORM,
+  },
+  {
+    id: "boneco-teste",
+    name: "Boneco Teste",
+    skin: "Rigged Prototype",
+    description: "Personagem com esqueleto e animações do GLB.",
+    path: "/models/characters/boneco-teste.glb",
+    transform: DEFAULT_CHAR_TRANSFORM,
+    clipGameplay: true,
   },
 ];
+
+const SURF_XF: ModelTransform = {
+  /** Fit automático em BOARD_TARGET_LENGTH; scale=1 = mesmo tamanho. */
+  scale: 1,
+  rotation: [Math.PI / 2, 0, Math.PI / 2],
+  position: [0, 0, 0],
+};
+
+const SKATE_XF: ModelTransform = {
+  scale: 1,
+  /** Kenney Mini Skate já vem deitado (Y fino, Z longo). */
+  rotation: [0, 0, 0],
+  position: [0, 0, 0],
+};
+
+const SLED_XF: ModelTransform = {
+  scale: 1,
+  /** Kenney Holiday sled já vem deitado. */
+  rotation: [0, 0, 0],
+  position: [0, 0, 0],
+};
+
+const SURF = "/models/boards/classic-surf.glb";
+const SKATE = "/models/boards/kenney-skateboard.glb";
+const SLED = "/models/boards/kenney-sled.glb";
+const SKATE_THUMB = "/models/boards/thumbs/kenney-skateboard.png";
 
 export const BOARDS: BoardAsset[] = [
   {
     id: "classic-cyan",
     name: "Infoway Cyan",
+    subtitle: "Prancha INFO ICE / Classic",
     color: "#06b6d4",
     description: "Prancha oficial — fluxo estável.",
-    path: "/models/boards/classic-surf.glb",
-    transform: { scale: 0.045, rotation: [Math.PI / 2, 0, Math.PI / 2], position: [0, 0, 0] },
+    path: SURF,
+    transform: SURF_XF,
     boardOffset: [0, 0, 0.05],
+    ability: "Estável",
+    priceMoedas: 0,
+    badge: "gift",
   },
   {
     id: "neon-pink",
     name: "Neon Pink",
+    subtitle: "Arcade Retro / Glow",
     color: "#ec4899",
     description: "Estilo arcade retro.",
-    path: "/models/boards/classic-surf.glb",
-    transform: { scale: 0.045, rotation: [Math.PI / 2, 0, Math.PI / 2], position: [0, 0, 0] },
+    path: SURF,
+    transform: SURF_XF,
     boardOffset: [0, 0, 0.05],
+    ability: "Combo+",
+    priceMoedas: 0,
   },
   {
     id: "volt-yellow",
     name: "Volt Yellow",
+    subtitle: "Boost Visual / Speed",
     color: "#eab308",
     description: "Boost visual de velocidade.",
-    path: "/models/boards/classic-surf.glb",
-    transform: { scale: 0.045, rotation: [Math.PI / 2, 0, Math.PI / 2], position: [0, 0, 0] },
+    path: SURF,
+    transform: SURF_XF,
     boardOffset: [0, 0, 0.05],
+    ability: "Velocidade",
+    priceMoedas: 0,
+    badge: "timed",
   },
   {
     id: "midnight",
     name: "Midnight",
+    subtitle: "Stealth Run / Night",
     color: "#6366f1",
     description: "Stealth run na montanha.",
-    path: "/models/boards/classic-surf.glb",
-    transform: { scale: 0.045, rotation: [Math.PI / 2, 0, Math.PI / 2], position: [0, 0, 0] },
+    path: SURF,
+    transform: SURF_XF,
     boardOffset: [0, 0, 0.05],
+    ability: "Stealth",
+    priceMoedas: 0,
+  },
+  {
+    id: "ember-orange",
+    name: "Ember Trail",
+    subtitle: "Freeride / Heat",
+    color: "#f97316",
+    description: "Trilha quente na neve fria.",
+    path: SURF,
+    transform: SURF_XF,
+    boardOffset: [0, 0, 0.05],
+    ability: "Agressiva",
+    priceMoedas: 0,
+    badge: "new",
+  },
+  {
+    id: "glacier-white",
+    name: "Glacier",
+    subtitle: "Powder / Alpine",
+    color: "#f8fafc",
+    description: "Deck claro para neve profunda.",
+    path: SURF,
+    transform: SURF_XF,
+    boardOffset: [0, 0, 0.05],
+    ability: "Powder",
+    priceMoedas: 0,
+  },
+  {
+    id: "toxic-lime",
+    name: "Toxic Lime",
+    subtitle: "Hackathon / Neon",
+    color: "#84cc16",
+    description: "Brilho limão — destaque no ranking.",
+    path: SURF,
+    transform: SURF_XF,
+    boardOffset: [0, 0, 0.05],
+    ability: "Score+",
+    priceMoedas: 0,
+    badge: "event",
+  },
+  {
+    id: "ruby-red",
+    name: "Ruby Edge",
+    subtitle: "Race / Edge",
+    color: "#ef4444",
+    description: "Cantos afiados para gates.",
+    path: SURF,
+    transform: SURF_XF,
+    boardOffset: [0, 0, 0.05],
+    ability: "Race",
+    priceMoedas: 0,
+  },
+  {
+    id: "skate-street",
+    name: "Street Deck",
+    subtitle: "Kenney Mini Skate / Street",
+    color: "#38bdf8",
+    description: "Shape de skate (CC0 Kenney) — street vibes na neve.",
+    path: SKATE,
+    transform: SKATE_XF,
+    boardOffset: [0, 0, 0],
+    ability: "Flip fácil",
+    priceMoedas: 0,
+    badge: "gift",
+    thumbUrl: SKATE_THUMB,
+  },
+  {
+    id: "skate-magma",
+    name: "Magma Deck",
+    subtitle: "Kenney Mini Skate / Magma",
+    color: "#dc2626",
+    description: "Deck quente para manobras.",
+    path: SKATE,
+    transform: SKATE_XF,
+    boardOffset: [0, 0, 0],
+    ability: "Spin+",
+    priceMoedas: 0,
+    badge: "timed",
+    thumbUrl: SKATE_THUMB,
+  },
+  {
+    id: "skate-mint",
+    name: "Mint Deck",
+    subtitle: "Kenney Mini Skate / Mint",
+    color: "#2dd4bf",
+    description: "Frescor urbano no resort.",
+    path: SKATE,
+    transform: SKATE_XF,
+    boardOffset: [0, 0, 0],
+    ability: "Controle",
+    priceMoedas: 0,
+    thumbUrl: SKATE_THUMB,
+  },
+  {
+    id: "skate-grape",
+    name: "Grape Deck",
+    subtitle: "Kenney Mini Skate / Grape",
+    color: "#a855f7",
+    description: "Roxo arcade para grind.",
+    path: SKATE,
+    transform: SKATE_XF,
+    boardOffset: [0, 0, 0],
+    ability: "Grind",
+    priceMoedas: 0,
+    badge: "event",
+    thumbUrl: SKATE_THUMB,
+  },
+  {
+    id: "sled-data",
+    name: "Data Sled",
+    subtitle: "Kenney Holiday / Trenó",
+    color: "#b45309",
+    description: "Trenó CC0 — descida divertida e estável.",
+    path: SLED,
+    transform: SLED_XF,
+    boardOffset: [0, 0, 0],
+    ability: "Estável+",
+    priceMoedas: 0,
+    badge: "gift",
+  },
+  {
+    id: "sled-frost",
+    name: "Frost Sled",
+    subtitle: "Kenney Holiday / Frost",
+    color: "#7dd3fc",
+    description: "Trenó gelado — estilo especial.",
+    path: SLED,
+    transform: SLED_XF,
+    boardOffset: [0, 0, 0],
+    ability: "Especial",
+    priceMoedas: 0,
+    badge: "new",
+  },
+  {
+    id: "ocean-blue",
+    name: "Ocean Blue",
+    subtitle: "Classic Surf / Ocean",
+    color: "#2563eb",
+    description: "Azul oceano — linha limpa.",
+    path: SURF,
+    transform: SURF_XF,
+    boardOffset: [0, 0, 0.05],
+    ability: "Fluxo",
+    priceMoedas: 0,
+  },
+  {
+    id: "carbon-black",
+    name: "Carbon Black",
+    subtitle: "Pro Series / Carbon",
+    color: "#1e293b",
+    description: "Deck escuro estilo pro.",
+    path: SURF,
+    transform: SURF_XF,
+    boardOffset: [0, 0, 0.05],
+    ability: "Pro",
+    priceMoedas: 0,
+    badge: "timed",
   },
 ];
 

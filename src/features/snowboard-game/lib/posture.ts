@@ -44,103 +44,106 @@ export const BOARDER_CONSTRAINTS = {
 /** Alias legado (imports antigos / cache Turbopack). */
 export const BOARDER_LIMITS = BOARDER_CONSTRAINTS;
 
-/** skier.basic.upperbody_frw */
-const SKI_TORSO = deg(-20);
+/** skier.basic.upperbody_frw — torso inclinado pra frente (estilo ski) */
+const SKI_TORSO = deg(-28);
 
 export const POSE_BASIC_GROUND: JointPose = {
   upperbodySide: 0,
-  upperbodyFront: deg(-30) * 0.55 + SKI_TORSO * 0.45,
-  upperbodyFrw: 0,
-  headFrw: deg(-20),
+  /** Coluna inclinada — postura de equilíbrio no snowboard */
+  upperbodyFront: deg(-38) * 0.55 + SKI_TORSO * 0.45,
+  upperbodyFrw: deg(6),
+  headFrw: deg(-12),
   headSide: 0,
   boardUp: 0,
   edgeUp: 0,
-  hip: [0, 0, 0.06],
+  hip: [0, 0, 0.08],
   footFront: Z,
   footBack: Z,
-  handFront: [0.14, 0, 0],
-  handBack: [0.14, 0, 0],
-  crouch: 0.15,
+  /** Braços abertos para equilíbrio */
+  handFront: [0.22, -0.28, 0.06],
+  handBack: [0.22, 0.28, 0.06],
+  crouch: 0.18,
 };
 
 export const POSE_BASIC_AIR: JointPose = {
   upperbodySide: 0,
-  upperbodyFront: deg(-10),
-  upperbodyFrw: 0,
-  headFrw: 0,
+  upperbodyFront: deg(-18),
+  upperbodyFrw: deg(4),
+  headFrw: deg(-5),
   headSide: 0,
   boardUp: 0,
   edgeUp: 0,
-  hip: [0, 0, 0.024],
+  hip: [0, 0, 0.03],
   footFront: [0, 0.016, 0.008],
   footBack: [0, 0.016, 0.008],
-  handFront: [0, 0, -0.04],
-  handBack: [0, 0, -0.04],
-  crouch: 0.05,
+  handFront: [0.18, -0.42, -0.02],
+  handBack: [0.18, 0.42, -0.02],
+  crouch: 0.08,
 };
 
 export const POSE_JUMPING: JointPose = {
   upperbodySide: 0,
-  upperbodyFront: 0,
-  upperbodyFrw: deg(-10),
-  headFrw: deg(10),
+  upperbodyFront: deg(-8),
+  upperbodyFrw: deg(-6),
+  headFrw: deg(8),
   headSide: 0,
   boardUp: 0,
   edgeUp: 0,
   hip: [0, 0, -0.024],
   footFront: [0, -0.008, 0.024],
   footBack: [0, 0.008, 0.016],
-  handFront: [0.04, -0.1, 0.105],
-  handBack: [0, 0.1, 0.075],
-  crouch: 0.08,
+  handFront: [0.12, -0.38, 0.1],
+  handBack: [0.12, 0.38, 0.08],
+  crouch: 0.1,
 };
 
 export const POSE_BRAKING: JointPose = {
   upperbodySide: 0,
-  upperbodyFront: deg(30),
-  upperbodyFrw: 0,
-  headFrw: 0,
+  upperbodyFront: deg(18),
+  upperbodyFrw: deg(4),
+  headFrw: deg(-8),
   headSide: 0,
   boardUp: deg(-60),
   edgeUp: 0,
   hip: [0, 0, -0.024],
   footFront: [-0.016, 0.056, 0],
   footBack: [0.016, 0.056, 0],
-  handFront: Z,
-  handBack: Z,
-  crouch: 0.35,
+  handFront: [0.16, -0.22, 0.04],
+  handBack: [0.16, 0.22, 0.04],
+  crouch: 0.38,
 };
 
 export const POSE_TURN_FRW: JointPose = {
-  upperbodySide: deg(30),
-  upperbodyFront: deg(-10),
-  upperbodyFrw: 0,
-  headFrw: 0,
-  headSide: 0,
+  upperbodySide: deg(28),
+  upperbodyFront: deg(-22),
+  upperbodyFrw: deg(8),
+  headFrw: deg(-6),
+  headSide: deg(8),
   boardUp: 0,
-  edgeUp: deg(-30),
-  hip: Z,
+  edgeUp: deg(-28),
+  hip: [0, 0, 0.04],
   footFront: [0.016, 0.06, 0],
   footBack: [0.016, 0.06, 0],
-  handFront: [0, -0.12, 0],
-  handBack: [0, 0.12, 0],
-  crouch: 0.22,
+  /** Braço de fora sobe / abre no carve */
+  handFront: [0.2, -0.45, 0.04],
+  handBack: [0.26, 0.38, 0.08],
+  crouch: 0.26,
 };
 
 export const POSE_TURN_BKW: JointPose = {
-  upperbodySide: deg(-30),
-  upperbodyFront: deg(20),
-  upperbodyFrw: 0,
-  headFrw: 0,
-  headSide: 0,
+  upperbodySide: deg(-28),
+  upperbodyFront: deg(-8),
+  upperbodyFrw: deg(8),
+  headFrw: deg(-6),
+  headSide: deg(-8),
   boardUp: 0,
-  edgeUp: deg(30),
-  hip: Z,
+  edgeUp: deg(28),
+  hip: [0, 0, 0.04],
   footFront: [0.016, -0.06, 0],
   footBack: [0.016, -0.06, 0],
-  handFront: [0, 0.12, 0],
-  handBack: [0, -0.12, 0],
-  crouch: 0.22,
+  handFront: [0.26, -0.38, 0.08],
+  handBack: [0.2, 0.45, 0.04],
+  crouch: 0.26,
 };
 
 export const POSE_SHARP_TURN: JointPose = {
@@ -224,6 +227,8 @@ export function poseFromPhysics(p: {
   grinding: boolean;
   justJumped?: boolean;
   compression?: number;
+  /** 0…1 velocidade normalizada — abre mais os braços em alta */
+  speed01?: number;
 }): JointPose {
   if (p.grinding) return POSE_RAILING;
   if (p.airborne) {
@@ -232,6 +237,23 @@ export function poseFromPhysics(p: {
   }
 
   let base = POSE_BASIC_GROUND;
+  const spd = Math.max(0, Math.min(1, p.speed01 ?? 0.35));
+  // Em movimento: braços um pouco mais abertos (equilíbrio)
+  base = {
+    ...base,
+    handFront: [
+      base.handFront[0] + spd * 0.06,
+      base.handFront[1] - spd * 0.12,
+      base.handFront[2],
+    ],
+    handBack: [
+      base.handBack[0] + spd * 0.06,
+      base.handBack[1] + spd * 0.12,
+      base.handBack[2],
+    ],
+    upperbodyFront: base.upperbodyFront - spd * deg(6),
+  };
+
   if (p.brake > 0.55) {
     return lerpPose(base, POSE_BRAKING, Math.min(1, p.brake));
   }

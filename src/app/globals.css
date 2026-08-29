@@ -213,6 +213,21 @@ body {
   animation: patente-desafiante-fire 1.5s ease-in-out infinite;
 }
 
+@keyframes arena-nav-icon-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 3px rgba(var(--arena-patente-rgb), 0.55))
+      drop-shadow(0 0 7px rgba(var(--arena-patente-rgb), 0.22));
+  }
+  50% {
+    filter: drop-shadow(0 0 6px rgba(var(--arena-patente-rgb), 0.9))
+      drop-shadow(0 0 14px rgba(var(--arena-patente-rgb), 0.38));
+  }
+}
+
+.arena-nav-icon-glow {
+  animation: arena-nav-icon-glow 2.5s ease-in-out infinite;
+}
+
 /* Glow da Competição — cor via --arena-patente-rgb (família da patente atual) */
 @keyframes arena-glow-patente {
   0%, 100% {
