@@ -101,7 +101,7 @@ Os alunos podem escolher por qual assunto querem navegar dentro destas 7 trilhas
 
 - **Hub:** card retangular `ArenaDiversaoCard` abaixo do INFO ICE (mesmo padrão visual de Competição/Treino/Duelo).
 - **Rota:** `/pratica/diversao` — grade de jogos (`ArenaDiversaoSection` + `arcade-catalog.ts`).
-- **Play:** toque no card abre o jogo na Poki em **nova aba** (sem tela intermediária). Iframe removido — Poki bloqueia embed (tela preta, principalmente no celular).
+- **Play:** jogos com `embed: true` abrem **iframe fullscreen** no app (DeadRise, Subway, Temple Run, etc.); só Slope / 2048 / Basketball Stars ainda abrem Poki em **nova aba**.
 - **Regra:** **Não** gera XP, PA, ranking da Arena nem mistura com `atividades` / Competição / Duelo. Só lazer no intervalo.
 
 ---

@@ -4,6 +4,18 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-08-28] — Arena Diversão: +15 jogos embed (coleção web)
+
+- **O que foi alterado:** `arcade-catalog.ts` — 15 jogos novos (Drive Mad, Venge.io, Rodeo Stampede, Vectaria, Monkey Mart, Gold Digger, Soccer Skills, Master Chess, Brain Test, Crossy Road, Narrow.one, Tetris, Level Devil, WBWWB, Who Is); Subway/Temple/Moto/Stickman/Smash migrados para URLs embed; `ArcadeThumb` com fallback sem capa.
+- **Por que foi alterado:** Pedido de incluir coleção HTML embed; ignorar duplicatas já no catálogo.
+- **Impacto no Sistema:** `/pratica/diversao` com 24 jogos; Slope/2048/Basketball ainda Poki externo.
+
+## [2026-08-28] — Arena Diversão: DeadRise.io (embed no app)
+
+- **O que foi alterado:** `arcade-catalog.ts` — DeadRise.io em 1º lugar com `embed: true`; `ArenaDiversaoSection` — player iframe fullscreen para embeds; Poki continua nova aba; `img.poki-cdn.com` em `next.config.ts`.
+- **Por que foi alterado:** Pedido de adicionar DeadRise.io no topo, rodando dentro do InfoPlay.
+- **Impacto no Sistema:** Só `/pratica/diversao`; depende de deadrise.io permitir iframe.
+
 ## [2026-08-28] — Fix build: AprenderBackLink em ClanLockedNotice
 
 - **O que foi alterado:** `ClanLockedNotice.tsx` — `fallbackHref` → `href`; `PainelAreasPanel.tsx` — `resolveAreaModo` para `modo_liberacao` opcional.

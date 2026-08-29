@@ -48,6 +48,11 @@ const nextConfig: NextConfig = {
         hostname: "img.poki.com",
         pathname: "/**",
       },
+      {
+        protocol: "https",
+        hostname: "img.poki-cdn.com",
+        pathname: "/**",
+      },
     ],
   },
 };
