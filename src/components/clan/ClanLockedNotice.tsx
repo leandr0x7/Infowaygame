@@ -11,7 +11,7 @@ export const CLAN_EM_BREVE_MSG =
 export function ClanLockedNotice() {
   return (
     <div className="space-y-4">
-      <AprenderBackLink fallbackHref="/aprender" />
+      <AprenderBackLink href="/aprender" />
       <Card className="space-y-4 px-6 py-10 text-center">
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-violet-500/15 ring-2 ring-violet-400/30">
           <Users className="text-violet-300" size={28} />

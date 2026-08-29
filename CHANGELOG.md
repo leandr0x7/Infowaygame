@@ -4,6 +4,12 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-08-28] — Fix build: AprenderBackLink em ClanLockedNotice
+
+- **O que foi alterado:** `ClanLockedNotice.tsx` — `fallbackHref` → `href`; `PainelAreasPanel.tsx` — `resolveAreaModo` para `modo_liberacao` opcional.
+- **Por que foi alterado:** TypeScript falhava no deploy Vercel.
+- **Impacto no Sistema:** Só correção de tipos; build passa.
+
 ## [2026-08-28] — Arena Diversão: abrir jogo direto em nova aba
 
 - **O que foi alterado:** `ArenaDiversaoSection` — removido modal de confirmação; cards viram links `target="_blank"` para a Poki; removido `arcadeHeroThumb`.

@@ -41,6 +41,12 @@ function ModoBadge({ modo }: { modo: PainelAreaModo }) {
   );
 }
 
+function resolveAreaModo(
+  area: Pick<PainelAreaConfig, "modo_liberacao" | "bloqueado">
+): PainelAreaModo {
+  return area.modo_liberacao ?? (area.bloqueado ? "bloqueado" : "todos");
+}
+
 function AreaRow({
   area,
   onRefresh,
@@ -131,10 +137,12 @@ function AreaRow({
     }
   }
 
+  const modo = resolveAreaModo(area);
+
   const iconCls =
-    area.modo_liberacao === "todos"
+    modo === "todos"
       ? "bg-emerald-500/15 text-emerald-300"
-      : area.modo_liberacao === "selecionados"
+      : modo === "selecionados"
         ? "bg-sky-500/15 text-sky-300"
         : "bg-red-500/15 text-red-300";
 
@@ -144,7 +152,7 @@ function AreaRow({
         <span
           className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${iconCls}`}
         >
-          {area.modo_liberacao === "todos" ? (
+          {modo === "todos" ? (
             <Unlock size={16} />
           ) : (
             <Lock size={16} />
@@ -153,8 +161,8 @@ function AreaRow({
         <div className="min-w-0 flex-1">
           <p className="text-sm font-bold">{area.titulo}</p>
           <p className="text-[11px] leading-snug text-muted">{area.descricao}</p>
-          <ModoBadge modo={area.modo_liberacao} />
-          {area.modo_liberacao === "selecionados" && (
+          <ModoBadge modo={modo} />
+          {modo === "selecionados" && (
             <p className="mt-0.5 text-[10px] text-muted">
               {area.usuarios_liberados} usuário(s) com acesso
             </p>
@@ -163,7 +171,7 @@ function AreaRow({
         <div className="flex flex-wrap gap-1.5">
           <Button
             size="sm"
-            variant={area.modo_liberacao === "todos" ? "primary" : "outline"}
+            variant={modo === "todos" ? "primary" : "outline"}
             disabled={!!busy}
             onClick={() => void setModo("todos")}
           >
@@ -171,7 +179,7 @@ function AreaRow({
           </Button>
           <Button
             size="sm"
-            variant={area.modo_liberacao === "selecionados" ? "primary" : "outline"}
+            variant={modo === "selecionados" ? "primary" : "outline"}
             disabled={!!busy}
             onClick={() => void setModo("selecionados")}
           >
@@ -179,7 +187,7 @@ function AreaRow({
           </Button>
           <Button
             size="sm"
-            variant={area.modo_liberacao === "bloqueado" ? "primary" : "outline"}
+            variant={modo === "bloqueado" ? "primary" : "outline"}
             disabled={!!busy}
             onClick={() => void setModo("bloqueado")}
           >
@@ -188,7 +196,7 @@ function AreaRow({
         </div>
       </div>
 
-      {(area.modo_liberacao === "selecionados" || expanded) && (
+      {(modo === "selecionados" || expanded) && (
         <div className="border-t border-surface-border/60 px-3 py-3">
           <button
             type="button"
@@ -199,7 +207,7 @@ function AreaRow({
             {expanded ? "Ocultar usuários" : "Gerenciar usuários"}
           </button>
 
-          {expanded && area.modo_liberacao === "selecionados" && (
+          {expanded && modo === "selecionados" && (
             <div className="space-y-3">
               {meuProfileId && !jaLiberado && (
                 <Button
@@ -286,7 +294,7 @@ function AreaRow({
             </div>
           )}
 
-          {area.modo_liberacao !== "selecionados" && expanded && (
+          {modo !== "selecionados" && expanded && (
             <p className="text-xs text-muted">
               Mude para &quot;Selecionados&quot; para liberar usuários específicos.
             </p>
