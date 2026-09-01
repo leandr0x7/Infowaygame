@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { useGLTF } from "@react-three/drei";
+import { useAnimations, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 // Three r16x+: named export is `clone`, not `SkeletonUtils`
 import { clone as cloneSkinned } from "three/addons/utils/SkeletonUtils.js";
@@ -28,6 +28,10 @@ export const LOBBY_CLIP_INTRO_IDS = new Set([
 const HIDDEN_NAME =
   /shadow|ground|collider|helper|plane\.|blob|floor|disc/i;
 
+/** Props/armas do Quaternius Sam — esconder no snowboard. */
+const HIDDEN_PROP =
+  /^(axe|guitar|knife|pistol|rifle|shotgun|smg|spear|woodenbat)/i;
+
 type BoneMap = {
   hips: THREE.Bone | null;
   spine: THREE.Bone | null;
@@ -46,14 +50,6 @@ type BoneMap = {
 };
 
 type BindRot = Partial<Record<keyof BoneMap, THREE.Euler>>;
-
-type ClipActions = {
-  walk: THREE.AnimationAction | null;
-  wave: THREE.AnimationAction | null;
-  idle: THREE.AnimationAction | null;
-  run: THREE.AnimationAction | null;
-  jump: THREE.AnimationAction | null;
-};
 
 function findBones(root: THREE.Object3D): BoneMap {
   const bones: BoneMap = {
@@ -81,20 +77,26 @@ function findBones(root: THREE.Object3D): BoneMap {
       bones.hips = bone;
     else if (!bones.spine && /^(mixamorig[:_])?(spine|abdomen)$/i.test(n))
       bones.spine = bone;
-    else if (!bones.spine2 && /^(mixamorig[:_])?(spine1|spine_01|torso)$/i.test(n))
+    else if (
+      !bones.spine2 &&
+      /^(mixamorig[:_])?(spine1|spine_01|torso)$/i.test(n)
+    )
       bones.spine2 = bone;
-    else if (!bones.chest && /^(mixamorig[:_])?(spine2|chest|spine_02)$/i.test(n))
+    else if (
+      !bones.chest &&
+      /^(mixamorig[:_])?(spine2|chest|spine_02|torso)$/i.test(n)
+    )
       bones.chest = bone;
     else if (!bones.neck && /^(mixamorig[:_])?neck$/i.test(n)) bones.neck = bone;
     else if (!bones.head && /^(mixamorig[:_])?head$/i.test(n)) bones.head = bone;
     else if (
       !bones.leftArm &&
-      /^(mixamorig[:_])?(leftarm|upperarm\.l|arm\.l|hand\.l)$/i.test(n)
+      /^(mixamorig[:_])?(leftarm|upperarm\.l|arm\.l|shoulder\.l)$/i.test(n)
     )
       bones.leftArm = bone;
     else if (
       !bones.rightArm &&
-      /^(mixamorig[:_])?(rightarm|upperarm\.r|arm\.r|hand\.r)$/i.test(n)
+      /^(mixamorig[:_])?(rightarm|upperarm\.r|arm\.r|shoulder\.r)$/i.test(n)
     )
       bones.rightArm = bone;
     else if (
@@ -109,12 +111,12 @@ function findBones(root: THREE.Object3D): BoneMap {
       bones.rightForeArm = bone;
     else if (
       !bones.leftUpLeg &&
-      /^(mixamorig[:_])?(leftupleg|upperleg\.l|leg\.l|foot\.l)$/i.test(n)
+      /^(mixamorig[:_])?(leftupleg|upperleg\.l)$/i.test(n)
     )
       bones.leftUpLeg = bone;
     else if (
       !bones.rightUpLeg &&
-      /^(mixamorig[:_])?(rightupleg|upperleg\.r|leg\.r|foot\.r)$/i.test(n)
+      /^(mixamorig[:_])?(rightupleg|upperleg\.r)$/i.test(n)
     )
       bones.rightUpLeg = bone;
     else if (
@@ -134,17 +136,6 @@ function findBones(root: THREE.Object3D): BoneMap {
 
 export function countPoseBones(bones: BoneMap): number {
   return (Object.keys(bones) as (keyof BoneMap)[]).filter((k) => bones[k]).length;
-}
-
-function pickClip(
-  clips: THREE.AnimationClip[],
-  patterns: RegExp[]
-): THREE.AnimationClip | null {
-  for (const re of patterns) {
-    const hit = clips.find((c) => re.test(c.name));
-    if (hit) return hit;
-  }
-  return null;
 }
 
 function captureBind(bones: BoneMap): BindRot {
@@ -201,7 +192,7 @@ function clampPose(pose: JointPose, airborne: boolean): JointPose {
   };
 }
 
-export type LobbyAnimKind = "none" | "walk" | "wave" | "stand";
+export type LobbyAnimKind = "none" | "walk" | "wave" | "stand" | "ride";
 
 export type PoseDrive = {
   airborne: boolean;
@@ -239,27 +230,6 @@ function applyProceduralWave(
   applyBone(bones.rightLeg, bind.rightLeg, -0.16, 0, 0);
 }
 
-function fadeToAction(
-  actions: ClipActions,
-  next: THREE.AnimationAction | null,
-  fade = 0.25
-) {
-  const all = [actions.walk, actions.wave, actions.idle, actions.run, actions.jump];
-  for (const a of all) {
-    if (!a || a === next) continue;
-    if (a.isRunning()) a.fadeOut(fade);
-  }
-  if (next) {
-    next.reset().setEffectiveTimeScale(1).setEffectiveWeight(1).fadeIn(fade).play();
-  }
-}
-
-function stopAllActions(actions: ClipActions, fade = 0.2) {
-  for (const a of [actions.walk, actions.wave, actions.idle, actions.run, actions.jump]) {
-    if (a?.isRunning()) a.fadeOut(fade);
-  }
-}
-
 /**
  * Personagem com pés no deck.
  * Com clips GLB: Walk / Wave / Idle na loja. Sem armature: só mesh.
@@ -267,10 +237,14 @@ function stopAllActions(actions: ClipActions, fade = 0.2) {
 export function SnowboardCharacter({
   character,
   poseRef,
+  deckY = BOARD_DECK_Y,
 }: {
   character: CharacterAsset;
   poseRef?: { current: PoseDrive };
+  /** Topo do deck da prancha (espaço local) — pés do personagem */
+  deckY?: number;
 }) {
+  const groupRef = useRef<THREE.Group>(null!);
   const { scene, animations } = useGLTF(character.path);
   const heightMul = character.transform.scale || 1;
   const [rx, ry, rz] = character.transform.rotation ?? [0, 0, 0];
@@ -282,29 +256,40 @@ export function SnowboardCharacter({
   const softT = useRef(0);
   const armMul = 1;
   const hasArmature = useRef(false);
-  const mixerRef = useRef<THREE.AnimationMixer | null>(null);
-  const actionsRef = useRef<ClipActions>({
-    walk: null,
-    wave: null,
-    idle: null,
-    run: null,
-    jump: null,
-  });
   const lobbyClipMode = useRef<LobbyAnimKind | "off" | "game">("off");
-  const lastGameClip = useRef<THREE.AnimationAction | null>(null);
+  const lastGameClipName = useRef<string | null>(null);
   const clipGameplay = Boolean(character.clipGameplay);
+  const introRun = Boolean(character.introRun);
 
   const prepared = useMemo(() => {
-    const root = new THREE.Group();
     const model = cloneSkinned(scene) as THREE.Object3D;
 
     model.traverse((child) => {
+      if (HIDDEN_PROP.test(child.name)) {
+        child.visible = false;
+        return;
+      }
+      if ((child as THREE.SkinnedMesh).isSkinnedMesh) {
+        const sm = child as THREE.SkinnedMesh;
+        sm.frustumCulled = false;
+        sm.castShadow = false;
+        sm.receiveShadow = false;
+        return;
+      }
       if (!(child as THREE.Mesh).isMesh) return;
       const mesh = child as THREE.Mesh;
       const name = `${mesh.name} ${mesh.parent?.name ?? ""}`;
-      if (HIDDEN_NAME.test(name)) {
+      if (HIDDEN_NAME.test(name) || HIDDEN_PROP.test(name)) {
         mesh.visible = false;
         return;
+      }
+      let p: THREE.Object3D | null = mesh.parent;
+      while (p) {
+        if (HIDDEN_PROP.test(p.name)) {
+          mesh.visible = false;
+          break;
+        }
+        p = p.parent;
       }
       mesh.castShadow = false;
       mesh.receiveShadow = false;
@@ -323,40 +308,110 @@ export function SnowboardCharacter({
 
     const box = new THREE.Box3().setFromObject(model);
     const center = box.getCenter(new THREE.Vector3());
-    model.position.set(-center.x, -box.min.y + BOARD_DECK_Y, -center.z);
+    model.position.set(-center.x, -box.min.y + deckY, -center.z);
     baseY.current = model.position.y;
-    root.add(model);
 
-    bonesRef.current = findBones(root);
+    bonesRef.current = findBones(model);
     bindRef.current = captureBind(bonesRef.current);
     hasArmature.current = countPoseBones(bonesRef.current) >= 2;
-
-    const mixer = new THREE.AnimationMixer(model);
-    mixerRef.current = mixer;
-    const clips = animations ?? [];
-    const walkClip = pickClip(clips, [/characterarmature\|walk$/i, /\|walk$/i]);
-    const waveClip = pickClip(clips, [/characterarmature\|wave$/i, /\|wave$/i]);
-    const idleClip = pickClip(clips, [
-      /characterarmature\|idle$/i,
-      /idle_neutral/i,
-      /\|idle$/i,
-    ]);
-    const runClip = pickClip(clips, [/characterarmature\|run$/i, /\|run$/i]);
-    const jumpClip = pickClip(clips, [/characterarmature\|jump$/i, /\|jump$/i]);
-    actionsRef.current = {
-      walk: walkClip ? mixer.clipAction(walkClip) : null,
-      wave: waveClip ? mixer.clipAction(waveClip) : null,
-      idle: idleClip ? mixer.clipAction(idleClip) : null,
-      run: runClip ? mixer.clipAction(runClip) : null,
-      jump: jumpClip ? mixer.clipAction(jumpClip) : null,
-    };
-    for (const a of Object.values(actionsRef.current)) {
-      if (a) a.setLoop(THREE.LoopRepeat, Infinity);
-    }
     lobbyClipMode.current = "off";
+    lastGameClipName.current = null;
 
-    return root;
-  }, [scene, animations, heightMul, rx, ry, rz]);
+    return model;
+  }, [scene, heightMul, rx, ry, rz, deckY]);
+
+  // useAnimations liga os clips do GLB ao group (esqueleto clonado) — padrão R3F
+  const { actions, mixer, names } = useAnimations(animations, groupRef);
+
+  const clipNames = useMemo(() => {
+    const list = names?.length ? names : (animations ?? []).map((a) => a.name);
+    const pick = (exact: string, re: RegExp) =>
+      list.find((n) => n === exact) ?? list.find((n) => re.test(n)) ?? null;
+    return {
+      walk: pick("CharacterArmature|Walk", /\|walk$/i),
+      wave:
+        pick("CharacterArmature|Wave", /\|wave$/i) ??
+        pick("CharacterArmature|Yes", /\|yes$/i),
+      idle: pick("CharacterArmature|Idle", /\|idle$/i),
+      run: pick("CharacterArmature|Run", /\|run$/i),
+      jump: pick("CharacterArmature|Jump", /\|jump$/i),
+    };
+  }, [names, animations]);
+
+  function getAction(key: keyof typeof clipNames): THREE.AnimationAction | null {
+    const n = clipNames[key];
+    if (!n) return null;
+    return (actions?.[n] as THREE.AnimationAction | undefined) ?? null;
+  }
+
+  function fadeTo(
+    next: THREE.AnimationAction | null,
+    mode: LobbyAnimKind | "off" | "game",
+    fade = 0.2
+  ) {
+    if (!next) return;
+    const all = [
+      getAction("walk"),
+      getAction("wave"),
+      getAction("idle"),
+      getAction("run"),
+      getAction("jump"),
+    ];
+    for (const a of all) {
+      if (!a || a === next) continue;
+      if (a.isRunning()) a.fadeOut(fade);
+    }
+    next.reset().setEffectiveTimeScale(1).setEffectiveWeight(1).fadeIn(fade).play();
+    lobbyClipMode.current = mode;
+  }
+
+  /** Camuflagem clara (exército). */
+  useEffect(() => {
+    const path = character.skinTexture;
+    if (!path) return;
+
+    let cancelled = false;
+    const loader = new THREE.TextureLoader();
+    loader.load(path, (tex) => {
+      if (cancelled) return;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(1.6, 1.6);
+      tex.anisotropy = 4;
+      tex.needsUpdate = true;
+
+      prepared.traverse((child) => {
+        if (!(child as THREE.Mesh).isMesh) return;
+        const mesh = child as THREE.Mesh;
+        if (!mesh.visible) return;
+
+        const apply = (mat: THREE.Material) => {
+          const m = mat as THREE.MeshStandardMaterial;
+          if (!("color" in m)) return mat;
+          const cloned = m.clone() as THREE.MeshStandardMaterial;
+          cloned.map = tex;
+          cloned.color.set("#ffffff");
+          cloned.emissive.set("#3f5a28");
+          cloned.emissiveIntensity = 0.22;
+          cloned.roughness = 0.7;
+          cloned.metalness = 0.02;
+          cloned.needsUpdate = true;
+          return cloned;
+        };
+
+        if (Array.isArray(mesh.material)) {
+          mesh.material = mesh.material.map(apply);
+        } else if (mesh.material) {
+          mesh.material = apply(mesh.material);
+        }
+      });
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [prepared, character.skinTexture]);
 
   useEffect(() => {
     prepared.traverse((child) => {
@@ -367,58 +422,68 @@ export function SnowboardCharacter({
     });
   }, [prepared, cast]);
 
+  // Reset mode ao trocar personagem — NÃO forçar Idle (senão mata a intro do lobby)
+  useEffect(() => {
+    lobbyClipMode.current = "off";
+    lastGameClipName.current = null;
+    mixer?.stopAllAction();
+  }, [prepared, mixer]);
+
   useFrame((_, delta) => {
     const bones = bonesRef.current;
     const bind = bindRef.current;
-    if (!bones) return;
-
     const dt = Math.min(delta, 0.05);
     softT.current += dt;
     const drive = poseRef?.current;
     const lobby = drive?.lobbyAnim;
-    const mixer = mixerRef.current;
-    const actions = actionsRef.current;
+    // mixer é atualizado pelo useAnimations do drei
 
-    if (mixer) mixer.update(dt);
+    const walkA = getAction("walk");
+    const waveA = getAction("wave");
+    const idleA = getAction("idle");
+    const runA = getAction("run");
+    const jumpA = getAction("jump");
+    const hasClips = Boolean(walkA || idleA || runA);
 
-    if (!hasArmature.current && !actions.walk && !actions.idle) {
-      const model = prepared.children[0];
-      if (model) model.position.y = baseY.current;
+    if (!bones && !hasClips) return;
+    if (!hasArmature.current && !hasClips) {
+      prepared.position.y = baseY.current;
       return;
     }
 
     const kind = lobby?.kind ?? "none";
 
-    if (kind === "walk" || kind === "wave" || kind === "stand") {
-      const model = prepared.children[0];
-      if (model) model.position.y = baseY.current;
+    if (kind === "walk" || kind === "wave" || kind === "stand" || kind === "ride") {
+      prepared.position.y = baseY.current;
 
-      if (kind === "walk" && actions.walk) {
-        if (lobbyClipMode.current !== "walk") {
-          fadeToAction(actions, actions.walk);
-          lobbyClipMode.current = "walk";
+      if (kind === "ride") {
+        const rideA = runA ?? walkA ?? idleA;
+        if (rideA) {
+          if (lobbyClipMode.current !== "ride") {
+            fadeTo(rideA, "ride");
+            rideA.setEffectiveTimeScale(1.18);
+          }
+        } else if (bones && hasArmature.current) {
+          lobbyClipMode.current = "ride";
         }
         return;
       }
 
       if (kind === "walk") {
-        // Sem clip Walk: idle parado (root ainda se move no Player)
-        if (lobbyClipMode.current !== "walk") {
-          fadeToAction(actions, actions.idle);
-          lobbyClipMode.current = "walk";
+        const arrival = introRun && runA ? runA : walkA ?? runA ?? idleA;
+        if (arrival && lobbyClipMode.current !== "walk") {
+          fadeTo(arrival, "walk");
+          if (arrival === runA) arrival.setEffectiveTimeScale(1.25);
         }
         return;
       }
 
       if (kind === "wave") {
-        if (actions.wave) {
+        if (waveA) {
+          if (lobbyClipMode.current !== "wave") fadeTo(waveA, "wave");
+        } else if (bones) {
           if (lobbyClipMode.current !== "wave") {
-            fadeToAction(actions, actions.wave);
-            lobbyClipMode.current = "wave";
-          }
-        } else {
-          if (lobbyClipMode.current !== "wave") {
-            stopAllActions(actions, 0.15);
+            mixer?.stopAllAction();
             lobbyClipMode.current = "wave";
           }
           applyProceduralWave(bones, bind, lobby?.phase ?? 0, armMul);
@@ -426,37 +491,36 @@ export function SnowboardCharacter({
         return;
       }
 
-      if (actions.idle) {
-        if (lobbyClipMode.current !== "stand") {
-          fadeToAction(actions, actions.idle);
-          lobbyClipMode.current = "stand";
-        }
-      } else if (lobbyClipMode.current !== "stand") {
-        stopAllActions(actions);
+      if (idleA && lobbyClipMode.current !== "stand") {
+        fadeTo(idleA, "stand");
+      } else if (!idleA) {
         lobbyClipMode.current = "stand";
       }
       return;
     }
 
     if (lobbyClipMode.current !== "off" && lobbyClipMode.current !== "game") {
-      stopAllActions(actions);
+      mixer?.stopAllAction();
       lobbyClipMode.current = "off";
+      lastGameClipName.current = null;
     }
 
-    // Corrida: mantém clips originais do GLB (Idle / Run / Jump)
     if (clipGameplay && kind === "none") {
-      const model = prepared.children[0];
-      if (model) model.position.y = baseY.current;
+      prepared.position.y = baseY.current;
 
-      let next: THREE.AnimationAction | null = actions.idle;
-      if (drive?.airborne && actions.jump) next = actions.jump;
-      else if ((drive?.speed01 ?? 0) > 0.22 && actions.run) next = actions.run;
-      else if (actions.idle) next = actions.idle;
+      let next: THREE.AnimationAction | null = idleA;
+      let nextName = clipNames.idle;
+      if (drive?.airborne && jumpA) {
+        next = jumpA;
+        nextName = clipNames.jump;
+      } else if ((drive?.speed01 ?? 0) > 0.22 && runA) {
+        next = runA;
+        nextName = clipNames.run;
+      }
 
-      if (next && lastGameClip.current !== next) {
-        fadeToAction(actions, next, 0.2);
-        lobbyClipMode.current = "game";
-        lastGameClip.current = next;
+      if (next && nextName && lastGameClipName.current !== nextName) {
+        fadeTo(next, "game", 0.2);
+        lastGameClipName.current = nextName;
       } else if (next) {
         lobbyClipMode.current = "game";
       }
@@ -464,14 +528,13 @@ export function SnowboardCharacter({
     }
 
     if (lobbyClipMode.current === "game") {
-      stopAllActions(actions);
+      mixer?.stopAllAction();
       lobbyClipMode.current = "off";
-      lastGameClip.current = null;
+      lastGameClipName.current = null;
     }
 
-    if (!hasArmature.current) {
-      const model = prepared.children[0];
-      if (model) model.position.y = baseY.current;
+    if (!bones || !hasArmature.current) {
+      prepared.position.y = baseY.current;
       return;
     }
 
@@ -546,7 +609,6 @@ export function SnowboardCharacter({
       p.headSide * 0.5 - leanSoft * 0.25
     );
 
-    // Braços mais baixos / ao lado
     applyBone(
       bones.leftArm,
       bind.leftArm,
@@ -606,11 +668,12 @@ export function SnowboardCharacter({
       -p.edgeUp * 0.15
     );
 
-    const model = prepared.children[0];
-    if (model) {
-      model.position.y = baseY.current - p.crouch * 0.12;
-    }
+    prepared.position.y = baseY.current - p.crouch * 0.12;
   });
 
-  return <primitive key={character.id} object={prepared} />;
+  return (
+    <group ref={groupRef}>
+      <primitive object={prepared} />
+    </group>
+  );
 }

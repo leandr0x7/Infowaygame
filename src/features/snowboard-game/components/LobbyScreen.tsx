@@ -165,10 +165,7 @@ export function LobbyScreen({
 
   const character = useSelectedCharacter();
   const board = useSelectedBoard();
-  const {
-    nextCharacter,
-    nextBoard,
-  } = useSnowboardLoadout();
+  const { nextCharacter } = useSnowboardLoadout();
 
   const status = useSnowboardState((s) => s.status);
   const score = useSnowboardState((s) => s.score);
@@ -384,7 +381,7 @@ export function LobbyScreen({
                 style={{ backgroundColor: board.color }}
               />
             }
-            onClick={() => nextBoard()}
+            onClick={() => setPanel("loja")}
             accent="amber"
           />
           <SideBtn

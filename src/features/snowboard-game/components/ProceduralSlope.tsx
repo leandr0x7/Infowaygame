@@ -28,6 +28,10 @@ import {
   sampleSnowType,
   sampleSteepnessFast,
 } from "../lib/heightmap";
+import {
+  registerTerrainMesh,
+  unregisterTerrainMesh,
+} from "../lib/terrainRaycast";
 import type { PhysicsRef } from "../useSnowboardPhysics";
 import { LowPolyScenery } from "./LowPolyScenery";
 
@@ -343,7 +347,10 @@ function SlopeChunks({
         <mesh
           key={i}
           ref={(el) => {
+            const prev = meshes.current[i];
+            if (prev && prev !== el) unregisterTerrainMesh(prev);
             meshes.current[i] = el;
+            if (el) registerTerrainMesh(el);
           }}
           geometry={geo}
           position={[0, 0, worldCenters.current[i]!]}

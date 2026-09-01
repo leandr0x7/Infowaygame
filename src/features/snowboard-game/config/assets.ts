@@ -18,6 +18,10 @@ export interface CharacterAsset {
   transform: ModelTransform;
   /** Corrida usa clips do GLB (Idle/Run/Jump) em vez de pose ski procedural. */
   clipGameplay?: boolean;
+  /** Intro da loja usa clip Run (chegada militar) em vez de Walk. */
+  introRun?: boolean;
+  /** Textura PBR aplicada nos meshes do personagem (ex.: camuflagem). */
+  skinTexture?: string;
 }
 
 export interface BoardAsset {
@@ -38,6 +42,10 @@ export interface BoardAsset {
   priceMoedas: number;
   /** Miniatura 2D opcional */
   thumbUrl?: string;
+  /** Mantém materiais/texturas PBR originais (sem tint da cor da loja) */
+  preservePbr?: boolean;
+  /** Ajuste fino pés↔deck (somado ao deckY medido) */
+  riderDeckNudge?: number;
 }
 
 export interface CollectibleAsset {
@@ -146,13 +154,23 @@ export const CHARACTERS: CharacterAsset[] = [
     transform: DEFAULT_CHAR_TRANSFORM,
   },
   {
+    id: "personagem-marrom",
+    name: "Personagem Marrom",
+    skin: "Custom Import",
+    description: "Modelo importado — mesh rígido na neve.",
+    path: "/models/characters/personagem-marrom.glb",
+    transform: DEFAULT_CHAR_TRANSFORM,
+  },
+  {
     id: "boneco-teste",
     name: "Boneco Teste",
-    skin: "Rigged Prototype",
-    description: "Personagem com esqueleto e animações do GLB.",
+    skin: "Camuflagem Exército",
+    description: "Soldado com esqueleto, intro em corrida e textura militar.",
     path: "/models/characters/boneco-teste.glb",
     transform: DEFAULT_CHAR_TRANSFORM,
     clipGameplay: true,
+    introRun: true,
+    skinTexture: "/models/characters/textures/army-camo.png",
   },
 ];
 
@@ -178,11 +196,34 @@ const SLED_XF: ModelTransform = {
 };
 
 const SURF = "/models/boards/classic-surf.glb";
+const PBR_BASIC = "/models/boards/base-basic-pbr.glb";
 const SKATE = "/models/boards/kenney-skateboard.glb";
 const SLED = "/models/boards/kenney-sled.glb";
 const SKATE_THUMB = "/models/boards/thumbs/kenney-skateboard.png";
 
+const PBR_XF: ModelTransform = {
+  scale: 1,
+  /** GLB vem em pé (eixo Y longo) — deitar para o deck no chão */
+  rotation: [Math.PI / 2, 0, 0],
+  position: [0, 0, 0],
+};
+
 export const BOARDS: BoardAsset[] = [
+  {
+    id: "base-pbr-pro",
+    name: "Pro PBR Deck",
+    subtitle: "Meshy Basic / Gelo",
+    color: "#38bdf8",
+    description: "Prancha PBR realista — deslize no gelo.",
+    path: PBR_BASIC,
+    transform: PBR_XF,
+    boardOffset: [0, 0, 0],
+    preservePbr: true,
+    riderDeckNudge: 0,
+    ability: "Gelo",
+    priceMoedas: 0,
+    badge: "new",
+  },
   {
     id: "classic-cyan",
     name: "Infoway Cyan",

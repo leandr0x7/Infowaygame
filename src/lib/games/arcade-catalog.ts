@@ -3,6 +3,9 @@
 const POKI_THUMB = (id: string, focal = "0.5x0.5") =>
   `https://img.poki.com/cdn-cgi/image/quality=78,width=204,height=204,fit=cover,g=${focal},f=auto/${id}`;
 
+const POKI_CDN_LOGO = (hash: string, filename: string) =>
+  `https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=204,height=204,fit=cover,f=auto/${hash}/${filename}`;
+
 export type ArcadeGame = {
   id: string;
   nome: string;
@@ -39,7 +42,7 @@ export const ARCADE_GAMES: ArcadeGame[] = [
     id: "temple-run-2",
     nome: "Temple Run 2",
     subtitle: "Fuja da selva",
-    url: "https://html5.gamedistribution.com/rvvASAh3R2B437971716/",
+    url: "https://templerun2.io/",
     accent: "#a16207",
     thumbUrl: POKI_THUMB("f4b3ac7fe25cad9bc028b33f7a407f28.png"),
     embed: true,
@@ -57,17 +60,17 @@ export const ARCADE_GAMES: ArcadeGame[] = [
     id: "stickman-hook",
     nome: "Stickman Hook",
     subtitle: "Balanço e impulso",
-    url: "https://stickmanhook.org/stickman-hook.embed",
+    url: "https://poki.com/br/g/stickman-hook",
     accent: "#0ea5e9",
     thumbUrl: POKI_THUMB("99e090d154caf30f3625df7e456d5984.png", "1x1"),
-    embed: true,
   },
   {
     id: "drive-mad",
     nome: "Drive Mad",
     subtitle: "Física e obstáculos",
-    url: "https://drivemad.org/drive-mad.embed",
+    url: "https://drivemad.org/game/drive-mad",
     accent: "#84cc16",
+    thumbUrl: POKI_CDN_LOGO("fb51b7a3920196f313f2d1b081a98e2e", "drive-mad-logo.png"),
     embed: true,
   },
   {
@@ -76,15 +79,19 @@ export const ARCADE_GAMES: ArcadeGame[] = [
     subtitle: "FPS multijogador",
     url: "https://venge.io/",
     accent: "#7c3aed",
+    thumbUrl: POKI_CDN_LOGO("a2ddd7d16a599f8f01b65a3bc453e698", "venge-io-logo.png"),
     embed: true,
   },
   {
     id: "rodeo-stampede",
     nome: "Rodeo Stampede",
     subtitle: "Domar animais no rodeio",
-    url: "https://html5.gamedistribution.com/f0449581177b4d32a9ba93fdd315d0b4/",
+    url: "https://poki.com/br/g/rodeo-stampede-savannah",
     accent: "#d97706",
-    embed: true,
+    thumbUrl: POKI_CDN_LOGO(
+      "fcf88a4f-9ec6-4a11-b83c-2df11d730590",
+      "rodeo-stampede-savannah-logo.png",
+    ),
   },
   {
     id: "vectaria-io",
@@ -92,14 +99,16 @@ export const ARCADE_GAMES: ArcadeGame[] = [
     subtitle: "Minecraft no browser",
     url: "https://vectaria.io/",
     accent: "#059669",
+    thumbUrl: POKI_CDN_LOGO("260f3251a55c78a27fd15b9e4d675f88", "vectaria-io-logo.png"),
     embed: true,
   },
   {
     id: "monkey-mart",
     nome: "Monkey Mart",
     subtitle: "Gerencie sua lojinha",
-    url: "https://monkeymart.org/monkey-mart.embed",
+    url: "https://monkeymart.org/",
     accent: "#eab308",
+    thumbUrl: POKI_CDN_LOGO("93142510b4eb8a5b81fc264e31c00b88", "monkey-mart-logo.png"),
     embed: true,
   },
   {
@@ -117,39 +126,46 @@ export const ARCADE_GAMES: ArcadeGame[] = [
     subtitle: "Mine ouro no subsolo",
     url: "https://golddigger.frvr.com/",
     accent: "#ca8a04",
+    thumbUrl: POKI_THUMB("ada621ee3a066ab12be8484017fd6297.png", "0.51x0.4"),
     embed: true,
   },
   {
     id: "soccer-skills-world-cup",
     nome: "Soccer Skills World Cup",
     subtitle: "Futebol arcade",
-    url: "https://html5.gamedistribution.com/b16e8854ed244c03868ef6169c762d66/",
+    url: "https://poki.com/br/g/soccer-skills-world-cup",
     accent: "#16a34a",
-    embed: true,
+    thumbUrl: POKI_CDN_LOGO(
+      "1a9642e779cab413962255ea953d1155",
+      "soccer-skills-world-cup-logo.png",
+    ),
   },
   {
     id: "master-chess",
     nome: "Master Chess",
     subtitle: "Xadrez online",
-    url: "https://html5.gamedistribution.com/71239c0f99474e27b6f72fb6fa3df313/",
+    url: "https://poki.com/br/g/master-chess",
     accent: "#57534e",
-    embed: true,
+    thumbUrl: POKI_CDN_LOGO("505695b9-1b21-47fd-a8e1-93345afb57de", "master-chess-logo.png"),
   },
   {
     id: "brain-test",
     nome: "Brain Test",
     subtitle: "Quebra-cabeças maliciosos",
-    url: "https://html5.gamedistribution.com/d944e05734bc44bfb3152d19488344e2/",
+    url: "https://poki.com/br/g/brain-test-tricky-puzzles",
     accent: "#ec4899",
-    embed: true,
+    thumbUrl: POKI_CDN_LOGO(
+      "f262d83ee394fcf98b378674e1430bfd",
+      "brain-test-tricky-puzzles-logo.png",
+    ),
   },
   {
     id: "crossy-road",
     nome: "Crossy Road",
     subtitle: "Atravesse sem ser atropelado",
-    url: "https://crossyroad.org/crossy-road.embed",
+    url: "https://poki.com/br/g/crossy-road",
     accent: "#38bdf8",
-    embed: true,
+    thumbUrl: POKI_CDN_LOGO("76fc1b000203faf71b77a75b10022142", "crossy-road-logo.png"),
   },
   {
     id: "narrow-one",
@@ -157,14 +173,17 @@ export const ARCADE_GAMES: ArcadeGame[] = [
     subtitle: "Arco e flecha 1v1",
     url: "https://narrow.one/",
     accent: "#f97316",
+    thumbUrl: POKI_CDN_LOGO("e9f87aed2de11520ecac587ffa98627d", "narrow-one-logo.png"),
     embed: true,
   },
   {
     id: "tetris",
     nome: "Tetris",
     subtitle: "Clássico de blocos",
-    url: "https://tetris.com/games-content/play-tetris/content/index-mobile.php",
+    url: "https://tetris.com/play-tetris",
     accent: "#2563eb",
+    thumbUrl:
+      "https://www.datocms-assets.com/145957/1744284280-tetris-mobile.png?auto=format&fit=max&w=204",
     embed: true,
   },
   {
@@ -173,6 +192,7 @@ export const ARCADE_GAMES: ArcadeGame[] = [
     subtitle: "Plataforma traiçoeira",
     url: "https://leveldevil.org/level-devil.embed",
     accent: "#ef4444",
+    thumbUrl: POKI_CDN_LOGO("701e10b108ed7a0c68c738c46c9a705a", "level-devil-logo.png"),
     embed: true,
   },
   {
@@ -181,21 +201,24 @@ export const ARCADE_GAMES: ArcadeGame[] = [
     subtitle: "Jogo narrativo curto",
     url: "https://ncase.itch.io/wbwwb",
     accent: "#a855f7",
-    embed: true,
+    thumbUrl: POKI_CDN_LOGO(
+      "a0929e5428c5af2666c9eeb3a0441d4c",
+      "we-become-what-we-behold-logo.png",
+    ),
   },
   {
     id: "who-is",
     nome: "Who Is?",
     subtitle: "Enigmas e charadas",
-    url: "https://html5.gamedistribution.com/62c1dffaebe4462cbbf7aa5ef2db12f2/",
+    url: "https://poki.com/br/g/who-is",
     accent: "#06b6d4",
-    embed: true,
+    thumbUrl: POKI_CDN_LOGO("373740bfb89dd3e6c1fb96674148e806", "who-is-logo.png"),
   },
   {
     id: "slope",
     nome: "Slope",
     subtitle: "Desça sem parar",
-    url: "https://poki.com/br/g/slope",
+    url: "https://poki.com/en/g/slope",
     accent: "#6366f1",
     thumbUrl: POKI_THUMB("ff14aa709a7fd96c88577e3d980bf982.png", "0.49x0.44"),
   },

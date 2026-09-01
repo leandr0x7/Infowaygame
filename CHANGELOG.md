@@ -4,6 +4,96 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-01] — INFO ICE: fix tela azul (BOARD_DECK_Y no Player)
+
+- **O que foi alterado:** Restaurado import de `BOARD_DECK_Y` em `Player.tsx` (quebrado ao adicionar lean procedural).
+- **Por que foi alterado:** `ReferenceError` derrubava o Canvas R3F — só aparecia o fundo azul, sem montanha/personagem.
+- **Impacto no Sistema:** Lobby e corrida voltam a renderizar o 3D; recarregar a página se o HMR ficou em cache quebrado.
+
+# 📜 HISTÓRICO DE ATUALIZAÇÕES — INFOPLAY
+
+Este arquivo registra cronologicamente todas as alterações estruturais, correções de bugs, adições de conteúdo e refatorações do sistema, servindo como memória técnica do projeto.
+
+---
+
+# 📜 HISTÓRICO DE ATUALIZAÇÕES — INFOPLAY
+
+Este arquivo registra cronologicamente todas as alterações estruturais, correções de bugs, adições de conteúdo e refatorações do sistema, servindo como memória técnica do projeto.
+
+---
+
+## [2026-09-01] — Área Diversão: correção de links quebrados (404)
+
+- **O que foi alterado:** URLs atualizadas em `arcade-catalog.ts` — Crossy Road, Stickman Hook, Drive Mad, Temple Run 2, Tetris, gamedistribution (×5), Slope `/en/`; jogos só no Poki passam a **Abrir** (nova aba) em vez de iframe.
+- **Por que foi alterado:** Vários `.embed` e IDs GameDistribution retornavam 404 ou página vazia.
+- **Impacto no Sistema:** 24 jogos com destino válido; Poki/itch abrem em nova aba; embed mantido só onde o host permite iframe.
+
+## [2026-09-01] — INFO ICE: fix PBR deck visível + pés no deck
+
+- **O que foi alterado:** Orientação manual da `base-basic-pbr.glb` (deitada no chão); pés voltam via `deckY` no personagem (revert do `bodyRef` elevado); botão **Prancha** abre a loja; thumb 🧊 na **Pro PBR Deck**.
+- **Por que foi alterado:** Prancha PBR invisível (modelo em pé) e personagem flutuando após refactor de posição.
+- **Impacto no Sistema:** Loja → aba Pranchas → 1º card **Pro PBR Deck**; preview com pés colados ao deck.
+
+## [2026-09-01] — INFO ICE: prancha PBR + lobby esqui no gelo
+
+- **O que foi alterado:** `public/models/boards/base-basic-pbr.glb`; entrada `base-pbr-pro` em `assets.ts` (`preservePbr`); `Player.tsx` — rider em `riderDeckY` colado ao deck, lobby `ride` (sem rotação); `SnowboardCharacter` clip `ride`; pista de gelo em `LobbyPreview3D`.
+- **Por que foi alterado:** Importar prancha Meshy PBR; personagem flutuando; substituir giro idle por esqui procedural/com clip Run no gelo.
+- **Impacto no Sistema:** Nova prancha na loja; preview mostra carve + deslize; materiais PBR preservados (sem tint).
+
+## [2026-09-01] — INFO ICE: carve procedural (roll Z até 25°)
+
+- **O que foi alterado:** `BOARD_LEAN_MAX` / `BOARD_LEAN_SPEED` em `constants.ts`; `Player.tsx` aplica `rotation.z` no container prancha+rider via lerp (`applyBoardLean`), driven por `steer` (input) ou `lean` (física); corpo reduz roll duplicado no chão.
+- **Por que foi alterado:** Inclinação visual fraca (~6°) — personagens só com Idle precisam inclinar proceduralmente ao virar, sem animação extra.
+- **Impacto no Sistema:** Carve visível ao pressionar ←/→ ou em curva; preview da loja também inclina suavemente.
+
+## [2026-09-01] — INFO ICE: raycast na neve (anti-afundar)
+
+- **O que foi alterado:** `lib/terrainRaycast.ts` (Raycaster vertical nos chunks de `ProceduralSlope`); `useSnowboardPhysics` usa `sampleGroundSurfaceY` + `TERRAIN_SURFACE_CLEARANCE` (0.05); chunks registram mesh para colisão; física roda após o terreno (`useFrame` priority 1).
+- **Por que foi alterado:** Personagem/prancha afundavam porque a altura analítica (`sampleHeightFast`) não batia com o mesh visual da neve.
+- **Impacto no Sistema:** Prancha flutua no topo real do terreno; fallback analítico `sampleHeightMesh` se raycast falhar (largada / chunk ainda não pronto).
+
+## [2026-09-01] — INFO ICE: personagem filho da prancha (alinhamento deck)
+
+- **O que foi alterado:** `Player.tsx` — rider dentro de `boardRef` (filho da prancha); `SnowboardBoard` expõe `onDeckReady(deckY)`; `SnowboardCharacter` usa `deckY` dinâmico em vez de só `BOARD_DECK_Y` fixo; intro esconde só o mesh da prancha (`boardVisualRef`), não o personagem.
+- **Por que foi alterado:** Pés devem acompanhar inclinação/rotação do deck; offset Y calculado pelo topo real do bounding box da prancha.
+- **Impacto no Sistema:** Melhor colagem pés↔prancha em carve/edge; troca de prancha recalcula altura automaticamente.
+
+## [2026-09-01] — Área Diversão: capas dos jogos sem logo
+
+- **O que foi alterado:** `thumbUrl` adicionado aos 15 jogos que usavam só inicial colorida em `arcade-catalog.ts`; helper `POKI_CDN_LOGO`; domínios `www.datocms-assets.com` e `golddigger.frvr.com` em `next.config.ts`.
+- **Por que foi alterado:** Pedido para completar logos/capas faltantes na grade da Área Diversão.
+- **Impacto no Sistema:** Todos os 24 jogos do catálogo arcade exibem imagem de capa; Tetris usa arte oficial (tetris.com); demais via CDN Poki.
+
+## [2026-09-01] — INFO ICE: personagem Personagem Marrom (GLB importado)
+
+- **O que foi alterado:** `public/models/characters/personagem-marrom.glb`; entrada em `CHARACTERS` + miniatura na loja (`CharacterSelectScreen`).
+- **Por que foi alterado:** Pedido de adicionar o modelo `personagem marrom 1.glb` ao jogo.
+- **Impacto no Sistema:** Mesh rígido (sem ossos/animações do GLB) — usa pose procedural como o Pingüim; intro da loja é rotação, não clips.
+
+## [2026-08-29] — INFO ICE: corrida do lobby na direção certa (não de costas)
+
+- **O que foi alterado:** `WALK_FACE_Y` em `Player.tsx` — de `π+π/2` para `π−π/2` (personagem olha pra −X, sentido da corrida +X→centro).
+- **Por que foi alterado:** Boneco Teste (e outros com intro) corriam de costas na entrada do lobby.
+- **Impacto no Sistema:** Só orientação visual da intro na loja.
+
+## [2026-08-29] — INFO ICE: lobby intro do Boneco Teste via useAnimations
+
+- **O que foi alterado:** `SnowboardCharacter` usa `useAnimations` (drei) no esqueleto clonado; removido Idle forçado que cancelava a intro; Player já pede `walk`/`run` no 1º frame da seleção.
+- **Por que foi alterado:** Itens do GLB ocultavam ok, mas a entrada no lobby não animava — binding manual do mixer + Idle forçado.
+- **Impacto no Sistema:** Intro Run → Idle → Wave do Boneco Teste (e outros com clips) no lobby.
+
+## [2026-08-29] — INFO ICE: Boneco Teste — animações + camo mais clara
+
+- **O que foi alterado:** Clips com nome exato (`CharacterArmature|Idle/Run/Walk/Wave`); Idle arranca ao montar; `SkinnedMesh.frustumCulled=false`; remount por `key`; camuflagem regenerada bem mais clara + emissive; luz do lobby um pouco mais forte.
+- **Por que foi alterado:** Personagem escuro demais e animações do esqueleto não apareciam na prática.
+- **Impacto no Sistema:** Só Boneco Teste / lobby 3D.
+
+## [2026-08-29] — INFO ICE: Boneco Teste — intro Run + camo exército
+
+- **O que foi alterado:** Textura `army-camo.png`; `CharacterAsset.skinTexture` / `introRun`; Boneco Teste com camuflagem militar; intro da loja chega com clip **Run** + Wave; armas do GLB ocultas; bones Quaternius (Shoulder/Abdomen/Torso) ajustados.
+- **Por que foi alterado:** Pedido de animação de chegada e textura de exército no personagem teste (esqueleto).
+- **Impacto no Sistema:** Só visual/animação do Boneco Teste no lobby e corrida (`clipGameplay`).
+
 ## [2026-08-28] — Arena Diversão: +15 jogos embed (coleção web)
 
 - **O que foi alterado:** `arcade-catalog.ts` — 15 jogos novos (Drive Mad, Venge.io, Rodeo Stampede, Vectaria, Monkey Mart, Gold Digger, Soccer Skills, Master Chess, Brain Test, Crossy Road, Narrow.one, Tetris, Level Devil, WBWWB, Who Is); Subway/Temple/Moto/Stickman/Smash migrados para URLs embed; `ArcadeThumb` com fallback sem capa.

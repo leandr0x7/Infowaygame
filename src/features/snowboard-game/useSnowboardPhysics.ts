@@ -65,6 +65,7 @@ import {
   RUN_PLAZA_END,
   STEER_SMOOTH,
   TRACK_HALF_WIDTH,
+  TERRAIN_SURFACE_CLEARANCE,
   TUCK_SPEED_BONUS,
   TURN_GROUND_MAX_RAD,
   YAW_DAMP,
@@ -83,6 +84,7 @@ import {
   sampleSlope,
   sampleSnowType,
 } from "./lib/heightmap";
+import { sampleGroundSurfaceY } from "./lib/terrainRaycast";
 import { wrapPi } from "./lib/trickScore";
 import { challengeTracker } from "./lib/freerideChallenge";
 import {
@@ -140,12 +142,18 @@ export interface PhysicsSnapshot {
   inHalfpipe: boolean;
 }
 
+function groundContactY(x: number, worldZ: number, normalY: number): number {
+  const surface = sampleGroundSurfaceY(x, worldZ);
+  const clearance =
+    TERRAIN_SURFACE_CLEARANCE / Math.max(0.55, Math.max(0.2, normalY));
+  return surface + clearance;
+}
+
 function blankSnap(): PhysicsSnapshot {
   const n = sampleNormal(0, START_SCROLL);
-  const h = sampleHeightFast(0, START_SCROLL);
   return {
     playerX: 0,
-    playerY: h + PLAYER_GROUND_OFFSET * Math.max(0.55, n.y),
+    playerY: groundContactY(0, START_SCROLL, n.y),
     yaw: 0,
     yawVel: 0,
     speed: INITIAL_SPEED,
@@ -708,8 +716,8 @@ export function useSnowboardPhysics(enabled: boolean) {
       Math.abs(p.slopeRoll) > 0.2 || steepPre > 12 || p.inHalfpipe;
     // Grade ao longo do nariz da prancha (GMA): >0 = descida na direção atual
     const look = BOARD_GRADE_LOOKAHEAD;
-    const hHere = sampleHeightFast(p.playerX, p.worldScroll);
-    const hNose = sampleHeightFast(
+    const hHere = sampleGroundSurfaceY(p.playerX, p.worldScroll);
+    const hNose = sampleGroundSurfaceY(
       p.playerX + across * look,
       p.worldScroll + fallAlign * look
     );
@@ -912,8 +920,7 @@ export function useSnowboardPhysics(enabled: boolean) {
 
     const groundY = p.grinding && rail
       ? rail.y + PLAYER_GROUND_OFFSET
-      : sampleHeightFast(p.playerX, p.worldScroll) +
-        PLAYER_GROUND_OFFSET * Math.max(0.55, p.normalY);
+      : groundContactY(p.playerX, p.worldScroll, p.normalY);
 
     const boost = sampleRampBoost(p.playerX, p.worldScroll);
     if (!p.airborne && boost > 0.5 && p.speed > 11) {
@@ -1083,7 +1090,7 @@ export function useSnowboardPhysics(enabled: boolean) {
         inHalfpipe: p.inHalfpipe,
       });
     }
-  });
+  }, 1);
 
   const reset = useCallback(() => {
     snap.current = blankSnap();

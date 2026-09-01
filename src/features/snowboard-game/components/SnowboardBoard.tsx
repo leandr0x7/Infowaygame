@@ -9,6 +9,8 @@ import { useCastShadows } from "../useShadowQuality";
 
 interface SnowboardBoardProps {
   board: BoardAsset;
+  /** Topo do deck (Y local) após orientar/escalar a prancha — para pés do rider */
+  onDeckReady?: (deckY: number) => void;
 }
 
 const ORIENT_CANDIDATES: [number, number, number][] = [
@@ -51,11 +53,12 @@ function usesManualOrient(path: string) {
     path.includes("kenney-skateboard") ||
     path.includes("kenney-sled") ||
     path.includes("skateboard") ||
-    path.includes("sled")
+    path.includes("sled") ||
+    path.includes("base-basic-pbr")
   );
 }
 
-export function SnowboardBoard({ board }: SnowboardBoardProps) {
+export function SnowboardBoard({ board, onDeckReady }: SnowboardBoardProps) {
   const { scene } = useGLTF(board.path);
   const [ox, oy, oz] = board.boardOffset;
   const cast = useCastShadows();
@@ -76,10 +79,13 @@ export function SnowboardBoard({ board }: SnowboardBoardProps) {
         mesh.material = mesh.material.clone();
       }
       const mat = mesh.material as THREE.MeshStandardMaterial;
-      if (!Array.isArray(mat) && mat?.color) {
+      if (!board.preservePbr && !Array.isArray(mat) && mat?.color) {
         mat.color.set(board.color);
         if ("roughness" in mat) mat.roughness = 0.38;
         if ("metalness" in mat) mat.metalness = 0.22;
+      } else if (board.preservePbr && !Array.isArray(mat) && mat) {
+        if ("roughness" in mat) mat.roughness = Math.min(0.55, mat.roughness ?? 0.45);
+        if ("metalness" in mat) mat.metalness = Math.max(0.08, mat.metalness ?? 0.1);
       }
       mesh.castShadow = false;
       mesh.receiveShadow = false;
@@ -124,14 +130,17 @@ export function SnowboardBoard({ board }: SnowboardBoardProps) {
     }
 
     return root;
-  }, [scene, board.color, board.path, board.transform, manual, fineTune]);
+  }, [scene, board.color, board.path, board.transform, board.preservePbr, manual, fineTune]);
 
   useEffect(() => {
     prepared.traverse((child) => {
       if (!(child as THREE.Mesh).isMesh) return;
       (child as THREE.Mesh).castShadow = cast;
     });
-  }, [prepared, cast]);
+    prepared.updateMatrixWorld(true);
+    const fitted = new THREE.Box3().setFromObject(prepared);
+    onDeckReady?.(fitted.max.y);
+  }, [prepared, cast, onDeckReady]);
 
   return (
     <group position={[ox, oy, oz]} rotation={[0, 0, 0]}>
@@ -141,5 +150,6 @@ export function SnowboardBoard({ board }: SnowboardBoardProps) {
 }
 
 useGLTF.preload("/models/boards/classic-surf.glb");
+useGLTF.preload("/models/boards/base-basic-pbr.glb");
 useGLTF.preload("/models/boards/kenney-skateboard.glb");
 useGLTF.preload("/models/boards/kenney-sled.glb");

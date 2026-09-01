@@ -53,6 +53,16 @@ const nextConfig: NextConfig = {
         hostname: "img.poki-cdn.com",
         pathname: "/**",
       },
+      {
+        protocol: "https",
+        hostname: "www.datocms-assets.com",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "golddigger.frvr.com",
+        pathname: "/**",
+      },
     ],
   },
 };

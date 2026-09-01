@@ -1,11 +1,14 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import { ContactShadows } from "@react-three/drei";
 import type { Group, Points } from "three";
 import * as THREE from "three";
 import {
+  BOARD_DECK_Y,
+  BOARD_LEAN_MAX,
+  BOARD_LEAN_SPEED,
   MAX_SPEED,
   PLAYER_FRAME_INTERP,
   PLAYER_LEAN_MAX,
@@ -14,7 +17,7 @@ import {
 } from "../constants";
 import { wrapPi } from "../lib/trickScore";
 import { useSelectedBoard, useSelectedCharacter } from "../useSnowboardLoadout";
-import type { PhysicsRef } from "../useSnowboardPhysics";
+import type { PhysicsRef, PhysicsSnapshot } from "../useSnowboardPhysics";
 import { useCastShadows } from "../useShadowQuality";
 import { SnowboardBoard } from "./SnowboardBoard";
 import {
@@ -24,18 +27,41 @@ import {
 } from "./SnowboardCharacter";
 import { SnowSpray } from "./SnowSpray";
 
-/** Intro loja (chars com clips): passos → para → vira → tchau → idle */
+/** Intro loja (chars com clips): passos → para → vira → tchau → esqui no gelo */
 const INTRO_STEP_COUNT = 6;
 const INTRO_STEP_SEC = 0.32;
-const INTRO_WALK_SEC = INTRO_STEP_COUNT * INTRO_STEP_SEC;
 const INTRO_HOLD_SEC = 0.4;
 const INTRO_TURN_SEC = 0.45;
 const INTRO_WAVE_SEC = 2.0;
 const INTRO_WALK_START_X = 2.2;
+/** Chegada militar (introRun): entra correndo de mais longe */
+const INTRO_RUN_STEP_COUNT = 8;
+const INTRO_RUN_STEP_SEC = 0.26;
+const INTRO_RUN_START_X = 3.1;
+const INTRO_RUN_WAVE_SEC = 2.4;
 /** Modelo já tem Y=π; +π no root = frente pra câmera (+Z) */
 const FACE_CAMERA_Y = Math.PI;
-/** Andar de +X até o centro: frente pra −X */
-const WALK_FACE_Y = FACE_CAMERA_Y + Math.PI / 2;
+/**
+ * Andar/correr de +X → centro: movimento em −X.
+ * Root + mesh(π) precisa olhar pra −X → root = π/2 (não 3π/2, senão corre de costas).
+ */
+const WALK_FACE_Y = FACE_CAMERA_Y - Math.PI / 2;
+
+/** Roll procedural no eixo Z — prancha + rider (input ou lean da física). */
+function boardRollTarget(p: PhysicsSnapshot): number {
+  const inputDir = THREE.MathUtils.clamp(p.steer, -1, 1);
+  const lean01 = THREE.MathUtils.clamp(p.lean / PLAYER_LEAN_MAX, -1, 1);
+  const dir = Math.abs(inputDir) > 0.08 ? inputDir : lean01;
+  let roll = -dir * BOARD_LEAN_MAX;
+  if (p.airborne) roll *= 0.35;
+  if (p.grinding) roll *= 0.15;
+  return THREE.MathUtils.clamp(roll, -BOARD_LEAN_MAX, BOARD_LEAN_MAX);
+}
+
+function previewBoardRollTarget(lean: number): number {
+  const lean01 = THREE.MathUtils.clamp(lean / PLAYER_LEAN_MAX, -1, 1);
+  return -lean01 * BOARD_LEAN_MAX;
+}
 
 function idlePoseDrive(
   lean: number,
@@ -199,8 +225,8 @@ function AirAura({ physicsRef }: { physicsRef: PhysicsRef }) {
 }
 
 /**
- * root → align (terreno + yaw travado) → board / body (lean leve)
- * Orientação estável: up nunca invertido; yaw ±YAW_MAX; spin no ar só em torno do up.
+ * root → align (terreno + yaw) → board (edge/tip + rider filho)
+ * Personagem é filho da prancha: inclinação do deck leva o rider junto.
  */
 export function Player({
   preview = false,
@@ -212,8 +238,13 @@ export function Player({
   const bodyRef = useRef<Group>(null!);
   const torsoRef = useRef<Group>(null!);
   const boardRef = useRef<Group>(null!);
+  const boardVisualRef = useRef<Group>(null!);
   const character = useSelectedCharacter();
   const board = useSelectedBoard();
+  const [deckY, setDeckY] = useState(BOARD_DECK_Y);
+  const riderDeckY =
+    deckY + board.boardOffset[1] + (board.riderDeckNudge ?? 0);
+  const boardRoll = useRef(0);
   const qualityShadows = useCastShadows();
   const sway = useRef(0);
   const wasPlaying = useRef(false);
@@ -234,6 +265,38 @@ export function Player({
   const introActive = useRef(false);
   const spinY = useRef(0);
 
+  function applyBoardLean(targetRoll: number, dt: number) {
+    if (!boardRef.current) return;
+    boardRoll.current = THREE.MathUtils.lerp(
+      boardRoll.current,
+      targetRoll,
+      Math.min(1, BOARD_LEAN_SPEED * dt)
+    );
+    boardRef.current.rotation.z = boardRoll.current;
+  }
+
+  function applyLobbyRide(dt: number, clipRide: boolean) {
+    const ridePhase = previewT.current;
+    const carveLean = Math.sin(ridePhase * 2.35) * 0.48;
+    const scroll = (ridePhase * 1.05) % 1.85;
+
+    rootRef.current.position.x = Math.sin(ridePhase * 1.6) * 0.04;
+    rootRef.current.position.y = Math.sin(ridePhase * 4.5) * 0.015;
+    rootRef.current.position.z = -scroll;
+    rootRef.current.rotation.x = 0;
+    rootRef.current.rotation.z = 0;
+    rootRef.current.rotation.y = FACE_CAMERA_Y;
+
+    poseDriveRef.current = idlePoseDrive(
+      carveLean,
+      0.1 + Math.abs(Math.sin(ridePhase * 3.6)) * 0.06,
+      0.72,
+      clipRide ? "ride" : "none",
+      ridePhase
+    );
+    applyBoardLean(previewBoardRollTarget(carveLean), dt);
+  }
+
   useEffect(() => {
     if (!preview) {
       introActive.current = false;
@@ -243,11 +306,15 @@ export function Player({
       introT.current = 0;
       introActive.current = true;
       spinY.current = FACE_CAMERA_Y;
+      const startX = character.introRun ? INTRO_RUN_START_X : INTRO_WALK_START_X;
+      const military = Boolean(character.introRun);
+      // Já pede Run/Walk no 1º frame — não espera o useFrame
+      poseDriveRef.current = idlePoseDrive(0, 0, military ? 0.75 : 0.2, "walk", 0);
       if (rootRef.current) {
-        rootRef.current.position.set(INTRO_WALK_START_X, 0, 0);
+        rootRef.current.position.set(startX, 0, 0);
         rootRef.current.rotation.set(0, WALK_FACE_Y, 0);
       }
-      if (boardRef.current) boardRef.current.visible = false;
+      if (boardVisualRef.current) boardVisualRef.current.visible = false;
     } else {
       introActive.current = false;
       introT.current = 0;
@@ -257,7 +324,7 @@ export function Player({
         rootRef.current.rotation.z = 0;
       }
     }
-  }, [preview, character.id]);
+  }, [preview, character.id, character.introRun]);
 
   useFrame((_, delta) => {
     if (!rootRef.current) return;
@@ -274,36 +341,38 @@ export function Player({
         rootRef.current.rotation.x = 0;
         rootRef.current.rotation.z = 0;
 
-        const holdEnd = INTRO_WALK_SEC + INTRO_HOLD_SEC;
+        const military = Boolean(character.introRun);
+        const stepCount = military ? INTRO_RUN_STEP_COUNT : INTRO_STEP_COUNT;
+        const stepSec = military ? INTRO_RUN_STEP_SEC : INTRO_STEP_SEC;
+        const walkSec = stepCount * stepSec;
+        const startX = military ? INTRO_RUN_START_X : INTRO_WALK_START_X;
+        const waveSec = military ? INTRO_RUN_WAVE_SEC : INTRO_WAVE_SEC;
+        const holdEnd = walkSec + INTRO_HOLD_SEC;
         const turnEnd = holdEnd + INTRO_TURN_SEC;
-        const waveEnd = turnEnd + INTRO_WAVE_SEC;
+        const waveEnd = turnEnd + waveSec;
 
-        if (t < INTRO_WALK_SEC) {
+        if (t < walkSec) {
           const stepIndex = Math.min(
-            INTRO_STEP_COUNT - 1,
-            Math.floor(t / INTRO_STEP_SEC)
+            stepCount - 1,
+            Math.floor(t / stepSec)
           );
-          const stepPhase = (t - stepIndex * INTRO_STEP_SEC) / INTRO_STEP_SEC;
+          const stepPhase = (t - stepIndex * stepSec) / stepSec;
           const moveU = 0.5 - 0.5 * Math.cos(Math.min(1, stepPhase) * Math.PI);
-          const x0 = THREE.MathUtils.lerp(
-            INTRO_WALK_START_X,
-            0,
-            stepIndex / INTRO_STEP_COUNT
-          );
+          const x0 = THREE.MathUtils.lerp(startX, 0, stepIndex / stepCount);
           const x1 = THREE.MathUtils.lerp(
-            INTRO_WALK_START_X,
+            startX,
             0,
-            (stepIndex + 1) / INTRO_STEP_COUNT
+            (stepIndex + 1) / stepCount
           );
           const gait = (stepIndex + stepPhase) * Math.PI;
           rootRef.current.position.x = THREE.MathUtils.lerp(x0, x1, moveU);
           rootRef.current.rotation.y = WALK_FACE_Y;
-          if (boardRef.current) boardRef.current.visible = false;
-          poseDriveRef.current = idlePoseDrive(0, 0, 0.2, "walk", gait);
+          if (boardVisualRef.current) boardVisualRef.current.visible = false;
+          poseDriveRef.current = idlePoseDrive(0, 0, military ? 0.75 : 0.2, "walk", gait);
         } else if (t < holdEnd) {
           rootRef.current.position.x = 0;
           rootRef.current.rotation.y = WALK_FACE_Y;
-          if (boardRef.current) boardRef.current.visible = true;
+          if (boardVisualRef.current) boardVisualRef.current.visible = true;
           poseDriveRef.current = idlePoseDrive(0, 0.04, 0.15, "stand", 0);
         } else if (t < turnEnd) {
           const u = (t - holdEnd) / INTRO_TURN_SEC;
@@ -314,47 +383,35 @@ export function Player({
             FACE_CAMERA_Y,
             ease
           );
-          if (boardRef.current) boardRef.current.visible = true;
+          if (boardVisualRef.current) boardVisualRef.current.visible = true;
           poseDriveRef.current = idlePoseDrive(0, 0.04, 0.15, "stand", 0);
         } else if (t < waveEnd) {
           const wavePhase = t - turnEnd;
           rootRef.current.position.x = 0;
           rootRef.current.rotation.y = FACE_CAMERA_Y;
           spinY.current = FACE_CAMERA_Y;
-          if (boardRef.current) boardRef.current.visible = true;
+          if (boardVisualRef.current) boardVisualRef.current.visible = true;
           poseDriveRef.current = idlePoseDrive(0, 0.05, 0.2, "wave", wavePhase);
         } else {
           introActive.current = false;
           rootRef.current.position.x = 0;
           rootRef.current.rotation.y = FACE_CAMERA_Y;
           spinY.current = FACE_CAMERA_Y;
-          if (boardRef.current) boardRef.current.visible = true;
-          // Fica em Idle (braços naturais do clip), não pose de ski
-          poseDriveRef.current = idlePoseDrive(0, 0.04, 0.25, "stand", 0);
+          if (boardVisualRef.current) boardVisualRef.current.visible = true;
+          poseDriveRef.current = idlePoseDrive(0, 0.04, 0.25, "ride", t);
+        }
+        applyBoardLean(
+          t >= walkSec ? previewBoardRollTarget(poseDriveRef.current.lean) : 0,
+          dt
+        );
+        if (!introActive.current && t >= waveEnd) {
+          applyLobbyRide(dt, useClipIntro);
         }
         return;
       }
 
-      if (boardRef.current) boardRef.current.visible = true;
-      rootRef.current.position.x = 0;
-      rootRef.current.position.y = 0;
-      rootRef.current.rotation.x = 0;
-      rootRef.current.rotation.z = 0;
-      spinY.current += dt * 0.55;
-      rootRef.current.rotation.y = spinY.current;
-
-      if (useClipIntro) {
-        // Após intro: Idle em loop enquanto gira
-        poseDriveRef.current = idlePoseDrive(0, 0.04, 0.25, "stand", previewT.current);
-      } else {
-        poseDriveRef.current = idlePoseDrive(
-          Math.sin(previewT.current * 1.15) * 0.28,
-          0.05 + Math.sin(previewT.current * 2.2) * 0.04,
-          0.4,
-          "none",
-          0
-        );
-      }
+      if (boardVisualRef.current) boardVisualRef.current.visible = true;
+      applyLobbyRide(dt, LOBBY_CLIP_INTRO_IDS.has(character.id));
       return;
     }
 
@@ -427,6 +484,7 @@ export function Player({
         boardRef.current.position.set(0, 0, 0);
         boardRef.current.rotation.set(0, 0, 0);
       }
+      boardRoll.current = 0;
       bodyRef.current.quaternion.identity();
       bodyRef.current.scale.set(1, 1, 1);
       bodyRef.current.position.set(0, 0, 0);
@@ -448,14 +506,14 @@ export function Player({
     const hipRoll = THREE.MathUtils.clamp(
       (p.airborne
         ? THREE.MathUtils.clamp(p.cork, -0.6, 0.6) * 0.35
-        : lean * 0.55) + (!p.airborne ? idleSway : 0),
+        : lean * 0.12) + (!p.airborne ? idleSway : 0),
       -PLAYER_LEAN_MAX,
       PLAYER_LEAN_MAX
     );
     const torsoRoll = THREE.MathUtils.clamp(
       p.airborne
         ? THREE.MathUtils.clamp(p.cork, -0.6, 0.6) * 0.4
-        : lean * 0.75 + idleSway * 0.35,
+        : lean * 0.22 + idleSway * 0.2,
       -PLAYER_LEAN_MAX,
       PLAYER_LEAN_MAX
     );
@@ -502,13 +560,6 @@ export function Player({
 
     if (boardRef.current) {
       boardRef.current.position.set(0, 0, 0);
-      const edge = THREE.MathUtils.clamp(
-        p.grinding
-          ? 0
-          : -lean * 0.18 + p.brake * 0.2 * (yaw >= 0 ? 1 : -1),
-        -0.35,
-        0.35
-      );
       const tip = p.airborne
         ? 0
         : THREE.MathUtils.clamp(-p.brake * 0.28, -0.35, 0.1);
@@ -518,13 +569,9 @@ export function Player({
         Math.min(1, 14 * dt)
       );
       boardRef.current.rotation.y = 0;
-      boardRef.current.rotation.z = THREE.MathUtils.lerp(
-        boardRef.current.rotation.z,
-        edge,
-        Math.min(1, 12 * dt)
-      );
       boardRef.current.scale.set(1, 1, 1);
     }
+    applyBoardLean(boardRollTarget(p), dt);
   });
 
   const startY =
@@ -534,12 +581,19 @@ export function Player({
     <group ref={rootRef} position={[0, startY, 0]}>
       <group ref={alignRef}>
         <group ref={boardRef}>
-          <SnowboardBoard board={board} />
-        </group>
-        <group ref={bodyRef}>
-          <group ref={torsoRef} position={[0, 0.42, 0]}>
-            <group position={[0, -0.42, 0]}>
-              <SnowboardCharacter character={character} poseRef={poseDriveRef} />
+          <group ref={boardVisualRef}>
+            <SnowboardBoard board={board} onDeckReady={setDeckY} />
+          </group>
+          <group ref={bodyRef}>
+            <group ref={torsoRef} position={[0, 0.42, 0]}>
+              <group position={[0, -0.42, 0]}>
+                <SnowboardCharacter
+                  key={`${character.id}-${board.id}`}
+                  character={character}
+                  poseRef={poseDriveRef}
+                  deckY={riderDeckY}
+                />
+              </group>
             </group>
           </group>
         </group>

@@ -96,6 +96,10 @@ export const STEER_RATE = TURN_GROUND_MAX_RAD * 2.35;
 export const YAW_MAX = Math.PI / 4;
 /** Lean corporal (roll) — leve, nunca flip */
 export const PLAYER_LEAN_MAX = 0.55;
+/** Carve visual: inclinação máxima prancha+rider no eixo Z local (graus → rad) */
+export const BOARD_LEAN_MAX = (25 * Math.PI) / 180;
+/** Velocidade do lerp de inclinação (input → roll) */
+export const BOARD_LEAN_SPEED = 5;
 /** Inclinação máx. acompanhando o terreno (pitch/roll da normal) */
 export const PLAYER_SLOPE_TILT_MAX = 0.85;
 /** player.frame_interpolation — base do slerp visual */
@@ -189,6 +193,8 @@ export const CHUNK_WIDTH = 320;
 export const HEIGHT_AMP = 3.8;
 
 export const PLAYER_GROUND_OFFSET = 0.28;
+/** Folga acima da superfície (raycast) — evita flicker / afundar na neve */
+export const TERRAIN_SURFACE_CLEARANCE = 0.05;
 /** Altura do deck da prancha (pés do personagem) */
 export const BOARD_DECK_Y = 0.08;
 /** Comprimento padronizado de todas as pranchas (mundo) */

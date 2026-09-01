@@ -24,11 +24,22 @@ function FlatSnowPad() {
     <group position={[0, 0, 0.6]}>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
         <circleGeometry args={[3.4, 40]} />
-        <meshStandardMaterial color="#eef3f8" roughness={0.95} metalness={0} />
+        <meshStandardMaterial
+          color="#c8dce8"
+          roughness={0.28}
+          metalness={0.18}
+          envMapIntensity={0.85}
+        />
       </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 0]}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.008, 0]}>
         <ringGeometry args={[2.4, 3.35, 40]} />
-        <meshStandardMaterial color="#d5dee8" roughness={1} metalness={0} />
+        <meshStandardMaterial
+          color="#9ec4dc"
+          roughness={0.22}
+          metalness={0.28}
+          transparent
+          opacity={0.92}
+        />
       </mesh>
     </group>
   );
@@ -39,9 +50,9 @@ function LobbyScene() {
     <>
       <color attach="background" args={["#9bb4cc"]} />
       <fog attach="fog" args={["#b5c6d8", 8, 26]} />
-      <ambientLight intensity={0.95} />
-      <directionalLight position={[4, 10, 5]} intensity={1.25} />
-      <hemisphereLight args={["#e8f1fa", "#8fa3b8", 0.5]} />
+      <ambientLight intensity={1.15} />
+      <directionalLight position={[4, 10, 5]} intensity={1.45} />
+      <hemisphereLight args={["#e8f1fa", "#8fa3b8", 0.65]} />
       <LobbyCamera />
       {/* Mapa abaixado / recuado = vale plano; pico fora do enquadramento */}
       <WinterSceneMap

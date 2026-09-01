@@ -36,7 +36,8 @@ const CHAR_THUMB: Record<
   gnome: { accent: "#4ade80", emoji: "🧙", badge: "new" },
   skeleton: { accent: "#a78bfa", emoji: "💀" },
   orangutan: { accent: "#fbbf24", emoji: "🦧", badge: "gift" },
-  "boneco-teste": { accent: "#38bdf8", emoji: "🧍", badge: "new" },
+  "personagem-marrom": { accent: "#a16207", emoji: "🧸", badge: "new" },
+  "boneco-teste": { accent: "#4d7c3f", emoji: "🪖", badge: "new" },
 };
 
 function ThumbBadge({
@@ -160,12 +161,21 @@ function BoardThumb({
           />
         </span>
       ) : (
-        <span
-          className="absolute left-1/2 top-[40%] h-[18%] w-[72%] -translate-x-1/2 -translate-y-1/2 -rotate-[18deg] rounded-full border border-black/15 shadow-md"
-          style={{
-            background: `linear-gradient(90deg, ${board.color}, #fff8 45%, ${board.color})`,
-          }}
-        />
+        <span className="absolute inset-0 flex flex-col items-center justify-center">
+          {board.preservePbr ? (
+            <span className="text-3xl drop-shadow-md" aria-hidden>
+              🧊
+            </span>
+          ) : null}
+          <span
+            className={`${board.preservePbr ? "mt-1" : ""} absolute left-1/2 top-[40%] h-[18%] w-[72%] -translate-x-1/2 -translate-y-1/2 -rotate-[18deg] rounded-full border border-black/15 shadow-md`}
+            style={{
+              background: board.preservePbr
+                ? `linear-gradient(90deg, #7dd3fc, #e0f2fe 40%, #38bdf8)`
+                : `linear-gradient(90deg, ${board.color}, #fff8 45%, ${board.color})`,
+            }}
+          />
+        </span>
       )}
       <span className="absolute bottom-0 left-0 right-0 truncate bg-black/50 px-1 py-0.5 text-center text-[8px] font-black uppercase tracking-wide text-white">
         {board.name}
