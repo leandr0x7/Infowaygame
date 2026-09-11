@@ -115,6 +115,7 @@ export function GlbModel({
   const { scene } = useGLTF(path);
 
   const clone = useMemo(() => {
+    if (!scene) return null;
     const c = scene.clone(true);
     sanitizeScene(c);
     applyShadows(c, castShadow, receiveShadow);
@@ -124,6 +125,8 @@ export function GlbModel({
   }, [scene, castShadow, receiveShadow, emissiveTint, colorTint]);
 
   // NÃO dispose geometry — clone compartilha buffers com o cache useGLTF
+
+  if (!clone) return null;
 
   const scale = transform?.scale ?? 1;
   const rotation = transform?.rotation ?? [0, 0, 0];

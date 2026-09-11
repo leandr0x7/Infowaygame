@@ -80,6 +80,9 @@ interface GameState {
   snowType: SnowType;
   grinding: boolean;
   inHalfpipe: boolean;
+  /** Aviso de perigo (avalanche) no HUD */
+  hazardBanner: string | null;
+  setHazardBanner: (msg: string | null) => void;
   setGameMode: (mode: SnowboardGameMode) => void;
   setLineId: (line: SnowboardLineId) => void;
   startGame: () => void;
@@ -216,10 +219,15 @@ export const useSnowboardState = create<GameState>((set, get) => ({
   snowType: "packed",
   grinding: false,
   inHalfpipe: false,
+  hazardBanner: null,
 
   setGameMode: (mode) =>
     set({ gameMode: SANDBOX_OPEN ? "freeride" : mode }),
   setLineId: (line) => set({ lineId: line }),
+  setHazardBanner: (msg) => {
+    if (get().hazardBanner === msg) return;
+    set({ hazardBanner: msg });
+  },
 
   startGame: () => {
     const mode = SANDBOX_OPEN ? "freeride" : get().gameMode;
@@ -250,6 +258,7 @@ export const useSnowboardState = create<GameState>((set, get) => ({
       snowType: "packed" as const,
       grinding: false,
       inHalfpipe: false,
+      hazardBanner: null,
     });
   },
 
@@ -293,6 +302,7 @@ export const useSnowboardState = create<GameState>((set, get) => ({
       snowType: "packed",
       grinding: false,
       inHalfpipe: false,
+      hazardBanner: null,
     });
   },
 

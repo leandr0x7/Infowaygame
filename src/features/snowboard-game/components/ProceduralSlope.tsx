@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useMemo, useRef, Suspense } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import {
@@ -9,10 +9,12 @@ import {
   CHUNK_WIDTH,
   DESCENT_ONLY,
   PISTE_HALF_WIDTH,
+  RESORT_MAP_GLB,
   RUN_FINISH_SCROLL,
   SCENERY_LIGHT,
   START_SCROLL,
   TRACK_HALF_WIDTH,
+  GLACIER_DRESSING,
 } from "../constants";
 import {
   sampleCrossingGroove,
@@ -33,7 +35,9 @@ import {
   unregisterTerrainMesh,
 } from "../lib/terrainRaycast";
 import type { PhysicsRef } from "../useSnowboardPhysics";
+import { GlacierDressing } from "./GlacierDressing";
 import { LowPolyScenery } from "./LowPolyScenery";
+import { ResortMapRoot } from "./ResortMapRoot";
 
 interface ProceduralSlopeProps {
   physicsRef: PhysicsRef;
@@ -52,14 +56,15 @@ function fillChunkGeometry(geo: THREE.BufferGeometry, worldCenterZ: number) {
     colors = geo.attributes.color as THREE.BufferAttribute;
   }
 
-  const snow = new THREE.Color("#f3f6fb");
-  const ice = new THREE.Color("#c5d4e8");
-  const powder = new THREE.Color("#f8f9fd");
-  const packed = new THREE.Color("#e8eef6");
-  const flank = new THREE.Color("#d2dcec");
+  const snow = new THREE.Color("#f5f8fc");
+  const ice = new THREE.Color("#b9d0ea");
+  const powder = new THREE.Color("#f8fafd");
+  const packed = new THREE.Color("#e6eef8");
+  const route = new THREE.Color("#d4e4f7");
+  const flank = new THREE.Color("#e8eef6");
   const rock = new THREE.Color("#5c564f");
   const cliff = new THREE.Color("#2e2b28");
-  const valleyBlue = new THREE.Color("#9eb0d4");
+  const valleyBlue = new THREE.Color("#8eabcf");
   const grooveGhostLite = new THREE.Color("#9aabc0");
   const lavenderLite = new THREE.Color("#c4cce8");
   const tmp = new THREE.Color();
@@ -84,24 +89,27 @@ function fillChunkGeometry(geo: THREE.BufferGeometry, worldCenterZ: number) {
     const half = samplePisteHalfAt(hmZ);
 
     if (lite) {
-      if (absX < half * 0.95) {
-        tmp.copy(packed).lerp(ice, Math.min(0.25, absX / (half + 1)));
-        tmp.lerp(valleyBlue, Math.exp(-(absX * absX) / (half * 3.4) ** 2) * 0.22);
-        // Corduroy leve (groomed) — só cor, barato
-        const groom = Math.max(0.35, sampleGroomerEnvelope(hmZ) + 0.55);
+      // Rota central bem legível + neve nas laterais (menos “vazio cinza”)
+      if (absX < half * 0.72) {
+        tmp.copy(route).lerp(packed, absX / (half * 0.72 + 0.01));
+        tmp.lerp(valleyBlue, 0.18);
+        const groom = Math.max(0.4, sampleGroomerEnvelope(hmZ) + 0.55);
         const ribs = 0.5 + 0.5 * Math.sin(x * 5.6 + hmZ * 0.08);
-        tmp.lerp(lavenderLite, ribs * 0.06 * groom);
-        tmp.lerp(grooveGhostLite, (1 - ribs) * 0.1 * groom);
-        tmp.lerp(snow, ribs * 0.05 * groom);
-      } else if (absX < TRACK_HALF_WIDTH * 0.85) {
-        tmp.copy(snow).lerp(powder, 0.35).lerp(flank, 0.15);
-      } else if (absX < TRACK_HALF_WIDTH * 1.15) {
-        tmp.copy(flank).lerp(cliff, 0.35);
+        tmp.lerp(lavenderLite, ribs * 0.07 * groom);
+        tmp.lerp(grooveGhostLite, (1 - ribs) * 0.08 * groom);
+      } else if (absX < half * 1.15) {
+        tmp.copy(packed).lerp(snow, 0.45).lerp(ice, 0.12);
+      } else if (absX < TRACK_HALF_WIDTH * 0.95) {
+        // Campos de neve entre montanhas (antes parecia flat/vazio)
+        tmp.copy(snow).lerp(powder, 0.4).lerp(flank, 0.08);
+      } else if (absX < TRACK_HALF_WIDTH * 1.25) {
+        tmp.copy(snow).lerp(flank, 0.25).lerp(cliff, 0.12);
       } else {
-        const u = Math.min(1, (absX - TRACK_HALF_WIDTH * 1.15) / 36);
-        tmp.copy(flank).lerp(rock, 0.45 + u * 0.4);
+        const u = Math.min(1, (absX - TRACK_HALF_WIDTH * 1.25) / 40);
+        tmp.copy(flank).lerp(rock, 0.35 + u * 0.45);
+        tmp.lerp(snow, 0.2 * (1 - u));
       }
-      tmp.lerp(snow, Math.max(0, Math.min(0.12, (y + 40) / 280)));
+      tmp.lerp(snow, Math.max(0, Math.min(0.16, (y + 40) / 260)));
       colors.setXYZ(i, tmp.r, tmp.g, tmp.b);
       continue;
     }
@@ -198,8 +206,8 @@ function fillChunkGeometry(geo: THREE.BufferGeometry, worldCenterZ: number) {
 
 function makeChunkGeometry(worldCenterZ: number): THREE.BufferGeometry {
   // Equilíbrio: sem buracos, sem hitch (antes 80×40 travava no rebuild)
-  const segX = DESCENT_ONLY ? 64 : 96;
-  const segZ = DESCENT_ONLY ? 32 : 48;
+  const segX = DESCENT_ONLY ? 80 : 96;
+  const segZ = DESCENT_ONLY ? 40 : 48;
   const geo = new THREE.PlaneGeometry(CHUNK_WIDTH, CHUNK_LENGTH, segX, segZ);
   geo.rotateX(-Math.PI / 2);
   fillChunkGeometry(geo, worldCenterZ);
@@ -412,6 +420,14 @@ function FaceGrooves() {
 }
 
 export function ProceduralSlope({ physicsRef, playing }: ProceduralSlopeProps) {
+  if (RESORT_MAP_GLB) {
+    return (
+      <group>
+        <ResortMapRoot />
+      </group>
+    );
+  }
+
   return (
     <group>
       <SlopeChunks physicsRef={physicsRef} playing={playing} />
@@ -421,6 +437,11 @@ export function ProceduralSlope({ physicsRef, playing }: ProceduralSlopeProps) {
       )}
       {!DESCENT_ONLY && (
         <LowPolyScenery physicsRef={physicsRef} playing={playing} />
+      )}
+      {GLACIER_DRESSING && (
+        <Suspense fallback={null}>
+          <GlacierDressing physicsRef={physicsRef} playing={playing} />
+        </Suspense>
       )}
     </group>
   );

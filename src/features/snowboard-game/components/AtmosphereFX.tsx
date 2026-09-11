@@ -4,6 +4,7 @@ import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import {
+  GLACIER_DRESSING,
   MAX_SPEED,
   PISTE_HALF_WIDTH,
   RUN_FINISH_SCROLL,
@@ -286,12 +287,15 @@ function ValleyMist({
     fmat.opacity = 0.22 + drop * 0.2;
   });
 
+  const nearMist = GLACIER_DRESSING ? "#c8dff2" : "#e4d0b4";
+  const farMist = GLACIER_DRESSING ? "#b5d4ec" : "#dcc6ae";
+
   return (
     <group>
       <mesh ref={canyon} rotation={[-Math.PI / 2.15, 0, 0]} visible={false}>
         <planeGeometry args={[54, 70]} />
         <meshBasicMaterial
-          color="#e4d0b4"
+          color={nearMist}
           transparent
           opacity={0.4}
           depthWrite={false}
@@ -301,7 +305,7 @@ function ValleyMist({
       <mesh ref={far} rotation={[-Math.PI / 2.08, 0, 0]} visible={false}>
         <planeGeometry args={[90, 80]} />
         <meshBasicMaterial
-          color="#dcc6ae"
+          color={farMist}
           transparent
           opacity={0.28}
           depthWrite={false}

@@ -709,6 +709,90 @@ export const ENVIRONMENT_BY_ID = Object.fromEntries(
   ENVIRONMENT.map((e) => [e.id, e])
 ) as Record<string, EnvironmentAsset>;
 
+/** Kits Glacier Mountains (Blender) — décor leve nas laterais. */
+export const GLACIER_KIT = {
+  pineTall: {
+    path: "/models/environment/glacier/pine-tall.glb",
+    transform: { scale: 1.6 },
+  },
+  pineMed: {
+    path: "/models/environment/glacier/pine-med.glb",
+    transform: { scale: 1.45 },
+  },
+  pineShort: {
+    path: "/models/environment/glacier/pine-short.glb",
+    transform: { scale: 1.3 },
+  },
+  cliffA: {
+    path: "/models/environment/glacier/cliff-a.glb",
+    transform: { scale: 1.8 },
+  },
+  cliffB: {
+    path: "/models/environment/glacier/cliff-b.glb",
+    transform: { scale: 2.0 },
+  },
+  iceWall: {
+    path: "/models/environment/glacier/ice-wall.glb",
+    transform: { scale: 1.5 },
+  },
+  iceFloe: {
+    path: "/models/environment/glacier/ice-floe.glb",
+    transform: { scale: 1.4 },
+  },
+  peakA: {
+    path: "/models/environment/glacier/peak-a.glb",
+    transform: { scale: 2.4 },
+  },
+  peakB: {
+    path: "/models/environment/glacier/peak-b.glb",
+    transform: { scale: 2.1 },
+  },
+  rockA: {
+    path: "/models/environment/glacier/rock-a.glb",
+    transform: { scale: 1.5 },
+  },
+  rockB: {
+    path: "/models/environment/glacier/rock-b.glb",
+    transform: { scale: 1.2 },
+  },
+  moundA: {
+    path: "/models/environment/glacier/mound-a.glb",
+    transform: { scale: 1.6 },
+  },
+  fenceWoodA: {
+    path: "/models/environment/glacier/fence-wood-a.glb",
+    transform: { scale: 1.35 },
+  },
+  fenceWoodB: {
+    path: "/models/environment/glacier/fence-wood-b.glb",
+    transform: { scale: 1.25 },
+  },
+  poleOrange: {
+    path: "/models/environment/glacier/pole-orange.glb",
+    transform: { scale: 1.2 },
+  },
+  poleBlue: {
+    path: "/models/environment/glacier/pole-blue.glb",
+    transform: { scale: 1.2 },
+  },
+  safetyNet: {
+    path: "/models/environment/glacier/safety-net.glb",
+    transform: { scale: 1.3 },
+  },
+  bushA: {
+    path: "/models/environment/glacier/bush-a.glb",
+    transform: { scale: 1.4 },
+  },
+  bushB: {
+    path: "/models/environment/glacier/bush-b.glb",
+    transform: { scale: 1.35 },
+  },
+  bushC: {
+    path: "/models/environment/glacier/bush-c.glb",
+    transform: { scale: 1.3 },
+  },
+} as const;
+
 export function isObstacleAsset(id: string): id is ObstacleAsset["id"] {
   return id in OBSTACLES_BY_ID;
 }

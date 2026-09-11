@@ -144,6 +144,13 @@ export function CameraFollow({ physicsRef, playing }: CameraFollowProps) {
     const riderX = p.playerX;
     const riderY = p.playerY;
     const riderZ = travelZ;
+    if (
+      !Number.isFinite(riderX) ||
+      !Number.isFinite(riderY) ||
+      !Number.isFinite(riderZ)
+    ) {
+      return;
+    }
 
     // Inclinação da pista (camera.inclination_*)
     const slopePitch = playing
@@ -243,6 +250,14 @@ export function CameraFollow({ physicsRef, playing }: CameraFollowProps) {
       }
       if (p.slip > 0.55) {
         fovPunch.current = Math.max(fovPunch.current, p.slip * CAM_FOV_SKID);
+      }
+      if (p.shakeBoost > 0.01) {
+        shake.current = Math.max(
+          shake.current,
+          CAM_SHAKE_START + p.shakeBoost * CAM_SHAKE_POWER
+        );
+        fovPunch.current = Math.max(fovPunch.current, p.shakeBoost * 6);
+        p.shakeBoost = 0;
       }
     }
     wasAirborne.current = p.airborne;

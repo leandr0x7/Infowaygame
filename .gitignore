@@ -41,3 +41,13 @@ yarn-error.log*
 next-env.d.ts
 
 .tmp-kenney/
+
+# screenshots/log do teste automatizado do INFO ICE
+/.debug/
+
+# Cursor / Blender tmp noise
+.cursor/debug-*.log
+scripts/tmp-*-out.txt
+scripts/tmp-*-out2.txt
+scripts/tmp-*-out3.txt
+*.blend1

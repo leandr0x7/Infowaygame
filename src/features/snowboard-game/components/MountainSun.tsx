@@ -38,8 +38,8 @@ export function MountainSun({
     const x = p.playerX;
     const y = p.playerY;
     const z = -p.worldScroll;
-    // Sol alto e forte (GMA) — sombras longas na neve
-    light.position.set(x + 48, y + 56, z + 28);
+      // Sol alto e frio — luz difusa favorece leitura de neve fofa
+    light.position.set(x + 38, y + 78, z + 14);
     light.target.position.set(x, y, z);
     light.target.updateMatrixWorld();
   });
@@ -47,12 +47,12 @@ export function MountainSun({
   return (
     <directionalLight
       ref={lightRef}
-      intensity={L.sunIntensity * 1.35}
+      intensity={L.sunIntensity * 1.22}
       color={L.sunHex}
       castShadow={shadows}
       shadow-mapSize={[2048, 2048]}
       shadow-bias={-0.00025}
-      shadow-normalBias={0.035}
+      shadow-normalBias={0.04}
     >
       <object3D attach="target" />
     </directionalLight>

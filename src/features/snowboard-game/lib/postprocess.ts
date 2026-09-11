@@ -1,3 +1,5 @@
+import { GLACIER_DRESSING } from "../constants";
+
 /**
  * Pós-processamento + skybox — GMA Wonderlands
  *
@@ -157,26 +159,47 @@ export const SKYBOX_LIGHTING: Record<SkyboxId, SkyboxLighting> = {
   },
 };
 
-export const ACTIVE_LIGHTING = SKYBOX_LIGHTING[ACTIVE_SKYBOX];
+/**
+ * Atmosfera Glacier Mountains (refs Pure Nature) — céu azul vivo,
+ * sol frio (menos laranja), sombra azulada, haze no horizonte.
+ */
+export const GLACIER_LIGHTING: SkyboxLighting = {
+  clearHex: "#6eb0eb",
+  clearRgb: { r: 0.43, g: 0.69, b: 0.92 },
+  fogRgb: { r: 0.72, g: 0.86, b: 0.96 },
+  ambientHex: "#a8c8e8",
+  ambientIntensity: 0.58 + LIGHTENV_GRADE_T.ambient,
+  hemiSky: "#d6ecff",
+  hemiGround: "#6a7a8c",
+  hemiIntensity: 0.72 + LIGHTENV_GRADE_T.sky,
+  sunHex: "#fff8f0",
+  sunIntensity: 1.75 + LIGHTENV_GRADE_T.sun,
+  peakRock: "#9aabbc",
+  peakSnow: "#f5fbff",
+};
+
+export const ACTIVE_LIGHTING = GLACIER_DRESSING
+  ? GLACIER_LIGHTING
+  : SKYBOX_LIGHTING[ACTIVE_SKYBOX];
 
 /** Alias legado — fog clear com fog_t01 */
 export const CLEAR_FOG_RGB = ACTIVE_LIGHTING.fogRgb;
 
 /** renderer.various.fog.* */
 export const FOG_POST = {
-  speed: 0.8,
-  alpha: 0.5,
+  speed: 0.65,
+  alpha: 0.42,
   rev: true,
 } as const;
 
-/** Densidades derivadas de fog.alpha 0.5 (cinematográfico neve) */
-export const FOG_DENSITY_BASE = FOG_POST.alpha * 0.018;
-export const FOG_DENSITY_IDLE = FOG_DENSITY_BASE * 0.72;
-export const FOG_DENSITY_MIN = FOG_DENSITY_BASE * 0.55;
-export const FOG_DENSITY_SPEED = FOG_DENSITY_BASE * 0.32;
-export const FOG_DENSITY_DROP = FOG_DENSITY_BASE * 0.85;
-export const FOG_DENSITY_HIGH = FOG_DENSITY_BASE * 0.5;
-export const FOG_DENSITY_AIR = FOG_DENSITY_BASE * 0.18;
+/** Densidades — haze distante, perto mais limpo (ver cenário Glacier) */
+export const FOG_DENSITY_BASE = FOG_POST.alpha * 0.014;
+export const FOG_DENSITY_IDLE = FOG_DENSITY_BASE * 0.68;
+export const FOG_DENSITY_MIN = FOG_DENSITY_BASE * 0.48;
+export const FOG_DENSITY_SPEED = FOG_DENSITY_BASE * 0.28;
+export const FOG_DENSITY_DROP = FOG_DENSITY_BASE * 0.72;
+export const FOG_DENSITY_HIGH = FOG_DENSITY_BASE * 0.55;
+export const FOG_DENSITY_AIR = FOG_DENSITY_BASE * 0.16;
 
 /** postprocess.filmgrain_: 0.03125 0.0625 — valores exatos */
 export const FILMGRAIN = {

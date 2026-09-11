@@ -25,9 +25,10 @@ export function PostFXOverlay() {
     if (
       trickLabel.startsWith("Clean") ||
       trickLabel.startsWith("Shaky") ||
-      trickLabel.startsWith("Slam")
+      trickLabel.startsWith("Slam") ||
+      trickLabel === "Avalanche!"
     ) {
-      setLandFlash(trickLabel.startsWith("Slam") ? 0.55 : 0.28);
+      setLandFlash(trickLabel === "Avalanche!" || trickLabel.startsWith("Slam") ? 0.55 : 0.28);
       const t = window.setTimeout(() => setLandFlash(0), 280);
       return () => window.clearTimeout(t);
     }

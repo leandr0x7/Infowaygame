@@ -149,7 +149,5 @@ export function SnowboardBoard({ board, onDeckReady }: SnowboardBoardProps) {
   );
 }
 
-useGLTF.preload("/models/boards/classic-surf.glb");
-useGLTF.preload("/models/boards/base-basic-pbr.glb");
-useGLTF.preload("/models/boards/kenney-skateboard.glb");
-useGLTF.preload("/models/boards/kenney-sled.glb");
+// Sem preload de módulo — loadout / preloadSnowboardAssets cobrem sob demanda.
+// kenney-sled/skate pedem Textures/colormap.png (public/models/boards/Textures/).

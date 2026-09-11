@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Map as MapIcon, X } from "lucide-react";
+import { MAP_LABEL_IDS, ROUTE_WAYPOINTS } from "../config/routeWaypoints";
 import { mountainProgress } from "../lib/heightmap";
 import {
   MINIMAP,
@@ -10,34 +11,31 @@ import {
   hudPct,
 } from "../lib/hudLayout";
 
+/** Lateral suave a partir dos marcos reais da rota. */
 function pisteXAt(t: number) {
-  return Math.sin(t * Math.PI) * 24 + Math.sin(t * Math.PI * 2.05 + 0.35) * 11;
+  const wps = ROUTE_WAYPOINTS;
+  if (wps.length === 0) return 0;
+  if (t <= wps[0].t) return wps[0].x * 0.35;
+  for (let i = 0; i < wps.length - 1; i++) {
+    const a = wps[i];
+    const b = wps[i + 1];
+    if (t <= b.t) {
+      const u = (t - a.t) / Math.max(1e-3, b.t - a.t);
+      return (a.x + (b.x - a.x) * u) * 0.35;
+    }
+  }
+  return wps[wps.length - 1].x * 0.35;
 }
 
 function mapPt(t: number, localX = 0) {
-  const x = 118 + pisteXAt(t) * 1.45 + localX * 1.35 + (1 - t) * 26;
-  const y = 28 + t * 228;
+  const x = 120 + pisteXAt(t) + localX * 1.2;
+  const y = 26 + t * 232;
   return { x, y };
 }
 
 function poly(points: { x: number; y: number }[]) {
   return points.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
 }
-
-const LANDMARKS: { t: number; label: string; dx: number }[] = [
-  { t: 0.04, label: "Cume", dx: 28 },
-  { t: 0.18, label: "Asa", dx: 30 },
-  { t: 0.22, label: "Pista", dx: 34 },
-  { t: 0.26, label: "Lifts", dx: -40 },
-  { t: 0.32, label: "Mata", dx: -36 },
-  { t: 0.43, label: "Cânion", dx: 34 },
-  { t: 0.59, label: "Park", dx: 32 },
-  { t: 0.66, label: "Colinas", dx: 36 },
-  { t: 0.72, label: "Vilarejo", dx: -40 },
-  { t: 0.82, label: "Wake", dx: 36 },
-  { t: 0.88, label: "Zip", dx: -38 },
-  { t: 0.98, label: "Vale", dx: -28 },
-];
 
 export function ResortMapSvg({
   progress,
@@ -50,52 +48,114 @@ export function ResortMapSvg({
 }) {
   const t = Math.max(0, Math.min(1, progress));
 
-  const { pisteD, liftD, massif, forestL, forestR, village, lake } = useMemo(() => {
-    const piste: { x: number; y: number }[] = [];
-    for (let i = 0; i <= 36; i++) piste.push(mapPt(i / 36));
-    const pisteD = `M ${piste.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" L ")}`;
+  const { pisteD, liftD, massif, ridge, cliff, park, steep, breath, town, lake, glade, blue, powBowl } =
+    useMemo(() => {
+      const piste: { x: number; y: number }[] = [];
+      for (let i = 0; i <= 40; i++) piste.push(mapPt(i / 40));
+      const pisteD = `M ${piste.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" L ")}`;
 
-    const a = mapPt(0.02, 22);
-    const b = mapPt(0.98, 22);
-    const liftD = `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} L ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+      // Lift: cume → ZONE_LIFT_BOARD (~0.94) pós-alongar neve
+      const a = mapPt(0.06, 16);
+      const b = mapPt(0.94, 12);
+      const liftD = `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} L ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
 
-    const left = Array.from({ length: 12 }, (_, i) => mapPt(i / 11, -38 - (i % 3) * 4));
-    const right = Array.from({ length: 12 }, (_, i) =>
-      mapPt(1 - i / 11, 40 + (i % 3) * 5)
-    );
-    const massif = poly([...left, ...right]);
+      const left = Array.from({ length: 14 }, (_, i) =>
+        mapPt(i / 13, -42 - (i % 3) * 3)
+      );
+      const right = Array.from({ length: 14 }, (_, i) =>
+        mapPt(1 - i / 13, 46 + (i % 3) * 4)
+      );
+      const massif = poly([...left, ...right]);
 
-    const forestL = poly([
-      mapPt(0.18, -14),
-      mapPt(0.48, -16),
-      mapPt(0.48, -32),
-      mapPt(0.18, -30),
-    ]);
-    const forestR = poly([
-      mapPt(0.2, 14),
-      mapPt(0.46, 16),
-      mapPt(0.46, 34),
-      mapPt(0.2, 32),
-    ]);
+      // ZONE_RIDGE_IN → OUT (~0.26–0.77)
+      const ridge = poly([
+        mapPt(0.26, -10),
+        mapPt(0.77, -14),
+        mapPt(0.77, -32),
+        mapPt(0.26, -28),
+      ]);
+      // ZONE_CLIFF (~0.35–0.63) left drop-off
+      const cliff = poly([
+        mapPt(0.35, -18),
+        mapPt(0.63, -20),
+        mapPt(0.63, -36),
+        mapPt(0.35, -34),
+      ]);
+      // ZONE_PARK (~0.39)
+      const park = poly([
+        mapPt(0.36, 8),
+        mapPt(0.42, 10),
+        mapPt(0.42, 22),
+        mapPt(0.36, 20),
+      ]);
+      // ZONE_STEEP_IN → OUT (~0.50–0.73)
+      const steep = poly([
+        mapPt(0.5, -6),
+        mapPt(0.73, -8),
+        mapPt(0.73, 8),
+        mapPt(0.5, 6),
+      ]);
+      // ZONE_BREATHER (~0.87)
+      const breath = poly([
+        mapPt(0.84, -14),
+        mapPt(0.9, -14),
+        mapPt(0.9, 14),
+        mapPt(0.84, 14),
+      ]);
+      // C1 Glade L (~0.12–0.43)
+      const glade = poly([
+        mapPt(0.12, -18),
+        mapPt(0.43, -8),
+        mapPt(0.43, -22),
+        mapPt(0.12, -32),
+      ]);
+      // C2 Blue R (~0.08–0.43)
+      const blue = poly([
+        mapPt(0.08, 14),
+        mapPt(0.43, 8),
+        mapPt(0.43, 24),
+        mapPt(0.08, 30),
+      ]);
+      // C3 Powder bowl R (~0.52–0.85)
+      const powBowl = poly([
+        mapPt(0.52, 18),
+        mapPt(0.72, 28),
+        mapPt(0.85, 16),
+        mapPt(0.72, 10),
+      ]);
+      // ZONE_TOWN (~0.96)
+      const town = [0.93, 0.96, 0.98].flatMap((vt, i) => {
+        const side = i % 2 === 0 ? -1 : 1;
+        const p = mapPt(vt, side * 14);
+        return [{ x: p.x - 3, y: p.y - 2.2, w: 5.8, h: 4.6 }];
+      });
+      const lake = mapPt(0.94, 22);
 
-    const village = [0.56, 0.62, 0.68, 0.74, 0.78].flatMap((vt, i) => {
-      const side = i % 2 === 0 ? -1 : 1;
-      const p = mapPt(vt, side * 18);
-      return [{ x: p.x - 3.2, y: p.y - 2.4, w: 6.4, h: 5.2, hue: i % 3 }];
-    });
+      return {
+        pisteD,
+        liftD,
+        massif,
+        ridge,
+        cliff,
+        park,
+        steep,
+        breath,
+        town,
+        lake,
+        glade,
+        blue,
+        powBowl,
+      };
+    }, []);
 
-    const lakeC = mapPt(0.82, 28);
-    return { pisteD, liftD, massif, forestL, forestR, village, lake: lakeC };
-  }, []);
-
-  const rider = lifting ? mapPt(t, 22) : mapPt(t, 0);
-  const bridge = mapPt(0.43, 14);
+  const rider = lifting ? mapPt(t, 16) : mapPt(t, 0);
+  const labelIds = new Set<string>(MAP_LABEL_IDS);
 
   return (
     <svg
       viewBox="0 0 240 280"
       className="h-full w-full"
-      aria-label="Mapa da descida InfoPlay"
+      aria-label="Mapa da descida INFO ICE"
     >
       <defs>
         <linearGradient id="ip-snow" x1="0" y1="0" x2="0" y2="1">
@@ -106,100 +166,93 @@ export function ResortMapSvg({
       </defs>
 
       <polygon points={massif} fill="url(#ip-snow)" stroke="#8aa0b8" strokeWidth="1.2" />
-      <polygon points={forestL} fill="#4d6a55" opacity="0.55" />
-      <polygon points={forestR} fill="#4d6a55" opacity="0.5" />
-
-      <polyline
-        points={`${mapPt(0.38, 8).x},${mapPt(0.38, 8).y} ${mapPt(0.48, 10).x},${mapPt(0.48, 10).y} ${mapPt(0.52, 22).x},${mapPt(0.52, 22).y}`}
-        fill="none"
-        stroke="#3d322c"
-        strokeWidth="7"
-        strokeLinecap="round"
-        opacity="0.55"
-      />
-
-      <path
-        d={pisteD}
-        fill="none"
-        stroke={MINIMAP.pisteColor}
-        strokeWidth={MINIMAP.pisteWidth}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d={pisteD}
-        fill="none"
-        stroke="rgba(255,255,255,0.55)"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        opacity="0.85"
-      />
-
-      <rect
-        x={bridge.x - 7}
-        y={bridge.y - 1.6}
-        width="14"
-        height="3.2"
-        rx="0.6"
-        fill="#ea580c"
-        transform={`rotate(-28 ${bridge.x} ${bridge.y})`}
-      />
-
-      <ellipse cx={lake.x} cy={lake.y} rx="16" ry="9" fill="#2f6d7e" opacity="0.85" />
-
-      {village.map((h, i) => (
-        <rect
-          key={i}
-          x={h.x}
-          y={h.y}
-          width={h.w}
-          height={h.h}
-          rx="0.6"
-          fill={h.hue === 0 ? "#6b3a28" : h.hue === 1 ? "#8b4a32" : "#4a5568"}
-        />
-      ))}
+      <polygon points={ridge} fill="#6b7280" opacity="0.35" />
+      <polygon points={cliff} fill="#78716c" opacity="0.4" />
+      <polygon points={glade} fill="#166534" opacity="0.28" />
+      <polygon points={blue} fill="#2563eb" opacity="0.22" />
+      <polygon points={powBowl} fill="#e0f2fe" opacity="0.45" stroke="#7dd3fc" strokeWidth="0.8" />
+      <polygon points={park} fill="#34d399" opacity="0.28" />
+      <polygon points={steep} fill="#f87171" opacity="0.18" />
+      <polygon points={breath} fill="#fde68a" opacity="0.22" />
 
       <path
         d={liftD}
         fill="none"
-        stroke="#c2410c"
-        strokeWidth={1.6 * MINIMAP.iconLiftSize}
-        strokeDasharray="4 3.5"
-        opacity="0.9"
+        stroke="#64748b"
+        strokeWidth="2.2"
+        strokeDasharray="4 3"
+        opacity="0.75"
+      />
+      <path
+        d={pisteD}
+        fill="none"
+        stroke="#e2e8f0"
+        strokeWidth="10"
+        strokeLinecap="round"
+        opacity="0.95"
+      />
+      <path
+        d={pisteD}
+        fill="none"
+        stroke="#94a3b8"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        opacity="0.7"
+      />
+
+      {town.map((b, i) => (
+        <rect
+          key={i}
+          x={b.x}
+          y={b.y}
+          width={b.w}
+          height={b.h}
+          rx={0.8}
+          fill={i % 2 === 0 ? "#b45309" : "#92400e"}
+          opacity="0.85"
+        />
+      ))}
+
+      <ellipse
+        cx={lake.x}
+        cy={lake.y}
+        rx="14"
+        ry="7"
+        fill="#7dd3fc"
+        stroke="#38bdf8"
+        strokeWidth="1.2"
+        opacity="0.75"
       />
 
       {showLabels &&
-        LANDMARKS.map((m) => {
-          const p = mapPt(m.t, 0);
+        ROUTE_WAYPOINTS.filter((wp) => labelIds.has(wp.id)).map((wp) => {
+          const p = mapPt(wp.t, Math.sign(wp.x || 1) * 26);
           return (
-            <text
-              key={m.label}
-              x={p.x + m.dx}
-              y={p.y + 1}
-              fill="#1e293b"
-              fontSize="8.5"
-              fontWeight="700"
-              fontFamily="system-ui, sans-serif"
-            >
-              {m.label}
-            </text>
+            <g key={wp.id}>
+              <circle cx={mapPt(wp.t).x} cy={mapPt(wp.t).y} r="2.2" fill="#475569" />
+              <text
+                x={p.x}
+                y={p.y}
+                textAnchor={wp.x >= 0 ? "start" : "end"}
+                fontSize="8"
+                fontWeight="700"
+                fill="#334155"
+              >
+                {wp.label}
+              </text>
+            </g>
           );
         })}
 
       <circle
         cx={rider.x}
         cy={rider.y}
-        r={5.2 * MINIMAP.featureSpotFlagSize * 0.55}
-        fill={MINIMAP.featureSpotFill}
-      />
-      <circle
-        cx={rider.x}
-        cy={rider.y}
-        r={3.4 * MINIMAP.iconShadowScale * 0.85}
+        r="5"
         fill="#22d3ee"
-        stroke={MINIMAP.featureSpotEdge}
-        strokeWidth="1.4"
+        stroke="#0e7490"
+        strokeWidth="1.6"
       />
+      <circle cx={rider.x} cy={rider.y} r="2" fill="#ecfeff" />
     </svg>
   );
 }
@@ -208,13 +261,15 @@ export function LobbyResortMap() {
   return (
     <div className="rounded-xl border border-slate-700 bg-gradient-to-b from-sky-100/90 to-slate-300/80 p-3">
       <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-slate-600">
-        Mapa da descida
+        INFO ICE · nossa descida
       </p>
       <p className="mb-2 text-[10px] leading-snug text-slate-500">
-        Uma montanha, cume → vale. O ponto ciano é a largada.
+        Cume → azul / glade / face → penhasco / park → bowl de pó → íngreme →
+        respiro → base / lift → cidadizinha e lago. Ponto ciano = você (largada no
+        cume).
       </p>
       <div className="mx-auto aspect-[240/280] w-full max-w-[16rem]">
-        <ResortMapSvg progress={0} showLabels />
+        <ResortMapSvg progress={0.02} showLabels />
       </div>
     </div>
   );
@@ -223,26 +278,36 @@ export function LobbyResortMap() {
 export function HudResortMap({
   worldScroll,
   lifting,
+  /** Classe CSS extra no botão (ex.: explorar sob o Sair) */
+  buttonClassName,
 }: {
   worldScroll: number;
   lifting: boolean;
+  buttonClassName?: string;
 }) {
   const [open, setOpen] = useState(false);
   const progress = mountainProgress(worldScroll);
+  const useDefaultPos = !buttonClassName;
 
   return (
     <>
-      {/* Só o botão — minimapa oculto até abrir */}
       <button
         type="button"
         data-maneuver
         aria-label="Abrir mapa"
-        className="pointer-events-auto absolute z-20 flex items-center gap-1.5 rounded-md border border-white/25 bg-black/55 px-2.5 py-1.5 text-white/95 backdrop-blur-md active:scale-95"
-        style={{
-          left: hudPct(MINIMAP_HUD.left),
-          top: hudPct(MINIMAP_HUD.top),
-          fontSize: fontFromHeight01(MINIMAP.row0Height01 * 1.15),
-        }}
+        className={
+          buttonClassName ??
+          "pointer-events-auto absolute z-20 flex items-center gap-1.5 rounded-md border border-white/25 bg-black/55 px-2.5 py-1.5 text-white/95 backdrop-blur-md active:scale-95"
+        }
+        style={
+          useDefaultPos
+            ? {
+                left: hudPct(MINIMAP_HUD.left),
+                top: hudPct(MINIMAP_HUD.top),
+                fontSize: fontFromHeight01(MINIMAP.row0Height01 * 1.15),
+              }
+            : undefined
+        }
         onPointerDown={(e) => {
           e.preventDefault();
           e.stopPropagation();
@@ -284,13 +349,15 @@ export function HudResortMap({
               className="pr-10 font-black uppercase tracking-wide text-slate-800"
               style={{ fontSize: fontFromHeight01(MINIMAP.sceneNameHeight01 * 0.55) }}
             >
-              Data Avalanche
+              INFO ICE
             </p>
             <p
               className="mt-0.5 text-slate-600"
               style={{ fontSize: fontFromHeight01(MINIMAP.listHeight01 * 0.7) }}
             >
-              {lifting ? "No teleférico, de volta ao cume." : "Você está no ponto ciano."}
+              {lifting
+                ? "No teleférico, de volta ao cume."
+                : "Você está no ponto ciano."}
             </p>
             <div className="mx-auto mt-2 aspect-[240/280] w-full max-w-[18rem]">
               <ResortMapSvg progress={progress} lifting={lifting} showLabels />

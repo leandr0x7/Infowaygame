@@ -198,9 +198,18 @@ export function LobbyScreen({
 
   return (
     <div className="absolute inset-0 overflow-hidden bg-slate-950">
-      {/* Fundo 3D em tela cheia */}
-      <LobbyPreview3D className="!absolute !inset-0 !h-full !rounded-none !border-0" />
-
+      {/* Fundo — sem Canvas 3D no lobby (evita dual WebGL no Play) */}
+      {SANDBOX_OPEN ? (
+        <div
+          className="absolute inset-0 bg-gradient-to-b from-sky-300 via-sky-200 to-slate-300"
+          aria-hidden
+        />
+      ) : (
+        panel !== "eu" &&
+        panel !== "loja" && (
+          <LobbyPreview3D className="!absolute !inset-0 !h-full !rounded-none !border-0" />
+        )
+      )}
       {/* Atmosfera / leitura */}
       <div
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-950/55 via-transparent to-slate-950/80"
@@ -284,26 +293,28 @@ export function LobbyScreen({
           </span>
         </button>
 
-        <button
-          type="button"
-          onClick={() => setPanel("ranking")}
-          className="w-[7.25rem] rounded-2xl border-2 border-amber-300/35 bg-gradient-to-b from-amber-500/90 to-orange-600/90 p-2 text-left shadow-[0_5px_0_rgba(0,0,0,0.35)] active:translate-y-0.5"
-        >
-          <p className="flex items-center gap-1 text-[9px] font-black uppercase text-amber-950/80">
-            <Trophy size={12} /> Top Run
-          </p>
-          <p className="mt-0.5 text-lg font-black tabular-nums leading-none text-white drop-shadow">
-            {topRank ? formatCoins(topRank.melhor_pontuacao) : "0"}
-          </p>
-          <p className="mt-1 truncate text-[9px] font-semibold text-white/85">
-            {topRank
-              ? profilePublicName({
-                  username: topRank.username,
-                  display_name: topRank.display_name,
-                })
-              : "Seja o 1º"}
-          </p>
-        </button>
+        {!SANDBOX_OPEN && (
+          <button
+            type="button"
+            onClick={() => setPanel("ranking")}
+            className="w-[7.25rem] rounded-2xl border-2 border-amber-300/35 bg-gradient-to-b from-amber-500/90 to-orange-600/90 p-2 text-left shadow-[0_5px_0_rgba(0,0,0,0.35)] active:translate-y-0.5"
+          >
+            <p className="flex items-center gap-1 text-[9px] font-black uppercase text-amber-950/80">
+              <Trophy size={12} /> Top Run
+            </p>
+            <p className="mt-0.5 text-lg font-black tabular-nums leading-none text-white drop-shadow">
+              {topRank ? formatCoins(topRank.melhor_pontuacao) : "0"}
+            </p>
+            <p className="mt-1 truncate text-[9px] font-semibold text-white/85">
+              {topRank
+                ? profilePublicName({
+                    username: topRank.username,
+                    display_name: topRank.display_name,
+                  })
+                : "Seja o 1º"}
+            </p>
+          </button>
+        )}
 
         <div className="mt-1 flex flex-col gap-2">
           {!SANDBOX_OPEN && (
@@ -314,13 +325,15 @@ export function LobbyScreen({
               accent={gameMode === "race" ? "amber" : "cyan"}
             />
           )}
-          <SideBtn
-            label="Notícias"
-            icon={<Newspaper size={20} strokeWidth={2.5} />}
-            badge={status === "GAME_OVER" ? 1 : undefined}
-            onClick={() => setPanel("missoes")}
-            accent="violet"
-          />
+          {!SANDBOX_OPEN && (
+            <SideBtn
+              label="Notícias"
+              icon={<Newspaper size={20} strokeWidth={2.5} />}
+              badge={status === "GAME_OVER" ? 1 : undefined}
+              onClick={() => setPanel("missoes")}
+              accent="violet"
+            />
+          )}
           <SideBtn
             label="Mapa"
             icon={<MapIcon size={20} strokeWidth={2.5} />}
@@ -332,21 +345,23 @@ export function LobbyScreen({
 
       {/* ── Right rail ── */}
       <aside className="absolute right-2 top-[4.75rem] z-20 flex flex-col items-end gap-2.5 sm:right-3">
-        <button
-          type="button"
-          onClick={() => setPanel("missoes")}
-          className="flex max-w-[9.5rem] items-center gap-1.5 rounded-2xl border-2 border-yellow-200/50 bg-gradient-to-b from-yellow-300 to-amber-400 px-3 py-2 text-left shadow-[0_5px_0_rgba(0,0,0,0.3)] active:translate-y-0.5"
-        >
-          <Star size={16} className="shrink-0 text-amber-800" fill="currentColor" />
-          <span>
-            <p className="text-[9px] font-black uppercase leading-none text-amber-950">
-              Desafio
-            </p>
-            <p className="text-[10px] font-bold leading-tight text-amber-950/80">
-              Meta {CHALLENGE_GOALS.scoreTarget}
-            </p>
-          </span>
-        </button>
+        {!SANDBOX_OPEN && (
+          <button
+            type="button"
+            onClick={() => setPanel("missoes")}
+            className="flex max-w-[9.5rem] items-center gap-1.5 rounded-2xl border-2 border-yellow-200/50 bg-gradient-to-b from-yellow-300 to-amber-400 px-3 py-2 text-left shadow-[0_5px_0_rgba(0,0,0,0.3)] active:translate-y-0.5"
+          >
+            <Star size={16} className="shrink-0 text-amber-800" fill="currentColor" />
+            <span>
+              <p className="text-[9px] font-black uppercase leading-none text-amber-950">
+                Desafio
+              </p>
+              <p className="text-[10px] font-bold leading-tight text-amber-950/80">
+                Meta {CHALLENGE_GOALS.scoreTarget}
+              </p>
+            </span>
+          </button>
+        )}
 
         <button
           type="button"
@@ -535,24 +550,29 @@ export function LobbyScreen({
       )}
 
       {panel === "mapa" && (
-        <Sheet title="Mapa & linha" onClose={() => setPanel("none")}>
-          <div className="mb-3 grid grid-cols-3 gap-1.5">
-            {LINES.map((l) => (
-              <button
-                key={l.id}
-                type="button"
-                onClick={() => setLineId(l.id)}
-                className={`rounded-xl px-2 py-2 text-center ${
-                  lineId === l.id
-                    ? "bg-sky-400 font-black text-slate-950"
-                    : "bg-white/10 text-slate-200"
-                }`}
-              >
-                <p className="text-xs font-bold">{l.title}</p>
-                <p className="text-[9px] opacity-80">{l.short}</p>
-              </button>
-            ))}
-          </div>
+        <Sheet
+          title={SANDBOX_OPEN ? "Mapa da descida" : "Mapa & linha"}
+          onClose={() => setPanel("none")}
+        >
+          {!SANDBOX_OPEN && (
+            <div className="mb-3 grid grid-cols-3 gap-1.5">
+              {LINES.map((l) => (
+                <button
+                  key={l.id}
+                  type="button"
+                  onClick={() => setLineId(l.id)}
+                  className={`rounded-xl px-2 py-2 text-center ${
+                    lineId === l.id
+                      ? "bg-sky-400 font-black text-slate-950"
+                      : "bg-white/10 text-slate-200"
+                  }`}
+                >
+                  <p className="text-xs font-bold">{l.title}</p>
+                  <p className="text-[9px] opacity-80">{l.short}</p>
+                </button>
+              ))}
+            </div>
+          )}
           <LobbyResortMap />
         </Sheet>
       )}

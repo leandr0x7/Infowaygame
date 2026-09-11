@@ -210,6 +210,7 @@ export function FreerideHUD() {
   const playerX = useSnowboardState((s) => s.playerX);
   const worldScroll = useSnowboardState((s) => s.worldScroll);
   const trickLabel = useSnowboardState((s) => s.trickLabel);
+  const hazardBanner = useSnowboardState((s) => s.hazardBanner);
   const nudgeCameraZoom = useSnowboardState((s) => s.nudgeCameraZoom);
   const returnToLobby = useSnowboardState((s) => s.returnToLobby);
   const beginLift = useSnowboardState((s) => s.beginLift);
@@ -424,6 +425,14 @@ export function FreerideHUD() {
             Teleférico
           </p>
           <p className="text-[11px] text-white/80">Subindo até a largada…</p>
+        </div>
+      )}
+
+      {hazardBanner && status === "PLAYING" && (
+        <div className="pointer-events-none absolute top-[14%] left-1/2 z-30 -translate-x-1/2 rounded-xl border border-sky-200/40 bg-slate-950/70 px-4 py-2 text-center shadow-lg backdrop-blur-md">
+          <p className="text-sm font-black uppercase tracking-[0.14em] text-sky-100">
+            {hazardBanner}
+          </p>
         </div>
       )}
 

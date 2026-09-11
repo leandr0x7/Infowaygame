@@ -57,12 +57,17 @@ import {
   SNOW_FLOW_MUL,
   SNOW_GRIP_MUL,
   SNOW_SPRAY_MUL,
+  SNOW_YAW_DAMP_MUL,
   SURFACE_FRICTION,
   SPIN_RATE,
   START_SCROLL,
   STEER_RATE,
   RUN_FINISH_SCROLL,
   RUN_PLAZA_END,
+  RESORT_MAP_GLB,
+  RIDE_END_SCROLL,
+  RIDE_SPAWN_SCROLL,
+  SANDBOX_OPEN,
   STEER_SMOOTH,
   TRACK_HALF_WIDTH,
   TERRAIN_SURFACE_CLEARANCE,
@@ -84,7 +89,14 @@ import {
   sampleSlope,
   sampleSnowType,
 } from "./lib/heightmap";
-import { sampleGroundSurfaceY } from "./lib/terrainRaycast";
+import {
+  isTerrainReady,
+  sampleGroundHit,
+  sampleGroundSurfaceY,
+} from "./lib/terrainRaycast";
+import { queryPropHit } from "./lib/propColliders";
+import { punchTree, isTreeColliderId } from "./lib/treeReaction";
+import { queryNpcSoftHit } from "./lib/npcColliders";
 import { wrapPi } from "./lib/trickScore";
 import { challengeTracker } from "./lib/freerideChallenge";
 import {
@@ -140,6 +152,8 @@ export interface PhysicsSnapshot {
   snowType: SnowType;
   grinding: boolean;
   inHalfpipe: boolean;
+  /** Pedido de shake (avalanche etc.) — CameraFollow consome */
+  shakeBoost: number;
 }
 
 function groundContactY(x: number, worldZ: number, normalY: number): number {
@@ -150,15 +164,15 @@ function groundContactY(x: number, worldZ: number, normalY: number): number {
 }
 
 function blankSnap(): PhysicsSnapshot {
-  const n = sampleNormal(0, START_SCROLL);
+  const n = sampleNormal(0, RIDE_SPAWN_SCROLL);
   return {
     playerX: 0,
-    playerY: groundContactY(0, START_SCROLL, n.y),
+    playerY: groundContactY(0, RIDE_SPAWN_SCROLL, n.y),
     yaw: 0,
     yawVel: 0,
     speed: INITIAL_SPEED,
     flow: 0.35,
-    worldScroll: START_SCROLL,
+    worldScroll: RIDE_SPAWN_SCROLL,
     steer: 0,
     airborne: false,
     airHeight: 0,
@@ -186,6 +200,7 @@ function blankSnap(): PhysicsSnapshot {
     snowType: "packed",
     grinding: false,
     inHalfpipe: false,
+    shakeBoost: 0,
   };
 }
 
@@ -225,7 +240,14 @@ export function useSnowboardPhysics(enabled: boolean) {
   const leftPressAt = useRef(0);
   const rightPressAt = useRef(0);
   const setPhysicsDisplay = useSnowboardState((s) => s.setPhysicsDisplay);
-  const grantBonus = useSnowboardState((s) => s.grantBonus);
+  const grantBonusRaw = useSnowboardState((s) => s.grantBonus);
+  const grantBonus = useCallback(
+    (n: number, opts?: { buildCombo?: boolean }) => {
+      if (SANDBOX_OPEN) return;
+      grantBonusRaw(n, opts);
+    },
+    [grantBonusRaw]
+  );
   const status = useSnowboardState((s) => s.status);
 
   const doPop = useCallback(
@@ -490,6 +512,9 @@ export function useSnowboardPhysics(enabled: boolean) {
 
   useFrame((_, delta) => {
     if (status === "PLAYING" && !playArmed.current) {
+      // Sem o deck registrado o raycast cai no fallback analítico (~100 abaixo)
+      // e o rider despenca antes do GLB montar.
+      if (RESORT_MAP_GLB && !isTerrainReady()) return;
       snap.current = blankSnap();
       vy.current = 0;
       cooldown.current = 0;
@@ -515,7 +540,7 @@ export function useSnowboardPhysics(enabled: boolean) {
       keys.current.spinR = false;
       keys.current.up = false;
       keys.current.down = false;
-      challengeTracker.reset();
+      if (!SANDBOX_OPEN) challengeTracker.reset();
       playArmed.current = true;
     }
     if (status !== "PLAYING") {
@@ -525,11 +550,15 @@ export function useSnowboardPhysics(enabled: boolean) {
     if (!enabled || status !== "PLAYING") return;
     const dt = Math.min(delta, 0.033);
     const p = snap.current;
-    challengeTracker.recordTick(dt, {
-      speed: p.speed,
-      steer: p.steer,
-      tuck: p.tuck,
-    });
+    const prevX = p.playerX;
+    const prevScroll = p.worldScroll;
+    if (!SANDBOX_OPEN) {
+      challengeTracker.recordTick(dt, {
+        speed: p.speed,
+        steer: p.steer,
+        tuck: p.tuck,
+      });
+    }
     p.justJumped = false;
     p.justLanded = false;
     cooldown.current = Math.max(0, cooldown.current - dt);
@@ -593,7 +622,9 @@ export function useSnowboardPhysics(enabled: boolean) {
       if (Math.abs(p.yawVel) <= dec) p.yawVel = 0;
       else p.yawVel -= Math.sign(p.yawVel) * dec;
     } else {
-      p.yawVel *= Math.exp(-YAW_DAMP * dt);
+      p.yawVel *= Math.exp(
+        -YAW_DAMP * (SNOW_YAW_DAMP_MUL[p.snowType] ?? 1) * dt
+      );
     }
     p.yawVel = Math.max(
       -TURN_GROUND_MAX_RAD,
@@ -644,12 +675,22 @@ export function useSnowboardPhysics(enabled: boolean) {
 
     // No ar / grind: upright; solo: normal do terreno (nunca invertida)
     const nSample = sampleNormal(p.playerX, p.worldScroll);
+    const meshHit =
+      RESORT_MAP_GLB && !p.airborne && !p.grinding
+        ? sampleGroundHit(p.playerX, p.worldScroll)
+        : null;
     const nBlend = p.airborne ? 0.06 : p.grinding ? 0.25 : Math.min(1, 14 * dt);
     const flat = p.airborne || p.grinding;
     // Heightmap Z → Three.js Z (hmZ = −threeZ ⇒ flip nz)
+    // Mesh normal já está em espaço Three — sem flip.
     let nTx = flat ? 0 : nSample.x;
     let nTy = flat ? 1 : nSample.y;
     let nTz = flat ? 0 : -nSample.z;
+    if (!flat && meshHit?.fromMesh) {
+      nTx = meshHit.nx;
+      nTy = meshHit.ny;
+      nTz = meshHit.nz;
+    }
     if (!flat && nTy < 0.2) nTy = 0.35;
     p.normalX += (nTx - p.normalX) * nBlend;
     p.normalY += (nTy - p.normalY) * nBlend;
@@ -809,7 +850,7 @@ export function useSnowboardPhysics(enabled: boolean) {
           ? Math.sign(p.steer)
           : p.spraySide;
     p.spray =
-      p.airborne || p.grinding || Math.abs(p.speed) < 0.2 || p.snowType === "off"
+      p.airborne || p.grinding || Math.abs(p.speed) < 0.2
         ? 0
         : Math.min(
             3.2,
@@ -866,7 +907,7 @@ export function useSnowboardPhysics(enabled: boolean) {
         if (grindLenAcc.current >= 1.2) {
           const len = grindLenAcc.current;
           grindLenAcc.current = 0;
-          scoreRail(len);
+          if (!SANDBOX_OPEN) scoreRail(len);
           p.flow = Math.min(FLOW_MAX, p.flow + 0.025);
         }
       }
@@ -885,7 +926,7 @@ export function useSnowboardPhysics(enabled: boolean) {
       grindLenAcc.current = 0;
       p.trickLabel = "Grind!";
       trickTimer.current = 0.8;
-      scoreRail(2);
+      if (!SANDBOX_OPEN) scoreRail(2);
     }
 
     if (!p.grinding) {
@@ -908,10 +949,88 @@ export function useSnowboardPhysics(enabled: boolean) {
     p.worldScroll += (fwdZ + lateralVel.current * 0.08) * dt;
     p.worldScroll = Math.max(
       START_SCROLL - 10,
-      Math.min(RUN_PLAZA_END, p.worldScroll)
+      Math.min(RIDE_END_SCROLL, p.worldScroll)
     );
 
-    if (p.worldScroll >= RUN_FINISH_SCROLL - 8 && fwdZ > 0.2) {
+    // Fora da malha: penhasco / borda → queda (sem parede invisível).
+    // Só no fim da pista com baixa velocidade recua um passo (evita void no terminus).
+    if (RESORT_MAP_GLB && !p.airborne && isTerrainReady()) {
+      if (!sampleGroundHit(p.playerX, p.worldScroll).fromMesh) {
+        const nearEnd = p.worldScroll > RUN_FINISH_SCROLL - 40;
+        if (nearEnd && Math.abs(p.speed) < 6) {
+          p.playerX = prevX;
+          p.worldScroll = prevScroll;
+          p.speed *= 0.35;
+          lateralVel.current = 0;
+        } else {
+          p.airborne = true;
+          p.airHeight = Math.max(0.4, p.airHeight);
+        }
+      }
+    }
+
+    // Colisão com props do mapa (árvore / casa / rede / pylon)
+    if (RESORT_MAP_GLB && cooldown.current <= 0) {
+      const hit = queryPropHit(p.playerX, p.worldScroll, p.airHeight);
+      if (hit) {
+        const { collider: c, nx, nz, overlap } = hit;
+        p.playerX += nx * (overlap + 0.05);
+        p.worldScroll += nz * (overlap + 0.05);
+        // nx em X, nz em scroll (= −threeZ); empurrão lateral
+        lateralVel.current += nx * (c.kind === "hard" ? 10 : 5);
+        if (c.kind === "hard") {
+          const impact = Math.min(
+            1,
+            Math.abs(p.speed) / 16 + overlap * 0.8
+          );
+          p.speed *= 0.42;
+          p.yawVel += (nx >= 0 ? 1 : -1) * 2.4;
+          p.compression = Math.max(p.compression, 0.55);
+          p.flow = Math.max(0, p.flow - 0.25);
+          if (isTreeColliderId(c.id)) {
+            // Árvore: lean/spring + shake leve (0,35–0,6)
+            punchTree(c.id, nx, nz, impact);
+            p.shakeBoost = Math.max(
+              p.shakeBoost,
+              0.35 + impact * 0.25
+            );
+          } else {
+            p.shakeBoost = Math.max(p.shakeBoost, 0.85);
+          }
+          cooldown.current = 0.45;
+        } else if (c.kind === "netA") {
+          p.speed *= 0.55;
+          p.yawVel += (nx >= 0 ? 1 : -1) * 1.2;
+          p.shakeBoost = Math.max(p.shakeBoost, 0.55);
+          cooldown.current = 0.35;
+        } else if (c.kind === "netB") {
+          p.speed *= 0.72;
+          p.yawVel += (nx >= 0 ? 1 : -1) * 0.7;
+          p.shakeBoost = Math.max(p.shakeBoost, 0.28);
+          cooldown.current = 0.28;
+        } else {
+          // soft (bush/bench/lamp): quase nada
+          p.speed *= 0.92;
+          cooldown.current = 0.12;
+        }
+      }
+    }
+
+    // Soft bump com NPCs (não mata velocidade como árvore)
+    if (RESORT_MAP_GLB && cooldown.current <= 0) {
+      const npcHit = queryNpcSoftHit(p.playerX, p.worldScroll);
+      if (npcHit) {
+        p.playerX += npcHit.nx * (npcHit.overlap + 0.04);
+        p.worldScroll += npcHit.nz * (npcHit.overlap + 0.04);
+        lateralVel.current += npcHit.nx * 4;
+        p.speed *= 0.88;
+        p.yawVel += (npcHit.nx >= 0 ? 1 : -1) * 0.55;
+        p.shakeBoost = Math.max(p.shakeBoost, 0.18);
+        cooldown.current = 0.22;
+      }
+    }
+
+    if (!SANDBOX_OPEN && p.worldScroll >= RUN_FINISH_SCROLL - 8 && fwdZ > 0.2) {
       p.speed = Math.max(0, p.speed - 9 * dt);
       if (p.worldScroll >= RUN_FINISH_SCROLL) {
         p.speed = Math.max(0, p.speed - 10 * dt);
@@ -927,14 +1046,19 @@ export function useSnowboardPhysics(enabled: boolean) {
       p.airborne = true;
       p.justJumped = true;
       p.landingGrade = null;
-      vy.current = JUMP_IMPULSE;
+      // Mapa: impulso leve (∝ boost ~0.55–0.75); procedural: cheio
+      const impulseScale = RESORT_MAP_GLB
+        ? 0.52 + boost * 0.28
+        : 1;
+      const impulse = JUMP_IMPULSE * impulseScale;
+      vy.current = impulse;
       lateralVel.current = 0;
       const noseDir = Math.abs(p.speed) > 0.2 ? Math.sign(p.speed) : 1;
       p.speed =
         noseDir *
         Math.max(
-          Math.abs(p.speed) + JUMP_IMPULSE * POP_FORWARD_FRAC * 0.35,
-          JUMP_IMPULSE * POP_FORWARD_FRAC
+          Math.abs(p.speed) + impulse * POP_FORWARD_FRAC * 0.35,
+          impulse * POP_FORWARD_FRAC
         );
       p.airHeight = 0.04;
       airSpins.current = 0;
@@ -979,14 +1103,16 @@ export function useSnowboardPhysics(enabled: boolean) {
       airTravel.current += Math.max(0, p.speed) * dt;
       if (p.airHeight <= 0) {
         const impact = Math.min(22, Math.abs(vy.current));
-        const scored = scoreLandingFromPhysics({
-          spin: p.spin,
-          flip: p.flip,
-          cork: p.cork,
-          flyTime: airTime.current,
-          impactVel: impact,
-          travelLength: airTravel.current,
-        });
+        const scored = SANDBOX_OPEN
+          ? { quality: "good" as const, label: null as string | null }
+          : scoreLandingFromPhysics({
+              spin: p.spin,
+              flip: p.flip,
+              cork: p.cork,
+              flyTime: airTime.current,
+              impactVel: impact,
+              travelLength: airTravel.current,
+            });
         const grade: LandingGrade =
           scored.quality === "perfect"
             ? "clean"

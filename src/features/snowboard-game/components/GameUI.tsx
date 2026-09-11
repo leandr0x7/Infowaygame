@@ -7,7 +7,7 @@ import {
 } from "../maneuverBridge";
 import { useSnowboardState } from "../useSnowboardState";
 import { SANDBOX_OPEN } from "../constants";
-import { FreerideHUD } from "./FreerideHUD";
+import { ExploreHUD } from "./ExploreHUD";
 import { LobbyScreen } from "./LobbyScreen";
 import { ManeuverPad } from "./ManeuverPad";
 import { RideGestures } from "./RideGestures";
@@ -45,7 +45,7 @@ export function GameUI({
 
   return (
     <div className="pointer-events-none absolute inset-0 z-10">
-      <FreerideHUD />
+      <ExploreHUD />
 
       {status === "PLAYING" && (
         <>

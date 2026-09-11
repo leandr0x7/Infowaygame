@@ -1,0 +1,13 @@
+start: true
+warp cume: {"scroll":125.7,"x":0,"y":30.33}
+dbg cume: scroll=125.7 calls=0 terrain=1
+shot C:\Users\leandro\Documents\jogo infowayduolingo\docs\refs\snowboard\escala-pass\01-cume.png
+warp mid / park: {"scroll":414.12,"x":4,"y":48.5}
+dbg mid / park: scroll=414.12 calls=0 terrain=1
+shot C:\Users\leandro\Documents\jogo infowayduolingo\docs\refs\snowboard\escala-pass\02-mid.png
+warp íngreme: {"scroll":588.92,"x":0,"y":4.94}
+dbg íngreme: scroll=588.92 calls=0 terrain=1
+shot C:\Users\leandro\Documents\jogo infowayduolingo\docs\refs\snowboard\escala-pass\03-steep.png
+warp vila: {"scroll":894.82,"x":-4,"y":-304.9}
+dbg vila: scroll=894.82 calls=0 terrain=1
+shot C:\Users\leandro\Documents\jogo infowayduolingo\docs\refs\snowboard\escala-pass\04-vila.png

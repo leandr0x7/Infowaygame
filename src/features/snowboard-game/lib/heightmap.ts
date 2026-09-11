@@ -13,12 +13,14 @@ import {
   HEIGHT_AMP,
   LINE_OFFSET_X,
   PISTE_HALF_WIDTH,
+  RESORT_MAP_GLB,
   START_SCROLL,
   RUN_FINISH_SCROLL,
   TRACK_HALF_WIDTH,
   type SnowboardLineId,
   type SnowType,
 } from "../constants";
+import { sampleMapGrindRail, sampleMapRampBoost } from "./mapGrindRails";
 
 export type { SnowType };
 export type ParkFeatureKind = "box" | "rail" | "kicker";
@@ -87,23 +89,43 @@ export function mountainProgress(worldZ: number) {
 function mountainGrade(worldZ: number) {
   const t = Math.max(-0.12, Math.min(1.12, mountainProgress(worldZ)));
   const u = Math.max(0, Math.min(1, t));
-  // Face alta: cai forte no começo (não smoothstep “preguiçoso”)
-  const steepFace = 1 - Math.pow(1 - u, 1.42);
-  const drop = steepFace * -235;
-  const bowls =
-    Math.sin(u * Math.PI * 3.1) * 7.2 + Math.sin(u * Math.PI * 6.4 + 0.7) * 3.4;
-  const mid = u > 0.04 && u < 0.92 ? 1 : 0.32;
-  return drop + bowls * mid;
+  // Queda total + face inicial (storyboard GMA: cume → vale)
+  const steepFace = 1 - Math.pow(1 - u, 1.22);
+  const drop = steepFace * -318;
+  // Bancadas / morros — legíveis à câmera alta
+  const benches =
+    Math.sin(u * Math.PI * 2.15) * 14.2 +
+    Math.sin(u * Math.PI * 4.4 + 0.55) * 8.4 +
+    Math.sin(u * Math.PI * 7.1 + 1.2) * 4.5;
+  const midHills =
+    u > 0.08 && u < 0.88
+      ? Math.sin(u * Math.PI * 5.2 + 0.3) * 6.8 +
+        Math.sin(u * Math.PI * 9.1) * 3.6
+      : 0;
+  // Platô de cume (storyboard §1)
+  const summitHold = u < 0.075 ? ((0.075 - u) / 0.075) * 10 : 0;
+  // Terraço de meio (bifurcação / resort — §5–6)
+  const terrace =
+    u > 0.5 && u < 0.66
+      ? Math.sin(((u - 0.5) / 0.16) * Math.PI) * 11
+      : 0;
+  // Queda final para a base (§8)
+  const plunge =
+    u > 0.7 && u < 0.96
+      ? -Math.sin(((u - 0.7) / 0.26) * Math.PI) * 16
+      : 0;
+  const mid = u > 0.03 && u < 0.94 ? 1 : 0.28;
+  return drop + benches * mid + midHills + summitHold + terrace + plunge;
 }
 
 function startShelfBias(worldZ: number) {
   const d = worldZ - START_SCROLL;
-  // Prateleira curta — logo pega a face íngreme
-  const env = Math.exp(-(d * d) / (16 * 16));
+  // Platô de cume mais largo (storyboard §1)
+  const env = Math.exp(-(d * d) / (20 * 20));
   if (env < 0.02) return 0;
   const actual = mountainGrade(worldZ);
-  const shelf = mountainGrade(START_SCROLL) + (d < 0 ? d * -0.02 : d * -0.055);
-  return (shelf - actual) * env * 0.55;
+  const shelf = mountainGrade(START_SCROLL) + (d < 0 ? d * -0.02 : d * -0.06);
+  return (shelf - actual) * env * 0.78;
 }
 
 function valleyFloorBias(worldZ: number) {
@@ -174,7 +196,13 @@ export function samplePisteHalfAt(worldZ: number) {
 /** Pista groomed (gma-09): corduroy + cats na face. */
 export function sampleGroomerEnvelope(worldZ: number) {
   const t = mountainProgress(worldZ);
-  if (t < 0.12 || t > 0.30) return 0;
+  if (RESORT_MAP_GLB) {
+    // Mid-route longo (cume→hub) — leitura corduroy no Explorar
+    if (t < 0.12 || t > 0.62) return 0;
+    const u = (t - 0.12) / 0.5;
+    return Math.sin(u * Math.PI);
+  }
+  if (t < 0.12 || t > 0.3) return 0;
   const u = (t - 0.12) / 0.18;
   return Math.sin(u * Math.PI) * (1 - sampleCanyonEnvelope(worldZ));
 }
@@ -189,13 +217,21 @@ export function sampleRollingHillsEnvelope(worldZ: number) {
 
 function rollingHillDelta(x: number, worldZ: number, center: number) {
   const env = sampleRollingHillsEnvelope(worldZ);
-  if (env < 0.03) return 0;
+  // Morros no freeride aberto (refs GMA) — não só no envelope “oficial”
+  const t = mountainProgress(worldZ);
+  const always =
+    t > 0.08 && t < 0.92
+      ? 0.42 + 0.58 * Math.sin(t * Math.PI)
+      : 0;
+  const mix = Math.max(env, always * 0.78);
+  if (mix < 0.03) return 0;
   const lx = x - center;
   return (
-    env *
-    (Math.sin(worldZ * 0.07 + 0.35) * 3.2 +
-      Math.sin(lx * 0.085 + worldZ * 0.04) * 2.35 +
-      Math.sin(worldZ * 0.135) * 1.2)
+    mix *
+    (Math.sin(worldZ * 0.065 + 0.35) * 6.2 +
+      Math.sin(lx * 0.078 + worldZ * 0.038) * 4.4 +
+      Math.sin(worldZ * 0.12) * 2.4 +
+      Math.sin(lx * 0.14 - worldZ * 0.05) * 1.85)
   );
 }
 
@@ -217,12 +253,12 @@ export function sampleCrossingGroove(x: number, worldZ: number) {
 
 export type SlopeBiome = "forest" | "village" | "bowl" | "ridge";
 
-/** Trechos únicos da montanha: cume, mata, face, vilarejo no vale. */
+/** Trechos do storyboard GMA: cume → mata → face/bowl → base. */
 export function sampleBiome(worldZ: number): SlopeBiome {
   const t = mountainProgress(worldZ);
-  if (t < 0.18) return "ridge";
+  if (t < 0.14) return "ridge";
   if (t < 0.48) return "forest";
-  if (t < 0.56) return "bowl";
+  if (t < 0.62) return "bowl";
   return "village";
 }
 
@@ -244,15 +280,16 @@ function canyonDrop(
   center: number,
   start: number
 ): number {
-  // Face aberta: bowls laterais rasos (nao canion fundo)
+  // Chute / cânion (storyboard §3–4): paredes sobem, centro canaliza
   const env = sampleCanyonEnvelope(worldZ) * (1 - start);
   if (env < 0.02) return 0;
-  const inner = PISTE_HALF_WIDTH * 1.4;
-  let drop = 0;
-  for (const uSide of [center - x, x - center]) {
+  const localX = x - center;
+  const inner = PISTE_HALF_WIDTH * 0.95;
+  let drop = -1.8 * env * Math.exp(-(localX * localX) / (PISTE_HALF_WIDTH * 2.8) ** 2);
+  for (const uSide of [-localX, localX]) {
     if (uSide < inner) continue;
-    const tt = Math.min(1, (uSide - inner) / 42);
-    drop = Math.min(drop, -18 * Math.pow(tt, 1.15) * env);
+    const tt = Math.min(1, (uSide - inner) / 36);
+    drop = Math.min(drop, -28 * Math.pow(tt, 1.08) * env);
   }
   return drop;
 }
@@ -266,9 +303,9 @@ function knifeRidge(
   const env = sampleCanyonEnvelope(worldZ) * (1 - start);
   if (env < 0.05) return 0;
   const side = -sampleCanyonSide(worldZ);
-  const ridgeX = center + side * (PISTE_HALF_WIDTH * 0.88);
+  const ridgeX = center + side * (PISTE_HALF_WIDTH * 0.82);
   const dx = x - ridgeX;
-  return 2.2 * env * Math.exp(-(dx * dx) / 18);
+  return 4.6 * env * Math.exp(-(dx * dx) / 14);
 }
 
 export function sampleLakeSide(_worldZ: number): -1 | 1 {
@@ -307,24 +344,29 @@ export function sampleLakeCenterX(worldZ: number): number {
   );
 }
 
-/** Ombros / plateaus laterais escalaveis (GMA) — nao paredes de canion. */
+/** Ombros / plateaus laterais (GMA) — mais massa perto do cânion. */
 function sideMassif(x: number, worldZ: number, center: number, absX: number) {
   const half = samplePisteHalfAt(worldZ);
-  const shoulder = Math.max(0, absX - half * 0.85);
-  const rise = 6.5 * (1 - Math.exp(-shoulder / 28));
+  const shoulder = Math.max(0, absX - half * 0.78);
+  const canyonBoost = 1 + sampleCanyonEnvelope(worldZ) * 0.55;
+  const rise = 11.5 * (1 - Math.exp(-shoulder / 20)) * canyonBoost;
   const plateau =
-    3.2 * Math.sin(x * 0.042 + worldZ * 0.018) +
-    2.4 * Math.sin(x * 0.09 - worldZ * 0.03) +
-    1.6 * fbm(x * 0.05 + 3, worldZ * 0.04, 2);
+    5.2 * Math.sin(x * 0.042 + worldZ * 0.018) +
+    3.6 * Math.sin(x * 0.09 - worldZ * 0.03) +
+    2.6 * fbm(x * 0.05 + 3, worldZ * 0.04, 2);
   const farHills =
-    4.5 *
-    Math.pow(Math.min(1, absX / (TRACK_HALF_WIDTH * 1.1)), 1.15) *
-    (0.55 + 0.45 * fbm(x * 0.028, worldZ * 0.022 + 8, 2));
+    9.2 *
+    Math.pow(Math.min(1, absX / (TRACK_HALF_WIDTH * 1.05)), 1.02) *
+    (0.6 + 0.4 * fbm(x * 0.028, worldZ * 0.022 + 8, 2));
+  const snowField =
+    4.2 *
+    Math.max(0, Math.min(1, (absX - half * 1.05) / 36)) *
+    (0.55 + 0.45 * fbm(x * 0.036 + 11, worldZ * 0.03, 2));
   const prog = mountainProgress(worldZ);
   const openL = sideExit(x, center, -1, Math.sin(prog * Math.PI * 2.4 + 0.4));
   const openR = sideExit(x, center, 1, Math.sin(prog * Math.PI * 2.1 - 0.7));
   const openness = Math.max(openL, openR);
-  return (rise + plateau * 0.85 + farHills) * (1 - openness * 0.72);
+  return (rise + plateau * 0.95 + farHills + snowField) * (1 - openness * 0.48);
 }
 
 /** Rebaixa um flanco → rampa para sair do gully. */
@@ -346,14 +388,18 @@ function startSmooth(worldZ: number) {
   return Math.exp(-(d * d) / (34 * 34));
 }
 
-/** Ondulações na face jogável (ref gma-01): bowls, lábios, cristas. */
+/** Ondulações na face jogável (refs GMA): bowls, lábios, cristas. */
 function moundField(x: number, worldZ: number) {
   const n = fbm(x * 0.046 + 4.2, worldZ * 0.04, 2);
   const n2 = fbm(x * 0.1 + 9, worldZ * 0.088 + 3, 2);
-  const mounds = (n - 0.4) * 5.4 + (n2 - 0.5) * 1.85;
+  const mounds = (n - 0.36) * 9.8 + (n2 - 0.5) * 3.6;
   const lipN = valueNoise2D(x * 0.068, worldZ * 0.055);
-  const lip = lipN > 0.76 ? (lipN - 0.76) * 14 : 0;
-  return mounds + lip;
+  const lip = lipN > 0.68 ? (lipN - 0.68) * 22 : 0;
+  const longWave =
+    Math.sin(worldZ * 0.048) * 2.4 +
+    Math.sin(worldZ * 0.09 + x * 0.02) * 1.35 +
+    Math.sin(worldZ * 0.028 + x * 0.04) * 1.8;
+  return mounds + lip + longWave;
 }
 
 function heightCore(x: number, worldZ: number, octaves: number, detail: boolean) {
@@ -372,22 +418,23 @@ function heightCore(x: number, worldZ: number, octaves: number, detail: boolean)
       : 0;
   const face = sampleOpenFaceEnvelope(worldZ);
   const half = samplePisteHalfAt(worldZ);
-  // Vale central suave e largo (GMA)
+  // Vale central = rota clara (pista mais marcada, laterais sobem mais)
   const valley =
-    -1.15 * Math.exp(-(localX * localX) / (half * 7.2) ** 2) -
-    0.45 * Math.exp(-(localX * localX) / (half * 14) ** 2);
+    -1.85 * Math.exp(-(localX * localX) / (half * 6.2) ** 2) -
+    0.85 * Math.exp(-(localX * localX) / (half * 11) ** 2);
   const flank =
-    Math.pow(Math.min(1, absX / (TRACK_HALF_WIDTH * 1.15)), 1.1) *
-    4.2 *
-    (1 - face * 0.55);
+    Math.pow(Math.min(1, absX / (TRACK_HALF_WIDTH * 1.05)), 1.05) *
+    7.6 *
+    (1 - face * 0.35);
   const hills = sideMassif(x, worldZ, center, absX);
   const start = startSmooth(worldZ);
   const rollEnv = sampleRollingHillsEnvelope(worldZ);
+  // Face aberta TAMBÉM precisa de mounds (antes face*0.7 apagava o relevo)
   const mounds =
     moundField(x, worldZ) *
-    (1 - start * 0.88) *
-    (1 - face * 0.7) *
-    (1 - rollEnv * 0.55);
+    (1 - start * 0.82) *
+    (1 - face * 0.18) *
+    (1 - rollEnv * 0.28);
   const rolls = rollingHillDelta(x, worldZ, center);
   const canyon = canyonDrop(x, worldZ, center, start);
   const ridge = knifeRidge(x, worldZ, center, start);
@@ -449,6 +496,57 @@ export function halfpipeDelta(x: number, worldZ: number): number {
 
 /** Tipo de superfície sob a prancha (materials.yaml → atrito). */
 export function sampleSnowType(x: number, worldZ: number): SnowType {
+  if (RESORT_MAP_GLB) {
+    return sampleSnowTypeResort(x, worldZ);
+  }
+  return sampleSnowTypeProcedural(x, worldZ);
+}
+
+/** Mapa Blender: eixo |x| + rotas laterais (glade / azul / bowl) + fbm. */
+function sampleSnowTypeResort(x: number, worldZ: number): SnowType {
+  const absX = Math.abs(x);
+  const half = PISTE_HALF_WIDTH;
+  const span = Math.max(1, RUN_FINISH_SCROLL - START_SCROLL);
+  const t = (worldZ - START_SCROLL) / span;
+  const steep = sampleSteepnessFast(x, worldZ);
+  const n = fbm(x * 0.02 + 2.1, worldZ * 0.014, 2);
+
+  // C2 — pista azul R (groomed)
+  if (t > 0.05 && t < 0.46 && x > 28 && x < 64) {
+    return "piste_fast";
+  }
+  // C1 — glade L (powder entre pinheiros)
+  if (t > 0.09 && t < 0.46 && x < -26 && x > -60) {
+    return steep > 18 ? "ice" : "powder";
+  }
+  // C3 — bowl de pó R longe
+  if (t > 0.48 && t < 0.88 && x > 38 && x < 92) {
+    return "powder";
+  }
+
+  // Fora da pista / mata → powder (ou ice se muito íngreme)
+  if (absX > half * 1.9) {
+    return steep > 16 ? "ice" : "powder";
+  }
+  if (absX > half * 1.2) {
+    if (steep > 14) return "ice";
+    return absX > half * 1.55 ? "powder" : "slush";
+  }
+
+  // Face íngreme no eixo → ice patch
+  if (steep > 18) return "ice";
+
+  // Centro groomed
+  if (absX < half * 0.4 && n > 0.32) return "piste_fast";
+  if (absX < half * 0.95) {
+    if (n > 0.8) return "ice";
+    if (n < 0.2) return "slush";
+    return "packed";
+  }
+  return n > 0.42 ? "powder" : "slush";
+}
+
+function sampleSnowTypeProcedural(x: number, worldZ: number): SnowType {
   const center = samplePisteCenterX(worldZ);
   const absX = Math.abs(x - center);
   const half = samplePisteHalfAt(worldZ);
@@ -488,9 +586,12 @@ export interface GrindRailSample {
 }
 
 /**
- * Box / rail do parque (gma-07). Null fora desses trechos.
+ * Box / rail do parque — mapa Blender (RESORT_MAP_GLB) ou procedural (gma-07).
  */
 export function sampleGrindRail(worldZ: number): GrindRailSample | null {
+  if (RESORT_MAP_GLB) {
+    return sampleMapGrindRail(worldZ);
+  }
   if (DESCENT_ONLY) return null;
   for (const f of TERRAIN_PARK) {
     if (f.kind === "kicker") continue;
@@ -515,9 +616,9 @@ export function sampleHeightFast(x: number, worldZ: number): number {
   return heightCore(x, worldZ, 2, false);
 }
 
-/** Só para rebuild de chunk — 1 octave em DESCENT_ONLY (bem mais fluido). */
+/** Rebuild de chunk — 2 octaves também em DESCENT_ONLY (mounds legíveis). */
 export function sampleHeightMesh(x: number, worldZ: number): number {
-  return heightCore(x, worldZ, DESCENT_ONLY ? 1 : 2, false);
+  return heightCore(x, worldZ, 2, false);
 }
 
 export function sampleDecorHeight(x: number, worldZ: number): number {
@@ -569,6 +670,9 @@ export function sampleSteepness(x: number, worldZ: number): number {
 }
 
 export function sampleRampBoost(x: number, worldZ: number): number {
+  if (RESORT_MAP_GLB) {
+    return sampleMapRampBoost(x, worldZ);
+  }
   if (Math.abs(x) > TRACK_HALF_WIDTH) return 0;
   for (const f of TERRAIN_PARK) {
     if (f.kind !== "kicker") continue;

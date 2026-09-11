@@ -1,22 +1,17 @@
 import { useGLTF } from "@react-three/drei";
-import { SANDBOX_OPEN } from "../constants";
+import { DESCENT_ONLY, RESORT_MAP_GLB, SANDBOX_OPEN } from "../constants";
 import {
   BOARDS,
   CHARACTERS,
   COLLECTIBLES,
-  ENVIRONMENT,
   OBSTACLES,
-  SCENERY_BACKDROP,
 } from "./assets";
-import { KENNEY_BUILDINGS, KENNEY_CARS, KENNEY_PROPS, KENNEY_TREES } from "./kenney";
+import { RESORT_MAP_GLB_PATH } from "./resortMap";
 
 let preloaded = false;
 
-/** Preload seletivo — Kenney só o que entra no wrap, sem inundar o primeiro load. */
-export function preloadSnowboardAssets() {
-  if (preloaded || typeof window === "undefined") return;
-  preloaded = true;
-
+/** Paths já conhecidos — limpar após Context Lost (texturas GPU mortas). */
+export function snowboardGlbPaths(): string[] {
   const paths = new Set<string>();
   for (const c of CHARACTERS) paths.add(c.path);
   for (const b of BOARDS) paths.add(b.path);
@@ -24,20 +19,44 @@ export function preloadSnowboardAssets() {
     for (const c of COLLECTIBLES) paths.add(c.path);
     for (const o of OBSTACLES) paths.add(o.path);
   }
-  for (const e of ENVIRONMENT.slice(0, 6)) paths.add(e.path);
-  paths.add("/models/environment/props/igloo.glb");
-  paths.add("/models/environment/props/wooden-sign.glb");
-  paths.add(KENNEY_CARS[0]!.path);
-  paths.add(KENNEY_CARS[2]!.path);
-  paths.add(KENNEY_TREES[0]!.path);
-  paths.add(KENNEY_BUILDINGS[0]!.path);
-  paths.add(KENNEY_PROPS.fence.path);
-  paths.add(KENNEY_PROPS.sled.path);
-  paths.add(SCENERY_BACKDROP.path);
+  paths.add("/models/boards/classic-surf.glb");
+  paths.add("/models/boards/base-basic-pbr.glb");
+  if (RESORT_MAP_GLB) paths.add(RESORT_MAP_GLB_PATH);
+  return [...paths];
+}
 
-  for (const path of paths) {
-    useGLTF.preload(path);
+/** Descarta GLTFs cacheados (obrigatório após WebGL Context Lost). */
+export function clearSnowboardGltfCache() {
+  for (const path of snowboardGlbPaths()) {
+    try {
+      useGLTF.clear(path);
+    } catch {
+      /* ignore */
+    }
   }
+}
+
+/**
+ * Preload mínimo — só loadout ativo.
+ * Catálogo inteiro (chars+boards+env) no start → Context Lost em GPUs limitadas.
+ */
+export function preloadSnowboardAssets(
+  characterPath?: string,
+  boardPath?: string
+) {
+  if (typeof window === "undefined") return;
+  if (characterPath) useGLTF.preload(characterPath);
+  if (boardPath) useGLTF.preload(boardPath);
+  if (preloaded) return;
+  preloaded = true;
+
+  if (RESORT_MAP_GLB) {
+    useGLTF.preload(RESORT_MAP_GLB_PATH);
+  }
+  // Em DESCENT_ONLY não puxa collectibles/obstacles/env
+  if (DESCENT_ONLY || SANDBOX_OPEN) return;
+  for (const c of COLLECTIBLES.slice(0, 3)) useGLTF.preload(c.path);
+  for (const o of OBSTACLES.slice(0, 2)) useGLTF.preload(o.path);
 }
 
 export function preloadLoadout(characterPath: string, boardPath: string) {

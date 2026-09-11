@@ -3,9 +3,21 @@
 import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-import { LIFT_DURATION_SEC, PLAYER_GROUND_OFFSET, RUN_FINISH_SCROLL, START_SCROLL } from "../constants";
+import {
+  LIFT_DURATION_SEC,
+  PLAYER_GROUND_OFFSET,
+  RESORT_MAP_GLB,
+  RIDE_SPAWN_SCROLL,
+  START_SCROLL,
+} from "../constants";
 import { sampleHeightFast, samplePisteCenterX } from "../lib/heightmap";
-import { applyDragliftRelease, DRAGLIFT_GROUND_OFFSET, DRAGLIFT_RELEASE_SPEED, dragliftRideHeight } from "../lib/lift";
+import {
+  applyDragliftRelease,
+  DRAGLIFT_GROUND_OFFSET,
+  DRAGLIFT_RELEASE_SPEED,
+  dragliftRideHeight,
+} from "../lib/lift";
+import { sampleGroundSurfaceY } from "../lib/terrainRaycast";
 import { useSnowboardState } from "../useSnowboardState";
 import type { PhysicsRef } from "../useSnowboardPhysics";
 
@@ -13,13 +25,19 @@ function easeInOut(t: number) {
   return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 }
 
-/** Sobe o rider no teleférico da chegada até a largada. */
+function groundY(x: number, scroll: number) {
+  return RESORT_MAP_GLB
+    ? sampleGroundSurfaceY(x, scroll)
+    : sampleHeightFast(x, scroll);
+}
+
+/** Sobe o rider no teleférico da base/vila até a largada no cume. */
 export function LiftRide({ physicsRef }: { physicsRef: PhysicsRef }) {
   const status = useSnowboardState((s) => s.status);
   const finishLift = useSnowboardState((s) => s.finishLift);
   const tRef = useRef(0);
   const fromX = useRef(0);
-  const fromScroll = useRef(RUN_FINISH_SCROLL);
+  const fromScroll = useRef(0);
   const armed = useRef(false);
   const cabin = useRef<THREE.Group>(null!);
 
@@ -45,17 +63,25 @@ export function LiftRide({ physicsRef }: { physicsRef: PhysicsRef }) {
 
     const board = Math.min(1, t / 0.14);
     const hang = t < 0.14 ? board : t > 0.88 ? 1 - (t - 0.88) / 0.12 : 1;
-    // Cabine alta + trecho estilo draglift (ground_offset) no meio
     const gondolaH = 11.5;
     const dragH = dragliftRideHeight("bygel", "player");
     const cableH =
       (gondolaH * 0.72 + DRAGLIFT_GROUND_OFFSET * 0.35 + dragH * 0.15) *
       Math.max(0, Math.min(1, hang));
 
-    const scroll = THREE.MathUtils.lerp(fromScroll.current, START_SCROLL, e);
-    const center = samplePisteCenterX(scroll);
-    const x = THREE.MathUtils.lerp(fromX.current, center, Math.min(1, t / 0.18));
-    const ground = sampleHeightFast(x, scroll);
+    const targetScroll = RESORT_MAP_GLB ? RIDE_SPAWN_SCROLL : START_SCROLL;
+    // Linha do lift: lateral direita (~14) → perto do spawn
+    const targetX = RESORT_MAP_GLB
+      ? THREE.MathUtils.lerp(14, 2, e)
+      : samplePisteCenterX(targetScroll);
+
+    const scroll = THREE.MathUtils.lerp(fromScroll.current, targetScroll, e);
+    const x = THREE.MathUtils.lerp(
+      fromX.current,
+      targetX,
+      Math.min(1, t / 0.22)
+    );
+    const ground = groundY(x, scroll);
 
     p.playerX = x;
     p.worldScroll = scroll;
@@ -93,6 +119,9 @@ export function LiftRide({ physicsRef }: { physicsRef: PhysicsRef }) {
     if (t >= 1) {
       applyDragliftRelease(p);
       p.speed = DRAGLIFT_RELEASE_SPEED;
+      p.playerX = RESORT_MAP_GLB ? 0 : p.playerX;
+      p.worldScroll = targetScroll;
+      p.playerY = groundY(p.playerX, p.worldScroll) + PLAYER_GROUND_OFFSET;
       finishLift();
     }
   });

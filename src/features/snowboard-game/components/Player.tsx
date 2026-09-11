@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
-import { ContactShadows } from "@react-three/drei";
 import type { Group, Points } from "three";
 import * as THREE from "three";
 import {
@@ -219,6 +218,51 @@ function AirAura({ physicsRef }: { physicsRef: PhysicsRef }) {
         roughness={0.35}
         metalness={0.05}
         depthWrite={false}
+      />
+    </mesh>
+  );
+}
+
+/**
+ * Sombra de contato. `ContactShadows` do drei recebe o fog da cena e aparecia
+ * como um retângulo claro sobre a neve — aqui um disco com fog desligado.
+ */
+function RiderBlobShadow() {
+  const texture = useMemo(() => {
+    const size = 64;
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+    const g = ctx.createRadialGradient(
+      size / 2,
+      size / 2,
+      0,
+      size / 2,
+      size / 2,
+      size / 2
+    );
+    g.addColorStop(0, "rgba(40,66,92,0.55)");
+    g.addColorStop(0.55, "rgba(40,66,92,0.22)");
+    g.addColorStop(1, "rgba(40,66,92,0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, size, size);
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }, []);
+
+  if (!texture) return null;
+
+  return (
+    <mesh position={[0, 0.03, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+      <planeGeometry args={[2.6, 3.4]} />
+      <meshBasicMaterial
+        map={texture}
+        transparent
+        depthWrite={false}
+        fog={false}
       />
     </mesh>
   );
@@ -604,16 +648,7 @@ export function Player({
           <JumpBurst physicsRef={physicsRef} />
           <GrindSparks physicsRef={physicsRef} />
           <AirAura physicsRef={physicsRef} />
-          {qualityShadows ? null : (
-            <ContactShadows
-              position={[0, 0.02, 0]}
-              opacity={0.32}
-              scale={5.5}
-              blur={2.2}
-              far={3.5}
-              color="#4b6b88"
-            />
-          )}
+          {qualityShadows ? null : <RiderBlobShadow />}
         </>
       )}
     </group>

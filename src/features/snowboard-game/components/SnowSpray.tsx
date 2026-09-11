@@ -3,7 +3,7 @@
 import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-import { MAX_SPEED, VFX_SPRAY_ICE, VFX_SPRAY_POWDER, VFX_TRACK_EDGE_CLUMPS } from "../constants";
+import { DESCENT_ONLY, MAX_SPEED, SNOW_SPRAY_MUL, VFX_SPRAY_ICE, VFX_SPRAY_POWDER, VFX_SPRAY_SPAWN_CAP, VFX_TRACK_EDGE_CLUMPS, type SnowType } from "../constants";
 import {
   PARTICLE_WORLD_SCALE,
   POWDERBLOW_ALPHA,
@@ -45,8 +45,8 @@ type SprayParticle = {
 };
 
 /**
- * Spray de neve atrás da prancha — taxa, velocidade e tamanho
- * de `particles.player_trail` + `powderblow` (curves / freio).
+ * Spray de neve — nasce no contato board↔chão e sobe (Etapa 17).
+ * Volume ∝ speed × carve × snowType.
  */
 function spawnParticle(
   out: SprayParticle,
@@ -74,18 +74,30 @@ function spawnParticle(
   const sx = Math.cos(p.yaw) * side;
   const sz = Math.sin(p.yaw) * side;
 
-  const back = TRAIL_EMIT_DIST + Math.random() * 0.08;
-  const lateral =
-    (0.14 + Math.random() * 0.32) *
-    (1 + turnAmt * 1.15 + p.brake * 0.55 + p.spray * 0.3);
+  const powdery =
+    p.snowType === "powder" || p.snowType === "off" || p.snowType === "slush";
 
-  out.x = bx * back + sx * lateral + (Math.random() - 0.5) * 0.06;
-  out.y = 0.02 + Math.random() * 0.05;
-  out.z = bz * back + sz * lateral + (Math.random() - 0.5) * 0.06;
+  // Origem no chão sob a board (contato), depois lateral/traseira
+  const back = TRAIL_EMIT_DIST * 0.55 + Math.random() * 0.14;
+  const underBoard = Math.random() < 0.55;
+  const lateral = underBoard
+    ? (Math.random() - 0.5) * 0.42
+    : (0.16 + Math.random() * 0.38) *
+      (1 + turnAmt * 1.25 + p.brake * 0.55 + p.spray * 0.3) *
+      side;
 
-  // emit_vel + turn_power (curva) + freio (brake_vel_scale)
+  out.x = underBoard
+    ? bx * back * 0.35 + sx * Math.abs(lateral) * (Math.random() > 0.5 ? 1 : -1) * 0.5 +
+      (Math.random() - 0.5) * 0.08
+    : bx * back + sx * lateral + (Math.random() - 0.5) * 0.06;
+  // Quase no chão — “sai do piso”
+  out.y = 0.008 + Math.random() * 0.03;
+  out.z = underBoard
+    ? bz * back * 0.35 + sz * Math.abs(lateral) * 0.35 + (Math.random() - 0.5) * 0.08
+    : bz * back + sz * lateral + (Math.random() - 0.5) * 0.06;
+
   const baseVel = TRAIL_EMIT_VEL * PARTICLE_WORLD_SCALE;
-  const powderVel = POWDERBLOW_SPEED * PARTICLE_WORLD_SCALE * 0.08;
+  const powderVel = POWDERBLOW_SPEED * PARTICLE_WORLD_SCALE * (powdery ? 0.12 : 0.07);
   const turnKick = 1 + turnAmt * TRAIL_TURN_POWER * 0.35;
   const brakeKick = TRAIL_ENABLED_BREAKING
     ? remapClamp(
@@ -100,17 +112,20 @@ function spawnParticle(
       p.brake
     : 0;
   const speedKick = baseVel * (0.35 + emitPower) + powderVel * emitPower;
-  const throwMul = (ice ? 1.25 : 1) * (1 + landBoost * 0.5);
+  const throwMul = (ice ? 1.15 : powdery ? 1.2 : 1) * (1 + landBoost * 0.5);
 
   const turb = TRAIL_TURBULENCE * PARTICLE_WORLD_SCALE * 0.02;
   out.vx =
     (bx * speedKick + sx * (speedKick * 0.55 + brakeKick) * turnKick) *
       throwMul +
     (Math.random() - 0.5) * turb;
-  out.vy =
-    (0.4 + Math.random() * 1.1) *
-    (0.5 + emitPower + turnAmt * 0.8 + p.brake * 0.7) *
-    throwMul;
+  // Lift do chão: carve/freio levantam mais
+  const groundKick =
+    (0.55 + Math.random() * 1.35) *
+    (0.55 + emitPower + turnAmt * 1.15 + p.brake * 0.85 + (powdery ? 0.35 : 0)) *
+    throwMul *
+    (underBoard ? 1.35 : 1);
+  out.vy = groundKick;
   out.vz =
     (bz * speedKick + sz * (speedKick * 0.55 + brakeKick) * turnKick) *
       throwMul +
@@ -128,15 +143,15 @@ function spawnParticle(
     (TRAIL_ORIGINAL_SIZE * 0.45 + sizeBase) *
       (POWDERBLOW_SCALE_START +
         (POWDERBLOW_SCALE_STOP - POWDERBLOW_SCALE_START) * Math.random()) *
-      (ice ? 1.15 : 1) *
-      (1 + turnAmt * 0.25)
+      (ice ? 1.1 : powdery ? 1.35 : 1) *
+      (1 + turnAmt * 0.28)
   );
 
   out.maxLife =
-    (ice ? 0.55 : 0.4) +
-    Math.random() * 0.25 +
+    (ice ? 0.5 : powdery ? 0.55 : 0.4) +
+    Math.random() * 0.28 +
     p.brake * 0.12 +
-    turnAmt * 0.08;
+    turnAmt * 0.1;
   out.life = out.maxLife;
 }
 
@@ -207,7 +222,7 @@ export function SnowSpray({ physicsRef }: { physicsRef: PhysicsRef }) {
     const dt = Math.min(delta, 0.05);
     const p = physicsRef.current;
     const speed01 = Math.min(1, p.speed / MAX_SPEED);
-    const onSnow = p.snowType !== "off";
+    const onSnow = true; // off-piste também joga pó (Etapa 20)
     const moving =
       !p.airborne && !p.grinding && onSnow && Math.abs(p.speed) > 0.4;
 
@@ -248,33 +263,43 @@ export function SnowSpray({ physicsRef }: { physicsRef: PhysicsRef }) {
       speed01 >= TRAIL_BRAKE_MIN_VEL_RATE
         ? 1 + p.brake * 1.4
         : 1;
-    // Sempre um pouco de pó ao deslizar — gelo “se espalha”
-    const glideEmit =
-      moving && (p.snowType === "ice" || p.snowType === "piste_fast")
+    const snowMul =
+      SNOW_SPRAY_MUL[(p.snowType as SnowType) || "packed"] ?? 1;
+    // Volume visual: powder/off joga mais pó; gelo menos partículas (mais chunks)
+    const typeVisual =
+      p.snowType === "powder" || p.snowType === "off"
         ? 1.55
-        : moving
-          ? 1.15
-          : 1;
+        : p.snowType === "slush"
+          ? 1.25
+          : p.snowType === "ice" || p.snowType === "piste_fast"
+            ? 0.65
+            : 1;
+    const glideEmit = moving ? 1.2 : 1;
     /** Carve forte → mais spray nas bermas do sulco */
     const carveEdge =
-      moving && turnAmt > 0.28
-        ? 1 + (turnAmt - 0.28) * 2.4 + p.slip * 0.9
+      moving && turnAmt > 0.22
+        ? 1 + (turnAmt - 0.22) * 2.8 + p.slip * 1.05
         : 1;
+    // taxa ∝ speed × carve × snowType
     const powderRate = moving
       ? Math.min(
-          96,
-          (18 + emitPower * 32 + landPulse.current * 22 + p.spray * 10) *
+          DESCENT_ONLY ? 64 : 120,
+          (22 + emitPower * 38 + landPulse.current * 24 + p.spray * 12) *
             turnEmit *
             brakeEmit *
             glideEmit *
-            carveEdge
+            carveEdge *
+            snowMul *
+            typeVisual *
+            (0.55 + speed01 * 0.9)
         )
       : landPulse.current > 0.05
-        ? 28 * landPulse.current
+        ? 32 * landPulse.current
         : 0;
 
     spawnAcc.current += dt * powderRate;
-    let powderSpawn = Math.min(8, Math.floor(spawnAcc.current));
+    const spawnCap = VFX_SPRAY_SPAWN_CAP;
+    let powderSpawn = Math.min(spawnCap, Math.floor(spawnAcc.current));
     spawnAcc.current -= powderSpawn;
 
     const iceOn =
@@ -287,10 +312,14 @@ export function SnowSpray({ physicsRef }: { physicsRef: PhysicsRef }) {
         p.snowType === "packed");
     const iceSpawn = iceOn
       ? Math.min(
-          5,
+          6,
           1 +
             Math.floor(
-              turnAmt * 2.1 + p.brake * 1.5 + speed01 + p.spray * 0.8 + p.slip * 1.2
+              turnAmt * 2.1 +
+                p.brake * 1.5 +
+                speed01 +
+                p.spray * 0.8 +
+                p.slip * 1.2
             )
         )
       : landPulse.current > 0.2
