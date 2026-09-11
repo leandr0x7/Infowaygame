@@ -274,16 +274,14 @@ export function LoginForm({
         </Button>
 
         <p className="text-center text-sm text-muted">
-
-          Não tem conta?{" "}
-
-          <Link href={cadastroHref} className="text-accent hover:underline">
-
-            Cadastre-se
-
-          </Link>
-
+          Não tem conta?
         </p>
+        <Link
+          href={cadastroHref}
+          className="animate-cadastre-pulse inline-flex w-full items-center justify-center rounded-xl bg-accent px-4 py-3 text-base font-black text-white shadow-lg shadow-accent/30 hover:brightness-110"
+        >
+          Cadastre-se
+        </Link>
 
       </form>
 

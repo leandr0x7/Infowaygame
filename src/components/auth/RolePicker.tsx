@@ -54,12 +54,15 @@ export function RolePicker({ mode }: RolePickerProps) {
         })}
       </div>
       {mode === "login" ? (
-        <p className="text-center text-sm text-muted">
-          Não tem conta?{" "}
-          <Link href="/cadastro" className="text-accent hover:underline">
+        <div className="space-y-2">
+          <p className="text-center text-sm text-muted">Não tem conta?</p>
+          <Link
+            href="/cadastro"
+            className="animate-cadastre-pulse inline-flex w-full items-center justify-center rounded-xl bg-accent px-4 py-3 text-base font-black text-white shadow-lg shadow-accent/30 hover:brightness-110"
+          >
             Cadastre-se
           </Link>
-        </p>
+        </div>
       ) : (
         <p className="text-center text-sm text-muted">
           Já tem conta?{" "}

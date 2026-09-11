@@ -4,6 +4,484 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-11] — Login: Cadastre-se com pulso mais forte
+
+- **O que foi alterado:** `globals.css` — `cadastre-pulse` mais rápido (1.1s), scale 1.08 e glow maior no CTA Cadastre-se (`AuthForms` / `RolePicker`).
+- **Por que foi alterado:** Pedido para o botão chamar mais atenção na tela de login.
+- **Impacto no Sistema:** Só visual no login/role picker.
+
+## [2026-09-10] — Login: botão Cadastre-se pulsando
+
+- **O que foi alterado:** `AuthForms` + `RolePicker` — CTA “Cadastre-se” em botão full-width com animação `animate-cadastre-pulse` em `globals.css`.
+- **Por que foi alterado:** Chamar atenção para novos usuários no login.
+- **Impacto no Sistema:** Só visual na área de auth.
+
+## [2026-09-10] — INFO ICE: caminhos laterais + face ×1.20
+
+- **O que foi alterado:** Blender — deck X ×1.20 (span 237.5→285); props laterais; rotas **Glade L**, **Pista azul R**, **Bowl powder R** (sculpt + pines/tracks/flags + `ZONE_*`); reexport GLB. Código — `TRACK_HALF` 170 / `PISTE_HALF` 34; snow types por rota; waypoints + SVG; colliders `GladePine`/`PowBowlPine`. Doc `PLANO_CAMINHOS_LATERAIS.md`.
+- **Por que foi alterado:** Plano de novos caminhos e expansão lateral sem open-world.
+- **Impacto no Sistema:** Hard refresh `/dev-ice`. Se o `.blend` estava aberto: File → Revert.
+
+## [2026-09-10] — INFO ICE: alongar descida nevada ×1.35
+
+- **O que foi alterado:** Blender — stretch Y ×1.35 na neve (corte Y −348; vila/lago rígidos); deck span 564→737; marker `INFO_ICE_STRETCH_SNOW_135`; reexport `resort-map-root.glb`. Código — `RUN_FINISH` length 874→1141; spawn 211; lift 18s / board −272; waypoints + SVG + fog vale; `ResortMapRoot` fit pelo **deck** (não cena inteira); fix import `EXPLORE_NPC_AHEAD`. Doc `PLANO_ALONGAR_DESCIDA.md`.
+- **Por que foi alterado:** Pedido de pista/descida nevada mais longa sem esticar a cidadizinha.
+- **Impacto no Sistema:** Hard refresh `/dev-ice`. Se o `.blend` já estava aberto: File → Revert.
+
+## [2026-09-10] — INFO ICE: Etapa 22 — pass final + perf mobile (plano fechado)
+
+- **O que foi alterado:** Caps VFX em `DESCENT_ONLY` (spray 48/16, clumps 16, track slots 48); `VFX_TRAIL_SEGMENTS` 28 / `VFX_WAKE_SEGMENTS` 10; wake update a cada 2 frames sem `computeVertexNormals`; spawn cap 6/frame. Plano 1–22 marcado feito + checklist.
+- **Por que foi alterado:** Fechar `PLANO_ESCALA_E_NEVE` com alvo mobile 30+ FPS.
+- **Impacto no Sistema:** Hard refresh. Validar FPS no device; polish manual das refs.
+
+## [2026-09-10] — INFO ICE: redes apagadas de vez + rastros bem visíveis no Blender
+
+- **O que foi alterado:** `MapRoot_Resort.blend` — **delete** das 285 redes (não só hide); `RR_PisteTrack` escala/contraste altos (sulco escuro); reexport GLB; preview `docs/refs/snowboard/escala-pass/no-nets-trails-preview.png`.
+- **Por que foi alterado:** No viewport o hide/stash não parecia mudança; delete + rastros fortes deixam óbvio. Se o Blender já tinha o arquivo aberto, precisa **File → Revert** / reabrir.
+- **Impacto no Sistema:** Hard refresh no jogo também. Cercas madeira do penhasco/crista permanecem.
+
+## [2026-09-10] — INFO ICE: pista por rastros — sem redes de proteção
+
+- **O que foi alterado:** Blender — redes B/A/Alt/Ridge/`RR_Net`/`SafetyNet` movidas para `COL_NETS_STASH` (ocultas); rastros `RR_PisteTrack` reforçados (material sulco + escala); reexport GLB. Runtime — `ResortMapRoot` esconde redes residuais e pinta tracks como rastros de outros skiers; `propColliders` ignora nets.
+- **Por que foi alterado:** Pedido do jogador — caminho = rastros na neve, não redes de proteção.
+- **Impacto no Sistema:** Hard refresh. Cercas de madeira no penhasco mantidas.
+
+## [2026-09-10] — INFO ICE: Etapa 21 — corduroy / groomers legíveis
+
+- **O que foi alterado:** `ResortMapRoot` — faixas corduroy no vertex color do eixo + material dos `RR_PisteTrack` realçado. Blender — 5× `RE_GroomCat_*` mid laterais (`COL_ZONE_GROOM`); reexport GLB. `sampleGroomerEnvelope` alongado no mapa resort.
+- **Por que foi alterado:** `PLANO_ESCALA_E_NEVE` Etapa 21 — leitura “pista tratada” (`gma-09`) vs powder fora; snowcat parado nas laterais.
+- **Impacto no Sistema:** Hard refresh. Próximo: Etapa 22 (pass final + perf).
+
+## [2026-09-10] — INFO ICE: Etapa 20 — tipos de neve jogáveis
+
+- **O que foi alterado:** `sampleSnowTypeResort` (eixo \|x\| + steep/fbm); `SURFACE_FRICTION` / `SNOW_GRIP` / `SNOW_YAW_DAMP` / spray / `SNOW_TRAIL_WIDTH` / `SNOW_WAKE_DEPTH` recalibrados; física usa yaw-damp por tipo; CarveTrail/SnowWake/SnowSpray ligados aos muls; off-piste também gera spray.
+- **Por que foi alterado:** `PLANO_ESCALA_E_NEVE` Etapa 20 — powder vs ice vs packed legíveis no feeling e no VFX.
+- **Impacto no Sistema:** Hard refresh. Centro = packed/piste_fast; laterais = powder; gelo = slide.
+
+## [2026-09-10] — INFO ICE: Etapa 19 — árvore reage ao impacto
+
+- **O que foi alterado:** `lib/treeReaction.ts` + `TreeReaction` — Pine/Forest lean/spring 0,3–0,65 s ao hit hard; shake câmera 0,35–0,6; soft (bush/bench) quase sem freio. Registro no `propColliders` / `GameCanvas`.
+- **Por que foi alterado:** `PLANO_ESCALA_E_NEVE` Etapa 19 — feedback tátil sem derrubar árvore.
+- **Impacto no Sistema:** Hard refresh; colidir com pinheiro na mata lateral.
+
+## [2026-09-10] — INFO ICE: Etapa 18 — wake / sulco vivo sob a prancha
+
+- **O que foi alterado:** Novo `SnowWake.tsx` — canal + bermas sob a board e ribbon atrás com afundamento (cede) que some ~2,8 s; largura/depth por snowType. Ligado em `GameCanvas` junto do carve trail.
+- **Por que foi alterado:** `PLANO_ESCALA_E_NEVE` Etapa 18 — feedback de neve local sem world-paint permanente.
+- **Impacto no Sistema:** Hard refresh. Próximo: Etapa 19 (árvore reage ao hit).
+
+## [2026-09-10] — INFO ICE: Etapa 17 — spray + neve saindo do chão
+
+- **O que foi alterado:** `SnowSpray` — partículas nascem no contato sob a board e sobem; taxa ∝ speed × carve × `SNOW_SPRAY_MUL` (powder↑, ice↓); pool powder 64→96. `constants` — mul de spray recalibrado para feedback visual.
+- **Por que foi alterado:** `PLANO_ESCALA_E_NEVE` Etapa 17 — ao virar/frear, neve levanta do chão e cai.
+- **Impacto no Sistema:** Hard refresh. Próximo: Etapa 18 wake local sob a board.
+
+## [2026-09-10] — INFO ICE: Etapa 16 — carve trail no Explorar
+
+- **O que foi alterado:** `CarveTrail` religado em `GameCanvas`; sulco contínuo com fade ~4 s, largura ↑ em powder / ↓ em gelo; cor de sulco neve (não cyan arcade).
+- **Por que foi alterado:** `PLANO_ESCALA_E_NEVE` Etapa 16 — rastro legível atrás da prancha no Explorar.
+- **Impacto no Sistema:** Hard refresh; sulco aparece ao carvear/andar.
+
+## [2026-09-10] — INFO ICE: Etapa 15 — neve fofa (look)
+
+- **O que foi alterado:** `ResortMapRoot` — deck com `MeshPhysicalMaterial` (sheen, roughness 0.97, clearcoat leve, normals suaves); vertex colors pista packed vs powder off-piste + micro-grain. `MountainSun` — luz um pouco mais alta/difusa.
+- **Por que foi alterado:** `PLANO_ESCALA_E_NEVE` Etapa 15 — neve sem look de plástico chapado.
+- **Impacto no Sistema:** Hard refresh. Próximo: Etapa 16 carve trail.
+
+## [2026-09-10] — INFO ICE: Etapa 14 — vila + lago densos
+
+- **O que foi alterado:** Blender — densificar `COL_TOWN` (+9 `RT_Chalet_D*`, 4 `RT_Road_*`, 10 `RT_Lamp_*`, racks/snowcat/bancos/arbustos) e `COL_ZONE_LAKE` (10 `RE_LakeShore_*`, 14 `RE_LakeFloe_*`, floes RI_* do lago na coleção); reexport GLB. `propColliders`: road/shore/floe walkable; lamp/bush/bench soft. Script `scripts/tmp-etapa14-town-lake.py`.
+- **Por que foi alterado:** `PLANO_ESCALA_E_NEVE` Etapa 14 — mood vila/lago (`gma-03`/`04`/`11`) sem wake jogável.
+- **Impacto no Sistema:** Hard refresh. Bloco II (9–14) fechado; próximo = Etapa 15 neve fofa.
+
+## [2026-09-10] — INFO ICE: limpeza de duplicatas no mapa Blender
+
+- **O que foi alterado:** `MapRoot_Resort.blend` — removidos `BLOCK_Peak_*.002` (picos duplicados sobrepostos), `RouteSign_Mesh.001`, `Mountain_Group_2` + `RootNode` (import lixo em Z~5800); stash de cercas oculto; masters de template ocultos; reexport `resort-map-root.glb`.
+- **Por que foi alterado:** Duplicação acidental do mapa (picos um em cima do outro) gerando z-fighting / silhueta dobrada.
+- **Impacto no Sistema:** Hard refresh. Só uma camada de peaks canônicos.
+
+## [2026-09-09] — INFO ICE: Etapa 13 — park mid-size + kicker impulso leve
+
+- **O que foi alterado:** Blender — `RE_ParkBox_2`, `RE_ParkRail_1`, `RE_ParkKicker_1` (+2 flags) em `COL_ZONE_PARK`; lip nos kickers; reexport GLB. Código — `mapGrindRails` registra kickers + `sampleMapRampBoost`; `sampleRampBoost` no mapa; impulso leve (`~0.67–0.73× JUMP`) em `useSnowboardPhysics`.
+- **Por que foi alterado:** `PLANO_ESCALA_E_NEVE` Etapa 13 — park mid-size legível (`gma-07`) com grind extra e rampa jogável.
+- **Impacto no Sistema:** Hard refresh. Kickers do GLB passam a lançar no Explorar.
+
+## [2026-09-09] — INFO ICE: Etapa 12 — face alternativa 2 (liga no hub)
+
+- **O que foi alterado:** Blender — 2º corredor em `COL_ZONE_ALTFACE` (`RE_Alt2Net*` / `RE_Alt2Flag_*`, funil X 33–43 → 18–28, Y 58→−98); `ZONE_ALTFACE_2` + `ZONE_ALTFACE_MERGE`; 3 pinheiros mid afastados; reexport GLB. Waypoint **Face 2**. `propColliders`: `RE_AltNet` / `Alt2Net` → netB.
+- **Por que foi alterado:** `PLANO_ESCALA_E_NEVE` Etapa 12 — segunda linha aberta com B-net + flags, merge na bancada/hub, eixo limpo.
+- **Impacto no Sistema:** Hard refresh. Escolha de linha direita sem labirinto.
+
+## [2026-09-09] — INFO ICE: Etapa 11 — mata densa lateral (manchas)
+
+- **O que foi alterado:** Blender — 114 pinheiros `RE_Forest_*` em 22 clusters (`COL_ZONE_FOREST`); laterais `|x|≥26` (eixo limpo); `ZONE_FOREST_L/R`; reexport GLB. Waypoint **Mata**.
+- **Por que foi alterado:** `PLANO_ESCALA_E_NEVE` Etapa 11 — laterais tipo `gma-06` em manchas (não fila), sem sujar o meio da pista.
+- **Impacto no Sistema:** Hard refresh. Colisão hard via `Pine|Forest` em `propColliders`.
+
+## [2026-09-09] — INFO ICE: Etapa 10 — crista longa + névoa de vale
+
+- **O que foi alterado:** Blender — ridge spine Y +10→−275 (~2×); `RE_RidgeFence/Net_EXT_*`, A-nets, 8 flags; `ZONE_RIDGE_IN/OUT/MID`; reexport GLB. Código — `ExploreValleyFog` (near/far densos no mid-vale); waypoint Crista t≈0.28; mapa SVG alongado.
+- **Por que foi alterado:** `PLANO_ESCALA_E_NEVE` Etapa 10 — corredor de crista longo com bandeiras e haze tipo `gma-08`.
+- **Impacto no Sistema:** Hard refresh. Névoa aumenta no meio da descida; crista à esquerda do eixo.
+
+## [2026-09-09] — INFO ICE: Etapa 9 — penhasco principal (cliff ride)
+
+- **O que foi alterado:** Blender — drop-off esquerdo (shelf X −48…−72, queda além −72, Y −40…−210); `COL_ZONE_CLIFF` com cercas madeira, A-nets, B-nets de retorno; empties `ZONE_CLIFF_IN/OUT/DROP`; reexport GLB. Código — sair da malha vira queda (sem undo/parede), exceto fim de pista lento; waypoint/mapa **Penhasco**.
+- **Por que foi alterado:** `PLANO_ESCALA_E_NEVE` Etapa 9 — cliff ride legível tipo `gma-02`/`08`, madeira só no penhasco, retorno ao eixo.
+- **Impacto no Sistema:** Hard refresh. Ir à esquerda no mid → penhasco; sair da prateleira = queda no vazio.
+
+## [2026-09-09] — INFO ICE: Etapa 8 — pass de escala (prints + GLB)
+
+- **O que foi alterado:** Prints EEVEE `docs/refs/snowboard/escala-pass/01–04` (cume, mid, íngreme, vila) + README; reexport `resort-map-root.glb`; script `scripts/pass-escala.mjs`; `window.__INFO_ICE_WARP` no `GameCanvas` (dev).
+- **Por que foi alterado:** `PLANO_ESCALA_E_NEVE` Etapa 8 — fechar Bloco I com evidência visual antes de penhascos (Bloco II).
+- **Impacto no Sistema:** Só docs/assets + sonda dev. Revisar prints e seguir Etapa 9 se aprovado.
+
+## [2026-09-09] — INFO ICE: Etapa 7 — waypoints + mapa alinhados ao terreno
+
+- **O que foi alterado:** `routeWaypoints.ts` — marcos `t` sincronizados com empties `ZONE_*` (Bowl, Face, Crista, Park, Bancada, Íngreme, Respiro, Base, Vila, Lago); `MAP_LABEL_IDS`. `ResortMap.tsx` — zonas SVG (ridge/park/steep/breath) + texto do lobby atualizado.
+- **Por que foi alterado:** `PLANO_ESCALA_E_NEVE` Etapa 7 — HUD/lobby devem refletir a montanha pós-escala (1–6).
+- **Impacto no Sistema:** Sem GLB. Hard refresh no lobby → Mapa e no HUD → Mapa.
+
+## [2026-09-09] — INFO ICE: Etapa 6 — marcações no comprimento novo
+
+- **O que foi alterado:** Blender — B-nets fill ao longo do run; A-nets extras no íngreme (bordas ±24); postes/placas laterais; poles com `matrix_world` sincronizado (estavam no origin); RouteSigns fora do eixo; eixo limpo; coleção `COL_ROUTE_SCALE_FILL`; reexport GLB.
+- **Por que foi alterado:** `PLANO_ESCALA_E_NEVE` Etapa 6 — após alongar/alargar, o caminho por marcações precisa cobrir o deck novo sem sujar o meio.
+- **Impacto no Sistema:** Hard refresh. Colisão soft/hard das nets/postes via `propColliders` como antes.
+
+## [2026-09-09] — INFO ICE: Etapa 5 — silhueta de fundo + haze de vale
+
+- **O que foi alterado:** Blender — 8 picos `FAR_Peak_*` (laterais, back, vale) em `COL_FAR_SILHOUETTE`; reexport GLB. Código — hint `FAR_Peak`; material mais claro sem sombra; fog Explorar `#c2d4e8` near 160 / far 980.
+- **Por que foi alterado:** `PLANO_ESCALA_E_NEVE` Etapa 5 — overview tipo `gma-08` (massa distante + névoa), sem colisão.
+- **Impacto no Sistema:** Hard refresh. Far peaks não entram em `propColliders` (só look).
+
+## [2026-09-09] — INFO ICE: Etapa 4 — íngreme longo + platô de respiro
+
+- **O que foi alterado:** Blender — rampa íngreme contínua Y −130→−255 (~125 m, drop/m≈0.22); platô de respiro −300→−360 antes da vila; empties `ZONE_STEEP_IN/OUT`, `ZONE_BREATHER`; reexport GLB. Código — waypoint **Respiro**; Íngreme em t≈0.62.
+- **Por que foi alterado:** `PLANO_ESCALA_E_NEVE` Etapa 4 — sensação de queda real e alívio antes da cidadizinha.
+- **Impacto no Sistema:** Hard refresh. HUD mostra marco Respiro após o íngreme.
+
+## [2026-09-09] — INFO ICE: Etapa 3 — bowls e bancadas no deck
+
+- **O que foi alterado:** Blender — 4 bowls laterais (prof. ~4–5 m) + 2 bancadas suaves tipo `gma-10` no `BLOCK_MountainDeck`; empties `ZONE_BOWL_0…3` / `ZONE_BENCH_0…1` em `COL_ZONE_BOWLS`; reexport GLB.
+- **Por que foi alterado:** `PLANO_ESCALA_E_NEVE` Etapa 3 — silhueta que respira e linhas laterais sem entupir o eixo.
+- **Impacto no Sistema:** Hard refresh. Raycast segue no deck único; sem mudança de scroll/constants.
+
+## [2026-09-09] — INFO ICE: Etapa 2 — alargar a face ×1.25
+
+- **O que foi alterado:** Blender — deck/peaks stretch X ×1.25 (span 190→237.5); peaks L/R mais afastados; props/empties laterais; reexport GLB. Código — `TRACK_HALF_WIDTH` 120→145; `PISTE_HALF_WIDTH` 22→28.
+- **Por que foi alterado:** `PLANO_ESCALA_E_NEVE` Etapa 2 — face aberta tipo `gma-01`/`06`, não corredor.
+- **Impacto no Sistema:** Hard refresh. Física permite mais lateral; eixo continua limpo (props só escalados do centro).
+
+## [2026-09-09] — INFO ICE: Etapa 1 — alongar deck ×1.3 (escala downhill)
+
+- **O que foi alterado:** Blender — `BLOCK_MountainDeck` + peaks stretch Y ×1.3 a partir do cume (Y 145); props/empties reposicionados; 2 platôs intermediários leves; reexport `resort-map-root.glb`. Código — `RUN_FINISH` 672→874; `RIDE_SPAWN` 181; `LIFT_DURATION` 14s; zona lift `−208`.
+- **Por que foi alterado:** `PLANO_ESCALA_E_NEVE` Etapa 1 — descida mais longa sem open-world.
+- **Impacto no Sistema:** Hard refresh (GLB maior ~4.4 MB). Waypoints por `t` relativos continuam válidos.
+
+## [2026-09-09] — INFO ICE: Plano 22 etapas — escala, penhascos e neve viva
+
+- **O que foi alterado:** Novo `docs/PLANO_ESCALA_E_NEVE.md` (22 etapas: alongar/alargar mapa, penhascos/crista/mata/park/vila, neve fofa, rastro, spray/deslocamento, árvore reage); links em `PLANO_MAPA.md` e `PLANO_EXPANSAO.md`.
+- **Por que foi alterado:** Próximo ciclo pós A–E — aproximar refs GMA e aumentar tamanho, com feedback de neve pedido (rastro, neve que sai do chão, hit em árvore).
+- **Impacto no Sistema:** Só documentação; execução começa na Etapa 1 (alongar deck).
+
+## [2026-09-09] — INFO ICE: Polish E2 — grind jogável no park do mapa
+
+- **O que foi alterado:** `lib/mapGrindRails.ts` (registro AABB de `RE_ParkBox_*` / `RE_ParkRail_*`); `ResortMapRoot` registra/limpa; `sampleGrindRail` usa o mapa quando `RESORT_MAP_GLB`; `propColliders` não trata box/rail como hard (libera o grind).
+- **Por que foi alterado:** Critério E2 “box grindável” — o park visual já existia; faltava sample de trilho alinhado ao GLB (o procedural estava vazio em `DESCENT_ONLY`).
+- **Impacto no Sistema:** No hub/park, aproximar box/rail com velocidade ≥ `GRIND_MIN_SPEED` entra em grind. Hard refresh se o GLB já estava em cache.
+
+## [2026-09-09] — INFO ICE: Fase E5 — mapa da nossa descida (lobby + HUD)
+
+- **O que foi alterado:** `ResortMap.tsx` redesenhado com `ROUTE_WAYPOINTS` (cume, park, crista, hub, lift, vila, lago); `LobbyScreen` aba Mapa no Explorar sem seletor de linha; `ExploreHUD` ganha botão/minimapa in-game; docs E5 marcados feitos.
+- **Por que foi alterado:** Última entrega do `PLANO_EXPANSAO` Fase E — orientação espacial da *nossa* montanha (não o mapa genérico GMA antigo).
+- **Impacto no Sistema:** Lobby → Mapa; in-run → botão Mapa. Só visual/orientação; sem score.
+
+## [2026-09-09] — INFO ICE: Fase E — crista, park, lago e face alternativa
+
+- **O que foi alterado:** Blender — `COL_ZONE_RIDGE` (redes A + cercas + zonas IN/OUT); `COL_ZONE_PARK` (2 boxes + rail + kicker no hub); `COL_ZONE_LAKE` (lâmina de gelo + floes na vila); `COL_ZONE_ALTFACE` (corredor B-net paralelo); reexport GLB. Código — waypoints Face aberta / Park / Crista / Lago; `propColliders` para Lake/Park/Ridge.
+- **Por que foi alterado:** `PLANO_EXPANSAO` Fase E — ramificações laterais sem substituir a pista principal. Park grindável full fica para polish futuro (visual+colisão agora).
+- **Impacto no Sistema:** Hard refresh + Explorar; HUD marca as novas zonas. Ciclo A–E do plano de expansão concluído.
+
+## [2026-09-09] — INFO ICE: Fase D — NPCs esquiando + fila na vila
+
+- **O que foi alterado:** `ExploreNpcs` + `config/exploreNpcs.ts` (6 riders em lanes ±2–6 m, recycle ahead/behind; 6 estáticos na base/lift); `lib/npcColliders.ts` + soft bump na física; montado no `GameCanvas` com `RESORT_MAP_GLB`; Blender `COL_NPC` (`NPC_Path_*`, `NPC_Stand_*`) + reexport GLB.
+- **Por que foi alterado:** `PLANO_EXPANSAO` Fase D — pista viva sem lotar o eixo.
+- **Impacto no Sistema:** Hard refresh + Explorar. Próximo: Fase E (cenários laterais).
+
+## [2026-09-09] — INFO ICE: Fase C — teleférico jogável base → cume
+
+- **O que foi alterado:** Blender — `COL_LIFT_LINE` (12 pylons + gondolas + cabos), empties `ZONE_LIFT_BOARD`/`ZONE_LIFT_TOP`; reexport GLB. Código — `config/liftStation.ts` (zona de embarque na lateral da vila); `LiftRide` usa `sampleGroundSurfaceY` + destino `RIDE_SPAWN_SCROLL`; montado no `GameCanvas`; `ExploreHUD` com **Pegar teleférico** / status “Subindo”; `LIFT_DURATION_SEC=11`; reset da física não roda ao desembarcar do lift.
+- **Por que foi alterado:** `PLANO_EXPANSAO` Fase C — loop explorar (desce → sobe no teleférico).
+- **Impacto no Sistema:** Hard refresh; desça até a cidadizinha, aproxime da direita (pylons) e toque em Pegar teleférico. Próximo: Fase D (NPCs).
+
+## [2026-09-09] — INFO ICE: Fase B — cidadizinha + cabanas laterais
+
+- **O que foi alterado:** Blender — `COL_TOWN` com rua em L no platô (`RT_Chalet*`/`RT_Lodge`/`RT_Ticket`/`RT_Bench*`/`RT_Kiosk`); `COL_MID_CABINS` com 5 `RM_Cabin_*` fora do corredor; materiais `Town_Wood` / `Town_SnowRoof`; snap no deck; reexport `resort-map-root.glb` + save `.blend`. Código — `propColliders` reconhece `RT_`/`RM_Cabin`/`Cabin`/`Kiosk`.
+- **Por que foi alterado:** `PLANO_EXPANSAO` Fase B — pista desemboca numa vila legível.
+- **Impacto no Sistema:** Hard refresh + Explorar até o fim. Próximo: Fase C (elevador jogável).
+
+## [2026-09-09] — INFO ICE: Fase A — mapa alongado + elevações + platô da cidadizinha
+
+- **O que foi alterado:** Blender `MapRoot_Resort.blend` — deck/peaks ×1.4 no downhill; bowls/lombadas no meio; trecho íngreme; platô quase plano no fim (`ZONE_TOWN`); nets coladas no solo; rastros refeitos; removido deck duplicado não-esticado; reexport `resort-map-root.glb`. Código — `RUN_FINISH_SCROLL` 480→672, `RIDE_SPAWN_SCROLL` 158, `RIDE_END` ajustado; waypoints com Íngreme + Cidadizinha.
+- **Por que foi alterado:** Início do `PLANO_EXPANSAO` Fase A (fundação antes de casas/lift/NPCs).
+- **Impacto no Sistema:** Hard refresh + Explorar. Próximo: Fase B (casas na vila).
+
+## [2026-09-09] — INFO ICE: plano de expansão (pista → cidadizinha)
+
+- **O que foi alterado:** Novo `docs` `src/features/snowboard-game/docs/PLANO_EXPANSAO.md` (fases A–E: relevo, vila, elevador, NPCs, cenários); link no `PLANO_MAPA.md`.
+- **Por que foi alterado:** Alinhar próximo ciclo: casas, NPCs, lift de volta, mapa maior, elevações, cidadizinha no fim — com refs GMA/resort-pass.
+- **Impacto no Sistema:** Só documentação; implementação começa na Fase A (Blender).
+
+## [2026-09-09] — INFO ICE: limpa eixo da pista + rastros de prancha + placas laterais
+
+- **O que foi alterado:** Blender — escondeu `RR_Pole*` do corredor; moveu `RR_Sign*` para fora das redes; gerou `RR_PisteTrack*` (5 faixas paralelas ao longo da rota); reexport `resort-map-root.glb` + save `.blend`. Runtime — waypoints/`RouteMarkers` com `x` lateral (±8/9), fora do meio.
+- **Por que foi alterado:** Pedido — sem cones/placas no meio; placas nas laterais; visual de caminho já “usado” por várias pranchas.
+- **Impacto no Sistema:** Hard refresh + Explorar.
+
+## [2026-09-09] — INFO ICE: B/A-nets na pista + colisão de props + .blend salvo
+
+- **O que foi alterado:**
+  - Blender: cercas de madeira da rota → stash `COL_FENCE_CLIFF_STASH`; laterais com `RR_BNet*` (~2 m) e `RR_ANet*` (trechos externos); `RR_CliffFence*` nas laterais dos penhascos; limpeza de props no eixo da pista; salvo `MapRoot_Resort.blend` + reexport `resort-map-root.glb`.
+  - Runtime: `lib/propColliders.ts` + registro em `ResortMapRoot`; física reage a hard/net (empurrão, freio, shake).
+- **Por que foi alterado:** Refs de esqui — delimitar com redes (não cerca de madeira); madeira só em penhasco; colisão em casa/árvore/estrutura.
+- **Impacto no Sistema:** Hard refresh + Explorar. Abrir o `.blend` no Blender daqui pra frente (não depende mais só do Temp).
+
+## [2026-09-09] — INFO ICE: mapa completo Blender (`resort-map-root.glb`)
+
+- **O que foi alterado:** `config/resortMap.ts` aponta para `resort-map-root.glb` (em vez do deck leve); `ResortMapRoot` mantém materiais originais dos props e só restila neve/picos; raycast continua exclusivo no `BLOCK_MountainDeck`; `PLANO_MAPA` atualizado.
+- **Por que foi alterado:** Com o render corrigido, o root (~37 meshes / ~730 KB) é viável — lodge, lift, árvores, rota e hub voltam a aparecer.
+- **Impacto no Sistema:** Hard refresh + Explorar. `GlacierDressing` continua off.
+
+## [2026-09-08] — INFO ICE: fim da cena vazia — render manual, largada e limites do mapa
+
+- **O que foi alterado:**
+  - `GameCanvas` — novo `WorldRender` (`useFrame(..., 2)` chamando `gl.render`). A física usa `useFrame(..., 1)`; com renderPriority > 0 o R3F desliga o render automático e quem desenhava era o `EffectComposer` do `PostFX`, removido na refatoração → 0 draw calls.
+  - `GameCanvas` — luz recalibrada (ambient 0.12 / hemi 0.28 / sol rasante 1.35), `toneMappingExposure 0.78`, fog 240→1400; `GltfErrorBoundary` também no mapa e no céu; sonda `window.__INFO_ICE_DBG()` só fora de produção.
+  - `constants.ts` — `RIDE_SPAWN_SCROLL = 138` (cume tem platô plano até ~120, onde a gravidade não vence o arrasto), `RIDE_END_SCROLL = RUN_FINISH_SCROLL - 14`, `CAM_BEHIND_PHI_DEG` 45° → 26°.
+  - `useSnowboardPhysics` — largada só depois de `isTerrainReady()`; clamp do scroll no fim da malha; se o raycast sai da malha, desfaz o passo em vez de despencar.
+  - `ResortMapRoot` — deck com `flatShading` + cor por vértice (inclinação/altura); piso de espera centrado na largada.
+  - `Player` — `ContactShadows` (do drei) trocado por disco com `fog={false}`: o fog tingia o plano da sombra e virava um retângulo claro na neve.
+  - `terrainRaycast` — `isTerrainReady()` / `terrainMeshCount()`.
+  - Novos: `scripts/dbg-snowboard.mjs` (teste automatizado em Chrome headless), `scripts/dbg-deck-line.mjs` (perfil de altura do deck), `src/app/dev-ice/page.tsx` (rota de teste, `null` em produção).
+- **Por que foi alterado:** A tela azul com HUD vivo não era contexto perdido nem GLTF: a cena montava (20 meshes, câmera correta) mas `renderer.info.render.calls` era 0 — ninguém chamava `gl.render`. Achado com sonda de runtime + Chrome headless.
+- **Impacto no Sistema:** Nada de produção novo (a rota `/dev-ice` e a sonda só existem em dev). Para rodar o teste: `npm run dev`, `npm i --no-save puppeteer-core`, `node scripts/dbg-snowboard.mjs` — screenshots e veredito em `.debug/` (git-ignored). Resultado: render, descida completa (scroll 138 → 548), avanço, remount após Sair, física finita, sem queda no vazio, sem erros de console.
+
+## [2026-09-08] — INFO ICE: explorador limpo — mapa Blender + waypoints + céu HDRI
+
+- **O que foi alterado:** `RESORT_MAP_GLB=true` (`resort-deck.glb`); `GameCanvas` mínimo (mapa/player/câmera/luz/céu); sem LobbyPreview3D no sandbox; `ExploreHUD` (Sair + próximo marco, sem pontos/km/meta); `routeWaypoints` + `RouteMarkers`; HDRI Poly Haven em `public/textures/sky/explore-sky.hdr` + `ExploreSky`; física sandbox sem score/challenge/freio de finish; removido PostFX no Play.
+- **Por que foi alterado:** Refatoração — tela não renderizava com legado dual-Canvas + HUD + mapa desligado; jogo limpo só para explorar o mapa.
+- **Impacto no Sistema:** Hard refresh `/jogo/snowboard` → TOQUE PARA EXPLORAR. FreerideHUD legado permanece no repo mas não monta.
+
+## [2026-09-08] — INFO ICE: checklist tela branca (GLTF/câmera/luz/loop)
+
+- **O que foi alterado:** Removida instrumentação de debug; `GltfErrorBoundary` em Player/WorldEntities (falha GLTF não mata a pista); confirmado `far=3000` + `CAM_FAR`, luzes ambient/hemi/dir já presentes; mantido fix `isContextLost` no contexto WebGL.
+- **Por que foi alterado:** Checklist clássico Three.js — no nosso caso o crash era no `onCreated` (equiv. item 4); itens 2–3 já ok; item 1 reforçado com boundary.
+- **Impacto no Sistema:** Hard refresh + Play em `/jogo/snowboard`.
+
+## [2026-09-08] — INFO ICE: fix crash onCreated (tela branca)
+
+- **O que foi alterado:** `GameCanvas.onCreated` — não chama mais `gl.isContextLost()` no Renderer (não existe no Three atual; usa `getContext().isContextLost()`); `LobbyPreview3D` só `dispose()` sem forçar `WEBGL_lose_context` (driver não suporte).
+- **Por que foi alterado:** Runtime: `Uncaught TypeError: gl.isContextLost is not a function` abortava o setup do Canvas → tela só clear-color.
+- **Impacto no Sistema:** Hard refresh em `/jogo/snowboard` e Play de novo.
+
+## [2026-09-07] — INFO ICE: fix tela branca — dual WebGL Context Lost
+
+- **O que foi alterado:** `SnowboardGame` atrasa `GameCanvas` ~180ms após Play (lobby Canvas some primeiro); `LobbyPreview3D` dá `dispose` + `loseContext` no unmount; `preload.ts` só loadout (não catálogo inteiro) + `clearSnowboardGltfCache` após contextlost; `GameCanvas` remount com limpeza de cache e dpr/antialias leves; removidos preloads de módulo em `SnowboardBoard`.
+- **Por que foi alterado:** Causa real da tela azul/branca com HUD/km/h vivos: `THREE.WebGLRenderer: Context Lost` ao montar o Canvas do jogo no mesmo commit em que o LobbyPreview ainda existia (2 contextos). Render para; `useFrame`/física seguem.
+- **Impacto no Sistema:** Hard refresh em `/jogo/snowboard`. Flags `RESORT_MAP_GLB`/`GLACIER_DRESSING` continuam `false` (pista procedural).
+
+## [2026-09-07] — INFO ICE: varredura — Context Lost (não era falta de export GLB)
+
+- **O que foi alterado:** Diagnóstico: `WebGL Context Lost` + `Textures/colormap.png` faltando em boards; preloads em massa (GlacierDressing/Kenney); 2 Canvas no lobby (preview+loja). Fixes: `RESORT_MAP_GLB=false` + `GLACIER_DRESSING=false` (pista procedural estável); remount Canvas em contextlost; 1 canvas no lobby; colormap copiado; preloads agressivos removidos; Suspense no dressing; guard NaN na câmera.
+- **Por que foi alterado:** Tela azul com HUD/km/h vivos = GPU morta, não “mapa não exportado”. Bug anterior ao MapRoot completo.
+- **Impacto no Sistema:** Jogo deve renderizar neve procedural de novo. Mapa Blender (`resort-deck.glb`) reativa depois com `RESORT_MAP_GLB=true` (sem exportar o mapa inteiro).
+
+## [2026-09-07] — INFO ICE: fix Context Lost — mapa leve (só deck)
+
+- **O que foi alterado:** Causa: `WebGL Context Lost` ao carregar `resort-map-root.glb` (~1100 meshes). Novo `resort-deck.glb` (deck+3 peaks); `ResortMapRoot` usa materiais simples sem texturas.
+- **Por que foi alterado:** Tela azul clara = clear color com GPU morta; física seguia no CPU (km/h).
+- **Impacto no Sistema:** Props (cercas/hub) ficam para uma 2ª camada depois. Hard refresh.
+
+## [2026-09-07] — INFO ICE: tela azul — Canvas fullscreen + mapa sem suspender cena
+
+- **O que foi alterado:** `GameCanvas` `absolute inset-0` + clearColor opaco; `ResortMapRoot` Suspense próprio + fallback plano; esconde meshes não essenciais (~1k draws); luz fill; Player em Suspense separado.
+- **Por que foi alterado:** HUD rodava sobre `bg-slate-950` — cena 3D não aparecia (suspend/GLB pesado / canvas sem fill).
+- **Impacto no Sistema:** Recarregar hard a página do snowboard.
+
+## [2026-09-07] — INFO ICE: fix tela azul do mapa resort
+
+- **O que foi alterado:** `ResortMapRoot` — calibração por AABB sem `scale.z` negativo (rotY π); `terrainRaycast` origem/far maiores + `updateMatrixWorld` antes do hit.
+- **Por que foi alterado:** Tela só azul escuro — mapa/personagem fora da visão / raycast quebrado pelo scale negativo.
+- **Impacto no Sistema:** Recarregar `/jogo/snowboard` após o hot-reload.
+
+## [2026-09-07] — INFO ICE: MapRoot_Resort no jogo (esticado)
+
+- **O que foi alterado:** Export `public/models/environment/glacier/resort-map-root.glb`; flag `RESORT_MAP_GLB`; `ResortMapRoot.tsx` + `config/resortMap.ts`; `ProceduralSlope` troca chunks/dressing pelo GLB; `terrainRaycast` devolve normal; física usa normal do deck; preload/céu alpine.
+- **Por que foi alterado:** Trocar o mapa procedural pelo mapa Blender, esticado START→FINISH (~480 / span 310).
+- **Impacto no Sistema:** Superfície jogável = mesh Blender. Desligar: `RESORT_MAP_GLB = false` em `constants.ts`.
+
+## [2026-09-07] — INFO ICE mapa: etapa 12 pass + export GLBs
+
+- **O que foi alterado:** Pass visual (snap Z hub/base); 5 prints em `docs/refs/snowboard/resort-pass/`; export GLB dos masters (shelter, rack, flags, snowcat, chalet, ticket, bench, lodge, pylon, gondola, route-sign, peaks) + refresh cercas/postes/rede em `public/models/environment/glacier/`. `PLANO_MAPA.md` — 12/12.
+- **Por que foi alterado:** Fechar o ciclo Blender-first do mapa resort (prints + kit reutilizável).
+- **Impacto no Sistema:** Assets novos no `public/`; jogo ainda não wired. Próximo (quando quiser): integrar kit no runtime.
+
+## [2026-09-07] — INFO ICE mapa: etapas 10–11 hub/base + atmosfera
+
+- **O que foi alterado:** Blender `COL_RESORT_HUB` (chalés, ticket, benches, flags em Z7) + `COL_RESORT_BASE` (lodge, ticket, racks, snowcat, 4 pylons + cabos + gondolas em Z8) + `COL_RESORT_ATMO` (sun key, fill sky, rim, world azul-haze). Docs: progresso 10–11.
+- **Por que foi alterado:** Seguir o plano — crescer áreas de hub e base após o cume; atmosfera de resort.
+- **Impacto no Sistema:** Só Blender/docs. Próximo: etapa 12 pass visual + export GLBs.
+
+## [2026-09-07] — INFO ICE mapa: cercas da rota realinhadas à tangente
+
+- **O que foi alterado:** Blender `COL_RESORT_ROUTE` — cercas/redes reconstruídas em duas bordas paralelas (L/R, half≈5m) ao longo da polilinha dos postes: yaw = tangente do caminho, espaçamento contínuo (~3.2m); redes nos trechos íngremes.
+- **Por que foi alterado:** Feedback: caminho trilhado, mas várias cercas estavam de lado / abertas em vez de retas formando o corredor.
+- **Impacto no Sistema:** Só Blender. Sem mudança de código do jogo.
+
+## [2026-09-07] — INFO ICE mapa: etapa 9 marcos de cume
+
+- **O que foi alterado:** Blender `COL_RESORT_SUMMIT` — masters low-poly (shelter, ski rack, flags R/B, snowcat) + placements no hub alto ao lado do início da rota (`RS_*`); seed de rack em `Z1_Cume`. Docs: progresso etapa 9.
+- **Por que foi alterado:** Próxima etapa do plano — marcar o cume como área, mantendo face aberta e caminho por marcações.
+- **Impacto no Sistema:** Só Blender/docs. Próximo: etapa 10 hub + base.
+
+## [2026-09-07] — INFO ICE mapa: lógica gravada + etapa 8 marcações de rota
+
+- **O que foi alterado:** `PLANO_MAPA.md` / `REF_*` — lógica permanente (crescer áreas, alto→baixo, íngreme/suave, caminho=marcações); Blender `COL_RESORT_ROUTE` (~138): postes, cercas, redes (trechos íngremes), placas ao longo da polilinha cume→base.
+- **Por que foi alterado:** Confirmar entendimento + executar etapa 8.
+- **Impacto no Sistema:** Só Blender/docs. Próximo: etapa 9 marcos de cume.
+
+## [2026-09-07] — INFO ICE mapa: face aberta (anti-vale) + escala ↑
+
+- **O que foi alterado:** Deck rebuild **sem corredor** (removido `PisteRibbon`); mapa maior (~190×310); zonas/laterais/gelo **espalhados**; scatter no campo aberto; princípio no `PLANO_MAPA.md`: caminho = marcações (etapa 8), não forma de vale.
+- **Por que foi alterado:** Feedback — assets amontoados + estrutura ainda “vale”; refs GMA usam marcações para definir rota.
+- **Impacto no Sistema:** Só Blender. Próximo: etapa 8 (cercas/postes/redes como path).
+
+## [2026-09-07] — INFO ICE mapa: etapa 7 acento gelo (Blender)
+
+- **O que foi alterado:** `COL_RESORT_ICE` — ice walls/floes densos à direita no cânion + icicle clusters; shelf existente mantida; `PLANO_MAPA.md`.
+- **Por que foi alterado:** Etapa 7 do recomeço (bioma gelo / opção A).
+- **Impacto no Sistema:** Só Blender. Próximo: etapa 8 bordas (cerca/rede/postes só na beira).
+
+## [2026-09-07] — INFO ICE mapa: etapa 6 laterais natureza (Blender)
+
+- **O que foi alterado:** Coleção `COL_RESORT_LATERALS` no `MapRoot_Resort` — ~172 instâncias linkadas (pines Z2/Z3/Z6, cliffs Z4, rocks/mounds/bushes); regra |x|≥14 (fora da pista); `PLANO_MAPA.md`.
+- **Por que foi alterado:** Etapa 6 do recomeço — densificar laterais sem props no centro.
+- **Impacto no Sistema:** Só Blender. Próximo: etapa 7 acento gelo.
+
+## [2026-09-07] — INFO ICE mapa: etapa 5 relevo fino (Blender)
+
+- **O que foi alterado:** Rebuild `BLOCK_MountainDeck` / `BLOCK_PisteRibbon` — platô Z1, mounds na face, cânion mais fundo + crista, terraço Z5, queda Z8; resolução ↑; `BLOCK_IceShelf_R` alinhado; `PLANO_MAPA.md`.
+- **Por que foi alterado:** Próxima etapa do recomeço resort (só Blender).
+- **Impacto no Sistema:** Só cena Blender. Próximo: etapa 6 laterais natureza (clusters pine/cliffs/bushes fora do centro).
+
+## [2026-09-07] — INFO ICE mapa: etapas 2–4 (silhueta + pista + zonas)
+
+- **O que foi alterado:** Blender `MapRoot_Resort` — `BLOCK_MountainDeck` (heightfield com pinch de cânion / face aberta / base larga), peaks, `BLOCK_PisteRibbon`, gelo R no chute, markers `VOL_Z*` nos ombros; progresso em `PLANO_MAPA.md`.
+- **Por que foi alterado:** Executar etapas do recomeço (só Blender).
+- **Impacto no Sistema:** Só cena Blender; jogo intacto. Próximo: etapa 5 relevo fino.
+
+## [2026-09-07] — INFO ICE mapa: RECOMEÇO resort (12 etapas)
+
+- **O que foi alterado:** Abordagem nova em `PLANO_MAPA.md` — **12 etapas** Blender (não vale endless); `MapRoot_Resort` no Blender (Z1–Z8, pista central vazia, ombros, masses); vale antigo oculto; kits reaproveitáveis depois.
+- **Por que foi alterado:** Vale endless não chega no nível das refs GMA; usuário pediu recomeçar.
+- **Impacto no Sistema:** Só Blender + docs; jogo não integrado a este root ainda.
+
+## [2026-09-07] — INFO ICE mapa: foco só Blender (parar integração jogo)
+
+- **O que foi alterado:** `PLANO_MAPA.md` realinhado — sem wiring no jogo até o vale composto no Blender; regra “nada no centro da pista”; próximos = Blockout-A → Bordas-B.
+- **Por que foi alterado:** Cerca apareceu no meio da pista por layout precoce no dressing; usuário pediu foco só mapa visual/estrutural.
+- **Impacto no Sistema:** Documentação; nenhuma nova implementação no runtime nesta decisão.
+
+## [2026-09-07] — INFO ICE mapa M1: kits de borda (Blender → jogo)
+
+- **O que foi alterado:** Blender `KIT_Borders` — `fence-wood-a/b`, `pole-orange/blue`, `safety-net`, `bush-a/b/c` exportados em `public/models/environment/glacier/`; `GLACIER_KIT` + `GlacierDressing` (Z1/Z2/Z3/Z6); progresso em `PLANO_MAPA.md`.
+- **Por que foi alterado:** Executar fases do mapa (só mapa) — bordas como nas refs GMA.
+- **Impacto no Sistema:** Mais props na descida; preload automático via `GLACIER_KIT`. Próximo: M2 densificar ou M4 cume.
+
+## [2026-09-07] — INFO ICE: plano só-mapa (até ~1000 etapas)
+
+- **O que foi alterado:** `docs/PLANO_MAPA.md` (fases M0–M11, ~240 etapas + microciclos até ~1000); `REF_MOVIMENTO_E_MAPA.md` e `PLANO_NIVEL_GMA.md` realinhados — jogo adiado.
+- **Por que foi alterado:** Foco exclusivo na criação do mapa (Blender + composição + relevo visual) até nível das refs GMA.
+- **Impacto no Sistema:** Só documentação; próxima execução = M1 kits de borda no Blender.
+
+## [2026-09-07] — INFO ICE: Onda 1+2 (relevo + clusters laterais)
+
+- **O que foi alterado:** `heightmap.ts` (mounds na face, platô/terraço/queda, cânion mais fundo, mesh 2 octaves); `HEIGHT_AMP` 5.4; `GlacierDressing.tsx` em clusters por bioma do storyboard; mesh `ProceduralSlope` um pouco mais denso em DESCENT_ONLY; progresso em `PLANO_NIVEL_GMA.md`.
+- **Por que foi alterado:** Executar primeiras ondas do plano nível GMA — chão legível + laterais densas.
+- **Impacto no Sistema:** Descida deve parecer menos “plana/vazia”; custo leve de mesh/props. Playtest em `/jogo/snowboard`.
+
+## [2026-09-07] — INFO ICE: plano nível GMA + refs de descida ordenadas
+
+- **O que foi alterado:** `docs/PLANO_NIVEL_GMA.md` (~100 marcos / ondas até ~500–1000 micro-tarefas); `docs/REF_MOVIMENTO_E_MAPA.md` atualizado com storyboard da sequência WhatsApp 18.58.32→45.
+- **Por que foi alterado:** Guardar a descida em ordem como referência gold e traçar estratégia até qualidade perto do GMA, sem implementar features agora.
+- **Impacto no Sistema:** Só documentação; próxima execução sugerida = Onda 1+2 (relevo + clusters).
+
+## [2026-09-07] — INFO ICE: âncora de refs movimento + mapa
+
+- **O que foi alterado:** `src/features/snowboard-game/docs/REF_MOVIMENTO_E_MAPA.md` (GIFs de movimento + zonas do mapa GMA; sem código de gameplay).
+- **Por que foi alterado:** Guardar intenção de carve/fluxo/câmera e continuidade das refs de mapa antes de mexer no cenário.
+- **Impacto no Sistema:** Documentação só; nenhuma mudança de runtime.
+
+## [2026-09-07] — INFO ICE: avalanche jogável (efeito + perigo)
+
+- **O que foi alterado:** `lib/avalanche.ts` (2 zonas na descida); `AvalancheHazard.tsx` (aviso → slide VFX → hit/escape); `hazardBanner` no HUD; `shakeBoost` na física/câmera; ligado em `GameCanvas` com `GLACIER_DRESSING`.
+- **Por que foi alterado:** Etapa final do plano Glacier — avalanche como feature, não só décor.
+- **Impacto no Sistema:** Dois eventos por corrida; desvie para o lado oposto à parede de origem para escapar. Desliga com `GLACIER_DRESSING=false`.
+
+## [2026-09-07] — INFO ICE: etapa atmosfera Glacier (céu/névoa/sol frio)
+
+- **O que foi alterado:** `GLACIER_LIGHTING` + `ACTIVE_LIGHTING` quando `GLACIER_DRESSING`; fog mais limpa perto / haze longe; `GlacierSky` (gradiente + nuvens finas); sol mais alto/frio em `MountainSun`; hemi/ambient em `GameCanvas`; névoa do vale azul-fria em `AtmosphereFX`.
+- **Por que foi alterado:** Etapa 10 do plano — mood das refs (céu azul vivo, sombra fria).
+- **Impacto no Sistema:** Corrida com look mais “Pure Nature”; desliga com `GLACIER_DRESSING=false`.
+
+## [2026-09-07] — INFO ICE: etapa 9 — descida/morros mais fortes (heightmap)
+
+- **O que foi alterado:** `mountainGrade` com queda ~−295 + bancadas/morros; `rollingHillDelta`/`moundField` mais vivos; `HEIGHT_AMP` 4.6; `FALL_LINE_GRAVITY` 30; prateleira de largada mais curta.
+- **Por que foi alterado:** Próxima etapa do plano — sensação de montanha descendo (não pista plana).
+- **Impacto no Sistema:** Freeride mais ondulado e aceleração na face; testar em `/jogo/snowboard`. Avalanche ainda não.
+
+## [2026-09-07] — INFO ICE mapa: neve entre montanhas + rota de pista
+
+- **O que foi alterado:** Blender — `SnowFill_*`, `SnowSaddle_*`, `SnowRoute_Piste` + bermas; materiais neve mais ricos. Jogo — `sideMassif`/vale reforçados em `heightmap.ts`; cores de rota no `ProceduralSlope` (lite).
+- **Por que foi alterado:** Laterais vazias entre picos e pista “padrão” demais; usuário pediu neve no vão e rota mais clara.
+- **Impacto no Sistema:** Corrida com flancos mais nevados e linha central legível; avalanche ainda fora do escopo.
+
+## [2026-09-07] — INFO ICE mapa: picos, pedras, densidade e atmosfera (Blender→jogo)
+
+- **O que foi alterado:** No Blender — `PeakMod`, `RockMod`, `MoundMod`, mais árvores/gelo, céu azul + volume haze; export `peak/rock/mound` GLBs; `GlacierDressing` + `GLACIER_KIT` atualizados.
+- **Por que foi alterado:** Continuar etapas do mapa (ainda faltava horizonte, props e densidade das refs).
+- **Impacto no Sistema:** Corrida com mais décor nas laterais/fundo; solo jogável ainda procedural.
+
+## [2026-09-07] — INFO ICE: integrar kits Glacier no freeride
+
+- **O que foi alterado:** Export GLBs em `public/models/environment/glacier/`; `GLACIER_KIT` + flag `GLACIER_DRESSING`; componente `GlacierDressing.tsx` ligado em `ProceduralSlope` (mesmo com `DESCENT_ONLY`).
+- **Por que foi alterado:** Etapa 4 do plano — cenário Blender nas laterais sem religar o décor pesado antigo.
+- **Impacto no Sistema:** Pinheiros/penhascos/gelo aparecem na corrida; gelo só à direita (opção A). Queda/avalanche = etapa futura na heightmap/física.
+
+## [2026-09-07] — INFO ICE mapa: penhascos + gelo turquesa (Blender)
+
+- **O que foi alterado:** `CliffMod_A/B` + 8 instâncias nas laterais; `IceMod_Wall/Floe` + paredes/floes/água à direita (só cenário, opção A).
+- **Por que foi alterado:** Etapas 2 e 3 do plano Glacier Mountains.
+- **Impacto no Sistema:** Ainda Blender-only; próxima = export GLB + integrar no INFO ICE.
+
+## [2026-09-07] — INFO ICE mapa: kit pinheiros com neve (Blender)
+
+- **O que foi alterado:** Collection `SCENERY_TREES` — protótipos `Pine_Tall/Med/Short` + 30 instâncias em clusters nos `ZONE_Trees_*` (laterais da pista).
+- **Por que foi alterado:** Etapa 1 do plano Glacier Mountains (vegetação estilizada das refs).
+- **Impacto no Sistema:** Ainda só no Blender; export GLB + integração no jogo nas próximas etapas.
+
+## [2026-09-07] — INFO ICE: plano mapa Glacier + blockout Blender (opção A)
+
+- **O que foi alterado:** Decisão gelo turquesa = só cenário (A); cena Blender limpa; blockout `MapRoot_GlacierValley` com collections PLAYABLE / CLIFFS / ICE / PEAKS / ATMOSPHERE.
+- **Por que foi alterado:** Iniciar estruturação do mapa por etapas alinhada às refs Glacier Mountains.
+- **Impacto no Sistema:** Ainda só no Blender (não integrado ao Three.js); próxima etapa = kit de pinheiros.
+
+## [2026-09-07] — Cursor: MCP Blender configurado no projeto
+
+- **O que foi alterado:** `uv` instalado em `C:\Users\leandro\.local\bin`; servidor `blender` adicionado em `.cursor/mcp.json` (mantém `supabase-infoplay`).
+- **Por que foi alterado:** Permitir criação/edição no Blender via Agent do Cursor (BlenderMCP).
+- **Impacto no Sistema:** No Blender, Start MCP Server (painel N); no Cursor, recarregar MCP. Blender precisa estar aberto e conectado.
+
 ## [2026-09-01] — INFO ICE: fix tela azul (BOARD_DECK_Y no Player)
 
 - **O que foi alterado:** Restaurado import de `BOARD_DECK_Y` em `Player.tsx` (quebrado ao adicionar lean procedural).

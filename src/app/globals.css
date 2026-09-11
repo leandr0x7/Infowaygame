@@ -160,6 +160,27 @@ body {
   animation: pulse-loop 1.5s ease-in-out infinite;
 }
 
+@keyframes cadastre-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow:
+      0 10px 24px color-mix(in srgb, var(--color-accent, #58cc02) 35%, transparent),
+      0 0 0 0 color-mix(in srgb, var(--color-accent, #58cc02) 55%, transparent);
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow:
+      0 14px 32px color-mix(in srgb, var(--color-accent, #58cc02) 50%, transparent),
+      0 0 0 14px color-mix(in srgb, var(--color-accent, #58cc02) 0%, transparent);
+  }
+}
+
+.animate-cadastre-pulse {
+  animation: cadastre-pulse 1.1s ease-in-out infinite;
+  will-change: transform, box-shadow;
+}
+
 .animate-shake-error {
   animation: shake-error 0.2s ease-in-out;
 }
