@@ -37,7 +37,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#58cc02",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#12122b" },
+    { media: "(prefers-color-scheme: dark)", color: "#12122b" },
+  ],
   viewportFit: "cover",
   /* Keep fixed chrome stable when the virtual keyboard opens on mobile */
   interactiveWidget: "overlays-content",
@@ -53,7 +56,10 @@ export default function RootLayout({
       lang="pt-BR"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-svh flex-col bg-background text-foreground">
+      <body
+        className="flex min-h-svh flex-col bg-background text-foreground"
+        style={{ backgroundColor: "#12122b" }}
+      >
         <SoundsProvider>{children}</SoundsProvider>
       </body>
     </html>

@@ -4,6 +4,24 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-15] — Splash mobile: fundo azul do sistema (sem preto fosco)
+
+- **O que foi alterado:** `manifest.json` `background_color`/`theme_color` `#121214` → `#12122b`; `layout` themeColor + body inline; `SplashScreen` fundo explícito `#12122b`.
+- **Por que foi alterado:** No PWA mobile o OS mostrava splash quase preto antes da animação azul.
+- **Impacto no Sistema:** Reinstalar/atualizar o PWA no celular pode ser necessário p/ o manifest novo pegar.
+
+## [2026-09-11] — Cadastro: label da senha “Crie uma senha”
+
+- **O que foi alterado:** `StudentCadastroWizard` + `AuthForms` (aluno/professor) — label do campo senha de “Senha” → “Crie uma senha”. Login permanece “Senha”.
+- **Por que foi alterado:** Pedido de copy mais clara no cadastro.
+- **Impacto no Sistema:** Só texto na UI de cadastro.
+
+## [2026-09-11] — Login: Cadastre-se só com brilho pulsando
+
+- **O que foi alterado:** `globals.css` — `cadastre-pulse` sem `scale`; botão estático, só `box-shadow`/glow anima.
+- **Por que foi alterado:** Pedido — chamar atenção sem mexer o botão.
+- **Impacto no Sistema:** Só visual no login/role picker.
+
 ## [2026-09-11] — Login: Cadastre-se com pulso mais forte
 
 - **O que foi alterado:** `globals.css` — `cadastre-pulse` mais rápido (1.1s), scale 1.08 e glow maior no CTA Cadastre-se (`AuthForms` / `RolePicker`).

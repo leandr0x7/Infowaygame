@@ -478,7 +478,7 @@ export function TeacherCadastroForm({
           required
         />
         <Input
-          label="Senha"
+          label="Crie uma senha"
           type="password"
           value={form.password}
           onChange={(e) => setForm({ ...form, password: e.target.value })}
@@ -1216,7 +1216,7 @@ function StudentCadastroForm({ supabaseUrl, supabaseAnonKey }: SupabaseConfig) {
 
         <Input
 
-          label="Senha"
+          label="Crie uma senha"
 
           type="password"
 

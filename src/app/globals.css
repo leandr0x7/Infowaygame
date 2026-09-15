@@ -163,22 +163,21 @@ body {
 @keyframes cadastre-pulse {
   0%,
   100% {
-    transform: scale(1);
     box-shadow:
-      0 10px 24px color-mix(in srgb, var(--color-accent, #58cc02) 35%, transparent),
-      0 0 0 0 color-mix(in srgb, var(--color-accent, #58cc02) 55%, transparent);
+      0 10px 22px color-mix(in srgb, var(--color-accent, #58cc02) 28%, transparent),
+      0 0 0 0 color-mix(in srgb, var(--color-accent, #58cc02) 50%, transparent);
   }
   50% {
-    transform: scale(1.08);
     box-shadow:
-      0 14px 32px color-mix(in srgb, var(--color-accent, #58cc02) 50%, transparent),
-      0 0 0 14px color-mix(in srgb, var(--color-accent, #58cc02) 0%, transparent);
+      0 12px 28px color-mix(in srgb, var(--color-accent, #58cc02) 48%, transparent),
+      0 0 18px 4px color-mix(in srgb, var(--color-accent, #58cc02) 35%, transparent),
+      0 0 0 12px color-mix(in srgb, var(--color-accent, #58cc02) 0%, transparent);
   }
 }
 
 .animate-cadastre-pulse {
-  animation: cadastre-pulse 1.1s ease-in-out infinite;
-  will-change: transform, box-shadow;
+  animation: cadastre-pulse 1.25s ease-in-out infinite;
+  will-change: box-shadow;
 }
 
 .animate-shake-error {
