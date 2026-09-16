@@ -92,7 +92,7 @@ export function WordRuler({
       e.preventDefault();
       const dxCm = pxToCm(e.clientX - d.startX, contentPx, contentWidthCm);
       const max = Math.max(0.5, contentWidthCm - 0.5);
-      let next: WordParaIndents = { ...d.base };
+      const next: WordParaIndents = { ...d.base };
 
       if (d.kind === "left") {
         const delta = dxCm;

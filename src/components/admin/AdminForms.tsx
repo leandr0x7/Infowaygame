@@ -97,7 +97,7 @@ export function QuestionForm({
     e.preventDefault();
     setMessage("");
 
-    let alts: { texto: string; correta: boolean; ordem: number }[] =
+    const alts: { texto: string; correta: boolean; ordem: number }[] =
       tipo === "verdadeiro_falso"
         ? [
             { texto: "Verdadeiro", correta: alternativas[0].correta, ordem: 0 },

@@ -3,6 +3,7 @@ import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { supabaseConnectionError } from "@/lib/supabase/http-error";
 import { supabaseServerFetch } from "@/lib/supabase/server-fetch";
+import { consumeRateLimit } from "@/lib/security/rate-limit";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
@@ -15,12 +16,31 @@ export async function POST(request: Request) {
     );
   }
 
-  const { email, password } = await request.json();
+  const body = await request.json().catch(() => null);
+  const email = typeof body?.email === "string" ? body.email.trim() : "";
+  const password = typeof body?.password === "string" ? body.password : "";
 
   if (!email || !password) {
     return NextResponse.json(
       { error: "E-mail e senha obrigatórios" },
       { status: 400 }
+    );
+  }
+
+  const rateLimit = await consumeRateLimit({
+    request,
+    scope: "login",
+    identifier: email,
+    maxAttempts: 8,
+    windowSeconds: 15 * 60,
+  });
+  if (!rateLimit.allowed) {
+    return NextResponse.json(
+      { error: "Muitas tentativas. Aguarde antes de tentar novamente." },
+      {
+        status: 429,
+        headers: { "Retry-After": String(rateLimit.retryAfter) },
+      }
     );
   }
 
@@ -45,12 +65,10 @@ export async function POST(request: Request) {
   const authData = await authRes.json().catch(() => ({}));
 
   if (!authRes.ok) {
-    const msg =
-      authData.error_description ??
-      authData.msg ??
-      authData.message ??
-      "E-mail ou senha incorretos";
-    return NextResponse.json({ error: msg }, { status: 401 });
+    return NextResponse.json(
+      { error: "E-mail ou senha incorretos" },
+      { status: 401 }
+    );
   }
 
   const cookieStore = await cookies();
@@ -76,5 +94,5 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: sessionError.message }, { status: 500 });
   }
 
-  return NextResponse.json({ success: true, user: authData.user?.id });
+  return NextResponse.json({ success: true });
 }

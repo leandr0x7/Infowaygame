@@ -43,6 +43,9 @@ export function ArenaCompeticaoGame() {
   const partidaIdRef = useRef<string | null>(null);
   const faseRef = useRef<FaseArena>("menu");
   const saindoRef = useRef(false);
+  const startInFlightRef = useRef(false);
+  const submitInFlightRef = useRef(false);
+  const advancingRef = useRef(false);
 
   const pontosTemporada = ranking?.pontos_temporada ?? 0;
   const isTop3Global =
@@ -88,22 +91,6 @@ export function ArenaCompeticaoGame() {
     saindoRef.current = saindo;
   }, [saindo]);
 
-  useEffect(() => {
-    const abandonarSeNecessario = () => {
-      const id = partidaIdRef.current;
-      if (faseRef.current !== "jogando" || !id || saindoRef.current) return;
-      void supabase.rpc("abandonar_arena_competitiva", { p_partida_id: id });
-    };
-
-    const handlePageHide = () => abandonarSeNecessario();
-    window.addEventListener("pagehide", handlePageHide);
-
-    return () => {
-      window.removeEventListener("pagehide", handlePageHide);
-      abandonarSeNecessario();
-    };
-  }, [supabase]);
-
   const carregarPartidaPendente = useCallback(async () => {
     const { data } = await supabase.rpc("obter_partida_competitiva_pendente");
     const payload = data as {
@@ -146,11 +133,14 @@ export function ArenaCompeticaoGame() {
   }, []);
 
   async function iniciarCompeticao() {
+    if (startInFlightRef.current) return;
+    startInFlightRef.current = true;
     setErro("");
     setSaveWarning("");
     setLoading(true);
     const { data, error } = await supabase.rpc("iniciar_arena_competitiva");
     setLoading(false);
+    startInFlightRef.current = false;
 
     if (error) {
       const raw = error.message ?? "";
@@ -201,7 +191,8 @@ export function ArenaCompeticaoGame() {
     },
     isTimeout = false
   ) {
-    if (showResult || !partidaId) return;
+    if (showResult || !partidaId || submitInFlightRef.current) return;
+    submitInFlightRef.current = true;
     setTimerRunning(false);
 
     const q = questoesComp[index];
@@ -219,6 +210,7 @@ export function ArenaCompeticaoGame() {
       ...rpcParams,
     });
     setLoading(false);
+    submitInFlightRef.current = false;
 
     if (error) {
       setErro("Erro ao registrar resposta. Tente novamente.");
@@ -282,6 +274,8 @@ export function ArenaCompeticaoGame() {
   }
 
   async function proximaCompeticao() {
+    if (advancingRef.current) return;
+    advancingRef.current = true;
     if (timeoutAdvanceRef.current) {
       clearTimeout(timeoutAdvanceRef.current);
       timeoutAdvanceRef.current = null;
@@ -293,10 +287,14 @@ export function ArenaCompeticaoGame() {
       setShowResult(false);
       questaoInicioRef.current = Date.now();
       setTimerRunning(true);
+      advancingRef.current = false;
       return;
     }
 
-    if (!partidaId) return;
+    if (!partidaId) {
+      advancingRef.current = false;
+      return;
+    }
     setHistoricoRodada([...historicoRef.current]);
     setFase("fim");
     setLoading(true);
@@ -320,11 +318,44 @@ export function ArenaCompeticaoGame() {
         contou_ranking: true,
       });
     }
+    advancingRef.current = false;
   }
 
   function handleTimerExpire() {
     if (showResult || fase !== "jogando" || loading) return;
     void submitCompeticaoAnswer({}, true);
+  }
+
+  async function retomarPartidaPendente() {
+    const id = partidaPendente?.partida_id;
+    if (!id || loading) return;
+
+    setLoading(true);
+    setErro("");
+    const { data, error } = await supabase.rpc(
+      "retomar_arena_competitiva",
+      { p_partida_id: id }
+    );
+    setLoading(false);
+
+    const payload = data as {
+      partida_id?: string;
+      questoes?: QuestaoCompetitiva[];
+      pontos_rodada?: number;
+      acertos?: number;
+    } | null;
+    if (error || !payload?.partida_id || !payload.questoes?.length) {
+      setErro("Não foi possível retomar a rodada.");
+      return;
+    }
+
+    resetJogo();
+    acertosRef.current = payload.acertos ?? 0;
+    setPontosRodada(payload.pontos_rodada ?? 0);
+    setPartidaId(payload.partida_id);
+    setQuestoesComp(payload.questoes);
+    setPartidaPendente(null);
+    setFase("countdown");
   }
 
   async function encerrarPartidaPendente() {
@@ -576,8 +607,17 @@ export function ArenaCompeticaoGame() {
           <p className="text-sm">
             <span className="font-semibold text-amber-200">Rodada em andamento.</span>{" "}
             Você parou na questão {partidaPendente.respondidas + 1} de{" "}
-            {partidaPendente.questoes_total}. Encerre para começar outra rodada.
+            {partidaPendente.questoes_total}. Você pode continuar de onde parou.
           </p>
+          <Button
+            type="button"
+            variant="duolingo"
+            fullWidth
+            disabled={encerrandoPendente || loading}
+            onClick={() => void retomarPartidaPendente()}
+          >
+            {loading ? "Retomando…" : "Retomar rodada"}
+          </Button>
           <Button
             type="button"
             variant="secondary"

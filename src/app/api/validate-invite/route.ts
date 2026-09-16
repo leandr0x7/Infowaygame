@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { inviteCodeHint, logValidateInviteFailure } from "@/lib/auth/signup-log";
 import { supabaseConnectionError } from "@/lib/supabase/http-error";
 import { supabaseServerFetch } from "@/lib/supabase/server-fetch";
+import { consumeRateLimit } from "@/lib/security/rate-limit";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
@@ -13,13 +14,8 @@ export async function POST(request: Request) {
       isPlaceholder: SUPABASE_URL.includes("placeholder"),
     });
     return NextResponse.json(
-      {
-        valid: false,
-        debug: "SERVER_NO_ENV",
-        error:
-          "Servidor sem NEXT_PUBLIC_SUPABASE_URL. Pare o npm run dev, verifique .env.local e reinicie.",
-      },
-      { status: 500 }
+      { valid: false, error: "Serviço temporariamente indisponível." },
+      { status: 503 }
     );
   }
 
@@ -31,6 +27,23 @@ export async function POST(request: Request) {
   });
   const code = typeof body.code === "string" ? body.code.trim().toUpperCase() : "";
   const audience = body.audience === "teacher" ? "teacher" : "student";
+
+  const rateLimit = await consumeRateLimit({
+    request,
+    scope: "invite",
+    identifier: code,
+    maxAttempts: 10,
+    windowSeconds: 15 * 60,
+  });
+  if (!rateLimit.allowed) {
+    return NextResponse.json(
+      { valid: false, error: "Muitas tentativas. Aguarde e tente novamente." },
+      {
+        status: 429,
+        headers: { "Retry-After": String(rateLimit.retryAfter) },
+      }
+    );
+  }
 
   if (code.length < 4) {
     logValidateInviteFailure("code_too_short", {
@@ -76,11 +89,10 @@ export async function POST(request: Request) {
         httpStatus: rpcStatus,
         responsePreview: typeof text === "string" ? text.slice(0, 200) : text,
       });
-      return NextResponse.json({
-        valid: false,
-        debug: `RPC_HTTP_${rpcStatus}`,
-        error: `Erro na API do Supabase (${rpcStatus}): ${text}`,
-      });
+      return NextResponse.json(
+        { valid: false, error: "Não foi possível validar o código." },
+        { status: 502 }
+      );
     }
   } catch (fetchErr) {
     const conn = supabaseConnectionError(fetchErr);
@@ -89,11 +101,10 @@ export async function POST(request: Request) {
       inviteCodeHint: inviteCodeHint(code),
       detail: conn.detail,
     });
-    return NextResponse.json({
-      valid: false,
-      debug: "FETCH_ERROR",
-      ...conn,
-    });
+    return NextResponse.json(
+      { valid: false, error: "Não foi possível validar o código." },
+      { status: 502 }
+    );
   }
 
   const arr = Array.isArray(rpcData) ? rpcData : [rpcData];
@@ -115,7 +126,6 @@ export async function POST(request: Request) {
   return NextResponse.json({
     valid,
     turmaNome: String(row?.turma_nome ?? ""),
-    debug: valid ? "OK" : `VALIDO_FALSE: row=${JSON.stringify(row)}`,
     error: valid ? undefined : "Código inválido, expirado ou esgotado",
   });
 }

@@ -883,7 +883,7 @@ function StudentCadastroForm({ supabaseUrl, supabaseAnonKey }: SupabaseConfig) {
 
 
 
-    let turmaId: string | null = null;
+    const turmaId: string | null = null;
 
     if (!form.professor || !form.dia || !form.horario) {
       setErrorTitle("Turma não selecionada");

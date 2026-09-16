@@ -648,9 +648,9 @@ export function sampleNormal(
   const hU = sampleHeight(x, worldZ + eps);
   const dhdx = (hR - hL) / (2 * eps);
   const dhdz = (hU - hD) / (2 * eps);
-  let nx = -dhdx;
-  let ny = 1;
-  let nz = -dhdz;
+  const nx = -dhdx;
+  const ny = 1;
+  const nz = -dhdz;
   const len = Math.hypot(nx, ny, nz) || 1;
   return { x: nx / len, y: ny / len, z: nz / len };
 }

@@ -3,16 +3,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type {
-  ConviteCanceladoPayload,
   ConvitePayload,
-  ConviteRecusadoPayload,
   DueloAceitoPayload,
   DueloNivelFiltro,
   TrilhaDueloSlug,
 } from "@/types/arena-duelo";
 import { dificuldadeRpcParam } from "@/types/arena-duelo";
 
-const LOBBY_CHANNEL = "lobby_geral";
 /** TTL generoso: 15s era curto demais p/ mobile (aba em background / iOS). */
 export const CONVITE_TTL_MS = 30_000;
 /** Após envio, libera Desafiar de novo sem precisar sair da página. */
@@ -261,24 +258,6 @@ export function useArenaMatchmaking(
     clearOutgoingExpiry,
   ]);
 
-  const broadcast = useCallback(
-    async (event: string, payload: Record<string, unknown>) => {
-      const ch = channelRef.current;
-      if (!ch || !conectadoRef.current) return "error" as const;
-      try {
-        const status = await ch.send({
-          type: "broadcast",
-          event,
-          payload,
-        });
-        return status;
-      } catch {
-        return "error" as const;
-      }
-    },
-    []
-  );
-
   const limparConvite = useCallback(() => {
     clearIncomingExpiry();
     clearOutgoingExpiry();
@@ -341,11 +320,6 @@ export function useArenaMatchmaking(
       const anterior = conviteEnviadoRef.current;
       if (anterior) {
         clearOutgoingExpiry();
-        void broadcast("convite_cancelado", {
-          convite_id: anterior.convite_id,
-          de_id: anterior.de_id,
-          para_id: anterior.para_id,
-        } satisfies ConviteCanceladoPayload as unknown as Record<string, unknown>);
         void supabase.rpc("cancelar_convite_duelo", {
           p_convite_id: anterior.convite_id,
         });
@@ -378,33 +352,9 @@ export function useArenaMatchmaking(
         p_ttl_ms: CONVITE_TTL_MS,
       });
       if (regError) {
-        const msg = (regError.message ?? "").toLowerCase();
-        const missingFn =
-          msg.includes("does not exist") ||
-          msg.includes("could not find") ||
-          msg.includes("schema cache") ||
-          regError.code === "PGRST202" ||
-          regError.code === "42883";
-        if (!missingFn) {
-          return {
-            success: false,
-            error: regError.message || "Não foi possível registrar o convite.",
-          };
-        }
-        // Migration ainda não aplicada — segue só com Realtime.
-      }
-
-      const status = await broadcast(
-        "convite_recebido",
-        convite as unknown as Record<string, unknown>
-      );
-      if (status !== "ok") {
-        void supabase.rpc("cancelar_convite_duelo", {
-          p_convite_id: convite.convite_id,
-        });
         return {
           success: false,
-          error: "Falha ao enviar o convite. Verifique a conexão e tente de novo.",
+          error: regError.message || "Não foi possível registrar o convite.",
         };
       }
 
@@ -428,7 +378,7 @@ export function useArenaMatchmaking(
 
       return { success: true, convite };
     },
-    [armOutgoingExpiry, broadcast, clearOutgoingExpiry, supabase]
+    [armOutgoingExpiry, clearOutgoingExpiry, supabase]
   );
 
   const cancelarConviteEnviado = useCallback(async () => {
@@ -436,11 +386,6 @@ export function useArenaMatchmaking(
     if (!enviado) return;
 
     clearOutgoingExpiry();
-    void broadcast("convite_cancelado", {
-      convite_id: enviado.convite_id,
-      de_id: enviado.de_id,
-      para_id: enviado.para_id,
-    } satisfies ConviteCanceladoPayload as unknown as Record<string, unknown>);
 
     void supabase.rpc("cancelar_convite_duelo", {
       p_convite_id: enviado.convite_id,
@@ -455,7 +400,7 @@ export function useArenaMatchmaking(
         ? { ...s, conviteEnviado: null, podeReenviarConvite: false }
         : s
     );
-  }, [broadcast, clearOutgoingExpiry, supabase]);
+  }, [clearOutgoingExpiry, supabase]);
 
   const aceitarConvite = useCallback(async () => {
     const convite = conviteAtivoRef.current;
@@ -471,28 +416,12 @@ export function useArenaMatchmaking(
       p_convite_id: convite.convite_id,
     });
 
-    let { data, error } = await supabase.rpc("criar_duelo", {
+    const { data, error } = await supabase.rpc("criar_duelo", {
       p_desafiante_id: convite.de_id,
       p_trilha_slug: convite.trilha_slug,
       p_dificuldade: dificuldadeRpcParam(convite.dificuldade),
       p_convite_id: convite.convite_id,
     });
-
-    if (error) {
-      const msg = (error.message ?? "").toLowerCase();
-      const badArg =
-        msg.includes("p_convite_id") ||
-        msg.includes("could not find") ||
-        msg.includes("schema cache") ||
-        error.code === "PGRST202";
-      if (badArg) {
-        ({ data, error } = await supabase.rpc("criar_duelo", {
-          p_desafiante_id: convite.de_id,
-          p_trilha_slug: convite.trilha_slug,
-          p_dificuldade: dificuldadeRpcParam(convite.dificuldade),
-        }));
-      }
-    }
 
     if (error || !data) {
       // Restaura convite se a criação falhar (ainda dentro do TTL local)
@@ -522,37 +451,17 @@ export function useArenaMatchmaking(
       desafiado_nome: nome,
     };
 
-    const sendStatus = await broadcast(
-      "duelo_aceito",
-      aceito as unknown as Record<string, unknown>
-    );
-
     setState((s) => ({ ...s, salaAtiva: aceito }));
     onDueloIniciadoRef.current?.(aceito);
 
-    if (sendStatus !== "ok") {
-      return {
-        success: true,
-        sala: aceito,
-        warning:
-          "Duelo iniciado, mas o aviso ao oponente pode ter falhado. Peça para abrir Duelo.",
-      };
-    }
-
     return { success: true, sala: aceito };
-  }, [supabase, broadcast, clearIncomingExpiry, armIncomingExpiry]);
+  }, [supabase, clearIncomingExpiry, armIncomingExpiry]);
 
   const recusarConvite = useCallback(() => {
     const convite = conviteAtivoRef.current;
     if (!convite) return;
 
     clearIncomingExpiry();
-    void broadcast("convite_recusado", {
-      convite_id: convite.convite_id,
-      de_id: convite.de_id,
-      para_id: convite.para_id,
-      para_nome: userNameRef.current,
-    } satisfies ConviteRecusadoPayload as unknown as Record<string, unknown>);
 
     void supabase.rpc("recusar_convite_duelo", {
       p_convite_id: convite.convite_id,
@@ -563,90 +472,161 @@ export function useArenaMatchmaking(
 
     conviteAtivoRef.current = null;
     setState((s) => ({ ...s, conviteAtivo: null }));
-  }, [broadcast, clearIncomingExpiry, supabase]);
+  }, [clearIncomingExpiry, supabase]);
 
   useEffect(() => {
     if (!userId) return;
 
-    const channel = supabase.channel(LOBBY_CHANNEL);
-    channelRef.current = channel;
+    type ConviteRow = {
+      id: string;
+      de_id: string;
+      para_id: string;
+      trilha_slug: string;
+      trilha_nome: string | null;
+      dificuldade: string | null;
+      revanche: boolean;
+      status: "pendente" | "aceito" | "recusado" | "cancelado" | "expirado";
+      sala_id: string | null;
+      expira_em: string;
+    };
 
-    channel
-      .on("broadcast", { event: "convite_recebido" }, ({ payload }) => {
-        const raw = payload as ConvitePayload;
-        if (raw.para_id !== userIdRef.current) return;
+    const normalizarDificuldade = (
+      value: string | null
+    ): DueloNivelFiltro =>
+      value === "basico" ||
+      value === "intermediario" ||
+      value === "avancado"
+        ? value
+        : "aleatorio";
 
-        // TTL local a partir do recebimento — evita rejeitar por relógio dessincronizado
-        // entre aparelhos (Date.now() do remetente vs destinatário).
-        const convite: ConvitePayload = {
-          ...raw,
-          dificuldade:
-            raw.dificuldade === "basico" ||
-            raw.dificuldade === "intermediario" ||
-            raw.dificuldade === "avancado" ||
-            raw.dificuldade === "aleatorio"
-              ? raw.dificuldade
-              : "aleatorio",
-          expira_em: Date.now() + CONVITE_TTL_MS,
+    const receberConvite = async (row: ConviteRow) => {
+      if (row.para_id !== userIdRef.current) return;
+
+      if (row.status !== "pendente") {
+        if (conviteAtivoRef.current?.convite_id === row.id) {
+          clearIncomingExpiry();
+          conviteAtivoRef.current = null;
+          setState((s) => ({ ...s, conviteAtivo: null }));
+        }
+        return;
+      }
+
+      const restante = new Date(row.expira_em).getTime() - Date.now();
+      if (restante <= 0) return;
+
+      const { data: desafiante } = await supabase
+        .from("profiles")
+        .select("display_name, username")
+        .eq("id", row.de_id)
+        .maybeSingle();
+
+      const convite: ConvitePayload = {
+        convite_id: row.id,
+        de_id: row.de_id,
+        de_nome:
+          desafiante?.display_name || desafiante?.username || "Um amigo",
+        para_id: row.para_id,
+        para_nome: userNameRef.current,
+        trilha_slug: row.trilha_slug as TrilhaDueloSlug,
+        trilha_nome: row.trilha_nome || row.trilha_slug,
+        dificuldade: normalizarDificuldade(row.dificuldade),
+        expira_em: new Date(row.expira_em).getTime(),
+        revanche: row.revanche,
+      };
+
+      clearIncomingExpiry();
+      conviteAtivoRef.current = convite;
+      setState((s) => ({ ...s, conviteAtivo: convite }));
+      armIncomingExpiry(convite.convite_id, restante);
+    };
+
+    const atualizarConviteEnviado = (row: ConviteRow) => {
+      const enviado = conviteEnviadoRef.current;
+      if (row.de_id !== userIdRef.current || enviado?.convite_id !== row.id) {
+        return;
+      }
+
+      if (row.status === "aceito" && row.sala_id) {
+        const aceito: DueloAceitoPayload = {
+          sala_id: row.sala_id,
+          trilha_slug: enviado.trilha_slug,
+          trilha_nome: enviado.trilha_nome || enviado.trilha_slug,
+          desafiante_id: row.de_id,
+          desafiado_id: row.para_id,
+          desafiante_nome: userNameRef.current,
+          desafiado_nome: enviado.para_nome || "Oponente",
         };
-
-        clearIncomingExpiry();
-        conviteAtivoRef.current = convite;
-        setState((s) => ({ ...s, conviteAtivo: convite }));
-        armIncomingExpiry(convite.convite_id, CONVITE_TTL_MS);
-      })
-      .on("broadcast", { event: "convite_recusado" }, ({ payload }) => {
-        const rec = payload as ConviteRecusadoPayload;
-        if (rec.de_id !== userIdRef.current) return;
-        setState((s) => {
-          if (s.conviteEnviado?.convite_id !== rec.convite_id) return s;
-          const nome =
-            rec.para_nome?.trim() ||
-            s.conviteEnviado.para_nome?.trim() ||
-            "O amigo";
-          return {
-            ...s,
-            conviteEnviado: null,
-            conviteRecusado: true,
-            conviteRecusadoNome: nome,
-            podeReenviarConvite: false,
-          };
-        });
-        clearOutgoingExpiry();
-      })
-      .on("broadcast", { event: "convite_cancelado" }, ({ payload }) => {
-        const cancelado = payload as ConviteCanceladoPayload;
-        if (cancelado.para_id !== userIdRef.current) return;
-        if (conviteAtivoRef.current?.convite_id !== cancelado.convite_id) return;
-        clearIncomingExpiry();
-        conviteAtivoRef.current = null;
-        setState((s) =>
-          s.conviteAtivo?.convite_id === cancelado.convite_id
-            ? { ...s, conviteAtivo: null }
-            : s
-        );
-      })
-      .on("broadcast", { event: "duelo_aceito" }, ({ payload }) => {
-        const aceito = payload as DueloAceitoPayload;
-        const uid = userIdRef.current;
-        if (!uid) return;
-        if (uid !== aceito.desafiante_id && uid !== aceito.desafiado_id) return;
-
-        clearIncomingExpiry();
         clearOutgoingExpiry();
         setState((s) => ({
           ...s,
           conviteEnviado: null,
-          conviteAtivo: null,
           salaAtiva: aceito,
           podeReenviarConvite: false,
         }));
         onDueloIniciadoRef.current?.(aceito);
-      })
+        return;
+      }
+
+      if (row.status === "recusado") {
+        clearOutgoingExpiry();
+        setState((s) => ({
+          ...s,
+          conviteEnviado: null,
+          conviteRecusado: true,
+          conviteRecusadoNome: enviado.para_nome || "O amigo",
+          podeReenviarConvite: false,
+        }));
+      } else if (row.status === "cancelado" || row.status === "expirado") {
+        clearOutgoingExpiry();
+        setState((s) => ({
+          ...s,
+          conviteEnviado: null,
+          podeReenviarConvite: false,
+        }));
+      }
+    };
+
+    const channel = supabase.channel(`duelo_convites:${userId}`);
+    channelRef.current = channel;
+
+    channel
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "duelo_convites",
+          filter: `para_id=eq.${userId}`,
+        },
+        ({ new: next }) => void receberConvite(next as ConviteRow)
+      )
+      .on(
+        "postgres_changes",
+        {
+          event: "UPDATE",
+          schema: "public",
+          table: "duelo_convites",
+          filter: `de_id=eq.${userId}`,
+        },
+        ({ new: next }) => atualizarConviteEnviado(next as ConviteRow)
+      )
       .subscribe((status) => {
         const ok = status === "SUBSCRIBED";
         conectadoRef.current = ok;
         setState((s) => ({ ...s, conectado: ok }));
+      });
+
+    void supabase
+      .from("duelo_convites")
+      .select("*")
+      .eq("para_id", userId)
+      .eq("status", "pendente")
+      .gt("expira_em", new Date().toISOString())
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle()
+      .then(({ data }) => {
+        if (data) void receberConvite(data as ConviteRow);
       });
 
     function onVisibilityChange() {

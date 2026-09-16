@@ -56,7 +56,7 @@ export function setCaretRange(start: CaretPoint, end: CaretPoint) {
 function currentBlock(root: HTMLElement): HTMLElement | null {
   const sel = window.getSelection();
   if (!sel || sel.rangeCount === 0) return null;
-  let node: Node | null = sel.anchorNode;
+  const node: Node | null = sel.anchorNode;
   if (!node) return null;
   let el =
     node.nodeType === Node.ELEMENT_NODE

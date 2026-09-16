@@ -19,6 +19,10 @@ interface AppShellProps {
   showStats?: boolean;
 }
 
+const STATS_CACHE_TTL_MS = 60_000;
+let statsLoadedAt = 0;
+let statsInflight: Promise<void> | null = null;
+
 function AppShellInner({ children, showStats = true }: AppShellProps) {
   usePresenceHeartbeat();
   const pathname = usePathname();
@@ -33,7 +37,11 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
   const [posicaoArena, setPosicaoArena] = useState<number | null>(null);
   const [toastDismissed, setToastDismissed] = useState(false);
 
-  const loadStats = useCallback(async () => {
+  const loadStats = useCallback(async (force = false) => {
+    if (!force && Date.now() - statsLoadedAt < STATS_CACHE_TTL_MS) return;
+    if (statsInflight) return statsInflight;
+
+    statsInflight = (async () => {
     const supabase = createClient();
     const {
       data: { user },
@@ -87,6 +95,12 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
     } | null;
     setPontosArena(arena?.pontos_temporada ?? 0);
     setPosicaoArena(arena?.posicao ?? null);
+    statsLoadedAt = Date.now();
+    })().finally(() => {
+      statsInflight = null;
+    });
+
+    return statsInflight;
   }, []);
 
   useEffect(() => {
@@ -95,7 +109,7 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
     loadStats();
 
     const onStatsChange = () => {
-      void loadStats();
+      void loadStats(true);
     };
     window.addEventListener("profile-stats-changed", onStatsChange);
 
@@ -103,8 +117,9 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
       if (session?.user) {
-        void loadStats();
+        void loadStats(true);
       } else {
+        statsLoadedAt = 0;
         setXp(0);
         setMoedas(0);
         setStreak(0);
@@ -120,10 +135,6 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
       subscription.unsubscribe();
     };
   }, [loadStats]);
-
-  useEffect(() => {
-    void loadStats();
-  }, [pathname, loadStats]);
 
   const streakAtRisk =
     !toastDismissed && isDiaStreakAtRisk(streak, ultimoDiaAtivo);

@@ -1,39 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { Check, Pencil } from "@/lib/icons/game";
 import { createClient } from "@/lib/supabase/client";
 import { AVATAR_PRESETS } from "@/lib/data/avatar-presets";
 import { AVATAR_FACE_CLASS, isRemoteAvatarUrl } from "@/lib/avatars";
-import { NARUTO_AVATARS } from "naruto-avatars";
-import { AVENGERS_AVATARS } from "avengers-avatars";
-import { ATTACK_ON_TITAN_AVATARS } from "attack-on-titan-avatars";
-import { JUJUTSU_KAISEN_AVATARS } from "jujutsu-kaisen-avatars";
-import { BLUE_LOCK_AVATARS } from "blue-lock-avatars";
-import { BLEACH_AVATARS } from "bleach-avatars";
-import { ONE_PIECE_AVATARS } from "one-piece-avatars";
-import { TOKYO_REVENGERS_AVATARS } from "tokyo-revengers-avatars";
-import { TEEN_WOLF_AVATARS } from "teen-wolf-avatars";
-import { DEMON_SLAYER_AVATARS } from "demon-slayer-avatars";
-import { CORALINE_AVATARS } from "coraline-avatars";
-import { MUSHOKU_TENSEI_AVATARS } from "mushoku-tensei-avatars";
-import { SEIREI_GENSOUKI_AVATARS } from "seirei-gensouki-avatars";
-import { SEVEN_DEADLY_SINS_AVATARS } from "seven-deadly-sins-avatars";
-import { MY_HERO_ACADEMIA_AVATARS } from "my-hero-academia-avatars";
-import { FNAF_AVATARS } from "fnaf-avatars";
-import { MENTALIST_AVATARS } from "mentalist-avatars";
-import { TEEN_TITANS_AVATARS } from "teen-titans-avatars";
-import { ADVENTURE_TIME_AVATARS } from "adventure-time-avatars";
-import { HARRY_POTTER_AVATARS } from "harry-potter-avatars";
-import { PERCY_JACKSON_AVATARS } from "percy-jackson-avatars";
-import { ICARLY_AVATARS } from "icarly-avatars";
-import { THUNDERMANS_AVATARS } from "thundermans-avatars";
-import { HENRY_DANGER_AVATARS } from "henry-danger-avatars";
-import { ADDAMS_FAMILY_AVATARS } from "addams-family-avatars";
-import { FANTASTIC_FOUR_AVATARS } from "fantastic-four-avatars";
-import { SPIDER_MAN_AVATARS } from "spider-man-avatars";
-import { SPIDER_VERSE_AVATARS } from "spider-verse-avatars";
 import { Button } from "@/components/ui/Button";
 
 import { Card } from "@/components/ui/Card";
@@ -57,7 +29,6 @@ interface FranchiseDef {
   accent: string;
   activeClass: string;
   checkClass: string;
-  characters: FranchiseChar[];
 }
 
 const ANIME_FRANCHISES: FranchiseDef[] = [
@@ -67,7 +38,6 @@ const ANIME_FRANCHISES: FranchiseDef[] = [
     accent: "orange",
     activeClass: "border-orange-400 ring-2 ring-orange-400/40 bg-orange-500/10",
     checkClass: "bg-orange-500/30",
-    characters: NARUTO_AVATARS,
   },
   {
     id: "attack-on-titan",
@@ -75,7 +45,6 @@ const ANIME_FRANCHISES: FranchiseDef[] = [
     accent: "red",
     activeClass: "border-red-400 ring-2 ring-red-400/40 bg-red-500/10",
     checkClass: "bg-red-500/30",
-    characters: ATTACK_ON_TITAN_AVATARS,
   },
   {
     id: "jujutsu-kaisen",
@@ -83,7 +52,6 @@ const ANIME_FRANCHISES: FranchiseDef[] = [
     accent: "indigo",
     activeClass: "border-indigo-400 ring-2 ring-indigo-400/40 bg-indigo-500/10",
     checkClass: "bg-indigo-500/30",
-    characters: JUJUTSU_KAISEN_AVATARS,
   },
   {
     id: "blue-lock",
@@ -91,7 +59,6 @@ const ANIME_FRANCHISES: FranchiseDef[] = [
     accent: "sky",
     activeClass: "border-sky-400 ring-2 ring-sky-400/40 bg-sky-500/10",
     checkClass: "bg-sky-500/30",
-    characters: BLUE_LOCK_AVATARS,
   },
   {
     id: "bleach",
@@ -99,7 +66,6 @@ const ANIME_FRANCHISES: FranchiseDef[] = [
     accent: "orange",
     activeClass: "border-orange-400 ring-2 ring-orange-400/40 bg-orange-500/10",
     checkClass: "bg-orange-500/30",
-    characters: BLEACH_AVATARS,
   },
   {
     id: "one-piece",
@@ -107,7 +73,6 @@ const ANIME_FRANCHISES: FranchiseDef[] = [
     accent: "red",
     activeClass: "border-red-400 ring-2 ring-red-400/40 bg-red-500/10",
     checkClass: "bg-red-500/30",
-    characters: ONE_PIECE_AVATARS,
   },
   {
     id: "tokyo-revengers",
@@ -115,7 +80,6 @@ const ANIME_FRANCHISES: FranchiseDef[] = [
     accent: "rose",
     activeClass: "border-rose-400 ring-2 ring-rose-400/40 bg-rose-500/10",
     checkClass: "bg-rose-500/30",
-    characters: TOKYO_REVENGERS_AVATARS,
   },
   {
     id: "demon-slayer",
@@ -123,7 +87,6 @@ const ANIME_FRANCHISES: FranchiseDef[] = [
     accent: "emerald",
     activeClass: "border-emerald-400 ring-2 ring-emerald-400/40 bg-emerald-500/10",
     checkClass: "bg-emerald-500/30",
-    characters: DEMON_SLAYER_AVATARS,
   },
   {
     id: "mushoku-tensei",
@@ -131,7 +94,6 @@ const ANIME_FRANCHISES: FranchiseDef[] = [
     accent: "cyan",
     activeClass: "border-cyan-400 ring-2 ring-cyan-400/40 bg-cyan-500/10",
     checkClass: "bg-cyan-500/30",
-    characters: MUSHOKU_TENSEI_AVATARS,
   },
   {
     id: "seirei-gensouki",
@@ -139,7 +101,6 @@ const ANIME_FRANCHISES: FranchiseDef[] = [
     accent: "violet",
     activeClass: "border-violet-400 ring-2 ring-violet-400/40 bg-violet-500/10",
     checkClass: "bg-violet-500/30",
-    characters: SEIREI_GENSOUKI_AVATARS,
   },
   {
     id: "seven-deadly-sins",
@@ -147,7 +108,6 @@ const ANIME_FRANCHISES: FranchiseDef[] = [
     accent: "amber",
     activeClass: "border-amber-400 ring-2 ring-amber-400/40 bg-amber-500/10",
     checkClass: "bg-amber-500/30",
-    characters: SEVEN_DEADLY_SINS_AVATARS,
   },
   {
     id: "my-hero-academia",
@@ -155,7 +115,6 @@ const ANIME_FRANCHISES: FranchiseDef[] = [
     accent: "green",
     activeClass: "border-green-400 ring-2 ring-green-400/40 bg-green-500/10",
     checkClass: "bg-green-500/30",
-    characters: MY_HERO_ACADEMIA_AVATARS,
   },
 ];
 
@@ -166,7 +125,6 @@ const CARTOON_FRANCHISES: FranchiseDef[] = [
     accent: "purple",
     activeClass: "border-purple-400 ring-2 ring-purple-400/40 bg-purple-500/10",
     checkClass: "bg-purple-500/30",
-    characters: TEEN_TITANS_AVATARS,
   },
   {
     id: "adventure-time",
@@ -174,7 +132,6 @@ const CARTOON_FRANCHISES: FranchiseDef[] = [
     accent: "yellow",
     activeClass: "border-yellow-400 ring-2 ring-yellow-400/40 bg-yellow-500/10",
     checkClass: "bg-yellow-500/30",
-    characters: ADVENTURE_TIME_AVATARS,
   },
   {
     id: "coraline",
@@ -182,7 +139,6 @@ const CARTOON_FRANCHISES: FranchiseDef[] = [
     accent: "fuchsia",
     activeClass: "border-fuchsia-400 ring-2 ring-fuchsia-400/40 bg-fuchsia-500/10",
     checkClass: "bg-fuchsia-500/30",
-    characters: CORALINE_AVATARS,
   },
 ];
 
@@ -193,7 +149,6 @@ const SERIES_FRANCHISES: FranchiseDef[] = [
     accent: "blue",
     activeClass: "border-blue-400 ring-2 ring-blue-400/40 bg-blue-500/10",
     checkClass: "bg-blue-500/30",
-    characters: AVENGERS_AVATARS,
   },
   {
     id: "spider-man",
@@ -201,7 +156,6 @@ const SERIES_FRANCHISES: FranchiseDef[] = [
     accent: "red",
     activeClass: "border-red-400 ring-2 ring-red-400/40 bg-red-500/10",
     checkClass: "bg-red-500/30",
-    characters: SPIDER_MAN_AVATARS,
   },
   {
     id: "spider-verse",
@@ -209,7 +163,6 @@ const SERIES_FRANCHISES: FranchiseDef[] = [
     accent: "rose",
     activeClass: "border-rose-400 ring-2 ring-rose-400/40 bg-rose-500/10",
     checkClass: "bg-rose-500/30",
-    characters: SPIDER_VERSE_AVATARS,
   },
   {
     id: "fantastic-four",
@@ -217,7 +170,6 @@ const SERIES_FRANCHISES: FranchiseDef[] = [
     accent: "blue",
     activeClass: "border-blue-400 ring-2 ring-blue-400/40 bg-blue-500/10",
     checkClass: "bg-blue-500/30",
-    characters: FANTASTIC_FOUR_AVATARS,
   },
   {
     id: "teen-wolf",
@@ -225,7 +177,6 @@ const SERIES_FRANCHISES: FranchiseDef[] = [
     accent: "lime",
     activeClass: "border-lime-400 ring-2 ring-lime-400/40 bg-lime-500/10",
     checkClass: "bg-lime-500/30",
-    characters: TEEN_WOLF_AVATARS,
   },
   {
     id: "mentalist",
@@ -233,7 +184,6 @@ const SERIES_FRANCHISES: FranchiseDef[] = [
     accent: "red",
     activeClass: "border-red-400 ring-2 ring-red-400/40 bg-red-500/10",
     checkClass: "bg-red-500/30",
-    characters: MENTALIST_AVATARS,
   },
   {
     id: "harry-potter",
@@ -241,7 +191,6 @@ const SERIES_FRANCHISES: FranchiseDef[] = [
     accent: "amber",
     activeClass: "border-amber-400 ring-2 ring-amber-400/40 bg-amber-500/10",
     checkClass: "bg-amber-500/30",
-    characters: HARRY_POTTER_AVATARS,
   },
   {
     id: "percy-jackson",
@@ -249,7 +198,6 @@ const SERIES_FRANCHISES: FranchiseDef[] = [
     accent: "cyan",
     activeClass: "border-cyan-400 ring-2 ring-cyan-400/40 bg-cyan-500/10",
     checkClass: "bg-cyan-500/30",
-    characters: PERCY_JACKSON_AVATARS,
   },
   {
     id: "icarly",
@@ -257,7 +205,6 @@ const SERIES_FRANCHISES: FranchiseDef[] = [
     accent: "pink",
     activeClass: "border-pink-400 ring-2 ring-pink-400/40 bg-pink-500/10",
     checkClass: "bg-pink-500/30",
-    characters: ICARLY_AVATARS,
   },
   {
     id: "thundermans",
@@ -265,7 +212,6 @@ const SERIES_FRANCHISES: FranchiseDef[] = [
     accent: "yellow",
     activeClass: "border-yellow-400 ring-2 ring-yellow-400/40 bg-yellow-500/10",
     checkClass: "bg-yellow-500/30",
-    characters: THUNDERMANS_AVATARS,
   },
   {
     id: "henry-danger",
@@ -273,7 +219,6 @@ const SERIES_FRANCHISES: FranchiseDef[] = [
     accent: "red",
     activeClass: "border-red-400 ring-2 ring-red-400/40 bg-red-500/10",
     checkClass: "bg-red-500/30",
-    characters: HENRY_DANGER_AVATARS,
   },
   {
     id: "addams-family",
@@ -281,7 +226,6 @@ const SERIES_FRANCHISES: FranchiseDef[] = [
     accent: "violet",
     activeClass: "border-violet-400 ring-2 ring-violet-400/40 bg-violet-500/10",
     checkClass: "bg-violet-500/30",
-    characters: ADDAMS_FAMILY_AVATARS,
   },
 ];
 
@@ -292,7 +236,6 @@ const GAMES_FRANCHISES: FranchiseDef[] = [
     accent: "yellow",
     activeClass: "border-yellow-400 ring-2 ring-yellow-400/40 bg-yellow-500/10",
     checkClass: "bg-yellow-500/30",
-    characters: FNAF_AVATARS,
   },
 ];
 
@@ -312,6 +255,64 @@ function franchisesFor(category: CategoryId): FranchiseDef[] {
   return [];
 }
 
+const FRANCHISE_LOADERS: Record<
+  string,
+  () => Promise<FranchiseChar[]>
+> = {
+  naruto: () => import("naruto-avatars").then((m) => m.NARUTO_AVATARS),
+  "attack-on-titan": () =>
+    import("attack-on-titan-avatars").then((m) => m.ATTACK_ON_TITAN_AVATARS),
+  "jujutsu-kaisen": () =>
+    import("jujutsu-kaisen-avatars").then((m) => m.JUJUTSU_KAISEN_AVATARS),
+  "blue-lock": () =>
+    import("blue-lock-avatars").then((m) => m.BLUE_LOCK_AVATARS),
+  bleach: () => import("bleach-avatars").then((m) => m.BLEACH_AVATARS),
+  "one-piece": () =>
+    import("one-piece-avatars").then((m) => m.ONE_PIECE_AVATARS),
+  "tokyo-revengers": () =>
+    import("tokyo-revengers-avatars").then((m) => m.TOKYO_REVENGERS_AVATARS),
+  "demon-slayer": () =>
+    import("demon-slayer-avatars").then((m) => m.DEMON_SLAYER_AVATARS),
+  "mushoku-tensei": () =>
+    import("mushoku-tensei-avatars").then((m) => m.MUSHOKU_TENSEI_AVATARS),
+  "seirei-gensouki": () =>
+    import("seirei-gensouki-avatars").then((m) => m.SEIREI_GENSOUKI_AVATARS),
+  "seven-deadly-sins": () =>
+    import("seven-deadly-sins-avatars").then((m) => m.SEVEN_DEADLY_SINS_AVATARS),
+  "my-hero-academia": () =>
+    import("my-hero-academia-avatars").then((m) => m.MY_HERO_ACADEMIA_AVATARS),
+  "teen-titans": () =>
+    import("teen-titans-avatars").then((m) => m.TEEN_TITANS_AVATARS),
+  "adventure-time": () =>
+    import("adventure-time-avatars").then((m) => m.ADVENTURE_TIME_AVATARS),
+  coraline: () =>
+    import("coraline-avatars").then((m) => m.CORALINE_AVATARS),
+  avengers: () =>
+    import("avengers-avatars").then((m) => m.AVENGERS_AVATARS),
+  "spider-man": () =>
+    import("spider-man-avatars").then((m) => m.SPIDER_MAN_AVATARS),
+  "spider-verse": () =>
+    import("spider-verse-avatars").then((m) => m.SPIDER_VERSE_AVATARS),
+  "fantastic-four": () =>
+    import("fantastic-four-avatars").then((m) => m.FANTASTIC_FOUR_AVATARS),
+  "teen-wolf": () =>
+    import("teen-wolf-avatars").then((m) => m.TEEN_WOLF_AVATARS),
+  mentalist: () =>
+    import("mentalist-avatars").then((m) => m.MENTALIST_AVATARS),
+  "harry-potter": () =>
+    import("harry-potter-avatars").then((m) => m.HARRY_POTTER_AVATARS),
+  "percy-jackson": () =>
+    import("percy-jackson-avatars").then((m) => m.PERCY_JACKSON_AVATARS),
+  icarly: () => import("icarly-avatars").then((m) => m.ICARLY_AVATARS),
+  thundermans: () =>
+    import("thundermans-avatars").then((m) => m.THUNDERMANS_AVATARS),
+  "henry-danger": () =>
+    import("henry-danger-avatars").then((m) => m.HENRY_DANGER_AVATARS),
+  "addams-family": () =>
+    import("addams-family-avatars").then((m) => m.ADDAMS_FAMILY_AVATARS),
+  fnaf: () => import("fnaf-avatars").then((m) => m.FNAF_AVATARS),
+};
+
 export function AvatarPicker({ currentUrl, onSaved }: AvatarPickerProps) {
   const supabase = createClient();
   const [open, setOpen] = useState(false);
@@ -320,10 +321,36 @@ export function AvatarPicker({ currentUrl, onSaved }: AvatarPickerProps) {
   const [selected, setSelected] = useState<string | null>(currentUrl);
   const [saving, setSaving] = useState(false);
   const [erro, setErro] = useState("");
+  const [characters, setCharacters] = useState<FranchiseChar[]>([]);
+  const [loadingCharacters, setLoadingCharacters] = useState(false);
 
   const franchises = useMemo(() => franchisesFor(category), [category]);
   const activeFranchise =
     franchises.find((f) => f.id === franchiseId) ?? franchises[0] ?? null;
+
+  useEffect(() => {
+    if (!open || category === "classic" || !activeFranchise) {
+      setCharacters([]);
+      return;
+    }
+
+    let cancelled = false;
+    setLoadingCharacters(true);
+    const loader = FRANCHISE_LOADERS[activeFranchise.id];
+    void loader()
+      .then((items) => {
+        if (!cancelled) setCharacters(items);
+      })
+      .catch(() => {
+        if (!cancelled) setCharacters([]);
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingCharacters(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeFranchise, category, open]);
 
   function selectCategory(next: CategoryId) {
     setCategory(next);
@@ -414,7 +441,7 @@ export function AvatarPicker({ currentUrl, onSaved }: AvatarPickerProps) {
           >
             {franchises.map((f) => (
               <option key={f.id} value={f.id}>
-                {f.label} ({f.characters.length})
+                {f.label}
               </option>
             ))}
           </select>
@@ -453,9 +480,13 @@ export function AvatarPicker({ currentUrl, onSaved }: AvatarPickerProps) {
             );
           })}
         </div>
+      ) : loadingCharacters ? (
+        <div className="flex min-h-40 items-center justify-center text-sm text-muted">
+          Carregando avatares…
+        </div>
       ) : activeFranchise ? (
         <div className="grid grid-cols-4 gap-2 max-h-72 overflow-y-auto pr-1">
-          {activeFranchise.characters.map((char) => {
+          {characters.map((char) => {
             const active = selected === char.url;
             return (
               <button

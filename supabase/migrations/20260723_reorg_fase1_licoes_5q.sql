@@ -5,6 +5,9 @@
 
 BEGIN;
 
+ALTER TABLE licoes
+  ADD COLUMN IF NOT EXISTS ativo BOOLEAN NOT NULL DEFAULT true;
+
 -- ========== IPD → 21×5 (+1 reserva) ==========
 
 UPDATE modulos SET

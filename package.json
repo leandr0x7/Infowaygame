@@ -6,7 +6,14 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint src tests playwright.config.ts vitest.config.mts next.config.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "db:test:prepare": "node scripts/prepare-supabase-test.mjs",
+    "test:sql": "supabase test db --workdir .tmp/prelaunch-db",
+    "test:e2e": "playwright test",
+    "test:load": "node scripts/load-test.mjs"
   },
   "dependencies": {
     "@ducanh2912/next-pwa": "^10.2.9",
@@ -38,8 +45,8 @@
     "mushoku-tensei-avatars": "file:packages/mushoku-tensei-avatars",
     "my-hero-academia-avatars": "file:packages/my-hero-academia-avatars",
     "naruto-avatars": "file:packages/naruto-avatars",
-    "next": "^16.2.9",
-    "nodemailer": "^9.0.1",
+    "next": "16.3.5",
+    "nodemailer": "10.0.10",
     "one-piece-avatars": "file:packages/one-piece-avatars",
     "percy-jackson-avatars": "file:packages/percy-jackson-avatars",
     "postprocessing": "^6.39.4",
@@ -49,6 +56,7 @@
     "react-icons": "^5.7.0",
     "seirei-gensouki-avatars": "file:packages/seirei-gensouki-avatars",
     "seven-deadly-sins-avatars": "file:packages/seven-deadly-sins-avatars",
+    "sharp": "0.35.4",
     "simplex-noise": "^4.0.3",
     "spider-man-avatars": "file:packages/spider-man-avatars",
     "spider-verse-avatars": "file:packages/spider-verse-avatars",
@@ -61,14 +69,25 @@
     "zustand": "^5.0.15"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.1",
+    "@playwright/test": "^1.55.1",
+    "@tailwindcss/postcss": "4.3.3",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^6.8.0",
+    "@testing-library/react": "^16.3.0",
     "@types/node": "^25.9.3",
     "@types/nodemailer": "^8.0.1",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "6.1.1",
     "eslint": "^9.39.4",
-    "eslint-config-next": "^16.2.9",
-    "tailwindcss": "^4.3.1",
-    "typescript": "^6.0.3"
+    "eslint-config-next": "16.3.5",
+    "jsdom": "^26.1.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "^6.0.3",
+    "vite": "8.3.0",
+    "vitest": "5.0.1"
+  },
+  "overrides": {
+    "serialize-javascript": "7.0.5"
   }
 }

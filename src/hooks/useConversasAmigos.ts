@@ -39,19 +39,41 @@ export function useConversasAmigos() {
   }, [refresh]);
 
   useEffect(() => {
-    const channel = supabase
-      .channel("conversas-amigos-inbox")
-      .on(
-        "postgres_changes",
-        { event: "*", schema: "public", table: "mensagens_amigos" },
-        () => {
-          void refresh({ silent: true });
-        }
-      )
-      .subscribe();
+    let cancelled = false;
+    let channel: ReturnType<typeof supabase.channel> | null = null;
+
+    void supabase.auth.getUser().then(({ data }) => {
+      const uid = data.user?.id;
+      if (cancelled || !uid) return;
+
+      channel = supabase
+        .channel(`conversas-amigos-inbox:${uid}`)
+        .on(
+          "postgres_changes",
+          {
+            event: "*",
+            schema: "public",
+            table: "mensagens_amigos",
+            filter: `destinatario_id=eq.${uid}`,
+          },
+          () => void refresh({ silent: true })
+        )
+        .on(
+          "postgres_changes",
+          {
+            event: "*",
+            schema: "public",
+            table: "mensagens_amigos",
+            filter: `remetente_id=eq.${uid}`,
+          },
+          () => void refresh({ silent: true })
+        )
+        .subscribe();
+    });
 
     return () => {
-      void supabase.removeChannel(channel);
+      cancelled = true;
+      if (channel) void supabase.removeChannel(channel);
     };
   }, [supabase, refresh]);
 

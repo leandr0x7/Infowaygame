@@ -20,6 +20,7 @@ import { supabaseConnectionError } from "@/lib/supabase/http-error";
 import { supabaseServerFetch } from "@/lib/supabase/server-fetch";
 import { sendWelcomeEmail } from "@/lib/email/welcome-mail";
 import { allocateUniqueUsername } from "@/lib/auth/username-from-name";
+import { consumeRateLimit } from "@/lib/security/rate-limit";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
@@ -231,6 +232,25 @@ export async function POST(request: Request) {
   } = body;
 
   const signupRole = role === "teacher" ? "teacher" : "student";
+  const rateLimit = await consumeRateLimit({
+    request,
+    scope: "signup",
+    identifier: typeof email === "string" ? email : null,
+    maxAttempts: 5,
+    windowSeconds: 60 * 60,
+  });
+  if (!rateLimit.allowed) {
+    return NextResponse.json(
+      signupError(
+        "Muitas tentativas de cadastro. Aguarde antes de tentar novamente."
+      ),
+      {
+        status: 429,
+        headers: { "Retry-After": String(rateLimit.retryAfter) },
+      }
+    );
+  }
+
   const ctx = {
     role: signupRole,
     emailDomain: emailDomain(email),

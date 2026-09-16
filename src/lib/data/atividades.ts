@@ -108,8 +108,11 @@ export async function fetchRespostaAtividade(
 
 export async function fetchHistoricoRespostasAluno(
   supabase: SupabaseClient,
-  userId: string
+  userId: string,
+  options: { offset?: number; limit?: number } = {}
 ) {
+  const offset = Math.max(0, options.offset ?? 0);
+  const limit = Math.min(50, Math.max(1, options.limit ?? 10));
   const { data, error } = await supabase
     .from("atividade_respostas")
     .select(
@@ -126,7 +129,8 @@ export async function fetchHistoricoRespostasAluno(
     `
     )
     .eq("profile_id", userId)
-    .order("concluida_em", { ascending: false });
+    .order("concluida_em", { ascending: false })
+    .range(offset, offset + limit - 1);
 
   if (error) throw error;
 

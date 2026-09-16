@@ -254,7 +254,7 @@ export function moveWordTableToPoint(
   if (chrome) chrome.style.pointerEvents = "none";
 
   try {
-    let caret = caretAtPointLocal(clientX, clientY);
+    const caret = caretAtPointLocal(clientX, clientY);
     if (
       !caret ||
       !root.contains(caret.node) ||

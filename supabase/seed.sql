@@ -57,7 +57,6 @@ ON CONFLICT (code) DO UPDATE SET
   turma_id = NULL,
   max_uses = GREATEST(invite_codes.max_uses, 1000),
   universal = true,
-  universal = true,
   ativo = true;
 
 -- Código universal de professor (cadastro em /cadastro?role=teacher)

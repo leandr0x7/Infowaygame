@@ -48,6 +48,8 @@ CREATE INDEX IF NOT EXISTS idx_atividade_respostas_profile
 -- ---------------------------------------------------------------------------
 -- RPC: validar código (suporta universal)
 -- ---------------------------------------------------------------------------
+DROP FUNCTION IF EXISTS public.validar_codigo_convite(TEXT);
+
 CREATE OR REPLACE FUNCTION validar_codigo_convite(p_code TEXT)
 RETURNS TABLE (valido BOOLEAN, turma_nome TEXT, universal BOOLEAN)
 LANGUAGE plpgsql

@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import {
   DEFAULT_AREA_BLOQUEADA,
@@ -14,6 +13,8 @@ import {
 let cachedAreas: AreaApp[] | null = null;
 let cachedMap: Record<AreaAppChave, boolean> = { ...DEFAULT_AREA_BLOQUEADA };
 let inflight: Promise<void> | null = null;
+let cachedAt = 0;
+const AREAS_CACHE_TTL_MS = 60_000;
 const listeners = new Set<() => void>();
 
 function notify() {
@@ -23,18 +24,23 @@ function notify() {
 /** Força nova leitura no próximo load (ex.: após mudança no painel). */
 export function invalidateAreasAppCache() {
   cachedAreas = null;
+  cachedAt = 0;
   inflight = null;
   notify();
 }
 
 async function loadAreas(force = false): Promise<void> {
-  if (inflight && !force) return inflight;
+  if (!force && cachedAreas && Date.now() - cachedAt < AREAS_CACHE_TTL_MS) {
+    return;
+  }
+  if (inflight) return inflight;
   inflight = (async () => {
     try {
       const supabase = createClient();
       const rows = await listarAreasApp(supabase);
       cachedAreas = rows;
       cachedMap = mapaBloqueio(rows);
+      cachedAt = Date.now();
       notify();
     } catch (err) {
       if (process.env.NODE_ENV === "development") {
@@ -48,7 +54,6 @@ async function loadAreas(force = false): Promise<void> {
 }
 
 export function useAreasApp() {
-  const pathname = usePathname();
   const [, bump] = useState(0);
   const [loading, setLoading] = useState(!cachedAreas);
 
@@ -62,12 +67,12 @@ export function useAreasApp() {
 
   useEffect(() => {
     void loadAreas().finally(() => setLoading(false));
-  }, [pathname]);
+  }, []);
 
   useEffect(() => {
     const onVisible = () => {
       if (document.visibilityState === "visible") {
-        void loadAreas(true);
+        void loadAreas();
       }
     };
     document.addEventListener("visibilitychange", onVisible);

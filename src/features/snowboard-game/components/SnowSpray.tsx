@@ -299,7 +299,7 @@ export function SnowSpray({ physicsRef }: { physicsRef: PhysicsRef }) {
 
     spawnAcc.current += dt * powderRate;
     const spawnCap = VFX_SPRAY_SPAWN_CAP;
-    let powderSpawn = Math.min(spawnCap, Math.floor(spawnAcc.current));
+    const powderSpawn = Math.min(spawnCap, Math.floor(spawnAcc.current));
     spawnAcc.current -= powderSpawn;
 
     const iceOn =

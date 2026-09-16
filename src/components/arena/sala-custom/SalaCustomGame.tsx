@@ -97,34 +97,6 @@ export function SalaCustomGame({
     setSaindo(false);
   }, [saindo, onAbandonar]);
 
-  const abandonarRef = useRef(abandonar);
-  const faseSalaRef = useRef(fase);
-  const saindoSalaRef = useRef(saindo);
-
-  useEffect(() => {
-    abandonarRef.current = abandonar;
-  }, [abandonar]);
-  useEffect(() => {
-    faseSalaRef.current = fase;
-  }, [fase]);
-  useEffect(() => {
-    saindoSalaRef.current = saindo;
-  }, [saindo]);
-
-  useEffect(() => {
-    const abandonarSeNecessario = () => {
-      if (saindoSalaRef.current) return;
-      const f = faseSalaRef.current;
-      if (f !== "countdown" && f !== "jogando" && f !== "aguardando") return;
-      void abandonarRef.current();
-    };
-    const handlePageHide = () => abandonarSeNecessario();
-    window.addEventListener("pagehide", handlePageHide);
-    return () => {
-      window.removeEventListener("pagehide", handlePageHide);
-    };
-  }, []);
-
   useArenaFocusSession(focusActive, abandonar);
 
   useEffect(() => {

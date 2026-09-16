@@ -10,12 +10,17 @@ import {
   formatRespostasParaExibicao,
 } from "@/lib/data/atividades";
 import { Card } from "@/components/ui/Card";
+import { Button } from "@/components/ui/Button";
+
+const PAGE_SIZE = 10;
 
 export function AtividadeHistoricoSection() {
   const [historico, setHistorico] = useState<
     Awaited<ReturnType<typeof fetchHistoricoRespostasAluno>>
   >([]);
   const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [hasMore, setHasMore] = useState(false);
   const [abertoId, setAbertoId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -32,8 +37,13 @@ export function AtividadeHistoricoSection() {
       }
 
       try {
-        const items = await fetchHistoricoRespostasAluno(supabase, user.id);
-        if (!cancelled) setHistorico(items);
+        const items = await fetchHistoricoRespostasAluno(supabase, user.id, {
+          limit: PAGE_SIZE,
+        });
+        if (!cancelled) {
+          setHistorico(items);
+          setHasMore(items.length === PAGE_SIZE);
+        }
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -51,6 +61,24 @@ export function AtividadeHistoricoSection() {
       window.removeEventListener("atividades-changed", onChange);
     };
   }, []);
+
+  async function loadMore() {
+    if (loadingMore || !hasMore) return;
+    setLoadingMore(true);
+    const supabase = createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (user) {
+      const items = await fetchHistoricoRespostasAluno(supabase, user.id, {
+        offset: historico.length,
+        limit: PAGE_SIZE,
+      });
+      setHistorico((current) => [...current, ...items]);
+      setHasMore(items.length === PAGE_SIZE);
+    }
+    setLoadingMore(false);
+  }
 
   if (loading || historico.length === 0) return null;
 
@@ -124,6 +152,17 @@ export function AtividadeHistoricoSection() {
           );
         })}
       </ul>
+      {hasMore && (
+        <Button
+          type="button"
+          variant="secondary"
+          fullWidth
+          disabled={loadingMore}
+          onClick={() => void loadMore()}
+        >
+          {loadingMore ? "Carregando…" : "Carregar mais"}
+        </Button>
+      )}
     </section>
   );
 }

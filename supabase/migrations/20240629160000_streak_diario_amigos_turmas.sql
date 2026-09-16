@@ -234,6 +234,20 @@ GRANT EXECUTE ON FUNCTION get_progresso_trilhas_aluno(UUID) TO authenticated;
 GRANT EXECUTE ON FUNCTION obter_ou_criar_turma(TEXT, TEXT, TEXT) TO authenticated;
 
 -- ── Notificação: pedido de amizade ──────────────────────────────────────────
+-- Esta migration é anterior ao módulo social no histórico, mas já tipa e usa
+-- amizades. Criar somente a estrutura aqui mantém o replay em banco limpo; os
+-- índices e as políticas canônicas continuam na migration do módulo social.
+CREATE TABLE IF NOT EXISTS amizades (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  usuario_envio_id UUID NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
+  usuario_recebe_id UUID NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
+  status TEXT NOT NULL DEFAULT 'pendente',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  CONSTRAINT amizades_distintos CHECK (usuario_envio_id <> usuario_recebe_id),
+  CONSTRAINT amizades_status_check CHECK (status IN ('pendente', 'aceito', 'recusado')),
+  UNIQUE (usuario_envio_id, usuario_recebe_id)
+);
+
 ALTER TYPE tipo_notificacao ADD VALUE IF NOT EXISTS 'pedido_amizade';
 
 CREATE OR REPLACE FUNCTION solicitar_amizade(p_codigo TEXT)

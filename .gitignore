@@ -12,6 +12,8 @@
 
 # testing
 /coverage
+/playwright-report/
+/test-results/
 
 # next.js
 /.next/
@@ -41,6 +43,7 @@ yarn-error.log*
 next-env.d.ts
 
 .tmp-kenney/
+/.tmp/
 
 # screenshots/log do teste automatizado do INFO ICE
 /.debug/

@@ -4,6 +4,33 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-16] — Nova temporada de lançamento com PA zerado
+- **O que foi alterado:** migration `20260916100000_arena_nova_temporada_lancamento.sql` aplicada em produção. Encerrou `acumulativo`, criou `2026-09-lancamento` (início 2026-09-16), inscreveu os 33 alunos com 0 PA, fechou 5 partidas competitivas órfãs e recolocou todos na liga Pedra. XP, duelos, clãs, snowboard e atividades não foram alterados; as temporadas antigas ficaram só como arquivo.
+- **Por que foi alterado:** deixar o ranking da Arena limpo para o início em produção, sem misturar pontuação de teste.
+- **Impacto no Sistema:** o ranking da Competição/Arena começa em 0 para todos. Quem tinha PA antigo só o vê se consultar a temporada encerrada. Liberação de redes (1000 PA) recomeça do zero. Atualizar a tela da Arena para ver o ranking novo.
+
+## [2026-09-16] — Migrações pré-lançamento aplicadas em produção
+- **O que foi alterado:** aplicadas no banco remoto as 9 migrations validadas (`prelaunch_security_baseline` até `optimize_arena_question_pools`); versões em `schema_migrations` alinhadas aos arquivos locais `20260915*`; atualizado `docs/PRE_LAUNCH_AUDIT.md` com a evidência pós-aplicação. Patches só de replay local (histórico 20240622–20260817 / `base_content`) não foram aplicados.
+- **Por que foi alterado:** o gate local já tinha aprovado o pacote; o banco de produção ainda estava em `clans_hub_rpcs_b`, com RLS da Arena desligado e sem os índices/RPCs canônicos.
+- **Impacto no Sistema:** RLS ligado nas tabelas Arena; partida/convite únicos; relógio servidor no duelo/competição; `obter_ranking_arena()` VOLATILE; pools MATERIALIZED. Advisors restantes (FKs frias, `auth_rls_initplan`, políticas sobrepostas) seguem fora deste lote. O app Next.js ainda precisa do deploy correspondente se o frontend/RPCs clientes ainda não estiverem no ar.
+
+## [2026-09-15] — Gate local aprovado para 200 usuários
+- **O que foi alterado:** corrigido o replay limpo das migrations e do seed; criado `scripts/prepare-supabase-test.mjs` para ordenar o histórico legado em workdir isolado; adicionadas as migrations `20260915185000_fix_obter_ranking_arena_volatility.sql` e `20260915190000_optimize_arena_question_pools.sql`; reforçado `scripts/load-test.mjs` com p95 por operação; ajustados CI, pgTAP e Playwright autenticado; atualizada a evidência em `docs/PRE_LAUNCH_AUDIT.md`.
+- **Por que foi alterado:** o Docker expôs migrations fora de ordem, uma RPC `STABLE` que executava escrita e helpers de sorteio reavaliados para cada questão. Isso causava erro total no ranking e p95 de 9,0 s na Competição.
+- **Impacto no Sistema:** o gate local passou com 200 sessões por 30 minutos, 12.730 requisições, zero erros e p95 de 151 ms. Em 2026-09-16 as migrations validadas foram aplicadas no banco de produção.
+
+## [2026-09-15] — Auditoria e estabilização pré-lançamento
+
+- **O que foi alterado:** criada a baseline de qualidade com Vitest, Playwright, pgTAP, CI, matriz auditável em `docs/PRE_LAUNCH_AUDIT.md` e carga isolada em `scripts/load-test.mjs`; adicionados rate limit persistente e hardening de Auth/APIs/RLS; migrations canônicas para Arena, duelo, clãs, retomada, relógio servidor, limpeza stale, índices quentes e atividades em lote; otimizados AppShell, áreas, Realtime, histórico e bundles de avatar; adicionados `src/app/(app)/error.tsx`, `loading.tsx` e smoke E2E crítico; corrigido o seed local; atualizadas dependências até `npm audit` reportar zero vulnerabilidades.
+- **Por que foi alterado:** remover bloqueadores de segurança/concorrência e criar evidência reproduzível para avaliar até 200 usuários simultâneos sem executar carga em produção.
+- **Impacto no Sistema:** requer aplicar, primeiro em banco isolado, as migrations `20260915170000_prelaunch_security_baseline.sql` até `20260915184000_atividades_liberacao_lote.sql`. O gate de produção permanece bloqueado: Docker local não iniciou, não há branch Supabase disponível, as seis tabelas Arena de produção ainda estão sem RLS e foram observados 165 timeouts PostgREST/24h. A carga exige variáveis `LOAD_TEST_*`; testes E2E autenticados exigem `E2E_STUDENT_EMAIL` e `E2E_STUDENT_PASSWORD`.
+
+## [2026-09-15] — Splash: entrar direto na animação (sem logo estática)
+
+- **O que foi alterado:** `SplashScreen` — remove hold da logo no centro; animação contínua ~1.75s; enquanto checa sessão só mostra fundo `#12122b`.
+- **Por que foi alterado:** No mobile a logo ficava parada no fundo escuro antes de animar.
+- **Impacto no Sistema:** Hard refresh / nova aba pra ver de novo (splash 1× por sessão).
+
 ## [2026-09-15] — Splash mobile: fundo azul do sistema (sem preto fosco)
 
 - **O que foi alterado:** `manifest.json` `background_color`/`theme_color` `#121214` → `#12122b`; `layout` themeColor + body inline; `SplashScreen` fundo explícito `#12122b`.

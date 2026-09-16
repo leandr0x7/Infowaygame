@@ -257,6 +257,22 @@ export async function painelLiberarAtividade(
   return data;
 }
 
+export async function painelLiberarAtividadesLote(
+  supabase: SupabaseClient,
+  opts: { atividadeIds: string[]; turmaId?: string; profileId?: string }
+) {
+  const { data, error } = await supabase.rpc(
+    "painel_liberar_atividades_lote",
+    {
+      p_atividade_ids: opts.atividadeIds,
+      p_turma_id: opts.turmaId ?? null,
+      p_profile_id: opts.profileId ?? null,
+    }
+  );
+  if (error) throw error;
+  return data as { ok: boolean; liberadas: number };
+}
+
 export async function painelPreviewMarcar(
   supabase: SupabaseClient,
   opts: {

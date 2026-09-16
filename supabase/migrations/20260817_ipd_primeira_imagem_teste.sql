@@ -1,6 +1,10 @@
 -- Teste: referência visual na 1ª pergunta da trilha IPD.
 -- Arquivo estático em public/questoes/teste-ipd-primeira.png
 
+ALTER TABLE public.questoes
+  ADD COLUMN IF NOT EXISTS imagem_url TEXT,
+  ADD COLUMN IF NOT EXISTS imagem_legenda TEXT;
+
 UPDATE public.questoes
 SET
   imagem_url = '/questoes/teste-ipd-primeira.png',

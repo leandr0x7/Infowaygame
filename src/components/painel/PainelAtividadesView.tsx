@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import {
-  painelLiberarAtividade,
+  painelLiberarAtividadesLote,
   painelListarAtividades,
   painelListarTurmas,
   painelMarcarConcluidas,
@@ -70,13 +70,11 @@ export function PainelAtividadesView() {
     setErro("");
     setMsg("");
     try {
-      for (const id of selected) {
-        await painelLiberarAtividade(supabase, {
-          atividadeId: id,
-          turmaId,
-        });
-      }
-      setMsg(`Liberadas ${selected.size} atividade(s) para a turma.`);
+      const result = await painelLiberarAtividadesLote(supabase, {
+        atividadeIds: [...selected],
+        turmaId,
+      });
+      setMsg(`Liberadas ${result.liberadas} atividade(s) para a turma.`);
     } catch (e) {
       setErro(e instanceof Error ? e.message : "Erro ao liberar");
     } finally {

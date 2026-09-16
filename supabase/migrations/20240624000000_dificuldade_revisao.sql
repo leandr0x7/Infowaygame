@@ -399,7 +399,15 @@ $$;
 
 -- Exemplo de variantes para repetição espaçada (questão IPD #1)
 INSERT INTO questao_variantes (id, questao_origem_id, formato, enunciado, explicacao, semanas_apos, ordem_variante)
-VALUES
+SELECT
+  v.id::uuid,
+  v.questao_origem_id::uuid,
+  v.formato::questao_tipo,
+  v.enunciado,
+  v.explicacao,
+  v.semanas_apos,
+  v.ordem_variante
+FROM (VALUES
   (
     'b1b1b1b1-0000-4000-8000-000000000001',
     'a5a5a5a5-0000-4000-8000-000000000001',
@@ -418,6 +426,12 @@ VALUES
     4,
     2
   )
+) AS v(id, questao_origem_id, formato, enunciado, explicacao, semanas_apos, ordem_variante)
+WHERE EXISTS (
+  SELECT 1
+  FROM questoes q
+  WHERE q.id = v.questao_origem_id::uuid
+)
 ON CONFLICT (questao_origem_id, ordem_variante) DO NOTHING;
 
 INSERT INTO variante_alternativas (variante_id, texto, correta, ordem)
@@ -430,7 +444,10 @@ FROM (VALUES
   ('b1b1b1b1-0000-4000-8000-000000000002'::uuid, 'Verdadeiro', true, 0),
   ('b1b1b1b1-0000-4000-8000-000000000002'::uuid, 'Falso', false, 1)
 ) AS v(variante_id, texto, correta, ordem)
-WHERE NOT EXISTS (
+WHERE EXISTS (
+  SELECT 1 FROM questao_variantes qv WHERE qv.id = v.variante_id
+)
+AND NOT EXISTS (
   SELECT 1 FROM variante_alternativas va
   WHERE va.variante_id = v.variante_id AND va.ordem = v.ordem
 );

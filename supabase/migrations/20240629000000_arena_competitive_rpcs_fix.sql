@@ -1,4 +1,4 @@
-﻿-- RPCs competitivos da Arena (aplicacao parcial anterior deixou funcoes ausentes)
+-- RPCs competitivos da Arena (aplicacao parcial anterior deixou funcoes ausentes)
 -- â”€â”€ Cohort: atribui ou cria grupo (~30 jogadores) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 CREATE OR REPLACE FUNCTION arena_obter_ou_criar_cohorte(
   p_temporada_id UUID,

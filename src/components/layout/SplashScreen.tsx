@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 const SPLASH_SESSION_KEY = "infoplay-entry-splash-seen";
+const APP_BG = "#12122b";
 
 interface SplashScreenProps {
   onAnimationComplete: () => void;
@@ -12,26 +13,27 @@ interface SplashScreenProps {
 export function SplashScreen({ onAnimationComplete }: SplashScreenProps) {
   return (
     <motion.div
-      className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-background"
-      style={{ backgroundColor: "#12122b" }}
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden"
+      style={{ backgroundColor: APP_BG }}
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.45, ease: "easeInOut" }}
+      transition={{ duration: 0.3, ease: "easeInOut" }}
     >
       <motion.img
         src="/logo-infoplay.png"
         alt="InfoPlay"
         className="h-32 w-32 object-contain md:h-48 md:w-48"
-        initial={{ scale: 0, opacity: 0, rotate: 0 }}
+        // Direto na animação — sem pausa com logo estática no centro
+        initial={{ scale: 0.4, opacity: 0.9, rotate: -50 }}
         animate={{
-          scale: [0, 1, 1, 1, 15],
-          rotate: [0, 0, 360, 360, 360],
-          opacity: [0, 1, 1, 1, 0],
+          scale: [0.4, 1.1, 1.25, 14],
+          rotate: [-50, 220, 360, 360],
+          opacity: [0.9, 1, 1, 0],
         }}
         transition={{
-          duration: 3,
-          times: [0, 0.3, 0.6, 0.8, 1],
-          ease: "easeInOut",
+          duration: 1.75,
+          times: [0, 0.32, 0.52, 1],
+          ease: ["easeOut", "easeInOut", "easeIn"],
         }}
         onAnimationComplete={onAnimationComplete}
       />
@@ -41,8 +43,7 @@ export function SplashScreen({ onAnimationComplete }: SplashScreenProps) {
 
 /** Splash de entrada do jogo — uma vez por aba/sessão do navegador. */
 export function EntrySplash() {
-  const [visible, setVisible] = useState(false);
-  const [ready, setReady] = useState(false);
+  const [visible, setVisible] = useState<boolean | null>(null);
 
   useEffect(() => {
     try {
@@ -51,7 +52,6 @@ export function EntrySplash() {
     } catch {
       setVisible(true);
     }
-    setReady(true);
   }, []);
 
   function finish() {
@@ -63,7 +63,16 @@ export function EntrySplash() {
     setVisible(false);
   }
 
-  if (!ready) return null;
+  // Enquanto lê a sessão: só o azul do app (sem logo parada).
+  if (visible === null) {
+    return (
+      <div
+        className="fixed inset-0 z-[100]"
+        style={{ backgroundColor: APP_BG }}
+        aria-hidden
+      />
+    );
+  }
 
   return (
     <AnimatePresence>

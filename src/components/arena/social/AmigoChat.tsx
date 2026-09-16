@@ -161,6 +161,7 @@ export function AmigoChat({
           event: "INSERT",
           schema: "public",
           table: "mensagens_amigos",
+          filter: `destinatario_id=eq.${currentUserId}`,
         },
         (payload) => {
           const msg = payload.new as Mensagem;
@@ -183,6 +184,23 @@ export function AmigoChat({
               .eq("id", msg.id)
               .then(() => onMessagesReadRef.current?.());
           }
+        }
+      )
+      .on(
+        "postgres_changes",
+        {
+          event: "INSERT",
+          schema: "public",
+          table: "mensagens_amigos",
+          filter: `remetente_id=eq.${currentUserId}`,
+        },
+        (payload) => {
+          const msg = payload.new as Mensagem;
+          if (msg.destinatario_id !== amigoId) return;
+          setMensagensByAmigo((prev) => ({
+            ...prev,
+            [amigoId]: appendMensagem(prev[amigoId] ?? [], msg),
+          }));
         }
       )
       .subscribe();

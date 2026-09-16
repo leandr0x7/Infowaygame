@@ -768,7 +768,6 @@ FROM (VALUES
   ('a5a5a5a5-0000-4000-8000-000000002225'::uuid, '2,4 GHz alcança distâncias maiores que 5 GHz em geral', false, 2),
   ('a5a5a5a5-0000-4000-8000-000000002225'::uuid, '192.168.0.1 é um endereço IP privado típico de roteadores', false, 3)
 ) AS v(questao_id, texto, correta, ordem)
-) AS v(questao_id, texto, correta, ordem)
 WHERE NOT EXISTS (SELECT 1 FROM alternativas a WHERE a.questao_id = v.questao_id AND a.ordem = v.ordem);
 
 -- ===================== TRILHA 2: WINDOWS 11 =================================

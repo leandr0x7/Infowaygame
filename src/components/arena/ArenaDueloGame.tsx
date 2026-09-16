@@ -49,12 +49,9 @@ export function ArenaDueloGame() {
   const timeoutAdvanceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const submitInFlightRef = useRef(false);
   const advancingRef = useRef(false);
-  const salaDueloIdRef = useRef<string | null>(null);
-  const saindoRef = useRef(false);
   const faseRef = useRef<FaseDueloUi>("menu");
   const showResultRef = useRef(false);
   const loadingRef = useRef(false);
-  const aguardandoOponenteRef = useRef(false);
 
   const [fase, setFase] = useState<FaseDueloUi>("menu");
   const [questoesComp, setQuestoesComp] = useState<QuestaoCompetitiva[]>([]);
@@ -90,24 +87,12 @@ export function ArenaDueloGame() {
   }, [fase]);
 
   useEffect(() => {
-    salaDueloIdRef.current = salaDueloId;
-  }, [salaDueloId]);
-
-  useEffect(() => {
-    saindoRef.current = saindo;
-  }, [saindo]);
-
-  useEffect(() => {
     showResultRef.current = showResult;
   }, [showResult]);
 
   useEffect(() => {
     loadingRef.current = loading;
   }, [loading]);
-
-  useEffect(() => {
-    aguardandoOponenteRef.current = aguardandoOponente;
-  }, [aguardandoOponente]);
 
   // Quando o host inicia, todos no lobby entram na partida
   useEffect(() => {
@@ -425,23 +410,6 @@ export function ArenaDueloGame() {
     matchmaking.limparSala();
     router.refresh();
   }, [salaDueloId, saindo, supabase, resetJogo, matchmaking, router]);
-
-  useEffect(() => {
-    const abandonarSeNecessario = () => {
-      const id = salaDueloIdRef.current;
-      const f = faseRef.current;
-      if (!id || saindoRef.current) return;
-      if (f === "countdown" || f === "jogando" || aguardandoOponenteRef.current) {
-        void supabase.rpc("abandonar_duelo", { p_sala_id: id });
-      }
-    };
-
-    const handlePageHide = () => abandonarSeNecessario();
-    window.addEventListener("pagehide", handlePageHide);
-    return () => {
-      window.removeEventListener("pagehide", handlePageHide);
-    };
-  }, [supabase]);
 
   useArenaFocusSession(focusActive, sairDoDuelo);
 

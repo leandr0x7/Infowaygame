@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { suporteSchema } from "@/lib/validators/suporte";
 import { isEmailConfigured, sendSupportEmail } from "@/lib/email/support-mail";
+import { consumeRateLimit } from "@/lib/security/rate-limit";
 
 const FEEDBACK_TITULO: Record<"bug" | "melhoria", string> = {
   bug: "Relato de bug",
@@ -110,6 +111,23 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { success: false, error: "Faça login para enviar." },
       { status: 401 }
+    );
+  }
+
+  const rateLimit = await consumeRateLimit({
+    request,
+    scope: "support",
+    identifier: user.id,
+    maxAttempts: 5,
+    windowSeconds: 60 * 60,
+  });
+  if (!rateLimit.allowed) {
+    return NextResponse.json(
+      { success: false, error: "Limite de envios atingido. Tente mais tarde." },
+      {
+        status: 429,
+        headers: { "Retry-After": String(rateLimit.retryAfter) },
+      }
     );
   }
 

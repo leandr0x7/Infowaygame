@@ -1,7 +1,7 @@
 "use client";
 
 import { use, useEffect, useState } from "react";
-import { WordStudio } from "@/components/word-online/WordStudio";
+import dynamic from "next/dynamic";
 import { LearnSkeleton } from "@/components/learn/LearnSkeleton";
 import { ComputadorBackLink } from "@/components/learn/ComputadorBackLink";
 import { createClient } from "@/lib/supabase/client";
@@ -9,6 +9,14 @@ import {
   obterDocumentoWord,
   type DocumentoWord,
 } from "@/lib/data/documentos-word";
+
+const WordStudio = dynamic(
+  () =>
+    import("@/components/word-online/WordStudio").then(
+      (module) => module.WordStudio
+    ),
+  { ssr: false, loading: () => <LearnSkeleton /> }
+);
 
 interface PageProps {
   params: Promise<{ docId: string }>;

@@ -1,6 +1,49 @@
 -- Duelo: aguardar oponente antes de finalizar
 -- Convites: audience student|teacher + código PROF2026
 
+-- O histórico original cria o módulo social depois desta migration. Declarar
+-- as tabelas-base aqui permite replay limpo; políticas, índices e Realtime
+-- continuam centralizados na migration canônica do módulo social.
+CREATE TABLE IF NOT EXISTS duelo_salas (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  desafiante_id UUID NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
+  desafiado_id UUID NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
+  trilha_slug TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'ativo',
+  vencedor_id UUID REFERENCES profiles(id) ON DELETE SET NULL,
+  pontos_desafiante INT NOT NULL DEFAULT 0,
+  pontos_desafiado INT NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  iniciada_em TIMESTAMPTZ NOT NULL DEFAULT now(),
+  finalizada_em TIMESTAMPTZ,
+  CONSTRAINT duelo_salas_distintos CHECK (desafiante_id <> desafiado_id),
+  CONSTRAINT duelo_salas_status_check CHECK (
+    status IN ('aguardando', 'ativo', 'finalizado', 'cancelado')
+  )
+);
+
+CREATE TABLE IF NOT EXISTS duelo_questoes (
+  sala_id UUID NOT NULL REFERENCES duelo_salas(id) ON DELETE CASCADE,
+  questao_id UUID NOT NULL REFERENCES questoes(id) ON DELETE CASCADE,
+  ordem INT NOT NULL,
+  dificuldade TEXT NOT NULL,
+  tempo_max_seg INT NOT NULL,
+  PRIMARY KEY (sala_id, ordem)
+);
+
+CREATE TABLE IF NOT EXISTS duelo_respostas (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  sala_id UUID NOT NULL REFERENCES duelo_salas(id) ON DELETE CASCADE,
+  profile_id UUID NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
+  ordem INT NOT NULL,
+  alternativa_id UUID REFERENCES alternativas(id) ON DELETE SET NULL,
+  correta BOOLEAN NOT NULL DEFAULT false,
+  pontos INT NOT NULL DEFAULT 0,
+  tempo_ms INT NOT NULL,
+  respondida_em TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (sala_id, profile_id, ordem)
+);
+
 -- ── Duelo: flags de prontidão ─────────────────────────────────────────────
 ALTER TABLE duelo_salas
   ADD COLUMN IF NOT EXISTS desafiante_pronto BOOLEAN NOT NULL DEFAULT false,
