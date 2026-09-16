@@ -4,8 +4,10 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { MoreHorizontal, Store, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Bell, Coins, Flame, Lock, Volume2, VolumeX } from "@/lib/icons/game";
+import { Bell, Coins, Flame, Lock, LogOut, Volume2, VolumeX } from "@/lib/icons/game";
 import { useSounds } from "@/contexts/SoundsContext";
+import { signOutAndGoLogin } from "@/lib/auth/sign-out-client";
+import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { formatXp } from "@/lib/gamification/xp";
 import { streakFlameState } from "@/lib/gamification/streak";
 import { getPatente } from "@/lib/gamification/patentes";
@@ -106,6 +108,8 @@ export function TopStatsBar({
   const { enabled, toggle } = useSounds();
   const { unread } = useNotifications();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [logoutOpen, setLogoutOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
   const lojaBloqueada = useAreaBloqueada("loja");
   const isTop3 = posicaoArena !== null && posicaoArena <= 3;
   const patente = getPatente(pontosArena, isTop3);
@@ -201,6 +205,15 @@ export function TopStatsBar({
             {enabled ? <Volume2 size={18} /> : <VolumeX size={18} />}
           </button>
           <NotificationBell />
+          <button
+            type="button"
+            onClick={() => setLogoutOpen(true)}
+            aria-label="Sair da conta"
+            title="Sair da conta"
+            className="rounded-full p-2 text-muted transition-colors hover:bg-surface-elevated hover:text-foreground"
+          >
+            <LogOut size={18} />
+          </button>
         </div>
 
         {/* Mobile overflow */}
@@ -326,11 +339,41 @@ export function TopStatsBar({
                   variant="menu"
                   onNavigate={() => setMenuOpen(false)}
                 />
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    setLogoutOpen(true);
+                  }}
+                  className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-medium text-red-300 transition-colors hover:bg-background"
+                >
+                  <span className="flex size-9 items-center justify-center rounded-full bg-red-500/15 text-red-300">
+                    <LogOut size={18} />
+                  </span>
+                  <span className="flex-1">Sair da conta</span>
+                </button>
               </div>
             </motion.div>
           </>
         )}
       </AnimatePresence>
+
+      <ConfirmDialog
+        open={logoutOpen}
+        title="Sair da conta?"
+        message="Tem certeza que deseja sair? Você precisará fazer login novamente para continuar."
+        confirmLabel="Sair"
+        cancelLabel="Continuar"
+        loading={loggingOut}
+        onCancel={() => {
+          if (!loggingOut) setLogoutOpen(false);
+        }}
+        onConfirm={() => {
+          setLoggingOut(true);
+          void signOutAndGoLogin();
+        }}
+      />
     </>
   );
 }

@@ -4,6 +4,11 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-16] — Login no celular, ver senha e Sair no menu
+- **O que foi alterado:** `consumeRateLimit` deixa de bloquear o login quando o contador falha; limite de tentativas de login 8 → 30; `PasswordInput` com olho em login/cadastro/redefinir senha; botão **Sair da conta** no menu do topo (`TopStatsBar`, ⋯ no celular e ícone no desktop).
+- **Por que foi alterado:** no celular aparecia “Não foi possível entrar / muitas tentativas” com a senha certa (PC já tinha sessão; o rate limit falhava fechado). Faltava ver a senha digitada e sair da conta pelo menu de cima.
+- **Impacto no Sistema:** o celular volta a conseguir entrar. Deploy do Next.js precisa ir ao ar para valer. Rate limit de login continua, só não derruba o formulário se o RPC falhar.
+
 ## [2026-09-16] — Nova temporada de lançamento com PA zerado
 - **O que foi alterado:** migration `20260916100000_arena_nova_temporada_lancamento.sql` aplicada em produção. Encerrou `acumulativo`, criou `2026-09-lancamento` (início 2026-09-16), inscreveu os 33 alunos com 0 PA, fechou 5 partidas competitivas órfãs e recolocou todos na liga Pedra. XP, duelos, clãs, snowboard e atividades não foram alterados; as temporadas antigas ficaram só como arquivo.
 - **Por que foi alterado:** deixar o ranking da Arena limpo para o início em produção, sem misturar pontuação de teste.

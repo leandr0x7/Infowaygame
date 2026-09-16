@@ -43,15 +43,12 @@ function keyHash(request: Request, scope: string, identifier?: string | null): s
 
 /**
  * Rate limit compartilhado entre instâncias serverless.
- * Em produção falha fechado se a infraestrutura não estiver configurada.
+ * Se o contador não estiver disponível, o login segue (falha aberto).
  */
 export async function consumeRateLimit(
   options: RateLimitOptions
 ): Promise<RateLimitResult> {
   if (!SUPABASE_URL || !SERVICE_ROLE_KEY || !RATE_LIMIT_SECRET) {
-    if (process.env.NODE_ENV === "production") {
-      return { allowed: false, retryAfter: 60 };
-    }
     return { allowed: true, retryAfter: 0 };
   }
 
@@ -75,10 +72,7 @@ export async function consumeRateLimit(
     );
 
     if (!response.ok) {
-      return {
-        allowed: process.env.NODE_ENV !== "production",
-        retryAfter: 60,
-      };
+      return { allowed: true, retryAfter: 0 };
     }
 
     const payload = await response.json();
@@ -88,9 +82,6 @@ export async function consumeRateLimit(
       retryAfter: Math.max(Number(row?.retry_after_seconds ?? 0), 0),
     };
   } catch {
-    return {
-      allowed: process.env.NODE_ENV !== "production",
-      retryAfter: 60,
-    };
+    return { allowed: true, retryAfter: 0 };
   }
 }

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { assertSupabaseConfig, getSupabaseConfig } from "@/lib/env";
 import { Button } from "@/components/ui/Button";
-import { Input } from "@/components/ui/Input";
+import { PasswordInput } from "@/components/ui/Input";
 import { Card } from "@/components/ui/Card";
 
 export default function RedefinirSenhaPage() {
@@ -103,16 +103,16 @@ export default function RedefinirSenhaPage() {
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
-          <Input
+          <PasswordInput
             label="Nova senha"
-            type="password"
+            autoComplete="new-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
           />
-          <Input
+          <PasswordInput
             label="Confirmar senha"
-            type="password"
+            autoComplete="new-password"
             value={confirm}
             onChange={(e) => setConfirm(e.target.value)}
             required

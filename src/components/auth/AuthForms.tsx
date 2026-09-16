@@ -14,7 +14,7 @@ import type { SupabaseConfig } from "@/lib/env";
 
 import { Button } from "@/components/ui/Button";
 
-import { Input } from "@/components/ui/Input";
+import { Input, PasswordInput } from "@/components/ui/Input";
 
 import { Card } from "@/components/ui/Card";
 
@@ -243,11 +243,9 @@ export function LoginForm({
 
         />
 
-        <Input
+        <PasswordInput
 
           label="Senha"
-
-          type="password"
 
           value={password}
 
@@ -477,9 +475,9 @@ export function TeacherCadastroForm({
           onChange={(e) => setForm({ ...form, email: e.target.value })}
           required
         />
-        <Input
+        <PasswordInput
           label="Crie uma senha"
-          type="password"
+          autoComplete="new-password"
           value={form.password}
           onChange={(e) => setForm({ ...form, password: e.target.value })}
           required
@@ -1214,11 +1212,11 @@ function StudentCadastroForm({ supabaseUrl, supabaseAnonKey }: SupabaseConfig) {
 
         />
 
-        <Input
+        <PasswordInput
 
           label="Crie uma senha"
 
-          type="password"
+          autoComplete="new-password"
 
           value={form.password}
 

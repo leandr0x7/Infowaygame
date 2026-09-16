@@ -6,7 +6,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import type { SupabaseConfig } from "@/lib/env";
 import { Button } from "@/components/ui/Button";
-import { Input } from "@/components/ui/Input";
+import { Input, PasswordInput } from "@/components/ui/Input";
 import { Card } from "@/components/ui/Card";
 import { cadastroSchema } from "@/lib/validators/auth";
 import {
@@ -509,9 +509,9 @@ export function StudentCadastroWizard({
               onChange={(e) => setForm({ ...form, email: e.target.value })}
               required
             />
-            <Input
+            <PasswordInput
               label="Crie uma senha"
-              type="password"
+              autoComplete="new-password"
               value={form.password}
               onChange={(e) => setForm({ ...form, password: e.target.value })}
               required

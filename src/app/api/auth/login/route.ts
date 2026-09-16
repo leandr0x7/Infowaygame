@@ -31,7 +31,7 @@ export async function POST(request: Request) {
     request,
     scope: "login",
     identifier: email,
-    maxAttempts: 8,
+    maxAttempts: 30,
     windowSeconds: 15 * 60,
   });
   if (!rateLimit.allowed) {
