@@ -26,8 +26,34 @@
 
 html {
   height: 100%;
+  color-scheme: dark;
   /* svh stays stable when the mobile URL bar shows/hides — avoids dvh feedback loops */
   min-height: 100svh;
+}
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: none;
+}
+
+select::-ms-expand {
+  display: none;
+}
+
+select,
+select option {
+  color-scheme: dark;
+  background-color: var(--surface-elevated);
+  color: var(--foreground);
+}
+
+.infoplay-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: none;
+  background-color: var(--surface-elevated);
+  color: var(--foreground);
 }
 
 body {

@@ -4,6 +4,11 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-17] — Select de professor no padrão do app
+- **O que foi alterado:** novo `Select` (`src/components/ui/Select.tsx`) com fundo `surface-elevated`, seta própria e `color-scheme: dark`; cadastro de aluno, completar cadastro e cadastro de professor deixam de usar `<select>`/`datalist` nativo branco.
+- **Por que foi alterado:** o campo de escolher o nome do professor aparecia como um quadrado branco fora do padrão e desalinhado.
+- **Impacto no Sistema:** só visual no cadastro. Deploy do app para valer em produção.
+
 ## [2026-09-17] — Cadastro: professora Elielma
 - **O que foi alterado:** `Elielma` incluída em `PROFESSORES_CADASTRO` (`src/lib/data/signup-turma.ts`).
 - **Por que foi alterado:** alunos de informática precisam se inscrever pelo nome dela no cadastro.

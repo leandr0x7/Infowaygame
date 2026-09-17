@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
+import { Select } from "@/components/ui/Select";
 import {
   DIAS_CADASTRO,
   PROFESSORES_CADASTRO,
@@ -123,60 +124,51 @@ export default function CompletarCadastroPage() {
           placeholder="INFO2026"
           required
         />
-        <div className="space-y-1.5">
-          <label className="text-sm font-medium">Professor</label>
-          <select
-            value={professor}
-            onChange={(e) => setProfessor(e.target.value)}
-            required
-            className="w-full rounded-xl border border-surface-border bg-background px-4 py-2.5 text-sm"
-          >
-            <option value="">Selecione</option>
-            {PROFESSORES_CADASTRO.map((p) => (
-              <option key={p} value={p}>
-                {p}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="space-y-1.5">
-          <label className="text-sm font-medium">Dia</label>
-          <select
-            value={dia}
-            onChange={(e) => {
-              setDia(e.target.value);
-              setHorario("");
-            }}
-            required
-            className="w-full rounded-xl border border-surface-border bg-background px-4 py-2.5 text-sm"
-          >
-            <option value="">Selecione</option>
-            {DIAS_CADASTRO.map((d) => (
-              <option key={d} value={d}>
-                {d}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="space-y-1.5">
-          <label className="text-sm font-medium">Horário</label>
-          <select
-            value={horario}
-            onChange={(e) => setHorario(e.target.value)}
-            required
-            disabled={!dia}
-            className="w-full rounded-xl border border-surface-border bg-background px-4 py-2.5 text-sm disabled:opacity-50"
-          >
-            <option value="">
-              {dia ? "Selecione" : "Escolha o dia primeiro"}
+        <Select
+          label="Professor"
+          value={professor}
+          onChange={(e) => setProfessor(e.target.value)}
+          required
+        >
+          <option value="">Selecione o professor</option>
+          {PROFESSORES_CADASTRO.map((p) => (
+            <option key={p} value={p}>
+              {p}
             </option>
-            {horarios.map((h) => (
-              <option key={h} value={h}>
-                {labelHorarioCadastro(h)}
-              </option>
-            ))}
-          </select>
-        </div>
+          ))}
+        </Select>
+        <Select
+          label="Dia"
+          value={dia}
+          onChange={(e) => {
+            setDia(e.target.value);
+            setHorario("");
+          }}
+          required
+        >
+          <option value="">Selecione o dia</option>
+          {DIAS_CADASTRO.map((d) => (
+            <option key={d} value={d}>
+              {d}
+            </option>
+          ))}
+        </Select>
+        <Select
+          label="Horário"
+          value={horario}
+          onChange={(e) => setHorario(e.target.value)}
+          required
+          disabled={!dia}
+        >
+          <option value="">
+            {dia ? "Selecione o horário" : "Escolha o dia primeiro"}
+          </option>
+          {horarios.map((h) => (
+            <option key={h} value={h}>
+              {labelHorarioCadastro(h)}
+            </option>
+          ))}
+        </Select>
         {error && <p className="text-sm text-red-400">{error}</p>}
         <Button type="submit" variant="duolingo" fullWidth disabled={loading}>
           {loading ? "Salvando…" : "Concluir cadastro"}

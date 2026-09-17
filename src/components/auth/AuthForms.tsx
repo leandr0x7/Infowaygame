@@ -15,6 +15,7 @@ import type { SupabaseConfig } from "@/lib/env";
 import { Button } from "@/components/ui/Button";
 
 import { Input, PasswordInput } from "@/components/ui/Input";
+import { Select } from "@/components/ui/Select";
 
 import { Card } from "@/components/ui/Card";
 
@@ -98,43 +99,21 @@ function SelectField({
 }) {
 
   return (
-
-    <div className="space-y-1.5">
-
-      <label className="text-sm font-medium text-foreground">{label}</label>
-
-      {hint && <p className="text-xs text-muted">{hint}</p>}
-
-      <select
-
-        value={value}
-
-        onChange={(e) => onChange(e.target.value)}
-
-        disabled={disabled}
-
-        required={required}
-
-        className="w-full rounded-xl border border-surface-border bg-background px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent/50 disabled:opacity-50"
-
-      >
-
-        <option value="">{placeholder}</option>
-
-        {options.map((o) => (
-
-          <option key={o.value} value={o.value}>
-
-            {o.label}
-
-          </option>
-
-        ))}
-
-      </select>
-
-    </div>
-
+    <Select
+      label={label}
+      hint={hint}
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      disabled={disabled}
+      required={required}
+    >
+      <option value="">{placeholder}</option>
+      {options.map((o) => (
+        <option key={o.value} value={o.value}>
+          {o.label}
+        </option>
+      ))}
+    </Select>
   );
 
 }
@@ -447,26 +426,25 @@ export function TeacherCadastroForm({
           <p className="text-sm text-red-400">Código inválido ou expirado</p>
         )}
 
-        <div className="space-y-1.5">
-          <Input
-            label="Nome completo"
-            value={form.displayName}
-            onChange={(e) => setForm({ ...form, displayName: e.target.value })}
-            placeholder="Ex.: Leandro"
-            list="professor-nomes"
-            required
-          />
-          <datalist id="professor-nomes">
-            {professorSugestoes.map((nome) => (
-              <option key={nome} value={nome} />
-            ))}
-          </datalist>
-          {professorSugestoes.length > 0 && (
-            <p className="text-xs text-muted">
-              Use o mesmo nome das turmas para identificar seus alunos depois.
-            </p>
-          )}
-        </div>
+        <Select
+          label="Seu nome"
+          value={form.displayName}
+          onChange={(e) => setForm({ ...form, displayName: e.target.value })}
+          required
+          hint="Use o mesmo nome que os alunos escolhem no cadastro."
+        >
+          <option value="">Selecione o seu nome</option>
+          {(professorSugestoes.length > 0
+            ? professorSugestoes
+            : [...PROFESSORES_CADASTRO].sort((a, b) =>
+                a.localeCompare(b, "pt-BR")
+              )
+          ).map((nome) => (
+            <option key={nome} value={nome}>
+              {nome}
+            </option>
+          ))}
+        </Select>
 
         <Input
           label="E-mail"
