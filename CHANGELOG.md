@@ -4,6 +4,11 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-17] — Cadastro: professora Elielma
+- **O que foi alterado:** `Elielma` incluída em `PROFESSORES_CADASTRO` (`src/lib/data/signup-turma.ts`).
+- **Por que foi alterado:** alunos de informática precisam se inscrever pelo nome dela no cadastro.
+- **Impacto no Sistema:** o nome aparece no select de professor (cadastro, completar cadastro e painel). Ordem alfabética na tela do aluno. Deploy do app para valer em produção.
+
 ## [2026-09-16] — Login no celular, ver senha e Sair no menu
 - **O que foi alterado:** `consumeRateLimit` deixa de bloquear o login quando o contador falha; limite de tentativas de login 8 → 30; `PasswordInput` com olho em login/cadastro/redefinir senha; botão **Sair da conta** no menu do topo (`TopStatsBar`, ⋯ no celular e ícone no desktop).
 - **Por que foi alterado:** no celular aparecia “Não foi possível entrar / muitas tentativas” com a senha certa (PC já tinha sessão; o rate limit falhava fechado). Faltava ver a senha digitada e sair da conta pelo menu de cima.
