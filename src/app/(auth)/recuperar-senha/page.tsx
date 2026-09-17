@@ -2,16 +2,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/client";
-import { assertSupabaseConfig, getSupabaseConfig } from "@/lib/env";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Card } from "@/components/ui/Card";
+import { formatApiErrorMessage } from "@/lib/supabase/http-error";
 
 export default function RecuperarSenhaPage() {
-  const config = getSupabaseConfig();
-  assertSupabaseConfig(config);
-
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
@@ -22,22 +18,33 @@ export default function RecuperarSenhaPage() {
     setError("");
     setLoading(true);
 
-    const supabase = createClient(config.supabaseUrl, config.supabaseAnonKey);
     const redirectTo = `${window.location.origin}/redefinir-senha`;
 
-    const { error: resetError } = await supabase.auth.resetPasswordForEmail(
-      email.trim(),
-      { redirectTo }
-    );
+    try {
+      const res = await fetch("/api/auth/reset-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim(), redirectTo }),
+      });
+      const payload = (await res.json().catch(() => null)) as
+        | { error?: string }
+        | null;
 
-    setLoading(false);
+      if (!res.ok) {
+        setError(
+          payload
+            ? formatApiErrorMessage(payload)
+            : "Não foi possível enviar o e-mail. Tente de novo."
+        );
+        return;
+      }
 
-    if (resetError) {
-      setError(resetError.message);
-      return;
+      setSuccess(true);
+    } catch {
+      setError("Não foi possível enviar o e-mail. Tente de novo.");
+    } finally {
+      setLoading(false);
     }
-
-    setSuccess(true);
   }
 
   return (

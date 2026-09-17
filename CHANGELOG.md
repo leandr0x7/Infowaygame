@@ -4,6 +4,11 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-17] — E-mail de redefinir senha com nome Infoway
+- **O que foi alterado:** recuperar senha passa por `POST /api/auth/reset-password`; o link é gerado no servidor e enviado pelo Resend/SMTP com remetente **Infoway** e logo no corpo (`src/lib/email/password-reset-mail.ts`). Remetente compartilhado em `src/lib/email/send.ts`.
+- **Por que foi alterado:** o Gmail mostrava o remetente como “supabase” porque o Auth usava o mailer padrão.
+- **Impacto no Sistema:** em produção precisa de `RESEND_API_KEY` (ou SMTP) + `SUPABASE_SERVICE_ROLE_KEY` (já usados no cadastro/suporte). A bolinha do Gmail ao lado do nome continua vindo do domínio (`infoway.pro`); o nome e a logo no e-mail passam a ser Infoway. Deploy do app para valer.
+
 ## [2026-09-17] — Select de professor no padrão do app
 - **O que foi alterado:** novo `Select` (`src/components/ui/Select.tsx`) com fundo `surface-elevated`, seta própria e `color-scheme: dark`; cadastro de aluno, completar cadastro e cadastro de professor deixam de usar `<select>`/`datalist` nativo branco.
 - **Por que foi alterado:** o campo de escolher o nome do professor aparecia como um quadrado branco fora do padrão e desalinhado.

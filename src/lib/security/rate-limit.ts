@@ -8,7 +8,7 @@ const RATE_LIMIT_SECRET =
 
 type RateLimitOptions = {
   request: Request;
-  scope: "login" | "signup" | "invite" | "support";
+  scope: "login" | "signup" | "invite" | "support" | "recovery";
   identifier?: string | null;
   maxAttempts: number;
   windowSeconds: number;
