@@ -297,7 +297,7 @@ VALUES
     'Ordene as unidades de armazenamento da menor para a maior capacidade típica em um PC doméstico:',
     'ordenacao_blocos',
     1,
-    'RAM: 8–32 GB. SSD: 256 GB–2 TB. HD secundário: até vários TB. Pen drive: geralmente menor que o disco interno.',
+    'Pelas capacidades típicas dos blocos: RAM 8–32 GB, pen drive 8–128 GB, SSD interno 256 GB–2 TB, HD secundário 1–8 TB.',
     '📊',
     'avancado'
   ),
@@ -443,9 +443,9 @@ FROM (VALUES
   ('a5a5a5a5-0000-4000-8000-000000002121'::uuid, 'Cache do processador', false, 3),
   -- L11 BOSS Q2 ordenacao
   ('a5a5a5a5-0000-4000-8000-000000002122'::uuid, 'Memória RAM (8–32 GB)', true, 1),
-  ('a5a5a5a5-0000-4000-8000-000000002122'::uuid, 'SSD interno (256 GB – 2 TB)', true, 2),
-  ('a5a5a5a5-0000-4000-8000-000000002122'::uuid, 'HD secundário (1–8 TB)', true, 3),
-  ('a5a5a5a5-0000-4000-8000-000000002122'::uuid, 'Pen drive (8–128 GB)', true, 4),
+  ('a5a5a5a5-0000-4000-8000-000000002122'::uuid, 'Pen drive (8–128 GB)', true, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002122'::uuid, 'SSD interno (256 GB – 2 TB)', true, 3),
+  ('a5a5a5a5-0000-4000-8000-000000002122'::uuid, 'HD secundário (1–8 TB)', true, 4),
   -- L11 BOSS Q3
   ('a5a5a5a5-0000-4000-8000-000000002123'::uuid, 'Parcialmente correta: mais RAM ajuda multitarefa, mas não substitui um SSD rápido', true, 0),
   ('a5a5a5a5-0000-4000-8000-000000002123'::uuid, 'Totalmente correta: RAM é o único fator de velocidade', false, 1),

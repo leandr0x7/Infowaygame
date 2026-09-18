@@ -577,7 +577,7 @@ WHERE NOT EXISTS (SELECT 1 FROM alternativas a WHERE a.questao_id = v.questao_id
 -- Quiz 211 (BOSS: Desafio de Armazenamento)
 INSERT INTO questoes (id, quiz_id, trilha_slug, enunciado, tipo, ordem, explicacao, ilustracao, dificuldade) VALUES
   ('a5a5a5a5-0000-4000-8000-000000002121', 'a4a4a4a4-0000-4000-8000-000000000211', 'ipd', 'Enquanto você edita um documento no Word, as alterações não salvas ficam principalmente na _____.', 'complete_lacuna', 0, 'Até clicar em Salvar, o conteúdo em edição reside na RAM. Ao salvar, vai para o armazenamento permanente (SSD/HD).', '📝', 'avancado'),
-  ('a5a5a5a5-0000-4000-8000-000000002122', 'a4a4a4a4-0000-4000-8000-000000000211', 'ipd', 'Ordene as unidades de armazenamento da menor para a maior capacidade típica em um PC doméstico:', 'ordenacao_blocos', 1, 'RAM: 8–32 GB. SSD: 256 GB–2 TB. HD secundário: até vários TB. Pen drive: geralmente menor que o disco interno.', '📊', 'avancado'),
+  ('a5a5a5a5-0000-4000-8000-000000002122', 'a4a4a4a4-0000-4000-8000-000000000211', 'ipd', 'Ordene as unidades de armazenamento da menor para a maior capacidade típica em um PC doméstico:', 'ordenacao_blocos', 1, 'Pelas capacidades típicas dos blocos: RAM 8–32 GB, pen drive 8–128 GB, SSD interno 256 GB–2 TB, HD secundário 1–8 TB.', '📊', 'avancado'),
   ('a5a5a5a5-0000-4000-8000-000000002123', 'a4a4a4a4-0000-4000-8000-000000000211', 'ipd', 'Um técnico diz que "trocar a RAM de 8 GB para 16 GB vai acelerar a abertura de programas já instalados no SSD". Essa afirmação é:', 'multipla_escolha', 2, 'Mais RAM ajuda a manter mais programas abertos simultaneamente, mas a velocidade de abrir apps depende sobretudo do SSD/HD e da CPU.', '🧩', 'avancado'),
   ('a5a5a5a5-0000-4000-8000-000000002124', 'a4a4a4a4-0000-4000-8000-000000000211', 'ipd', 'Formatar um pen drive apaga todos os dados e recria a estrutura do sistema de arquivos na unidade.', 'verdadeiro_falso', 3, 'Formatação destrói a tabela de alocação e marca o espaço como livre. Dados podem ser recuperáveis com ferramentas forenses, mas para o usuário comum são perdidos.', '🗑️', 'intermediario'),
   ('a5a5a5a5-0000-4000-8000-000000002125', 'a4a4a4a4-0000-4000-8000-000000000211', 'ipd', 'Qual afirmação sobre armazenamento está INCORRETA?', 'multipla_escolha', 4, 'SSD e HD são armazenamento não volátil (permanente). RAM é volátil. Confundir os dois é a pegadinha clássica de prova.', '🏆', 'avancado')
@@ -591,9 +591,9 @@ FROM (VALUES
   ('a5a5a5a5-0000-4000-8000-000000002121'::uuid, 'BIOS', false, 2),
   ('a5a5a5a5-0000-4000-8000-000000002121'::uuid, 'Cache do processador', false, 3),
   ('a5a5a5a5-0000-4000-8000-000000002122'::uuid, 'Memória RAM (8–32 GB)', true, 1),
-  ('a5a5a5a5-0000-4000-8000-000000002122'::uuid, 'SSD interno (256 GB – 2 TB)', true, 2),
-  ('a5a5a5a5-0000-4000-8000-000000002122'::uuid, 'HD secundário (1–8 TB)', true, 3),
-  ('a5a5a5a5-0000-4000-8000-000000002122'::uuid, 'Pen drive (8–128 GB)', true, 4),
+  ('a5a5a5a5-0000-4000-8000-000000002122'::uuid, 'Pen drive (8–128 GB)', true, 2),
+  ('a5a5a5a5-0000-4000-8000-000000002122'::uuid, 'SSD interno (256 GB – 2 TB)', true, 3),
+  ('a5a5a5a5-0000-4000-8000-000000002122'::uuid, 'HD secundário (1–8 TB)', true, 4),
   ('a5a5a5a5-0000-4000-8000-000000002123'::uuid, 'Parcialmente correta: mais RAM ajuda multitarefa, mas não substitui um SSD rápido', true, 0),
   ('a5a5a5a5-0000-4000-8000-000000002123'::uuid, 'Totalmente correta: RAM é o único fator de velocidade', false, 1),
   ('a5a5a5a5-0000-4000-8000-000000002123'::uuid, 'Totalmente incorreta: RAM não influencia em nada', false, 2),

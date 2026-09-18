@@ -2,17 +2,17 @@ import type { Dificuldade, QuestaoTipo } from "@/types/database";
 
 /**
  * Tempo máximo por dificuldade (cronômetro Arena).
- * Espelha `arena_tempo_max_seg` no Postgres — base 25s; difícil 30s.
- * Ordenação, enunciados longos (>3 linhas) e referência visual → 40s.
+ * Espelha `arena_tempo_max_seg` no Postgres — curtas 35s; difícil 40s.
+ * Ordenação, enunciados longos, imagem e Excel de função → 60s.
  */
 export const ARENA_TEMPO_MAX: Record<Dificuldade, number> = {
-  basico: 25,
-  intermediario: 25,
-  avancado: 30,
+  basico: 35,
+  intermediario: 35,
+  avancado: 40,
 };
 
 /** Fallback quando `tempo_max_seg` vem null/0/NaN (senão o timer expira na hora). */
-export const ARENA_TEMPO_PADRAO = 25;
+export const ARENA_TEMPO_PADRAO = 35;
 
 export function safeArenaTempoMax(
   value: unknown,
@@ -23,10 +23,11 @@ export function safeArenaTempoMax(
   return Math.min(Math.round(n), 120);
 }
 
-/** Ordenação de blocos e enunciados grandes (>3 linhas). */
-export const ARENA_TEMPO_ORDENACAO_BLOCOS = 40;
-export const ARENA_TEMPO_ENUNCIADO_GRANDE = 40;
-export const ARENA_TEMPO_MULTIPLA_SELECAO = 32;
+/** Ordenação de blocos, enunciados grandes (>3 linhas) e Excel de função. */
+export const ARENA_TEMPO_ORDENACAO_BLOCOS = 60;
+export const ARENA_TEMPO_ENUNCIADO_GRANDE = 60;
+export const ARENA_TEMPO_EXCEL_FUNCAO = 60;
+export const ARENA_TEMPO_MULTIPLA_SELECAO = 45;
 
 /** ~48 chars/linha no soft-wrap mobile do enunciado (espelha SQL). */
 export const ARENA_ENUNCIADO_CHARS_POR_LINHA = 48;
@@ -49,6 +50,16 @@ export function arenaEnunciadoEGrande(
   return arenaEnunciadoLinhas(enunciado) > 3;
 }
 
+/** Fórmula / função do Excel — precisa de tempo para montar o raciocínio. */
+const EXCEL_FUNCAO_RE =
+  /fun[cç][aã]o|\bSOMA(SE|SES)?\b|\bPROCV\b|\bPROCH\b|CONT\.SE|\bSE\s*\(|SEERRO|\b[ÍI]NDICE\b|\bCORRESP\b|\bM[EÉ]DIA\s*\(|#(NOME|VALOR|DIV|REF)|=SE\s*\(|\$[A-Z]+\$?[0-9]+/i;
+
+export function arenaEnunciadoPedeExcel(
+  enunciado: string | null | undefined
+): boolean {
+  return EXCEL_FUNCAO_RE.test(enunciado ?? "");
+}
+
 /** Espelha `arena_tempo_max_seg(dificuldade, tipo, enunciado, tem_imagem)` no Postgres. */
 export function arenaTempoMaxSeg(
   dificuldade: Dificuldade,
@@ -59,8 +70,9 @@ export function arenaTempoMaxSeg(
   if (tipo === "ordenacao_blocos") return ARENA_TEMPO_ORDENACAO_BLOCOS;
   if (temImagem) return ARENA_TEMPO_ENUNCIADO_GRANDE;
   if (arenaEnunciadoEGrande(enunciado)) return ARENA_TEMPO_ENUNCIADO_GRANDE;
+  if (arenaEnunciadoPedeExcel(enunciado)) return ARENA_TEMPO_EXCEL_FUNCAO;
   if (tipo === "multipla_selecao") return ARENA_TEMPO_MULTIPLA_SELECAO;
-  return ARENA_TEMPO_MAX[dificuldade] ?? 25;
+  return ARENA_TEMPO_MAX[dificuldade] ?? ARENA_TEMPO_PADRAO;
 }
 
 /** Pontos por acerto conforme dificuldade cadastrada. */

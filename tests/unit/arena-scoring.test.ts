@@ -15,15 +15,34 @@ describe("pontuação Arena", () => {
   });
 
   it("limita tempos inválidos e excessivos", () => {
-    expect(safeArenaTempoMax(null)).toBe(25);
-    expect(safeArenaTempoMax(-1)).toBe(25);
+    expect(safeArenaTempoMax(null)).toBe(35);
+    expect(safeArenaTempoMax(-1)).toBe(35);
     expect(safeArenaTempoMax(999)).toBe(120);
   });
 
-  it("reserva 40 segundos para ordenação, imagem e texto longo", () => {
-    expect(arenaTempoMaxSeg("basico", "ordenacao_blocos")).toBe(40);
-    expect(arenaTempoMaxSeg("basico", "multipla_escolha", "curta", true)).toBe(40);
-    expect(arenaTempoMaxSeg("basico", "multipla_escolha", "x".repeat(193))).toBe(40);
+  it("reserva 60 segundos para ordenação, imagem, texto longo e Excel de função", () => {
+    expect(arenaTempoMaxSeg("basico", "ordenacao_blocos")).toBe(60);
+    expect(arenaTempoMaxSeg("basico", "multipla_escolha", "curta", true)).toBe(60);
+    expect(arenaTempoMaxSeg("basico", "multipla_escolha", "x".repeat(193))).toBe(60);
+    expect(
+      arenaTempoMaxSeg(
+        "intermediario",
+        "multipla_escolha",
+        "Na função SOMASE, o que é o critério?"
+      )
+    ).toBe(60);
+  });
+
+  it("sobe o tempo das questões curtas", () => {
+    expect(arenaTempoMaxSeg("basico", "multipla_escolha", "O que é uma célula?")).toBe(
+      35
+    );
+    expect(arenaTempoMaxSeg("avancado", "multipla_escolha", "O que é uma célula?")).toBe(
+      40
+    );
+    expect(arenaTempoMaxSeg("basico", "multipla_selecao", "Marque as corretas.")).toBe(
+      45
+    );
   });
 
   it("calcula bônus de duelo sem aceitar tempo fora do intervalo", () => {

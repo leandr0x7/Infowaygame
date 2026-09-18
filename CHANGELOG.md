@@ -4,6 +4,26 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-18] — Varredura de gabaritos (Workspace e digitada)
+- **O que foi alterado:** restauradas 4 alternativas do Google Workspace (Hebert) que tinham UUID trocado entre questões; a VF de permissões na nuvem passou a `multipla_escolha` (4 opções); índice único `(questao_id, ordem)`; `questao_resposta_correta` ignora acento em lacuna/digitada, igual ao app.
+- **Por que foi alterado:** depois do falso-erro de ordenação, a varredura achou MC sem gabarito (a opção certa estava numa VF), VF com dois “Verdadeiro”, Calendar com Google Docs duplicado, e Competição que reprovava “sao paulo” vs “São Paulo”.
+- **Impacto no Sistema:** migration `20260918210000_fix_gabaritos_workspace_e_acentos.sql` já aplicada em produção. Não precisa de deploy. Vale na próxima tentativa/rodada. Checkbox, lacuna, digitada e ordenação (depois do conserto 0-index) não tinham outro furo de gabarito.
+
+## [2026-09-18] — Ordenar blocos certos marcados como erro
+- **O que foi alterado:** `questao_resposta_correta` compara a sequência pelos IDs na ordem dos blocos (`alternativas.ordem`), em vez de exigir 1, 2, 3, 4. Várias questões do Windows (Hebert) começam no 0.
+- **Por que foi alterado:** na Competição, quem montava Explorador → Downloads → localizar → abrir via a revisão mostrar a resposta certa e mesmo assim perder o ponto.
+- **Impacto no Sistema:** migration `20260918200000_fix_ordenacao_blocos_ordem_zero.sql` já aplicada em produção. Não precisa de deploy. Vale nas próximas rodadas.
+
+## [2026-09-18] — Competição: mais tempo por pergunta
+- **O que foi alterado:** relógio da Arena — curtas **35s** (difícil **40s**); checkbox **45s**; ordenação, texto longo, imagem e Excel de função (SOMA, SE, PROCV…) **60s**. Espelho no app (`arena-scoring.ts`) e no banco (`arena_tempo_max_seg`).
+- **Por que foi alterado:** 25s/40s apertavam enunciados grandes e fórmulas de Excel.
+- **Impacto no Sistema:** migration `20260918190000_arena_tempo_competicao_mais_folga.sql` já aplicada em produção. Vale nas **próximas** rodadas (Competição, Duelo e Sala). Quem já está no meio de uma partida continua com o tempo gravado. O app precisa de deploy só para o preview local bater com o servidor.
+
+## [2026-09-18] — Gabarito da ordem de armazenamento (BOSS IPD)
+- **O que foi alterado:** na questão de ordenar RAM / pen drive / SSD / HD, o gabarito passou a ser RAM → pen drive → SSD → HD. Antes o pen drive estava por último (como se fosse o maior).
+- **Por que foi alterado:** os próprios blocos já mostram as capacidades; quem ordenava pelos números era marcado errado.
+- **Impacto no Sistema:** migration `20260918180000_fix_ipd_ordem_armazenamento_pen_drive.sql` já aplicada em produção. Não precisa de deploy do app — a próxima tentativa da questão usa a ordem certa.
+
 ## [2026-09-18] — Avatar da Ana Lyvia e fotos quebradas nas bibliotecas
 - **O que foi alterado:** o `<img>` volta a usar a URL original e só cai no espelho `/api/avatar` se o CDN recusar. Piper e Schwoz (Henry Danger) saíram de arquivo de YouTube (`video/youtube`) para retrato real; Wandinha/Família Addams e Rei Gelado saíram da Wikimedia (429) para a Fandom. A aluna `annalivya` (Anna livya) teve o avatar atualizado para a nova foto da Piper.
 - **Por que foi alterado:** a foto dela aparecia e parou — o espelho rejeitava `Content-Type: video/youtube`. O mesmo tipo de URL quebrada estava no seletor.

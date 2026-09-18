@@ -133,12 +133,12 @@ Para fixação profunda, a mesma competência técnica pode existir em formatos 
 - **Estrutura:** `alternativas` com pedaços e `ordem` (inteiro) da sequência correta.
   - *Exemplo:* `[=SOMASE(]` → `[A1:A10;]` → `[">50") ]`.
 - **UI:** selo **Ordenar**, instrução “Monte a ordem correta” (1º → 2º → 3º), área “Sua ordem” vs “Blocos para ordenar”.
-- **Tempo Arena:** **40 segundos** (`arena_tempo_max_seg`).
+- **Tempo Arena:** **60 segundos** (`arena_tempo_max_seg`).
 
 ### Enunciados longos (regra de tempo Arena)
 
 - **Definição:** enunciado com **mais de 3 linhas** — `max(linhas por \\n, ceil(length/48)) > 3` (soft-wrap mobile ~48 chars).
-- **Tempo:** **40 segundos** em Competição / Duelo / Sala (mesmo valor da ordenação). Também **40s** se `imagem_url` estiver preenchida.
+- **Tempo:** **60 segundos** em Competição / Duelo / Sala (mesmo valor da ordenação). Também **60s** se `imagem_url` estiver preenchida, ou se o enunciado pedir função/fórmula do Excel (SOMA, SE, PROCV…). Questões curtas: **35s** (fácil/médio) e **40s** (difícil). `multipla_selecao`: **45s**.
 - Helper SQL: `arena_enunciado_e_grande(enunciado)`; JS: `arenaEnunciadoEGrande`.
 
 ### Formato 4: Resposta digitada (`resposta_digitada`)
@@ -155,7 +155,7 @@ Para fixação profunda, a mesma competência técnica pode existir em formatos 
 - **Correção:** conjunto **exato** — todas as corretas marcadas e nenhuma incorreta.
 - **Distratores:** erros comuns plausíveis (mesma qualidade da MC).
 - **UI:** `MultiplaSelecaoCard`; payload JSON `{ "alternativa_ids": ["…"] }`.
-- **Arena:** incluída em `arena_tipos_questao()`; tempo máximo 32s (40s se enunciado grande).
+- **Arena:** incluída em `arena_tipos_questao()`; tempo máximo 45s (60s se enunciado grande).
 
 ### Referência visual opcional (`imagem_url`)
 
@@ -166,7 +166,7 @@ Não é um tipo novo. Qualquer formato pedagógico acima pode ter um print junto
 - **Storage:** bucket público `questao-imagens` (PNG/JPEG/WebP/SVG, até 2 MB). Path `{questao_id}/{uuid}.ext`. Upload só `is_teacher_or_admin()`.
 - **UI aluno:** `QuestaoImagem` abaixo do enunciado; toque amplia. Sem URL = layout igual ao de hoje.
 - **Painel:** anexo na criação e vincular/trocar/remover em questão já existente.
-- **Arena:** RPCs devolvem `imagem_url` / `imagem_legenda`. Tempo **40s** se houver imagem (mesmo critério de enunciado longo).
+- **Arena:** RPCs devolvem `imagem_url` / `imagem_legenda`. Tempo **60s** se houver imagem (mesmo critério de enunciado longo).
 - **Atividades:** sem imagem (não misturar com Arena/trilhas).
 
 ### Revisão espaçada (obrigatório ao seedar variantes)

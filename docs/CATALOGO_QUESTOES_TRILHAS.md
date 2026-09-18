@@ -747,11 +747,11 @@ Ordene as unidades de armazenamento da menor para a maior capacidade típica em 
 **Alternativas:**
 
 - ✅ Memória RAM (8–32 GB)
+- ✅ Pen drive (8–128 GB)
 - ✅ SSD interno (256 GB – 2 TB)
 - ✅ HD secundário (1–8 TB)
-- ✅ Pen drive (8–128 GB)
 
-**Explicação:** RAM: 8–32 GB. SSD: 256 GB–2 TB. HD secundário: até vários TB. Pen drive: geralmente menor que o disco interno.
+**Explicação:** Pelas capacidades típicas dos blocos: RAM 8–32 GB, pen drive 8–128 GB, SSD interno 256 GB–2 TB, HD secundário 1–8 TB.
 
 ##### Q58. [multipla_escolha] (avancado)
 
