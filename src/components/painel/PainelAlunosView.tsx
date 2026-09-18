@@ -15,7 +15,9 @@ import {
   painelAtualizarAluno,
   painelListarAlunos,
   painelListarTurmas,
+  painelSetPontosArena,
   type PainelAluno,
+  type PainelPerfilPapel,
   type PainelTurma,
 } from "@/lib/data/painel";
 import {
@@ -52,6 +54,7 @@ function normalizeDia(dia: string | null | undefined): string {
 
 export function PainelAlunosView() {
   const supabase = useMemo(() => createClient(), []);
+  const [aba, setAba] = useState<PainelPerfilPapel>("student");
   const [busca, setBusca] = useState("");
   const [buscaDebounced, setBuscaDebounced] = useState("");
   const [turmaId, setTurmaId] = useState("");
@@ -71,6 +74,8 @@ export function PainelAlunosView() {
   const [professor, setProfessor] = useState("");
   const [dia, setDia] = useState("Seg");
   const [turno, setTurno] = useState("08:00");
+  const [pontos, setPontos] = useState("0");
+  const isProfessor = aba === "teacher";
 
   useEffect(() => {
     const t = window.setTimeout(() => setBuscaDebounced(busca), 300);
@@ -84,18 +89,19 @@ export function PainelAlunosView() {
       const [a, t] = await Promise.all([
         painelListarAlunos(supabase, {
           busca: buscaDebounced || undefined,
-          turmaId: turmaId || null,
+          turmaId: aba === "student" ? turmaId || null : null,
+          role: aba,
         }),
         painelListarTurmas(supabase),
       ]);
       setAlunos(Array.isArray(a) ? a : []);
       setTurmas(Array.isArray(t) ? t : []);
     } catch (e) {
-      setErro(e instanceof Error ? e.message : "Falha ao listar alunos");
+      setErro(e instanceof Error ? e.message : "Falha ao listar perfis");
     } finally {
       setLoading(false);
     }
-  }, [supabase, buscaDebounced, turmaId]);
+  }, [supabase, buscaDebounced, turmaId, aba]);
 
   useEffect(() => {
     void carregar();
@@ -115,6 +121,7 @@ export function PainelAlunosView() {
     setProfessor(normalizeProfessor(a.professor_nome));
     setDia(d);
     setTurno(normalizeTurno(a.turno, d));
+    setPontos(String(a.pontos_temporada ?? 0));
     setConfirmUser("");
     setMsg("");
     setErro("");
@@ -132,16 +139,25 @@ export function PainelAlunosView() {
         setSaving(false);
         return;
       }
+      const pontosN = Number.parseInt(pontos, 10);
+      if (!Number.isFinite(pontosN) || pontosN < 0) {
+        setErro("Pontos da Arena precisam ser um inteiro ≥ 0.");
+        setSaving(false);
+        return;
+      }
       await painelAtualizarAluno(supabase, {
         profileId: edit.id,
         displayName,
         nomeCompleto,
-        professorNome: professor,
-        diaSemana: dia,
-        turno,
+        professorNome: isProfessor ? undefined : professor,
+        diaSemana: isProfessor ? undefined : dia,
+        turno: isProfessor ? undefined : turno,
         username: nextUsername,
       });
-      setMsg("Aluno atualizado.");
+      if (pontosN !== (edit.pontos_temporada ?? 0)) {
+        await painelSetPontosArena(supabase, edit.id, pontosN);
+      }
+      setMsg(isProfessor ? "Professor atualizado." : "Aluno atualizado.");
       setEdit(null);
       await carregar();
     } catch (e) {
@@ -193,6 +209,17 @@ export function PainelAlunosView() {
 
   const alunosPorTurma = useMemo(() => {
     type Grupo = { key: string; label: string; alunos: PainelAluno[] };
+    if (isProfessor) {
+      return [
+        {
+          key: "professores",
+          label: "Contas de professor",
+          alunos: [...alunos].sort((a, b) =>
+            a.display_name.localeCompare(b.display_name, "pt-BR")
+          ),
+        },
+      ] satisfies Grupo[];
+    }
     const groups = new Map<string, Grupo>();
 
     for (const a of alunos) {
@@ -214,15 +241,47 @@ export function PainelAlunosView() {
     return [...groups.values()].sort((a, b) =>
       a.label.localeCompare(b.label, "pt-BR")
     );
-  }, [alunos, turmasById]);
+  }, [alunos, turmasById, isProfessor]);
 
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-xl font-bold">Alunos</h2>
+        <h2 className="text-xl font-bold">
+          {isProfessor ? "Professores" : "Alunos"}
+        </h2>
         <p className="text-sm text-muted">
-          Edite nome, @, turma ou apague contas (confirmação por username).
+          {isProfessor
+            ? "Edite nome, @ e pontos da Arena dos professores."
+            : "Edite nome, @, turma, pontos da Arena ou apague contas (confirmação por username)."}
         </p>
+      </div>
+
+      <div className="flex flex-wrap gap-2">
+        {(
+          [
+            { id: "student" as const, label: "Alunos" },
+            { id: "teacher" as const, label: "Professores" },
+          ] as const
+        ).map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            onClick={() => {
+              setAba(t.id);
+              setEdit(null);
+              setTurmaId("");
+              setMsg("");
+              setErro("");
+            }}
+            className={`rounded-full px-3 py-1.5 text-xs font-semibold border transition-colors ${
+              aba === t.id
+                ? "border-accent bg-accent/15 text-accent"
+                : "border-surface-border text-muted hover:text-foreground"
+            }`}
+          >
+            {t.label}
+          </button>
+        ))}
       </div>
 
       <Card className="flex flex-col gap-2 sm:flex-row sm:items-end">
@@ -235,21 +294,23 @@ export function PainelAlunosView() {
             placeholder="Nome, username ou ID"
           />
         </label>
-        <label className="flex-1 text-xs">
-          Turma
-          <select
-            className="mt-1 w-full rounded-lg border border-surface-border bg-background px-3 py-2 text-sm"
-            value={turmaId}
-            onChange={(e) => setTurmaId(e.target.value)}
-          >
-            <option value="">Todas</option>
-            {turmas.map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.professor_nome} · {t.dia_semana} · {t.turno} ({t.alunos})
-              </option>
-            ))}
-          </select>
-        </label>
+        {!isProfessor ? (
+          <label className="flex-1 text-xs">
+            Turma
+            <select
+              className="mt-1 w-full rounded-lg border border-surface-border bg-background px-3 py-2 text-sm"
+              value={turmaId}
+              onChange={(e) => setTurmaId(e.target.value)}
+            >
+              <option value="">Todas</option>
+              {turmas.map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.professor_nome} · {t.dia_semana} · {t.turno} ({t.alunos})
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : null}
         <Button type="button" onClick={() => void carregar()} disabled={loading}>
           Filtrar
         </Button>
@@ -262,7 +323,7 @@ export function PainelAlunosView() {
         <p className="text-sm text-muted">Carregando…</p>
       ) : (
         <div className="space-y-4">
-          {alunosPorTurma.map((grupo) => (
+          {alunos.length > 0 && alunosPorTurma.map((grupo) => (
             <div key={grupo.key} className="space-y-2">
               <div className="flex items-baseline justify-between gap-2 px-0.5">
                 <h3 className="text-sm font-bold text-foreground">
@@ -270,7 +331,13 @@ export function PainelAlunosView() {
                 </h3>
                 <span className="text-[11px] text-muted tabular-nums">
                   {grupo.alunos.length}{" "}
-                  {grupo.alunos.length === 1 ? "aluno" : "alunos"}
+                  {isProfessor
+                    ? grupo.alunos.length === 1
+                      ? "professor"
+                      : "professores"
+                    : grupo.alunos.length === 1
+                      ? "aluno"
+                      : "alunos"}
                 </span>
               </div>
               {grupo.alunos.map((a) => (
@@ -279,10 +346,23 @@ export function PainelAlunosView() {
                   className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="min-w-0">
-                    <p className="font-semibold truncate">{a.display_name}</p>
+                    <p className="font-semibold truncate">
+                      {a.display_name}
+                      {a.role === "admin" ? (
+                        <span className="ml-2 rounded-full bg-accent/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-accent">
+                          admin
+                        </span>
+                      ) : a.role === "teacher" ? (
+                        <span className="ml-2 rounded-full bg-surface-elevated px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted">
+                          professor
+                        </span>
+                      ) : null}
+                    </p>
                     <p className="text-xs text-muted truncate">
                       @{a.username}
-                      {turmaId ? (
+                      {" · "}
+                      {(a.pontos_temporada ?? 0).toLocaleString("pt-BR")} PA
+                      {!isProfessor && turmaId ? (
                         <>
                           {" "}
                           · {a.professor_nome ?? "—"} · {a.dia_semana ?? "—"}{" "}
@@ -304,7 +384,11 @@ export function PainelAlunosView() {
             </div>
           ))}
           {alunos.length === 0 && (
-            <p className="text-sm text-muted">Nenhum aluno encontrado.</p>
+            <p className="text-sm text-muted">
+              {isProfessor
+                ? "Nenhum professor encontrado."
+                : "Nenhum aluno encontrado."}
+            </p>
           )}
         </div>
       )}
@@ -328,7 +412,7 @@ export function PainelAlunosView() {
               </h3>
               {erro && <p className="text-sm text-red-400">{erro}</p>}
               <label className="block text-xs">
-                @ do aluno
+                {isProfessor ? "@ do professor" : "@ do aluno"}
                 <input
                   className="mt-1 w-full rounded-lg border border-surface-border bg-background px-3 py-2 text-sm"
                   value={username}
@@ -360,54 +444,70 @@ export function PainelAlunosView() {
                   onChange={(e) => setNomeCompleto(e.target.value)}
                 />
               </label>
-              <div className="grid gap-2 sm:grid-cols-3">
-                <label className="text-xs">
-                  Professor
-                  <select
-                    className="mt-1 w-full rounded-lg border border-surface-border bg-background px-3 py-2 text-sm"
-                    value={professor}
-                    onChange={(e) => setProfessor(e.target.value)}
-                  >
-                    {PROFESSORES_CADASTRO.map((p) => (
-                      <option key={p} value={p}>
-                        {p}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label className="text-xs">
-                  Dia
-                  <select
-                    className="mt-1 w-full rounded-lg border border-surface-border bg-background px-3 py-2 text-sm"
-                    value={dia}
-                    onChange={(e) => {
-                      const next = e.target.value;
-                      setDia(next);
-                      setTurno((prev) => normalizeTurno(prev, next));
-                    }}
-                  >
-                    {DIAS_CADASTRO.map((d) => (
-                      <option key={d} value={d}>
-                        {d}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label className="text-xs">
-                  Horário
-                  <select
-                    className="mt-1 w-full rounded-lg border border-surface-border bg-background px-3 py-2 text-sm"
-                    value={turno}
-                    onChange={(e) => setTurno(e.target.value)}
-                  >
-                    {horarios.map((h) => (
-                      <option key={h} value={h}>
-                        {labelHorarioCadastro(h)}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              </div>
+              {!isProfessor ? (
+                <div className="grid gap-2 sm:grid-cols-3">
+                  <label className="text-xs">
+                    Professor
+                    <select
+                      className="mt-1 w-full rounded-lg border border-surface-border bg-background px-3 py-2 text-sm"
+                      value={professor}
+                      onChange={(e) => setProfessor(e.target.value)}
+                    >
+                      {PROFESSORES_CADASTRO.map((p) => (
+                        <option key={p} value={p}>
+                          {p}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="text-xs">
+                    Dia
+                    <select
+                      className="mt-1 w-full rounded-lg border border-surface-border bg-background px-3 py-2 text-sm"
+                      value={dia}
+                      onChange={(e) => {
+                        const next = e.target.value;
+                        setDia(next);
+                        setTurno((prev) => normalizeTurno(prev, next));
+                      }}
+                    >
+                      {DIAS_CADASTRO.map((d) => (
+                        <option key={d} value={d}>
+                          {d}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="text-xs">
+                    Horário
+                    <select
+                      className="mt-1 w-full rounded-lg border border-surface-border bg-background px-3 py-2 text-sm"
+                      value={turno}
+                      onChange={(e) => setTurno(e.target.value)}
+                    >
+                      {horarios.map((h) => (
+                        <option key={h} value={h}>
+                          {labelHorarioCadastro(h)}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+              ) : null}
+              <label className="block text-xs">
+                Pontos da Arena (temporada)
+                <input
+                  type="number"
+                  min={0}
+                  inputMode="numeric"
+                  className="mt-1 w-full rounded-lg border border-surface-border bg-background px-3 py-2 text-sm tabular-nums"
+                  value={pontos}
+                  onChange={(e) => setPontos(e.target.value)}
+                />
+                <span className="mt-1 block text-[11px] text-muted">
+                  PA da temporada ativa. A posição no ranking recalcula sozinha.
+                </span>
+              </label>
               <div className="flex flex-wrap gap-2">
                 <Button type="button" onClick={() => void salvar()} disabled={saving}>
                   Salvar
@@ -421,27 +521,29 @@ export function PainelAlunosView() {
                   Cancelar
                 </Button>
               </div>
-              <div className="border-t border-surface-border pt-3 space-y-2">
-                <p className="text-xs text-red-400 font-semibold">Zona de exclusão</p>
-                <p className="text-[11px] text-muted">
-                  Digite <strong>{edit.username}</strong> para confirmar.
-                </p>
-                <input
-                  className="w-full rounded-lg border border-red-500/40 bg-background px-3 py-2 text-sm"
-                  value={confirmUser}
-                  onChange={(e) => setConfirmUser(e.target.value)}
-                  placeholder={edit.username}
-                />
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="border-red-500/50 text-red-400"
-                  disabled={saving}
-                  onClick={() => void apagar()}
-                >
-                  Apagar aluno
-                </Button>
-              </div>
+              {!isProfessor ? (
+                <div className="border-t border-surface-border pt-3 space-y-2">
+                  <p className="text-xs text-red-400 font-semibold">Zona de exclusão</p>
+                  <p className="text-[11px] text-muted">
+                    Digite <strong>{edit.username}</strong> para confirmar.
+                  </p>
+                  <input
+                    className="w-full rounded-lg border border-red-500/40 bg-background px-3 py-2 text-sm"
+                    value={confirmUser}
+                    onChange={(e) => setConfirmUser(e.target.value)}
+                    placeholder={edit.username}
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="border-red-500/50 text-red-400"
+                    disabled={saving}
+                    onClick={() => void apagar()}
+                  >
+                    Apagar aluno
+                  </Button>
+                </div>
+              ) : null}
             </Card>
           </div>
         </div>

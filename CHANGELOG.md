@@ -4,6 +4,16 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-18] — Seta no seletor de franquia do avatar
+- **O que foi alterado:** o campo Franquia do seletor de avatar ganhou uma seta à direita (`ChevronDown`).
+- **Por que foi alterado:** o `<select>` nativo perde a seta no CSS global; o botão parecia um rótulo fixo e ninguém via que havia mais franquias.
+- **Impacto no Sistema:** só o app. Precisa de deploy para valer no celular.
+
+## [2026-09-18] — Super Painel: editar professor e pontos
+- **O que foi alterado:** em `/painel/alunos` há aba **Professores**. Dá para mudar nome, @ e PA da temporada. Alunos também ganharam o campo de pontos. O ranking do Super Painel lista professor/admin. RPCs `painel_listar_alunos`, `painel_atualizar_aluno`, `painel_set_pontos_arena` e `painel_listar_ranking_arena`.
+- **Por que foi alterado:** o Super Painel só editava aluno; professor ficava de fora e o ajuste de PA recusava conta que não fosse aluno.
+- **Impacto no Sistema:** migration `20260918220000_painel_editar_professores.sql` aplicada em produção. O app precisa de deploy para a aba aparecer. Ranking público do jogo continua só com alunos.
+
 ## [2026-09-18] — Varredura de gabaritos (Workspace e digitada)
 - **O que foi alterado:** restauradas 4 alternativas do Google Workspace (Hebert) que tinham UUID trocado entre questões; a VF de permissões na nuvem passou a `multipla_escolha` (4 opções); índice único `(questao_id, ordem)`; `questao_resposta_correta` ignora acento em lacuna/digitada, igual ao app.
 - **Por que foi alterado:** depois do falso-erro de ordenação, a varredura achou MC sem gabarito (a opção certa estava numa VF), VF com dois “Verdadeiro”, Calendar com Google Docs duplicado, e Competição que reprovava “sao paulo” vs “São Paulo”.

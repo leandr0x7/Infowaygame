@@ -80,6 +80,11 @@ Os alunos podem escolher por qual assunto querem navegar dentro destas 7 trilhas
 - **RPC:** `painel_uso_simultaneo(p_dias)` só `is_painel_dev`.
 - **UI:** `/painel` (bloco) e `/painel/engajamento`.
 
+### Super Painel — contas
+
+- **Alunos e professores:** `/painel/alunos` (`painel_listar_alunos` com `p_role` `student` | `teacher`). Edição via `painel_atualizar_aluno` (nome, @; turma só aluno). PA da temporada via `painel_set_pontos_arena` (aluno, professor e admin). Ranking do painel (`painel_listar_ranking_arena`) inclui esses papéis; o ranking do jogo continua só aluno.
+- **Exclusão:** `painel_apagar_aluno` continua só aluno (confirmação pelo @).
+
 ### Minigame Snowboard Data Run (isolado)
 
 - **Rota:** `/jogo/snowboard` (acesso direto por URL; sem card no hub por enquanto).

@@ -86,9 +86,8 @@ export function PainelRankingArenaView() {
       <div>
         <h2 className="text-xl font-bold">Ranking Arena — pontos</h2>
         <p className="mt-1 text-sm text-muted">
-          Altere os pontos da temporada ativa no ranking. Sua própria conta
-          também aparece no topo (mesmo sem ser aluno). A posição é recalculada
-          automaticamente.
+          Altere os pontos da temporada ativa no ranking. Alunos e professores
+          aparecem na lista. A posição é recalculada automaticamente.
         </p>
         {temporada ? (
           <p className="mt-2 text-xs text-muted">
@@ -111,7 +110,7 @@ export function PainelRankingArenaView() {
       <Card className="space-y-3">
         <label className="block space-y-1">
           <span className="text-xs font-medium text-muted uppercase tracking-wide">
-            Buscar aluno
+            Buscar aluno ou professor
           </span>
           <input
             value={busca}
@@ -127,14 +126,14 @@ export function PainelRankingArenaView() {
         {loading ? (
           <p className="text-sm text-muted">Carregando…</p>
         ) : itens.length === 0 ? (
-          <p className="text-sm text-muted">Nenhum aluno encontrado.</p>
+          <p className="text-sm text-muted">Nenhum perfil encontrado.</p>
         ) : (
           <div className="overflow-x-auto rounded-xl border border-surface-border">
             <table className="w-full min-w-[640px] text-left text-sm">
               <thead className="bg-surface-elevated text-xs uppercase tracking-wide text-muted">
                 <tr>
                   <th className="px-3 py-2">#</th>
-                  <th className="px-3 py-2">Aluno</th>
+                  <th className="px-3 py-2">Perfil</th>
                   <th className="px-3 py-2">Turma</th>
                   <th className="px-3 py-2">Pontos</th>
                   <th className="px-3 py-2">Ação</th>
@@ -154,11 +153,16 @@ export function PainelRankingArenaView() {
                         {item.posicao}
                       </td>
                       <td className="px-3 py-2">
-                        <div className="flex items-center gap-2 font-medium">
+                        <div className="flex flex-wrap items-center gap-2 font-medium">
                           {item.display_name}
                           {item.eu ? (
                             <span className="rounded-full bg-accent/20 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-accent">
                               você
+                            </span>
+                          ) : null}
+                          {item.role === "teacher" || item.role === "admin" ? (
+                            <span className="rounded-full bg-surface-elevated px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted">
+                              {item.role === "admin" ? "admin" : "professor"}
                             </span>
                           ) : null}
                         </div>

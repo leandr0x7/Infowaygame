@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { Check, Pencil } from "@/lib/icons/game";
 import { createClient } from "@/lib/supabase/client";
 import { AVATAR_PRESETS } from "@/lib/data/avatar-presets";
@@ -434,17 +435,25 @@ export function AvatarPicker({ currentUrl, onSaved }: AvatarPickerProps) {
           <span className="text-[11px] font-medium text-muted uppercase tracking-wide">
             Franquia
           </span>
-          <select
-            value={activeFranchise?.id ?? ""}
-            onChange={(e) => setFranchiseId(e.target.value)}
-            className="w-full rounded-xl border border-surface-border bg-surface-elevated px-3 py-2.5 text-sm font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-accent/40"
-          >
-            {franchises.map((f) => (
-              <option key={f.id} value={f.id}>
-                {f.label}
-              </option>
-            ))}
-          </select>
+          <div className="relative">
+            <select
+              value={activeFranchise?.id ?? ""}
+              onChange={(e) => setFranchiseId(e.target.value)}
+              aria-label="Franquia — toque para ver mais"
+              className="infoplay-select w-full appearance-none rounded-xl border border-surface-border bg-surface-elevated px-3 py-2.5 pr-11 text-sm font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-accent/40"
+            >
+              {franchises.map((f) => (
+                <option key={f.id} value={f.id}>
+                  {f.label}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              size={18}
+              className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-muted"
+              aria-hidden
+            />
+          </div>
         </label>
       )}
 

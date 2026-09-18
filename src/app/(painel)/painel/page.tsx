@@ -17,8 +17,8 @@ const MODULES = [
   },
   {
     href: "/painel/alunos",
-    title: "Alunos",
-    desc: "Buscar, editar nome/turma/professor ou apagar conta.",
+    title: "Alunos e professores",
+    desc: "Editar nome, @, turma e pontos da Arena. Também apaga conta de aluno.",
   },
   {
     href: "/painel/detalhado",

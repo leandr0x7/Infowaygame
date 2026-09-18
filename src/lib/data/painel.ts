@@ -11,7 +11,10 @@ export type PainelAluno = {
   turno: string | null;
   role: string;
   created_at: string;
+  pontos_temporada?: number;
 };
+
+export type PainelPerfilPapel = "student" | "teacher";
 
 export type PainelTurma = {
   id: string;
@@ -185,12 +188,17 @@ export async function painelUsoSimultaneo(
 
 export async function painelListarAlunos(
   supabase: SupabaseClient,
-  opts?: { busca?: string; turmaId?: string | null }
+  opts?: {
+    busca?: string;
+    turmaId?: string | null;
+    role?: PainelPerfilPapel;
+  }
 ) {
   const { data, error } = await supabase.rpc("painel_listar_alunos", {
     p_busca: opts?.busca ?? null,
     p_turma_id: opts?.turmaId ?? null,
     p_limit: 100,
+    p_role: opts?.role ?? "student",
   });
   if (error) throw error;
   return (data as PainelAluno[]) ?? [];
@@ -353,6 +361,7 @@ export type PainelRankingArenaItem = {
   username: string;
   display_name: string;
   avatar_url: string | null;
+  role?: string;
   turma_id: string | null;
   professor_nome: string | null;
   dia_semana: string | null;
