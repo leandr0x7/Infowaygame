@@ -4,6 +4,16 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-18] — Avatares de novo no localhost
+- **O que foi alterado:** fotos da Fandom/Wikimedia passam pelo espelho `/api/avatar` (o app baixa com cabeçalho de navegador e entrega no localhost).
+- **Por que foi alterado:** antes o localhost mostrava. O Cloudflare da Fandom passou a recusar o otimizador do Next no PC (403). No celular a Vercel pede pelo Chrome e ainda abre. `no-referrer` piorava.
+- **Impacto no Sistema:** só o app. Recarregar o localhost. Produção não precisa mudar para o celular continuar ok.
+
+## [2026-09-18] — Textos de liberar aulas sem jargão
+- **O que foi alterado:** textos da tela Liberar até a aula (professor), do Super Painel de atividades e do tour das atividades. Saíram palavras como bypass, preview, auditoria, intervalo e inativa; ficou o que a ação faz.
+- **Por que foi alterado:** o professor precisa entender a tela sem termos técnicos.
+- **Impacto no Sistema:** só textos na interface. Precisa de deploy do app.
+
 ## [2026-09-18] — Atividades: intervalo de 3 dias entre aulas
 - **O que foi alterado:** cooldown da apostila 7 → **3 dias** no app (`ATIVIDADE_INTERVALO_DIAS`) e no banco (`atividade_esta_liberada`, trigger e `enviar_atividade_resposta`). Textos da lista/aula e do bypass do professor/painel atualizados.
 - **Por que foi alterado:** pedido para o aluno poder responder a próxima atividade mais cedo.

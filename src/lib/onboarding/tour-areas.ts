@@ -201,11 +201,11 @@ export const TOUR_AREAS: Record<TourAreaId, TourArea> = {
     steps: [
       {
         title: "Para que serve?",
-        body: "Tarefas pedidas pelo professor (com intervalo e status). Completar aqui marca progresso da atividade — separado das trilhas.",
+        body: "Tarefas pedidas pelo professor. Completar aqui conta na atividade — é separado das trilhas.",
       },
       {
         title: "Como usar",
-        body: "Veja o que está pendente, abra a atividade e responda. Respeite o intervalo entre conclusões quando houver.",
+        body: "Veja o que está pendente, abra a atividade e responda. Depois de enviar uma aula, a próxima pode levar alguns dias para liberar.",
       },
     ],
   },

@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Image from "next/image";
 import { Check, Pencil } from "@/lib/icons/game";
 import { createClient } from "@/lib/supabase/client";
 import { AVATAR_PRESETS } from "@/lib/data/avatar-presets";
-import { AVATAR_FACE_CLASS, isRemoteAvatarUrl } from "@/lib/avatars";
+import { AVATAR_FACE_CLASS } from "@/lib/avatars";
+import { AvatarImage } from "@/components/profile/AvatarImage";
 import { Button } from "@/components/ui/Button";
 
 import { Card } from "@/components/ui/Card";
@@ -464,12 +464,11 @@ export function AvatarPicker({ currentUrl, onSaved }: AvatarPickerProps) {
                     : "border-surface-border hover:border-accent/50"
                 }`}
               >
-                <Image
+                <AvatarImage
                   src={preset.url}
                   alt={preset.label}
                   fill
                   className={`${AVATAR_FACE_CLASS} bg-surface-elevated`}
-                  unoptimized={isRemoteAvatarUrl(preset.url)}
                 />
                 {active && (
                   <span className="absolute inset-0 flex items-center justify-center bg-accent/30">
@@ -501,12 +500,11 @@ export function AvatarPicker({ currentUrl, onSaved }: AvatarPickerProps) {
                 }`}
               >
                 <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-surface-elevated">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <AvatarImage
                     src={char.url}
                     alt={char.name}
-                    referrerPolicy="no-referrer"
-                    className={`absolute inset-0 h-full w-full ${AVATAR_FACE_CLASS}`}
+                    fill
+                    className={`${AVATAR_FACE_CLASS}`}
                   />
                   {active && (
                     <span

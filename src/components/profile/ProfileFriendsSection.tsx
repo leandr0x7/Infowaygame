@@ -2,12 +2,12 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { UserPlus, UserCheck, Clock, MessageCircle } from "@/lib/icons/game";
+import { AvatarImage } from "@/components/profile/AvatarImage";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { buildAmigosChatUrl } from "@/lib/social/chat-url";
 import { createClient } from "@/lib/supabase/client";
-import { AVATAR_FACE_CLASS, isRemoteAvatarUrl } from "@/lib/avatars";
+import { AVATAR_FACE_CLASS } from "@/lib/avatars";
 import { profilePublicName } from "@/lib/profile/display-name";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -53,12 +53,11 @@ function FriendAvatar({
     <div
       className={`relative ${dim} rounded-full overflow-hidden border-2 border-surface-elevated shrink-0`}
     >
-      <Image
+      <AvatarImage
         src={friend.avatar_url}
         alt=""
         fill
         className={AVATAR_FACE_CLASS}
-        unoptimized={isRemoteAvatarUrl(friend.avatar_url)}
       />
     </div>
   ) : (

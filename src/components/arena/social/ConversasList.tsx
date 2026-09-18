@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
+import { AvatarImage } from "@/components/profile/AvatarImage";
 import { MessageCircle } from "@/lib/icons/game";
 import { Card } from "@/components/ui/Card";
-import { AVATAR_FACE_CLASS, isRemoteAvatarUrl } from "@/lib/avatars";
+import { AVATAR_FACE_CLASS } from "@/lib/avatars";
 import { profilePublicName } from "@/lib/profile/display-name";
 import type { ConversaAmigo } from "@/hooks/useConversasAmigos";
 
@@ -79,12 +79,11 @@ export function ConversasList({
           >
             {c.avatar_url ? (
               <div className="relative h-10 w-10 rounded-full overflow-hidden border border-surface-border shrink-0">
-                <Image
+                <AvatarImage
                   src={c.avatar_url}
                   alt=""
                   fill
                   className={AVATAR_FACE_CLASS}
-                  unoptimized={isRemoteAvatarUrl(c.avatar_url)}
                 />
               </div>
             ) : (

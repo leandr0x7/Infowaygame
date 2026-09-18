@@ -1,12 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Crown, Medal } from "lucide-react";
 import { getPatente, DESAFIANTE_MIN_PA } from "@/lib/gamification/patentes";
 import { bounceIn, staggerContainer } from "@/lib/motion/presets";
-import { AVATAR_FACE_CLASS, isRemoteAvatarUrl } from "@/lib/avatars";
+import { AVATAR_FACE_CLASS } from "@/lib/avatars";
+import { AvatarImage } from "@/components/profile/AvatarImage";
 import { profilePublicName } from "@/lib/profile/display-name";
 import { PatenteIcon } from "@/components/gamification/PatenteIcon";
 import { PatenteTrigger } from "@/components/gamification/PatenteTrigger";
@@ -35,12 +35,11 @@ function EntryAvatar({ entry }: { entry: ArenaLeaderboardEntry }) {
   if (entry.avatar_url) {
     return (
       <div className="relative h-10 w-10 shrink-0 rounded-full overflow-hidden border border-surface-border bg-surface-elevated">
-        <Image
+        <AvatarImage
           src={entry.avatar_url}
           alt=""
           fill
           className={AVATAR_FACE_CLASS}
-          unoptimized={isRemoteAvatarUrl(entry.avatar_url)}
         />
       </div>
     );

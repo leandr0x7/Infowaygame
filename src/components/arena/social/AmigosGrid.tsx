@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { MessageCircle, Swords } from "@/lib/icons/game";
@@ -11,7 +10,8 @@ import { buildAmigosChatUrl } from "@/lib/social/chat-url";
 import { Card } from "@/components/ui/Card";
 import { getPatente } from "@/lib/gamification/patentes";
 import { PatenteIcon } from "@/components/gamification/PatenteIcon";
-import { AVATAR_FACE_CLASS, isRemoteAvatarUrl } from "@/lib/avatars";
+import { AVATAR_FACE_CLASS } from "@/lib/avatars";
+import { AvatarImage } from "@/components/profile/AvatarImage";
 import {
   DUELO_NIVEIS,
   trilhasDueloDisponiveis,
@@ -265,12 +265,11 @@ export function AmigosGrid({
           >
             {amigo.avatar_url ? (
               <div className="relative h-11 w-11 rounded-full overflow-hidden border border-surface-border shrink-0">
-                <Image
+                <AvatarImage
                   src={amigo.avatar_url}
                   alt=""
                   fill
                   className={AVATAR_FACE_CLASS}
-                  unoptimized={isRemoteAvatarUrl(amigo.avatar_url)}
                 />
               </div>
             ) : (

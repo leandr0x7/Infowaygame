@@ -1,9 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { Users } from "lucide-react";
 import { DEFAULT_CLAN_AVATAR } from "@/lib/data/clan-avatars";
-import { isRemoteAvatarUrl } from "@/lib/avatars";
+import { AvatarImage } from "@/components/profile/AvatarImage";
 
 export function ClanAvatar({
   url,
@@ -22,13 +21,12 @@ export function ClanAvatar({
       className="relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-xl border border-violet-400/30 bg-violet-500/10"
       style={{ width: dim, height: dim }}
     >
-      <Image
+      <AvatarImage
         src={src}
         alt={tag ? `Clã ${tag}` : "Clã"}
         fill
         className="object-cover"
         sizes={`${dim}px`}
-        unoptimized={isRemoteAvatarUrl(src)}
       />
     </span>
   );

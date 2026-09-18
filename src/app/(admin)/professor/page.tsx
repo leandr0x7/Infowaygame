@@ -60,7 +60,7 @@ export default async function ProfessorDashboardPage() {
             <div>
               <p className="font-semibold">Liberar até a aula</p>
               <p className="text-sm text-muted">
-                Libera e marca entregues só na turma escolhida
+                Libera as aulas até onde a turma parou e marca como entregues
               </p>
             </div>
           </Card>

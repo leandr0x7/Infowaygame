@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import {
   Flag,
@@ -17,7 +16,8 @@ import {
   Coins,
   KeyRound,
 } from "lucide-react";
-import { AVATAR_FACE_CLASS, isRemoteAvatarUrl } from "@/lib/avatars";
+import { AVATAR_FACE_CLASS } from "@/lib/avatars";
+import { AvatarImage } from "@/components/profile/AvatarImage";
 import { useProfile } from "@/hooks/useProfile";
 import { profilePublicName } from "@/lib/profile/display-name";
 import type { SnowboardLeaderboardEntry, SnowboardSubmitResult } from "@/types/database";
@@ -270,12 +270,11 @@ export function LobbyScreen({
         >
           {profile?.avatar_url ? (
             <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl bg-slate-700">
-              <Image
+              <AvatarImage
                 src={profile.avatar_url}
                 alt=""
                 fill
                 className={AVATAR_FACE_CLASS}
-                unoptimized={isRemoteAvatarUrl(profile.avatar_url)}
               />
             </span>
           ) : (

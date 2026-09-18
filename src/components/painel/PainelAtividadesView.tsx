@@ -29,7 +29,7 @@ export function PainelAtividadesView() {
   const [busy, setBusy] = useState(false);
   const [erro, setErro] = useState("");
   const [msg, setMsg] = useState("");
-  const [motivo, setMotivo] = useState("lancamento_meio_ano");
+  const [motivo, setMotivo] = useState("Lançamento no meio do ano");
 
   const carregar = useCallback(async () => {
     setLoading(true);
@@ -96,7 +96,7 @@ export function PainelAtividadesView() {
       });
       setPreview(p);
     } catch (e) {
-      setErro(e instanceof Error ? e.message : "Erro no preview");
+      setErro(e instanceof Error ? e.message : "Não foi possível mostrar o resumo");
     } finally {
       setBusy(false);
     }
@@ -129,14 +129,14 @@ export function PainelAtividadesView() {
       <div>
         <h2 className="text-xl font-bold">Atividades</h2>
         <p className="text-sm text-muted">
-          Liberar bypass dos 3 dias e marcar como realizadas para o gestor ver
-          entrega.
+          Escolha a turma e as atividades. Os alunos passam a poder fazê-las sem
+          esperar 3 dias, e elas entram como já feitas para o coordenador ver.
         </p>
       </div>
 
       <Card className="space-y-3">
         <label className="block text-xs">
-          Turma alvo
+          Turma
           <select
             className="mt-1 w-full rounded-lg border border-surface-border bg-background px-3 py-2 text-sm"
             value={turmaId}
@@ -155,7 +155,7 @@ export function PainelAtividadesView() {
           </select>
         </label>
         <label className="block text-xs">
-          Motivo (auditoria)
+          Motivo
           <input
             className="mt-1 w-full rounded-lg border border-surface-border bg-background px-3 py-2 text-sm"
             value={motivo}
@@ -187,7 +187,7 @@ export function PainelAtividadesView() {
                   #{a.ordem_global ?? a.aula_numero ?? "—"} {a.titulo}
                 </span>
                 <span className="block text-[11px] text-muted">
-                  {!a.ativo && "(inativa)"}
+                  {!a.ativo && "(em breve)"}
                 </span>
               </span>
             </label>
@@ -205,7 +205,7 @@ export function PainelAtividadesView() {
           disabled={busy}
           onClick={() => void fazerPreview()}
         >
-          Preview marcar feitas
+          Ver o que vai ser marcado
         </Button>
       </div>
 
@@ -214,12 +214,12 @@ export function PainelAtividadesView() {
           <p className="text-sm">
             Alunos na turma: <strong>{preview.alunos}</strong>
             <br />
-            Serão marcados: <strong>{preview.serao_marcados}</strong>
+            Vão ser marcadas: <strong>{preview.serao_marcados}</strong>
             <br />
-            Já tinham resposta: <strong>{preview.ja_tinham}</strong>
+            Já tinham envio: <strong>{preview.ja_tinham}</strong>
           </p>
           <Button type="button" disabled={busy} onClick={() => void marcar()}>
-            Confirmar marcar como realizadas
+            Confirmar: marcar como feitas
           </Button>
         </Card>
       )}

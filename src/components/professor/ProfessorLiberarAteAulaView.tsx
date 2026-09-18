@@ -79,7 +79,7 @@ export function ProfessorLiberarAteAulaView() {
       });
       setPreview(p);
     } catch (e) {
-      setErro(e instanceof Error ? e.message : "Erro no preview");
+      setErro(e instanceof Error ? e.message : "Não foi possível mostrar o resumo");
       setPreview(null);
     } finally {
       setBusy(false);
@@ -89,10 +89,10 @@ export function ProfessorLiberarAteAulaView() {
   async function confirmar() {
     if (!turmaId || ordemMax === "" || !preview) return;
     const ok = window.confirm(
-      `Isso afeta só esta turma.\n\n` +
-        `Atividades até #${ordemMax}: ${preview.atividades}\n` +
-        `Novas liberações: ${preview.a_liberar}\n` +
-        `Entregas a marcar: ${preview.serao_marcados} (${preview.alunos} alunos)\n\n` +
+      `Isso vale só para esta turma.\n\n` +
+        `Atividades até a aula escolhida: ${preview.atividades}\n` +
+        `Vão ser liberadas agora: ${preview.a_liberar}\n` +
+        `Vão entrar como entregues: ${preview.serao_marcados} (${preview.alunos} alunos)\n\n` +
         `Confirmar?`
     );
     if (!ok) return;
@@ -106,12 +106,15 @@ export function ProfessorLiberarAteAulaView() {
         ordemGlobalMax: Number(ordemMax),
       });
       setMsg(
-        `Turma atualizada. Liberadas: ${r.liberadas} (já liberadas: ${r.ja_liberadas}). ` +
-          `Entregas marcadas: ${r.inseridos} (já tinham: ${r.pulados}).`
+        `Pronto. ${r.liberadas} atividades liberadas` +
+          (r.ja_liberadas > 0 ? ` (${r.ja_liberadas} já estavam)` : "") +
+          `. ${r.inseridos} entregas marcadas` +
+          (r.pulados > 0 ? ` (${r.pulados} já tinham envio)` : "") +
+          "."
       );
       setPreview(null);
     } catch (e) {
-      setErro(e instanceof Error ? e.message : "Erro ao aplicar");
+      setErro(e instanceof Error ? e.message : "Não foi possível atualizar a turma");
     } finally {
       setBusy(false);
     }
@@ -122,9 +125,9 @@ export function ProfessorLiberarAteAulaView() {
       <div>
         <h2 className="text-xl font-bold">Liberar até a aula</h2>
         <p className="text-sm text-muted">
-          Escolha uma das suas turmas e até qual atividade ela parou. Libera o
-          bypass dos 3 dias e marca essas atividades como entregues — só para
-          os alunos dessa turma. Turmas de outros professores não aparecem.
+          Escolha a turma e até qual atividade ela já chegou. Até essa aula, os
+          alunos podem seguir sem esperar 3 dias entre uma atividade e outra, e
+          as atividades entram como já entregues. Só vale para essa turma.
         </p>
       </div>
 
@@ -153,9 +156,9 @@ export function ProfessorLiberarAteAulaView() {
         </label>
 
         <div>
-          <p className="text-xs font-medium">Até a aula (incluída)</p>
+          <p className="text-xs font-medium">Até esta aula</p>
           <p className="text-[11px] text-muted mt-0.5">
-            Separado por matéria. O número (#1, #2…) continua para achar a aula.
+            Aulas agrupadas por matéria. Esta aula também entra.
           </p>
           <div
             role="listbox"
@@ -205,7 +208,7 @@ export function ProfessorLiberarAteAulaView() {
                               {a.titulo
                                 .replace(/^Aula\s+\d+\s*[—\-]\s*/i, "")
                                 .trim()}
-                              {a.ativo ? "" : " (inativa)"}
+                              {a.ativo ? "" : " (em breve)"}
                             </span>
                           </button>
                         </li>
@@ -224,7 +227,7 @@ export function ProfessorLiberarAteAulaView() {
         {preview && (
           <div className="rounded-lg border border-surface-border bg-surface-elevated/50 px-3 py-2 text-sm space-y-1">
             <p>
-              <span className="text-muted">Atividades no intervalo:</span>{" "}
+              <span className="text-muted">Atividades até essa aula:</span>{" "}
               {preview.atividades}
             </p>
             <p>
@@ -232,17 +235,17 @@ export function ProfessorLiberarAteAulaView() {
               {preview.alunos}
             </p>
             <p>
-              <span className="text-muted">Novas liberações:</span>{" "}
+              <span className="text-muted">Vão ser liberadas agora:</span>{" "}
               {preview.a_liberar}{" "}
               <span className="text-muted">
-                (já liberadas: {preview.ja_liberadas})
+                (já estavam: {preview.ja_liberadas})
               </span>
             </p>
             <p>
-              <span className="text-muted">Entregas a marcar:</span>{" "}
+              <span className="text-muted">Vão entrar como entregues:</span>{" "}
               {preview.serao_marcados}{" "}
               <span className="text-muted">
-                (já tinham: {preview.ja_tinham})
+                (já tinham envio: {preview.ja_tinham})
               </span>
             </p>
           </div>
@@ -255,7 +258,7 @@ export function ProfessorLiberarAteAulaView() {
             disabled={busy || loading || !turmaId || ordemMax === ""}
             onClick={() => void fazerPreview()}
           >
-            Pré-visualizar
+            Ver o que vai acontecer
           </Button>
           <Button
             type="button"
@@ -270,7 +273,7 @@ export function ProfessorLiberarAteAulaView() {
       {loading && <p className="text-sm text-muted">Carregando…</p>}
       {!loading && turmas.length === 0 && (
         <p className="text-sm text-muted">
-          Nenhuma turma vinculada ao seu nome de professor.
+          Nenhuma turma aparece no seu nome.
         </p>
       )}
     </div>

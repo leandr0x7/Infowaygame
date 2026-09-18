@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { Card } from "@/components/ui/Card";
-import { AVATAR_FACE_CLASS, isRemoteAvatarUrl } from "@/lib/avatars";
+import { AVATAR_FACE_CLASS } from "@/lib/avatars";
+import { AvatarImage } from "@/components/profile/AvatarImage";
 import { profilePublicName } from "@/lib/profile/display-name";
 import type { ArenaRankingState } from "@/hooks/useArenaRanking";
 
@@ -45,12 +45,11 @@ export function ArenaLeaderboardPreview({
                   </span>
                   {e.avatar_url ? (
                     <div className="relative h-6 w-6 shrink-0 rounded-full overflow-hidden">
-                      <Image
+                      <AvatarImage
                         src={e.avatar_url}
                         alt=""
                         fill
                         className={AVATAR_FACE_CLASS}
-                        unoptimized={isRemoteAvatarUrl(e.avatar_url)}
                       />
                     </div>
                   ) : (

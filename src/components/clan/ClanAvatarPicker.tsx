@@ -1,9 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { Check } from "lucide-react";
 import { CLAN_AVATAR_PRESETS } from "@/lib/data/clan-avatars";
-import { isRemoteAvatarUrl } from "@/lib/avatars";
+import { AvatarImage } from "@/components/profile/AvatarImage";
 
 export function ClanAvatarPicker({
   value,
@@ -28,13 +27,12 @@ export function ClanAvatarPicker({
                 : "border-surface-border hover:border-accent/40"
             }`}
           >
-            <Image
+            <AvatarImage
               src={preset.url}
               alt={preset.label}
               fill
               className="object-cover"
               sizes="64px"
-              unoptimized={isRemoteAvatarUrl(preset.url)}
             />
             {selected && (
               <span className="absolute inset-0 flex items-center justify-center bg-black/35">

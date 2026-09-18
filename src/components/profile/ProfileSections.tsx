@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
-import { AVATAR_FACE_CLASS, isRemoteAvatarUrl } from "@/lib/avatars";
+import { AVATAR_FACE_CLASS } from "@/lib/avatars";
+import { AvatarImage } from "@/components/profile/AvatarImage";
 import { motion } from "framer-motion";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import {
@@ -121,12 +121,11 @@ function ProfileAvatar({
         <div
           className={`relative h-full w-full overflow-hidden rounded-full bg-surface-elevated ${frame}`}
         >
-          <Image
+          <AvatarImage
             src={profile.avatar_url}
             alt={name}
             fill
             className={AVATAR_FACE_CLASS}
-            unoptimized={isRemoteAvatarUrl(profile.avatar_url)}
           />
         </div>
         {teacherBadge}

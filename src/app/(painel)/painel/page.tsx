@@ -28,7 +28,7 @@ const MODULES = [
   {
     href: "/painel/atividades",
     title: "Atividades",
-    desc: "Liberar intervalo e marcar como realizadas (lançamento meio do ano).",
+    desc: "Liberar atividades e marcar como já feitas.",
   },
   {
     href: "/painel/questoes",
