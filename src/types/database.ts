@@ -311,7 +311,7 @@ export interface AtividadeComStatus extends Atividade {
   total_questoes?: number;
   /** Timestamp de conclusão desta atividade (para cooldown da próxima). */
   concluida_em?: string | null;
-  /** Quando a atividade fica liberada (após 7 dias da anterior). */
+  /** Quando a atividade fica liberada (após o intervalo da anterior). */
   liberada_em?: string | null;
   /** Dias restantes até liberar (null = anterior não concluída). */
   dias_restantes?: number | null;

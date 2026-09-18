@@ -129,7 +129,7 @@ export function PainelAtividadesView() {
       <div>
         <h2 className="text-xl font-bold">Atividades</h2>
         <p className="text-sm text-muted">
-          Liberar bypass dos 7 dias e marcar como realizadas para o gestor ver
+          Liberar bypass dos 3 dias e marcar como realizadas para o gestor ver
           entrega.
         </p>
       </div>

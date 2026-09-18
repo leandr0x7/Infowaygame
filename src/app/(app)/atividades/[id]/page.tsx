@@ -8,7 +8,7 @@ import { useAtividadeDetail } from "@/hooks/useAtividades";
 import { AtividadeResultScreen } from "@/components/atividades/AtividadeResultScreen";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { labelModuloAtividade, labelLiberacaoAtividade } from "@/lib/gamification/atividade-progresso";
+import { labelModuloAtividade, labelLiberacaoAtividade, ATIVIDADE_INTERVALO_DIAS } from "@/lib/gamification/atividade-progresso";
 
 type PageProps = {
   params: Promise<{ id: string }>;
@@ -41,7 +41,7 @@ export default function AtividadeDetailPage({ params }: PageProps) {
 
   const lockedMessage =
     diasRestantes != null && diasRestantes > 0
-      ? `${labelLiberacaoAtividade(diasRestantes)}. A próxima aula da apostila só libera 7 dias após você concluir a anterior.`
+      ? `${labelLiberacaoAtividade(diasRestantes)}. A próxima aula da apostila só libera ${ATIVIDADE_INTERVALO_DIAS} dias após você concluir a anterior.`
       : "Conclua a atividade anterior da apostila para desbloquear esta.";
 
   const respostaPreview = atividade?.questoes

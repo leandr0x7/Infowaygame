@@ -1,7 +1,7 @@
 import type { AtividadeComStatus } from "@/types/database";
 
 /** Dias de espera após concluir uma atividade antes de liberar a próxima. */
-export const ATIVIDADE_INTERVALO_DIAS = 7;
+export const ATIVIDADE_INTERVALO_DIAS = 3;
 
 const MS_POR_DIA = 24 * 60 * 60 * 1000;
 
@@ -15,7 +15,7 @@ function diasRestantesAte(liberaEm: Date, now: Date): number {
   return Math.max(1, Math.ceil(ms / MS_POR_DIA));
 }
 
-/** Mensagem curta para UI quando a atividade ainda está no cooldown de 7 dias. */
+/** Mensagem curta para UI quando a atividade ainda está no cooldown. */
 export function labelLiberacaoAtividade(
   diasRestantes: number | null | undefined
 ): string {

@@ -184,7 +184,7 @@ export async function submitAtividadeResposta(
   atividadeId: string,
   respostas: Record<string, string>
 ) {
-  // RPC com enforcement de 7 dias no servidor (não altera concluida_em em reenvio).
+  // RPC com enforcement do intervalo no servidor (não altera concluida_em em reenvio).
   const { data: rpcData, error: rpcError } = await supabase.rpc(
     "enviar_atividade_resposta",
     {

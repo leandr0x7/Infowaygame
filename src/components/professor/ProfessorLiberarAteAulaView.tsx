@@ -123,7 +123,7 @@ export function ProfessorLiberarAteAulaView() {
         <h2 className="text-xl font-bold">Liberar até a aula</h2>
         <p className="text-sm text-muted">
           Escolha uma das suas turmas e até qual atividade ela parou. Libera o
-          bypass dos 7 dias e marca essas atividades como entregues — só para
+          bypass dos 3 dias e marca essas atividades como entregues — só para
           os alunos dessa turma. Turmas de outros professores não aparecem.
         </p>
       </div>

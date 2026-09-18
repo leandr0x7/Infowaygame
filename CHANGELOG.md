@@ -4,6 +4,16 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-18] — Atividades: intervalo de 3 dias entre aulas
+- **O que foi alterado:** cooldown da apostila 7 → **3 dias** no app (`ATIVIDADE_INTERVALO_DIAS`) e no banco (`atividade_esta_liberada`, trigger e `enviar_atividade_resposta`). Textos da lista/aula e do bypass do professor/painel atualizados.
+- **Por que foi alterado:** pedido para o aluno poder responder a próxima atividade mais cedo.
+- **Impacto no Sistema:** migration `20260918140000_atividades_intervalo_3_dias.sql` já aplicada em produção. Quem já passou de 3 dias da aula anterior libera na hora. O app precisa de deploy para o relógio da tela bater com o servidor. Arena não muda.
+
+## [2026-09-18] — Nome do aluno acima do checklist
+- **O que foi alterado:** no hub do professor, a faixa do nome (avatar + nome em uma linha) fica **acima** dos checks, em vez da coluna estreita à esquerda. Progresso vai na mesma faixa.
+- **Por que foi alterado:** o nome quebrava em várias linhas e desalinhavava a tabela no celular/tela estreita.
+- **Impacto no Sistema:** só layout do checklist. Deploy do app para valer.
+
 ## [2026-09-18] — Ícone de engrenagem no Super Painel
 - **O que foi alterado:** o item Super Painel na sidebar do professor e do gestor passou de brilhos (`sparkles`) para engrenagem (`Settings`).
 - **Por que foi alterado:** pedido para o Super Painel usar ícone de engrenagem.

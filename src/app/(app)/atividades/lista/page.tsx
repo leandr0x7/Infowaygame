@@ -10,6 +10,7 @@ import { Card } from "@/components/ui/Card";
 import {
   agruparAtividadesPorTrilha,
   labelTrilhaModulo,
+  ATIVIDADE_INTERVALO_DIAS,
 } from "@/lib/gamification/atividade-progresso";
 
 const TRILHA_EMOJI: Record<string, string> = {
@@ -69,7 +70,7 @@ export default function AtividadesListaPage() {
         </div>
         <p className="text-sm text-muted">
           Apostila 2026 — 7 módulos, atividades ao final de cada aula. Após
-          enviar uma aula, a próxima libera em 7 dias.
+          enviar uma aula, a próxima libera em {ATIVIDADE_INTERVALO_DIAS} dias.
         </p>
       </div>
 

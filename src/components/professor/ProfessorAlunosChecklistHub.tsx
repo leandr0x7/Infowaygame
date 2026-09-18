@@ -66,6 +66,16 @@ export function ProfessorAlunosChecklistHub({
     [gruposPorMateria]
   );
 
+  const checkCols = useMemo(
+    () =>
+      gruposPorMateria.reduce(
+        (n, g, i) =>
+          n + Math.max(g.atividades.length, 1) + (i > 0 ? 1 : 0),
+        0
+      ),
+    [gruposPorMateria]
+  );
+
   const alunosFiltrados = useMemo(() => {
     if (!turmaId) return alunos;
     return alunos.filter((a) => a.turma_id === turmaId);
@@ -152,8 +162,8 @@ export function ProfessorAlunosChecklistHub({
       <div>
         <h2 className="text-2xl font-bold">Checklist de Atividades</h2>
         <p className="text-sm text-muted mt-1">
-          Acompanhe as atividades concluídas por aluno. Clique no perfil para ver
-          o checklist completo. Colunas agrupadas por matéria.
+          Acompanhe as atividades concluídas por aluno. O nome fica na faixa
+          acima dos checks; clique no perfil para ver o checklist completo.
         </p>
       </div>
 
@@ -203,12 +213,6 @@ export function ProfessorAlunosChecklistHub({
                 <table className="w-full min-w-[640px] text-sm border-collapse">
                   <thead>
                     <tr className="border-b border-surface-border bg-surface-elevated/80 text-left text-[11px] uppercase tracking-wide text-muted">
-                      <th
-                        rowSpan={2}
-                        className="w-[7.5rem] max-w-[7.5rem] px-2 py-3 font-semibold sticky left-0 bg-surface-elevated z-10 align-bottom sm:w-36 sm:max-w-[9rem] sm:px-3"
-                      >
-                        Aluno
-                      </th>
                       {gruposPorMateria.map((grupo, gi) => (
                         <Fragment key={`mh-${grupo.key}`}>
                           {gi > 0 ? (
@@ -228,12 +232,6 @@ export function ProfessorAlunosChecklistHub({
                           </th>
                         </Fragment>
                       ))}
-                      <th
-                        rowSpan={2}
-                        className="px-4 py-3 font-semibold text-right whitespace-nowrap align-bottom"
-                      >
-                        Progresso
-                      </th>
                     </tr>
                     <tr className="border-b border-surface-border bg-surface-elevated/80 text-left text-[11px] uppercase tracking-wide text-muted">
                       {gruposPorMateria.map((grupo) => (
@@ -251,89 +249,91 @@ export function ProfessorAlunosChecklistHub({
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-surface-border">
-                    {lista.map((aluno) => (
-                      <tr
-                        key={aluno.id}
-                        className="hover:bg-surface-border/30 transition-colors"
-                      >
-                        <td className="w-[7.5rem] max-w-[7.5rem] px-2 py-3 sticky left-0 bg-background z-10 sm:w-36 sm:max-w-[9rem] sm:px-3">
-                          <Link
-                            href={`/professor/alunos/${aluno.id}`}
-                            className="flex items-start gap-2 min-w-0 group"
-                            title={`${alunoNome(aluno)} (@${aluno.username})`}
-                          >
-                            <span
-                              className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-accent/15 text-xs font-bold text-accent sm:size-9 sm:text-sm"
-                              aria-hidden
+                  <tbody>
+                    {lista.map((aluno) => {
+                      return (
+                        <Fragment key={aluno.id}>
+                          <tr>
+                            <td
+                              colSpan={Math.max(checkCols, 1)}
+                              className="bg-accent/12 px-3 py-2.5 border-t border-surface-border"
                             >
-                              {initialLetter(aluno)}
-                            </span>
-                            <span className="min-w-0 flex-1">
-                              <span className="block font-semibold leading-snug break-words [overflow-wrap:anywhere] line-clamp-2 group-hover:text-accent transition-colors">
-                                {alunoNome(aluno)}
-                              </span>
-                              <span className="block text-[10px] text-muted truncate">
-                                @{aluno.username}
-                              </span>
-                            </span>
-                          </Link>
-                        </td>
-                        {gruposPorMateria.map((grupo, gi) => (
-                          <Fragment key={`row-${aluno.id}-${grupo.key}`}>
-                            {gi > 0 ? (
-                              <td className="w-3 p-0" aria-hidden>
-                                <span className="block h-full min-h-[2.75rem] w-px mx-auto bg-accent/40" />
-                              </td>
-                            ) : null}
-                            {grupo.atividades.map((a) => {
-                              const ok = aluno.porAtividade[a.id];
-                              return (
-                                <td key={a.id} className="px-2 py-3 text-center">
-                                  <span
-                                    title={
-                                      ok
-                                        ? `${grupo.label} · ${a.titulo} — concluída`
-                                        : `${grupo.label} · ${a.titulo} — pendente`
-                                    }
-                                    className={`inline-flex size-7 items-center justify-center rounded-md ${
-                                      ok
-                                        ? "bg-green-500/20 text-green-400"
-                                        : "bg-surface-elevated text-muted/50 border border-surface-border/80"
-                                    }`}
-                                  >
-                                    {ok ? (
-                                      <Check size={14} strokeWidth={3} />
-                                    ) : (
-                                      <X size={12} />
-                                    )}
+                              <Link
+                                href={`/professor/alunos/${aluno.id}`}
+                                className="flex items-center gap-2.5 min-w-0 group"
+                                title={`${alunoNome(aluno)} (@${aluno.username})`}
+                              >
+                                <span
+                                  className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent/20 text-xs font-bold text-accent"
+                                  aria-hidden
+                                >
+                                  {initialLetter(aluno)}
+                                </span>
+                                <span className="min-w-0 flex-1 flex items-center gap-2 overflow-hidden">
+                                  <span className="font-semibold leading-none whitespace-nowrap truncate group-hover:text-accent transition-colors">
+                                    {alunoNome(aluno)}
                                   </span>
-                                </td>
-                              );
-                            })}
-                          </Fragment>
-                        ))}
-                        <td className="px-4 py-3">
-                          <Link
-                            href={`/professor/alunos/${aluno.id}`}
-                            className="flex flex-col items-end gap-1 min-w-[100px]"
-                          >
-                            <span className="text-xs font-semibold tabular-nums text-muted">
-                              {aluno.percentual}%
-                            </span>
-                            <span className="h-1.5 w-full max-w-[120px] rounded-full bg-surface-border overflow-hidden">
-                              <span
-                                className="block h-full bg-accent transition-all"
-                                style={{ width: `${aluno.percentual}%` }}
-                              />
-                            </span>
-                            <span className="text-[10px] text-muted tabular-nums">
-                              {aluno.entregues}/{aluno.total}
-                            </span>
-                          </Link>
-                        </td>
-                      </tr>
-                    ))}
+                                  <span className="text-[11px] text-muted whitespace-nowrap shrink-0">
+                                    @{aluno.username}
+                                  </span>
+                                </span>
+                                <span className="shrink-0 flex items-center gap-2">
+                                  <span className="h-1.5 w-16 rounded-full bg-surface-border overflow-hidden">
+                                    <span
+                                      className="block h-full bg-accent"
+                                      style={{ width: `${aluno.percentual}%` }}
+                                    />
+                                  </span>
+                                  <span className="text-[11px] font-semibold tabular-nums text-muted whitespace-nowrap">
+                                    {aluno.percentual}% · {aluno.entregues}/
+                                    {aluno.total}
+                                  </span>
+                                </span>
+                              </Link>
+                            </td>
+                          </tr>
+                          <tr className="hover:bg-surface-border/20 transition-colors">
+                            {gruposPorMateria.map((grupo, gi) => (
+                              <Fragment key={`row-${aluno.id}-${grupo.key}`}>
+                                {gi > 0 ? (
+                                  <td className="w-3 p-0" aria-hidden>
+                                    <span className="block h-full min-h-[2.5rem] w-px mx-auto bg-accent/40" />
+                                  </td>
+                                ) : null}
+                                {grupo.atividades.map((a) => {
+                                  const ok = aluno.porAtividade[a.id];
+                                  return (
+                                    <td
+                                      key={a.id}
+                                      className="px-2 py-2.5 text-center"
+                                    >
+                                      <span
+                                        title={
+                                          ok
+                                            ? `${grupo.label} · ${a.titulo} — concluída`
+                                            : `${grupo.label} · ${a.titulo} — pendente`
+                                        }
+                                        className={`inline-flex size-7 items-center justify-center rounded-md ${
+                                          ok
+                                            ? "bg-green-500/20 text-green-400"
+                                            : "bg-surface-elevated text-muted/50 border border-surface-border/80"
+                                        }`}
+                                      >
+                                        {ok ? (
+                                          <Check size={14} strokeWidth={3} />
+                                        ) : (
+                                          <X size={12} />
+                                        )}
+                                      </span>
+                                    </td>
+                                  );
+                                })}
+                              </Fragment>
+                            ))}
+                          </tr>
+                        </Fragment>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>
