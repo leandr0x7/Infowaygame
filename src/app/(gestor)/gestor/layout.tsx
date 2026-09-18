@@ -37,7 +37,7 @@ export default async function GestorLayout({
     footerItems.unshift({
       href: "/painel",
       label: "Super Painel",
-      icon: "sparkles",
+      icon: "settings",
       highlight: true,
     });
   }

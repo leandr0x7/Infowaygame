@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { formatRespostasParaExibicao } from "@/lib/data/atividades";
 import { loadTurmasChecklistData } from "@/lib/data/turmas-admin-load";
 import type { AtividadeCheckinResumo } from "@/lib/data/turma-checkins";
 import type { Turma } from "@/types/database";
@@ -60,10 +61,16 @@ export type ProfessorAlunosChecklistPayload = {
   recentes: AtividadeEnviadaRecente[];
 };
 
+export type AtividadeRespostaExibicao = {
+  enunciado: string;
+  resposta: string;
+};
+
 export type ProfessorAlunoChecklistDetail = {
   aluno: ProfessorAlunoChecklistItem;
   atividades: ProfessorAtividadeChecklist[];
   gruposPorMateria: ProfessorMateriaGrupo[];
+  respostasPorAtividade: Record<string, AtividadeRespostaExibicao[]>;
 };
 
 const MATERIA_LABEL_CURTO: Record<string, string> = {
@@ -399,5 +406,60 @@ export async function fetchProfessorAlunoChecklistDetail(
   }
 
   if (!aluno) return null;
-  return { aluno, atividades, gruposPorMateria };
+
+  const respostasPorAtividade = await fetchRespostasAlunoAtividades(
+    supabase,
+    alunoId
+  );
+
+  return { aluno, atividades, gruposPorMateria, respostasPorAtividade };
+}
+
+async function fetchRespostasAlunoAtividades(
+  supabase: SupabaseClient,
+  alunoId: string
+): Promise<Record<string, AtividadeRespostaExibicao[]>> {
+  const { data, error } = await supabase
+    .from("atividade_respostas")
+    .select(
+      `
+      atividade_id,
+      respostas_json,
+      atividade:atividades(
+        id,
+        questoes:atividade_questoes(id, ordem, enunciado)
+      )
+    `
+    )
+    .eq("profile_id", alunoId);
+
+  if (error) {
+    console.error("[fetchRespostasAlunoAtividades]", error.message);
+    return {};
+  }
+
+  const map: Record<string, AtividadeRespostaExibicao[]> = {};
+  for (const row of data ?? []) {
+    const atividadeRaw = row.atividade as
+      | {
+          id: string;
+          questoes?: { id: string; ordem: number; enunciado: string }[] | null;
+        }
+      | {
+          id: string;
+          questoes?: { id: string; ordem: number; enunciado: string }[] | null;
+        }[]
+      | null;
+    const atividade = Array.isArray(atividadeRaw)
+      ? atividadeRaw[0]
+      : atividadeRaw;
+    const questoes = [...(atividade?.questoes ?? [])].sort(
+      (a, b) => a.ordem - b.ordem
+    );
+    map[row.atividade_id as string] = formatRespostasParaExibicao(
+      (row.respostas_json ?? {}) as Record<string, string>,
+      questoes
+    );
+  }
+  return map;
 }

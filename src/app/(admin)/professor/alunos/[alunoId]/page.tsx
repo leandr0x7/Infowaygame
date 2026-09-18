@@ -5,10 +5,13 @@ import { ProfessorAlunoChecklistDetailView } from "@/components/professor/Profes
 
 export default async function ProfessorAlunoChecklistPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ alunoId: string }>;
+  searchParams: Promise<{ atividade?: string }>;
 }) {
   const { alunoId } = await params;
+  const { atividade } = await searchParams;
   const user = await getSessionUser();
   if (!user) redirect("/login");
 
@@ -26,5 +29,10 @@ export default async function ProfessorAlunoChecklistPage({
 
   if (!detail) notFound();
 
-  return <ProfessorAlunoChecklistDetailView data={detail} />;
+  return (
+    <ProfessorAlunoChecklistDetailView
+      data={detail}
+      initialAtividadeId={atividade}
+    />
+  );
 }

@@ -13,8 +13,8 @@ import {
   Layers,
   LayoutDashboard,
   Menu,
+  Settings,
   ShieldCheck,
-  Sparkles,
   Users2,
   X,
   type LucideIcon,
@@ -28,24 +28,24 @@ export type PanelNavIconKey =
   | "clipboard"
   | "users"
   | "book"
-  | "sparkles"
   | "gamepad"
   | "layers"
   | "graduation"
   | "key"
-  | "shield";
+  | "shield"
+  | "settings";
 
 const PANEL_ICONS: Record<PanelNavIconKey, LucideIcon> = {
   dashboard: LayoutDashboard,
   clipboard: ClipboardList,
   users: Users2,
   book: BookOpen,
-  sparkles: Sparkles,
   gamepad: Gamepad2,
   layers: Layers,
   graduation: GraduationCap,
   key: KeyRound,
   shield: ShieldCheck,
+  settings: Settings,
 };
 
 export interface PanelNavItem {

@@ -4,6 +4,21 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-18] — Ícone de engrenagem no Super Painel
+- **O que foi alterado:** o item Super Painel na sidebar do professor e do gestor passou de brilhos (`sparkles`) para engrenagem (`Settings`).
+- **Por que foi alterado:** pedido para o Super Painel usar ícone de engrenagem.
+- **Impacto no Sistema:** só visual no menu dos painéis. Deploy do app para valer.
+
+## [2026-09-18] — Liberar aulas agrupadas por matéria
+- **O que foi alterado:** em Liberar aulas, **Até a aula** deixou de ser o `<select>` nativo (no Windows os grupos quase não aparecem) e virou lista com faixa **IPD / Windows / Segurança / Word…**, `#` global e Aula 1, 2… em cada matéria. Os títulos das matérias ficam no lugar (não grudam no topo ao rolar).
+- **Por que foi alterado:** a lista única misturava todas as matérias; o agrupamento anterior não dava para ver nessa tela.
+- **Impacto no Sistema:** só o app (precisa de deploy). O valor enviado continua sendo `ordem_global`.
+
+## [2026-09-18] — Ver respostas no perfil da aluna no checklist
+- **O que foi alterado:** no perfil do aluno (`/professor/alunos/[id]`), clicar numa atividade **Feito** abre as respostas enviadas (enunciado + texto). A lista de “Atividades enviadas recentemente” já entra nessa atividade aberta.
+- **Por que foi alterado:** o professor via o check de entrega, mas não lia o que a aluna escreveu sem ir para outra tela.
+- **Impacto no Sistema:** só o app (precisa de deploy). Continua só atividades, sem Arena.
+
 ## [2026-09-18] — Lições inativas visíveis como “disponível em breve”
 - **O que foi alterado:** o caminho Aprender mostra lições com `ativo = false` (Turing, Ada, práticas de simulador, etc.) com opacidade baixa, relógio e o texto **Disponível em breve**. Elas não entram no % do módulo/trilha — o aluno ainda fecha 100% nas lições ativas. Placeholders internos `Reserva (reorg 5q)` continuam ocultos. Abrir o quiz de uma lição inativa mostra a mesma mensagem.
 - **Por que foi alterado:** as fases suspensas sumiam da trilha; o aluno não via que ainda viriam, e o desbloqueio pulava o buraco.

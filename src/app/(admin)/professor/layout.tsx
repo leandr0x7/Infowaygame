@@ -39,7 +39,7 @@ export default async function AdminLayout({
     items.unshift({
       href: "/painel",
       label: "Super Painel",
-      icon: "sparkles",
+      icon: "settings",
       highlight: true,
     });
   }

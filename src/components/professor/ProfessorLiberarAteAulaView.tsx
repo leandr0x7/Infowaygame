@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import {
+  groupLiberarAtividadesPorMateria,
   professorLiberarEMarcarAteAula,
   professorListarAtividadesLiberar,
   professorListarMinhasTurmas,
@@ -13,11 +14,6 @@ import {
   type ProfessorLiberarPreview,
   type ProfessorLiberarTurma,
 } from "@/lib/data/professor-liberar";
-
-function labelAtividade(a: ProfessorLiberarAtividade) {
-  const n = a.ordem_global ?? a.aula_numero ?? "—";
-  return `#${n} ${a.titulo}${a.ativo ? "" : " (inativa)"}`;
-}
 
 export function ProfessorLiberarAteAulaView() {
   const supabase = createClient();
@@ -39,6 +35,11 @@ export function ProfessorLiberarAteAulaView() {
         (a) => a.ordem_global != null && Number.isFinite(a.ordem_global)
       ),
     [atividades]
+  );
+
+  const gruposMateria = useMemo(
+    () => groupLiberarAtividadesPorMateria(atividadesComOrdem),
+    [atividadesComOrdem]
   );
 
   const carregar = useCallback(async () => {
@@ -151,26 +152,71 @@ export function ProfessorLiberarAteAulaView() {
           </select>
         </label>
 
-        <label className="block text-xs font-medium">
-          Até a aula (incluída)
-          <select
-            className="mt-1 w-full rounded-lg border border-surface-border bg-background px-3 py-2 text-sm"
-            value={ordemMax === "" ? "" : String(ordemMax)}
-            disabled={loading || busy}
-            onChange={(e) => {
-              setOrdemMax(e.target.value === "" ? "" : Number(e.target.value));
-              setPreview(null);
-              setMsg("");
-            }}
+        <div>
+          <p className="text-xs font-medium">Até a aula (incluída)</p>
+          <p className="text-[11px] text-muted mt-0.5">
+            Separado por matéria. O número (#1, #2…) continua para achar a aula.
+          </p>
+          <div
+            role="listbox"
+            aria-label="Aulas por matéria"
+            className="mt-1 max-h-80 overflow-y-auto rounded-xl border border-surface-border bg-background"
           >
-            <option value="">Selecione…</option>
-            {atividadesComOrdem.map((a) => (
-              <option key={a.id} value={a.ordem_global!}>
-                {labelAtividade(a)}
-              </option>
-            ))}
-          </select>
-        </label>
+            {gruposMateria.length === 0 ? (
+              <p className="px-3 py-2 text-sm text-muted">Nenhuma aula cadastrada.</p>
+            ) : (
+              gruposMateria.map((grupo) => (
+                <section key={grupo.key}>
+                  <div className="border-b border-accent/30 bg-accent/15 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-accent">
+                    {grupo.label}
+                    <span className="ml-2 font-normal normal-case tracking-normal text-muted">
+                      {grupo.atividades.length} aula
+                      {grupo.atividades.length !== 1 ? "s" : ""}
+                    </span>
+                  </div>
+                  <ul>
+                    {grupo.atividades.map((a) => {
+                      const selecionada = ordemMax === a.ordem_global;
+                      return (
+                        <li key={a.id}>
+                          <button
+                            type="button"
+                            role="option"
+                            aria-selected={selecionada}
+                            disabled={loading || busy}
+                            onClick={() => {
+                              setOrdemMax(a.ordem_global!);
+                              setPreview(null);
+                              setMsg("");
+                            }}
+                            className={`flex w-full items-center gap-2 px-3 py-2 text-left text-sm transition-colors disabled:opacity-50 ${
+                              selecionada
+                                ? "bg-accent/20 font-semibold text-foreground"
+                                : "text-foreground/90 hover:bg-surface-elevated"
+                            }`}
+                          >
+                            <span className="w-8 shrink-0 tabular-nums text-muted">
+                              #{a.ordem_global}
+                            </span>
+                            <span className="min-w-0 truncate">
+                              {a.aula_numero != null && a.aula_numero > 0
+                                ? `Aula ${a.aula_numero} — `
+                                : ""}
+                              {a.titulo
+                                .replace(/^Aula\s+\d+\s*[—\-]\s*/i, "")
+                                .trim()}
+                              {a.ativo ? "" : " (inativa)"}
+                            </span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              ))
+            )}
+          </div>
+        </div>
 
         {erro && <p className="text-sm text-red-400">{erro}</p>}
         {msg && <p className="text-sm text-[#58cc02]">{msg}</p>}

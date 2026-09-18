@@ -120,7 +120,7 @@ export function ProfessorAlunosChecklistHub({
               {recentesFiltrados.map((r) => (
                 <li key={r.id}>
                   <Link
-                    href={`/professor/alunos/${r.aluno_id}`}
+                    href={`/professor/alunos/${r.aluno_id}?atividade=${r.atividade_id}`}
                     className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 hover:bg-surface-border/30 transition-colors"
                   >
                     <span className="font-semibold text-sm min-w-0 truncate">
