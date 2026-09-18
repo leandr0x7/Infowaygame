@@ -4,14 +4,8 @@ import { avatarFetchReferer, parseAllowedAvatarUrl } from "@/lib/avatars";
 const BROWSER_UA =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36";
 
-export async function GET(request: Request) {
-  const raw = new URL(request.url).searchParams.get("u")?.trim() ?? "";
-  const target = parseAllowedAvatarUrl(raw);
-  if (!target) {
-    return new NextResponse("Not found", { status: 404 });
-  }
-
-  const upstream = await fetch(target, {
+function fetchAvatar(target: URL) {
+  return fetch(target, {
     headers: {
       Accept: "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
       "User-Agent": BROWSER_UA,
@@ -20,6 +14,20 @@ export async function GET(request: Request) {
     redirect: "follow",
     cache: "force-cache",
   });
+}
+
+export async function GET(request: Request) {
+  const raw = new URL(request.url).searchParams.get("u")?.trim() ?? "";
+  const target = parseAllowedAvatarUrl(raw);
+  if (!target) {
+    return new NextResponse("Not found", { status: 404 });
+  }
+
+  let upstream = await fetchAvatar(target);
+  if (upstream.status === 429) {
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    upstream = await fetchAvatar(target);
+  }
 
   if (!upstream.ok) {
     return new NextResponse("Not found", { status: 404 });

@@ -20,9 +20,27 @@ export function isRemoteAvatarUrl(url: string): boolean {
   );
 }
 
-/** No browser usa o espelho local — o Next/Cloudflare não pedem a Fandom direto. */
-export function avatarDisplaySrc(url: string): string {
+const PIPER_HART =
+  "https://static.wikia.nocookie.net/henrydanger/images/9/95/Piper_%2829%29.jpg/revision/latest/scale-to-width-down/300";
+const SCHWOZ_PROMO =
+  "https://static.wikia.nocookie.net/henrydanger/images/1/1e/SchwozPromo.png/revision/latest/scale-to-width-down/300";
+const ICE_KING_FANDOM =
+  "https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/8/83/1AT_ice_king_character.png/revision/latest/scale-to-width-down/300";
+
+/** URLs antigas salvas no perfil (YouTube-embed / Wikimedia) → retrato que o <img> consegue mostrar. */
+export function resolvedAvatarUrl(url: string): string {
   const value = url.trim();
+  if (value.includes("/henrydanger/") && value.includes("Meet_Piper")) return PIPER_HART;
+  if (value.includes("/henrydanger/") && /Schwoz/i.test(value) && !value.includes("SchwozPromo")) {
+    return SCHWOZ_PROMO;
+  }
+  if (value.includes("upload.wikimedia.org") && /Ice[_ ]King/i.test(value)) return ICE_KING_FANDOM;
+  return value;
+}
+
+/** Espelho local — usado só se a URL original falhar no <img>. */
+export function avatarDisplaySrc(url: string): string {
+  const value = resolvedAvatarUrl(url);
   if (!isRemoteAvatarUrl(value)) return value;
   return `/api/avatar?u=${encodeURIComponent(value)}`;
 }
@@ -47,8 +65,12 @@ export function parseAllowedAvatarUrl(raw: string): URL | null {
 export function avatarFetchReferer(url: URL): string {
   if (url.hostname.endsWith("wikia.nocookie.net") || url.hostname.endsWith("wikia.com")) {
     const wiki = url.pathname.split("/").filter(Boolean)[0];
-    if (wiki) return `https://${wiki}.fandom.com/`;
-    return "https://www.fandom.com/";
+    const hostByDb: Record<string, string> = {
+      olympians: "riordan.fandom.com",
+      marveldatabase: "marvel.fandom.com",
+    };
+    const host = (wiki && hostByDb[wiki]) || (wiki ? `${wiki}.fandom.com` : "www.fandom.com");
+    return `https://${host}/`;
   }
   if (url.hostname.includes("wikimedia") || url.hostname.includes("wikipedia")) {
     return "https://commons.wikimedia.org/";

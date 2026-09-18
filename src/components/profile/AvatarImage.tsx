@@ -1,10 +1,12 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image, { type ImageProps } from "next/image";
 import {
   AVATAR_FACE_CLASS,
   avatarDisplaySrc,
   isRemoteAvatarUrl,
+  resolvedAvatarUrl,
 } from "@/lib/avatars";
 
 type AvatarImageProps = Omit<ImageProps, "src"> & {
@@ -20,17 +22,26 @@ export function AvatarImage({
   sizes,
   ...rest
 }: AvatarImageProps) {
-  const remote = unoptimized ?? isRemoteAvatarUrl(src);
+  const resolved = resolvedAvatarUrl(src);
+  const remote = unoptimized ?? isRemoteAvatarUrl(resolved);
   const label = typeof alt === "string" ? alt : "";
-  const displaySrc = remote ? avatarDisplaySrc(src) : src;
+  const proxySrc = avatarDisplaySrc(resolved);
+  const [current, setCurrent] = useState(resolved);
+
+  useEffect(() => {
+    setCurrent(resolved);
+  }, [resolved]);
 
   if (remote) {
     return (
-      // eslint-disable-next-line @next/next/no-img-element -- espelho local, fora do otimizador
+      // eslint-disable-next-line @next/next/no-img-element -- URL original primeiro; espelho só se o CDN recusar
       <img
-        src={displaySrc}
+        src={current}
         alt={label}
         className={fill ? `absolute inset-0 h-full w-full ${className}` : className}
+        onError={() => {
+          setCurrent((prev) => (prev === proxySrc ? prev : proxySrc));
+        }}
       />
     );
   }
@@ -38,7 +49,7 @@ export function AvatarImage({
   return (
     <Image
       {...rest}
-      src={src}
+      src={resolved}
       alt={alt}
       fill={fill}
       sizes={sizes}

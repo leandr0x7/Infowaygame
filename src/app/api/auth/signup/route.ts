@@ -328,7 +328,13 @@ export async function POST(request: Request) {
     }
 
     const parsed = parseAuthSignupResponse(signData);
-    const redeemPayload = { p_code: String(inviteCode).trim() };
+    const redeemPayload = {
+      p_code: String(inviteCode).trim(),
+      p_turma_id: null,
+      p_professor_nome: null,
+      p_dia_semana: null,
+      p_turno: null,
+    };
     let redeemResult: {
       ok: boolean;
       error?: string;

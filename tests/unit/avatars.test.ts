@@ -4,6 +4,7 @@ import {
   avatarFetchReferer,
   isRemoteAvatarUrl,
   parseAllowedAvatarUrl,
+  resolvedAvatarUrl,
 } from "@/lib/avatars";
 
 describe("isRemoteAvatarUrl", () => {
@@ -14,6 +15,14 @@ describe("isRemoteAvatarUrl", () => {
       )
     ).toBe(true);
     expect(isRemoteAvatarUrl("/icons/moeda.png")).toBe(false);
+  });
+});
+
+describe("resolvedAvatarUrl", () => {
+  it("troca o arquivo YouTube da Piper por retrato", () => {
+    const old =
+      "https://static.wikia.nocookie.net/henrydanger/images/6/6b/HD_%2ANEW%2A_%22Henry_Danger%22_-_Meet_Piper%2C_the_Sister/revision/latest/scale-to-width-down/300";
+    expect(resolvedAvatarUrl(old)).toContain("Piper_%2829%29.jpg");
   });
 });
 
@@ -46,5 +55,12 @@ describe("avatarFetchReferer", () => {
       "https://static.wikia.nocookie.net/naruto/images/4/4a/Obito_Uchiha.png"
     );
     expect(avatarFetchReferer(url)).toBe("https://naruto.fandom.com/");
+  });
+
+  it("mapeia olympians para riordan.fandom.com", () => {
+    const url = new URL(
+      "https://static.wikia.nocookie.net/olympians/images/d/d0/Grover.jpg"
+    );
+    expect(avatarFetchReferer(url)).toBe("https://riordan.fandom.com/");
   });
 });

@@ -4,6 +4,21 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-18] — Avatar da Ana Lyvia e fotos quebradas nas bibliotecas
+- **O que foi alterado:** o `<img>` volta a usar a URL original e só cai no espelho `/api/avatar` se o CDN recusar. Piper e Schwoz (Henry Danger) saíram de arquivo de YouTube (`video/youtube`) para retrato real; Wandinha/Família Addams e Rei Gelado saíram da Wikimedia (429) para a Fandom. A aluna `annalivya` (Anna livya) teve o avatar atualizado para a nova foto da Piper.
+- **Por que foi alterado:** a foto dela aparecia e parou — o espelho rejeitava `Content-Type: video/youtube`. O mesmo tipo de URL quebrada estava no seletor.
+- **Impacto no Sistema:** banco (perfil da Ana Lyvia) + app. 364 fotos das bibliotecas conferidas (todas imagem válida). Recarregar o seletor. Produção precisa de deploy para o fallback e para a foto dela voltar no celular.
+
+## [2026-09-18] — Mais MJ no Homem-Aranha e fotos do Percy Jackson
+- **O que foi alterado:** Homem-Aranha ganhou mais retratos da MJ (Sem Volta Pra Casa, 2024, Peter Pan, De Volta ao Lar e Mary Jane dos filmes do Raimi). Percy Jackson saiu da Wikimedia (que barrava várias fotos de uma vez) e foi para a wiki Fandom.
+- **Por que foi alterado:** pedido de mais imagens da Mary Jane; Grover, Luke, Poseidon e Ares apareciam quebrados no seletor.
+- **Impacto no Sistema:** só o app. Recarregar o seletor de avatar. Quem já tinha Percy antigo no perfil pode trocar o avatar para atualizar a foto.
+
+## [2026-09-18] — Cadastro de professor: convite com funções duplicadas
+- **O que foi alterado:** removidas as versões antigas de `resgatar_codigo_convite` (1 e 2 parâmetros). Ficou só a de 5 parâmetros. O cadastro de professor passa os mesmos campos (turma vazia).
+- **Por que foi alterado:** ao criar conta com PROF2026 o banco não sabia qual função usar e o cadastro falhava.
+- **Impacto no Sistema:** migration `20260918160000_drop_resgatar_codigo_overloads.sql` já aplicada em produção. A conta do Lailson que tentou agora já existe como professor — ele entra, não cadastra de novo.
+
 ## [2026-09-18] — Avatares de novo no localhost
 - **O que foi alterado:** fotos da Fandom/Wikimedia passam pelo espelho `/api/avatar` (o app baixa com cabeçalho de navegador e entrega no localhost).
 - **Por que foi alterado:** antes o localhost mostrava. O Cloudflare da Fandom passou a recusar o otimizador do Next no PC (403). No celular a Vercel pede pelo Chrome e ainda abre. `no-referrer` piorava.
