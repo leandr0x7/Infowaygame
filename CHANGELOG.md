@@ -4,6 +4,31 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-18] — Lições inativas visíveis como “disponível em breve”
+- **O que foi alterado:** o caminho Aprender mostra lições com `ativo = false` (Turing, Ada, práticas de simulador, etc.) com opacidade baixa, relógio e o texto **Disponível em breve**. Elas não entram no % do módulo/trilha — o aluno ainda fecha 100% nas lições ativas. Placeholders internos `Reserva (reorg 5q)` continuam ocultos. Abrir o quiz de uma lição inativa mostra a mesma mensagem.
+- **Por que foi alterado:** as fases suspensas sumiam da trilha; o aluno não via que ainda viriam, e o desbloqueio pulava o buraco.
+- **Impacto no Sistema:** só o app (precisa de deploy). O 100% no banco (`progresso_trilhas`) já ignorava lições inativas.
+
+## [2026-09-18] — Trilha IPD travada depois do BOSS de armazenamento
+- **O que foi alterado:** `finalizar_quiz` passa a desbloquear a próxima lição **visível** no Aprender (`proxima_licao_aprender`), pulando o módulo IPD Redes (só Competição) e lições inativas. Backfill liberou quem já tinha concluído a fase anterior e ficou no cadeado: 4 alunos em **Hardware e periféricos** (IPD), 1 no checkbox do Windows, 3 em IBM PC (lições inativas no meio), 1 na Segurança digital.
+- **Por que foi alterado:** ao terminar o BOSS de armazenamento o banco apontava para “Internet e endereços IP”, que some da trilha; o módulo **5. Seleção múltipla — fundamentos** ficava 0% trancado. O mesmo furo valia para módulos novos (checkbox / na prática) inseridos depois que o aluno já tinha fechado o último da trilha antiga.
+- **Impacto no Sistema:** migration `20260918120000_unlock_aprender_skip_ipd_redes.sql` já aplicada em produção. Basta atualizar Aprender — não precisa de deploy do app. Redes continua só na Competição.
+
+## [2026-09-18] — Apagar mensagem no chat entre amigos
+- **O que foi alterado:** pressionar e segurar (ou botão direito) a própria mensagem no chat abre confirmação para apagar; `DELETE /api/chat/mensagem`; RLS `mensagens_amigos_delete` só para o remetente; Realtime remove a bolha para os dois.
+- **Por que foi alterado:** dava para enviar, mas não apagar uma mensagem já enviada.
+- **Impacto no Sistema:** migration `20260918100000_mensagens_amigos_delete_own.sql` já aplicada em produção. Precisa do deploy do app. Só o autor apaga a própria mensagem.
+
+## [2026-09-17] — Contas leandro, leandrox7 e leandrostf45 apagadas
+- **O que foi alterado:** removidos do Auth e de `profiles` os alunos `leandro` (`designerwb.jl@gmail.com`), `leandrox7` (`leandrostfj46@gmail.com`) e `leandrostf45` (`leandrostf45@gmail.com`).
+- **Por que foi alterado:** pedido para apagar essas três contas.
+- **Impacto no Sistema:** essas contas não entram mais. A conta professor `leandroz7` não foi alterada.
+
+## [2026-09-17] — Trilha sem nome de quem enviou o material
+- **O que foi alterado:** migration `20260917120000_strip_teacher_names_from_trail_titles.sql` remove `(Hebert)` e outros nomes de professor no fim dos títulos de módulos/lições/atividades; a trilha do aluno (`learn-core`) também corta esse sufixo na exibição.
+- **Por que foi alterado:** no Windows na prática (e nos outros módulos) aparecia o nome de quem mandou o conteúdo, o que não deve aparecer no jogo.
+- **Impacto no Sistema:** já aplicado no banco de produção. O app precisa do deploy só para o corte extra na UI; os títulos no banco já saem sem o nome.
+
 ## [2026-09-17] — E-mail de redefinir senha com nome Infoway
 - **O que foi alterado:** recuperar senha passa por `POST /api/auth/reset-password`; o link é gerado no servidor e enviado pelo Resend/SMTP com remetente **Infoway** e logo no corpo (`src/lib/email/password-reset-mail.ts`). Remetente compartilhado em `src/lib/email/send.ts`.
 - **Por que foi alterado:** o Gmail mostrava o remetente como “supabase” porque o Auth usava o mailer padrão.

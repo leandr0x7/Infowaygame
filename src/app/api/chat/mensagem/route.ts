@@ -8,6 +8,10 @@ const bodySchema = z.object({
   texto: z.string().trim().min(1).max(2000),
 });
 
+const deleteSchema = z.object({
+  id: z.string().uuid(),
+});
+
 export async function POST(request: Request) {
   let body: unknown;
   try {
@@ -53,4 +57,38 @@ export async function POST(request: Request) {
   }
 
   return NextResponse.json({ mensagem: data });
+}
+
+export async function DELETE(request: Request) {
+  const { searchParams } = new URL(request.url);
+  const parsed = deleteSchema.safeParse({ id: searchParams.get("id") });
+  if (!parsed.success) {
+    return NextResponse.json({ error: "Mensagem inválida." }, { status: 400 });
+  }
+
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    return NextResponse.json({ error: "Faça login para apagar." }, { status: 401 });
+  }
+
+  const { data, error } = await supabase
+    .from("mensagens_amigos")
+    .delete()
+    .eq("id", parsed.data.id)
+    .eq("remetente_id", user.id)
+    .select("id");
+
+  if (error || !data?.length) {
+    console.error("[chat/mensagem] delete:", error);
+    return NextResponse.json(
+      { error: "Não foi possível apagar a mensagem." },
+      { status: 400 }
+    );
+  }
+
+  return NextResponse.json({ ok: true });
 }

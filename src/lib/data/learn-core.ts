@@ -5,6 +5,10 @@ import {
 } from "@/lib/quiz/fase1-slugs";
 import { fetchFase1Concluida } from "@/lib/data/fase1-unlock";
 import { isIpdRedesModulo } from "@/lib/quiz/redes-competicao";
+import {
+  isInternalPlaceholderLesson,
+  stripTeacherAttribution,
+} from "@/lib/learn/title-display";
 
 export interface TrilhaResumo {
   id: string;
@@ -44,6 +48,7 @@ export interface ModuloPath {
     ordem: number;
     status: "locked" | "available" | "completed";
     quiz_id?: string;
+    comingSoon?: boolean;
   }[];
   progressPercent: number;
   licoesConcluidas: number;
@@ -202,7 +207,6 @@ export async function fetchLearnPathData(
           .from("licoes")
           .select("*, quizzes(id)")
           .in("modulo_id", moduloIds)
-          .eq("ativo", true)
           .order("ordem")
       : { data: [], error: null };
 
@@ -211,33 +215,39 @@ export async function fetchLearnPathData(
     return null;
   }
 
-  const licoesComProgresso = (licoes ?? []).map((l) => {
-    const quizData = l.quizzes as { id: string } | { id: string }[] | null;
-    const quizId = Array.isArray(quizData) ? quizData[0]?.id : quizData?.id;
-    return {
-      id: l.id,
-      modulo_id: l.modulo_id,
-      titulo: l.titulo,
-      tipo: l.tipo as "lesson" | "review" | "boss",
-      ordem: l.ordem,
-      status: (progressMap.get(l.id) ?? "locked") as
-        | "locked"
-        | "available"
-        | "completed",
-      quiz_id: quizId,
-    };
-  });
+  const licoesComProgresso = (licoes ?? [])
+    .filter((l) => !isInternalPlaceholderLesson(l.titulo ?? ""))
+    .map((l) => {
+      const quizData = l.quizzes as { id: string } | { id: string }[] | null;
+      const quizId = Array.isArray(quizData) ? quizData[0]?.id : quizData?.id;
+      const comingSoon = l.ativo === false;
+      return {
+        id: l.id,
+        modulo_id: l.modulo_id,
+        titulo: stripTeacherAttribution(l.titulo),
+        tipo: l.tipo as "lesson" | "review" | "boss",
+        ordem: l.ordem,
+        comingSoon,
+        status: (comingSoon
+          ? "locked"
+          : (progressMap.get(l.id) ?? "locked")) as
+          | "locked"
+          | "available"
+          | "completed",
+        quiz_id: quizId,
+      };
+    });
 
   const modulosPath: ModuloPath[] = modulos.map((m) => {
     const licoesMod = licoesComProgresso
       .filter((l) => l.modulo_id === m.id)
       .sort((a, b) => a.ordem - b.ordem);
-    const concluidas = licoesMod.filter((l) => l.status === "completed").length;
-    const total = licoesMod.length;
+    const ativas = licoesMod.filter((l) => !l.comingSoon);
+    const concluidas = ativas.filter((l) => l.status === "completed").length;
+    const total = ativas.length;
     const pct = total > 0 ? Math.round((concluidas / total) * 100) : 0;
-    const hasAvailable = licoesMod.some((l) => l.status === "available");
     const allDone = total > 0 && concluidas === total;
-    const hasStarted = licoesMod.some(
+    const hasStarted = ativas.some(
       (l) => l.status === "completed" || l.status === "available"
     );
 
@@ -247,7 +257,7 @@ export async function fetchLearnPathData(
 
     return {
       id: m.id,
-      titulo: m.titulo,
+      titulo: stripTeacherAttribution(m.titulo),
       subtitulo: m.subtitulo,
       ordem: m.ordem,
       ilustracao: m.ilustracao ?? null,
@@ -264,12 +274,11 @@ export async function fetchLearnPathData(
 
   const licoesModuloAtual = moduloAtual?.licoes ?? [];
 
-  const completed = licoesComProgresso.filter(
-    (l) => l.status === "completed"
-  ).length;
+  const ativasTrilha = licoesComProgresso.filter((l) => !l.comingSoon);
+  const completed = ativasTrilha.filter((l) => l.status === "completed").length;
   const progressPercent =
-    licoesComProgresso.length > 0
-      ? Math.round((completed / licoesComProgresso.length) * 100)
+    ativasTrilha.length > 0
+      ? Math.round((completed / ativasTrilha.length) * 100)
       : 0;
 
   return {

@@ -263,6 +263,7 @@ export default function QuizPage() {
   const [loading, setLoading] = useState(true);
   const [streak, setStreak] = useState(0);
   const [blockedRedes, setBlockedRedes] = useState(false);
+  const [comingSoon, setComingSoon] = useState(false);
   const supabase = createClient();
 
   useEffect(() => {
@@ -270,7 +271,7 @@ export default function QuizPage() {
       const [{ data: licao }, { data: streakRow }] = await Promise.all([
         supabase
           .from("licoes")
-          .select("id, modulo_id, modulos(trilhas(slug))")
+          .select("id, modulo_id, ativo, modulos(trilhas(slug))")
           .eq("id", licaoId)
           .single(),
         supabase.auth.getUser().then(async ({ data: { user } }) => {
@@ -285,6 +286,12 @@ export default function QuizPage() {
 
       if (licao?.modulo_id && isIpdRedesModulo(licao.modulo_id)) {
         setBlockedRedes(true);
+        setLoading(false);
+        return;
+      }
+
+      if (licao && licao.ativo === false) {
+        setComingSoon(true);
         setLoading(false);
         return;
       }
@@ -399,6 +406,17 @@ export default function QuizPage() {
     }
     load();
   }, [licaoId, supabase]);
+
+  if (comingSoon) {
+    return (
+      <div className="space-y-4 py-12 text-center">
+        <p className="text-sm text-muted">Disponível em breve.</p>
+        <Link href="/aprender" className="text-sm font-semibold text-accent">
+          Voltar ao Aprender
+        </Link>
+      </div>
+    );
+  }
 
   if (blockedRedes) {
     return (

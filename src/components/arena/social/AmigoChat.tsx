@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
+import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { profilePublicName } from "@/lib/profile/display-name";
 import { censurarTextoChat } from "@/lib/social/chat-filter";
 import type { AmigoComRanking } from "@/types/arena-duelo";
@@ -55,6 +56,12 @@ function appendMensagem(list: Mensagem[], msg: Mensagem): Mensagem[] {
   return [...withoutDuplicatePending, msg];
 }
 
+function removeMensagem(list: Mensagem[], id: string): Mensagem[] {
+  return list.filter((m) => m.id !== id);
+}
+
+const LONG_PRESS_MS = 450;
+
 export function AmigoChat({
   amigos,
   currentUserId,
@@ -74,6 +81,8 @@ export function AmigoChat({
   const [bootstrappingId, setBootstrappingId] = useState<string | null>(null);
   const [texto, setTexto] = useState("");
   const [enviando, setEnviando] = useState(false);
+  const [apagarId, setApagarId] = useState<string | null>(null);
+  const [apagando, setApagando] = useState(false);
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const stickToBottomRef = useRef(true);
@@ -82,6 +91,8 @@ export function AmigoChat({
   mensagensByAmigoRef.current = mensagensByAmigo;
   const onMessagesReadRef = useRef(onMessagesRead);
   onMessagesReadRef.current = onMessagesRead;
+  const pressTimerRef = useRef<number | null>(null);
+  const pressStartRef = useRef<{ x: number; y: number } | null>(null);
 
   const amigo = amigos.find((a) => a.id === amigoId);
   const mensagens = amigoId ? (mensagensByAmigo[amigoId] ?? []) : [];
@@ -100,6 +111,30 @@ export function AmigoChat({
     const distance = el.scrollHeight - el.scrollTop - el.clientHeight;
     stickToBottomRef.current = distance < 48;
   }, []);
+
+  const clearPress = useCallback(() => {
+    if (pressTimerRef.current != null) {
+      window.clearTimeout(pressTimerRef.current);
+      pressTimerRef.current = null;
+    }
+    pressStartRef.current = null;
+  }, []);
+
+  const startPress = useCallback(
+    (msgId: string, x: number, y: number) => {
+      clearPress();
+      pressStartRef.current = { x, y };
+      pressTimerRef.current = window.setTimeout(() => {
+        pressTimerRef.current = null;
+        pressStartRef.current = null;
+        if (typeof navigator !== "undefined" && "vibrate" in navigator) {
+          navigator.vibrate(12);
+        }
+        setApagarId(msgId);
+      }, LONG_PRESS_MS);
+    },
+    [clearPress]
+  );
 
   useEffect(() => {
     const id = resolveAmigoId(amigos, initialUsername, initialChatUserId);
@@ -203,12 +238,48 @@ export function AmigoChat({
           }));
         }
       )
+      .on(
+        "postgres_changes",
+        {
+          event: "DELETE",
+          schema: "public",
+          table: "mensagens_amigos",
+          filter: `destinatario_id=eq.${currentUserId}`,
+        },
+        (payload) => {
+          const id = (payload.old as { id?: string } | null)?.id;
+          if (!id || !amigoId) return;
+          setMensagensByAmigo((prev) => ({
+            ...prev,
+            [amigoId]: removeMensagem(prev[amigoId] ?? [], id),
+          }));
+        }
+      )
+      .on(
+        "postgres_changes",
+        {
+          event: "DELETE",
+          schema: "public",
+          table: "mensagens_amigos",
+          filter: `remetente_id=eq.${currentUserId}`,
+        },
+        (payload) => {
+          const id = (payload.old as { id?: string } | null)?.id;
+          if (!id || !amigoId) return;
+          setMensagensByAmigo((prev) => ({
+            ...prev,
+            [amigoId]: removeMensagem(prev[amigoId] ?? [], id),
+          }));
+        }
+      )
       .subscribe();
 
     return () => {
       void supabase.removeChannel(channel);
     };
   }, [supabase, currentUserId, amigoId]);
+
+  useEffect(() => () => clearPress(), [clearPress]);
 
   useEffect(() => {
     if (!stickToBottomRef.current && !isInitialScrollRef.current) return;
@@ -285,6 +356,33 @@ export function AmigoChat({
     setEnviando(false);
   }
 
+  async function confirmarApagar() {
+    if (!amigoId || !apagarId || apagando) return;
+    const id = apagarId;
+    setApagando(true);
+
+    try {
+      const res = await fetch(`/api/chat/mensagem?id=${encodeURIComponent(id)}`, {
+        method: "DELETE",
+      });
+      const payload = (await res.json().catch(() => null)) as
+        | { error?: string }
+        | null;
+      if (!res.ok) {
+        throw new Error(payload?.error ?? "Não foi possível apagar.");
+      }
+      setMensagensByAmigo((prev) => ({
+        ...prev,
+        [amigoId]: removeMensagem(prev[amigoId] ?? [], id),
+      }));
+      setApagarId(null);
+    } catch {
+      setApagarId(null);
+    } finally {
+      setApagando(false);
+    }
+  }
+
   if (amigos.length === 0) {
     return (
       <Card className="py-6 text-center">
@@ -357,19 +455,50 @@ export function AmigoChat({
         ) : (
           mensagens.map((m) => {
             const eu = m.remetente_id === currentUserId;
+            const podeApagar = eu && !m.pending;
             return (
               <div
                 key={m.id}
                 className={`flex ${eu ? "justify-end" : "justify-start"}`}
               >
                 <span
-                  className={`max-w-[80%] rounded-xl px-3 py-1.5 text-sm ${
+                  className={`max-w-[80%] rounded-xl px-3 py-1.5 text-sm select-none ${
                     eu
                       ? m.pending
                         ? "bg-accent/70 text-white"
                         : "bg-accent text-white"
                       : "bg-surface-elevated border border-surface-border"
                   }`}
+                  onPointerDown={
+                    podeApagar
+                      ? (e) => {
+                          if (e.pointerType === "mouse" && e.button !== 0) return;
+                          startPress(m.id, e.clientX, e.clientY);
+                        }
+                      : undefined
+                  }
+                  onPointerMove={
+                    podeApagar
+                      ? (e) => {
+                          const start = pressStartRef.current;
+                          if (!start) return;
+                          const dx = e.clientX - start.x;
+                          const dy = e.clientY - start.y;
+                          if (dx * dx + dy * dy > 100) clearPress();
+                        }
+                      : undefined
+                  }
+                  onPointerUp={podeApagar ? clearPress : undefined}
+                  onPointerCancel={podeApagar ? clearPress : undefined}
+                  onContextMenu={
+                    podeApagar
+                      ? (e) => {
+                          e.preventDefault();
+                          clearPress();
+                          setApagarId(m.id);
+                        }
+                      : undefined
+                  }
                 >
                   {censurarTextoChat(m.texto)}
                 </span>
@@ -395,6 +524,19 @@ export function AmigoChat({
           Enviar
         </Button>
       </form>
+      <ConfirmDialog
+        open={Boolean(apagarId)}
+        title="Apagar mensagem?"
+        message="Essa mensagem some para você e para o amigo."
+        confirmLabel="Apagar"
+        cancelLabel="Cancelar"
+        loading={apagando}
+        loadingLabel="Apagando…"
+        onConfirm={() => void confirmarApagar()}
+        onCancel={() => {
+          if (!apagando) setApagarId(null);
+        }}
+      />
     </Card>
   );
 }

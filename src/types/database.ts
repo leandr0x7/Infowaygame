@@ -320,6 +320,8 @@ export interface AtividadeComStatus extends Atividade {
 export interface LicaoComProgresso extends Licao {
   status: LicaoStatus;
   quiz_id?: string;
+  /** Inativa no banco: aparece na trilha, mas não entra no 100%. */
+  comingSoon?: boolean;
 }
 
 export interface ModuloComLicoes extends Modulo {

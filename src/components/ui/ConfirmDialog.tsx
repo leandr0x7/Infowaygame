@@ -13,6 +13,7 @@ interface ConfirmDialogProps {
   onConfirm: () => void;
   onCancel: () => void;
   loading?: boolean;
+  loadingLabel?: string;
 }
 
 export function ConfirmDialog({
@@ -24,6 +25,7 @@ export function ConfirmDialog({
   onConfirm,
   onCancel,
   loading,
+  loadingLabel = "Saindo…",
 }: ConfirmDialogProps) {
   return (
     <AnimatePresence>
@@ -68,7 +70,7 @@ export function ConfirmDialog({
                 disabled={loading}
                 className="border-red-500/40 text-red-300 hover:bg-red-500/10"
               >
-                {loading ? "Saindo…" : confirmLabel}
+                {loading ? loadingLabel : confirmLabel}
               </Button>
             </div>
           </motion.div>

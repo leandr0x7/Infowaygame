@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { Check, Lock, Star, RefreshCw, Trophy, Gift } from "@/lib/icons/game";
+import { Check, Lock, Star, RefreshCw, Trophy, Gift, Clock } from "@/lib/icons/game";
 import {
   bounceIn,
   pulseCurrent,
@@ -104,6 +104,7 @@ export function LessonNode({
   const [tapping, setTapping] = useState(false);
   const { status, tipo } = licao;
   const isBoss = tipo === "boss";
+  const comingSoon = Boolean(licao.comingSoon);
   const Icon = nodeIcon(tipo, status);
   const sizeClass = nodeSize(tipo);
   const ringSize = isBoss ? 92 : 76;
@@ -198,10 +199,16 @@ export function LessonNode({
         variants={shake}
         animate={shaking ? "shake" : undefined}
         onClick={handleLockedClick}
-        className={`${baseClass} bg-surface-elevated border-surface-border opacity-60 cursor-not-allowed`}
-        aria-label="Lição bloqueada"
+        className={`${baseClass} bg-surface-elevated border-surface-border ${
+          comingSoon ? "border-dashed" : "opacity-60"
+        } cursor-not-allowed`}
+        aria-label={comingSoon ? "Disponível em breve" : "Lição bloqueada"}
       >
-        <Lock size={isBoss ? 26 : 22} className="text-muted" />
+        {comingSoon ? (
+          <Clock size={isBoss ? 26 : 22} className="text-muted" />
+        ) : (
+          <Lock size={isBoss ? 26 : 22} className="text-muted" />
+        )}
       </motion.button>
     );
   };
@@ -217,31 +224,44 @@ export function LessonNode({
           animate={{ opacity: 1, y: 0 }}
           className="absolute -top-10 z-10 whitespace-nowrap rounded-lg bg-surface-elevated border border-surface-border px-3 py-1.5 text-xs shadow-lg"
         >
-          Complete a lição anterior
+          {comingSoon ? "Disponível em breve" : "Complete a lição anterior"}
         </motion.div>
       )}
-      {nodeInner()}
-      <span
-        className={`text-xs text-center max-w-[120px] line-clamp-2 ${
-          status === "available"
-            ? "text-foreground font-semibold"
-            : status === "completed"
-              ? "text-yellow-400/90 font-medium"
-              : "text-muted"
+      <div
+        className={`flex flex-col items-center gap-2 ${
+          comingSoon ? "opacity-40" : ""
         }`}
       >
-        {licao.titulo}
-      </span>
-      {isBoss && status !== "locked" && (
-        <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400">
-          Desafio
+        {nodeInner()}
+        <span
+          className={`text-xs text-center max-w-[120px] line-clamp-2 ${
+            comingSoon
+              ? "text-muted"
+              : status === "available"
+                ? "text-foreground font-semibold"
+                : status === "completed"
+                  ? "text-yellow-400/90 font-medium"
+                  : "text-muted"
+          }`}
+        >
+          {licao.titulo}
         </span>
-      )}
-      {status === "completed" && !isBoss && (
-        <span className="text-[10px] font-semibold uppercase tracking-wider text-sky-400/90">
-          Revisar
-        </span>
-      )}
+        {comingSoon && (
+          <span className="text-[10px] font-semibold uppercase tracking-wider text-muted">
+            Disponível em breve
+          </span>
+        )}
+        {isBoss && status !== "locked" && !comingSoon && (
+          <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400">
+            Desafio
+          </span>
+        )}
+        {status === "completed" && !isBoss && (
+          <span className="text-[10px] font-semibold uppercase tracking-wider text-sky-400/90">
+            Revisar
+          </span>
+        )}
+      </div>
     </motion.div>
   );
 

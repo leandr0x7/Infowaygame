@@ -46,10 +46,13 @@ export function LearningPath({ modulos }: LearningPathProps) {
   let prevLessonCompleted = true;
 
   const allLicoes = modulos.flatMap((m) => m.licoes);
-  const currentGlobalIndex = allLicoes.findIndex((l) => l.status === "available");
-  const completedCount = allLicoes.filter((l) => l.status === "completed").length;
+  const ativas = allLicoes.filter((l) => !l.comingSoon);
+  const currentGlobalIndex = allLicoes.findIndex(
+    (l) => !l.comingSoon && l.status === "available"
+  );
+  const completedCount = ativas.filter((l) => l.status === "completed").length;
   const ringProgress =
-    allLicoes.length > 0 ? completedCount / allLicoes.length : 0;
+    ativas.length > 0 ? completedCount / ativas.length : 0;
 
   return (
     <motion.div
@@ -84,7 +87,9 @@ export function LearningPath({ modulos }: LearningPathProps) {
                 const showConnector = gi > 0;
 
                 const connectorDone = prevLessonCompleted;
-                prevLessonCompleted = licao.status === "completed";
+                if (!licao.comingSoon) {
+                  prevLessonCompleted = licao.status === "completed";
+                }
 
                 return (
                   <div
