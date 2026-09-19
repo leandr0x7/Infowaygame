@@ -82,7 +82,7 @@ Os alunos podem escolher por qual assunto querem navegar dentro destas 7 trilhas
 
 ### Super Painel — contas
 
-- **Alunos e professores:** `/painel/alunos` (`painel_listar_alunos` com `p_role` `student` | `teacher`). Edição via `painel_atualizar_aluno` (nome, @; turma só aluno). PA da temporada via `painel_set_pontos_arena` (aluno, professor e admin). Ranking do painel (`painel_listar_ranking_arena`) inclui esses papéis; o ranking do jogo continua só aluno.
+- **Alunos e professores:** `/painel/alunos` (`painel_listar_alunos` com `p_role` `student` | `teacher`). Edição via `painel_atualizar_aluno` (nome, @; turma só aluno). PA da temporada via `painel_set_pontos_arena` (aluno, professor e admin). Ranking do painel e do jogo (`listar_ranking_arena` / `obter_ranking_arena`) incluem aluno, professor e admin. PA nunca fica negativo (`greatest(0, …)` + `CHECK pontos_temporada >= 0`); quem zera continua visível com 0.
 - **Exclusão:** `painel_apagar_aluno` continua só aluno (confirmação pelo @).
 
 ### Cadastro

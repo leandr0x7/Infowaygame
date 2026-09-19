@@ -4,6 +4,16 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-19] — Ranking mostra todos, PA mínimo 0
+- **O que foi alterado:** `listar_ranking_arena` e `obter_ranking_arena` listam aluno, professor e admin sem filtro de PA. Quem cair abaixo de 0 fica com 0 (`CHECK` + `greatest(0, …)`) e continua na lista.
+- **Por que foi alterado:** 0 PA deixava professor invisível no ranking; a regra agora é exibir todos, nunca esconder por pontuação.
+- **Impacto no Sistema:** migration `20260919150000_ranking_exibir_todos_pa_minimo_zero.sql` aplicada em produção. Sem deploy.
+
+## [2026-09-19] — Professor que jogou aparece no ranking
+- **O que foi alterado:** `listar_ranking_arena` e `obter_ranking_arena` passam a incluir professor/admin com `partidas_jogadas > 0`, mesmo com 0 PA. Antes só entrava aluno, a própria conta logada, ou professor com PA > 0.
+- **Por que foi alterado:** a conta `lailsondeassis@gmail.com` (professor Lailson) fez duas rodadas (+22 e abandono −25), ficou com 0 PA e sumia do ranking para todo mundo — como se não existisse.
+- **Impacto no Sistema:** migration `20260919140000_ranking_professor_que_jogou.sql` aplicada em produção. Sem deploy. Professor ocioso continua fora do ranking público.
+
 ## [2026-09-19] — Competição fácil e média até 500 PA
 - **O que foi alterado:** abaixo de 500 PA a Competição só sorteia `basico` e `intermediario` (`arena_competicao_avancado_min_pa`). O difícil entra depois. Texto nas regras da rodada.
 - **Por que foi alterado:** no começo da temporada o aluno engaja e sobe mais fácil, sem cair em pergunta avançada cedo.
