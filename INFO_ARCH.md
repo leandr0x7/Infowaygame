@@ -33,9 +33,9 @@ Os alunos podem escolher por qual assunto querem navegar dentro destas 7 trilhas
 | :--- | :--- | :--- |
 | **Aprender — Trilhas** | Sequencial por lição | Fixo por lição. Ordem: Básico → Avançado |
 | **Aprender — Computador Online** | Prática hands-on + Word livre | Hub com **Atividades com computador** (7 assuntos, `pratica_windows`) e **Word Online** (documentos livres). `pratica_windows` nunca entra na Arena. |
-| **Competição** | Global aleatório sem reposição até esgotar | Puxa **apenas** as 7 trilhas essenciais (Fase 1). Nível misto. Cada aluno tem um ciclo “riscado” (`arena_competicao_visto`). Com menos de **1000 PA** na temporada: 8 mistas (sem redes). Com **1000 PA ou mais** (`arena_competicao_redes_min_pa`): 7 mistas + 1 redes (Q8). Quando o pool acaba, o riscado daquele pool reseta e recomeça. |
-| **Treino** | Global aleatório | Filtra pelo nível de dificuldade escolhido pelo aluno. |
-| **Duelo** | Por assunto escolhido | Puxa 8 questões aleatórias da trilha selecionada. |
+| **Competição** | Global aleatório sem reposição até esgotar | Puxa **apenas** as 7 trilhas essenciais (Fase 1). Nível misto. Cada aluno tem um ciclo “riscado” (`arena_competicao_visto`). Com menos de **500 PA** (`arena_competicao_avancado_min_pa`): só fácil e médio. Com menos de **1000 PA**: 8 mistas (sem redes e **sem enunciados grandes**). Com **1000 PA ou mais** (`arena_competicao_redes_min_pa`): 7 mistas + 1 redes (Q8); enunciados longos voltam a entrar. Quando o pool acaba, o riscado daquele pool reseta e recomeça. |
+| **Treino** | Global aleatório | Filtra pelo nível de dificuldade escolhido pelo aluno. **Básico** nunca puxa enunciado grande. Abaixo de **1000 PA**, Treino misto/médio/difícil também exclui textão. |
+| **Duelo** | Por assunto escolhido | Puxa 8 questões aleatórias da trilha selecionada. Enunciado grande só se **os dois** tiverem ≥ **1000 PA**; no filtro Básico, nunca. |
 
 ### Clãs (duelos entre clãs da escola)
 
@@ -85,6 +85,11 @@ Os alunos podem escolher por qual assunto querem navegar dentro destas 7 trilhas
 - **Alunos e professores:** `/painel/alunos` (`painel_listar_alunos` com `p_role` `student` | `teacher`). Edição via `painel_atualizar_aluno` (nome, @; turma só aluno). PA da temporada via `painel_set_pontos_arena` (aluno, professor e admin). Ranking do painel (`painel_listar_ranking_arena`) inclui esses papéis; o ranking do jogo continua só aluno.
 - **Exclusão:** `painel_apagar_aluno` continua só aluno (confirmação pelo @).
 
+### Cadastro
+
+- **Aluno:** código `INFO2026` (Informática) aplicado automaticamente (`CODIGO_CADASTRO_ALUNO`). Não digita código: começa na escolha de professor, dia e horário, depois conta.
+- **Professor:** código `PROF2026` aplicado automaticamente (`CODIGO_CADASTRO_PROFESSOR`). Não digita código: começa no nome, e-mail e senha.
+
 ### Minigame Snowboard Data Run (isolado)
 
 - **Rota:** `/jogo/snowboard` (acesso direto por URL; sem card no hub por enquanto).
@@ -106,7 +111,7 @@ Os alunos podem escolher por qual assunto querem navegar dentro destas 7 trilhas
 
 - **Hub:** card retangular `ArenaDiversaoCard` abaixo do INFO ICE (mesmo padrão visual de Competição/Treino/Duelo).
 - **Rota:** `/pratica/diversao` — grade de jogos (`ArenaDiversaoSection` + `arcade-catalog.ts`).
-- **Play:** jogos com `embed: true` abrem **iframe fullscreen** no app (DeadRise, Subway, Temple Run, etc.); só Slope / 2048 / Basketball Stars ainda abrem Poki em **nova aba**.
+- **Play:** jogos no **domínio próprio** (Venge, Smash Karts, Vectaria, Gold Digger, Narrow.one) abrem **iframe** no app, com sandbox (sem `allow-top-navigation`) para o jogo não sequestrar a página. **Poki** e portais (Subway, Temple Run, Moto X3M, DeadRise, Slope…) abrem em **nova aba** — espelhos `.embed` redirecionavam para outro site ou travavam o carregamento.
 - **Regra:** **Não** gera XP, PA, ranking da Arena nem mistura com `atividades` / Competição / Duelo. Só lazer no intervalo.
 
 ---
@@ -144,6 +149,8 @@ Para fixação profunda, a mesma competência técnica pode existir em formatos 
 
 - **Definição:** enunciado com **mais de 3 linhas** — `max(linhas por \\n, ceil(length/48)) > 3` (soft-wrap mobile ~48 chars).
 - **Tempo:** **60 segundos** em Competição / Duelo / Sala (mesmo valor da ordenação). Também **60s** se `imagem_url` estiver preenchida, ou se o enunciado pedir função/fórmula do Excel (SOMA, SE, PROCV…). Questões curtas: **35s** (fácil/médio) e **40s** (difícil). `multipla_selecao`: **45s**.
+- **Nível:** textão **não** fica em `basico` — se o enunciado é grande, `dificuldade = intermediario` (vale Treino e Duelo fácil). Questão sem marca de nível → `intermediario` (não vaza no Básico).
+- **Até 1000 PA:** Competição, Treino, Duelo e Sala **não** sorteiam enunciado grande (`arena_aluno_liberou_enunciado_grande`). No Duelo, os dois jogadores precisam da marca. Mesmo limiar da Q8 de redes (`arena_competicao_redes_min_pa`).
 - Helper SQL: `arena_enunciado_e_grande(enunciado)`; JS: `arenaEnunciadoEGrande`.
 
 ### Formato 4: Resposta digitada (`resposta_digitada`)

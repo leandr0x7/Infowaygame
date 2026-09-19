@@ -1,6 +1,12 @@
 /** Dias disponíveis no cadastro (sem domingo). */
 export const DIAS_CADASTRO = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sab"] as const;
 
+/** Código universal de aluno — Informática (não pedir na tela). */
+export const CODIGO_CADASTRO_ALUNO = "INFO2026";
+
+/** Código universal de professor (não pedir na tela). */
+export const CODIGO_CADASTRO_PROFESSOR = "PROF2026";
+
 export type DiaCadastro = (typeof DIAS_CADASTRO)[number];
 
 /** Professores do formulário (não incluir VerifyProf / Maria). */

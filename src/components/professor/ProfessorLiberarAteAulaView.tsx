@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import {
   groupLiberarAtividadesPorMateria,
   professorLiberarEMarcarAteAula,
@@ -28,6 +29,7 @@ export function ProfessorLiberarAteAulaView() {
   const [busy, setBusy] = useState(false);
   const [erro, setErro] = useState("");
   const [msg, setMsg] = useState("");
+  const [confirmOpen, setConfirmOpen] = useState(false);
 
   const atividadesComOrdem = useMemo(
     () =>
@@ -86,16 +88,13 @@ export function ProfessorLiberarAteAulaView() {
     }
   }
 
+  function pedirConfirmacao() {
+    if (!turmaId || ordemMax === "" || !preview) return;
+    setConfirmOpen(true);
+  }
+
   async function confirmar() {
     if (!turmaId || ordemMax === "" || !preview) return;
-    const ok = window.confirm(
-      `Isso vale só para esta turma.\n\n` +
-        `Atividades até a aula escolhida: ${preview.atividades}\n` +
-        `Vão ser liberadas agora: ${preview.a_liberar}\n` +
-        `Vão entrar como entregues: ${preview.serao_marcados} (${preview.alunos} alunos)\n\n` +
-        `Confirmar?`
-    );
-    if (!ok) return;
 
     setBusy(true);
     setErro("");
@@ -113,8 +112,10 @@ export function ProfessorLiberarAteAulaView() {
           "."
       );
       setPreview(null);
+      setConfirmOpen(false);
     } catch (e) {
       setErro(e instanceof Error ? e.message : "Não foi possível atualizar a turma");
+      setConfirmOpen(false);
     } finally {
       setBusy(false);
     }
@@ -263,12 +264,59 @@ export function ProfessorLiberarAteAulaView() {
           <Button
             type="button"
             disabled={busy || loading || !preview}
-            onClick={() => void confirmar()}
+            onClick={pedirConfirmacao}
           >
             Liberar e marcar entregues
           </Button>
         </div>
       </Card>
+
+      <ConfirmDialog
+        open={confirmOpen && preview != null}
+        title="Liberar esta turma?"
+        confirmLabel="Liberar"
+        cancelLabel="Voltar"
+        destructive={false}
+        loading={busy}
+        loadingLabel="Liberando…"
+        message={
+          preview ? (
+            <div className="space-y-1.5">
+              <p>Só esta turma muda. Os alunos passam a ver até a aula escolhida e essas atividades entram como entregues.</p>
+              <ul className="mt-2 space-y-1 text-foreground">
+                <li>
+                  Aulas no recorte:{" "}
+                  <span className="font-semibold tabular-nums">
+                    {preview.atividades}
+                  </span>
+                </li>
+                <li>
+                  Alunos:{" "}
+                  <span className="font-semibold tabular-nums">
+                    {preview.alunos}
+                  </span>
+                </li>
+                <li>
+                  Liberar agora:{" "}
+                  <span className="font-semibold tabular-nums">
+                    {preview.a_liberar}
+                  </span>
+                </li>
+                <li>
+                  Marcar como entregues:{" "}
+                  <span className="font-semibold tabular-nums">
+                    {preview.serao_marcados}
+                  </span>
+                </li>
+              </ul>
+            </div>
+          ) : (
+            ""
+          )
+        }
+        onCancel={() => setConfirmOpen(false)}
+        onConfirm={() => void confirmar()}
+      />
 
       {loading && <p className="text-sm text-muted">Carregando…</p>}
       {!loading && turmas.length === 0 && (

@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { feedbackSpring } from "@/lib/motion/presets";
@@ -7,13 +8,15 @@ import { feedbackSpring } from "@/lib/motion/presets";
 interface ConfirmDialogProps {
   open: boolean;
   title?: string;
-  message: string;
+  message: ReactNode;
   confirmLabel?: string;
   cancelLabel?: string;
   onConfirm: () => void;
   onCancel: () => void;
   loading?: boolean;
   loadingLabel?: string;
+  /** Vermelho para sair/apagar. False = ação normal do app. */
+  destructive?: boolean;
 }
 
 export function ConfirmDialog({
@@ -26,6 +29,7 @@ export function ConfirmDialog({
   onCancel,
   loading,
   loadingLabel = "Saindo…",
+  destructive = true,
 }: ConfirmDialogProps) {
   return (
     <AnimatePresence>
@@ -51,7 +55,7 @@ export function ConfirmDialog({
             <h2 id="confirm-dialog-title" className="text-lg font-bold">
               {title}
             </h2>
-            <p className="mt-2 text-sm text-muted leading-snug">{message}</p>
+            <div className="mt-2 text-sm text-muted leading-snug">{message}</div>
             <div className="mt-5 flex gap-3">
               <Button
                 type="button"
@@ -64,11 +68,15 @@ export function ConfirmDialog({
               </Button>
               <Button
                 type="button"
-                variant="secondary"
+                variant={destructive ? "secondary" : "duolingo"}
                 fullWidth
                 onClick={onConfirm}
                 disabled={loading}
-                className="border-red-500/40 text-red-300 hover:bg-red-500/10"
+                className={
+                  destructive
+                    ? "border-red-500/40 text-red-300 hover:bg-red-500/10"
+                    : undefined
+                }
               >
                 {loading ? loadingLabel : confirmLabel}
               </Button>

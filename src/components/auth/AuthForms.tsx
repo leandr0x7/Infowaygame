@@ -25,6 +25,7 @@ import {
   formatTurma,
 } from "@/lib/data/turma";
 import {
+  CODIGO_CADASTRO_PROFESSOR,
   DIAS_CADASTRO,
   horariosParaDia,
   labelHorarioCadastro,
@@ -278,10 +279,10 @@ export function TeacherCadastroForm({
     email: "",
     password: "",
     displayName: "",
-    inviteCode: "",
+    inviteCode: CODIGO_CADASTRO_PROFESSOR,
   });
   const [professorSugestoes, setProfessorSugestoes] = useState<string[]>([]);
-  const [codeValid, setCodeValid] = useState<boolean | null>(null);
+  const [codeValid, setCodeValid] = useState<boolean | null>(true);
   const [codeChecking, setCodeChecking] = useState(false);
   const [error, setError] = useState("");
   const [errorTitle, setErrorTitle] = useState<string | undefined>();
@@ -311,27 +312,25 @@ export function TeacherCadastroForm({
         [...merged].sort((a, b) => a.localeCompare(b, "pt-BR"))
       );
     });
-  }, [supabase]);
 
-  async function validateProfessorCode(code: string) {
-    const trimmed = code.trim();
-    if (trimmed.length < 4) {
-      setCodeValid(null);
-      return;
-    }
-    setCodeChecking(true);
-    const { data, error: rpcError } = await supabase.rpc("validar_codigo_convite", {
-      p_code: trimmed,
-      p_audience: "teacher",
-    });
-    setCodeChecking(false);
-    if (rpcError) {
-      setCodeValid(false);
-      return;
-    }
-    const row = Array.isArray(data) ? data[0] : data;
-    setCodeValid(row?.valido === true || row?.valido === "true");
-  }
+    void (async () => {
+      setCodeChecking(true);
+      const { data, error: rpcError } = await supabase.rpc(
+        "validar_codigo_convite",
+        {
+          p_code: CODIGO_CADASTRO_PROFESSOR,
+          p_audience: "teacher",
+        }
+      );
+      setCodeChecking(false);
+      if (rpcError) {
+        setCodeValid(false);
+        return;
+      }
+      const row = Array.isArray(data) ? data[0] : data;
+      setCodeValid(row?.valido === true || row?.valido === "true");
+    })();
+  }, [supabase]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -339,7 +338,10 @@ export function TeacherCadastroForm({
     setErrorTitle(undefined);
     setLoading(true);
 
-    const parsed = teacherCadastroSchema.safeParse(form);
+    const parsed = teacherCadastroSchema.safeParse({
+      ...form,
+      inviteCode: CODIGO_CADASTRO_PROFESSOR,
+    });
     if (!parsed.success) {
       const issue = parsed.error.issues[0];
       setErrorTitle("Dados inválidos");
@@ -364,7 +366,7 @@ export function TeacherCadastroForm({
           password: form.password,
           username,
           displayName: form.displayName,
-          inviteCode: form.inviteCode.trim(),
+          inviteCode: CODIGO_CADASTRO_PROFESSOR,
           role: "teacher",
         }),
       });
@@ -405,27 +407,6 @@ export function TeacherCadastroForm({
         Cadastro de <span className="font-medium text-foreground">Professor</span>
       </p>
       <form onSubmit={handleSubmit} className="space-y-4">
-        <Input
-          label="Código de professor"
-          value={form.inviteCode}
-          onChange={(e) => {
-            const v = e.target.value.toUpperCase();
-            setForm({ ...form, inviteCode: v });
-            void validateProfessorCode(v);
-          }}
-          placeholder="PROF2026"
-          required
-        />
-        {codeChecking && (
-          <p className="text-sm text-muted">Verificando código...</p>
-        )}
-        {!codeChecking && codeValid === true && (
-          <p className="text-sm text-green-400">Código válido — cadastro de professor</p>
-        )}
-        {!codeChecking && codeValid === false && (
-          <p className="text-sm text-red-400">Código inválido ou expirado</p>
-        )}
-
         <Select
           label="Seu nome"
           value={form.displayName}

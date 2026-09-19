@@ -24,7 +24,7 @@ const NIVEIS: {
   icon: typeof Gauge;
   cor: string;
 }[] = [
-  { key: "basico", label: "Básico", desc: "Aquecimento", icon: Gauge, cor: "text-green-400" },
+  { key: "basico", label: "Básico", desc: "Perguntas curtas", icon: Gauge, cor: "text-green-400" },
   { key: "intermediario", label: "Intermediário", desc: "Esquenta", icon: Flame, cor: "text-yellow-400" },
   { key: "avancado", label: "Avançado", desc: "Desafio", icon: Swords, cor: "text-red-400" },
   { key: "misto", label: "Misto", desc: "Tudo junto", icon: Trophy, cor: "text-accent" },

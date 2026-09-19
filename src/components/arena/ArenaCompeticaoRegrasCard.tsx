@@ -9,6 +9,8 @@ import {
   ARENA_ACERTO,
   ARENA_ERRO,
   ARENA_BONUS_GABARITO,
+  ARENA_ENUNCIADO_GRANDE_MIN_PA,
+  ARENA_COMPETICAO_AVANCADO_MIN_PA,
 } from "@/lib/gamification/arena-scoring";
 
 const GANHA = [
@@ -41,11 +43,25 @@ const GANHA = [
     destaque: "O sorteio continua aleatório — só entre as que ainda não saíram no ciclo.",
   },
   {
-    icon: Trophy,
-    titulo: "Redes a partir de 1000 PA",
+    icon: Target,
+    titulo: `Fácil e médio até ${ARENA_COMPETICAO_AVANCADO_MIN_PA} PA`,
     texto:
-      "Enquanto você tem menos de 1000 pontos na temporada, a rodada é só com perguntas mistas. A questão de redes entra como a 8ª depois dessa marca.",
+      `Nos primeiros ${ARENA_COMPETICAO_AVANCADO_MIN_PA} pontos da temporada a Competição só puxa perguntas fáceis e medianas, para você subir com mais facilidade.`,
+    destaque: `Depois de ${ARENA_COMPETICAO_AVANCADO_MIN_PA} PA o difícil entra no sorteio.`,
+  },
+  {
+    icon: Trophy,
+    titulo: `Redes a partir de ${ARENA_ENUNCIADO_GRANDE_MIN_PA} PA`,
+    texto:
+      `Enquanto você tem menos de ${ARENA_ENUNCIADO_GRANDE_MIN_PA} pontos na temporada, a rodada é só com perguntas mistas. A questão de redes entra como a 8ª depois dessa marca.`,
     destaque: "Assim o banco pequeno de redes não se esgota no começo da temporada.",
+  },
+  {
+    icon: Target,
+    titulo: `Perguntas curtas até ${ARENA_ENUNCIADO_GRANDE_MIN_PA} PA`,
+    texto:
+      `Enunciados longos cansam no começo. Até ${ARENA_ENUNCIADO_GRANDE_MIN_PA} pontos na temporada a Competição, o Treino e o Duelo só puxam perguntas curtas. Textão marcado como básico vira médio.`,
+    destaque: `Depois de ${ARENA_ENUNCIADO_GRANDE_MIN_PA} PA o textão volta — no Duelo, os dois precisam da marca.`,
   },
 ] as const;
 

@@ -15,7 +15,7 @@ export const DUELO_NIVEIS: {
   label: string;
   desc: string;
 }[] = [
-  { key: "basico", label: "Básico", desc: "Perguntas introdutórias" },
+  { key: "basico", label: "Básico", desc: "Perguntas curtas e introdutórias" },
   { key: "intermediario", label: "Intermediário", desc: "Exige atenção" },
   { key: "avancado", label: "Avançado", desc: "Mais desafiador" },
   {

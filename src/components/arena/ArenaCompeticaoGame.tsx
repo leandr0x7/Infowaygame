@@ -5,7 +5,12 @@ import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Play } from "@/lib/icons/game";
 import { createClient } from "@/lib/supabase/client";
-import { calcArenaPontos, safeArenaTempoMax } from "@/lib/gamification/arena-scoring";
+import {
+  ARENA_COMPETICAO_AVANCADO_MIN_PA,
+  ARENA_ENUNCIADO_GRANDE_MIN_PA,
+  calcArenaPontos,
+  safeArenaTempoMax,
+} from "@/lib/gamification/arena-scoring";
 import { useArenaRanking } from "@/hooks/useArenaRanking";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
@@ -657,7 +662,7 @@ export function ArenaCompeticaoGame() {
           </div>
           <h2 className="font-bold text-lg">Rodada competitiva</h2>
           <p className="text-xs text-muted px-2">
-            8 questões · redes só após 1000 PA · até 3 rodadas por dia
+            {`8 questões · fácil/médio até ${ARENA_COMPETICAO_AVANCADO_MIN_PA} PA · redes e textão após ${ARENA_ENUNCIADO_GRANDE_MIN_PA} · até 3 rodadas por dia`}
           </p>
         </div>
 

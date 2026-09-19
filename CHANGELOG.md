@@ -4,6 +4,46 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-19] — Competição fácil e média até 500 PA
+- **O que foi alterado:** abaixo de 500 PA a Competição só sorteia `basico` e `intermediario` (`arena_competicao_avancado_min_pa`). O difícil entra depois. Texto nas regras da rodada.
+- **Por que foi alterado:** no começo da temporada o aluno engaja e sobe mais fácil, sem cair em pergunta avançada cedo.
+- **Impacto no Sistema:** migration `20260919130000_arena_competicao_facil_medio_ate_500pa.sql` aplicada em produção. Vale na próxima rodada. O texto das regras precisa de deploy.
+
+## [2026-09-19] — Cadastro de professor sem código na tela
+- **O que foi alterado:** o campo de código no cadastro de professor saiu. Vai `PROF2026` sozinho. A tela começa no nome, e-mail e senha.
+- **Por que foi alterado:** o mesmo critério do aluno — o código já está definido.
+- **Impacto no Sistema:** só o app. Precisa de deploy.
+
+## [2026-09-19] — Cadastro de aluno já entra nas escolhas de turma
+- **O que foi alterado:** o passo do código sumiu. O aluno começa em professor / dia / horário. O código `INFO2026` (Informática) vai automaticamente. Completar cadastro também não pede mais o código.
+- **Por que foi alterado:** quem se cadastra agora já é de Informática; pedir código só atrasava.
+- **Impacto no Sistema:** só o app. Precisa de deploy.
+
+## [2026-09-19] — Área Diversão: links sequestrados e jogos travados
+- **O que foi alterado:** catálogo da Diversão deixou de usar espelhos (`.embed` / `.io` de terceiros). Subway, Temple Run 2, Moto X3M, DeadRise, Drive Mad, Monkey Mart, Level Devil e Slope passam a abrir a página da Poki em nova aba. Iframe só nos jogos no domínio próprio; sandbox impede o site de trocar a página do InfoPlay. Botão **Navegador** no player embutido.
+- **Por que foi alterado:** Temple Run ia para outro site (`gemwin1.io`); Subway ficava preso na tela de carregamento; DeadRise/Level Devil caíam na Poki dentro do iframe (a Poki não roda assim).
+- **Impacto no Sistema:** só o app (`arcade-catalog.ts`, `ArenaDiversaoSection`). Precisa de deploy. Sem XP/PA.
+
+## [2026-09-19] — Textão só depois de 1000 PA
+- **O que foi alterado:** 26 perguntas com enunciado grande marcadas como `basico` passaram para `intermediario`. Nenhuma questão da Arena estava sem nível. Competição, Treino, Duelo e Sala deixam de sortear textão (`arena_enunciado_e_grande`) enquanto o aluno tem menos de 1000 PA; no Duelo os dois precisam da marca. Básico nunca puxa enunciado grande. RPCs `arena_questoes`, `arena_questoes_por_trilha`, `arena_competicao_sortear`, `criar_duelo`.
+- **Por que foi alterado:** perguntas longas caem o engajamento no começo; textão no modo fácil (e no Duelo básico) parecia questão complexa.
+- **Impacto no Sistema:** migration `20260919120000_arena_enunciado_grande_apos_1000pa.sql` aplicada em produção. Vale na próxima rodada, sem deploy. O app só muda o texto das regras (textão/1000 PA) — isso sim precisa de deploy.
+
+## [2026-09-18] — Fim dos avisos nativos do Chrome
+- **O que foi alterado:** saíram `window.confirm` / `window.prompt` de Liberar aula, excluir pergunta (professor), excluir turma e comentário do Word Online. Tudo usa o `ConfirmDialog` do app.
+- **Por que foi alterado:** o Chrome escreve o endereço da página no título (`…vercel.app diz`).
+- **Impacto no Sistema:** só o app. Precisa de deploy.
+
+## [2026-09-18] — Confirmação de liberar aula no visual do app
+- **O que foi alterado:** em Liberar até a aula, o `window.confirm` do Chrome saiu. A confirmação é o `ConfirmDialog` do InfoPlay.
+- **Por que foi alterado:** o aviso nativo é feio e ainda escreve o endereço da página (`infowaygame-g4hh.vercel.app diz`) — o Chrome sempre usa o domínio atual, não o principal.
+- **Impacto no Sistema:** só o app. Precisa de deploy. Abrir pelo domínio principal (`infoplaypro.com`) também some o texto da Vercel.
+
+## [2026-09-18] — Franquias do avatar em cartões
+- **O que foi alterado:** o seletor de franquia deixou de ser um `<select>` e virou faixa de cartões com rostos, nome e quantidade. Dá para deslizar e ver o que tem em cada biblioteca.
+- **Por que foi alterado:** a lista simples não mostrava as franquias; o aluno não via que havia mais opções.
+- **Impacto no Sistema:** só o app (AvatarPicker). Precisa de deploy para o celular.
+
 ## [2026-09-18] — Seta no seletor de franquia do avatar
 - **O que foi alterado:** o campo Franquia do seletor de avatar ganhou uma seta à direita (`ChevronDown`).
 - **Por que foi alterado:** o `<select>` nativo perde a seta no CSS global; o botão parecia um rótulo fixo e ninguém via que havia mais franquias.

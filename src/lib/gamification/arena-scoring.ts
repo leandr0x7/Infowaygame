@@ -32,6 +32,12 @@ export const ARENA_TEMPO_MULTIPLA_SELECAO = 45;
 /** ~48 chars/linha no soft-wrap mobile do enunciado (espelha SQL). */
 export const ARENA_ENUNCIADO_CHARS_POR_LINHA = 48;
 
+/** PA na temporada para liberar enunciados grandes (e a Q8 de redes). */
+export const ARENA_ENUNCIADO_GRANDE_MIN_PA = 1000;
+
+/** Até este PA a Competição só sorteia fácil e médio. */
+export const ARENA_COMPETICAO_AVANCADO_MIN_PA = 500;
+
 /** Conta linhas (\\n) e soft-wrap; “grande” = mais de 3 linhas. */
 export function arenaEnunciadoLinhas(enunciado: string | null | undefined): number {
   const text = (enunciado ?? "").trim();

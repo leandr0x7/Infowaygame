@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { Check, Pencil } from "@/lib/icons/game";
 import { createClient } from "@/lib/supabase/client";
 import { AVATAR_PRESETS } from "@/lib/data/avatar-presets";
@@ -256,6 +256,96 @@ function franchisesFor(category: CategoryId): FranchiseDef[] {
   return [];
 }
 
+const ACCENT_THEME: Record<
+  string,
+  { wash: string; ring: string; glow: string }
+> = {
+  orange: {
+    wash: "from-orange-400/45 via-orange-950/70 to-zinc-950",
+    ring: "border-orange-400 ring-2 ring-orange-400/40",
+    glow: "shadow-[0_8px_20px_-8px_rgba(251,146,60,0.45)]",
+  },
+  red: {
+    wash: "from-red-400/45 via-red-950/70 to-zinc-950",
+    ring: "border-red-400 ring-2 ring-red-400/40",
+    glow: "shadow-[0_8px_20px_-8px_rgba(248,113,113,0.45)]",
+  },
+  rose: {
+    wash: "from-rose-400/45 via-rose-950/70 to-zinc-950",
+    ring: "border-rose-400 ring-2 ring-rose-400/40",
+    glow: "shadow-[0_8px_20px_-8px_rgba(251,113,133,0.45)]",
+  },
+  pink: {
+    wash: "from-pink-400/45 via-pink-950/70 to-zinc-950",
+    ring: "border-pink-400 ring-2 ring-pink-400/40",
+    glow: "shadow-[0_8px_20px_-8px_rgba(244,114,182,0.45)]",
+  },
+  fuchsia: {
+    wash: "from-fuchsia-400/45 via-fuchsia-950/70 to-zinc-950",
+    ring: "border-fuchsia-400 ring-2 ring-fuchsia-400/40",
+    glow: "shadow-[0_8px_20px_-8px_rgba(232,121,249,0.45)]",
+  },
+  violet: {
+    wash: "from-violet-400/45 via-violet-950/70 to-zinc-950",
+    ring: "border-violet-400 ring-2 ring-violet-400/40",
+    glow: "shadow-[0_8px_20px_-8px_rgba(167,139,250,0.45)]",
+  },
+  purple: {
+    wash: "from-purple-400/45 via-purple-950/70 to-zinc-950",
+    ring: "border-purple-400 ring-2 ring-purple-400/40",
+    glow: "shadow-[0_8px_20px_-8px_rgba(192,132,252,0.45)]",
+  },
+  indigo: {
+    wash: "from-indigo-400/45 via-indigo-950/70 to-zinc-950",
+    ring: "border-indigo-400 ring-2 ring-indigo-400/40",
+    glow: "shadow-[0_8px_20px_-8px_rgba(129,140,248,0.45)]",
+  },
+  blue: {
+    wash: "from-blue-400/45 via-blue-950/70 to-zinc-950",
+    ring: "border-blue-400 ring-2 ring-blue-400/40",
+    glow: "shadow-[0_8px_20px_-8px_rgba(96,165,250,0.45)]",
+  },
+  sky: {
+    wash: "from-sky-400/45 via-sky-950/70 to-zinc-950",
+    ring: "border-sky-400 ring-2 ring-sky-400/40",
+    glow: "shadow-[0_8px_20px_-8px_rgba(56,189,248,0.45)]",
+  },
+  cyan: {
+    wash: "from-cyan-400/45 via-cyan-950/70 to-zinc-950",
+    ring: "border-cyan-400 ring-2 ring-cyan-400/40",
+    glow: "shadow-[0_8px_20px_-8px_rgba(34,211,238,0.45)]",
+  },
+  emerald: {
+    wash: "from-emerald-400/45 via-emerald-950/70 to-zinc-950",
+    ring: "border-emerald-400 ring-2 ring-emerald-400/40",
+    glow: "shadow-[0_8px_20px_-8px_rgba(52,211,153,0.45)]",
+  },
+  green: {
+    wash: "from-green-400/45 via-green-950/70 to-zinc-950",
+    ring: "border-green-400 ring-2 ring-green-400/40",
+    glow: "shadow-[0_8px_20px_-8px_rgba(74,222,128,0.45)]",
+  },
+  lime: {
+    wash: "from-lime-400/45 via-lime-950/70 to-zinc-950",
+    ring: "border-lime-400 ring-2 ring-lime-400/40",
+    glow: "shadow-[0_8px_20px_-8px_rgba(163,230,53,0.4)]",
+  },
+  yellow: {
+    wash: "from-yellow-300/50 via-yellow-900/60 to-zinc-950",
+    ring: "border-yellow-400 ring-2 ring-yellow-400/40",
+    glow: "shadow-[0_8px_20px_-8px_rgba(250,204,21,0.4)]",
+  },
+  amber: {
+    wash: "from-amber-400/45 via-amber-950/70 to-zinc-950",
+    ring: "border-amber-400 ring-2 ring-amber-400/40",
+    glow: "shadow-[0_8px_20px_-8px_rgba(251,191,36,0.45)]",
+  },
+};
+
+function themeFor(accent: string) {
+  return ACCENT_THEME[accent] ?? ACCENT_THEME.orange;
+}
+
 const FRANCHISE_LOADERS: Record<
   string,
   () => Promise<FranchiseChar[]>
@@ -322,36 +412,54 @@ export function AvatarPicker({ currentUrl, onSaved }: AvatarPickerProps) {
   const [selected, setSelected] = useState<string | null>(currentUrl);
   const [saving, setSaving] = useState(false);
   const [erro, setErro] = useState("");
-  const [characters, setCharacters] = useState<FranchiseChar[]>([]);
-  const [loadingCharacters, setLoadingCharacters] = useState(false);
+  const [packCache, setPackCache] = useState<Record<string, FranchiseChar[]>>(
+    {}
+  );
 
   const franchises = useMemo(() => franchisesFor(category), [category]);
   const activeFranchise =
     franchises.find((f) => f.id === franchiseId) ?? franchises[0] ?? null;
+  const characters = activeFranchise
+    ? (packCache[activeFranchise.id] ?? [])
+    : [];
+  const loadingCharacters = Boolean(
+    activeFranchise && packCache[activeFranchise.id] == null
+  );
 
   useEffect(() => {
-    if (!open || category === "classic" || !activeFranchise) {
-      setCharacters([]);
-      return;
-    }
+    if (!open || category === "classic" || franchises.length === 0) return;
+    const missing = franchises.filter((f) => packCache[f.id] == null);
+    if (missing.length === 0) return;
 
     let cancelled = false;
-    setLoadingCharacters(true);
-    const loader = FRANCHISE_LOADERS[activeFranchise.id];
-    void loader()
-      .then((items) => {
-        if (!cancelled) setCharacters(items);
+    void Promise.all(
+      missing.map(async (f) => {
+        const loader = FRANCHISE_LOADERS[f.id];
+        if (!loader) return [f.id, [] as FranchiseChar[]] as const;
+        try {
+          return [f.id, await loader()] as const;
+        } catch {
+          return [f.id, [] as FranchiseChar[]] as const;
+        }
       })
-      .catch(() => {
-        if (!cancelled) setCharacters([]);
-      })
-      .finally(() => {
-        if (!cancelled) setLoadingCharacters(false);
-      });
+    ).then((entries) => {
+      if (cancelled) return;
+      setPackCache((prev) => ({ ...prev, ...Object.fromEntries(entries) }));
+    });
+
     return () => {
       cancelled = true;
     };
-  }, [activeFranchise, category, open]);
+  }, [open, category, franchises, packCache]);
+
+  useEffect(() => {
+    if (!open || !franchiseId) return;
+    const el = document.getElementById(`franchise-card-${franchiseId}`);
+    const scroller = el?.parentElement;
+    if (!el || !scroller) return;
+    const left = el.offsetLeft - (scroller.clientWidth - el.offsetWidth) / 2;
+    scroller.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+  }, [franchiseId, open, category]);
 
   function selectCategory(next: CategoryId) {
     setCategory(next);
@@ -431,30 +539,99 @@ export function AvatarPicker({ currentUrl, onSaved }: AvatarPickerProps) {
       </div>
 
       {category !== "classic" && franchises.length > 0 && (
-        <label className="block space-y-1.5">
-          <span className="text-[11px] font-medium text-muted uppercase tracking-wide">
-            Franquia
-          </span>
-          <div className="relative">
-            <select
-              value={activeFranchise?.id ?? ""}
-              onChange={(e) => setFranchiseId(e.target.value)}
-              aria-label="Franquia — toque para ver mais"
-              className="infoplay-select w-full appearance-none rounded-xl border border-surface-border bg-surface-elevated px-3 py-2.5 pr-11 text-sm font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-accent/40"
-            >
-              {franchises.map((f) => (
-                <option key={f.id} value={f.id}>
-                  {f.label}
-                </option>
-              ))}
-            </select>
-            <ChevronDown
-              size={18}
-              className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-muted"
-              aria-hidden
-            />
+        <div className="space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-medium text-muted uppercase tracking-wide">
+              Escolha a franquia
+            </span>
+            {franchises.length > 2 ? (
+              <span className="inline-flex items-center gap-0.5 text-[10px] text-muted">
+                deslize
+                <ChevronRight size={12} aria-hidden />
+              </span>
+            ) : null}
           </div>
-        </label>
+          <div className="relative">
+            <div
+              className="-mx-1 flex gap-2.5 overflow-x-auto px-1 pb-1 snap-x snap-mandatory [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+              role="listbox"
+              aria-label="Franquias"
+            >
+              {franchises.map((f) => {
+                const faces = (packCache[f.id] ?? []).slice(0, 3);
+                const count = packCache[f.id]?.length ?? 0;
+                const active = activeFranchise?.id === f.id;
+                const theme = themeFor(f.accent);
+                return (
+                  <button
+                    key={f.id}
+                    id={`franchise-card-${f.id}`}
+                    type="button"
+                    role="option"
+                    aria-selected={active}
+                    onClick={() => setFranchiseId(f.id)}
+                    className={`snap-start shrink-0 w-[138px] overflow-hidden rounded-2xl border text-left transition-all ${
+                      active
+                        ? `${theme.ring} ${theme.glow} scale-[1.02]`
+                        : "border-surface-border hover:border-accent/40"
+                    }`}
+                  >
+                    <div
+                      className={`relative flex h-[88px] items-end justify-center bg-gradient-to-br ${theme.wash} px-2 pb-2`}
+                    >
+                      {faces.length === 0 ? (
+                        <div className="mb-2 flex gap-1">
+                          {[0, 1, 2].map((i) => (
+                            <span
+                              key={i}
+                              className="size-9 animate-pulse rounded-full bg-white/10"
+                            />
+                          ))}
+                        </div>
+                      ) : (
+                        <div className="flex items-end">
+                          {faces.map((char, i) => (
+                            <div
+                              key={char.id}
+                              className="relative size-11 overflow-hidden rounded-full border-2 border-black/40 bg-surface-elevated shadow-md"
+                              style={{
+                                marginLeft: i === 0 ? 0 : -14,
+                                zIndex: faces.length - i,
+                              }}
+                            >
+                              <AvatarImage
+                                src={char.url}
+                                alt=""
+                                fill
+                                className={AVATAR_FACE_CLASS}
+                              />
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                    <div className="bg-background/80 px-2.5 py-2">
+                      <p className="truncate text-xs font-bold leading-tight">
+                        {f.label}
+                      </p>
+                      <p className="mt-0.5 text-[10px] text-muted">
+                        {count > 0
+                          ? `${count} ${count === 1 ? "personagem" : "personagens"}`
+                          : "Carregando…"}
+                      </p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+            {franchises.length > 2 ? (
+              <div
+                className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-surface-elevated to-transparent"
+                aria-hidden
+              />
+            ) : null}
+          </div>
+        </div>
       )}
 
       {category === "classic" ? (
@@ -493,6 +670,14 @@ export function AvatarPicker({ currentUrl, onSaved }: AvatarPickerProps) {
           Carregando avatares…
         </div>
       ) : activeFranchise ? (
+        <div className="space-y-2">
+          <div className="flex items-baseline justify-between gap-2">
+            <p className="text-sm font-bold truncate">{activeFranchise.label}</p>
+            <p className="shrink-0 text-[11px] text-muted tabular-nums">
+              {characters.length}{" "}
+              {characters.length === 1 ? "rosto" : "rostos"}
+            </p>
+          </div>
         <div className="grid grid-cols-4 gap-2 max-h-72 overflow-y-auto pr-1">
           {characters.map((char) => {
             const active = selected === char.url;
@@ -529,6 +714,7 @@ export function AvatarPicker({ currentUrl, onSaved }: AvatarPickerProps) {
               </button>
             );
           })}
+        </div>
         </div>
       ) : null}
 

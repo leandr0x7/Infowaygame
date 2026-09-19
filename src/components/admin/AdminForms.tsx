@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Card } from "@/components/ui/Card";
+import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { questaoSchema } from "@/lib/validators/auth";
 import type { QuestaoTipo } from "@/types/database";
 import type {
@@ -596,6 +597,10 @@ export function TurmaManager({
   const [message, setMessage] = useState("");
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [pendingDelete, setPendingDelete] = useState<{
+    id: string;
+    nome: string;
+  } | null>(null);
   const supabase = createClient();
 
   async function createTurma(e: React.FormEvent) {
@@ -625,14 +630,16 @@ export function TurmaManager({
     }
   }
 
-  async function deleteTurma(turmaId: string, turmaNome: string) {
-    if (!confirm(`Excluir a turma "${turmaNome}"? Os alunos serão desvinculados.`)) return;
+  async function deleteTurma() {
+    if (!pendingDelete) return;
+    const { id: turmaId, nome: turmaNome } = pendingDelete;
     setDeletingId(turmaId);
     const { data, error } = await supabase.rpc("excluir_turma", { p_turma_id: turmaId });
     setDeletingId(null);
     const payload = data as { success?: boolean; error?: string } | null;
     if (error || !payload?.success) {
       setMessage(payload?.error ?? "Não foi possível excluir a turma.");
+      setPendingDelete(null);
       return;
     }
     setMessage(`Turma "${turmaNome}" excluída.`);
@@ -697,7 +704,7 @@ export function TurmaManager({
                     {turmaCanBeDeleted(t) && (
                       <button
                         type="button"
-                        onClick={() => deleteTurma(t.id, t.nome)}
+                        onClick={() => setPendingDelete({ id: t.id, nome: t.nome })}
                         disabled={deletingId === t.id}
                         className="text-xs text-red-400 hover:text-red-300 disabled:opacity-50"
                       >
@@ -741,6 +748,24 @@ export function TurmaManager({
           })}
         </div>
       </Card>
+      <ConfirmDialog
+        open={pendingDelete != null}
+        title="Excluir turma?"
+        message={
+          pendingDelete
+            ? `A turma “${pendingDelete.nome}” some e os alunos ficam sem turma.`
+            : ""
+        }
+        confirmLabel="Excluir"
+        cancelLabel="Voltar"
+        loading={deletingId != null}
+        loadingLabel="Excluindo…"
+        onCancel={() => {
+          if (deletingId) return;
+          setPendingDelete(null);
+        }}
+        onConfirm={() => void deleteTurma()}
+      />
     </div>
   );
 }

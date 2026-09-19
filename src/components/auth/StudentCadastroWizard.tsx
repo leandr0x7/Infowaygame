@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useCallback, useMemo, useEffect } from "react";
+import { useState, useCallback, useMemo, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
@@ -11,6 +11,7 @@ import { Select } from "@/components/ui/Select";
 import { Card } from "@/components/ui/Card";
 import { cadastroSchema } from "@/lib/validators/auth";
 import {
+  CODIGO_CADASTRO_ALUNO,
   DIAS_CADASTRO,
   horariosParaDia,
   labelHorarioCadastro,
@@ -24,7 +25,7 @@ import {
   baseUsernameFromDisplayName,
 } from "@/lib/auth/username-from-name";
 
-type Step = 1 | 2 | 3;
+type Step = 2 | 3;
 
 function SelectField({
   label,
@@ -62,22 +63,21 @@ function SelectField({
 }
 
 const STEPS = [
-  { n: 1 as const, label: "Código" },
-  { n: 2 as const, label: "Turma" },
-  { n: 3 as const, label: "Conta" },
+  { n: 2 as const, label: "Turma", display: 1 },
+  { n: 3 as const, label: "Conta", display: 2 },
 ];
 
 export function StudentCadastroWizard({
   supabaseUrl,
   supabaseAnonKey,
 }: SupabaseConfig) {
-  const [step, setStep] = useState<Step>(1);
+  const [step, setStep] = useState<Step>(2);
   const [form, setForm] = useState({
     email: "",
     password: "",
     displayName: "",
     username: "",
-    inviteCode: "",
+    inviteCode: CODIGO_CADASTRO_ALUNO,
     professor: "",
     dia: "",
     horario: "",
@@ -85,12 +85,9 @@ export function StudentCadastroWizard({
   const [usernameLoading, setUsernameLoading] = useState(false);
   const [error, setError] = useState("");
   const [errorTitle, setErrorTitle] = useState<string | undefined>();
-  const [codeValid, setCodeValid] = useState<boolean | null>(null);
-  const [turmaNome, setTurmaNome] = useState("");
-  const [codeChecking, setCodeChecking] = useState(false);
+  const [codeValid, setCodeValid] = useState<boolean | null>(true);
   const [loading, setLoading] = useState(false);
   const router = useRouter();
-  const validateRequestId = useRef(0);
   const supabase = useMemo(
     () => createClient(supabaseUrl, supabaseAnonKey),
     [supabaseUrl, supabaseAnonKey]
@@ -157,7 +154,6 @@ export function StudentCadastroWizard({
       if (trimmed.length < 4) {
         return {
           valid: false,
-          turmaNome: "",
           error: "Código muito curto",
         };
       }
@@ -168,7 +164,6 @@ export function StudentCadastroWizard({
       if (rpcError) {
         return {
           valid: false,
-          turmaNome: "",
           error: "Não foi possível validar o código. Tente novamente.",
         };
       }
@@ -176,43 +171,23 @@ export function StudentCadastroWizard({
       const valid = row?.valido === true || row?.valido === "true";
       return {
         valid,
-        turmaNome: (row?.turma_nome as string) ?? "",
         error: valid ? undefined : "Código inválido, expirado ou esgotado",
       };
     },
     [supabase]
   );
 
-  async function validateCodeLive(code: string) {
-    const requestId = ++validateRequestId.current;
-    if (code.trim().length < 4) {
-      setCodeValid(null);
-      setTurmaNome("");
-      setCodeChecking(false);
-      return;
-    }
-    setCodeChecking(true);
-    const result = await checkInviteCode(code);
-    if (requestId !== validateRequestId.current) return;
-    setCodeValid(result.valid);
-    setTurmaNome(result.turmaNome);
-    setCodeChecking(false);
-    if (!result.valid && result.error) setError(result.error);
-    else setError("");
-  }
+  useEffect(() => {
+    void (async () => {
+      const result = await checkInviteCode(CODIGO_CADASTRO_ALUNO);
+      setCodeValid(result.valid);
+      if (!result.valid && result.error) setError(result.error);
+    })();
+  }, [checkInviteCode]);
 
   function goNext() {
     setError("");
     setErrorTitle(undefined);
-    if (step === 1) {
-      if (codeValid !== true) {
-        setErrorTitle("Código necessário");
-        setError("Informe um código de acesso válido para continuar.");
-        return;
-      }
-      setStep(2);
-      return;
-    }
     if (step === 2) {
       if (!form.professor || !form.dia || !form.horario) {
         setErrorTitle("Turma incompleta");
@@ -261,7 +236,7 @@ export function StudentCadastroWizard({
       password: form.password,
       displayName: form.displayName,
       username,
-      inviteCode: form.inviteCode,
+      inviteCode: CODIGO_CADASTRO_ALUNO,
       turmaId: null,
     });
     if (!parsed.success) {
@@ -272,14 +247,12 @@ export function StudentCadastroWizard({
       return;
     }
 
-    const codeCheck = await checkInviteCode(form.inviteCode);
+    const codeCheck = await checkInviteCode(CODIGO_CADASTRO_ALUNO);
     setCodeValid(codeCheck.valid);
-    setTurmaNome(codeCheck.turmaNome);
     if (!codeCheck.valid) {
       setErrorTitle("Código inválido");
       setError(codeCheck.error ?? "Código inválido ou expirado.");
       setLoading(false);
-      setStep(1);
       return;
     }
 
@@ -293,7 +266,7 @@ export function StudentCadastroWizard({
           password: form.password,
           username,
           displayName: form.displayName,
-          inviteCode: form.inviteCode.trim(),
+          inviteCode: CODIGO_CADASTRO_ALUNO,
           turmaId: null,
           professor: form.professor,
           dia: form.dia,
@@ -361,7 +334,7 @@ export function StudentCadastroWizard({
                     : "bg-surface-elevated text-muted border border-surface-border"
               }`}
             >
-              {s.n}
+              {s.display}
             </div>
             <span
               className={`hidden text-[11px] font-medium sm:inline ${
@@ -382,42 +355,10 @@ export function StudentCadastroWizard({
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
-        {step === 1 && (
-          <>
-            <p className="text-sm text-muted">
-              Digite o código que sua escola / professor passou.
-            </p>
-            <Input
-              label="Código de acesso"
-              value={form.inviteCode}
-              onChange={(e) => {
-                const v = e.target.value.toUpperCase();
-                setForm({ ...form, inviteCode: v });
-                setError("");
-                void validateCodeLive(v);
-              }}
-              onBlur={() => void validateCodeLive(form.inviteCode)}
-              placeholder="INFO2026"
-              required
-            />
-            {codeChecking && (
-              <p className="text-sm text-muted">Verificando código...</p>
-            )}
-            {!codeChecking && codeValid === true && (
-              <p className="text-sm text-green-400">
-                {turmaNome || "Código válido"}
-              </p>
-            )}
-            {!codeChecking && codeValid === false && (
-              <p className="text-sm text-red-400">Código inválido ou expirado</p>
-            )}
-          </>
-        )}
-
         {step === 2 && (
           <>
             <p className="text-sm text-muted">
-              Selecione professor, dia e horário da sua turma.
+              Turma de Informática — escolha professor, dia e horário.
             </p>
             <SelectField
               label="Professor"
@@ -520,14 +461,14 @@ export function StudentCadastroWizard({
         {error && <SignupErrorBanner title={errorTitle} message={error} />}
 
         <div className="flex gap-2">
-          {step > 1 && (
+          {step === 3 && (
             <Button
               type="button"
               variant="ghost"
               className="flex-1"
               onClick={() => {
                 setError("");
-                setStep((s) => (s === 3 ? 2 : 1));
+                setStep(2);
               }}
             >
               Voltar
@@ -538,11 +479,7 @@ export function StudentCadastroWizard({
             fullWidth
             size="lg"
             className="flex-[2]"
-            disabled={
-              loading ||
-              codeChecking ||
-              (step === 1 && codeValid !== true)
-            }
+            disabled={loading || codeValid === false}
           >
             {loading
               ? "Criando conta..."

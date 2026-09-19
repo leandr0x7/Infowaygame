@@ -12,6 +12,7 @@ import {
 import { createClient } from "@/lib/supabase/client";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
+import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import {
   QUESTOES_CARREGAR_MAIS,
   QUESTOES_INICIAIS_POR_LICAO,
@@ -56,6 +57,11 @@ export function ProfessorQuestoesView({
   const [licaoAberta, setLicaoAberta] = useState<string | null>(null);
   const [cache, setCache] = useState<Record<string, LessonCache>>({});
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [pendingDelete, setPendingDelete] = useState<{
+    questaoId: string;
+    licaoId: string;
+    quizId: string;
+  } | null>(null);
   const supabase = createClient();
 
   const fetchLesson = useCallback(
@@ -171,18 +177,17 @@ export function ProfessorQuestoesView({
     });
   };
 
-  async function handleDelete(
+  function pedirExcluirPergunta(
     questaoId: string,
     licaoId: string,
     quizId: string
   ) {
-    if (
-      !window.confirm(
-        "Excluir esta pergunta e todas as alternativas? Esta ação não pode ser desfeita."
-      )
-    ) {
-      return;
-    }
+    setPendingDelete({ questaoId, licaoId, quizId });
+  }
+
+  async function handleDelete() {
+    if (!pendingDelete) return;
+    const { questaoId, licaoId, quizId } = pendingDelete;
     setDeletingId(questaoId);
     const { error } = await supabase
       .from("questoes")
@@ -192,6 +197,7 @@ export function ProfessorQuestoesView({
     if (!error) {
       invalidateLesson(licaoId, quizId);
     }
+    setPendingDelete(null);
   }
 
   useEffect(() => {
@@ -408,7 +414,7 @@ export function ProfessorQuestoesView({
                                             title="Excluir pergunta"
                                             disabled={deletingId === q.id}
                                             onClick={() =>
-                                              handleDelete(
+                                              pedirExcluirPergunta(
                                                 q.id,
                                                 licao.id,
                                                 quizId
@@ -538,6 +544,20 @@ export function ProfessorQuestoesView({
           </Card>
         );
       })}
+      <ConfirmDialog
+        open={pendingDelete != null}
+        title="Excluir pergunta?"
+        message="A pergunta e as alternativas saem de vez. Não dá para desfazer."
+        confirmLabel="Excluir"
+        cancelLabel="Voltar"
+        loading={deletingId != null}
+        loadingLabel="Excluindo…"
+        onCancel={() => {
+          if (deletingId) return;
+          setPendingDelete(null);
+        }}
+        onConfirm={() => void handleDelete()}
+      />
     </div>
   );
 }

@@ -5,9 +5,9 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
-import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import {
+  CODIGO_CADASTRO_ALUNO,
   DIAS_CADASTRO,
   PROFESSORES_CADASTRO,
   horariosParaDia,
@@ -17,7 +17,6 @@ import { inviteCodeHint, logSignupClientFailure } from "@/lib/auth/signup-log";
 
 export default function CompletarCadastroPage() {
   const router = useRouter();
-  const [inviteCode, setInviteCode] = useState("INFO2026");
   const [professor, setProfessor] = useState("");
   const [dia, setDia] = useState("");
   const [horario, setHorario] = useState("");
@@ -60,7 +59,7 @@ export default function CompletarCadastroPage() {
     const { data, error: rpcError } = await supabase.rpc(
       "resgatar_codigo_convite",
       {
-        p_code: inviteCode.trim(),
+        p_code: CODIGO_CADASTRO_ALUNO,
         p_turma_id: null,
         p_professor_nome: professor,
         p_dia_semana: dia,
@@ -73,7 +72,7 @@ export default function CompletarCadastroPage() {
     if (rpcError) {
       logSignupClientFailure("complete-profile", "redeem_rpc_error", {
         step: "resgatar_codigo_convite",
-        inviteCodeHint: inviteCodeHint(inviteCode),
+        inviteCodeHint: inviteCodeHint(CODIGO_CADASTRO_ALUNO),
         professor,
         dia,
         horario,
@@ -88,7 +87,7 @@ export default function CompletarCadastroPage() {
     if (!payload?.success) {
       logSignupClientFailure("complete-profile", "redeem_rpc_failed", {
         step: "resgatar_codigo_convite",
-        inviteCodeHint: inviteCodeHint(inviteCode),
+        inviteCodeHint: inviteCodeHint(CODIGO_CADASTRO_ALUNO),
         professor,
         dia,
         horario,
@@ -114,16 +113,9 @@ export default function CompletarCadastroPage() {
     <Card>
       <h1 className="text-lg font-bold mb-1">Completar cadastro</h1>
       <p className="text-sm text-muted mb-4">
-        Informe o código da escola e sua turma para liberar o acesso.
+        Turma de Informática — escolha professor, dia e horário.
       </p>
       <form onSubmit={handleSubmit} className="space-y-4">
-        <Input
-          label="Código de acesso"
-          value={inviteCode}
-          onChange={(e) => setInviteCode(e.target.value.toUpperCase())}
-          placeholder="INFO2026"
-          required
-        />
         <Select
           label="Professor"
           value={professor}

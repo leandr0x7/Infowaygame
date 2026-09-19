@@ -14,6 +14,7 @@ import { useKeyboardInset, useKeyboardOpen } from "@/hooks/useKeyboardOpen";
 import { WordPageSetup } from "@/components/word-online/WordPageSetup";
 import { WordInsertRibbon } from "@/components/word-online/WordInsertRibbon";
 import { WordInsertTableDialog } from "@/components/word-online/WordInsertTableDialog";
+import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { WordDesignRibbon } from "@/components/word-online/WordDesignRibbon";
 import { WordHomeRibbon } from "@/components/word-online/WordHomeRibbon";
 import { WordPictureRibbon } from "@/components/word-online/WordPictureRibbon";
@@ -337,6 +338,8 @@ export function WordStudio({ doc }: WordStudioProps) {
   const [tableCell, setTableCell] = useState<HTMLTableCellElement | null>(null);
   const [drawingTable, setDrawingTable] = useState(false);
   const [insertTableOpen, setInsertTableOpen] = useState(false);
+  const [commentOpen, setCommentOpen] = useState(false);
+  const [commentDraft, setCommentDraft] = useState("Comentário");
   const [chromeEdit, setChromeEdit] = useState<WordChromeEdit>(null);
   const [drawRect, setDrawRect] = useState<{
     x: number;
@@ -930,11 +933,13 @@ export function WordStudio({ doc }: WordStudioProps) {
   }
 
   function handleNewComment() {
-    const note =
-      typeof window !== "undefined"
-        ? window.prompt("Texto do comentário:", "Comentário")
-        : "Comentário";
-    if (note == null) return;
+    setCommentDraft("Comentário");
+    setCommentOpen(true);
+  }
+
+  function applyNewComment() {
+    const note = commentDraft.trim() || "Comentário";
+    setCommentOpen(false);
     mutateDocument((root) => {
       insertWordComment(root, note);
     });
@@ -2569,6 +2574,26 @@ export function WordStudio({ doc }: WordStudioProps) {
         open={insertTableOpen}
         onClose={() => setInsertTableOpen(false)}
         onConfirm={insertTableFromDialog}
+      />
+      <ConfirmDialog
+        open={commentOpen}
+        title="Novo comentário"
+        confirmLabel="Inserir"
+        cancelLabel="Voltar"
+        destructive={false}
+        message={
+          <label className="mt-1 block text-xs">
+            Texto
+            <input
+              className="mt-1 w-full rounded-lg border border-surface-border bg-background px-3 py-2 text-sm text-foreground"
+              value={commentDraft}
+              onChange={(e) => setCommentDraft(e.target.value)}
+              autoFocus
+            />
+          </label>
+        }
+        onCancel={() => setCommentOpen(false)}
+        onConfirm={applyNewComment}
       />
 
       {countStats ? (

@@ -21,6 +21,7 @@ import { supabaseServerFetch } from "@/lib/supabase/server-fetch";
 import { sendWelcomeEmail } from "@/lib/email/welcome-mail";
 import { allocateUniqueUsername } from "@/lib/auth/username-from-name";
 import { consumeRateLimit } from "@/lib/security/rate-limit";
+import { CODIGO_CADASTRO_ALUNO, CODIGO_CADASTRO_PROFESSOR } from "@/lib/data/signup-turma";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
@@ -232,6 +233,10 @@ export async function POST(request: Request) {
   } = body;
 
   const signupRole = role === "teacher" ? "teacher" : "student";
+  const resolvedInviteCode =
+    signupRole === "student"
+      ? String(inviteCode ?? "").trim() || CODIGO_CADASTRO_ALUNO
+      : String(inviteCode ?? "").trim() || CODIGO_CADASTRO_PROFESSOR;
   const rateLimit = await consumeRateLimit({
     request,
     scope: "signup",
@@ -254,7 +259,7 @@ export async function POST(request: Request) {
   const ctx = {
     role: signupRole,
     emailDomain: emailDomain(email),
-    inviteCodeHint: inviteCodeHint(String(inviteCode ?? "")),
+    inviteCodeHint: inviteCodeHint(resolvedInviteCode),
   };
 
   const username = await resolveSignupUsername({
@@ -272,7 +277,7 @@ export async function POST(request: Request) {
   }
 
   if (role === "teacher") {
-    const codeCheck = await validateInviteCode(String(inviteCode ?? ""), "teacher");
+    const codeCheck = await validateInviteCode(resolvedInviteCode, "teacher");
     if (!codeCheck.valid) {
       logSignupFailure("teacher_invite_validation", {
         ...ctx,
@@ -329,7 +334,7 @@ export async function POST(request: Request) {
 
     const parsed = parseAuthSignupResponse(signData);
     const redeemPayload = {
-      p_code: String(inviteCode).trim(),
+      p_code: resolvedInviteCode,
       p_turma_id: null,
       p_professor_nome: null,
       p_dia_semana: null,
@@ -394,7 +399,7 @@ export async function POST(request: Request) {
     });
   }
 
-  const codeCheck = await validateInviteCode(String(inviteCode ?? ""), "student");
+  const codeCheck = await validateInviteCode(resolvedInviteCode, "student");
   if (!codeCheck.valid) {
     logSignupFailure("student_invite_validation", {
       ...ctx,
@@ -461,7 +466,7 @@ export async function POST(request: Request) {
 
   const parsed = parseAuthSignupResponse(signData);
   const redeemPayload = {
-    p_code: String(inviteCode).trim(),
+    p_code: resolvedInviteCode,
     p_turma_id: turmaId ?? null,
     p_professor_nome: professor ?? null,
     p_dia_semana: dia ?? null,

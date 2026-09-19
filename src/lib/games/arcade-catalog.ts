@@ -6,6 +6,8 @@ const POKI_THUMB = (id: string, focal = "0.5x0.5") =>
 const POKI_CDN_LOGO = (hash: string, filename: string) =>
   `https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=204,height=204,fit=cover,f=auto/${hash}/${filename}`;
 
+const POKI = (slug: string) => `https://poki.com/br/g/${slug}`;
+
 export type ArcadeGame = {
   id: string;
   nome: string;
@@ -14,7 +16,7 @@ export type ArcadeGame = {
   accent: string;
   /** Capa opcional — sem thumb, card usa inicial colorida */
   thumbUrl?: string;
-  /** Roda embutido no app (iframe). Ausente/false = nova aba (Poki). */
+  /** Roda embutido no app (iframe). Ausente/false = nova aba. */
   embed?: boolean;
 };
 
@@ -23,44 +25,40 @@ export const ARCADE_GAMES: ArcadeGame[] = [
     id: "deadrise-io",
     nome: "DeadRise.io",
     subtitle: "Sobreviva ao apocalipse zumbi",
-    url: "https://deadrise.io/",
+    url: POKI("deadrise-io"),
     accent: "#dc2626",
     thumbUrl:
       "https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=204,height=204,fit=cover,f=auto/b29a7fc9c00d1fa73d14505e1def53cf/deadrise-io-logo.png",
-    embed: true,
   },
   {
     id: "subway-surfers",
     nome: "Subway Surfers",
     subtitle: "Corra pelos trilhos",
-    url: "https://subwaysurfersgame.io/subway-surfers.embed",
+    url: POKI("subway-surfers"),
     accent: "#f59e0b",
     thumbUrl: POKI_THUMB("d3356dfa9e6845d4e26f779fa405bb4e.jpeg"),
-    embed: true,
   },
   {
     id: "temple-run-2",
     nome: "Temple Run 2",
     subtitle: "Fuja da selva",
-    url: "https://templerun2.io/",
+    url: POKI("temple-run-2"),
     accent: "#a16207",
     thumbUrl: POKI_THUMB("f4b3ac7fe25cad9bc028b33f7a407f28.png"),
-    embed: true,
   },
   {
     id: "moto-x3m",
     nome: "Moto X3M",
     subtitle: "Pista de acrobacias",
-    url: "https://motox3m.co/moto-x3m.embed",
+    url: POKI("moto-x3m"),
     accent: "#ef4444",
     thumbUrl: POKI_THUMB("2c6d5a46cdbceada277c870ce1c389ee.jpg"),
-    embed: true,
   },
   {
     id: "stickman-hook",
     nome: "Stickman Hook",
     subtitle: "Balanço e impulso",
-    url: "https://poki.com/br/g/stickman-hook",
+    url: POKI("stickman-hook"),
     accent: "#0ea5e9",
     thumbUrl: POKI_THUMB("99e090d154caf30f3625df7e456d5984.png", "1x1"),
   },
@@ -68,10 +66,9 @@ export const ARCADE_GAMES: ArcadeGame[] = [
     id: "drive-mad",
     nome: "Drive Mad",
     subtitle: "Física e obstáculos",
-    url: "https://drivemad.org/game/drive-mad",
+    url: POKI("drive-mad"),
     accent: "#84cc16",
     thumbUrl: POKI_CDN_LOGO("fb51b7a3920196f313f2d1b081a98e2e", "drive-mad-logo.png"),
-    embed: true,
   },
   {
     id: "venge-io",
@@ -86,7 +83,7 @@ export const ARCADE_GAMES: ArcadeGame[] = [
     id: "rodeo-stampede",
     nome: "Rodeo Stampede",
     subtitle: "Domar animais no rodeio",
-    url: "https://poki.com/br/g/rodeo-stampede-savannah",
+    url: POKI("rodeo-stampede-savannah"),
     accent: "#d97706",
     thumbUrl: POKI_CDN_LOGO(
       "fcf88a4f-9ec6-4a11-b83c-2df11d730590",
@@ -106,10 +103,9 @@ export const ARCADE_GAMES: ArcadeGame[] = [
     id: "monkey-mart",
     nome: "Monkey Mart",
     subtitle: "Gerencie sua lojinha",
-    url: "https://monkeymart.org/",
+    url: POKI("monkey-mart"),
     accent: "#eab308",
     thumbUrl: POKI_CDN_LOGO("93142510b4eb8a5b81fc264e31c00b88", "monkey-mart-logo.png"),
-    embed: true,
   },
   {
     id: "smash-karts",
@@ -133,7 +129,7 @@ export const ARCADE_GAMES: ArcadeGame[] = [
     id: "soccer-skills-world-cup",
     nome: "Soccer Skills World Cup",
     subtitle: "Futebol arcade",
-    url: "https://poki.com/br/g/soccer-skills-world-cup",
+    url: POKI("soccer-skills-world-cup"),
     accent: "#16a34a",
     thumbUrl: POKI_CDN_LOGO(
       "1a9642e779cab413962255ea953d1155",
@@ -144,7 +140,7 @@ export const ARCADE_GAMES: ArcadeGame[] = [
     id: "master-chess",
     nome: "Master Chess",
     subtitle: "Xadrez online",
-    url: "https://poki.com/br/g/master-chess",
+    url: POKI("master-chess"),
     accent: "#57534e",
     thumbUrl: POKI_CDN_LOGO("505695b9-1b21-47fd-a8e1-93345afb57de", "master-chess-logo.png"),
   },
@@ -152,7 +148,7 @@ export const ARCADE_GAMES: ArcadeGame[] = [
     id: "brain-test",
     nome: "Brain Test",
     subtitle: "Quebra-cabeças maliciosos",
-    url: "https://poki.com/br/g/brain-test-tricky-puzzles",
+    url: POKI("brain-test-tricky-puzzles"),
     accent: "#ec4899",
     thumbUrl: POKI_CDN_LOGO(
       "f262d83ee394fcf98b378674e1430bfd",
@@ -163,7 +159,7 @@ export const ARCADE_GAMES: ArcadeGame[] = [
     id: "crossy-road",
     nome: "Crossy Road",
     subtitle: "Atravesse sem ser atropelado",
-    url: "https://poki.com/br/g/crossy-road",
+    url: POKI("crossy-road"),
     accent: "#38bdf8",
     thumbUrl: POKI_CDN_LOGO("76fc1b000203faf71b77a75b10022142", "crossy-road-logo.png"),
   },
@@ -180,20 +176,18 @@ export const ARCADE_GAMES: ArcadeGame[] = [
     id: "tetris",
     nome: "Tetris",
     subtitle: "Clássico de blocos",
-    url: "https://tetris.com/play-tetris",
+    url: "https://tetr.io/",
     accent: "#2563eb",
     thumbUrl:
       "https://www.datocms-assets.com/145957/1744284280-tetris-mobile.png?auto=format&fit=max&w=204",
-    embed: true,
   },
   {
     id: "level-devil",
     nome: "Level Devil",
     subtitle: "Plataforma traiçoeira",
-    url: "https://leveldevil.org/level-devil.embed",
+    url: POKI("level-devil"),
     accent: "#ef4444",
     thumbUrl: POKI_CDN_LOGO("701e10b108ed7a0c68c738c46c9a705a", "level-devil-logo.png"),
-    embed: true,
   },
   {
     id: "wbwwb",
@@ -210,7 +204,7 @@ export const ARCADE_GAMES: ArcadeGame[] = [
     id: "who-is",
     nome: "Who Is?",
     subtitle: "Enigmas e charadas",
-    url: "https://poki.com/br/g/who-is",
+    url: POKI("who-is"),
     accent: "#06b6d4",
     thumbUrl: POKI_CDN_LOGO("373740bfb89dd3e6c1fb96674148e806", "who-is-logo.png"),
   },
@@ -218,7 +212,7 @@ export const ARCADE_GAMES: ArcadeGame[] = [
     id: "slope",
     nome: "Slope",
     subtitle: "Desça sem parar",
-    url: "https://poki.com/en/g/slope",
+    url: POKI("slopey"),
     accent: "#6366f1",
     thumbUrl: POKI_THUMB("ff14aa709a7fd96c88577e3d980bf982.png", "0.49x0.44"),
   },
@@ -226,7 +220,7 @@ export const ARCADE_GAMES: ArcadeGame[] = [
     id: "2048",
     nome: "2048",
     subtitle: "Una os números",
-    url: "https://poki.com/br/g/2048",
+    url: POKI("2048"),
     accent: "#eab308",
     thumbUrl: POKI_THUMB("cb8c967c-4a78-4ffa-8506-cbac69746f4f.png"),
   },
@@ -234,7 +228,7 @@ export const ARCADE_GAMES: ArcadeGame[] = [
     id: "basketball-stars",
     nome: "Basketball Stars",
     subtitle: "Cestas 1x1",
-    url: "https://poki.com/br/g/basketball-stars",
+    url: POKI("basketball-stars"),
     accent: "#f97316",
     thumbUrl: POKI_THUMB("bc02c9cdfc5b424ddf343b01edf791ce.png"),
   },
@@ -242,4 +236,16 @@ export const ARCADE_GAMES: ArcadeGame[] = [
 
 export function getArcadeGame(id: string): ArcadeGame | undefined {
   return ARCADE_GAMES.find((g) => g.id === id);
+}
+
+/** Abre o jogo fora do InfoPlay (não troca a Área Diversão por outro site). */
+export function openArcadeExternal(url: string) {
+  const opened = window.open(url, "_blank", "noopener,noreferrer");
+  if (!opened) {
+    const a = document.createElement("a");
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.click();
+  }
 }

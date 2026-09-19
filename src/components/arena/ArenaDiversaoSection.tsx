@@ -4,10 +4,19 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Gamepad2, X } from "lucide-react";
-import { ARCADE_GAMES, type ArcadeGame } from "@/lib/games/arcade-catalog";
+import { ExternalLink, Gamepad2, X } from "lucide-react";
+import {
+  ARCADE_GAMES,
+  openArcadeExternal,
+  type ArcadeGame,
+} from "@/lib/games/arcade-catalog";
 import { useArenaFocus } from "@/contexts/ArenaFocusContext";
 import { springBounce } from "@/lib/motion/presets";
+
+const IFRAME_ALLOW =
+  "autoplay; fullscreen; gamepad; accelerometer; gyroscope; magnetometer; pointer-lock; clipboard-write";
+const IFRAME_SANDBOX =
+  "allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-forms allow-modals allow-orientation-lock";
 
 function ArcadeThumb({
   game,
@@ -74,6 +83,7 @@ function ArcadeEmbedPlayer({
   onClose: () => void;
 }) {
   const { setActive } = useArenaFocus();
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     setActive(true);
@@ -109,23 +119,43 @@ function ArcadeEmbedPlayer({
           <p className="truncate text-sm font-black text-white">{game.nome}</p>
           <p className="truncate text-[11px] text-white/50">{game.subtitle}</p>
         </div>
-        <button
-          type="button"
-          onClick={onClose}
-          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
-          aria-label="Fechar jogo"
-        >
-          <X size={20} />
-        </button>
+        <div className="flex shrink-0 items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => openArcadeExternal(game.url)}
+            className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-white/10 px-3 text-xs font-bold text-white hover:bg-white/20"
+          >
+            <ExternalLink size={14} />
+            Navegador
+          </button>
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
+            aria-label="Fechar jogo"
+          >
+            <X size={20} />
+          </button>
+        </div>
       </header>
 
-      <iframe
-        src={game.url}
-        title={game.nome}
-        className="min-h-0 w-full flex-1 border-0 bg-black"
-        allow="autoplay; fullscreen; keyboard"
-        allowFullScreen
-      />
+      <div className="relative min-h-0 w-full flex-1 bg-black">
+        {!loaded ? (
+          <p className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center text-sm font-medium text-white/60">
+            Carregando {game.nome}…
+          </p>
+        ) : null}
+        <iframe
+          src={game.url}
+          title={game.nome}
+          className="h-full w-full border-0 bg-black"
+          allow={IFRAME_ALLOW}
+          sandbox={IFRAME_SANDBOX}
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+          onLoad={() => setLoaded(true)}
+        />
+      </div>
     </motion.div>
   );
 
@@ -153,7 +183,8 @@ export function ArenaDiversaoSection() {
           Área Diversão
         </h1>
         <p className="mt-1 text-sm text-muted">
-          Escolha um jogo para relaxar no intervalo. Sem XP da Arena.
+          Escolha um jogo para relaxar no intervalo. Sem XP da Arena. A maioria abre
+          no navegador para não travar nem sair daqui por engano.
         </p>
       </div>
 
@@ -173,19 +204,18 @@ export function ArenaDiversaoSection() {
               <ArcadeCardBody game={g} />
             </motion.button>
           ) : (
-            <motion.a
+            <motion.button
               key={g.id}
-              href={g.url}
-              target="_blank"
-              rel="noopener noreferrer"
+              type="button"
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.08 + i * 0.04, ...springBounce }}
+              onClick={() => openArcadeExternal(g.url)}
               className="group overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.02] text-left shadow-sm transition hover:border-white/25 active:scale-[0.98]"
               aria-label={`${g.nome} — abrir em nova aba`}
             >
               <ArcadeCardBody game={g} />
-            </motion.a>
+            </motion.button>
           )
         )}
       </div>
