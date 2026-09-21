@@ -1,6 +1,6 @@
 {
-  "name": "Infoway Duolingo",
-  "short_name": "Infoway",
+  "name": "InfoPlay",
+  "short_name": "InfoPlay",
   "description": "Aprenda informática jogando com a turma do Prof. Leandro!",
   "id": "/aprender",
   "start_url": "/aprender",

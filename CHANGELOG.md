@@ -4,6 +4,11 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-21] — Inicialização com o nome InfoPlay
+- **O que foi alterado:** o PWA (`manifest.json`) deixou de se chamar Infoway Duolingo. `name` e `short_name` são **InfoPlay**. Título da aba, splash iOS, tela de login, aviso de instalar e sessão expirada usam o mesmo nome.
+- **Por que foi alterado:** na abertura do app instalado o Chrome mostra o `name` do manifesto; o nome do jogo é InfoPlay.
+- **Impacto no Sistema:** só o app. Precisa de deploy. Quem já instalou o PWA pode continuar vendo o nome antigo até remover e instalar de novo.
+
 ## [2026-09-19] — Ranking mostra todos, PA mínimo 0
 - **O que foi alterado:** `listar_ranking_arena` e `obter_ranking_arena` listam aluno, professor e admin sem filtro de PA. Quem cair abaixo de 0 fica com 0 (`CHECK` + `greatest(0, …)`) e continua na lista.
 - **Por que foi alterado:** 0 PA deixava professor invisível no ranking; a regra agora é exibir todos, nunca esconder por pontuação.

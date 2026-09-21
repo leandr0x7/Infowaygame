@@ -61,6 +61,7 @@ Os alunos podem escolher por qual assunto querem navegar dentro destas 7 trilhas
 
 ### PWA — aviso para instalar no celular
 
+- **Nome do app:** `InfoPlay` (`public/manifest.json` `name`/`short_name`, `applicationName` e `appleWebApp.title`). Não usar Infoway Duolingo.
 - Detectar se o jogo já está instalado: `display-mode: standalone` / `navigator.standalone` (abre pelo ícone), evento `appinstalled`, e `getInstalledRelatedApps` quando o Chrome expõe.
 - Quem **já instalou** não vê o aviso. Quem abre no navegador do celular e **ainda não instalou** vê o modal (`InstallAppPrompt`) no login e no app.
 - **Agora não** esconde só nesta sessão (`sessionStorage`). Na próxima abertura, o aviso volta se ainda não estiver instalado.

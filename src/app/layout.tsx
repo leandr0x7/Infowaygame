@@ -14,14 +14,15 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Infoway — Aprenda Informática",
+  title: "InfoPlay — Aprenda Informática",
+  applicationName: "InfoPlay",
   description:
     "Plataforma gamificada de ensino de informática para alunos da escola",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "Infoway",
+    title: "InfoPlay",
   },
   icons: {
     icon: [

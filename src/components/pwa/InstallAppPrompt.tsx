@@ -49,7 +49,7 @@ export function InstallAppPrompt({ blocked = false }: InstallAppPromptProps) {
               id="install-app-title"
               className="text-lg font-black text-foreground"
             >
-              Instale o Infoway
+              Instale o InfoPlay
             </h2>
             <p className="mt-1 text-sm text-muted">
               Com o app na tela inicial, o jogo abre mais rápido e sem a barra

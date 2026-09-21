@@ -10,7 +10,7 @@ export default function AuthLayout({
       <InstallAppPrompt />
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-black text-accent mb-2">Infoway</h1>
+          <h1 className="text-3xl font-black text-accent mb-2">InfoPlay</h1>
           <p className="text-muted text-sm">
             Aprenda informática de forma divertida
           </p>

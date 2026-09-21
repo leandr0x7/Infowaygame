@@ -132,7 +132,7 @@ export function AuthGuard({ children }: AuthGuardProps) {
       <Card className="my-8 space-y-4 p-6 text-center">
         <h1 className="text-lg font-bold">Sessão expirada</h1>
         <p className="text-sm text-muted">
-          Faça login para continuar usando o Infoway.
+          Faça login para continuar usando o InfoPlay.
         </p>
         <a href="/auth/signout" className="block w-full">
           <Button type="button" variant="duolingo" fullWidth>
