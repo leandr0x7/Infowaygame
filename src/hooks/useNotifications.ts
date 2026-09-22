@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { RealtimeChannel } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/client";
 import type { Notificacao } from "@/types/database";
+import { isNotificacaoImportante } from "@/lib/notifications/importance";
 
 export function useNotifications() {
   const [items, setItems] = useState<Notificacao[]>([]);
@@ -17,7 +18,7 @@ export function useNotifications() {
       .from("notificacoes")
       .select("*")
       .order("created_at", { ascending: false })
-      .limit(40);
+      .limit(80);
     if (data) setItems(data as Notificacao[]);
     setLoading(false);
   }, [supabase]);
@@ -74,7 +75,10 @@ export function useNotifications() {
     };
   }, [supabase, fetchItems]);
 
-  const unread = items.filter((n) => !n.lida).length;
+  const unread = items.filter(
+    (n) => !n.lida && isNotificacaoImportante(n.tipo)
+  ).length;
+  const anyUnread = items.some((n) => !n.lida);
 
   const marcarLida = useCallback(
     async (id: string) => {
@@ -123,6 +127,7 @@ export function useNotifications() {
     items,
     loading,
     unread,
+    anyUnread,
     userId,
     marcarLida,
     marcarTodasLidas,

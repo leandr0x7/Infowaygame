@@ -24,6 +24,7 @@ import { PatenteBadge } from "@/components/gamification/PatenteBadge";
 import { PatenteIcon } from "@/components/gamification/PatenteIcon";
 import { PatenteTrigger } from "@/components/gamification/PatenteTrigger";
 import { AvatarPicker } from "@/components/profile/AvatarPicker";
+import { ProfileOwnName } from "@/components/profile/ProfileOwnName";
 import { Card } from "@/components/ui/Card";
 import { staggerContainer, bounceIn, fadeInUp, feedbackSpring } from "@/lib/motion/presets";
 import type { Profile, Streak, ProgressoTrilha, Badge } from "@/types/database";
@@ -61,6 +62,7 @@ interface ProfileHeaderProps {
   isOwn?: boolean;
   turmaLabel?: string;
   onAvatarChange?: (url: string) => void;
+  onNameChange?: (nome: string) => void;
   /** Presença online (perfil de terceiros). */
   online?: boolean | null;
   lastSeenAt?: string | null;
@@ -296,6 +298,7 @@ export function ProfileHeader({
   isOwn,
   turmaLabel,
   onAvatarChange,
+  onNameChange,
   online = null,
   lastSeenAt = null,
   pontosArena,
@@ -350,7 +353,13 @@ export function ProfileHeader({
         )}
       </motion.div>
       <div className="text-center">
-        <h1 className="text-xl font-bold">{profileDisplayName(profile)}</h1>
+        {isOwn &&
+        onNameChange &&
+        (profile.role === "teacher" || profile.role === "admin") ? (
+          <ProfileOwnName profile={profile} onSaved={onNameChange} />
+        ) : (
+          <h1 className="text-xl font-bold">{profileDisplayName(profile)}</h1>
+        )}
         <p className="text-muted text-sm">@{profile.username}</p>
         {tagTexto && (
           <span

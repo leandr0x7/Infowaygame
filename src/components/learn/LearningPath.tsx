@@ -1,5 +1,6 @@
 "use client";
 
+import { useLayoutEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { LessonNode } from "./LessonNode";
 import { ModuleSectionHeader } from "./ModuleSectionHeader";
@@ -41,7 +42,28 @@ function nodeOffset(index: number): number {
   return pattern[index % pattern.length];
 }
 
+function focusLessonIndex(
+  licoes: ModuloPath["licoes"]
+): number {
+  const proxima = licoes.findIndex(
+    (l) => !l.comingSoon && l.status === "available"
+  );
+  if (proxima >= 0) return proxima;
+  for (let i = licoes.length - 1; i >= 0; i--) {
+    if (licoes[i].status === "completed") return i;
+  }
+  return -1;
+}
+
+function nodeNeedsScroll(el: HTMLElement): boolean {
+  const rect = el.getBoundingClientRect();
+  const topSafe = 104;
+  const bottomSafe = window.innerHeight - 96;
+  return rect.top < topSafe || rect.bottom > bottomSafe;
+}
+
 export function LearningPath({ modulos }: LearningPathProps) {
+  const focusRef = useRef<HTMLDivElement>(null);
   let globalLessonIndex = 0;
   let prevLessonCompleted = true;
 
@@ -50,9 +72,21 @@ export function LearningPath({ modulos }: LearningPathProps) {
   const currentGlobalIndex = allLicoes.findIndex(
     (l) => !l.comingSoon && l.status === "available"
   );
+  const focusIndex = focusLessonIndex(allLicoes);
   const completedCount = ativas.filter((l) => l.status === "completed").length;
   const ringProgress =
     ativas.length > 0 ? completedCount / ativas.length : 0;
+
+  useLayoutEffect(() => {
+    const el = focusRef.current;
+    if (!el || focusIndex < 1) return;
+    if (!nodeNeedsScroll(el)) return;
+    el.scrollIntoView({
+      block: "center",
+      inline: "nearest",
+      behavior: "auto",
+    });
+  }, [focusIndex]);
 
   return (
     <motion.div
@@ -94,17 +128,22 @@ export function LearningPath({ modulos }: LearningPathProps) {
                 return (
                   <div
                     key={licao.id}
-                    className="flex flex-col items-center w-full"
-                    style={{ transform: `translateX(${offset}px)` }}
+                    ref={gi === focusIndex ? focusRef : undefined}
+                    className="flex w-full scroll-mb-28 scroll-mt-28 flex-col items-center"
                   >
-                    {showConnector && (
-                      <VerticalConnector completed={connectorDone} />
-                    )}
-                    <LessonNode
-                      licao={licao}
-                      isCurrent={isCurrent}
-                      ringProgress={Math.max(ringProgress, 0.12)}
-                    />
+                    <div
+                      className="flex w-full flex-col items-center"
+                      style={{ transform: `translateX(${offset}px)` }}
+                    >
+                      {showConnector && (
+                        <VerticalConnector completed={connectorDone} />
+                      )}
+                      <LessonNode
+                        licao={licao}
+                        isCurrent={isCurrent}
+                        ringProgress={Math.max(ringProgress, 0.12)}
+                      />
+                    </div>
                   </div>
                 );
               })}

@@ -32,6 +32,7 @@ interface ArenaCompetitiveResultProps {
   result: ArenaCompetitiveResultData;
   isTop3Global?: boolean;
   review?: ArenaReviewItem[];
+  semLimiteDiario?: boolean;
   onContinue: () => void;
 }
 
@@ -39,6 +40,7 @@ export function ArenaCompetitiveResult({
   result,
   isTop3Global = false,
   review = [],
+  semLimiteDiario = false,
   onContinue,
 }: ArenaCompetitiveResultProps) {
   const { playComplete, playStreak } = useSounds();
@@ -84,7 +86,10 @@ export function ArenaCompetitiveResult({
           <p className="text-xs text-red-400 mt-2">
             Você saiu antes de terminar e perdeu{" "}
             {result.penalidade_abandono ?? Math.abs(result.pontos_rodada)} pontos.
-            Essa tentativa conta como uma das suas 3 rodadas de hoje.
+            Essa tentativa conta no ranking
+            {semLimiteDiario
+              ? " (sem limite diário)."
+              : " e como uma das suas 3 rodadas de hoje."}
           </p>
         ) : (
           <p className="text-xs text-muted mt-2">

@@ -27,6 +27,7 @@ import { ArenaFocusShell } from "@/components/arena/ArenaFocusShell";
 import { useArenaFocusSession } from "@/contexts/ArenaFocusContext";
 import { ArenaDueloCountdown } from "@/components/arena/ArenaDueloCountdown";
 import { ArenaCompeticaoRegrasCard } from "@/components/arena/ArenaCompeticaoRegrasCard";
+import { useProfile } from "@/hooks/useProfile";
 import {
   ArenaCompetitiveResult,
   type ArenaCompetitiveResultData,
@@ -40,6 +41,9 @@ export function ArenaCompeticaoGame() {
   const router = useRouter();
   const { data: ranking, loading: rankingLoading, refresh: refreshRanking } =
     useArenaRanking();
+  const { profile } = useProfile();
+  const semLimiteDiario =
+    profile?.role === "teacher" || profile?.role === "admin";
 
   const acertosRef = useRef(0);
   const historicoRef = useRef<ArenaReviewItem[]>([]);
@@ -455,6 +459,7 @@ export function ArenaCompeticaoGame() {
           result={resultadoComp}
           isTop3Global={(ranking?.posicao ?? 99) <= 3}
           review={historicoRodada}
+          semLimiteDiario={semLimiteDiario}
           onContinue={voltarMenu}
         />
       </div>
@@ -484,7 +489,11 @@ export function ArenaCompeticaoGame() {
     const progress = ((index + 1) / total) * 100;
 
     if (qComp) {
-      const previewPontos = calcArenaPontos(qComp.dificuldade, true);
+      const previewPontos = calcArenaPontos(
+        qComp.dificuldade,
+        true,
+        pontosTemporada
+      );
 
       return (
         <ArenaFocusShell active>
@@ -662,7 +671,9 @@ export function ArenaCompeticaoGame() {
           </div>
           <h2 className="font-bold text-lg">Rodada competitiva</h2>
           <p className="text-xs text-muted px-2">
-            {`8 questões · fácil/médio até ${ARENA_COMPETICAO_AVANCADO_MIN_PA} PA · redes e textão após ${ARENA_ENUNCIADO_GRANDE_MIN_PA} · até 3 rodadas por dia`}
+            {semLimiteDiario
+              ? `8 questões · fácil/médio até ${ARENA_COMPETICAO_AVANCADO_MIN_PA} PA · redes e textão após ${ARENA_ENUNCIADO_GRANDE_MIN_PA} · sem limite de rodadas`
+              : `8 questões · fácil/médio até ${ARENA_COMPETICAO_AVANCADO_MIN_PA} PA · redes e textão após ${ARENA_ENUNCIADO_GRANDE_MIN_PA} · até 3 rodadas por dia`}
           </p>
         </div>
 

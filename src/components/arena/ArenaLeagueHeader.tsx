@@ -3,6 +3,7 @@
 import { Card } from "@/components/ui/Card";
 import { PatenteBadge } from "@/components/gamification/PatenteBadge";
 import { getPatente, proximaPatente, DESAFIANTE_MIN_PA } from "@/lib/gamification/patentes";
+import { useProfile } from "@/hooks/useProfile";
 import type { ArenaRankingState } from "@/hooks/useArenaRanking";
 
 interface ArenaLeagueHeaderProps {
@@ -11,6 +12,10 @@ interface ArenaLeagueHeaderProps {
 }
 
 export function ArenaLeagueHeader({ ranking, loading }: ArenaLeagueHeaderProps) {
+  const { profile } = useProfile();
+  const semLimite =
+    profile?.role === "teacher" || profile?.role === "admin";
+
   if (loading) {
     return (
       <Card className="animate-pulse h-24 bg-surface-elevated">
@@ -77,7 +82,9 @@ export function ArenaLeagueHeader({ ranking, loading }: ArenaLeagueHeaderProps) 
           <p className="font-medium text-foreground">Sua temporada</p>
           {ranking.partidas_hoje != null && (
             <p className="mt-1">
-              {ranking.partidas_hoje} de 3 rodadas jogadas hoje
+              {semLimite
+                ? `${ranking.partidas_hoje} rodada${ranking.partidas_hoje === 1 ? "" : "s"} hoje · sem limite`
+                : `${ranking.partidas_hoje} de 3 rodadas jogadas hoje`}
             </p>
           )}
         </div>

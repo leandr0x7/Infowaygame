@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { profilePublicName } from "@/lib/profile/display-name";
 import { censurarTextoChat } from "@/lib/social/chat-filter";
+import { useKeyboardInset } from "@/hooks/useKeyboardOpen";
 import type { AmigoComRanking } from "@/types/arena-duelo";
 
 interface Mensagem {
@@ -85,8 +86,12 @@ export function AmigoChat({
   const [apagando, setApagando] = useState(false);
 
   const scrollRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const stickToBottomRef = useRef(true);
   const isInitialScrollRef = useRef(true);
+  const keyboardInset = useKeyboardInset();
+  const [inputFocused, setInputFocused] = useState(false);
+  const composing = inputFocused && keyboardInset > 80;
   const mensagensByAmigoRef = useRef(mensagensByAmigo);
   mensagensByAmigoRef.current = mensagensByAmigo;
   const onMessagesReadRef = useRef(onMessagesRead);
@@ -178,6 +183,9 @@ export function AmigoChat({
       .select("id");
 
     if (marked && marked.length > 0) onMessagesReadRef.current?.();
+    await supabase.rpc("marcar_notificacoes_mensagem_lidas", {
+      p_remetente_id: amigoId,
+    });
   }, [supabase, currentUserId, amigoId]);
 
   useEffect(() => {
@@ -218,6 +226,9 @@ export function AmigoChat({
               .update({ lida: true })
               .eq("id", msg.id)
               .then(() => onMessagesReadRef.current?.());
+            void supabase.rpc("marcar_notificacoes_mensagem_lidas", {
+              p_remetente_id: amigoId,
+            });
           }
         }
       )
@@ -288,7 +299,7 @@ export function AmigoChat({
       : "smooth";
     isInitialScrollRef.current = false;
     requestAnimationFrame(() => scrollToBottom(behavior));
-  }, [mensagens, amigoId, scrollToBottom]);
+  }, [mensagens, amigoId, composing, keyboardInset, scrollToBottom]);
 
   function handleSelectAmigo(nextId: string | null) {
     setAmigoId(nextId);
@@ -414,7 +425,24 @@ export function AmigoChat({
     );
 
   return (
-    <Card className="flex flex-col overflow-hidden p-0">
+    <>
+      {composing ? <div className="h-[28rem]" aria-hidden /> : null}
+      <div
+        className={
+          composing
+            ? "fixed z-[55] left-1/2 flex w-[min(100%-2rem,32rem)] -translate-x-1/2 flex-col"
+            : undefined
+        }
+        style={
+          composing
+            ? {
+                top: "calc(var(--top-stats-bar-height) + env(safe-area-inset-top, 0px) + 0.35rem)",
+                bottom: keyboardInset,
+              }
+            : undefined
+        }
+      >
+        <Card className="flex h-full min-h-0 flex-col overflow-hidden p-0">
       <div className="border-b border-surface-border p-3 space-y-2 shrink-0">
         <p className="text-sm font-bold">
           {hideDropdown && amigo
@@ -439,7 +467,9 @@ export function AmigoChat({
       <div
         ref={scrollRef}
         onScroll={handleScroll}
-        className="h-72 overflow-y-auto overflow-x-hidden p-3 space-y-2 bg-surface-elevated/30"
+        className={`${
+          composing ? "min-h-0 flex-1" : "h-72"
+        } overflow-y-auto overflow-x-hidden p-3 space-y-2 bg-surface-elevated/30`}
       >
         {bootstrapping ? (
           <div className="flex h-full items-center justify-center">
@@ -513,11 +543,25 @@ export function AmigoChat({
         className="flex gap-2 border-t border-surface-border p-3 shrink-0"
       >
         <input
+          ref={inputRef}
           type="text"
           value={texto}
           onChange={(e) => setTexto(e.target.value)}
+          onFocus={() => {
+            setInputFocused(true);
+            stickToBottomRef.current = true;
+            requestAnimationFrame(() => scrollToBottom("auto"));
+          }}
+          onBlur={() => {
+            window.setTimeout(() => {
+              if (document.activeElement !== inputRef.current) {
+                setInputFocused(false);
+              }
+            }, 80);
+          }}
           placeholder="Digite uma mensagem..."
           maxLength={2000}
+          enterKeyHint="send"
           className="flex-1 rounded-lg border border-surface-border bg-surface-elevated px-3 py-2 text-sm"
         />
         <Button type="submit" disabled={enviando || !texto.trim()}>
@@ -536,7 +580,9 @@ export function AmigoChat({
         onCancel={() => {
           if (!apagando) setApagarId(null);
         }}
-      />
-    </Card>
+        />
+        </Card>
+      </div>
+    </>
   );
 }

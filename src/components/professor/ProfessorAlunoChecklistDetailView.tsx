@@ -2,8 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Check, ChevronDown, ChevronRight, X } from "lucide-react";
 import { Card } from "@/components/ui/Card";
+import {
+  ProfessorMarcarEntregaDialog,
+  type ProfessorMarcarEntregaTarget,
+} from "@/components/professor/ProfessorMarcarEntregaDialog";
 import type { ProfessorAlunoChecklistDetail } from "@/lib/data/professor-alunos-checklist";
 
 type Props = {
@@ -15,14 +20,36 @@ export function ProfessorAlunoChecklistDetailView({
   data,
   initialAtividadeId,
 }: Props) {
+  const router = useRouter();
   const { aluno, gruposPorMateria, respostasPorAtividade } = data;
   const nome = aluno.display_name?.trim() || aluno.username || "Aluno";
   const initial = (nome[0] ?? "?").toUpperCase();
+  const [marcados, setMarcados] = useState<Record<string, true>>({});
+  const [pendente, setPendente] =
+    useState<ProfessorMarcarEntregaTarget | null>(null);
   const [abertaId, setAbertaId] = useState<string | null>(
     initialAtividadeId && aluno.porAtividade[initialAtividadeId]
       ? initialAtividadeId
       : null
   );
+
+  function estaEntregue(atividadeId: string) {
+    return (
+      Boolean(aluno.porAtividade[atividadeId]) || Boolean(marcados[atividadeId])
+    );
+  }
+
+  const extra = gruposPorMateria.reduce(
+    (n, g) =>
+      n +
+      g.atividades.filter((a) => marcados[a.id] && !aluno.porAtividade[a.id])
+        .length,
+    0
+  );
+  const entregues = aluno.entregues + extra;
+  const percentual = aluno.total
+    ? Math.round((entregues / aluno.total) * 100)
+    : 0;
 
   return (
     <div className="space-y-6">
@@ -50,17 +77,17 @@ export function ProfessorAlunoChecklistDetailView({
           <div>
             <p className="text-sm font-semibold">Progresso em atividades</p>
             <p className="text-xs text-muted">
-              {aluno.entregues} de {aluno.total} atividades entregues
+              {entregues} de {aluno.total} atividades entregues
             </p>
           </div>
           <span className="text-lg font-bold tabular-nums text-accent">
-            {aluno.percentual}%
+            {percentual}%
           </span>
         </div>
         <div className="h-2.5 rounded-full bg-surface-border overflow-hidden">
           <div
             className="h-full bg-accent transition-all"
-            style={{ width: `${aluno.percentual}%` }}
+            style={{ width: `${percentual}%` }}
           />
         </div>
       </Card>
@@ -68,8 +95,9 @@ export function ProfessorAlunoChecklistDetailView({
       <div>
         <h3 className="text-lg font-bold mb-1">Checklist de Atividades</h3>
         <p className="text-sm text-muted mb-4">
-          Verde = concluída · vazio = pendente (somente atividades, sem Arena).
-          Toque numa atividade feita para ver as respostas.
+          Verde = concluída · X cinza = pendente (somente atividades, sem Arena).
+          Toque numa feita para ver as respostas. No pendente, confirme a
+          entrega manual.
         </p>
 
         {gruposPorMateria.length === 0 ? (
@@ -98,7 +126,7 @@ export function ProfessorAlunoChecklistDetailView({
                 </div>
                 <ul className="space-y-2">
                   {grupo.atividades.map((a) => {
-                    const ok = aluno.porAtividade[a.id];
+                    const ok = estaEntregue(a.id);
                     const aberta = abertaId === a.id;
                     const respostas = respostasPorAtividade[a.id] ?? [];
 
@@ -154,10 +182,21 @@ export function ProfessorAlunoChecklistDetailView({
                               </span>
                             </button>
                           ) : (
-                            <div className="flex items-center gap-3 p-3">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setPendente({
+                                  alunoId: aluno.id,
+                                  alunoNome: nome,
+                                  atividadeId: a.id,
+                                  atividadeLabel: `${grupo.label} · ATV ${a.aula_na_materia} — ${a.titulo}`,
+                                })
+                              }
+                              className="flex w-full items-center gap-3 p-3 text-left hover:bg-surface-border/20 transition-colors"
+                            >
                               <span
                                 className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-surface-elevated text-muted/50 border border-surface-border"
-                                title="Pendente"
+                                title="Pendente — clicar para confirmar entrega"
                               >
                                 <X size={16} />
                               </span>
@@ -172,13 +211,13 @@ export function ProfessorAlunoChecklistDetailView({
                                 <p className="text-[11px] text-muted">
                                   {a.total_questoes} questão
                                   {a.total_questoes !== 1 ? "ões" : ""}
-                                  {" · não entregue"}
+                                  {" · não entregue · tocar para marcar"}
                                 </p>
                               </div>
                               <span className="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full bg-surface-border/60 text-muted">
                                 Pendente
                               </span>
-                            </div>
+                            </button>
                           )}
 
                           {ok && aberta && (
@@ -221,6 +260,15 @@ export function ProfessorAlunoChecklistDetailView({
         </Link>{" "}
         na aba Atividades.
       </p>
+
+      <ProfessorMarcarEntregaDialog
+        target={pendente}
+        onClose={() => setPendente(null)}
+        onMarked={(t) => {
+          setMarcados((prev) => ({ ...prev, [t.atividadeId]: true }));
+          router.refresh();
+        }}
+      />
     </div>
   );
 }

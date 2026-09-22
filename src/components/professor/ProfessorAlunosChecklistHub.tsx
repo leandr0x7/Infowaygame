@@ -2,8 +2,13 @@
 
 import { Fragment, useMemo, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Check, X } from "lucide-react";
 import { Card } from "@/components/ui/Card";
+import {
+  ProfessorMarcarEntregaDialog,
+  type ProfessorMarcarEntregaTarget,
+} from "@/components/professor/ProfessorMarcarEntregaDialog";
 import type {
   AtividadeEnviadaRecente,
   ProfessorAlunoChecklistItem,
@@ -59,7 +64,41 @@ export function ProfessorAlunosChecklistHub({
   alunos,
   recentes,
 }: Props) {
+  const router = useRouter();
   const [turmaId, setTurmaId] = useState("");
+  const [marcados, setMarcados] = useState<Record<string, true>>({});
+  const [pendente, setPendente] =
+    useState<ProfessorMarcarEntregaTarget | null>(null);
+
+  function chaveMarca(alunoId: string, atividadeId: string) {
+    return `${alunoId}:${atividadeId}`;
+  }
+
+  function estaEntregue(
+    aluno: ProfessorAlunoChecklistItem,
+    atividadeId: string
+  ) {
+    return (
+      Boolean(aluno.porAtividade[atividadeId]) ||
+      Boolean(marcados[chaveMarca(aluno.id, atividadeId)])
+    );
+  }
+
+  function statsAluno(aluno: ProfessorAlunoChecklistItem) {
+    let extra = 0;
+    for (const g of gruposPorMateria) {
+      for (const a of g.atividades) {
+        if (marcados[chaveMarca(aluno.id, a.id)] && !aluno.porAtividade[a.id]) {
+          extra += 1;
+        }
+      }
+    }
+    const entregues = aluno.entregues + extra;
+    const percentual = aluno.total
+      ? Math.round((entregues / aluno.total) * 100)
+      : 0;
+    return { entregues, percentual };
+  }
 
   const totalAtividades = useMemo(
     () => gruposPorMateria.reduce((n, g) => n + g.atividades.length, 0),
@@ -163,7 +202,8 @@ export function ProfessorAlunosChecklistHub({
         <h2 className="text-2xl font-bold">Checklist de Atividades</h2>
         <p className="text-sm text-muted mt-1">
           Acompanhe as atividades concluídas por aluno. O nome fica na faixa
-          acima dos checks; clique no perfil para ver o checklist completo.
+          acima dos checks. Clique no X cinza para confirmar que o aluno
+          entregou aquela atividade. Check verde já está entregue.
         </p>
       </div>
 
@@ -251,6 +291,7 @@ export function ProfessorAlunosChecklistHub({
                   </thead>
                   <tbody>
                     {lista.map((aluno) => {
+                      const stats = statsAluno(aluno);
                       return (
                         <Fragment key={aluno.id}>
                           <tr>
@@ -281,11 +322,11 @@ export function ProfessorAlunosChecklistHub({
                                   <span className="h-1.5 w-16 rounded-full bg-surface-border overflow-hidden">
                                     <span
                                       className="block h-full bg-accent"
-                                      style={{ width: `${aluno.percentual}%` }}
+                                      style={{ width: `${stats.percentual}%` }}
                                     />
                                   </span>
                                   <span className="text-[11px] font-semibold tabular-nums text-muted whitespace-nowrap">
-                                    {aluno.percentual}% · {aluno.entregues}/
+                                    {stats.percentual}% · {stats.entregues}/
                                     {aluno.total}
                                   </span>
                                 </span>
@@ -301,30 +342,38 @@ export function ProfessorAlunosChecklistHub({
                                   </td>
                                 ) : null}
                                 {grupo.atividades.map((a) => {
-                                  const ok = aluno.porAtividade[a.id];
+                                  const ok = estaEntregue(aluno, a.id);
+                                  const label = `${grupo.label} · ATV ${a.aula_na_materia} — ${a.titulo}`;
                                   return (
                                     <td
                                       key={a.id}
                                       className="px-2 py-2.5 text-center"
                                     >
-                                      <span
-                                        title={
-                                          ok
-                                            ? `${grupo.label} · ${a.titulo} — concluída`
-                                            : `${grupo.label} · ${a.titulo} — pendente`
-                                        }
-                                        className={`inline-flex size-7 items-center justify-center rounded-md ${
-                                          ok
-                                            ? "bg-green-500/20 text-green-400"
-                                            : "bg-surface-elevated text-muted/50 border border-surface-border/80"
-                                        }`}
-                                      >
-                                        {ok ? (
+                                      {ok ? (
+                                        <span
+                                          title={`${label} — entregue`}
+                                          className="inline-flex size-7 items-center justify-center rounded-md bg-green-500/20 text-green-400"
+                                        >
                                           <Check size={14} strokeWidth={3} />
-                                        ) : (
+                                        </span>
+                                      ) : (
+                                        <button
+                                          type="button"
+                                          title={`${label} — pendente. Clique para confirmar entrega`}
+                                          aria-label={`Marcar entrega de ${alunoNome(aluno)} em ${label}`}
+                                          className="inline-flex size-7 items-center justify-center rounded-md bg-surface-elevated text-muted/50 border border-surface-border/80 hover:border-accent hover:text-accent hover:bg-accent/10 transition-colors"
+                                          onClick={() =>
+                                            setPendente({
+                                              alunoId: aluno.id,
+                                              alunoNome: alunoNome(aluno),
+                                              atividadeId: a.id,
+                                              atividadeLabel: label,
+                                            })
+                                          }
+                                        >
                                           <X size={12} />
-                                        )}
-                                      </span>
+                                        </button>
+                                      )}
                                     </td>
                                   );
                                 })}
@@ -341,6 +390,18 @@ export function ProfessorAlunosChecklistHub({
           </section>
         ))
       )}
+
+      <ProfessorMarcarEntregaDialog
+        target={pendente}
+        onClose={() => setPendente(null)}
+        onMarked={(t) => {
+          setMarcados((prev) => ({
+            ...prev,
+            [chaveMarca(t.alunoId, t.atividadeId)]: true,
+          }));
+          router.refresh();
+        }}
+      />
     </div>
   );
 }

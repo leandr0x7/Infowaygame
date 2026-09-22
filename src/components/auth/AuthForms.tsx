@@ -197,7 +197,9 @@ export function LoginForm({
   return (
 
     <Card>
-
+      <h2 className="text-center text-xl font-black text-accent mb-1">
+        InfoPlay
+      </h2>
       <p className="text-sm text-center text-muted mb-2">
         Entrando como{" "}
         <span className="font-medium text-foreground">
@@ -403,6 +405,9 @@ export function TeacherCadastroForm({
 
   return (
     <Card>
+      <h2 className="text-center text-xl font-black text-accent mb-1">
+        InfoPlay
+      </h2>
       <p className="text-sm text-center text-muted mb-2">
         Cadastro de <span className="font-medium text-foreground">Professor</span>
       </p>
@@ -977,7 +982,9 @@ function StudentCadastroForm({ supabaseUrl, supabaseAnonKey }: SupabaseConfig) {
   return (
 
     <Card>
-
+      <h2 className="text-center text-xl font-black text-accent mb-1">
+        InfoPlay
+      </h2>
       <p className="text-sm text-center text-muted mb-2">
         Cadastro de <span className="font-medium text-foreground">Aluno</span>
       </p>

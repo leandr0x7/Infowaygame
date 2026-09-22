@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { isDiaStreakAtRisk, diasStreakAtivos } from "@/lib/gamification/streak";
@@ -153,7 +153,9 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
           isImmersive ? "fixed inset-0 z-30 overflow-hidden" : ""
         }`}
       >
-        <GlobalSocialOverlays />
+        <Suspense fallback={null}>
+          <GlobalSocialOverlays />
+        </Suspense>
         <StreakAlertToast
           visible={streakAtRisk && !hideChrome}
           streak={streak}

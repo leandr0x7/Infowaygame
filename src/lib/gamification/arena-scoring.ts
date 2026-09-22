@@ -81,12 +81,33 @@ export function arenaTempoMaxSeg(
   return ARENA_TEMPO_MAX[dificuldade] ?? ARENA_TEMPO_PADRAO;
 }
 
-/** Pontos por acerto conforme dificuldade cadastrada. */
+/** Pontos por acerto a partir de Diamante I (1200 PA). */
 export const ARENA_ACERTO: Record<Dificuldade, number> = {
   basico: 2,
   intermediario: 3,
   avancado: 5,
 };
+
+/** Pontos por acerto até Platina (antes de Diamante I). */
+export const ARENA_ACERTO_BOOST: Record<Dificuldade, number> = {
+  basico: 6,
+  intermediario: 8,
+  avancado: 10,
+};
+
+/** Início de Diamante I — daqui em diante vale ARENA_ACERTO. */
+export const ARENA_ACERTO_BOOST_ATE_PA = 1200;
+
+export function arenaAcertoPts(
+  dificuldade: Dificuldade,
+  pontosTemporada = 0
+): number {
+  const tabela =
+    pontosTemporada < ARENA_ACERTO_BOOST_ATE_PA
+      ? ARENA_ACERTO_BOOST
+      : ARENA_ACERTO;
+  return tabela[dificuldade] ?? (pontosTemporada < ARENA_ACERTO_BOOST_ATE_PA ? 6 : 2);
+}
 
 /** Penalidade por erro ou timeout (fácil mais severo; difícil mais leve). */
 export const ARENA_ERRO: Record<Dificuldade, number> = {
@@ -118,10 +139,11 @@ export const ARENA_BONUS_GABARITO = 3;
 /** Espelha arena_calc_pontos no Postgres (preview local — Competição). */
 export function calcArenaPontos(
   dificuldade: Dificuldade,
-  correta: boolean
+  correta: boolean,
+  pontosTemporada = 0
 ): number {
   return correta
-    ? (ARENA_ACERTO[dificuldade] ?? 2)
+    ? arenaAcertoPts(dificuldade, pontosTemporada)
     : (ARENA_ERRO[dificuldade] ?? -3);
 }
 

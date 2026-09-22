@@ -317,6 +317,9 @@ export function StudentCadastroWizard({
 
   return (
     <Card>
+      <h2 className="text-center text-xl font-black text-accent mb-1">
+        InfoPlay
+      </h2>
       <p className="text-sm text-center text-muted mb-3">
         Cadastro de{" "}
         <span className="font-medium text-foreground">Aluno</span>

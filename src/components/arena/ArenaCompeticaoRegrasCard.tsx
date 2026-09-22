@@ -7,6 +7,8 @@ import { ChevronDown } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import {
   ARENA_ACERTO,
+  ARENA_ACERTO_BOOST,
+  ARENA_ACERTO_BOOST_ATE_PA,
   ARENA_ERRO,
   ARENA_BONUS_GABARITO,
   ARENA_ENUNCIADO_GRANDE_MIN_PA,
@@ -18,22 +20,22 @@ const GANHA = [
     icon: Target,
     titulo: "Acertar a questão",
     texto:
-      "Cada questão vale pontos conforme a dificuldade cadastrada no banco — os pontos vêm só das respostas.",
-    destaque: `Fácil +${ARENA_ACERTO.basico} · Média +${ARENA_ACERTO.intermediario} · Difícil +${ARENA_ACERTO.avancado} pts`,
+      `Até Platina (antes de ${ARENA_ACERTO_BOOST_ATE_PA} PA / Diamante) cada acerto vale mais, para os primeiros rankings não ficarem tão duros. Em Diamante volta o valor normal.`,
+    destaque: `Até Platina: fácil +${ARENA_ACERTO_BOOST.basico} · média +${ARENA_ACERTO_BOOST.intermediario} · difícil +${ARENA_ACERTO_BOOST.avancado}. Diamante+: +${ARENA_ACERTO.basico} · +${ARENA_ACERTO.intermediario} · +${ARENA_ACERTO.avancado}`,
   },
   {
     icon: Trophy,
     titulo: "Gabaritar a rodada (8/8)",
     texto:
       "Se acertar todas as 8 questões da partida, você ganha um bônus extra no final.",
-    destaque: `+${ARENA_BONUS_GABARITO} pts de bônus (ex.: rodada perfeita ≈ 25 PA)`,
+    destaque: `+${ARENA_BONUS_GABARITO} pts de bônus no fim da rodada perfeita`,
   },
   {
     icon: Trophy,
     titulo: "Até 3 rodadas por dia",
     texto:
-      "Você pode jogar até 3 rodadas por dia. Os pontos de cada uma somam no ranking da temporada.",
-    destaque: "Quanto mais você joga (até o limite), mais pontos acumula!",
+      "Alunos podem jogar até 3 rodadas por dia. Professor e admin jogam à vontade, sem esse teto. Os pontos de cada rodada somam no ranking da temporada.",
+    destaque: "Aluno: 3/dia · Professor e admin: sem limite",
   },
   {
     icon: Target,
@@ -82,7 +84,7 @@ const PERDE = [
     icon: DoorOpen,
     titulo: "Abandonar a rodada",
     texto:
-      "Sair no meio da partida (botão voltar ou fechar a página) desconta pontos e gasta uma das suas 3 rodadas do dia.",
+      "Sair no meio da partida (botão voltar ou fechar a página) desconta pontos. Para o aluno, também gasta uma das 3 rodadas do dia.",
     destaque: "−25 pts na temporada",
   },
   {

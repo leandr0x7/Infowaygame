@@ -1,9 +1,39 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Gamepad2 } from "lucide-react";
+import { ARCADE_GAMES } from "@/lib/games/arcade-catalog";
 import { springBounce } from "@/lib/motion/presets";
+
+const PREVIEW_GAMES = ARCADE_GAMES.filter((g) => g.thumbUrl).slice(0, 4);
+
+function DiversaoGameIcons() {
+  return (
+    <div
+      className="grid h-[72px] w-[72px] shrink-0 grid-cols-2 grid-rows-2 gap-0.5 overflow-hidden rounded-xl bg-violet-950/80 p-0.5 ring-2 ring-violet-400/60"
+      aria-hidden
+    >
+      {PREVIEW_GAMES.map((g) => (
+        <div
+          key={g.id}
+          className="relative overflow-hidden rounded-[6px] bg-violet-900/80"
+        >
+          {g.thumbUrl ? (
+            <Image
+              src={g.thumbUrl}
+              alt=""
+              fill
+              unoptimized
+              className="object-cover"
+              sizes="36px"
+            />
+          ) : null}
+        </div>
+      ))}
+    </div>
+  );
+}
 
 /** Card retangular no hub da Arena — abre `/pratica/diversao`. */
 export function ArenaDiversaoCard() {
@@ -31,11 +61,11 @@ export function ArenaDiversaoCard() {
 
         <div className="relative flex items-center gap-4">
           <motion.div
-            animate={{ scale: [1, 1.07, 1] }}
+            animate={{ scale: [1, 1.04, 1] }}
             transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-            className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-violet-500/25 ring-2 ring-violet-400/60"
+            className="shrink-0"
           >
-            <Gamepad2 size={32} className="text-violet-300" strokeWidth={2.25} />
+            <DiversaoGameIcons />
           </motion.div>
 
           <div className="min-w-0 flex-1">

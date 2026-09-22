@@ -31,9 +31,9 @@ Os alunos podem escolher por qual assunto querem navegar dentro destas 7 trilhas
 
 | Modo | Regra de conteúdo | Regra de filtro |
 | :--- | :--- | :--- |
-| **Aprender — Trilhas** | Sequencial por lição | Fixo por lição. Ordem: Básico → Avançado |
+| **Aprender — Trilhas** | Sequencial por lição | Fixo por lição. Ordem: Básico → Avançado. Ao abrir uma trilha, o caminho já posiciona na próxima lição disponível (ou na última concluída se a trilha estiver 100%). |
 | **Aprender — Computador Online** | Prática hands-on + Word livre | Hub com **Atividades com computador** (7 assuntos, `pratica_windows`) e **Word Online** (documentos livres). `pratica_windows` nunca entra na Arena. |
-| **Competição** | Global aleatório sem reposição até esgotar | Puxa **apenas** as 7 trilhas essenciais (Fase 1). Nível misto. Cada aluno tem um ciclo “riscado” (`arena_competicao_visto`). Com menos de **500 PA** (`arena_competicao_avancado_min_pa`): só fácil e médio. Com menos de **1000 PA**: 8 mistas (sem redes e **sem enunciados grandes**). Com **1000 PA ou mais** (`arena_competicao_redes_min_pa`): 7 mistas + 1 redes (Q8); enunciados longos voltam a entrar. Quando o pool acaba, o riscado daquele pool reseta e recomeça. |
+| **Competição** | Global aleatório sem reposição até esgotar | Puxa **apenas** as 7 trilhas essenciais (Fase 1). Nível misto. Cada aluno tem um ciclo “riscado” (`arena_competicao_visto`). Com menos de **500 PA** (`arena_competicao_avancado_min_pa`): só fácil e médio. Com menos de **1000 PA**: 8 mistas (sem redes e **sem enunciados grandes**). Com **1000 PA ou mais** (`arena_competicao_redes_min_pa`): 7 mistas + 1 redes (Q8); enunciados longos voltam a entrar. Quando o pool acaba, o riscado daquele pool reseta e recomeça. **PA por acerto:** até Diamante I (1200 PA, inclui Platina) fácil +6 / média +8 / difícil +10; a partir de Diamante volta +2 / +3 / +5. Erros seguem −3 / −2 / −1. **Limite diário:** aluno 3 rodadas; `teacher` e `admin` sem teto (`is_teacher_or_admin` em `iniciar_arena_competitiva`). |
 | **Treino** | Global aleatório | Filtra pelo nível de dificuldade escolhido pelo aluno. **Básico** nunca puxa enunciado grande. Abaixo de **1000 PA**, Treino misto/médio/difícil também exclui textão. |
 | **Duelo** | Por assunto escolhido | Puxa 8 questões aleatórias da trilha selecionada. Enunciado grande só se **os dois** tiverem ≥ **1000 PA**; no filtro Básico, nunca. |
 
@@ -58,6 +58,13 @@ Os alunos podem escolher por qual assunto querem navegar dentro destas 7 trilhas
 - **Simulador Word (Atividades com computador):** `mode: "word"` em `pratica_windows`. Editor guiado com vitória. **Não entra na Arena.**
 - **Word Online:** tabela `documentos_word` (RLS do próprio aluno). Folha sempre em papel (**A4** padrão; Carta, Ofício, A5, A3). No celular a altura da folha segue a proporção do papel (não `vh`/`mm` misturados). Guia **Início** compacta (fonte, N/I/S, tachado, sobrescrito, efeitos de texto, cor, bordas, biblioteca de marcadores, alinhamento, espaçamento, estilos com **Subtítulo** e **Criar um estilo**). Guia **Design** no modelo Word: **Temas** (grade Office), **Cores**, **Fontes**, espaçamento entre parágrafos, efeitos, definir como padrão; **Plano de Fundo da Página** (marca-d'água, cor, bordas). Guia **Referência** com **Sumário**, **Notas de Rodapé**, **Citações e Bibliografia** (APA/ABNT/MLA, fontes no navegador) e **Legendas**. Guia **Revisão** com ortografia, sinônimos, contagem, ler em voz alta, acessibilidade, idioma, comentários, marcação/controle, comparar, proteger e tinta. Negrito e formatação de texto só no trecho selecionado; sem seleção mostra “Selecione o que quer alterar.” Clique numa imagem abre a guia **Formatar imagem** (redimensionar, quebra de texto incl. **justa**/frente/atrás, avançar/recuar, estilos rápidos); **arrastar** a imagem reposiciona (fluxo ou livre). No **mobile**: rótulos de categoria da faixa ocultos; busca global (lupa ao lado de **Salvar**) com sugestões; nas guias com muitas ferramentas, **barra de rolagem horizontal** (estilo clássico) abaixo da faixa indica itens à esquerda/direita. Guia **Inserir**: imagens, **Páginas** (cada folha é independente: página em branco / quebra cria nova folha com **cabeçalho** e **rodapé** próprios), tabela com **grade personalizada** e **desenhar tabela**; clique na tabela abre a guia **Layout** das ferramentas de tabela (inserir/excluir linhas e colunas; botão **+** nas bordas), **cabeçalho** / **rodapé** (folha começa sem texto nem rótulos; só aparecem no **duplo clique** no topo/fundo ou em Inserir), **número de página** (da folha ativa), **letra capitular**, **formas** (retângulo, elipse, triângulo, linha) e link. **Layout** no modelo Word (setinha). Autosave na conta + botão **Salvar** no cabeçalho. Arquivo → menu estilo Backstage à esquerda. Salvar como: lista de tipos do Word (**.docx**, .doc, PDF, HTML, RTF, TXT, ODT, XML, XPS, modelos…). Sem exportar HTML cru na UI principal. Teclado virtual esconde a faixa (exceto com Arquivo aberto). App em vertical.
 - **Áreas globais:** tabela `areas_app` (Loja, **Atividades com computador**, Computador Online/Word Online, Snowboard, Clã). Coluna `modo_liberacao`: `todos` | `bloqueado` | `selecionados`. Whitelist em `areas_app_liberacao_usuario` (profile_id + chave). Helper `area_bloqueada_para(chave, profile_id)`; app usa RPC `listar_areas_app_usuario` (bloqueio efetivo por aluno). Super Painel (`/painel` → Áreas do app): **Todos** / **Bloquear** / **Selecionados** + busca via `painel_buscar_usuarios_liberacao` (aluno, professor e admin) + atalho **Liberar minha conta**. Só `is_painel_dev`. Word Online pode ficar liberado com Atividades bloqueadas (`computador_atividades`). Não mistura com `atividades` escolares nem Arena. Informática Avançada continua pela regra da Fase 1 (por aluno).
+
+### Notificações (sino + toast)
+
+- **Tipo `mensagem`:** INSERT em `mensagens_amigos` dispara `trg_notificar_mensagem_amigo`. Agrupa por remetente enquanto estiver não lida. Abrir o chat chama `marcar_notificacoes_mensagem_lidas`.
+- **Sino vermelho:** conta só tipos importantes — `ultrapassagem`, `mensagem`, `conquista`, `pedido_amizade`, `desafio_duelo`.
+- **Toast no topo:** mensagem, ultrapassagem e conquista aparecem na frente da tela (~4,5s). **Não** aparece em partida (`useIsInGameplay`). Pedido de amizade tem toast próprio; convite de duelo continua no modal.
+- **Lista `/notificacoes`:** importantes na lista principal. PA/moedas/ranking (`conquista_moedas`, `subiu_ranking`) e o resto ficam em **Pontos e avisos**, empilhados, com **Ver mais**.
 
 ### PWA — aviso para instalar no celular
 
@@ -84,12 +91,19 @@ Os alunos podem escolher por qual assunto querem navegar dentro destas 7 trilhas
 ### Super Painel — contas
 
 - **Alunos e professores:** `/painel/alunos` (`painel_listar_alunos` com `p_role` `student` | `teacher`). Edição via `painel_atualizar_aluno` (nome, @; turma só aluno). PA da temporada via `painel_set_pontos_arena` (aluno, professor e admin). Ranking do painel e do jogo (`listar_ranking_arena` / `obter_ranking_arena`) incluem aluno, professor e admin. PA nunca fica negativo (`greatest(0, …)` + `CHECK pontos_temporada >= 0`); quem zera continua visível com 0.
+- **Nome no perfil:** professor e admin editam o próprio nome no `/perfil` (lápis ao lado do nome → `atualizar_meu_nome`). Atualiza `display_name`/`nome_completo` e o `professor_nome` das turmas/alunos ligados a esse nome. Aluno não edita o nome sozinho.
 - **Exclusão:** `painel_apagar_aluno` continua só aluno (confirmação pelo @).
 
 ### Cadastro
 
 - **Aluno:** código `INFO2026` (Informática) aplicado automaticamente (`CODIGO_CADASTRO_ALUNO`). Não digita código: começa na escolha de professor, dia e horário, depois conta.
 - **Professor:** código `PROF2026` aplicado automaticamente (`CODIGO_CADASTRO_PROFESSOR`). Não digita código: começa no nome, e-mail e senha.
+
+### Atividades da apostila (turma)
+
+- **Liberar até a aula** grava `turmas.atividades_marcadas_ate` (ordem_global). Alunos atuais recebem liberação + entrega marcada.
+- **Aluno novo** na mesma turma herda o recorte (`aplicar_atividades_liberadas_da_turma` no INSERT/UPDATE de `turma_id`). Não mistura com Arena.
+- **Checklist manual:** em `/professor` (e no checklist do aluno), o professor clica no X cinza, confirma a entrega e a RPC `professor_marcar_atividade_aluno` grava `atividade_respostas` (`origem` professor, `motivo` checklist_manual). Check verde não desmarca. Só turma que `professor_pode_gerir_turma`.
 
 ### Minigame Snowboard Data Run (isolado)
 
@@ -110,7 +124,7 @@ Os alunos podem escolher por qual assunto querem navegar dentro destas 7 trilhas
 
 ### Área Diversão (arcade na Arena)
 
-- **Hub:** card retangular `ArenaDiversaoCard` abaixo do INFO ICE (mesmo padrão visual de Competição/Treino/Duelo).
+- **Hub:** card retangular `ArenaDiversaoCard` abaixo do INFO ICE (mesmo padrão visual de Competição/Treino/Duelo). O ícone é uma grade 2×2 com capas dos jogos do `arcade-catalog`.
 - **Rota:** `/pratica/diversao` — grade de jogos (`ArenaDiversaoSection` + `arcade-catalog.ts`).
 - **Play:** jogos no **domínio próprio** (Venge, Smash Karts, Vectaria, Gold Digger, Narrow.one) abrem **iframe** no app, com sandbox (sem `allow-top-navigation`) para o jogo não sequestrar a página. **Poki** e portais (Subway, Temple Run, Moto X3M, DeadRise, Slope…) abrem em **nova aba** — espelhos `.embed` redirecionavam para outro site ou travavam o carregamento.
 - **Regra:** **Não** gera XP, PA, ranking da Arena nem mistura com `atividades` / Competição / Duelo. Só lazer no intervalo.

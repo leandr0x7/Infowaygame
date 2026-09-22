@@ -58,6 +58,12 @@ export default function PerfilPage() {
     setProfile((p) => (p ? { ...p, avatar_url: url } : p));
   }, []);
 
+  const handleNameChange = useCallback((nome: string) => {
+    setProfile((p) =>
+      p ? { ...p, display_name: nome, nome_completo: nome } : p
+    );
+  }, []);
+
   const handleBioChange = useCallback((bio: string | null) => {
     setProfile((p) => (p ? { ...p, bio } : p));
   }, []);
@@ -415,6 +421,7 @@ export default function PerfilPage() {
         isOwn
         turmaLabel={turmaInfo.turmaLabel}
         onAvatarChange={handleAvatarChange}
+        onNameChange={handleNameChange}
         pontosArena={pontosArena}
         isTop3Global={(posicaoArena ?? 99) <= 3}
         tagTexto={tagTexto}

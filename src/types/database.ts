@@ -19,7 +19,8 @@ export type TipoNotificacao =
   | "conquista_moedas"
   | "generica"
   | "pedido_amizade"
-  | "desafio_duelo";
+  | "desafio_duelo"
+  | "mensagem";
 
 export interface Profile {
   id: string;

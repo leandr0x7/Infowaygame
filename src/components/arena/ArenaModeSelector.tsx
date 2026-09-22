@@ -8,6 +8,7 @@ import { Dumbbell, Swords, Trophy, type AppIcon } from "@/lib/icons/game";
 import { PatenteIcon } from "@/components/gamification/PatenteIcon";
 import { getPatente } from "@/lib/gamification/patentes";
 import { springBounce } from "@/lib/motion/presets";
+import { useProfile } from "@/hooks/useProfile";
 
 export type ModoArena = "competicao" | "treino" | "duelo";
 
@@ -95,6 +96,9 @@ export function ArenaModeSelector({
   isTop3Global = false,
 }: ArenaModeSelectorProps) {
   const pathname = usePathname();
+  const { profile } = useProfile();
+  const semLimite =
+    profile?.role === "teacher" || profile?.role === "admin";
   const onHub = pathname === "/pratica";
   const patente = getPatente(pontosTemporada, isTop3Global);
 
@@ -187,7 +191,9 @@ export function ArenaModeSelector({
                     )}
                   </div>
                   <p className="mt-0.5 text-xs leading-snug text-foreground/70">
-                    {m.subtitle}
+                    {m.key === "competicao" && semLimite
+                      ? "Ranking da temporada · sem limite de rodadas"
+                      : m.subtitle}
                   </p>
                 </div>
 

@@ -128,7 +128,9 @@ export function ProfessorLiberarAteAulaView() {
         <p className="text-sm text-muted">
           Escolha a turma e até qual atividade ela já chegou. Até essa aula, os
           alunos podem seguir sem esperar 3 dias entre uma atividade e outra, e
-          as atividades entram como já entregues. Só vale para essa turma.
+          as atividades entram como já entregues. Quem entrar nessa turma
+          depois também recebe as mesmas aulas liberadas e marcadas. Só vale
+          para essa turma.
         </p>
       </div>
 
@@ -282,7 +284,7 @@ export function ProfessorLiberarAteAulaView() {
         message={
           preview ? (
             <div className="space-y-1.5">
-              <p>Só esta turma muda. Os alunos passam a ver até a aula escolhida e essas atividades entram como entregues.</p>
+              <p>Só esta turma muda. Os alunos passam a ver até a aula escolhida e essas atividades entram como entregues. Quem chegar depois nesta turma também recebe o mesmo recorte.</p>
               <ul className="mt-2 space-y-1 text-foreground">
                 <li>
                   Aulas no recorte:{" "}

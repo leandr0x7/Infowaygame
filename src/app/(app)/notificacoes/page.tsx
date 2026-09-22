@@ -10,6 +10,7 @@ import {
   CrossMark,
   Medal,
   Swords,
+  MessageCircle,
   Trash2,
 } from "@/lib/icons/game";
 import { NotificacaoTypeIcon } from "@/components/notifications/NotificacaoTypeIcon";
@@ -19,6 +20,8 @@ import { useAmigos } from "@/hooks/useAmigos";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import type { Notificacao } from "@/types/database";
+import { isNotificacaoImportante } from "@/lib/notifications/importance";
+import { buildAmigosChatUrl } from "@/lib/social/chat-url";
 
 function tempoRelativo(iso: string): string {
   const diff = Date.now() - new Date(iso).getTime();
@@ -61,6 +64,7 @@ function NotifRow({
   onResponderAmizade,
   onIrArena,
   onIrPerfil,
+  onIrChat,
   respondendo,
   pedidoAceito,
 }: {
@@ -70,12 +74,14 @@ function NotifRow({
   onResponderAmizade?: (amizadeId: string, aceitar: boolean) => void;
   onIrArena?: () => void;
   onIrPerfil?: () => void;
+  onIrChat?: () => void;
   respondendo?: boolean;
   pedidoAceito?: boolean;
 }) {
   const isPedidoAmizade = n.tipo === "pedido_amizade";
   const isDesafioDuelo = n.tipo === "desafio_duelo";
   const isConquista = isConquistaNotificacao(n.tipo);
+  const isMensagem = n.tipo === "mensagem";
   const amizadeId =
     isPedidoAmizade && typeof n.data?.amizade_id === "string"
       ? n.data.amizade_id
@@ -94,7 +100,13 @@ function NotifRow({
       <div className="flex items-start gap-2">
         <button
           type="button"
-          onClick={isConquista && onIrPerfil ? onIrPerfil : onMarcarLida}
+          onClick={
+            isConquista && onIrPerfil
+              ? onIrPerfil
+              : isMensagem && onIrChat
+                ? onIrChat
+                : onMarcarLida
+          }
           className="flex flex-1 items-start gap-3 text-left min-w-0"
         >
           <NotificacaoTypeIcon tipo={n.tipo} size={28} />
@@ -191,7 +203,109 @@ function NotifRow({
           </Button>
         </div>
       )}
+      {isMensagem && onIrChat && (
+        <div className="mt-3 pl-11">
+          <Button
+            type="button"
+            size="sm"
+            variant="duolingo"
+            onClick={onIrChat}
+            className="gap-1"
+          >
+            <MessageCircle size={14} />
+            Abrir conversa
+          </Button>
+        </div>
+      )}
     </motion.div>
+  );
+}
+
+function hrefChatNotificacao(n: Notificacao): string {
+  if (typeof n.data?.href === "string" && n.data.href.length > 0) {
+    return n.data.href;
+  }
+  const user = typeof n.data?.username === "string" ? n.data.username : "";
+  return user ? buildAmigosChatUrl(user) : "/amigos?tab=mensagens";
+}
+
+function PontosNotifStack({
+  items,
+  onMarcarLida,
+  onExcluir,
+  onIrPerfil,
+}: {
+  items: Notificacao[];
+  onMarcarLida: (id: string) => void;
+  onExcluir: (id: string) => void;
+  onIrPerfil: (n: Notificacao) => void;
+}) {
+  const [aberto, setAberto] = useState(false);
+  if (items.length === 0) return null;
+
+  const topo = items[0];
+  const extras = items.slice(1);
+
+  return (
+    <section className="mt-4">
+      <div className="mb-2 flex items-center justify-between">
+        <h2 className="text-sm font-bold text-muted">Pontos e avisos</h2>
+        {extras.length > 0 ? (
+          <button
+            type="button"
+            onClick={() => setAberto((v) => !v)}
+            className="text-xs font-semibold text-accent hover:underline"
+          >
+            {aberto ? "Recolher" : `Ver mais (${extras.length})`}
+          </button>
+        ) : null}
+      </div>
+      {aberto ? (
+        <div className="flex flex-col gap-2">
+          {items.map((n) => (
+            <NotifRow
+              key={n.id}
+              n={n}
+              onMarcarLida={() => onMarcarLida(n.id)}
+              onExcluir={() => onExcluir(n.id)}
+              onIrPerfil={
+                isConquistaNotificacao(n.tipo)
+                  ? () => onIrPerfil(n)
+                  : undefined
+              }
+            />
+          ))}
+        </div>
+      ) : (
+        <div className="relative pb-2">
+          {extras.slice(0, 2).map((n, i) => (
+            <div
+              key={n.id}
+              aria-hidden
+              className="absolute inset-x-2 rounded-xl border border-surface-border bg-surface-elevated/50"
+              style={{
+                top: (i + 1) * 8,
+                bottom: -(i + 1) * 8,
+                zIndex: 0,
+                opacity: 0.45 - i * 0.12,
+              }}
+            />
+          ))}
+          <div className="relative z-[1]">
+            <NotifRow
+              n={topo}
+              onMarcarLida={() => onMarcarLida(topo.id)}
+              onExcluir={() => onExcluir(topo.id)}
+              onIrPerfil={
+                isConquistaNotificacao(topo.tipo)
+                  ? () => onIrPerfil(topo)
+                  : undefined
+              }
+            />
+          </div>
+        </div>
+      )}
+    </section>
   );
 }
 
@@ -199,7 +313,7 @@ export default function NotificacoesPage() {
   const {
     items,
     loading,
-    unread,
+    anyUnread,
     marcarLida,
     marcarTodasLidas,
     excluirNotificacao,
@@ -250,6 +364,14 @@ export default function NotificacoesPage() {
     router.push(hrefConquistaNotificacao(n));
   }
 
+  function handleIrChat(n: Notificacao) {
+    void marcarLida(n.id);
+    router.push(hrefChatNotificacao(n));
+  }
+
+  const importantes = items.filter((n) => isNotificacaoImportante(n.tipo));
+  const pontos = items.filter((n) => !isNotificacaoImportante(n.tipo));
+
   return (
     <div className="space-y-4">
       <button
@@ -262,7 +384,7 @@ export default function NotificacoesPage() {
       </button>
       <div className="flex items-center justify-between">
         <h1 className="text-xl font-bold">Notificações</h1>
-        {unread > 0 && (
+        {anyUnread && (
           <button
             onClick={marcarTodasLidas}
             className="flex items-center gap-1 text-sm text-accent hover:underline"
@@ -285,7 +407,7 @@ export default function NotificacoesPage() {
         </Card>
       ) : (
         <div className="flex flex-col gap-2">
-          {items.map((n) => {
+          {importantes.map((n) => {
             const amizadeId =
               n.tipo === "pedido_amizade" &&
               typeof n.data?.amizade_id === "string"
@@ -309,6 +431,9 @@ export default function NotificacoesPage() {
                     ? () => handleIrPerfil(n)
                     : undefined
                 }
+                onIrChat={
+                  n.tipo === "mensagem" ? () => handleIrChat(n) : undefined
+                }
                 respondendo={amizadeId !== null && respondendoId === amizadeId}
                 pedidoAceito={
                   n.tipo === "pedido_amizade"
@@ -318,6 +443,12 @@ export default function NotificacoesPage() {
               />
             );
           })}
+          <PontosNotifStack
+            items={pontos}
+            onMarcarLida={marcarLida}
+            onExcluir={excluirNotificacao}
+            onIrPerfil={handleIrPerfil}
+          />
         </div>
       )}
     </div>

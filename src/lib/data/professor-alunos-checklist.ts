@@ -463,3 +463,23 @@ async function fetchRespostasAlunoAtividades(
   }
   return map;
 }
+
+export type ProfessorMarcarAtividadeResultado = {
+  ok: boolean;
+  ja_tinha: boolean;
+};
+
+export async function professorMarcarAtividadeAluno(
+  supabase: SupabaseClient,
+  opts: { alunoId: string; atividadeId: string }
+) {
+  const { data, error } = await supabase.rpc(
+    "professor_marcar_atividade_aluno",
+    {
+      p_aluno_id: opts.alunoId,
+      p_atividade_id: opts.atividadeId,
+    }
+  );
+  if (error) throw error;
+  return data as ProfessorMarcarAtividadeResultado;
+}

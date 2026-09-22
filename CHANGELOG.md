@@ -4,6 +4,51 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-22] — Professor marca entrega no checklist
+- **O que foi alterado:** no painel do professor (`/professor`), o X cinza da grade (nomes + checks) ficou clicável. Abre confirmação: o aluno entregou essa atividade? Confirmar grava a entrega; Não cancela. Check verde não desmarca. Também vale no checklist individual do aluno. RPC `professor_marcar_atividade_aluno`.
+- **Por que foi alterado:** o professor precisava marcar à mão quem entregou no papel/sala, sem usar Liberar até a aula para a turma inteira.
+- **Impacto no Sistema:** migration `20260922160000_professor_marcar_atividade_aluno.sql` aplicada em produção. A tela precisa de deploy.
+
+## [2026-09-22] — Aluno novo herda atividades já liberadas da turma
+- **O que foi alterado:** ao Liberar até a aula, a turma guarda até qual aula foi marcada. Quem entra nessa turma depois recebe as mesmas atividades liberadas e já como entregues. Alunos que já estavam e faltava o recorte também foram preenchidos.
+- **Por que foi alterado:** quem chegava depois da liberação via a lista do zero, como se a turma não tivesse avançado.
+- **Impacto no Sistema:** migration `20260922150000_atividades_liberadas_aluno_novo.sql` aplicada em produção. Vale na hora no cadastro/troca de turma. O texto da tela do professor precisa de deploy.
+
+## [2026-09-22] — Professor e admin sem limite de Competição
+- **O que foi alterado:** `iniciar_arena_competitiva` deixa de bloquear a 4ª rodada do dia se o perfil for professor ou admin. Na UI, o texto “3 de 3” vira “sem limite”. Aluno continua com 3/dia.
+- **Por que foi alterado:** professor e admin precisam jogar à vontade, sem o teto dos alunos.
+- **Impacto no Sistema:** migration `20260922140000_competicao_sem_limite_professor_admin.sql` aplicada em produção. Textos da tela precisam de deploy.
+
+## [2026-09-22] — Ícone da Área Diversão com capas dos jogos
+- **O que foi alterado:** no card da Área Diversão (hub da Arena), o gamepad genérico virou uma miniatura 2×2 com capas dos jogos do catálogo.
+- **Por que foi alterado:** o ícone deve mostrar o que tem lá, não um controle genérico.
+- **Impacto no Sistema:** só o app. Precisa de deploy.
+
+## [2026-09-22] — PA maior até Platina e chat sobe com o teclado
+- **O que foi alterado:** na Competição, até 1200 PA (Diamante I) o acerto vale fácil +6, média +8, difícil +10. A partir de Diamante volta +2/+3/+5. No chat de amigos, ao digitar, mensagens e campo de texto sobem com o teclado virtual.
+- **Por que foi alterado:** os primeiros rankings estavam duros demais; no celular o teclado cobria o que a pessoa estava escrevendo.
+- **Impacto no Sistema:** migration `20260922120000_arena_acerto_boost_ate_diamante.sql` aplicada em produção. O chat precisa de deploy.
+
+## [2026-09-22] — Trilha abre na última lição feita
+- **O que foi alterado:** ao entrar numa trilha em `/aprender/trilhas`, o caminho já rola até a próxima lição disponível (a seguinte à última concluída). Se a trilha estiver 100%, vai até a última lição.
+- **Por que foi alterado:** quem já avançou precisava arrastar o caminho inteiro de novo a cada entrada.
+- **Impacto no Sistema:** só o app. Precisa de deploy.
+
+## [2026-09-21] — Notificação de mensagem, toast no topo e sino só do importante
+- **O que foi alterado:** chat de amigos gera notificação (`tipo mensagem`, trigger `trg_notificar_mensagem_amigo`). Toast no topo da tela para mensagem, ultrapassagem e conquista, escondido em partida. O número vermelho do sino conta só ultrapassagem, mensagem, conquista, pedido de amizade e convite de duelo. PA/moedas/ranking ficam empilhados em “Pontos e avisos” com Ver mais.
+- **Por que foi alterado:** a mensagem não avisava o destinatário; o sino misturava pontos com o que pede ação.
+- **Impacto no Sistema:** migration `20260921130000_notificacoes_mensagem_amigo.sql` aplicada em produção (enum + trigger + `marcar_notificacoes_mensagem_lidas`). O toast/lista/sino precisam de deploy.
+
+## [2026-09-21] — Professor e admin editam o próprio nome
+- **O que foi alterado:** no perfil, professor/admin têm um lápis ao lado do nome. RPC `atualizar_meu_nome` grava `display_name` e `nome_completo` e atualiza `professor_nome` das turmas/alunos daquele nome. Sem seção nova.
+- **Por que foi alterado:** o perfil já está cheio; o professor não conseguia mudar o nome da conta.
+- **Impacto no Sistema:** migration `20260921120000_professor_atualizar_meu_nome.sql` aplicada em produção. O lápis precisa de deploy.
+
+## [2026-09-21] — Login e cadastro com o nome InfoPlay no formulário
+- **O que foi alterado:** o card de login, cadastro de aluno e cadastro de professor passam a mostrar **InfoPlay** no topo do formulário, com a logo. O título da página de auth continua InfoPlay (não Infoway).
+- **Por que foi alterado:** o nome do jogo no formulário ainda parecia Infoway.
+- **Impacto no Sistema:** só o app. Precisa de deploy.
+
 ## [2026-09-21] — Inicialização com o nome InfoPlay
 - **O que foi alterado:** o PWA (`manifest.json`) deixou de se chamar Infoway Duolingo. `name` e `short_name` são **InfoPlay**. Título da aba, splash iOS, tela de login, aviso de instalar e sessão expirada usam o mesmo nome.
 - **Por que foi alterado:** na abertura do app instalado o Chrome mostra o `name` do manifesto; o nome do jogo é InfoPlay.

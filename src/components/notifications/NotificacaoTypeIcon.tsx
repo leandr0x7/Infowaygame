@@ -5,6 +5,7 @@ import {
   Coins,
   Flame,
   Medal,
+  MessageCircle,
   Moon,
   Swords,
   Trophy,
@@ -26,6 +27,7 @@ const ICON_BY_TIPO: Record<
   generica: { Icon: Bell, className: "text-muted" },
   pedido_amizade: { Icon: UserPlus, className: "text-sky-400" },
   desafio_duelo: { Icon: Swords, className: "text-purple-400" },
+  mensagem: { Icon: MessageCircle, className: "text-accent" },
 };
 
 interface NotificacaoTypeIconProps {
