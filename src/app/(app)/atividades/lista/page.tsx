@@ -70,7 +70,8 @@ export default function AtividadesListaPage() {
         </div>
         <p className="text-sm text-muted">
           Apostila 2026 — 7 módulos, atividades ao final de cada aula. Após
-          enviar uma aula, a próxima libera em {ATIVIDADE_INTERVALO_DIAS} dias.
+          enviar, a próxima libera em {ATIVIDADE_INTERVALO_DIAS} dias. Se
+          demorar uma semana ou mais para enviar, a próxima já libera na hora.
         </p>
       </div>
 

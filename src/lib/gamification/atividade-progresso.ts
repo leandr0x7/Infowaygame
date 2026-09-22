@@ -3,6 +3,9 @@ import type { AtividadeComStatus } from "@/types/database";
 /** Dias de espera após concluir uma atividade antes de liberar a próxima. */
 export const ATIVIDADE_INTERVALO_DIAS = 3;
 
+/** Se levou isso ou mais desde que a aula ficou disponível, a próxima libera na hora. */
+export const ATIVIDADE_ATRASO_CATCHUP_DIAS = 7;
+
 const MS_POR_DIA = 24 * 60 * 60 * 1000;
 
 function addDays(date: Date, days: number): Date {
@@ -28,17 +31,64 @@ export function labelLiberacaoAtividade(
   return `Liberada em ${diasRestantes} dias`;
 }
 
+function toDate(value: string | Date | null | undefined): Date | null {
+  if (!value) return null;
+  const d = value instanceof Date ? value : new Date(value);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+function entregueComAtraso(concluidaEm: Date, disponivelEm: Date): boolean {
+  return (
+    concluidaEm.getTime() - disponivelEm.getTime() >=
+    ATIVIDADE_ATRASO_CATCHUP_DIAS * MS_POR_DIA
+  );
+}
+
+export type DisponibilidadeAtividadesOpts = {
+  /** Conta do aluno; a 1ª aula conta atraso a partir daqui. */
+  alunoDesde?: string | Date | null;
+};
+
 /**
  * Primeira atividade global livre; demais só após a anterior concluída
  * e decorridos {@link ATIVIDADE_INTERVALO_DIAS} dias (ordem_global).
+ * Se a anterior levou {@link ATIVIDADE_ATRASO_CATCHUP_DIAS} dias ou mais
+ * desde que estava disponível, a próxima libera na hora.
  */
 export function calcularDisponibilidadeAtividades(
   atividades: AtividadeComStatus[],
-  now: Date = new Date()
+  now: Date = new Date(),
+  opts?: DisponibilidadeAtividadesOpts
 ): AtividadeComStatus[] {
   const ordenadas = [...atividades].sort(
-    (a, b) => a.ordem_global - b.ordem_global
+    (a, b) => a.ordem_global - b.ordem_global || a.id.localeCompare(b.id)
   );
+  const alunoDesde = toDate(opts?.alunoDesde ?? null);
+  const atraso = ordenadas.map(() => false);
+
+  for (let i = 0; i < ordenadas.length; i++) {
+    const atual = ordenadas[i];
+    const conc = toDate(atual.concluida ? atual.concluida_em : null);
+    if (!conc) continue;
+
+    let disponivelEm: Date | null = null;
+    if (i === 0) {
+      disponivelEm = alunoDesde;
+    } else {
+      const anterior = ordenadas[i - 1];
+      const prevConc = toDate(
+        anterior.concluida ? anterior.concluida_em : null
+      );
+      if (prevConc) {
+        disponivelEm = atraso[i - 1]
+          ? prevConc
+          : addDays(prevConc, ATIVIDADE_INTERVALO_DIAS);
+      }
+    }
+    if (disponivelEm) {
+      atraso[i] = entregueComAtraso(conc, disponivelEm);
+    }
+  }
 
   return ordenadas.map((atividade, index) => {
     if (atividade.concluida) {
@@ -60,7 +110,10 @@ export function calcularDisponibilidadeAtividades(
     }
 
     const anterior = ordenadas[index - 1];
-    if (!anterior.concluida || !anterior.concluida_em) {
+    const concluidaEm = toDate(
+      anterior.concluida ? anterior.concluida_em : null
+    );
+    if (!concluidaEm) {
       return {
         ...atividade,
         disponivel: false,
@@ -69,15 +122,16 @@ export function calcularDisponibilidadeAtividades(
       };
     }
 
-    const concluidaEm = new Date(anterior.concluida_em);
-    const liberaEm = addDays(concluidaEm, ATIVIDADE_INTERVALO_DIAS);
+    const liberaEm = atraso[index - 1]
+      ? concluidaEm
+      : addDays(concluidaEm, ATIVIDADE_INTERVALO_DIAS);
     const disponivel = now.getTime() >= liberaEm.getTime();
     const dias = disponivel ? 0 : diasRestantesAte(liberaEm, now);
 
     return {
       ...atividade,
       disponivel,
-      liberada_em: liberaEm.toISOString(),
+      liberada_em: disponivel ? null : liberaEm.toISOString(),
       dias_restantes: dias,
     };
   });

@@ -51,7 +51,7 @@ export const FAQ_ITENS: FaqItem[] = [
   {
     pergunta: "Como funcionam os pontos da Competição?",
     resposta:
-      "Na Competição você joga rodadas de 8 perguntas cronometradas. Cada questão vale pontos conforme a dificuldade (no começo da temporada o acerto vale mais, até Diamante). Gabaritar 8/8 dá +3 de bônus. Alunos podem jogar até 3 rodadas por dia; professor e admin não têm esse limite. Sair no meio da rodada custa 25 pontos. Se ficar 5 dias ou mais sem competir, você perde 15 pontos por dia (mínimo 0 PA). Duelos entre amigos não alteram o ranking.",
+      "Na Competição você joga rodadas de 8 perguntas cronometradas. Cada questão vale pontos conforme a dificuldade. Gabaritar 8/8 dá +3 de bônus. Sair no meio da rodada custa 25 pontos. Se ficar 5 dias ou mais sem competir, você perde 15 pontos por dia (mínimo 0 PA). Duelos entre amigos não alteram o ranking.",
   },
   {
     pergunta: "Como adicionar um amigo?",

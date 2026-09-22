@@ -8,18 +8,18 @@ import {
 
 describe("pontuação Arena", () => {
   it("aplica pontos e penalidades por dificuldade", () => {
-    expect(calcArenaPontos("basico", true)).toBe(6);
-    expect(calcArenaPontos("intermediario", true)).toBe(8);
-    expect(calcArenaPontos("avancado", true)).toBe(10);
+    expect(calcArenaPontos("basico", true)).toBe(4);
+    expect(calcArenaPontos("intermediario", true)).toBe(6);
+    expect(calcArenaPontos("avancado", true)).toBe(8);
     expect(calcArenaPontos("basico", false)).toBe(-3);
     expect(calcArenaPontos("avancado", false)).toBe(-1);
   });
 
-  it("volta ao valor normal a partir de Diamante", () => {
-    expect(calcArenaPontos("basico", true, 1200)).toBe(2);
-    expect(calcArenaPontos("intermediario", true, 1200)).toBe(3);
-    expect(calcArenaPontos("avancado", true, 1500)).toBe(5);
-    expect(calcArenaPontos("basico", true, 1199)).toBe(6);
+  it("mantém fácil +4, média +6 e difícil +8 em qualquer PA", () => {
+    expect(calcArenaPontos("basico", true, 1200)).toBe(4);
+    expect(calcArenaPontos("intermediario", true, 1200)).toBe(6);
+    expect(calcArenaPontos("avancado", true, 1500)).toBe(8);
+    expect(calcArenaPontos("basico", true, 1199)).toBe(4);
   });
 
   it("limita tempos inválidos e excessivos", () => {

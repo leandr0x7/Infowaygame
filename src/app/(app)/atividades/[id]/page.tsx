@@ -41,7 +41,7 @@ export default function AtividadeDetailPage({ params }: PageProps) {
 
   const lockedMessage =
     diasRestantes != null && diasRestantes > 0
-      ? `${labelLiberacaoAtividade(diasRestantes)}. A próxima aula da apostila só libera ${ATIVIDADE_INTERVALO_DIAS} dias após você concluir a anterior.`
+      ? `${labelLiberacaoAtividade(diasRestantes)}. Em geral a próxima aula libera ${ATIVIDADE_INTERVALO_DIAS} dias após a anterior; se você demorar uma semana ou mais, ela já libera na hora.`
       : "Conclua a atividade anterior da apostila para desbloquear esta.";
 
   const respostaPreview = atividade?.questoes

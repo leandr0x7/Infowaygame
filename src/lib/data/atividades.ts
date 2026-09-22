@@ -33,12 +33,13 @@ export async function fetchAtividadeComStatus(
   supabase: SupabaseClient,
   userId: string
 ): Promise<AtividadeComStatus[]> {
-  const [atividades, respostasRes] = await Promise.all([
+  const [atividades, respostasRes, perfilRes] = await Promise.all([
     fetchAtividades(supabase),
     supabase
       .from("atividade_respostas")
       .select("id, atividade_id, concluida_em")
       .eq("profile_id", userId),
+    supabase.from("profiles").select("created_at").eq("id", userId).maybeSingle(),
   ]);
 
   if (respostasRes.error) throw respostasRes.error;
@@ -64,7 +65,9 @@ export async function fetchAtividadeComStatus(
     };
   });
 
-  return calcularDisponibilidadeAtividades(comStatus);
+  return calcularDisponibilidadeAtividades(comStatus, new Date(), {
+    alunoDesde: (perfilRes.data?.created_at as string | undefined) ?? null,
+  });
 }
 
 export async function fetchAtividadeById(

@@ -7,12 +7,8 @@ import { ChevronDown } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import {
   ARENA_ACERTO,
-  ARENA_ACERTO_BOOST,
-  ARENA_ACERTO_BOOST_ATE_PA,
   ARENA_ERRO,
   ARENA_BONUS_GABARITO,
-  ARENA_ENUNCIADO_GRANDE_MIN_PA,
-  ARENA_COMPETICAO_AVANCADO_MIN_PA,
 } from "@/lib/gamification/arena-scoring";
 
 const GANHA = [
@@ -20,8 +16,8 @@ const GANHA = [
     icon: Target,
     titulo: "Acertar a questão",
     texto:
-      `Até Platina (antes de ${ARENA_ACERTO_BOOST_ATE_PA} PA / Diamante) cada acerto vale mais, para os primeiros rankings não ficarem tão duros. Em Diamante volta o valor normal.`,
-    destaque: `Até Platina: fácil +${ARENA_ACERTO_BOOST.basico} · média +${ARENA_ACERTO_BOOST.intermediario} · difícil +${ARENA_ACERTO_BOOST.avancado}. Diamante+: +${ARENA_ACERTO.basico} · +${ARENA_ACERTO.intermediario} · +${ARENA_ACERTO.avancado}`,
+      "Cada acerto soma pontos conforme a dificuldade da pergunta (fácil, média ou difícil).",
+    destaque: `Fácil +${ARENA_ACERTO.basico} · Média +${ARENA_ACERTO.intermediario} · Difícil +${ARENA_ACERTO.avancado}`,
   },
   {
     icon: Trophy,
@@ -29,41 +25,6 @@ const GANHA = [
     texto:
       "Se acertar todas as 8 questões da partida, você ganha um bônus extra no final.",
     destaque: `+${ARENA_BONUS_GABARITO} pts de bônus no fim da rodada perfeita`,
-  },
-  {
-    icon: Trophy,
-    titulo: "Até 3 rodadas por dia",
-    texto:
-      "Alunos podem jogar até 3 rodadas por dia. Professor e admin jogam à vontade, sem esse teto. Os pontos de cada rodada somam no ranking da temporada.",
-    destaque: "Aluno: 3/dia · Professor e admin: sem limite",
-  },
-  {
-    icon: Target,
-    titulo: "Perguntas sem repetir cedo",
-    texto:
-      "As questões que já apareceram pra você ficam “riscadas” e só voltam depois que o banco daquele tipo (mistas ou redes) tiver sido todo usado.",
-    destaque: "O sorteio continua aleatório — só entre as que ainda não saíram no ciclo.",
-  },
-  {
-    icon: Target,
-    titulo: `Fácil e médio até ${ARENA_COMPETICAO_AVANCADO_MIN_PA} PA`,
-    texto:
-      `Nos primeiros ${ARENA_COMPETICAO_AVANCADO_MIN_PA} pontos da temporada a Competição só puxa perguntas fáceis e medianas, para você subir com mais facilidade.`,
-    destaque: `Depois de ${ARENA_COMPETICAO_AVANCADO_MIN_PA} PA o difícil entra no sorteio.`,
-  },
-  {
-    icon: Trophy,
-    titulo: `Redes a partir de ${ARENA_ENUNCIADO_GRANDE_MIN_PA} PA`,
-    texto:
-      `Enquanto você tem menos de ${ARENA_ENUNCIADO_GRANDE_MIN_PA} pontos na temporada, a rodada é só com perguntas mistas. A questão de redes entra como a 8ª depois dessa marca.`,
-    destaque: "Assim o banco pequeno de redes não se esgota no começo da temporada.",
-  },
-  {
-    icon: Target,
-    titulo: `Perguntas curtas até ${ARENA_ENUNCIADO_GRANDE_MIN_PA} PA`,
-    texto:
-      `Enunciados longos cansam no começo. Até ${ARENA_ENUNCIADO_GRANDE_MIN_PA} pontos na temporada a Competição, o Treino e o Duelo só puxam perguntas curtas. Textão marcado como básico vira médio.`,
-    destaque: `Depois de ${ARENA_ENUNCIADO_GRANDE_MIN_PA} PA o textão volta — no Duelo, os dois precisam da marca.`,
   },
 ] as const;
 
@@ -84,7 +45,7 @@ const PERDE = [
     icon: DoorOpen,
     titulo: "Abandonar a rodada",
     texto:
-      "Sair no meio da partida (botão voltar ou fechar a página) desconta pontos. Para o aluno, também gasta uma das 3 rodadas do dia.",
+      "Sair no meio da partida (botão voltar ou fechar a página) desconta pontos.",
     destaque: "−25 pts na temporada",
   },
   {

@@ -81,18 +81,18 @@ export function arenaTempoMaxSeg(
   return ARENA_TEMPO_MAX[dificuldade] ?? ARENA_TEMPO_PADRAO;
 }
 
-/** Pontos por acerto a partir de Diamante I (1200 PA). */
+/** Pontos por acerto na Competição (fácil / média / difícil). */
 export const ARENA_ACERTO: Record<Dificuldade, number> = {
-  basico: 2,
-  intermediario: 3,
-  avancado: 5,
+  basico: 4,
+  intermediario: 6,
+  avancado: 8,
 };
 
-/** Pontos por acerto até Platina (antes de Diamante I). */
+/** Mesmos valores até Diamante; a tabela única vale em qualquer PA. */
 export const ARENA_ACERTO_BOOST: Record<Dificuldade, number> = {
-  basico: 6,
-  intermediario: 8,
-  avancado: 10,
+  basico: 4,
+  intermediario: 6,
+  avancado: 8,
 };
 
 /** Início de Diamante I — daqui em diante vale ARENA_ACERTO. */
@@ -106,7 +106,7 @@ export function arenaAcertoPts(
     pontosTemporada < ARENA_ACERTO_BOOST_ATE_PA
       ? ARENA_ACERTO_BOOST
       : ARENA_ACERTO;
-  return tabela[dificuldade] ?? (pontosTemporada < ARENA_ACERTO_BOOST_ATE_PA ? 6 : 2);
+  return tabela[dificuldade] ?? 4;
 }
 
 /** Penalidade por erro ou timeout (fácil mais severo; difícil mais leve). */

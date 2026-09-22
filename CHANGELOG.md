@@ -4,6 +4,21 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-22] — Acerto da Competição: fácil +4, média +6, difícil +8
+- **O que foi alterado:** `arena_calc_pontos` e o app passam a somar +4 / +6 / +8 no acerto, em qualquer PA. Erro continua −3 / −2 / −1. O card de pontos e os testes acompanham.
+- **Por que foi alterado:** os pontos da Competição ficam nesses valores.
+- **Impacto no Sistema:** migration `20260922180000_arena_acerto_4_6_8.sql` aplicada em produção. A tela precisa de deploy.
+
+## [2026-09-22] — Regras da Competição só com o que o aluno precisa
+- **O que foi alterado:** em “Como funcionam os pontos?”, saíram teto de 3 rodadas, professor sem limite, perguntas sem repetir, fácil/médio até 500, redes e textão até 1000, e o texto de que o acerto vale mais no começo para o ranking não ficar duro. Ficam acerto, gabarito, erro, tempo, abandono e inatividade. Textos iguais no suporte e no card da rodada.
+- **Por que foi alterado:** essas regras internas desanimam o aluno e parecem informação de desenvolvimento.
+- **Impacto no Sistema:** só a UI. O sorteio e os limites no banco continuam iguais. Precisa de deploy.
+
+## [2026-09-22] — Atraso de uma semana libera a próxima aula na hora
+- **O que foi alterado:** nas atividades da apostila, o intervalo de 3 dias continua. Se o aluno levou 7 dias ou mais desde que a aula estava disponível até enviar, a próxima já libera na hora (`atividade_esta_liberada` + lista no app).
+- **Por que foi alterado:** quem esquece e faz depois não pode atrasar ainda mais esperando mais 3 dias.
+- **Impacto no Sistema:** migration `20260922170000_atividade_catchup_atraso_7_dias.sql` aplicada em produção. A lista/textos precisam de deploy. Arena não muda.
+
 ## [2026-09-22] — Professor marca entrega no checklist
 - **O que foi alterado:** no painel do professor (`/professor`), o X cinza da grade (nomes + checks) ficou clicável. Abre confirmação: o aluno entregou essa atividade? Confirmar grava a entrega; Não cancela. Check verde não desmarca. Também vale no checklist individual do aluno. RPC `professor_marcar_atividade_aluno`.
 - **Por que foi alterado:** o professor precisava marcar à mão quem entregou no papel/sala, sem usar Liberar até a aula para a turma inteira.
