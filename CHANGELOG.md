@@ -4,6 +4,16 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-23] — Data flutuante no chat (Hoje / Ontem)
+- **O que foi alterado:** o balão ficou só com a hora. A data vai para um selo no topo da conversa (`Hoje`, `Ontem` ou `dd/MM/aaaa`) e muda ao rolar as mensagens, como no WhatsApp.
+- **Por que foi alterado:** a data no balão poluía a conversa; o dia visível precisa acompanhar o scroll.
+- **Impacto no Sistema:** só a UI do chat.
+
+## [2026-09-23] — Campo e Enviar do chat sobem com o teclado
+- **O que foi alterado:** o input e o botão Enviar do chat deixam de ficar fixos no fundo da página. Com o teclado aberto, os dois sobem juntos (`useChatKeyboardLift`, `bottom` + `env(keyboard-inset-bottom)`).
+- **Por que foi alterado:** no celular o teclado cobria o que se digitava; o compositor precisava acompanhar a abertura.
+- **Impacto no Sistema:** só o chat no celular. A barra de baixo some enquanto o teclado está aberto.
+
 ## [2026-09-23] — Foguinho de professor e ADM não desce de 2
 - **O que foi alterado:** `ofensiva_piso_staff` + `sincronizar_ofensiva` / `atualizar_streak` (piso 2 para `teacher` e `admin`). Contas staff já abaixo de 2 ou com ofensiva quebrada foram ajustadas. Cliente (`streak.ts`, `AppShell`, `TopStatsBar`) respeita o mesmo piso.
 - **Por que foi alterado:** o foguinho dos professores e das contas ADM não pode apagar nem cair abaixo de 2; se jogarem, pode subir.

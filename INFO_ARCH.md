@@ -101,8 +101,8 @@ Os alunos podem escolher por qual assunto querem navegar dentro destas 7 trilhas
 - **Recuperar senha:** `POST /api/auth/reset-password` gera o token (`generate_link`) e envia e-mail em português pelo Resend/SMTP (remetente Infoway). O botão aponta para `/redefinir-senha?token_hash=…`. Não usa o template em inglês do Supabase.
 
 ### Chat de amigos
-- Mensagens mostram horário (`HH:mm`; outro dia `dd/MM HH:mm`) no canto do balão.
-- No celular, o compositor sobe com o `visualViewport` (acima do teclado). A barra inferior some enquanto digita.
+- Mensagens mostram só a hora (`HH:mm`) no canto do balão. A data flutua no topo da conversa (`Hoje`, `Ontem` ou `dd/MM/aaaa`) e troca ao rolar, no estilo WhatsApp.
+- No celular, o campo e o botão Enviar saem do fundo da página e sobem com o teclado (`useChatKeyboardLift` + `bottom`). A barra inferior some enquanto digita.
 
 ### Atividades da apostila (turma)
 

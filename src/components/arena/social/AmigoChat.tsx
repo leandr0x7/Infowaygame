@@ -1,13 +1,17 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { profilePublicName } from "@/lib/profile/display-name";
 import { censurarTextoChat } from "@/lib/social/chat-filter";
-import { useVisualViewportFrame } from "@/hooks/useKeyboardOpen";
+import {
+  agruparMensagensPorDia,
+  formatHoraMensagem,
+} from "@/lib/social/chat-time";
+import { useChatKeyboardLift } from "@/hooks/useKeyboardOpen";
 import type { AmigoComRanking } from "@/types/arena-duelo";
 
 interface Mensagem {
@@ -63,22 +67,6 @@ function removeMensagem(list: Mensagem[], id: string): Mensagem[] {
 
 const LONG_PRESS_MS = 450;
 
-function formatHoraMensagem(iso: string): string {
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return "";
-  const hora = d.toLocaleTimeString("pt-BR", {
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-  const hoje = new Date();
-  if (d.toDateString() === hoje.toDateString()) return hora;
-  const data = d.toLocaleDateString("pt-BR", {
-    day: "2-digit",
-    month: "2-digit",
-  });
-  return `${data} ${hora}`;
-}
-
 export function AmigoChat({
   amigos,
   currentUserId,
@@ -105,11 +93,11 @@ export function AmigoChat({
   const inputRef = useRef<HTMLInputElement>(null);
   const stickToBottomRef = useRef(true);
   const isInitialScrollRef = useRef(true);
-  const viewport = useVisualViewportFrame();
   const [inputFocused, setInputFocused] = useState(false);
   const [touchUi, setTouchUi] = useState(false);
-  const composing =
-    inputFocused && (touchUi || viewport.inset > 40);
+  const keyboardLift = useChatKeyboardLift(inputFocused);
+  const composing = inputFocused && (touchUi || keyboardLift > 24);
+  const docked = composing && keyboardLift > 16;
   const mensagensByAmigoRef = useRef(mensagensByAmigo);
   mensagensByAmigoRef.current = mensagensByAmigo;
   const onMessagesReadRef = useRef(onMessagesRead);
@@ -119,6 +107,10 @@ export function AmigoChat({
 
   const amigo = amigos.find((a) => a.id === amigoId);
   const mensagens = amigoId ? (mensagensByAmigo[amigoId] ?? []) : [];
+  const gruposDia = useMemo(
+    () => agruparMensagensPorDia(mensagens),
+    [mensagens]
+  );
   const bootstrapping =
     Boolean(amigoId) && bootstrappingId === amigoId && mensagens.length === 0;
 
@@ -330,7 +322,7 @@ export function AmigoChat({
       : "smooth";
     isInitialScrollRef.current = false;
     requestAnimationFrame(() => scrollToBottom(behavior));
-  }, [mensagens, amigoId, composing, viewport.inset, viewport.height, scrollToBottom]);
+  }, [mensagens, amigoId, composing, keyboardLift, scrollToBottom]);
 
   function handleSelectAmigo(nextId: string | null) {
     setAmigoId(nextId);
@@ -455,25 +447,54 @@ export function AmigoChat({
           amigo?.username.toLowerCase() === initialUsername.toLowerCase())
     );
 
+  const composerStyle: CSSProperties | undefined = docked
+    ? ({
+        ["--chat-keyboard-lift"]: `${keyboardLift}px`,
+        bottom: keyboardLift,
+      } as CSSProperties)
+    : undefined;
+
+  const composer = (
+    <form
+      onSubmit={enviar}
+      className={
+        docked
+          ? "chat-composer-dock mx-auto flex w-full max-w-lg gap-2 border-t border-surface-border bg-background px-4 py-3"
+          : "flex shrink-0 gap-2 border-t border-surface-border bg-background p-3"
+      }
+      style={composerStyle}
+    >
+      <input
+        ref={inputRef}
+        type="text"
+        value={texto}
+        onChange={(e) => setTexto(e.target.value)}
+        onFocus={() => {
+          setInputFocused(true);
+          stickToBottomRef.current = true;
+          requestAnimationFrame(() => scrollToBottom("auto"));
+        }}
+        onBlur={() => {
+          window.setTimeout(() => {
+            if (document.activeElement !== inputRef.current) {
+              setInputFocused(false);
+            }
+          }, 80);
+        }}
+        placeholder="Digite uma mensagem..."
+        maxLength={2000}
+        enterKeyHint="send"
+        className="flex-1 rounded-lg border border-surface-border bg-surface-elevated px-3 py-2 text-base"
+      />
+      <Button type="submit" disabled={enviando || !texto.trim()}>
+        Enviar
+      </Button>
+    </form>
+  );
+
   return (
     <>
-      {composing ? <div className="h-[28rem]" aria-hidden /> : null}
-      <div
-        className={
-          composing
-            ? "fixed z-[55] left-1/2 flex w-[min(100%-1rem,32rem)] -translate-x-1/2 flex-col"
-            : undefined
-        }
-        style={
-          composing
-            ? {
-                top: `calc(${viewport.offsetTop}px + var(--top-stats-bar-height) + 0.25rem)`,
-                height: `calc(${Math.max(viewport.height, 240)}px - var(--top-stats-bar-height) - 0.5rem)`,
-              }
-            : undefined
-        }
-      >
-        <Card className="flex h-full min-h-0 flex-col overflow-hidden p-0">
+      <Card className="flex min-h-0 flex-col p-0">
       <div className="border-b border-surface-border p-3 space-y-2 shrink-0">
         <p className="text-sm font-bold">
           {hideDropdown && amigo
@@ -498,9 +519,7 @@ export function AmigoChat({
       <div
         ref={scrollRef}
         onScroll={handleScroll}
-        className={`${
-          composing ? "min-h-0 flex-1" : "h-72"
-        } overflow-y-auto overflow-x-hidden p-3 space-y-2 bg-surface-elevated/30`}
+        className="h-72 overflow-y-auto overflow-x-hidden p-3 bg-surface-elevated/30"
       >
         {bootstrapping ? (
           <div className="flex h-full items-center justify-center">
@@ -514,100 +533,85 @@ export function AmigoChat({
             </p>
           </div>
         ) : (
-          mensagens.map((m) => {
-            const eu = m.remetente_id === currentUserId;
-            const podeApagar = eu && !m.pending;
-            return (
-              <div
-                key={m.id}
-                className={`flex ${eu ? "justify-end" : "justify-start"}`}
-              >
-                <span
-                  className={`max-w-[80%] rounded-xl px-3 py-1.5 text-sm select-none ${
-                    eu
-                      ? m.pending
-                        ? "bg-accent/70 text-white"
-                        : "bg-accent text-white"
-                      : "bg-surface-elevated border border-surface-border"
-                  }`}
-                  onPointerDown={
-                    podeApagar
-                      ? (e) => {
-                          if (e.pointerType === "mouse" && e.button !== 0) return;
-                          startPress(m.id, e.clientX, e.clientY);
-                        }
-                      : undefined
-                  }
-                  onPointerMove={
-                    podeApagar
-                      ? (e) => {
-                          const start = pressStartRef.current;
-                          if (!start) return;
-                          const dx = e.clientX - start.x;
-                          const dy = e.clientY - start.y;
-                          if (dx * dx + dy * dy > 100) clearPress();
-                        }
-                      : undefined
-                  }
-                  onPointerUp={podeApagar ? clearPress : undefined}
-                  onPointerCancel={podeApagar ? clearPress : undefined}
-                  onContextMenu={
-                    podeApagar
-                      ? (e) => {
-                          e.preventDefault();
-                          clearPress();
-                          setApagarId(m.id);
-                        }
-                      : undefined
-                  }
-                >
-                  <span className="block whitespace-pre-wrap break-words">
-                    {censurarTextoChat(m.texto)}
-                  </span>
-                  <span
-                    className={`mt-0.5 block text-right text-[10px] leading-none tabular-nums ${
-                      eu ? "text-white/70" : "text-muted"
-                    }`}
-                  >
-                    {formatHoraMensagem(m.created_at)}
-                  </span>
+          gruposDia.map((grupo) => (
+            <div key={grupo.key} className="relative">
+              <div className="sticky top-0 z-10 mb-2 flex justify-center pt-0.5">
+                <span className="rounded-full border border-surface-border bg-surface-elevated/90 px-2.5 py-0.5 text-[11px] font-medium text-muted shadow-sm backdrop-blur-sm">
+                  {grupo.rotulo}
                 </span>
               </div>
-            );
-          })
+              <div className="space-y-2 pb-3">
+                {grupo.mensagens.map((m) => {
+                  const eu = m.remetente_id === currentUserId;
+                  const podeApagar = eu && !m.pending;
+                  return (
+                    <div
+                      key={m.id}
+                      className={`flex ${eu ? "justify-end" : "justify-start"}`}
+                    >
+                      <span
+                        className={`max-w-[80%] rounded-xl px-3 py-1.5 text-sm select-none ${
+                          eu
+                            ? m.pending
+                              ? "bg-accent/70 text-white"
+                              : "bg-accent text-white"
+                            : "bg-surface-elevated border border-surface-border"
+                        }`}
+                        onPointerDown={
+                          podeApagar
+                            ? (e) => {
+                                if (e.pointerType === "mouse" && e.button !== 0)
+                                  return;
+                                startPress(m.id, e.clientX, e.clientY);
+                              }
+                            : undefined
+                        }
+                        onPointerMove={
+                          podeApagar
+                            ? (e) => {
+                                const start = pressStartRef.current;
+                                if (!start) return;
+                                const dx = e.clientX - start.x;
+                                const dy = e.clientY - start.y;
+                                if (dx * dx + dy * dy > 100) clearPress();
+                              }
+                            : undefined
+                        }
+                        onPointerUp={podeApagar ? clearPress : undefined}
+                        onPointerCancel={podeApagar ? clearPress : undefined}
+                        onContextMenu={
+                          podeApagar
+                            ? (e) => {
+                                e.preventDefault();
+                                clearPress();
+                                setApagarId(m.id);
+                              }
+                            : undefined
+                        }
+                      >
+                        <span className="block whitespace-pre-wrap break-words">
+                          {censurarTextoChat(m.texto)}
+                        </span>
+                        <span
+                          className={`mt-0.5 block text-right text-[10px] leading-none tabular-nums ${
+                            eu ? "text-white/70" : "text-muted"
+                          }`}
+                        >
+                          {formatHoraMensagem(m.created_at)}
+                        </span>
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ))
         )}
       </div>
 
-      <form
-        onSubmit={enviar}
-        className="flex gap-2 border-t border-surface-border p-3 shrink-0"
-      >
-        <input
-          ref={inputRef}
-          type="text"
-          value={texto}
-          onChange={(e) => setTexto(e.target.value)}
-          onFocus={() => {
-            setInputFocused(true);
-            stickToBottomRef.current = true;
-            requestAnimationFrame(() => scrollToBottom("auto"));
-          }}
-          onBlur={() => {
-            window.setTimeout(() => {
-              if (document.activeElement !== inputRef.current) {
-                setInputFocused(false);
-              }
-            }, 80);
-          }}
-          placeholder="Digite uma mensagem..."
-          maxLength={2000}
-          enterKeyHint="send"
-          className="flex-1 rounded-lg border border-surface-border bg-surface-elevated px-3 py-2 text-base"
-        />
-        <Button type="submit" disabled={enviando || !texto.trim()}>
-          Enviar
-        </Button>
-      </form>
+      {docked ? <div className="h-[4.25rem] shrink-0" aria-hidden /> : null}
+      {composer}
+      </Card>
       <ConfirmDialog
         open={Boolean(apagarId)}
         title="Apagar mensagem?"
@@ -620,9 +624,7 @@ export function AmigoChat({
         onCancel={() => {
           if (!apagando) setApagarId(null);
         }}
-        />
-        </Card>
-      </div>
+      />
     </>
   );
 }

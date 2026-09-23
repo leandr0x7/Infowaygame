@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export type VisualViewportFrame = {
   height: number;
@@ -89,4 +89,71 @@ export function useVisualViewportFrame(): VisualViewportFrame {
 /** Quanto o teclado cobre a parte de baixo (px), com overlays-content. */
 export function useKeyboardInset(): number {
   return useVisualViewportFrame().inset;
+}
+
+/**
+ * Quanto subir o compositor (input + enviar) para ficar colado acima do teclado.
+ * Combina layout vs visualViewport e a altura “de tela fechada” (iOS às vezes
+ * encolhe innerHeight junto com o visualViewport e o inset fica 0).
+ */
+export function useChatKeyboardLift(active: boolean): number {
+  const closedRef = useRef(0);
+  const [lift, setLift] = useState(0);
+
+  useEffect(() => {
+    function measure() {
+      const vv = window.visualViewport;
+      const vvH = vv?.height ?? window.innerHeight;
+      const vvTop = vv?.offsetTop ?? 0;
+      const layoutH = Math.max(
+        document.documentElement?.clientHeight || 0,
+        window.innerHeight || 0,
+        closedRef.current
+      );
+      return {
+        vvH,
+        vvTop,
+        inset: Math.max(0, layoutH - vvH - vvTop),
+      };
+    }
+
+    function sync() {
+      const m = measure();
+      if (!active) {
+        closedRef.current = Math.max(closedRef.current, m.vvH + m.vvTop);
+        setLift(0);
+        return;
+      }
+      if (closedRef.current < 80) {
+        closedRef.current = m.vvH + m.vvTop;
+      }
+      const fromBaseline = Math.max(0, closedRef.current - m.vvH - m.vvTop);
+      setLift(Math.max(m.inset, fromBaseline));
+    }
+
+    sync();
+    const vv = window.visualViewport;
+    vv?.addEventListener("resize", sync);
+    vv?.addEventListener("scroll", sync);
+    window.addEventListener("resize", sync);
+
+    let pulse: number | undefined;
+    let stop: number | undefined;
+    if (active) {
+      pulse = window.setInterval(sync, 50);
+      stop = window.setTimeout(() => {
+        if (pulse) window.clearInterval(pulse);
+      }, 900);
+    }
+
+    return () => {
+      vv?.removeEventListener("resize", sync);
+      vv?.removeEventListener("scroll", sync);
+      window.removeEventListener("resize", sync);
+      if (pulse) window.clearInterval(pulse);
+      if (stop) window.clearTimeout(stop);
+    };
+  }, [active]);
+
+  return lift;
 }

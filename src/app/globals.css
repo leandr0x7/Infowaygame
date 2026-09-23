@@ -118,6 +118,15 @@ body.chat-keyboard-open .bottom-nav {
   pointer-events: none;
 }
 
+/* Input + Enviar do chat: colados acima do teclado do celular */
+.chat-composer-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  bottom: max(var(--chat-keyboard-lift, 0px), env(keyboard-inset-bottom, 0px));
+}
+
 .top-stats-bar-slot {
   min-height: var(--top-stats-bar-height);
   flex-shrink: 0;
