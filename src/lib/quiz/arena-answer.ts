@@ -35,14 +35,13 @@ export function buildTimeoutRpcParams(
   questao: QuestaoCompetitiva,
   tempoMs: number
 ): {
-  p_alternativa_id: string;
+  p_alternativa_id: string | null;
   p_tempo_ms: number;
   p_resposta_json: Record<string, unknown>;
 } {
   const maxMs = safeArenaTempoMax(questao.tempo_max_seg) * 1000;
   return {
-    p_alternativa_id:
-      questao.alternativas[0]?.id ?? "00000000-0000-0000-0000-000000000000",
+    p_alternativa_id: null,
     p_tempo_ms: Math.min(tempoMs, maxMs),
     p_resposta_json: { timeout: true },
   };
@@ -53,7 +52,7 @@ export function buildArenaRpcParams(
   resposta: ArenaAnswerInput,
   tempoMs: number
 ): {
-  p_alternativa_id: string;
+  p_alternativa_id: string | null;
   p_tempo_ms: number;
   p_resposta_json: Record<string, unknown>;
 } {

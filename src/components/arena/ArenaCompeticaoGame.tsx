@@ -7,6 +7,7 @@ import { Play } from "@/lib/icons/game";
 import { createClient } from "@/lib/supabase/client";
 import { calcArenaPontos, safeArenaTempoMax } from "@/lib/gamification/arena-scoring";
 import { useArenaRanking } from "@/hooks/useArenaRanking";
+import { useProfile } from "@/hooks/useProfile";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { QuizQuestionRenderer } from "@/components/quiz/QuizQuestionRenderer";
@@ -35,6 +36,11 @@ export function ArenaCompeticaoGame() {
   const router = useRouter();
   const { data: ranking, loading: rankingLoading, refresh: refreshRanking } =
     useArenaRanking();
+  const { profile } = useProfile();
+  const semLimiteRodadas =
+    profile?.role === "teacher" || profile?.role === "admin";
+  const rodadasHoje = ranking?.partidas_hoje ?? 0;
+  const rodadasEsgotadas = !semLimiteRodadas && rodadasHoje >= 3;
 
   const acertosRef = useRef(0);
   const historicoRef = useRef<ArenaReviewItem[]>([]);
@@ -201,7 +207,11 @@ export function ArenaCompeticaoGame() {
       ? buildTimeoutRpcParams(q, tempoMs)
       : buildArenaRpcParams(q, resposta, tempoMs);
 
-    if (resposta.alternativaId) setSelectedId(resposta.alternativaId);
+    if (isTimeout) {
+      setSelectedId(null);
+    } else if (resposta.alternativaId) {
+      setSelectedId(resposta.alternativaId);
+    }
     setLoading(true);
 
     const { data, error } = await supabase.rpc("responder_arena_competitiva", {
@@ -226,26 +236,28 @@ export function ArenaCompeticaoGame() {
       resposta_correta?: string | null;
     };
 
+    const esgotou = Boolean(isTimeout || res.timeout);
+
     historicoRef.current = [
       ...historicoRef.current,
       {
         ordem: q.ordem,
         enunciado: q.enunciado,
-        correta: res.correta,
+        correta: esgotou ? false : res.correta,
         respostaCorreta: res.resposta_correta ?? null,
         explicacao: res.explicacao,
       },
     ];
 
-    setFeedbackCorreta(res.correta);
+    setFeedbackCorreta(esgotou ? false : res.correta);
     setFeedbackExplicacao(
-      res.timeout
+      esgotou
         ? "O tempo acabou! Você perdeu pontos nesta questão."
         : res.explicacao
     );
     setUltimosPontos(res.pontos);
     setPontosRodada((p) => p + res.pontos);
-    if (res.correta) {
+    if (!esgotou && res.correta) {
       acertosRef.current += 1;
     }
     setShowResult(true);
@@ -670,16 +682,27 @@ export function ArenaCompeticaoGame() {
           variant="duolingo"
           size="lg"
           fullWidth
-          disabled={loading || !!partidaPendente || encerrandoPendente}
+          disabled={
+            loading ||
+            !!partidaPendente ||
+            encerrandoPendente ||
+            rodadasEsgotadas
+          }
           onClick={iniciarCompeticao}
           className="gap-2 text-base normal-case tracking-normal"
         >
           <Play size={22} fill="currentColor" className="shrink-0" />
-          {loading ? "Preparando rodada…" : "Iniciar rodada"}
+          {loading
+            ? "Preparando rodada…"
+            : rodadasEsgotadas
+              ? "Limite de hoje atingido"
+              : "Iniciar rodada"}
         </Button>
         {!loading && (
           <p className="text-center text-xs font-medium text-[#58cc02]">
-            Pronto? O cronômetro começa depois da contagem
+            {rodadasEsgotadas
+              ? `${rodadasHoje} de 3 rodadas de hoje. Voltam à 0h (horário de Brasília).`
+              : "Pronto? O cronômetro começa depois da contagem"}
           </p>
         )}
       </div>

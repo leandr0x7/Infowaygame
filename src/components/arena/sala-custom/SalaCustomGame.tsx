@@ -29,7 +29,7 @@ interface SalaCustomGameProps {
   onResponder: (
     ordem: number,
     params: {
-      p_alternativa_id: string;
+      p_alternativa_id: string | null;
       p_tempo_ms: number;
       p_resposta_json: Record<string, unknown>;
     }
@@ -150,13 +150,14 @@ export function SalaCustomGame({
       return;
     }
 
-    setFeedbackCorreta(res.correta);
+    const esgotou = Boolean(isTimeout || res.timeout);
+    setFeedbackCorreta(esgotou ? false : res.correta);
     setFeedbackExplicacao(
-      res.timeout
+      esgotou
         ? `Tempo esgotado — ${res.pontos} pts nesta questão.`
         : res.explicacao
     );
-    if (res.correta) {
+    if (!esgotou && res.correta) {
       acertosRef.current += 1;
     }
     setPontosRodada((p) => p + res.pontos);

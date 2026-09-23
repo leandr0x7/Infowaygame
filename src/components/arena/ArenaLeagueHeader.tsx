@@ -84,7 +84,9 @@ export function ArenaLeagueHeader({ ranking, loading }: ArenaLeagueHeaderProps) 
             <p className="mt-1">
               {semLimite
                 ? `${ranking.partidas_hoje} rodada${ranking.partidas_hoje === 1 ? "" : "s"} hoje · sem limite`
-                : `${ranking.partidas_hoje} de 3 rodadas jogadas hoje`}
+                : ranking.partidas_hoje >= 3
+                  ? `${ranking.partidas_hoje} de 3 hoje · volta à 0h`
+                  : `${ranking.partidas_hoje} de 3 rodadas hoje · zera à 0h`}
             </p>
           )}
         </div>

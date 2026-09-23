@@ -238,7 +238,11 @@ export function ArenaDueloGame() {
       ? buildTimeoutRpcParams(q, tempoMs)
       : buildArenaRpcParams(q, resposta, tempoMs);
 
-    if (resposta.alternativaId) setSelectedId(resposta.alternativaId);
+    if (isTimeout) {
+      setSelectedId(null);
+    } else if (resposta.alternativaId) {
+      setSelectedId(resposta.alternativaId);
+    }
     setLoading(true);
 
     const { data, error } = await supabase.rpc("responder_duelo", {
@@ -268,25 +272,26 @@ export function ArenaDueloGame() {
       resposta_correta?: string | null;
     };
 
+    const esgotou = Boolean(isTimeout || res.timeout);
+
     historicoRef.current = [
       ...historicoRef.current,
       {
         ordem: q.ordem,
         enunciado: q.enunciado,
-        correta: res.correta,
+        correta: esgotou ? false : res.correta,
         respostaCorreta: res.resposta_correta ?? null,
         explicacao: res.explicacao,
       },
     ];
-
-    setFeedbackCorreta(res.correta);
+    setFeedbackCorreta(esgotou ? false : res.correta);
     setFeedbackExplicacao(
-      res.timeout
+      esgotou
         ? `Tempo esgotado — ${res.pontos} pts nesta questão.`
         : res.explicacao
     );
     setUltimosPontos(res.pontos);
-    if (res.correta) {
+    if (!esgotou && res.correta) {
       acertosRef.current += 1;
     }
     setPontosRodada((p) => p + res.pontos);

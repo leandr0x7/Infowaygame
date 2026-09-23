@@ -4,6 +4,26 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-23] — Rodadas da Competição zeram à 0h de Brasília
+- **O que foi alterado:** `app_inicio_do_dia()` marca 00:00 no fuso `America/Sao_Paulo`. `arena_partidas_hoje_count` só conta partidas desse dia (00:00→00:00). Textos da Competição: «volta à 0h».
+- **Por que foi alterado:** o limite não pode ser janela de 24h depois da última rodada nem meia-noite UTC (21h no Brasil). À 0h o aluno já tem 3 de novo.
+- **Impacto no Sistema:** migration `20260923190000_arena_reset_meia_noite_brasilia.sql` no banco. App precisa de deploy para o texto. Limite e início de rodada já usam a mesma função.
+
+## [2026-09-23] — Contador de rodadas da Competição (X de 3)
+- **O que foi alterado:** `arena_partidas_hoje_count` passa a usar `app_hoje()` (Brasília). `obter_ranking_arena` sempre conta as partidas do aluno — não zera mais se `arena_garantir_ranking` falhar. O botão Iniciar some quando já usou 3.
+- **Por que foi alterado:** o card mostrava «0 de 3» com as 3 rodadas já jogadas: o ranking zerava o número, e o dia UTC cortava partidas da noite em Brasília.
+- **Impacto no Sistema:** migration `20260923180000_arena_partidas_hoje_app_hoje.sql` no banco. O app precisa de deploy para o botão. Aluno 3/dia; professor/admin sem teto.
+
+## [2026-09-23] — Timeout do duelo não escolhe mais a certa
+- **O que foi alterado:** ao acabar o tempo, Duelo, Competição e sala custom enviam `timeout: true` **sem** alternativa. O banco marca erro, zera `alternativa_id` e não pontua acerto. A UI não destaca nenhuma opção.
+- **Por que foi alterado:** o cliente mandava a 1ª alternativa (quase sempre a correta) e o RPC do Duelo/Competição ignorava a flag de timeout se o relógio do servidor ainda estava nos 2s de folga — o sistema “acertava” sozinho.
+- **Impacto no Sistema:** migration `20260923170000_timeout_duelo_sem_alternativa.sql` no banco. App precisa de deploy para não mandar mais o ID fantasma. Treino e trilhas não têm timer.
+
+## [2026-09-23] — Aceite de duelo travado por sala antiga
+- **O que foi alterado:** helper `duelo_encerrar_salas_stale` cancela salas `ativo`/`aguardando` com mais de 20 min. `criar_duelo` chama isso antes do EXISTS. Salas zumbi já abertas (sem resposta, há dias/semanas) foram encerradas.
+- **Por que foi alterado:** o aceite mostrava «Um dos jogadores já está em outro duelo» sem ninguém estar jogando — quem saía sem `abandonar_duelo` deixava a sala `ativo` e o cron `fechar_partidas_expiradas` não rodava.
+- **Impacto no Sistema:** migration `20260923160000_duelo_encerrar_salas_stale.sql` no banco. Sem deploy do app. Duelo real com menos de 20 min continua bloqueando um segundo aceite.
+
 ## [2026-09-23] — @67 ADM com acesso a todos os painéis
 - **O que foi alterado:** a conta `@67` (`britoleandro820@gmail.com`) passou a `role = admin` e entrou em `is_painel_dev` / `PAINEL_ADMIN_EMAILS`. Abre Super Painel, Professor e Gestor.
 - **Por que foi alterado:** essa conta ADM precisa das mesmas telas de gestão que o super admin.

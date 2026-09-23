@@ -198,7 +198,7 @@ export function useSalaCustom() {
     async (
       ordem: number,
       params: {
-        p_alternativa_id: string;
+        p_alternativa_id: string | null;
         p_tempo_ms: number;
         p_resposta_json: Record<string, unknown>;
       }
