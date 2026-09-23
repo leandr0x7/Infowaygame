@@ -68,6 +68,7 @@ export function avatarFetchReferer(url: URL): string {
     const hostByDb: Record<string, string> = {
       olympians: "riordan.fandom.com",
       marveldatabase: "marvel.fandom.com",
+      jjba: "jojo.fandom.com",
     };
     const host = (wiki && hostByDb[wiki]) || (wiki ? `${wiki}.fandom.com` : "www.fandom.com");
     return `https://${host}/`;

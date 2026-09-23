@@ -9,6 +9,15 @@ import type {
   TrilhaDueloSlug,
 } from "@/types/arena-duelo";
 import { dificuldadeRpcParam } from "@/types/arena-duelo";
+import {
+  avisoApostaInsuficiente,
+  parseDueloApostaSaldo,
+} from "@/lib/gamification/duelo-aposta";
+
+function mensagemRpc(error: { message?: string } | null, fallback: string) {
+  const raw = error?.message?.trim() || "";
+  return raw.replace(/^.*ERROR:\s*/i, "").replace(/\s+CONTEXT:[\s\S]*$/i, "") || fallback;
+}
 
 /** TTL generoso: 15s era curto demais p/ mobile (aba em background / iOS). */
 export const CONVITE_TTL_MS = 30_000;
@@ -303,7 +312,7 @@ export function useArenaMatchmaking(
       trilhaSlug: TrilhaDueloSlug,
       trilhaNome: string,
       dificuldade: DueloNivelFiltro,
-      opts?: { revanche?: boolean }
+      opts?: { revanche?: boolean; apostaPa?: number }
     ): Promise<EnviarConviteResult> => {
       const uid = userIdRef.current;
       if (!uid) {
@@ -340,6 +349,7 @@ export function useArenaMatchmaking(
         dificuldade,
         expira_em: Date.now() + CONVITE_TTL_MS,
         revanche: opts?.revanche === true,
+        aposta_pa: Math.max(0, Math.floor(opts?.apostaPa ?? 0)),
       };
 
       const { error: regError } = await supabase.rpc("registrar_convite_duelo", {
@@ -350,6 +360,7 @@ export function useArenaMatchmaking(
         p_dificuldade: dificuldadeRpcParam(dificuldade),
         p_revanche: opts?.revanche === true,
         p_ttl_ms: CONVITE_TTL_MS,
+        p_aposta_pa: convite.aposta_pa,
       });
       if (regError) {
         return {
@@ -372,6 +383,7 @@ export function useArenaMatchmaking(
         p_trilha_nome: trilhaNome,
         p_convite_id: convite.convite_id,
         p_revanche: opts?.revanche === true,
+        p_aposta_pa: convite.aposta_pa,
       });
 
       armOutgoingExpiry(convite.convite_id, CONVITE_TTL_MS);
@@ -406,15 +418,46 @@ export function useArenaMatchmaking(
     const convite = conviteAtivoRef.current;
     const uid = userIdRef.current;
     const nome = userNameRef.current;
-    if (!convite || !uid) return;
+    if (!convite || !uid) {
+      return { success: false as const, error: "Convite não está mais disponível." };
+    }
 
     clearIncomingExpiry();
-    setState((s) => ({ ...s, conviteAtivo: null }));
-    conviteAtivoRef.current = null;
 
-    void supabase.rpc("resolver_notificacao_desafio", {
-      p_convite_id: convite.convite_id,
-    });
+    const { data: conviteRow } = await supabase
+      .from("duelo_convites")
+      .select("aposta_pa, status")
+      .eq("id", convite.convite_id)
+      .maybeSingle();
+    const aposta = Math.max(
+      0,
+      Math.floor(conviteRow?.aposta_pa ?? convite.aposta_pa ?? 0)
+    );
+    if (aposta !== (convite.aposta_pa ?? 0)) {
+      const atualizado = { ...convite, aposta_pa: aposta };
+      conviteAtivoRef.current = atualizado;
+      setState((s) =>
+        s.conviteAtivo?.convite_id === convite.convite_id
+          ? { ...s, conviteAtivo: atualizado }
+          : s
+      );
+    }
+
+    if (aposta > 0) {
+      const { data: saldoRaw } = await supabase.rpc("obter_duelo_aposta_saldo", {
+        p_oponente_id: convite.de_id,
+      });
+      const aviso = avisoApostaInsuficiente(
+        aposta,
+        parseDueloApostaSaldo(saldoRaw),
+        "aceitar"
+      );
+      if (aviso) {
+        const restante = Math.max(0, convite.expira_em - Date.now());
+        if (restante > 0) armIncomingExpiry(convite.convite_id, restante);
+        return { success: false as const, error: aviso };
+      }
+    }
 
     const { data, error } = await supabase.rpc("criar_duelo", {
       p_desafiante_id: convite.de_id,
@@ -424,14 +467,16 @@ export function useArenaMatchmaking(
     });
 
     if (error || !data) {
-      // Restaura convite se a criação falhar (ainda dentro do TTL local)
       const restante = Math.max(0, convite.expira_em - Date.now());
       if (restante > 0) {
         conviteAtivoRef.current = convite;
         setState((s) => ({ ...s, conviteAtivo: convite }));
         armIncomingExpiry(convite.convite_id, restante);
       }
-      return { success: false, error: error?.message ?? "Erro ao criar duelo." };
+      return {
+        success: false as const,
+        error: mensagemRpc(error, "Não foi possível iniciar o duelo."),
+      };
     }
 
     const payload = data as {
@@ -439,6 +484,7 @@ export function useArenaMatchmaking(
       trilha_slug: TrilhaDueloSlug;
       desafiante_id: string;
       desafiado_id: string;
+      aposta_pa?: number | null;
     };
 
     const aceito: DueloAceitoPayload = {
@@ -449,9 +495,14 @@ export function useArenaMatchmaking(
       desafiado_id: payload.desafiado_id,
       desafiante_nome: convite.de_nome,
       desafiado_nome: nome,
+      aposta_pa: Math.max(0, payload.aposta_pa ?? aposta),
     };
 
-    setState((s) => ({ ...s, salaAtiva: aceito }));
+    conviteAtivoRef.current = null;
+    setState((s) => ({ ...s, conviteAtivo: null, salaAtiva: aceito }));
+    void supabase.rpc("resolver_notificacao_desafio", {
+      p_convite_id: convite.convite_id,
+    });
     onDueloIniciadoRef.current?.(aceito);
 
     return { success: true, sala: aceito };
@@ -488,6 +539,7 @@ export function useArenaMatchmaking(
       status: "pendente" | "aceito" | "recusado" | "cancelado" | "expirado";
       sala_id: string | null;
       expira_em: string;
+      aposta_pa?: number | null;
     };
 
     const normalizarDificuldade = (
@@ -514,11 +566,18 @@ export function useArenaMatchmaking(
       const restante = new Date(row.expira_em).getTime() - Date.now();
       if (restante <= 0) return;
 
-      const { data: desafiante } = await supabase
-        .from("profiles")
-        .select("display_name, username")
-        .eq("id", row.de_id)
-        .maybeSingle();
+      const [{ data: desafiante }, { data: extra }] = await Promise.all([
+        supabase
+          .from("profiles")
+          .select("display_name, username")
+          .eq("id", row.de_id)
+          .maybeSingle(),
+        supabase
+          .from("duelo_convites")
+          .select("aposta_pa")
+          .eq("id", row.id)
+          .maybeSingle(),
+      ]);
 
       const convite: ConvitePayload = {
         convite_id: row.id,
@@ -532,6 +591,7 @@ export function useArenaMatchmaking(
         dificuldade: normalizarDificuldade(row.dificuldade),
         expira_em: new Date(row.expira_em).getTime(),
         revanche: row.revanche,
+        aposta_pa: Math.max(0, extra?.aposta_pa ?? row.aposta_pa ?? 0),
       };
 
       clearIncomingExpiry();
@@ -555,6 +615,7 @@ export function useArenaMatchmaking(
           desafiado_id: row.para_id,
           desafiante_nome: userNameRef.current,
           desafiado_nome: enviado.para_nome || "Oponente",
+          aposta_pa: enviado.aposta_pa ?? 0,
         };
         clearOutgoingExpiry();
         setState((s) => ({

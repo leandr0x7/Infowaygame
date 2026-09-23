@@ -87,6 +87,8 @@ export interface ConvitePayload {
   expira_em: number;
   /** Pedido de revanche após um duelo concluído */
   revanche?: boolean;
+  /** PA em jogo (0 = amistoso). */
+  aposta_pa?: number;
 }
 
 export interface ConviteCanceladoPayload {
@@ -111,6 +113,7 @@ export interface DueloAceitoPayload {
   desafiado_id: string;
   desafiante_nome: string;
   desafiado_nome: string;
+  aposta_pa?: number;
 }
 
 export interface AmigoComRanking {
@@ -140,4 +143,8 @@ export interface DueloResultData {
   oponente_id?: string;
   /** Oponente abandonou / sala cancelada */
   cancelado?: boolean;
+  /** Valor apostado (0 = amistoso). */
+  aposta_pa?: number;
+  /** +N se ganhou a aposta, −N se perdeu, 0 se empate/amistoso. */
+  aposta_delta?: number;
 }

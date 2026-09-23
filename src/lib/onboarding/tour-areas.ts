@@ -141,11 +141,11 @@ export const TOUR_AREAS: Record<TourAreaId, TourArea> = {
     steps: [
       {
         title: "Para que serve?",
-        body: "Desafie um amigo em 8 perguntas do mesmo assunto. É amistoso: não entra no ranking mensal da Competição.",
+        body: "Desafie um amigo em 8 perguntas do mesmo assunto. Sem aposta é só diversão; se apostarem PA, o vencedor leva os pontos do amigo (até 100 PA por dia).",
       },
       {
         title: "Como jogar",
-        body: "Na lista de amigos, escolha assunto e nível (ou Aleatório), toque em Desafiar e aguarde o aceite. Vocês jogam as mesmas perguntas.",
+        body: "Na lista de amigos, escolha assunto, nível e se quer apostar PA. Toque em Desafiar e aguarde o aceite. Vocês jogam as mesmas perguntas.",
       },
       {
         title: "Dicas",

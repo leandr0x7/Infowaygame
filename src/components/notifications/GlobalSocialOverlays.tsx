@@ -56,6 +56,7 @@ export function GlobalSocialOverlays() {
   const { matchmaking } = useArenaMatchmakingContext();
   const { items, marcarLida, loading } = useNotifications();
   const [aceitando, setAceitando] = useState(false);
+  const [erroAceite, setErroAceite] = useState("");
   const [toastDismissedId, setToastDismissedId] = useState<string | null>(null);
   const [dismissedIncoming, setDismissedIncoming] = useState<Set<string>>(
     () => new Set()
@@ -130,15 +131,23 @@ export function GlobalSocialOverlays() {
   }, [incomingKey]);
 
   async function handleAceitarDuelo() {
+    setErroAceite("");
     setAceitando(true);
     const res = await matchmaking.aceitarConvite();
     setAceitando(false);
     if (res?.success) {
       router.push("/pratica/duelo");
+      return;
     }
+    setErroAceite(res?.error || "Não foi possível iniciar o duelo.");
   }
 
   const showDuelInvite = !inGameplay && Boolean(matchmaking.conviteAtivo);
+  const conviteId = matchmaking.conviteAtivo?.convite_id ?? null;
+
+  useEffect(() => {
+    setErroAceite("");
+  }, [conviteId]);
 
   return (
     <>
@@ -172,8 +181,12 @@ export function GlobalSocialOverlays() {
       <ConviteDueloModal
         convite={showDuelInvite ? matchmaking.conviteAtivo : null}
         onAceitar={() => void handleAceitarDuelo()}
-        onRecusar={matchmaking.recusarConvite}
+        onRecusar={() => {
+          setErroAceite("");
+          matchmaking.recusarConvite();
+        }}
         loading={aceitando}
+        erro={erroAceite}
       />
     </>
   );

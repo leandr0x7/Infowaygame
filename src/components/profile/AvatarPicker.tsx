@@ -55,6 +55,13 @@ const ANIME_FRANCHISES: FranchiseDef[] = [
     checkClass: "bg-indigo-500/30",
   },
   {
+    id: "jojo",
+    label: "JoJo's Bizarre Adventure",
+    accent: "amber",
+    activeClass: "border-amber-400 ring-2 ring-amber-400/40 bg-amber-500/10",
+    checkClass: "bg-amber-500/30",
+  },
+  {
     id: "blue-lock",
     label: "Blue Lock",
     accent: "sky",
@@ -355,6 +362,7 @@ const FRANCHISE_LOADERS: Record<
     import("attack-on-titan-avatars").then((m) => m.ATTACK_ON_TITAN_AVATARS),
   "jujutsu-kaisen": () =>
     import("jujutsu-kaisen-avatars").then((m) => m.JUJUTSU_KAISEN_AVATARS),
+  jojo: () => import("jojo-avatars").then((m) => m.JOJO_AVATARS),
   "blue-lock": () =>
     import("blue-lock-avatars").then((m) => m.BLUE_LOCK_AVATARS),
   bleach: () => import("bleach-avatars").then((m) => m.BLEACH_AVATARS),

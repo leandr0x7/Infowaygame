@@ -63,4 +63,11 @@ describe("avatarFetchReferer", () => {
     );
     expect(avatarFetchReferer(url)).toBe("https://riordan.fandom.com/");
   });
+
+  it("mapeia jjba para jojo.fandom.com", () => {
+    const url = new URL(
+      "https://static.wikia.nocookie.net/jjba/images/0/01/JotaroProfile.png"
+    );
+    expect(avatarFetchReferer(url)).toBe("https://jojo.fandom.com/");
+  });
 });

@@ -39,6 +39,7 @@ const ua =
 const wikiHost = {
   olympians: "riordan.fandom.com",
   marveldatabase: "marvel.fandom.com",
+  jjba: "jojo.fandom.com",
 };
 
 function refererFor(url) {

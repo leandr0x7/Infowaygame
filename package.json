@@ -38,6 +38,7 @@
     "henry-danger-avatars": "file:packages/henry-danger-avatars",
     "html2canvas": "^1.4.1",
     "icarly-avatars": "file:packages/icarly-avatars",
+    "jojo-avatars": "file:packages/jojo-avatars",
     "jspdf": "^4.2.1",
     "jujutsu-kaisen-avatars": "file:packages/jujutsu-kaisen-avatars",
     "lucide-react": "^1.20.0",

@@ -38,7 +38,8 @@ export function ArenaSocialArea({ matchmaking }: ArenaSocialAreaProps) {
     amigoNome: string,
     slug: TrilhaDueloSlug,
     nome: string,
-    dificuldade: DueloNivelFiltro
+    dificuldade: DueloNivelFiltro,
+    apostaPa = 0
   ) {
     clearErro();
     setStatusMsg("");
@@ -48,13 +49,18 @@ export function ArenaSocialArea({ matchmaking }: ArenaSocialAreaProps) {
       amigoNome,
       slug,
       nome,
-      dificuldade
+      dificuldade,
+      { apostaPa }
     );
     if (!res.success) {
       setStatusErro(res.error);
       return;
     }
-    setStatusMsg(`Convite enviado para ${amigoNome}!`);
+    setStatusMsg(
+      apostaPa > 0
+        ? `Convite enviado para ${amigoNome} — vale ${apostaPa} PA!`
+        : `Convite enviado para ${amigoNome}!`
+    );
   }
 
   function handleAtualizarPagina() {
@@ -180,6 +186,14 @@ export function ArenaSocialArea({ matchmaking }: ArenaSocialAreaProps) {
             <span className="font-semibold text-accent">
               {labelDueloDificuldade(matchmaking.conviteEnviado.dificuldade)}
             </span>
+            {(matchmaking.conviteEnviado.aposta_pa ?? 0) > 0 ? (
+              <>
+                {" · "}
+                <span className="font-semibold text-accent">
+                  vale {matchmaking.conviteEnviado.aposta_pa} PA
+                </span>
+              </>
+            ) : null}
           </p>
           <p className="text-xs text-muted">
             {matchmaking.podeReenviarConvite

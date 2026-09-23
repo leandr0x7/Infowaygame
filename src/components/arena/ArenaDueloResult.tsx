@@ -12,6 +12,7 @@ import {
   type DueloNivelFiltro,
   type TrilhaDueloOption,
 } from "@/types/arena-duelo";
+import { textoResultadoAposta } from "@/lib/gamification/duelo-aposta";
 import { useFase1Unlock } from "@/hooks/useFase1Unlock";
 import type { DueloResultData, TrilhaDueloSlug } from "@/types/arena-duelo";
 import {
@@ -49,6 +50,18 @@ export function ArenaDueloResult({
   const { unlocked: fase1Ok } = useFase1Unlock();
   const trilhas = trilhasDueloDisponiveis(fase1Ok);
   const podeRevanche = Boolean(onRevanche && result.oponente_id);
+  const aposta = textoResultadoAposta({
+    apostaPa: result.aposta_pa ?? 0,
+    apostaDelta: result.aposta_delta ?? 0,
+    empate: result.empate,
+    cancelado: result.cancelado,
+  });
+  const apostaTomClass =
+    aposta.tom === "ganho"
+      ? "text-base font-bold text-[#58cc02]"
+      : aposta.tom === "perda"
+        ? "text-base font-bold text-red-400"
+        : "text-xs text-muted";
 
   const titulo = result.cancelado
     ? "Oponente saiu"
@@ -102,9 +115,7 @@ export function ArenaDueloResult({
         </div>
       </Card>
 
-      <p className="text-center text-xs text-muted">
-        Duelo amistoso — não conta no ranking mensal da Arena
-      </p>
+      <p className={`text-center ${apostaTomClass}`}>{aposta.texto}</p>
 
       {conviteEnviado && (
         <Card className="space-y-3 border-accent/30 bg-accent/5 py-3 text-center">

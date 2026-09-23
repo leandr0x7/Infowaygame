@@ -4,6 +4,26 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-23] — @67 ADM com acesso a todos os painéis
+- **O que foi alterado:** a conta `@67` (`britoleandro820@gmail.com`) passou a `role = admin` e entrou em `is_painel_dev` / `PAINEL_ADMIN_EMAILS`. Abre Super Painel, Professor e Gestor.
+- **Por que foi alterado:** essa conta ADM precisa das mesmas telas de gestão que o super admin.
+- **Impacto no Sistema:** migration `20260923150000_painel_dev_conta_67.sql` no banco. O app precisa de deploy para o gate das rotas `/painel`, `/professor` e `/gestor`.
+
+## [2026-09-23] — Convite de duelo valendo PA: aviso e não inicia sem saldo
+- **O que foi alterado:** o destinatário vê **VALENDO N PA** no modal e na notificação. Aceitar sem PA/cota suficiente mostra o motivo e **não cria a sala**. Quem desafia também é avisado e o envio não segue. O aceite só some o convite se o duelo nascer.
+- **Por que foi alterado:** o aceite falhava em silêncio quando faltava PA; dava a impressão de que o duelo não ia.
+- **Impacto no Sistema:** RPC `notificar_desafio_duelo` ganhou `p_aposta_pa` (migration `20260923140000_duelo_notificar_aposta_pa.sql`). Precisa de deploy do app.
+
+## [2026-09-23] — Avatares de JoJo's Bizarre Adventure
+- **O que foi alterado:** pack `jojo-avatars` (Jonathan, Dio, Joseph, Jotaro, Josuke, Giorno, Jolyne e o elenco principal) no seletor de avatar, categoria Anime. Espelho `/api/avatar` usa `jojo.fandom.com` como origem da wiki `jjba`.
+- **Por que foi alterado:** a franquia entra com a mesma lógica das demais (Fandom CDN + cartão de franquia).
+- **Impacto no Sistema:** `npm install` para ligar o pacote local. Só o app.
+
+## [2026-09-23] — Aposta opcional de PA no Duelo
+- **O que foi alterado:** `duelo_convites.aposta_pa`, `duelo_salas.aposta_pa` / `aposta_liquidada`; helpers de cota 100/dia; RPCs `obter_duelo_aposta_saldo`, `registrar_convite_duelo` (p_aposta_pa), `criar_duelo` (revalida e grava) e `finalizar_duelo` (transfere PA do perdedor ao vencedor). UI: passo «Apostar PA?» no desafio, convite «vale N PA», resultado +N/−N. Textos em FAQ, card da Competição, tour, `INFO_ARCH.md`.
+- **Por que foi alterado:** o duelo podia ficar só diversão ou, se os dois quiserem, transferir PA no ranking — sem criar pontos novos e com teto diário.
+- **Impacto no Sistema:** migration `20260923120000_duelo_aposta_pa.sql` aplicada em produção. Valor 0 continua amistoso. Empate/cancelamento não transfere. Clã, Competição e sala custom não mudam. Precisa de deploy do app.
+
 ## [2026-09-23] — Data flutuante no chat (Hoje / Ontem)
 - **O que foi alterado:** o balão ficou só com a hora. A data vai para um selo no topo da conversa (`Hoje`, `Ontem` ou `dd/MM/aaaa`) e muda ao rolar as mensagens, como no WhatsApp.
 - **Por que foi alterado:** a data no balão poluía a conversa; o dia visível precisa acompanhar o scroll.

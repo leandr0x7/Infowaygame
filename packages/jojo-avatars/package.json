@@ -1,0 +1,11 @@
+{
+  "name": "jojo-avatars",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Avatares de JoJo's Bizarre Adventure para Infoway Pro",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts"
+  }
+}

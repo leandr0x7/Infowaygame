@@ -27,6 +27,17 @@ import {
   isTeacherAccount,
   TeacherVerifiedBadge,
 } from "@/components/profile/TeacherVerifiedBadge";
+import { createClient } from "@/lib/supabase/client";
+import {
+  avisoApostaInsuficiente,
+  DUELO_APOSTA_ATALHOS,
+  DUELO_APOSTA_LIMITE_DIA,
+  normalizarApostaPa,
+  parseDueloApostaSaldo,
+  type DueloApostaSaldo,
+} from "@/lib/gamification/duelo-aposta";
+
+type PassoDesafio = "assunto" | "nivel" | "aposta";
 
 interface DesafiarPopoverProps {
   amigo: AmigoComRanking;
@@ -35,7 +46,8 @@ interface DesafiarPopoverProps {
     amigoNome: string,
     slug: TrilhaDueloSlug,
     nome: string,
-    dificuldade: DueloNivelFiltro
+    dificuldade: DueloNivelFiltro,
+    apostaPa?: number
   ) => void | Promise<void>;
   disabled?: boolean;
 }
@@ -43,11 +55,18 @@ interface DesafiarPopoverProps {
 export function DesafiarPopover({ amigo, onDesafiar, disabled }: DesafiarPopoverProps) {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
-  const [passo, setPasso] = useState<"assunto" | "nivel">("assunto");
+  const [passo, setPasso] = useState<PassoDesafio>("assunto");
   const [trilhaSel, setTrilhaSel] = useState<TrilhaDueloOption | null>(null);
+  const [nivelSel, setNivelSel] = useState<DueloNivelFiltro | null>(null);
+  const [aposta, setAposta] = useState(0);
+  const [apostaLivre, setApostaLivre] = useState("");
+  const [saldo, setSaldo] = useState<DueloApostaSaldo | null>(null);
+  const [saldoErro, setSaldoErro] = useState("");
+  const [saldoLoading, setSaldoLoading] = useState(false);
   const { unlocked: fase1Ok } = useFase1Unlock();
   const trilhas = trilhasDueloDisponiveis(fase1Ok);
   const amigoNome = profilePublicName(amigo);
+  const teto = saldo?.teto_partida ?? 0;
 
   useEffect(() => {
     setMounted(true);
@@ -62,10 +81,60 @@ export function DesafiarPopover({ amigo, onDesafiar, disabled }: DesafiarPopover
     };
   }, [open]);
 
-  function fechar() {
-    setOpen(false);
+  useEffect(() => {
+    if (!open || passo !== "aposta") return;
+    let cancelled = false;
+    setSaldoLoading(true);
+    setSaldoErro("");
+    const supabase = createClient();
+    void supabase
+      .rpc("obter_duelo_aposta_saldo", { p_oponente_id: amigo.id })
+      .then(({ data, error }) => {
+        if (cancelled) return;
+        const parsed = parseDueloApostaSaldo(data);
+        if (error || !parsed) {
+          setSaldo(null);
+          setSaldoErro("Não deu para ver a cota agora. Dá para duelar sem aposta.");
+          setAposta(0);
+          setApostaLivre("");
+          setSaldoLoading(false);
+          return;
+        }
+        setSaldo(parsed);
+        setAposta((atual) => normalizarApostaPa(atual, parsed.teto_partida));
+        setSaldoLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [open, passo, amigo.id]);
+
+  function resetFluxo() {
     setPasso("assunto");
     setTrilhaSel(null);
+    setNivelSel(null);
+    setAposta(0);
+    setApostaLivre("");
+    setSaldo(null);
+    setSaldoErro("");
+    setSaldoLoading(false);
+  }
+
+  function fechar() {
+    setOpen(false);
+    resetFluxo();
+  }
+
+  function escolherAposta(valor: number) {
+    const aviso = avisoApostaInsuficiente(valor, saldo, "desafiar");
+    if (aviso) {
+      setSaldoErro(aviso);
+      return;
+    }
+    const n = normalizarApostaPa(valor, teto);
+    setAposta(n);
+    setApostaLivre(n > 0 ? String(n) : "");
+    setSaldoErro("");
   }
 
   return (
@@ -74,8 +143,7 @@ export function DesafiarPopover({ amigo, onDesafiar, disabled }: DesafiarPopover
         type="button"
         disabled={disabled}
         onClick={() => {
-          setPasso("assunto");
-          setTrilhaSel(null);
+          resetFluxo();
           setOpen(true);
         }}
         className="flex w-full items-center justify-center gap-1.5 rounded-lg bg-accent/15 border border-accent/40 py-2 text-sm font-semibold text-accent hover:bg-accent/25 disabled:opacity-50"
@@ -108,7 +176,7 @@ export function DesafiarPopover({ amigo, onDesafiar, disabled }: DesafiarPopover
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 16, scale: 0.98 }}
                   transition={feedbackSpring}
-                  className="relative z-10 flex w-full max-h-[min(85vh,32rem)] shrink-0 flex-col rounded-t-3xl border border-surface-border bg-surface-elevated shadow-2xl sm:max-w-md sm:rounded-2xl"
+                  className="relative z-10 flex w-full max-h-[min(90vh,36rem)] shrink-0 flex-col rounded-t-3xl border border-surface-border bg-surface-elevated shadow-2xl sm:max-w-md sm:rounded-2xl"
                 >
                   <div className="mx-auto mt-3 h-1 w-12 shrink-0 rounded-full bg-surface-border sm:hidden" />
                   <div className="flex items-start justify-between gap-3 px-5 pb-3 pt-4 sm:pt-5">
@@ -119,12 +187,18 @@ export function DesafiarPopover({ amigo, onDesafiar, disabled }: DesafiarPopover
                       >
                         {passo === "assunto"
                           ? "Escolha o assunto"
-                          : "Escolha o nível"}
+                          : passo === "nivel"
+                            ? "Escolha o nível"
+                            : "Apostar PA?"}
                       </p>
                       <p className="mt-0.5 text-sm text-muted truncate">
                         {passo === "assunto"
                           ? `Duelo com ${amigoNome}`
-                          : `${trilhaSel?.icone ?? ""} ${trilhaSel?.nome ?? ""} · ${amigoNome}`}
+                          : passo === "nivel"
+                            ? `${trilhaSel?.icone ?? ""} ${trilhaSel?.nome ?? ""} · ${amigoNome}`
+                            : `${trilhaSel?.icone ?? ""} ${trilhaSel?.nome ?? ""} · ${
+                                DUELO_NIVEIS.find((n) => n.key === nivelSel)?.label ?? ""
+                              } · ${amigoNome}`}
                       </p>
                     </div>
                     <button
@@ -158,7 +232,7 @@ export function DesafiarPopover({ amigo, onDesafiar, disabled }: DesafiarPopover
                           </button>
                         ))}
                       </div>
-                    ) : (
+                    ) : passo === "nivel" ? (
                       <div className="space-y-2">
                         <button
                           type="button"
@@ -173,15 +247,8 @@ export function DesafiarPopover({ amigo, onDesafiar, disabled }: DesafiarPopover
                               key={n.key}
                               type="button"
                               onClick={() => {
-                                if (!trilhaSel) return;
-                                void onDesafiar(
-                                  amigo.id,
-                                  amigoNome,
-                                  trilhaSel.slug,
-                                  trilhaSel.nome,
-                                  n.key
-                                );
-                                fechar();
+                                setNivelSel(n.key);
+                                setPasso("aposta");
                               }}
                               className="flex min-h-12 flex-col items-start justify-center gap-0.5 rounded-xl px-3 py-3 text-left hover:bg-accent/10 active:bg-accent/15"
                             >
@@ -190,6 +257,148 @@ export function DesafiarPopover({ amigo, onDesafiar, disabled }: DesafiarPopover
                             </button>
                           ))}
                         </div>
+                      </div>
+                    ) : (
+                      <div className="space-y-3 px-1">
+                        <button
+                          type="button"
+                          onClick={() => setPasso("nivel")}
+                          className="text-xs font-medium text-accent"
+                        >
+                          ← Trocar nível
+                        </button>
+                        <p className="text-sm text-muted">
+                          Quem ganhar leva os PA do amigo. Sem aposta continua só
+                          diversão.
+                        </p>
+                        {saldoLoading ? (
+                          <p className="text-xs text-muted">Vendo a cota do dia…</p>
+                        ) : saldo ? (
+                          <p className="text-xs text-muted">
+                            Você:{" "}
+                            <span className="font-semibold text-foreground tabular-nums">
+                              {saldo.pa} PA
+                            </span>
+                            {" · "}
+                            {amigoNome}:{" "}
+                            <span className="font-semibold text-foreground tabular-nums">
+                              {saldo.pa_oponente ?? "—"} PA
+                            </span>
+                            <br />
+                            Cota hoje:{" "}
+                            <span className="tabular-nums">
+                              {saldo.usado}/{saldo.limite}
+                            </span>
+                            {" · "}
+                            Máximo nesta partida:{" "}
+                            <span className="font-semibold text-foreground tabular-nums">
+                              {teto} PA
+                            </span>
+                          </p>
+                        ) : null}
+                        {saldoErro ? (
+                          <p className="text-xs text-red-400">{saldoErro}</p>
+                        ) : null}
+                        <div className="flex flex-wrap gap-2">
+                          <button
+                            type="button"
+                            onClick={() => escolherAposta(0)}
+                            className={`rounded-lg border px-3 py-2 text-sm font-semibold ${
+                              aposta === 0
+                                ? "border-accent bg-accent/15 text-accent"
+                                : "border-surface-border text-foreground hover:bg-accent/10"
+                            }`}
+                          >
+                            Sem aposta
+                          </button>
+                          {DUELO_APOSTA_ATALHOS.filter((n) => n <= teto).map((n) => (
+                            <button
+                              key={n}
+                              type="button"
+                              onClick={() => escolherAposta(n)}
+                              className={`rounded-lg border px-3 py-2 text-sm font-semibold tabular-nums ${
+                                aposta === n
+                                  ? "border-accent bg-accent/15 text-accent"
+                                  : "border-surface-border text-foreground hover:bg-accent/10"
+                              }`}
+                            >
+                              {n}
+                            </button>
+                          ))}
+                        </div>
+                        <label className="block space-y-1">
+                          <span className="text-xs text-muted">
+                            Outro valor (até {teto} PA)
+                          </span>
+                          <input
+                            type="number"
+                            inputMode="numeric"
+                            min={0}
+                            max={teto}
+                            value={apostaLivre}
+                            disabled={teto <= 0 || saldoLoading}
+                            onChange={(e) => {
+                              const raw = e.target.value;
+                              setApostaLivre(raw);
+                              const parsed = Number(raw);
+                              if (!Number.isFinite(parsed) || parsed <= 0) {
+                                setAposta(0);
+                                setSaldoErro("");
+                                return;
+                              }
+                              const aviso = avisoApostaInsuficiente(
+                                parsed,
+                                saldo,
+                                "desafiar"
+                              );
+                              setSaldoErro(aviso ?? "");
+                              setAposta(
+                                aviso ? 0 : normalizarApostaPa(parsed, teto)
+                              );
+                            }}
+                            placeholder="0"
+                            className="w-full rounded-xl border border-surface-border bg-background px-3 py-2 text-sm tabular-nums text-foreground outline-none focus:border-accent"
+                          />
+                        </label>
+                        {teto <= 0 && !saldoLoading ? (
+                          <p className="text-xs text-muted">
+                            Sem cota ou PA suficiente hoje — só dá para duelar sem
+                            aposta (teto {DUELO_APOSTA_LIMITE_DIA} PA/dia).
+                          </p>
+                        ) : null}
+                        <button
+                          type="button"
+                          disabled={!trilhaSel || !nivelSel || saldoLoading || Boolean(saldoErro)}
+                          onClick={() => {
+                            if (!trilhaSel || !nivelSel) return;
+                            const pedido =
+                              apostaLivre !== "" ? Number(apostaLivre) : aposta;
+                            const aviso = avisoApostaInsuficiente(
+                              pedido,
+                              saldo,
+                              "desafiar"
+                            );
+                            if (aviso) {
+                              setSaldoErro(aviso);
+                              return;
+                            }
+                            const valor = normalizarApostaPa(pedido, teto);
+                            void onDesafiar(
+                              amigo.id,
+                              amigoNome,
+                              trilhaSel.slug,
+                              trilhaSel.nome,
+                              nivelSel,
+                              valor
+                            );
+                            fechar();
+                          }}
+                          className="flex w-full items-center justify-center rounded-xl bg-accent py-3 text-sm font-bold text-background disabled:opacity-50"
+                        >
+                          {aposta > 0
+                            ? `Desafiar valendo ${aposta} PA`
+                            : "Desafiar sem aposta"}
+                        </button>
                       </div>
                     )}
                   </div>
@@ -210,7 +419,8 @@ interface AmigosGridProps {
     amigoNome: string,
     slug: TrilhaDueloSlug,
     nome: string,
-    dificuldade: DueloNivelFiltro
+    dificuldade: DueloNivelFiltro,
+    apostaPa?: number
   ) => void | Promise<void>;
   conviteEnviadoPara?: string | null;
   /** Após ~3s, Desafiar volta a ficar clicável mesmo com convite pendente */

@@ -15,6 +15,8 @@ interface DueloStatusPayload {
   acertos?: number;
   total?: number;
   sou_vencedor?: boolean;
+  aposta_pa?: number;
+  aposta_delta?: number;
 }
 
 function toResult(
@@ -32,6 +34,8 @@ function toResult(
       sou_vencedor: false,
       oponente_nome: oponenteNome,
       cancelado: true,
+      aposta_pa: data.aposta_pa ?? 0,
+      aposta_delta: 0,
     };
   }
   return {
@@ -43,6 +47,8 @@ function toResult(
     total: data.total ?? 0,
     sou_vencedor: data.sou_vencedor ?? false,
     oponente_nome: oponenteNome,
+    aposta_pa: data.aposta_pa ?? 0,
+    aposta_delta: data.aposta_delta ?? 0,
   };
 }
 

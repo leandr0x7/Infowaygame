@@ -467,7 +467,7 @@ export default function AmigosPage() {
 
               amigos={amigos}
 
-              onDesafiar={async (id, nome, slug: TrilhaDueloSlug, trilhaNome, dificuldade) => {
+              onDesafiar={async (id, nome, slug: TrilhaDueloSlug, trilhaNome, dificuldade, apostaPa = 0) => {
                 clearErro();
                 setStatusMsg("");
                 const res = await matchmaking.enviarConvite(
@@ -475,13 +475,18 @@ export default function AmigosPage() {
                   nome,
                   slug,
                   trilhaNome,
-                  dificuldade
+                  dificuldade,
+                  { apostaPa }
                 );
                 if (!res.success) {
                   setStatusMsg(res.error);
                   return;
                 }
-                setStatusMsg(`Convite enviado para ${nome}!`);
+                setStatusMsg(
+                  apostaPa > 0
+                    ? `Convite enviado para ${nome} — vale ${apostaPa} PA!`
+                    : `Convite enviado para ${nome}!`
+                );
                 router.push("/pratica/duelo");
               }}
 

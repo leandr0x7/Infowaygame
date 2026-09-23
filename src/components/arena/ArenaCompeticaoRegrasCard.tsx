@@ -166,8 +166,8 @@ export function ArenaCompeticaoRegrasCard() {
               </section>
 
               <p className="text-center text-[11px] text-muted">
-                Duelos entre amigos são só diversão — não mexem no seu ranking da
-                temporada.
+                Duelo sem aposta é só diversão. Se vocês apostarem PA, o vencedor
+                leva os pontos do amigo (até 100 PA por conta no dia).
               </p>
             </div>
           </motion.div>
