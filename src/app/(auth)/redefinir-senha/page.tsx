@@ -22,33 +22,65 @@ export default function RedefinirSenhaPage() {
   const [checking, setChecking] = useState(true);
 
   useEffect(() => {
+    let cancelled = false;
     const supabase = createClient(config.supabaseUrl, config.supabaseAnonKey);
 
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (session) {
-        setReady(true);
+    async function abrirSessao() {
+      const query = new URLSearchParams(window.location.search);
+      const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+      const tokenHash = query.get("token_hash") || query.get("token");
+      const code = query.get("code");
+      const accessToken = hash.get("access_token");
+      const refreshToken = hash.get("refresh_token");
+
+      if (tokenHash) {
+        const { error: otpError } = await supabase.auth.verifyOtp({
+          token_hash: tokenHash,
+          type: "recovery",
+        });
+        if (cancelled) return;
+        if (otpError) setError("Link inválido ou expirado. Solicite um novo.");
+        else setReady(true);
         setChecking(false);
         return;
       }
 
-      const hash = window.location.hash.replace(/^#/, "");
-      const params = new URLSearchParams(hash);
-      const accessToken = params.get("access_token");
-      const refreshToken = params.get("refresh_token");
+      if (code) {
+        const { error: codeError } =
+          await supabase.auth.exchangeCodeForSession(code);
+        if (cancelled) return;
+        if (codeError) setError("Link inválido ou expirado. Solicite um novo.");
+        else setReady(true);
+        setChecking(false);
+        return;
+      }
 
       if (accessToken && refreshToken) {
-        supabase.auth
-          .setSession({ access_token: accessToken, refresh_token: refreshToken })
-          .then(({ error: sessionError }) => {
-            if (sessionError) setError(sessionError.message);
-            else setReady(true);
-            setChecking(false);
-          });
+        const { error: sessionError } = await supabase.auth.setSession({
+          access_token: accessToken,
+          refresh_token: refreshToken,
+        });
+        if (cancelled) return;
+        if (sessionError) setError("Link inválido ou expirado. Solicite um novo.");
+        else setReady(true);
+        setChecking(false);
+        return;
+      }
+
+      const { data } = await supabase.auth.getSession();
+      if (cancelled) return;
+      if (data.session) {
+        setReady(true);
       } else {
         setError("Link inválido ou expirado. Solicite um novo.");
-        setChecking(false);
       }
-    });
+      setChecking(false);
+    }
+
+    void abrirSessao();
+    return () => {
+      cancelled = true;
+    };
   }, [config.supabaseAnonKey, config.supabaseUrl]);
 
   async function handleSubmit(e: React.FormEvent) {
@@ -67,13 +99,19 @@ export default function RedefinirSenhaPage() {
     setLoading(true);
     const supabase = createClient(config.supabaseUrl, config.supabaseAnonKey);
     const { error: updateError } = await supabase.auth.updateUser({ password });
-    setLoading(false);
 
     if (updateError) {
-      setError(updateError.message);
+      setLoading(false);
+      setError(
+        updateError.message === "New password should be different from the old password."
+          ? "A nova senha precisa ser diferente da atual."
+          : "Não foi possível salvar a senha. Tente de novo."
+      );
       return;
     }
 
+    await supabase.auth.signOut();
+    setLoading(false);
     router.push("/login");
     router.refresh();
   }

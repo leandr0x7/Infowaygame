@@ -24,16 +24,16 @@ export async function sendPasswordResetEmail(
 
   await sendAppEmail({
     to: payload.to,
-    subject: "Redefinir senha — Infoway",
+    subject: "Redefinir sua senha — InfoPlay",
     text: [
       "Olá!",
       "",
-      "Recebemos um pedido para redefinir a senha da sua conta Infoway.",
+      "Recebemos um pedido para redefinir a senha da sua conta no InfoPlay.",
       "",
       `Abra este link para escolher uma senha nova: ${payload.actionLink}`,
       "",
       "Se você não pediu isso, ignore este e-mail.",
-      "— Equipe Infoway",
+      "— Equipe InfoPlay",
     ].join("\n"),
     html: `<!DOCTYPE html>
 <html lang="pt-BR">
@@ -44,17 +44,17 @@ export async function sendPasswordResetEmail(
           <table role="presentation" width="480" cellpadding="0" cellspacing="0" style="max-width:480px;width:100%;background:#1a1a3e;border-radius:16px;padding:32px 28px;">
             <tr>
               <td align="center" style="padding-bottom:16px;">
-                <img src="${logo}" width="72" height="72" alt="Infoway" style="display:block;border:0;border-radius:18px;">
+                <img src="${logo}" width="72" height="72" alt="InfoPlay" style="display:block;border:0;border-radius:18px;">
               </td>
             </tr>
             <tr>
               <td align="center" style="font-family:Arial,Helvetica,sans-serif;color:#f0f0f5;font-size:22px;font-weight:bold;padding-bottom:12px;">
-                Infoway
+                InfoPlay
               </td>
             </tr>
             <tr>
               <td align="center" style="font-family:Arial,Helvetica,sans-serif;color:#8888aa;font-size:15px;line-height:1.5;padding-bottom:24px;">
-                Recebemos um pedido para redefinir a senha da sua conta. O link vale por pouco tempo.
+                Recebemos um pedido para redefinir a senha da sua conta. Toque no botão abaixo para escolher uma senha nova. O link vale por pouco tempo.
               </td>
             </tr>
             <tr>

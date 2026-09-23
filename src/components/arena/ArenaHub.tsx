@@ -60,7 +60,7 @@ export function ArenaBackLink({
 }) {
   const [confirmOpen, setConfirmOpen] = useState(false);
   const className =
-    "inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent transition-colors disabled:opacity-50";
+    "inline-flex items-center gap-1.5 min-w-[10rem] py-3 pr-8 text-sm text-muted hover:text-accent transition-colors disabled:opacity-50";
 
   function requestLeave() {
     if (confirmLeave) {

@@ -98,6 +98,11 @@ Os alunos podem escolher por qual assunto querem navegar dentro destas 7 trilhas
 
 - **Aluno:** código `INFO2026` (Informática) aplicado automaticamente (`CODIGO_CADASTRO_ALUNO`). Não digita código: começa na escolha de professor, dia e horário, depois conta.
 - **Professor:** código `PROF2026` aplicado automaticamente (`CODIGO_CADASTRO_PROFESSOR`). Não digita código: começa no nome, e-mail e senha.
+- **Recuperar senha:** `POST /api/auth/reset-password` gera o token (`generate_link`) e envia e-mail em português pelo Resend/SMTP (remetente Infoway). O botão aponta para `/redefinir-senha?token_hash=…`. Não usa o template em inglês do Supabase.
+
+### Chat de amigos
+- Mensagens mostram horário (`HH:mm`; outro dia `dd/MM HH:mm`) no canto do balão.
+- No celular, o compositor sobe com o `visualViewport` (acima do teclado). A barra inferior some enquanto digita.
 
 ### Atividades da apostila (turma)
 
@@ -270,6 +275,7 @@ VALUES
 - **NUNCA** misture dados das tabelas de `atividades` com o fluxo da Arena/Duelo.
 - **NUNCA** mude a estrutura das rotas sem garantir que o middleware/proxy valide se o usuário está logado no Supabase.
 - Ao criar queries de sorteio na Arena (`arena_questoes`), aplique o filtro `WHERE trilha_slug != 'informatica_avancada'` por padrão, a menos que o parâmetro do usuário explicitamente autorize a trilha avançada.
+- **Ofensiva (foguinho):** aluno zera se pular um dia (`sincronizar_ofensiva`). `teacher` e `admin` têm piso 2 (`ofensiva_piso_staff`): na queda não descem de 2 e o foguinho laranja permanece; se jogarem, `atualizar_streak` sobe normalmente acima de 2.
 - **Moedas / loja:** saldo em `profiles.moedas`; coleta via conquistas (`coletar_moedas_conquista`); gastos em `loja_itens` (restaurar ofensiva, tags, molduras). Não misturar com Atividades.
 - Ao seedar conteúdo: respeitar §3 (espaçamento de variantes, títulos amplos, distratores, ordenação só procedural, `resposta_digitada` só em básico).
 

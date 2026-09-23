@@ -25,6 +25,7 @@ interface TopStatsBarProps {
   xp: number;
   moedas?: number;
   streak: number;
+  role?: string | null;
   ultimoDiaAtivo?: string | null;
   ultimoGapDias?: number;
   pontosArena?: number;
@@ -33,14 +34,22 @@ interface TopStatsBarProps {
 
 function StreakChip({
   streak,
+  role,
   ultimoDiaAtivo,
   ultimoGapDias,
 }: {
   streak: number;
+  role?: string | null;
   ultimoDiaAtivo: string | null;
   ultimoGapDias: number;
 }) {
-  const flames = streakFlameState(streak, ultimoDiaAtivo, ultimoGapDias);
+  const flames = streakFlameState(
+    streak,
+    ultimoDiaAtivo,
+    ultimoGapDias,
+    new Date(),
+    role
+  );
   const orangeLit = flames.showOrange;
   const blueLit = flames.showBlue;
 
@@ -100,6 +109,7 @@ export function TopStatsBar({
   xp,
   moedas = 0,
   streak,
+  role = null,
   ultimoDiaAtivo = null,
   ultimoGapDias = 0,
   pontosArena = 0,
@@ -154,6 +164,7 @@ export function TopStatsBar({
 
           <StreakChip
             streak={streak}
+            role={role}
             ultimoDiaAtivo={ultimoDiaAtivo}
             ultimoGapDias={ultimoGapDias}
           />

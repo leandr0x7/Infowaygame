@@ -112,6 +112,12 @@ body {
   pointer-events: none;
 }
 
+body.chat-keyboard-open .bottom-nav {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
 .top-stats-bar-slot {
   min-height: var(--top-stats-bar-height);
   flex-shrink: 0;

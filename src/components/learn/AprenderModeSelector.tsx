@@ -198,7 +198,7 @@ export function AprenderBackLink({
   const router = useRouter();
   const [confirmOpen, setConfirmOpen] = useState(false);
   const className =
-    "inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent transition-colors";
+    "inline-flex items-center gap-1.5 min-w-[10rem] py-3 pr-8 text-sm text-muted hover:text-accent transition-colors";
 
   if (confirmLeave) {
     return (

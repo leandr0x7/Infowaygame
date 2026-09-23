@@ -30,6 +30,7 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
 
   const [xp, setXp] = useState(0);
   const [moedas, setMoedas] = useState(0);
+  const [role, setRole] = useState<string | null>(null);
   const [streak, setStreak] = useState(0);
   const [ultimoDiaAtivo, setUltimoDiaAtivo] = useState<string | null>(null);
   const [ultimoGapDias, setUltimoGapDias] = useState(0);
@@ -49,6 +50,7 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
     if (!user) {
       setXp(0);
       setMoedas(0);
+      setRole(null);
       setStreak(0);
       setUltimoDiaAtivo(null);
       setUltimoGapDias(0);
@@ -64,7 +66,7 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
     ]);
 
     const [{ data: profile }, { data: streakRow }, { data: arenaRaw }] = await Promise.all([
-      supabase.from("profiles").select("xp_total, moedas").eq("id", user.id).maybeSingle(),
+      supabase.from("profiles").select("xp_total, moedas, role").eq("id", user.id).maybeSingle(),
       supabase
         .from("streaks")
         .select(
@@ -77,13 +79,16 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
 
     setXp(profile?.xp_total ?? 0);
     setMoedas(profile?.moedas ?? 0);
+    setRole(profile?.role ?? null);
     setStreak(
       diasStreakAtivos(
         streakRow as {
           dias_consecutivos?: number;
           semanas_consecutivas?: number;
           ultimo_dia_ativo?: string | null;
-        } | null
+        } | null,
+        new Date(),
+        profile?.role
       )
     );
     setUltimoDiaAtivo(streakRow?.ultimo_dia_ativo ?? null);
@@ -122,6 +127,7 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
         statsLoadedAt = 0;
         setXp(0);
         setMoedas(0);
+        setRole(null);
         setStreak(0);
         setUltimoDiaAtivo(null);
         setUltimoGapDias(0);
@@ -137,7 +143,7 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
   }, [loadStats]);
 
   const streakAtRisk =
-    !toastDismissed && isDiaStreakAtRisk(streak, ultimoDiaAtivo);
+    !toastDismissed && isDiaStreakAtRisk(streak, ultimoDiaAtivo, new Date(), role);
 
   const isGameRoute = pathname.startsWith("/jogo/");
   const isWordEditor =
@@ -167,6 +173,7 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
               xp={xp}
               moedas={moedas}
               streak={streak}
+              role={role}
               ultimoDiaAtivo={ultimoDiaAtivo}
               ultimoGapDias={ultimoGapDias}
               pontosArena={pontosArena}

@@ -4,6 +4,26 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-23] — Foguinho de professor e ADM não desce de 2
+- **O que foi alterado:** `ofensiva_piso_staff` + `sincronizar_ofensiva` / `atualizar_streak` (piso 2 para `teacher` e `admin`). Contas staff já abaixo de 2 ou com ofensiva quebrada foram ajustadas. Cliente (`streak.ts`, `AppShell`, `TopStatsBar`) respeita o mesmo piso.
+- **Por que foi alterado:** o foguinho dos professores e das contas ADM não pode apagar nem cair abaixo de 2; se jogarem, pode subir.
+- **Impacto no Sistema:** migration `20260923100000_ofensiva_piso_professor_admin.sql` no banco. Alunos continuam zerando se pularem um dia.
+
+## [2026-09-23] — Área de toque maior no botão Voltar
+- **O que foi alterado:** `BackLink`, `ArenaBackLink`, `AprenderBackLink` e o voltar de notificações ganharam `min-w-[10rem]` e padding à direita, sem mudar ícone, texto ou cores.
+- **Por que foi alterado:** o controle no canto superior esquerdo estava estreito demais no celular; a área clicável precisa ser mais larga.
+- **Impacto no Sistema:** só o alvo de toque fica maior; navegação e aparência continuam iguais.
+
+## [2026-09-23] — Horário no chat e teclado no celular
+- **O que foi alterado:** cada mensagem do chat mostra o horário em letra pequena no canto do balão. No celular, ao digitar, o chat ocupa a área visível acima do teclado, a barra de baixo some e o campo fica com fonte 16px (sem zoom do iOS).
+- **Por que foi alterado:** não dava para ver o horário nem o que estava sendo digitado com o teclado aberto.
+- **Impacto no Sistema:** só o app. Precisa de deploy.
+
+## [2026-09-22] — Recuperar senha em português e abre a tela certa
+- **O que foi alterado:** o e-mail de redefinir senha deixa de ir pelo mailer do Supabase (inglês). O app envia em português, remetente Infoway, com link direto para `/redefinir-senha`. A tela lê `token_hash` (e ainda o hash antigo). Se o link antigo cair em `/` ou `/login`, redireciona para a nova senha.
+- **Por que foi alterado:** o e-mail vinha do Supabase em inglês e, na maioria das vezes, só recarregava o login.
+- **Impacto no Sistema:** precisa de `SUPABASE_SERVICE_ROLE_KEY` e `RESEND_API_KEY` ou SMTP no servidor. Precisa de deploy.
+
 ## [2026-09-22] — Acerto da Competição: fácil +4, média +6, difícil +8
 - **O que foi alterado:** `arena_calc_pontos` e o app passam a somar +4 / +6 / +8 no acerto, em qualquer PA. Erro continua −3 / −2 / −1. O card de pontos e os testes acompanham.
 - **Por que foi alterado:** os pontos da Competição ficam nesses valores.

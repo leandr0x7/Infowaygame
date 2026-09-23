@@ -2,10 +2,34 @@
 
 import { useEffect, useState } from "react";
 
-function keyboardCoverPx() {
+export type VisualViewportFrame = {
+  height: number;
+  offsetTop: number;
+  inset: number;
+};
+
+function layoutHeight() {
+  return Math.max(
+    document.documentElement?.clientHeight || 0,
+    window.innerHeight || 0
+  );
+}
+
+function readViewportFrame(): VisualViewportFrame {
+  const layoutH = layoutHeight();
   const viewport = window.visualViewport;
-  if (!viewport) return 0;
-  return Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop);
+  if (!viewport) {
+    return { height: layoutH, offsetTop: 0, inset: 0 };
+  }
+  return {
+    height: viewport.height,
+    offsetTop: viewport.offsetTop,
+    inset: Math.max(0, layoutH - viewport.height - viewport.offsetTop),
+  };
+}
+
+function keyboardCoverPx() {
+  return readViewportFrame().inset;
 }
 
 /** Teclado virtual aberto (viewport encolheu ou cobre a tela). */
@@ -34,28 +58,35 @@ export function useKeyboardOpen(threshold = 140): boolean {
   return open;
 }
 
-/** Quanto o teclado cobre a parte de baixo (px), com overlays-content. */
-export function useKeyboardInset(): number {
-  const [inset, setInset] = useState(0);
+/** Área visível (acima do teclado) + quanto o teclado cobre embaixo. */
+export function useVisualViewportFrame(): VisualViewportFrame {
+  const [frame, setFrame] = useState<VisualViewportFrame>({
+    height: 0,
+    offsetTop: 0,
+    inset: 0,
+  });
 
   useEffect(() => {
-    const vv = window.visualViewport;
-    if (!vv) return;
-
     function sync() {
-      setInset(keyboardCoverPx());
+      setFrame(readViewportFrame());
     }
 
     sync();
-    vv.addEventListener("resize", sync);
-    vv.addEventListener("scroll", sync);
+    const vv = window.visualViewport;
+    vv?.addEventListener("resize", sync);
+    vv?.addEventListener("scroll", sync);
     window.addEventListener("resize", sync);
     return () => {
-      vv.removeEventListener("resize", sync);
-      vv.removeEventListener("scroll", sync);
+      vv?.removeEventListener("resize", sync);
+      vv?.removeEventListener("scroll", sync);
       window.removeEventListener("resize", sync);
     };
   }, []);
 
-  return inset;
+  return frame;
+}
+
+/** Quanto o teclado cobre a parte de baixo (px), com overlays-content. */
+export function useKeyboardInset(): number {
+  return useVisualViewportFrame().inset;
 }

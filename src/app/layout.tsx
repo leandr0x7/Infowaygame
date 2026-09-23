@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { SoundsProvider } from "@/contexts/SoundsContext";
+import { AuthRecoveryRedirect } from "@/components/auth/AuthRecoveryRedirect";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -61,7 +62,10 @@ export default function RootLayout({
         className="flex min-h-svh flex-col bg-background text-foreground"
         style={{ backgroundColor: "#12122b" }}
       >
-        <SoundsProvider>{children}</SoundsProvider>
+        <SoundsProvider>
+          <AuthRecoveryRedirect />
+          {children}
+        </SoundsProvider>
       </body>
     </html>
   );

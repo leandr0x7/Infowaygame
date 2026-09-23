@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { profilePublicName } from "@/lib/profile/display-name";
 import { censurarTextoChat } from "@/lib/social/chat-filter";
-import { useKeyboardInset } from "@/hooks/useKeyboardOpen";
+import { useVisualViewportFrame } from "@/hooks/useKeyboardOpen";
 import type { AmigoComRanking } from "@/types/arena-duelo";
 
 interface Mensagem {
@@ -63,6 +63,22 @@ function removeMensagem(list: Mensagem[], id: string): Mensagem[] {
 
 const LONG_PRESS_MS = 450;
 
+function formatHoraMensagem(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  const hora = d.toLocaleTimeString("pt-BR", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+  const hoje = new Date();
+  if (d.toDateString() === hoje.toDateString()) return hora;
+  const data = d.toLocaleDateString("pt-BR", {
+    day: "2-digit",
+    month: "2-digit",
+  });
+  return `${data} ${hora}`;
+}
+
 export function AmigoChat({
   amigos,
   currentUserId,
@@ -89,9 +105,11 @@ export function AmigoChat({
   const inputRef = useRef<HTMLInputElement>(null);
   const stickToBottomRef = useRef(true);
   const isInitialScrollRef = useRef(true);
-  const keyboardInset = useKeyboardInset();
+  const viewport = useVisualViewportFrame();
   const [inputFocused, setInputFocused] = useState(false);
-  const composing = inputFocused && keyboardInset > 80;
+  const [touchUi, setTouchUi] = useState(false);
+  const composing =
+    inputFocused && (touchUi || viewport.inset > 40);
   const mensagensByAmigoRef = useRef(mensagensByAmigo);
   mensagensByAmigoRef.current = mensagensByAmigo;
   const onMessagesReadRef = useRef(onMessagesRead);
@@ -293,13 +311,26 @@ export function AmigoChat({
   useEffect(() => () => clearPress(), [clearPress]);
 
   useEffect(() => {
+    const mq = window.matchMedia("(pointer: coarse)");
+    const sync = () => setTouchUi(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    document.body.classList.toggle("chat-keyboard-open", composing);
+    return () => document.body.classList.remove("chat-keyboard-open");
+  }, [composing]);
+
+  useEffect(() => {
     if (!stickToBottomRef.current && !isInitialScrollRef.current) return;
     const behavior: ScrollBehavior = isInitialScrollRef.current
       ? "auto"
       : "smooth";
     isInitialScrollRef.current = false;
     requestAnimationFrame(() => scrollToBottom(behavior));
-  }, [mensagens, amigoId, composing, keyboardInset, scrollToBottom]);
+  }, [mensagens, amigoId, composing, viewport.inset, viewport.height, scrollToBottom]);
 
   function handleSelectAmigo(nextId: string | null) {
     setAmigoId(nextId);
@@ -430,14 +461,14 @@ export function AmigoChat({
       <div
         className={
           composing
-            ? "fixed z-[55] left-1/2 flex w-[min(100%-2rem,32rem)] -translate-x-1/2 flex-col"
+            ? "fixed z-[55] left-1/2 flex w-[min(100%-1rem,32rem)] -translate-x-1/2 flex-col"
             : undefined
         }
         style={
           composing
             ? {
-                top: "calc(var(--top-stats-bar-height) + env(safe-area-inset-top, 0px) + 0.35rem)",
-                bottom: keyboardInset,
+                top: `calc(${viewport.offsetTop}px + var(--top-stats-bar-height) + 0.25rem)`,
+                height: `calc(${Math.max(viewport.height, 240)}px - var(--top-stats-bar-height) - 0.5rem)`,
               }
             : undefined
         }
@@ -449,7 +480,7 @@ export function AmigoChat({
             ? `Chat com ${profilePublicName(amigo)}`
             : "Chat com amigos"}
         </p>
-        {!hideDropdown && (
+        {!hideDropdown && !composing && (
           <select
             value={amigoId ?? ""}
             onChange={(e) => handleSelectAmigo(e.target.value || null)}
@@ -530,7 +561,16 @@ export function AmigoChat({
                       : undefined
                   }
                 >
-                  {censurarTextoChat(m.texto)}
+                  <span className="block whitespace-pre-wrap break-words">
+                    {censurarTextoChat(m.texto)}
+                  </span>
+                  <span
+                    className={`mt-0.5 block text-right text-[10px] leading-none tabular-nums ${
+                      eu ? "text-white/70" : "text-muted"
+                    }`}
+                  >
+                    {formatHoraMensagem(m.created_at)}
+                  </span>
                 </span>
               </div>
             );
@@ -562,7 +602,7 @@ export function AmigoChat({
           placeholder="Digite uma mensagem..."
           maxLength={2000}
           enterKeyHint="send"
-          className="flex-1 rounded-lg border border-surface-border bg-surface-elevated px-3 py-2 text-sm"
+          className="flex-1 rounded-lg border border-surface-border bg-surface-elevated px-3 py-2 text-base"
         />
         <Button type="submit" disabled={enviando || !texto.trim()}>
           Enviar

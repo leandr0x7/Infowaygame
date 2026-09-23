@@ -39,6 +39,17 @@ function daysBetween(from: string, to: string): number {
   return Math.max(0, Math.round((b.getTime() - a.getTime()) / 86400000));
 }
 
+/** Piso do foguinho para professor e admin — na queda não desce disso. */
+export const STAFF_OFENSIVA_PISO = 2;
+
+export function isStaffOfensivaRole(role?: string | null): boolean {
+  return role === "teacher" || role === "admin";
+}
+
+export function ofensivaPiso(role?: string | null): number {
+  return isStaffOfensivaRole(role) ? STAFF_OFENSIVA_PISO : 0;
+}
+
 /** Jogou / contou ofensiva hoje? */
 export function estudouHoje(ultimoDiaAtivo: string | null | undefined): boolean {
   if (!ultimoDiaAtivo) return false;
@@ -80,35 +91,41 @@ export function diasStreakAtivos(
     semanas_consecutivas?: number;
     ultimo_dia_ativo?: string | null;
   } | null,
-  now = new Date()
+  now = new Date(),
+  role?: string | null
 ): number {
-  if (!streak) return 0;
+  const piso = ofensivaPiso(role);
+  if (!streak) return piso;
   const dias =
     streak.dias_consecutivos != null && streak.dias_consecutivos > 0
       ? streak.dias_consecutivos
       : (streak.semanas_consecutivas ?? 0);
-  if (dias <= 0) return 0;
+  if (dias <= 0) return piso;
 
   const ultimo = dateOnly(streak.ultimo_dia_ativo);
-  if (!ultimo) return 0;
+  if (!ultimo) return piso;
   const today = todayLocal(now);
   const yesterday = yesterdayLocal(now);
   // Sequência válida só se jogou hoje ou ontem
-  if (ultimo !== today && ultimo !== yesterday) return 0;
-  return dias;
+  if (ultimo !== today && ultimo !== yesterday) return piso;
+  return Math.max(dias, piso);
 }
 
 /** Foguinho diário em risco: tem sequência mas não entrou hoje */
 export function isDiaStreakAtRisk(
   diasConsecutivos: number,
   ultimoDiaAtivo: string | null | undefined,
-  now = new Date()
+  now = new Date(),
+  role?: string | null
 ): boolean {
   const ativos = diasStreakAtivos(
     { dias_consecutivos: diasConsecutivos, ultimo_dia_ativo: ultimoDiaAtivo },
-    now
+    now,
+    role
   );
   if (ativos <= 0) return false;
+  // Professor/admin no piso 2 não perdem o foguinho.
+  if (ofensivaPiso(role) > 0 && ativos <= ofensivaPiso(role)) return false;
   return dateOnly(ultimoDiaAtivo) !== todayLocal(now);
 }
 
@@ -135,7 +152,8 @@ export function streakFlameState(
   diasConsecutivos: number,
   ultimoDiaAtivo: string | null | undefined,
   ultimoGapDias = 0,
-  now = new Date()
+  now = new Date(),
+  role?: string | null
 ): {
   state: StreakFlameState;
   orangeScale: number;
@@ -146,15 +164,18 @@ export function streakFlameState(
   showOrange: boolean;
   showBlue: boolean;
 } {
+  const piso = ofensivaPiso(role);
   const entrouHoje = estudouHoje(ultimoDiaAtivo);
   const orangeDays = diasStreakAtivos(
     {
       dias_consecutivos: diasConsecutivos,
       ultimo_dia_ativo: ultimoDiaAtivo,
     },
-    now
+    now,
+    role
   );
-  const blueDays = diasFolgaExibidos(ultimoDiaAtivo, ultimoGapDias, now);
+  const blueDays =
+    piso > 0 ? 0 : diasFolgaExibidos(ultimoDiaAtivo, ultimoGapDias, now);
   const showOrange = orangeDays > 0;
   const showBlue = blueDays > 0 && !showOrange;
 
@@ -188,6 +209,18 @@ export function streakFlameState(
   }
 
   if (showOrange && !entrouHoje) {
+    if (piso > 0 && orangeDays <= piso) {
+      return {
+        state: "active",
+        orangeScale,
+        blueScale: 0.45,
+        diasSemEntrar: 0,
+        diasFolgaRegistro: 0,
+        showOrange: true,
+        showBlue: false,
+        message: `${orangeDays} ${orangeDays === 1 ? "dia" : "dias"} de ofensiva! Continue jogando todo dia.`,
+      };
+    }
     return {
       state: "at_risk",
       orangeScale: orangeScale * 0.85,
