@@ -4,6 +4,31 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-23] — Recuperar senha não trava se o Resend/SMTP faltar
+- **O que foi alterado:** `/api/auth/reset-password` deixa de devolver 503 «Envio de e-mail não configurado». Sem Resend/SMTP ou service role, pede o e-mail pelo `recover` do Supabase Auth.
+- **Por que foi alterado:** no ar o servidor não tinha as vars de e-mail Infoway; o aluno via «Fale com o suporte» e o link não saía.
+- **Impacto no Sistema:** só o app. Precisa de deploy. Com `RESEND_API_KEY` (ou SMTP) + `SUPABASE_SERVICE_ROLE_KEY` no Vercel, o e-mail volta a ser o da Infoway em português.
+
+## [2026-09-23] — Cadastre-se verde e primeira visita no cadastro
+- **O que foi alterado:** o botão Cadastre-se ficou verde (`#58cc02`). Quem abre o site/app pela primeira vez (sem sessão) cai em `/cadastro?role=student` (`infoplay_visitou`). Na próxima vez vai ao login.
+- **Por que foi alterado:** o botão se misturava com o Entrar; aluno novo deve ver o cadastro na hora.
+- **Impacto no Sistema:** só o app. Precisa de deploy. Recuperação de senha e login de professor não mudam.
+
+## [2026-09-23] — Código 03prof para cadastro de professor
+- **O que foi alterado:** `03prof` voltou em `invite_codes` (audience teacher). O cadastro de professor pede o código de novo; `PROF2026` ainda vale.
+- **Por que foi alterado:** o campo tinha saído e o código precisa existir para criar conta de professor.
+- **Impacto no Sistema:** migration `20260923230000_codigo_professor_03prof.sql` no banco. O campo na tela precisa de deploy.
+
+## [2026-09-23] — Rodadas da Competição acumulam se o aluno não jogar
+- **O que foi alterado:** cada dia civil (Brasília) concede 3 rodadas; as não usadas somam no saldo (`arena_competicao_cota_hoje`). 1 dia parado → 6; 5+ dias → 15 ou mais. Quem joga todo dia segue com 3. O contador mostra `15 de 15` quando há saldo. `iniciar_arena_competitiva` usa a cota, não o teto fixo 3.
+- **Por que foi alterado:** quem fica sem jogar um ou mais dias deve poder recuperar as rodadas daqueles dias.
+- **Impacto no Sistema:** migration `20260923220000_competicao_rodadas_acumuladas.sql` no banco. O app precisa de deploy para o contador. Acúmulo começa em 2026-09-23 (não retroage). Professor/admin sem teto. Treino/Duelo não mudam.
+
+## [2026-09-23] — Atalho de negrito aceita Control N e Ctrl+B
+- **O que foi alterado:** digitada/lacuna aceitam `Control N`, `Ctrl+N`, `Ctrl N` e a letra `N`/`B`. Nas múltiplas, `Ctrl+N` e `Ctrl+B` estão certos (Word PT-BR).
+- **Por que foi alterado:** no Word em português Ctrl+N é negrito; quem escrevia «Control N» era marcado errado.
+- **Impacto no Sistema:** migration `20260923200000_negrito_atalho_flexivel.sql` no banco. App precisa de deploy para a digitada no cliente (treino/trilha).
+
 ## [2026-09-23] — Rodadas da Competição zeram à 0h de Brasília
 - **O que foi alterado:** `app_inicio_do_dia()` marca 00:00 no fuso `America/Sao_Paulo`. `arena_partidas_hoje_count` só conta partidas desse dia (00:00→00:00). Textos da Competição: «volta à 0h».
 - **Por que foi alterado:** o limite não pode ser janela de 24h depois da última rodada nem meia-noite UTC (21h no Brasil). À 0h o aluno já tem 3 de novo.

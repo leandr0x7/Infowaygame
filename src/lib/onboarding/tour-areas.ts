@@ -95,7 +95,7 @@ export const TOUR_AREAS: Record<TourAreaId, TourArea> = {
       },
       {
         title: "Os três modos",
-        body: "Competição: conta no ranking (até 3 rodadas/dia). Treino: pratica sem pressão. Duelo: desafio 1x1 com amigos.",
+        body: "Competição: conta no ranking (3 rodadas/dia; as que não jogar acumulam). Treino: pratica sem pressão. Duelo: desafio 1x1 com amigos.",
       },
       {
         title: "Patentes e ranking",
@@ -117,7 +117,7 @@ export const TOUR_AREAS: Record<TourAreaId, TourArea> = {
       },
       {
         title: "Limites",
-        body: "Máximo de 3 rodadas competitivas por dia. Não feche a página no meio: abandono pode penalizar. Foque até o fim.",
+        body: "3 rodadas por dia. Se ficar um dia sem jogar, no outro são 6; cinco dias ou mais, 15 ou mais. Quem entra todo dia continua com 3. Não feche a página no meio: abandono pode penalizar.",
       },
     ],
   },

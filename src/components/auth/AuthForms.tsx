@@ -25,7 +25,6 @@ import {
   formatTurma,
 } from "@/lib/data/turma";
 import {
-  CODIGO_CADASTRO_PROFESSOR,
   DIAS_CADASTRO,
   horariosParaDia,
   labelHorarioCadastro,
@@ -38,6 +37,7 @@ import type { AuthRole } from "@/components/auth/RolePicker";
 import { redirectAfterLogin } from "@/lib/auth/redirect-after-login";
 import { formatApiErrorMessage, formatSignupApiError } from "@/lib/supabase/http-error";
 import { SignupErrorBanner } from "@/components/auth/SignupErrorBanner";
+import { CADASTRE_SE_BTN_CLASS } from "@/lib/auth/primeira-visita";
 import { StudentCadastroWizard } from "@/components/auth/StudentCadastroWizard";
 import { toUserTurmaSelectionError } from "@/lib/auth/signup-user-errors";
 import {
@@ -258,7 +258,7 @@ export function LoginForm({
         </p>
         <Link
           href={cadastroHref}
-          className="animate-cadastre-pulse inline-flex w-full items-center justify-center rounded-xl bg-accent px-4 py-3 text-base font-black text-white shadow-lg shadow-accent/30 hover:brightness-110"
+          className={CADASTRE_SE_BTN_CLASS}
         >
           Cadastre-se
         </Link>
@@ -281,10 +281,10 @@ export function TeacherCadastroForm({
     email: "",
     password: "",
     displayName: "",
-    inviteCode: CODIGO_CADASTRO_PROFESSOR,
+    inviteCode: "",
   });
   const [professorSugestoes, setProfessorSugestoes] = useState<string[]>([]);
-  const [codeValid, setCodeValid] = useState<boolean | null>(true);
+  const [codeValid, setCodeValid] = useState<boolean | null>(null);
   const [codeChecking, setCodeChecking] = useState(false);
   const [error, setError] = useState("");
   const [errorTitle, setErrorTitle] = useState<string | undefined>();
@@ -314,15 +314,19 @@ export function TeacherCadastroForm({
         [...merged].sort((a, b) => a.localeCompare(b, "pt-BR"))
       );
     });
+  }, [supabase]);
 
-    void (async () => {
+  const validateTeacherCode = useCallback(
+    async (code: string) => {
+      const trimmed = code.trim();
+      if (trimmed.length < 4) {
+        setCodeValid(trimmed.length === 0 ? null : false);
+        return;
+      }
       setCodeChecking(true);
       const { data, error: rpcError } = await supabase.rpc(
         "validar_codigo_convite",
-        {
-          p_code: CODIGO_CADASTRO_PROFESSOR,
-          p_audience: "teacher",
-        }
+        { p_code: trimmed, p_audience: "teacher" }
       );
       setCodeChecking(false);
       if (rpcError) {
@@ -331,8 +335,9 @@ export function TeacherCadastroForm({
       }
       const row = Array.isArray(data) ? data[0] : data;
       setCodeValid(row?.valido === true || row?.valido === "true");
-    })();
-  }, [supabase]);
+    },
+    [supabase]
+  );
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -342,7 +347,7 @@ export function TeacherCadastroForm({
 
     const parsed = teacherCadastroSchema.safeParse({
       ...form,
-      inviteCode: CODIGO_CADASTRO_PROFESSOR,
+      inviteCode: form.inviteCode.trim(),
     });
     if (!parsed.success) {
       const issue = parsed.error.issues[0];
@@ -368,7 +373,7 @@ export function TeacherCadastroForm({
           password: form.password,
           username,
           displayName: form.displayName,
-          inviteCode: CODIGO_CADASTRO_PROFESSOR,
+          inviteCode: form.inviteCode.trim(),
           role: "teacher",
         }),
       });
@@ -412,6 +417,29 @@ export function TeacherCadastroForm({
         Cadastro de <span className="font-medium text-foreground">Professor</span>
       </p>
       <form onSubmit={handleSubmit} className="space-y-4">
+        <Input
+          label="Código de professor"
+          value={form.inviteCode}
+          onChange={(e) => {
+            const v = e.target.value;
+            setForm({ ...form, inviteCode: v });
+            setError("");
+            void validateTeacherCode(v);
+          }}
+          onBlur={() => void validateTeacherCode(form.inviteCode)}
+          placeholder="03prof"
+          autoComplete="off"
+          required
+        />
+        {codeChecking && (
+          <p className="text-sm text-muted">Verificando código...</p>
+        )}
+        {!codeChecking && codeValid === true && (
+          <p className="text-sm text-green-400">Código válido para professor.</p>
+        )}
+        {!codeChecking && codeValid === false && (
+          <p className="text-sm text-red-400">Código inválido ou esgotado.</p>
+        )}
         <Select
           label="Seu nome"
           value={form.displayName}

@@ -5,6 +5,11 @@ import { PatenteBadge } from "@/components/gamification/PatenteBadge";
 import { getPatente, proximaPatente, DESAFIANTE_MIN_PA } from "@/lib/gamification/patentes";
 import { useProfile } from "@/hooks/useProfile";
 import type { ArenaRankingState } from "@/hooks/useArenaRanking";
+import {
+  arenaCotaHoje,
+  arenaRodadasEsgotadas,
+  formatArenaRodadasContador,
+} from "@/lib/gamification/arena-rodadas";
 
 interface ArenaLeagueHeaderProps {
   ranking: ArenaRankingState | null;
@@ -35,6 +40,10 @@ export function ArenaLeagueHeader({ ranking, loading }: ArenaLeagueHeaderProps) 
   }
 
   const pontos = ranking.pontos_temporada ?? 0;
+  const usadasHoje = ranking.partidas_hoje ?? 0;
+  const cotaHoje = arenaCotaHoje(ranking);
+  const contadorRodadas = formatArenaRodadasContador(usadasHoje, cotaHoje);
+  const rodadasEsgotadas = arenaRodadasEsgotadas(usadasHoje, cotaHoje, semLimite);
   const isTop3 = (ranking.posicao ?? 99) <= 3;
   const patente = getPatente(pontos, isTop3);
   const proxima = proximaPatente(patente);
@@ -84,9 +93,11 @@ export function ArenaLeagueHeader({ ranking, loading }: ArenaLeagueHeaderProps) 
             <p className="mt-1">
               {semLimite
                 ? `${ranking.partidas_hoje} rodada${ranking.partidas_hoje === 1 ? "" : "s"} hoje · sem limite`
-                : ranking.partidas_hoje >= 3
-                  ? `${ranking.partidas_hoje} de 3 hoje · volta à 0h`
-                  : `${ranking.partidas_hoje} de 3 rodadas hoje · zera à 0h`}
+                : rodadasEsgotadas
+                  ? `${contadorRodadas} hoje · volta à 0h`
+                  : cotaHoje > 3
+                    ? `${contadorRodadas} disponíveis`
+                    : `${contadorRodadas} rodadas hoje · zera à 0h`}
             </p>
           )}
         </div>

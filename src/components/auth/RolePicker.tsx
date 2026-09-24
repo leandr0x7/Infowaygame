@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { GraduationCap, BookOpen } from "@/lib/icons/game";
 import { Card } from "@/components/ui/Card";
+import { CADASTRE_SE_BTN_CLASS } from "@/lib/auth/primeira-visita";
 
 type AuthRole = "student" | "teacher";
 
@@ -58,7 +59,7 @@ export function RolePicker({ mode }: RolePickerProps) {
           <p className="text-center text-sm text-muted">Não tem conta?</p>
           <Link
             href="/cadastro"
-            className="animate-cadastre-pulse inline-flex w-full items-center justify-center rounded-xl bg-accent px-4 py-3 text-base font-black text-white shadow-lg shadow-accent/30 hover:brightness-110"
+            className={CADASTRE_SE_BTN_CLASS}
           >
             Cadastre-se
           </Link>

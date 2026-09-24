@@ -11,6 +11,35 @@ const alternativas = [
 ];
 
 describe("validação das variantes pedagógicas", () => {
+  it("aceita Control N e Ctrl+N como o mesmo atalho", () => {
+    const questao = {
+      tipo: "resposta_digitada" as const,
+      alternativas: [
+        { id: "n", questao_id: "q2", texto: "Ctrl+N", correta: true, ordem: 1 },
+        { id: "b", questao_id: "q2", texto: "Ctrl+B", correta: true, ordem: 2 },
+      ],
+    };
+    expect(validateQuestaoResposta(questao, { texto: "Control N" })).toBe(true);
+    expect(validateQuestaoResposta(questao, { texto: "control+n" })).toBe(true);
+    expect(validateQuestaoResposta(questao, { texto: "Ctrl N" })).toBe(true);
+    expect(validateQuestaoResposta(questao, { texto: "Ctrl + B" })).toBe(true);
+    expect(validateQuestaoResposta(questao, { texto: "Ctrl+I" })).toBe(false);
+  });
+
+  it("aceita Control N quando o gabarito da lacuna é só N ou B", () => {
+    const questao = {
+      tipo: "resposta_digitada" as const,
+      alternativas: [
+        { id: "n", questao_id: "q3", texto: "N", correta: true, ordem: 1 },
+        { id: "b", questao_id: "q3", texto: "B", correta: true, ordem: 2 },
+      ],
+    };
+    expect(validateQuestaoResposta(questao, { texto: "Control N" })).toBe(true);
+    expect(validateQuestaoResposta(questao, { texto: "Ctrl + B" })).toBe(true);
+    expect(validateQuestaoResposta(questao, { texto: "controle n" })).toBe(true);
+    expect(validateQuestaoResposta(questao, { texto: "I" })).toBe(false);
+  });
+
   it("normaliza resposta digitada sem chips", () => {
     expect(
       validateQuestaoResposta(

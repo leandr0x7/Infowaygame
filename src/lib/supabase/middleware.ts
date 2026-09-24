@@ -1,4 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
+import {
+  INFOPLAY_VISITOU_COOKIE,
+  deveAbrirCadastroNaPrimeiraVisita,
+} from "@/lib/auth/primeira-visita";
 
 /** Detecta sessão Supabase nos cookies sem chamada de rede (Edge/Windows falha SSL). */
 function hasAuthCookie(request: NextRequest): boolean {
@@ -29,6 +33,40 @@ export async function updateSession(request: NextRequest) {
 
   // Não redireciona login/cadastro → app só por cookie: cookie pode estar
   // expirado e causava loop (login ↔ aprender) com sessão vazia.
+
+  if (
+    deveAbrirCadastroNaPrimeiraVisita({
+      hasAuth,
+      alreadyVisited: Boolean(request.cookies.get(INFOPLAY_VISITOU_COOKIE)?.value),
+      pathname: path,
+      searchParams: request.nextUrl.searchParams,
+    })
+  ) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/cadastro";
+    url.search = "?role=student";
+    const res = NextResponse.redirect(url);
+    res.cookies.set(INFOPLAY_VISITOU_COOKIE, "1", {
+      path: "/",
+      maxAge: 60 * 60 * 24 * 365,
+      sameSite: "lax",
+    });
+    return res;
+  }
+
+  if (
+    !hasAuth &&
+    path.startsWith("/cadastro") &&
+    !request.cookies.get(INFOPLAY_VISITOU_COOKIE)?.value
+  ) {
+    const res = NextResponse.next();
+    res.cookies.set(INFOPLAY_VISITOU_COOKIE, "1", {
+      path: "/",
+      maxAge: 60 * 60 * 24 * 365,
+      sameSite: "lax",
+    });
+    return res;
+  }
 
   return NextResponse.next();
 }

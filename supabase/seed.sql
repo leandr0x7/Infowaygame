@@ -69,6 +69,15 @@ ON CONFLICT (code) DO UPDATE SET
   max_uses = GREATEST(invite_codes.max_uses, 100),
   ativo = true;
 
+INSERT INTO invite_codes (turma_id, code, max_uses, universal, audience) VALUES
+  (NULL, '03prof', 200, true, 'teacher')
+ON CONFLICT (code) DO UPDATE SET
+  turma_id = NULL,
+  universal = true,
+  audience = 'teacher',
+  max_uses = GREATEST(invite_codes.max_uses, 200),
+  ativo = true;
+
 INSERT INTO trilhas (id, slug, nome, descricao, icone, ordem) VALUES
   ('b0000000-0000-4000-8000-000000000001', 'informatica-basica', 'Informática Básica', 'Fundamentos de hardware, software e Windows', 'monitor', 0)
 ON CONFLICT (slug) DO NOTHING;

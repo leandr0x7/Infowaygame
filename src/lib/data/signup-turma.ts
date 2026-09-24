@@ -4,8 +4,11 @@ export const DIAS_CADASTRO = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sab"] as const
 /** Código universal de aluno — Informática (não pedir na tela). */
 export const CODIGO_CADASTRO_ALUNO = "INFO2026";
 
-/** Código universal de professor (não pedir na tela). */
+/** Código legado de professor (ainda vale). */
 export const CODIGO_CADASTRO_PROFESSOR = "PROF2026";
+
+/** Código atual para cadastrar como professor. */
+export const CODIGO_CADASTRO_PROFESSOR_ATUAL = "03prof";
 
 export type DiaCadastro = (typeof DIAS_CADASTRO)[number];
 

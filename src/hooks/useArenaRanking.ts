@@ -28,6 +28,7 @@ export interface ArenaRankingState {
   posicao?: number;
   pontos_temporada?: number;
   partidas_hoje?: number;
+  partidas_cota_hoje?: number;
   partidas_restantes_hoje?: number;
   leaderboard?: ArenaLeaderboardEntry[];
 }

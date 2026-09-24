@@ -39,13 +39,6 @@ export async function POST(request: Request) {
     );
   }
 
-  if (!SUPABASE_SERVICE_ROLE_KEY || !isEmailConfigured()) {
-    return NextResponse.json(
-      { error: "Envio de e-mail não configurado. Fale com o suporte." },
-      { status: 503 }
-    );
-  }
-
   const body = await request.json().catch(() => null);
   const email = typeof body?.email === "string" ? body.email.trim() : "";
   const redirectTo =
@@ -76,47 +69,88 @@ export async function POST(request: Request) {
   }
 
   try {
-    const linkRes = await supabaseServerFetch(
-      `${SUPABASE_URL}/auth/v1/admin/generate_link`,
-      {
-        method: "POST",
-        headers: {
-          apikey: SUPABASE_SERVICE_ROLE_KEY,
-          Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          type: "recovery",
-          email,
-          redirect_to: redirectTo,
-        }),
-      }
-    );
+    const enviouInfoway = await trySendInfowayReset(email, redirectTo);
+    if (enviouInfoway) return ok();
 
-    if (linkRes.status === 400 || linkRes.status === 404 || linkRes.status === 422) {
-      return ok();
-    }
-
-    if (!linkRes.ok) {
-      const bodyText = await linkRes.text().catch(() => "");
-      throw new Error(bodyText || `generate_link ${linkRes.status}`);
-    }
-
-    const payload = await linkRes.json().catch(() => null);
-    const hashedToken = hashedTokenFromGenerateLink(payload);
-    if (!hashedToken) {
-      throw new Error("Link de recuperação incompleto");
-    }
-
-    const origin = new URL(redirectTo).origin;
-    await sendPasswordResetEmail({
-      to: email,
-      actionLink: appPasswordResetLink(origin, hashedToken),
-      logoUrl: logoUrlFromRedirect(redirectTo),
-    });
-
+    await sendViaSupabaseRecover(email, redirectTo);
     return ok();
   } catch (err) {
     return NextResponse.json(supabaseConnectionError(err), { status: 502 });
+  }
+}
+
+/** Resend/SMTP + generate_link. Sem essas vars no servidor, retorna false. */
+async function trySendInfowayReset(
+  email: string,
+  redirectTo: string
+): Promise<boolean> {
+  if (!SUPABASE_SERVICE_ROLE_KEY || !isEmailConfigured()) {
+    console.warn(
+      "[reset-password] e-mail Infoway indisponível (falta SERVICE_ROLE ou RESEND/SMTP); usando Supabase Auth"
+    );
+    return false;
+  }
+
+  const linkRes = await supabaseServerFetch(
+    `${SUPABASE_URL}/auth/v1/admin/generate_link`,
+    {
+      method: "POST",
+      headers: {
+        apikey: SUPABASE_SERVICE_ROLE_KEY,
+        Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        type: "recovery",
+        email,
+        redirect_to: redirectTo,
+      }),
+    }
+  );
+
+  if (linkRes.status === 400 || linkRes.status === 404 || linkRes.status === 422) {
+    return true;
+  }
+
+  if (!linkRes.ok) {
+    const bodyText = await linkRes.text().catch(() => "");
+    throw new Error(bodyText || `generate_link ${linkRes.status}`);
+  }
+
+  const payload = await linkRes.json().catch(() => null);
+  const hashedToken = hashedTokenFromGenerateLink(payload);
+  if (!hashedToken) {
+    throw new Error("Link de recuperação incompleto");
+  }
+
+  const origin = new URL(redirectTo).origin;
+  const sent = await sendPasswordResetEmail({
+    to: email,
+    actionLink: appPasswordResetLink(origin, hashedToken),
+    logoUrl: logoUrlFromRedirect(redirectTo),
+  });
+  return sent;
+}
+
+async function sendViaSupabaseRecover(email: string, redirectTo: string) {
+  const res = await supabaseServerFetch(`${SUPABASE_URL}/auth/v1/recover`, {
+    method: "POST",
+    headers: {
+      apikey: SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      email,
+      redirect_to: redirectTo,
+    }),
+  });
+
+  if (res.status === 400 || res.status === 404 || res.status === 422) {
+    return;
+  }
+  if (!res.ok) {
+    const bodyText = await res.text().catch(() => "");
+    throw new Error(bodyText || `recover ${res.status}`);
   }
 }

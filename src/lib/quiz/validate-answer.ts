@@ -22,6 +22,29 @@ function normalizeTexto(value: string): string {
     .replace(/\p{M}/gu, "");
 }
 
+/** Ctrl+N, Control N, ctrl n e Control+N viram a mesma chave. */
+export function normalizeAtalhoResposta(value: string): string {
+  return normalizeTexto(value)
+    .replace(/\bcontrole\b/g, "ctrl")
+    .replace(/\bcontrol\b/g, "ctrl")
+    .replace(/[\s+\-_]+/g, "");
+}
+
+function chaveLetraAtalho(value: string): string {
+  return normalizeAtalhoResposta(value).replace(/^(ctrl|alt|shift)+/, "");
+}
+
+function textosDigitadosEquivalentes(aluno: string, gabarito: string): boolean {
+  if (normalizeTexto(aluno) === normalizeTexto(gabarito)) return true;
+  const a = normalizeAtalhoResposta(aluno);
+  const b = normalizeAtalhoResposta(gabarito);
+  if (a && a === b) return true;
+  const la = chaveLetraAtalho(aluno);
+  const lb = chaveLetraAtalho(gabarito);
+  if (!la || !lb || la !== lb) return false;
+  return a !== la || b !== lb;
+}
+
 function sameIdSet(a: string[], b: string[]): boolean {
   if (a.length !== b.length) return false;
   const sa = [...a].sort();
@@ -54,12 +77,12 @@ export function validateQuestaoResposta(
       if (!norm) return false;
 
       const gabarito = questao.configuracao_variante?.gabarito;
-      if (typeof gabarito === "string" && normalizeTexto(gabarito) === norm) {
+      if (typeof gabarito === "string" && textosDigitadosEquivalentes(texto, gabarito)) {
         return true;
       }
 
       return alts.some(
-        (a) => a.correta && normalizeTexto(a.texto) === norm
+        (a) => a.correta && textosDigitadosEquivalentes(texto, a.texto)
       );
     }
 

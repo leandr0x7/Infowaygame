@@ -30,6 +30,11 @@ import {
 import type { ArenaReviewItem } from "@/components/arena/ArenaRoundReview";
 import type { Questao } from "@/types/database";
 import type { FaseArena, QuestaoCompetitiva } from "@/components/arena/arena-shared";
+import {
+  arenaCotaHoje,
+  arenaRodadasEsgotadas,
+  formatArenaRodadasContador,
+} from "@/lib/gamification/arena-rodadas";
 
 export function ArenaCompeticaoGame() {
   const supabase = createClient();
@@ -40,7 +45,13 @@ export function ArenaCompeticaoGame() {
   const semLimiteRodadas =
     profile?.role === "teacher" || profile?.role === "admin";
   const rodadasHoje = ranking?.partidas_hoje ?? 0;
-  const rodadasEsgotadas = !semLimiteRodadas && rodadasHoje >= 3;
+  const rodadasCota = arenaCotaHoje(ranking);
+  const rodadasEsgotadas = arenaRodadasEsgotadas(
+    rodadasHoje,
+    rodadasCota,
+    semLimiteRodadas
+  );
+  const rodadasContador = formatArenaRodadasContador(rodadasHoje, rodadasCota);
 
   const acertosRef = useRef(0);
   const historicoRef = useRef<ArenaReviewItem[]>([]);
@@ -152,7 +163,7 @@ export function ArenaCompeticaoGame() {
       const raw = error.message ?? "";
       let msg = "Não foi possível iniciar a competição. Tente novamente.";
       if (raw.includes("Limite diário")) {
-        msg = "Você já jogou 3 rodadas hoje. Volte amanhã!";
+        msg = "Você já usou as rodadas disponíveis. Volte amanhã à 0h (Brasília).";
       } else if (raw.includes("Nenhuma temporada ativa")) {
         msg = "Não há temporada ativa da Arena no momento.";
       } else if (raw.includes("partida em andamento")) {
@@ -700,9 +711,11 @@ export function ArenaCompeticaoGame() {
         </Button>
         {!loading && (
           <p className="text-center text-xs font-medium text-[#58cc02]">
-            {rodadasEsgotadas
-              ? `${rodadasHoje} de 3 rodadas de hoje. Voltam à 0h (horário de Brasília).`
-              : "Pronto? O cronômetro começa depois da contagem"}
+            {semLimiteRodadas
+              ? "Pronto? O cronômetro começa depois da contagem"
+              : rodadasEsgotadas
+                ? `${rodadasContador} rodadas. Voltam à 0h (horário de Brasília).`
+                : `${rodadasContador} · o cronômetro começa depois da contagem`}
           </p>
         )}
       </div>
