@@ -667,7 +667,7 @@ export function AvatarPicker({
       )}
 
       {category === "classic" ? (
-        <div className="grid grid-cols-5 gap-2 max-h-64 overflow-y-auto pr-1">
+        <div className={`grid grid-cols-5 gap-2 pr-1 ${embedded ? "" : "max-h-64 overflow-y-auto"}`}>
           {AVATAR_PRESETS.map((preset) => {
             const active = selected === preset.url;
             return (
@@ -710,7 +710,7 @@ export function AvatarPicker({
               {characters.length === 1 ? "rosto" : "rostos"}
             </p>
           </div>
-        <div className="grid grid-cols-4 gap-2 max-h-72 overflow-y-auto pr-1">
+        <div className={`grid grid-cols-4 gap-2 pr-1 ${embedded ? "" : "max-h-72 overflow-y-auto"}`}>
           {characters.map((char) => {
             const active = selected === char.url;
             return (

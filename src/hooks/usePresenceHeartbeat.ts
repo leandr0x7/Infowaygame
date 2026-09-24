@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { scheduleIdle } from "@/lib/idle";
 
 /** Heartbeat de presença — alinhado à janela online de 3 min no banco. */
 export const PRESENCE_HEARTBEAT_MS = 30_000;
@@ -53,13 +54,14 @@ export function usePresenceHeartbeat() {
     }
 
     const activityEvents = ["pointerdown", "keydown", "touchstart", "scroll"] as const;
-    start();
+    const stopIdle = scheduleIdle(() => start(), 2000);
     document.addEventListener("visibilitychange", onVisibilityChange);
     for (const ev of activityEvents) {
       window.addEventListener(ev, activityPing, { passive: true });
     }
 
     return () => {
+      stopIdle();
       stop();
       document.removeEventListener("visibilitychange", onVisibilityChange);
       for (const ev of activityEvents) {

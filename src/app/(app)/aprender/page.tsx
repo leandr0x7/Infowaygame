@@ -14,7 +14,6 @@ function AprenderHubContent() {
   const searchParams = useSearchParams();
   const trilhaLegacy = searchParams.get("trilha");
   const [streak, setStreak] = useState<Streak | null>(null);
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     if (trilhaLegacy) {
@@ -30,26 +29,17 @@ function AprenderHubContent() {
       const {
         data: { user },
       } = await supabase.auth.getUser();
-      if (!user) {
-        setLoading(false);
-        return;
-      }
-      await supabase.rpc("sincronizar_ofensiva");
+      if (!user) return;
       const { data } = await supabase
         .from("streaks")
         .select("*")
         .eq("profile_id", user.id)
         .maybeSingle();
       setStreak(data as Streak | null);
-      setLoading(false);
     })();
   }, []);
 
   if (trilhaLegacy) {
-    return <LearnSkeleton />;
-  }
-
-  if (loading) {
     return <LearnSkeleton />;
   }
 

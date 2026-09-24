@@ -20,6 +20,7 @@ import { MoedaInfoBadge } from "@/components/gamification/MoedaInfoBadge";
 import { useNotifications } from "@/hooks/useNotifications";
 import { useAreaBloqueada } from "@/hooks/useAreasApp";
 import { feedbackSpring } from "@/lib/motion/presets";
+import { scheduleIdle } from "@/lib/idle";
 
 interface TopStatsBarProps {
   xp: number;
@@ -116,13 +117,16 @@ export function TopStatsBar({
   posicaoArena = null,
 }: TopStatsBarProps) {
   const { enabled, toggle } = useSounds();
-  const { unread } = useNotifications();
+  const [notifsOn, setNotifsOn] = useState(false);
+  const { unread } = useNotifications({ enabled: notifsOn });
   const [menuOpen, setMenuOpen] = useState(false);
   const [logoutOpen, setLogoutOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const lojaBloqueada = useAreaBloqueada("loja");
   const isTop3 = posicaoArena !== null && posicaoArena <= 3;
   const patente = getPatente(pontosArena, isTop3);
+
+  useEffect(() => scheduleIdle(() => setNotifsOn(true), 1800), []);
 
   useEffect(() => {
     if (!menuOpen) return;

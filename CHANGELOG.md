@@ -4,6 +4,16 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-24] — Páginas leves: só o que a tela precisa
+- **O que foi alterado:** `/aprender` abre na hora (sem esperar ofensiva/ranking). O AppShell deixou de chamar `obter_ranking_arena` e os syncs pesados na abertura — lê XP/moedas/ofensiva/PA e o resto (posição, notificações, duelo, presença, badge de atividades) sobe no idle. Notificações viraram um cache só (não disparam duas vezes). Arquivos: `AppShell.tsx`, `aprender/page.tsx`, `useNotifications.ts`, `AuthGuard.tsx`, `ArenaMatchmakingContext.tsx`, `idle.ts`.
+- **Por que foi alterado:** Aprender estava lento porque cada página puxava ranking, syncs, 80 notificações e canal de duelo antes de pintar.
+- **Impacto no Sistema:** só cliente. Precisa de deploy. Convite de duelo e sino podem aparecer ~2s depois da abertura.
+
+## [2026-09-24] — Editar perfil em tela cheia
+- **O que foi alterado:** o popup de **Editar perfil** ocupa a tela inteira (por cima da barra e do menu). A grade de avatares não fica mais presa numa faixa baixa. Arquivos: `EditProfileSheet.tsx`, `AvatarPicker.tsx`, `INFO_ARCH.md`.
+- **Por que foi alterado:** a folha antiga só usava uma fatia da tela e apertava nome, bio e avatares.
+- **Impacto no Sistema:** só UI do `/perfil`. Precisa de deploy.
+
 ## [2026-09-24] — Ranking mais leve no celular
 - **O que foi alterado:** `obter_ranking_arena` deixou de chamar `listar_ranking_arena` (montava os 174 perfis em toda página só para o top 5). Nova `obter_posicao_ranking_arena` no perfil. A lista da Arena só busca quando o bloco entra na tela; pinta 25 linhas (sem spring em cada row); amigos só na aba Amigos; avatares remotos com `loading=lazy`. Arquivos: `20260924140000_ranking_arena_leve.sql`, `ArenaRankingSection.tsx`, `ArenaLeaderboardList.tsx`, `useArenaLeaderboard.ts`, `useAmigos.ts`, `AvatarImage.tsx`, páginas de perfil, `INFO_ARCH.md`.
 - **Por que foi alterado:** no celular a Arena/ranking abria 170+ cards, avatares e patentes (PNG de 350–900 KB) e o app inteiro repetia esse ranking no topo.

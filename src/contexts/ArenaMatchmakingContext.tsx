@@ -11,6 +11,7 @@ import {
 } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { scheduleIdle } from "@/lib/idle";
 import {
   useArenaMatchmaking,
 } from "@/hooks/useArenaMatchmaking";
@@ -38,21 +39,30 @@ export function ArenaMatchmakingProvider({ children }: { children: ReactNode }) 
   const [userName, setUserName] = useState("Aluno");
 
   useEffect(() => {
-    supabase.auth.getUser().then(async ({ data }) => {
-      const uid = data.user?.id ?? null;
-      setUserId(uid);
-      if (!uid) return;
-      const { data: profile } = await supabase
-        .from("profiles")
-        .select("username, display_name")
-        .eq("id", uid)
-        .maybeSingle();
-      setUserName(
-        profile?.username
-          ? `@${profile.username}`
-          : profile?.display_name ?? "Aluno"
-      );
-    });
+    let cancelled = false;
+    const stop = scheduleIdle(() => {
+      void supabase.auth.getUser().then(async ({ data }) => {
+        if (cancelled) return;
+        const uid = data.user?.id ?? null;
+        setUserId(uid);
+        if (!uid) return;
+        const { data: profile } = await supabase
+          .from("profiles")
+          .select("username, display_name")
+          .eq("id", uid)
+          .maybeSingle();
+        if (cancelled) return;
+        setUserName(
+          profile?.username
+            ? `@${profile.username}`
+            : profile?.display_name ?? "Aluno"
+        );
+      });
+    }, 1800);
+    return () => {
+      cancelled = true;
+      stop();
+    };
   }, [supabase]);
 
   const onDueloIniciado = useCallback(

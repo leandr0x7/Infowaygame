@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useCallback, useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { isDiaStreakAtRisk, diasStreakAtivos } from "@/lib/gamification/streak";
@@ -9,10 +10,19 @@ import { ArenaMatchmakingProvider } from "@/contexts/ArenaMatchmakingContext";
 import { TopStatsBar } from "./TopStatsBar";
 import { BottomNav } from "./BottomNav";
 import { StreakAlertToast } from "@/components/notifications/StreakAlertToast";
-import { GlobalSocialOverlays } from "@/components/notifications/GlobalSocialOverlays";
 import { AreaTourHost } from "@/components/onboarding/AreaTourHost";
 import { InstallAppPrompt } from "@/components/pwa/InstallAppPrompt";
 import { usePresenceHeartbeat } from "@/hooks/usePresenceHeartbeat";
+import { fetchMeusPontosArena } from "@/lib/data/meus-pontos-arena";
+import { scheduleIdle } from "@/lib/idle";
+
+const GlobalSocialOverlays = dynamic(
+  () =>
+    import("@/components/notifications/GlobalSocialOverlays").then((m) => ({
+      default: m.GlobalSocialOverlays,
+    })),
+  { ssr: false }
+);
 
 interface AppShellProps {
   children: React.ReactNode;
@@ -37,6 +47,9 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
   const [pontosArena, setPontosArena] = useState(0);
   const [posicaoArena, setPosicaoArena] = useState<number | null>(null);
   const [toastDismissed, setToastDismissed] = useState(false);
+  const [socialOn, setSocialOn] = useState(false);
+
+  useEffect(() => scheduleIdle(() => setSocialOn(true), 2000), []);
 
   const loadStats = useCallback(async (force = false) => {
     if (!force && Date.now() - statsLoadedAt < STATS_CACHE_TTL_MS) return;
@@ -59,13 +72,7 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
       return;
     }
 
-    // Zera ofensiva laranja se perdeu dia(s); calcula azul antes de exibir
-    await Promise.all([
-      supabase.rpc("sincronizar_ofensiva"),
-      supabase.rpc("sincronizar_notificacoes_conquistas"),
-    ]);
-
-    const [{ data: profile }, { data: streakRow }, { data: arenaRaw }] = await Promise.all([
+    const [{ data: profile }, { data: streakRow }, pontos] = await Promise.all([
       supabase.from("profiles").select("xp_total, moedas, role").eq("id", user.id).maybeSingle(),
       supabase
         .from("streaks")
@@ -74,7 +81,7 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
         )
         .eq("profile_id", user.id)
         .maybeSingle(),
-      supabase.rpc("obter_ranking_arena"),
+      fetchMeusPontosArena(supabase, user.id),
     ]);
 
     setXp(profile?.xp_total ?? 0);
@@ -93,14 +100,44 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
     );
     setUltimoDiaAtivo(streakRow?.ultimo_dia_ativo ?? null);
     setUltimoGapDias(streakRow?.ultimo_gap_dias ?? 0);
-
-    const arena = arenaRaw as {
-      pontos_temporada?: number;
-      posicao?: number;
-    } | null;
-    setPontosArena(arena?.pontos_temporada ?? 0);
-    setPosicaoArena(arena?.posicao ?? null);
+    setPontosArena(pontos);
     statsLoadedAt = Date.now();
+
+    scheduleIdle(() => {
+      void (async () => {
+        await Promise.all([
+          supabase.rpc("sincronizar_ofensiva"),
+          supabase.rpc("sincronizar_notificacoes_conquistas"),
+        ]);
+        const { data: pos } = await supabase.rpc("obter_posicao_ranking_arena", {
+          p_profile_id: user.id,
+        });
+        if (typeof pos === "number") setPosicaoArena(pos);
+
+        const { data: streakFresh } = await supabase
+          .from("streaks")
+          .select(
+            "semanas_consecutivas, ultima_semana_ativa, dias_consecutivos, ultimo_dia_ativo, ultimo_gap_dias"
+          )
+          .eq("profile_id", user.id)
+          .maybeSingle();
+        if (streakFresh) {
+          setStreak(
+            diasStreakAtivos(
+              streakFresh as {
+                dias_consecutivos?: number;
+                semanas_consecutivas?: number;
+                ultimo_dia_ativo?: string | null;
+              },
+              new Date(),
+              profile?.role
+            )
+          );
+          setUltimoDiaAtivo(streakFresh.ultimo_dia_ativo ?? null);
+          setUltimoGapDias(streakFresh.ultimo_gap_dias ?? 0);
+        }
+      })();
+    }, 2200);
     })().finally(() => {
       statsInflight = null;
     });
@@ -159,9 +196,11 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
           isImmersive ? "fixed inset-0 z-30 overflow-hidden" : ""
         }`}
       >
-        <Suspense fallback={null}>
-          <GlobalSocialOverlays />
-        </Suspense>
+        {socialOn ? (
+          <Suspense fallback={null}>
+            <GlobalSocialOverlays />
+          </Suspense>
+        ) : null}
         <StreakAlertToast
           visible={streakAtRisk && !hideChrome}
           streak={streak}

@@ -90,19 +90,7 @@ export function AprenderModeSelector({ activeModo = null }: AprenderModeSelector
 
         const content = (
           <div className="relative flex items-center gap-4">
-            <motion.div
-              animate={
-                featured
-                  ? { scale: [1, 1.07, 1] }
-                  : active
-                    ? { scale: [1, 1.06, 1] }
-                    : { scale: 1 }
-              }
-              transition={
-                featured || active
-                  ? { duration: 2, repeat: Infinity, ease: "easeInOut" }
-                  : undefined
-              }
+            <div
               className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl ${m.iconRing}`}
             >
               {locked ? (
@@ -110,7 +98,7 @@ export function AprenderModeSelector({ activeModo = null }: AprenderModeSelector
               ) : (
                 <Icon size={32} className={m.iconColor} strokeWidth={2.25} />
               )}
-            </motion.div>
+            </div>
 
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">

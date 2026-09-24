@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { scheduleIdle } from "@/lib/idle";
 
 export function useAtividadesBadge() {
   const [completedCount, setCompletedCount] = useState(0);
@@ -25,10 +26,15 @@ export function useAtividadesBadge() {
   }, []);
 
   useEffect(() => {
-    reload();
+    const stop = scheduleIdle(() => {
+      void reload();
+    }, 2000);
     const onChange = () => void reload();
     window.addEventListener("atividades-changed", onChange);
-    return () => window.removeEventListener("atividades-changed", onChange);
+    return () => {
+      stop();
+      window.removeEventListener("atividades-changed", onChange);
+    };
   }, [reload]);
 
   return completedCount;

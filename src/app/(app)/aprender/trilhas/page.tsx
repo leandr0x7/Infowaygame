@@ -32,7 +32,6 @@ function TrilhasContent() {
         data: { user },
       } = await supabase.auth.getUser();
       if (!user) return;
-      await supabase.rpc("sincronizar_ofensiva");
       const { data } = await supabase
         .from("streaks")
         .select("*")

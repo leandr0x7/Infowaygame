@@ -1,107 +1,121 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { RealtimeChannel } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/client";
 import type { Notificacao } from "@/types/database";
 import { isNotificacaoImportante } from "@/lib/notifications/importance";
 
-export function useNotifications() {
-  const [items, setItems] = useState<Notificacao[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [userId, setUserId] = useState<string | null>(null);
-  const channelRef = useRef<RealtimeChannel | null>(null);
+type Store = {
+  items: Notificacao[];
+  loading: boolean;
+  userId: string | null;
+};
+
+let store: Store = { items: [], loading: true, userId: null };
+const listeners = new Set<() => void>();
+let booted = false;
+let channel: RealtimeChannel | null = null;
+
+function emit() {
+  for (const fn of listeners) fn();
+}
+
+function setStore(next: Partial<Store>) {
+  store = { ...store, ...next };
+  emit();
+}
+
+async function fetchItems() {
   const supabase = createClient();
+  const { data } = await supabase
+    .from("notificacoes")
+    .select("*")
+    .order("created_at", { ascending: false })
+    .limit(40);
+  if (data) setStore({ items: data as Notificacao[], loading: false });
+  else setStore({ loading: false });
+}
 
-  const fetchItems = useCallback(async () => {
-    const { data } = await supabase
-      .from("notificacoes")
-      .select("*")
-      .order("created_at", { ascending: false })
-      .limit(80);
-    if (data) setItems(data as Notificacao[]);
-    setLoading(false);
-  }, [supabase]);
+function bootNotifications() {
+  if (booted) return;
+  booted = true;
 
-  useEffect(() => {
-    let cancelled = false;
+  void (async () => {
+    const supabase = createClient();
+    const { data } = await supabase.auth.getUser();
+    const uid = data.user?.id ?? null;
+    setStore({ userId: uid });
+    await fetchItems();
+    if (!uid) return;
 
-    async function setup() {
-      const { data } = await supabase.auth.getUser();
-      if (cancelled) return;
-
-      const uid = data.user?.id ?? null;
-      setUserId(uid);
-      await fetchItems();
-      if (cancelled || !uid) return;
-
-      if (channelRef.current) {
-        supabase.removeChannel(channelRef.current);
-        channelRef.current = null;
-      }
-
-      const channel = supabase
-        .channel(`notificacoes-changes-${uid}-${Date.now()}`)
-        .on(
-          "postgres_changes",
-          {
-            event: "*",
-            schema: "public",
-            table: "notificacoes",
-            filter: `profile_id=eq.${uid}`,
-          },
-          () => {
-            void fetchItems();
-          }
-        )
-        .subscribe();
-
-      if (cancelled) {
-        supabase.removeChannel(channel);
-        return;
-      }
-
-      channelRef.current = channel;
+    if (channel) {
+      supabase.removeChannel(channel);
+      channel = null;
     }
 
-    void setup();
+    channel = supabase
+      .channel(`notificacoes-changes-${uid}`)
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "notificacoes",
+          filter: `profile_id=eq.${uid}`,
+        },
+        () => {
+          void fetchItems();
+        }
+      )
+      .subscribe();
+  })();
+}
 
+export function useNotifications(options?: { enabled?: boolean }) {
+  const enabled = options?.enabled ?? true;
+  const [, bump] = useState(0);
+
+  useEffect(() => {
+    const onChange = () => bump((n) => n + 1);
+    listeners.add(onChange);
     return () => {
-      cancelled = true;
-      if (channelRef.current) {
-        supabase.removeChannel(channelRef.current);
-        channelRef.current = null;
-      }
+      listeners.delete(onChange);
     };
-  }, [supabase, fetchItems]);
+  }, []);
 
-  const unread = items.filter(
-    (n) => !n.lida && isNotificacaoImportante(n.tipo)
-  ).length;
-  const anyUnread = items.some((n) => !n.lida);
+  useEffect(() => {
+    if (enabled) bootNotifications();
+  }, [enabled]);
+
+  const supabase = createClient();
 
   const marcarLida = useCallback(
     async (id: string) => {
-      setItems((prev) =>
-        prev.map((n) => (n.id === id ? { ...n, lida: true } : n))
-      );
+      setStore({
+        items: store.items.map((n) =>
+          n.id === id ? { ...n, lida: true } : n
+        ),
+      });
       await supabase.rpc("marcar_notificacao_lida", { p_id: id });
     },
     [supabase]
   );
 
   const marcarTodasLidas = useCallback(async () => {
-    setItems((prev) => prev.map((n) => ({ ...n, lida: true })));
+    setStore({
+      items: store.items.map((n) => ({ ...n, lida: true })),
+    });
     await supabase.rpc("marcar_todas_notificacoes_lidas");
   }, [supabase]);
 
   const removerItem = useCallback((id: string) => {
-    setItems((prev) => prev.filter((n) => n.id !== id));
+    setStore({ items: store.items.filter((n) => n.id !== id) });
   }, []);
 
   const excluirNotificacao = useCallback(
     async (id: string) => {
-      setItems((prev) => prev.filter((n) => n.id !== id));
+      setStore({ items: store.items.filter((n) => n.id !== id) });
       await supabase.rpc("excluir_notificacao", { p_id: id });
     },
     [supabase]
@@ -109,13 +123,12 @@ export function useNotifications() {
 
   const resolverDesafioDuelo = useCallback(
     async (conviteId: string) => {
-      setItems((prev) =>
-        prev.filter(
+      setStore({
+        items: store.items.filter(
           (n) =>
-            n.tipo !== "desafio_duelo" ||
-            n.data?.convite_id !== conviteId
-        )
-      );
+            n.tipo !== "desafio_duelo" || n.data?.convite_id !== conviteId
+        ),
+      });
       await supabase.rpc("resolver_notificacao_desafio", {
         p_convite_id: conviteId,
       });
@@ -123,12 +136,17 @@ export function useNotifications() {
     [supabase]
   );
 
+  const unread = store.items.filter(
+    (n) => !n.lida && isNotificacaoImportante(n.tipo)
+  ).length;
+  const anyUnread = store.items.some((n) => !n.lida);
+
   return {
-    items,
-    loading,
+    items: store.items,
+    loading: store.loading,
     unread,
     anyUnread,
-    userId,
+    userId: store.userId,
     marcarLida,
     marcarTodasLidas,
     removerItem,

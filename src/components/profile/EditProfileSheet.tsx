@@ -129,43 +129,33 @@ export function EditProfileSheet({
   return (
     <AnimatePresence>
       {open && (
-        <>
-          <motion.button
-            type="button"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="bottom-sheet-backdrop bg-black/50"
-            aria-label="Fechar"
-            onClick={onClose}
-          />
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="edit-profile-title"
-            initial={{ y: "100%" }}
-            animate={{ y: 0 }}
-            exit={{ y: "100%" }}
-            transition={feedbackSpring}
-            className="bottom-sheet mx-auto flex max-h-[min(92vh,40rem)] max-w-lg flex-col overflow-hidden rounded-t-3xl border border-surface-border bg-surface-elevated shadow-2xl"
-          >
-            <div className="shrink-0 px-5 pt-4 pb-2">
-              <div className="mx-auto mb-3 h-1 w-12 rounded-full bg-surface-border" />
-              <div className="flex items-center justify-between gap-3">
-                <h2 id="edit-profile-title" className="text-lg font-bold">
-                  Editar perfil
-                </h2>
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="text-sm font-semibold text-muted hover:text-foreground"
-                >
-                  Fechar
-                </button>
-              </div>
+        <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="edit-profile-title"
+          initial={{ y: "100%" }}
+          animate={{ y: 0 }}
+          exit={{ y: "100%" }}
+          transition={feedbackSpring}
+          className="fixed inset-0 z-[80] flex flex-col bg-background"
+        >
+          <div className="shrink-0 border-b border-surface-border px-5 pb-3 pt-[max(1rem,env(safe-area-inset-top))]">
+            <div className="mx-auto flex w-full max-w-lg items-center justify-between gap-3">
+              <h2 id="edit-profile-title" className="text-lg font-bold">
+                Editar perfil
+              </h2>
+              <button
+                type="button"
+                onClick={onClose}
+                className="text-sm font-semibold text-muted hover:text-foreground"
+              >
+                Fechar
+              </button>
             </div>
+          </div>
 
-            <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-5 pb-6">
+          <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+            <div className="mx-auto w-full max-w-lg space-y-5 pt-4">
               <section className="space-y-1.5">
                 <label className="text-xs font-semibold uppercase tracking-wide text-muted">
                   Nome
@@ -244,8 +234,8 @@ export function EditProfileSheet({
                 />
               </section>
             </div>
-          </motion.div>
-        </>
+          </div>
+        </motion.div>
       )}
     </AnimatePresence>
   );

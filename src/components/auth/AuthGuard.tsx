@@ -49,7 +49,7 @@ export function AuthGuard({ children }: AuthGuardProps) {
 
       const { data: p, error: profileError } = await supabase
         .from("profiles")
-        .select("*")
+        .select("id, role, turma_id, dia_semana, turno, professor_nome, display_name")
         .eq("id", user.id)
         .maybeSingle();
 
