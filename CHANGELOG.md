@@ -4,6 +4,21 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-24] — 8 Ball Pool (Miniclip) na Diversão
+- **O que foi alterado:** entrou **8 Ball Pool** oficial (`8ballpool.com/en/game`) no catálogo da Área Diversão, ao lado do 9 Ball Pool. Abre em nova aba. Arquivo: `arcade-catalog.ts`.
+- **Por que foi alterado:** o 9 Ball Pool do Poki é arcade (sem PvP real). O 8 Ball Pool da Miniclip faz matchmaking contra jogadores online.
+- **Impacto no Sistema:** só `/pratica/diversao`. Sem iframe (o site não libera embed). Sem XP/PA. Precisa de deploy.
+
+## [2026-09-24] — Ordem da Diversão: Ping Pong e sinuca mais à frente
+- **O que foi alterado:** no catálogo da Área Diversão, **Ping Pong Go!** ficou no lugar do Rodeo Stampede e **9 Ball Pool** no lugar do Drive Mad. Rodeo e Drive Mad foram para o fim da grade. Arquivo: `arcade-catalog.ts`.
+- **Por que foi alterado:** o professor pediu essa ordem de exibição.
+- **Impacto no Sistema:** só a grade de `/pratica/diversao`. Precisa de deploy.
+
+## [2026-09-24] — Ping Pong Go e sinuca na Diversão
+- **O que foi alterado:** no catálogo da Área Diversão entraram **Ping Pong Go!** e **9 Ball Pool** (sinuca no Poki). Abrem no Poki em nova aba, igual aos outros jogos do portal. Arquivo: `arcade-catalog.ts`.
+- **Por que foi alterado:** o Poki não libera iframe desses jogos no app (o embed é bloqueado).
+- **Impacto no Sistema:** só o hub `/pratica/diversao`. Sem XP/PA. Precisa de deploy.
+
 ## [2026-09-24] — Voltar do perfil mantém aba e rolagem
 - **O que foi alterado:** o Ranking Arena grava aba, turma, quantas linhas estavam abertas e a rolagem (`sessionStorage`). A lista fica em cache ~90s e não mostra «Carregando» ao voltar. Loja e Clã guardam a aba; Amigos e Perfil guardam a rolagem. Arquivos: `page-session.ts`, `ranking-ui.ts`, `leaderboard-cache.ts`, `ArenaRankingSection.tsx`, `useArenaLeaderboard.ts`, `loja/page.tsx`, `ClanHub.tsx`.
 - **Por que foi alterado:** clicar um perfil no Global e voltar recarregava a Arena na aba Alunos, no topo, e lento.

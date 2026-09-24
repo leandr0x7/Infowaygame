@@ -63,12 +63,23 @@ export const ARCADE_GAMES: ArcadeGame[] = [
     thumbUrl: POKI_THUMB("99e090d154caf30f3625df7e456d5984.png", "1x1"),
   },
   {
-    id: "drive-mad",
-    nome: "Drive Mad",
-    subtitle: "Física e obstáculos",
-    url: POKI("drive-mad"),
-    accent: "#84cc16",
-    thumbUrl: POKI_CDN_LOGO("fb51b7a3920196f313f2d1b081a98e2e", "drive-mad-logo.png"),
+    id: "9-ball-pool",
+    nome: "9 Ball Pool",
+    subtitle: "Sinuca / bilhar",
+    url: POKI("9-ball-pool"),
+    accent: "#15803d",
+    thumbUrl: POKI_CDN_LOGO(
+      "a836d1d0b9723a0ef13c2967d3c23930",
+      "9-ball-pool-logo.png"
+    ),
+  },
+  {
+    id: "8-ball-pool",
+    nome: "8 Ball Pool",
+    subtitle: "Sinuca online contra jogadores",
+    url: "https://8ballpool.com/en/game",
+    accent: "#166534",
+    thumbUrl: "https://8ballpool.com/assets/pool/Game_Icon.png",
   },
   {
     id: "venge-io",
@@ -80,14 +91,14 @@ export const ARCADE_GAMES: ArcadeGame[] = [
     embed: true,
   },
   {
-    id: "rodeo-stampede",
-    nome: "Rodeo Stampede",
-    subtitle: "Domar animais no rodeio",
-    url: POKI("rodeo-stampede-savannah"),
-    accent: "#d97706",
+    id: "ping-pong-go",
+    nome: "Ping Pong Go!",
+    subtitle: "Tênis de mesa arcade",
+    url: POKI("ping-pong-go"),
+    accent: "#22c55e",
     thumbUrl: POKI_CDN_LOGO(
-      "fcf88a4f-9ec6-4a11-b83c-2df11d730590",
-      "rodeo-stampede-savannah-logo.png",
+      "c02dcbba0cc309d178806541248df443",
+      "ping-pong-go-logo.png"
     ),
   },
   {
@@ -231,6 +242,25 @@ export const ARCADE_GAMES: ArcadeGame[] = [
     url: POKI("basketball-stars"),
     accent: "#f97316",
     thumbUrl: POKI_THUMB("bc02c9cdfc5b424ddf343b01edf791ce.png"),
+  },
+  {
+    id: "rodeo-stampede",
+    nome: "Rodeo Stampede",
+    subtitle: "Domar animais no rodeio",
+    url: POKI("rodeo-stampede-savannah"),
+    accent: "#d97706",
+    thumbUrl: POKI_CDN_LOGO(
+      "fcf88a4f-9ec6-4a11-b83c-2df11d730590",
+      "rodeo-stampede-savannah-logo.png",
+    ),
+  },
+  {
+    id: "drive-mad",
+    nome: "Drive Mad",
+    subtitle: "Física e obstáculos",
+    url: POKI("drive-mad"),
+    accent: "#84cc16",
+    thumbUrl: POKI_CDN_LOGO("fb51b7a3920196f313f2d1b081a98e2e", "drive-mad-logo.png"),
   },
 ];
 
