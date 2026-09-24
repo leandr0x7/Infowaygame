@@ -4,6 +4,71 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-24] — Ranking mais leve no celular
+- **O que foi alterado:** `obter_ranking_arena` deixou de chamar `listar_ranking_arena` (montava os 174 perfis em toda página só para o top 5). Nova `obter_posicao_ranking_arena` no perfil. A lista da Arena só busca quando o bloco entra na tela; pinta 25 linhas (sem spring em cada row); amigos só na aba Amigos; avatares remotos com `loading=lazy`. Arquivos: `20260924140000_ranking_arena_leve.sql`, `ArenaRankingSection.tsx`, `ArenaLeaderboardList.tsx`, `useArenaLeaderboard.ts`, `useAmigos.ts`, `AvatarImage.tsx`, páginas de perfil, `INFO_ARCH.md`.
+- **Por que foi alterado:** no celular a Arena/ranking abria 170+ cards, avatares e patentes (PNG de 350–900 KB) e o app inteiro repetia esse ranking no topo.
+- **Impacto no Sistema:** migration aplicada no banco. A UI precisa de deploy. «Mostrar mais» revela o restante.
+
+## [2026-09-24] — Indicador em Alunos e borda no Global
+- **O que foi alterado:** o Ranking Arena continua abrindo na aba **Alunos**. A categoria **Global** ganhou borda (`border-accent`) para ficar marcada mesmo sem estar selecionada. Arquivo: `ArenaRankingSection.tsx`.
+- **Por que foi alterado:** o indicador precisa começar em Alunos, e o Global precisa se destacar na barra.
+- **Impacto no Sistema:** só UI.
+
+## [2026-09-24] — Global antes de Alunos no ranking
+- **O que foi alterado:** na barra de categorias do Ranking Arena, **Global** ficou à esquerda de **Alunos**. Arquivo: `ArenaRankingSection.tsx`.
+- **Por que foi alterado:** o professor pediu essa ordem.
+- **Impacto no Sistema:** só UI. A aba que abre por padrão continua **Alunos**.
+
+## [2026-09-24] — Ranking Meus alunos por turma
+- **O que foi alterado:** `listar_ranking_arena` agora devolve `turma_id`, `dia_semana` e `turno`. Na aba **Meus alunos** o professor escolhe **Todas** ou uma turma (`professor_listar_minhas_turmas`). Todas agrupa e reordena por turma; uma turma filtra e reordena só aquele grupo. Arquivos: `20260924131000_ranking_arena_turma_campos.sql`, `ArenaRankingSection.tsx`, `professor-turmas.ts`, `useArenaLeaderboard.ts`, `INFO_ARCH.md`.
+- **Por que foi alterado:** o professor via todos os alunos misturados e precisava separar por turma.
+- **Impacto no Sistema:** migration aplicada no banco. A UI precisa de deploy. Aluno na aba Minha turma não muda.
+
+## [2026-09-24] — Ranking só de alunos na Arena
+- **O que foi alterado:** `listar_ranking_arena` aceita `p_escopo = alunos` (só `role = student`). Aba **Alunos** no ranking da Arena, aberta por padrão. Arquivos: `20260924130000_ranking_arena_alunos.sql`, `ArenaRankingSection.tsx`, `useLeaderboard.ts`, `INFO_ARCH.md`.
+- **Por que foi alterado:** o Global mistura professor/admin e o aluno quer um ranking só entre alunos.
+- **Impacto no Sistema:** migration aplicada no banco. A aba precisa de deploy.
+
+## [2026-09-24] — Notificações no topo do menu mobile
+- **O que foi alterado:** no menu de overflow do celular (`TopStatsBar.tsx`), Notificações ficou acima da Loja.
+- **Por que foi alterado:** o sino precisa aparecer primeiro no menu.
+- **Impacto no Sistema:** só UI mobile.
+
+## [2026-09-24] — Texto do token de nome mais curto
+- **O que foi alterado:** o aluno sem token vê só «Para trocar o nome você precisa de um token de troca de nome.» em `EditProfileSheet.tsx`.
+- **Por que foi alterado:** o trecho «Visível, mas bloqueado» era desnecessário.
+- **Impacto no Sistema:** só UI.
+
+## [2026-09-24] — Sem texto de professor/admin no nome
+- **O que foi alterado:** removido o aviso «Professor e admin podem alterar o nome» em `EditProfileSheet.tsx`.
+- **Por que foi alterado:** o texto era desnecessário na tela de edição.
+- **Impacto no Sistema:** só UI. Aluno continua vendo o aviso do token.
+
+## [2026-09-24] — Categorias de avatar mais visíveis
+- **O que foi alterado:** no seletor de avatar, as categorias viraram uma grade (não mais uma faixa apertada). Ordem: Séries / Filmes → Anime → Desenhos → Games → Estilos. Abre em Séries / Filmes. Arquivo: `AvatarPicker.tsx`.
+- **Por que foi alterado:** a faixa parecia ter só Anime e o resto passava despercebido.
+- **Impacto no Sistema:** só UI do editar perfil. Precisa de deploy.
+
+## [2026-09-24] — Um botão Editar perfil
+- **O que foi alterado:** no `/perfil` saíram os botões soltos de avatar, bio e nome. Um único **Editar perfil** abre a folha com nome, biografia e grade de avatares. Aluno vê o nome travado (precisa de `tokens_troca_nome`). Professor/admin editam o nome. Arquivos: `EditProfileSheet.tsx`, `ProfileSections.tsx`, `AvatarPicker.tsx`, `perfil/page.tsx`, `20260924120000_tokens_troca_nome.sql`, `INFO_ARCH.md`.
+- **Por que foi alterado:** a tela do perfil estava poluída com vários botões de edição.
+- **Impacto no Sistema:** migration `20260924120000_tokens_troca_nome.sql` no banco. O app precisa de deploy. Alunos começam com 0 tokens.
+
+## [2026-09-24] — Campo do chat sobe acima do teclado
+- **O que foi alterado:** o input + Enviar do chat ficam fixos na base da área visível (`visualViewport`), não atrás do teclado. A lista de conversas some enquanto a pessoa digita. Arquivos: `useKeyboardOpen.ts`, `AmigoChat.tsx`, `amigos/page.tsx`, `globals.css`.
+- **Por que foi alterado:** no celular o teclado cobria o campo e não dava para ver o que estava sendo digitado.
+- **Impacto no Sistema:** só UI do chat em `/amigos`. Precisa de deploy para valer no app.
+
+## [2026-09-24] — Cronômetro da Competição pausa na saída acidental
+- **O que foi alterado:** `arena_partida_estado` ganhou `pausada_em` e `decorrido_ms`. RPCs `pausar_arena_competitiva` e `retomar_relogio_arena_competitiva`. Refresh/troca de aba pausa o tempo; ao voltar, o cronômetro continua de onde parou. Clique em Sair/Cancelar segue em `abandonar_arena_competitiva` (−25 PA). Arquivos: `20260924110000_pausar_cronometro_competicao.sql`, `ArenaCompeticaoGame.tsx`, `ArenaTimer.tsx`, `ArenaCompeticaoRegrasCard.tsx`, `INFO_ARCH.md`.
+- **Por que foi alterado:** atualizar a página sem querer não deve queimar o tempo da questão nem aplicar abandono.
+- **Impacto no Sistema:** migration `20260924110000_pausar_cronometro_competicao.sql` no banco. O app precisa de deploy para pausar no cliente.
+
+## [2026-09-24] — Refresh na Competição retoma a rodada
+- **O que foi alterado:** se a página atualiza no meio da Competição, `iniciar_arena_competitiva` devolve a partida aberta em vez de bloquear. `obter_partida_competitiva_pendente` deixou de fazer UPDATE (era STABLE e o card Retomar falhava). A tela retoma sozinha.
+- **Por que foi alterado:** atualizar a página deixava o aluno preso em «partida em andamento» sem voltar às perguntas.
+- **Impacto no Sistema:** migration `20260924100000_retomar_competicao_refresh.sql` no banco. O app precisa de deploy para retomar sozinho; clicar em Iniciar já retoma depois da migration.
+
 ## [2026-09-23] — Recuperar senha não trava se o Resend/SMTP faltar
 - **O que foi alterado:** `/api/auth/reset-password` deixa de devolver 503 «Envio de e-mail não configurado». Sem Resend/SMTP ou service role, pede o e-mail pelo `recover` do Supabase Auth.
 - **Por que foi alterado:** no ar o servidor não tinha as vars de e-mail Infoway; o aluno via «Fale com o suporte» e o link não saía.

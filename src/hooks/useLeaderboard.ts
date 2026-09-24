@@ -1,1 +1,1 @@
-export type RankingScope = "global" | "turma";
+export type RankingScope = "global" | "alunos" | "turma";

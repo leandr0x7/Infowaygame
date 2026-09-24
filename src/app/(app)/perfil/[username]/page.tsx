@@ -140,15 +140,11 @@ export default function PerfilPublicoPage() {
         pa = ar?.pontos_temporada ?? 0;
 
         if (!opts?.silent) {
-          const { data: rankingRpc } = await supabase.rpc("listar_ranking_arena", {
-            p_escopo: "global",
-          });
-          if (Array.isArray(rankingRpc)) {
-            const row = (
-              rankingRpc as { profile_id: string; posicao: number }[]
-            ).find((r) => r.profile_id === typed.id);
-            posicao = row?.posicao ?? null;
-          }
+          const { data: posicaoRpc } = await supabase.rpc(
+            "obter_posicao_ranking_arena",
+            { p_profile_id: typed.id }
+          );
+          if (typeof posicaoRpc === "number") posicao = posicaoRpc;
         }
       }
 

@@ -38,6 +38,8 @@ export function AvatarImage({
       <img
         src={current}
         alt={label}
+        loading="lazy"
+        decoding="async"
         className={fill ? `absolute inset-0 h-full w-full ${className}` : className}
         onError={() => {
           setCurrent((prev) => (prev === proxySrc ? prev : proxySrc));
@@ -52,7 +54,7 @@ export function AvatarImage({
       src={resolved}
       alt={alt}
       fill={fill}
-      sizes={sizes}
+      sizes={sizes ?? "40px"}
       className={className}
     />
   );

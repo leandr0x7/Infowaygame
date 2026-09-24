@@ -40,6 +40,7 @@ export interface Profile {
   tag_equipada_id?: string | null;
   moldura_equipada_id?: string | null;
   codigo_aluno?: string | null;
+  tokens_troca_nome?: number;
   liga_arena_id?: string | null;
   last_seen_at?: string | null;
   created_at: string;

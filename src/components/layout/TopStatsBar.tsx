@@ -282,6 +282,25 @@ export function TopStatsBar({
 
               <div className="space-y-1">
                 <Link
+                  href="/notificacoes"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-colors hover:bg-background"
+                >
+                  <span className="relative flex size-9 items-center justify-center rounded-full bg-surface-border">
+                    <Bell
+                      size={18}
+                      className={unread > 0 ? "text-accent" : "text-muted"}
+                    />
+                    {unread > 0 && (
+                      <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[9px] font-bold text-white">
+                        {unread > 9 ? "9+" : unread}
+                      </span>
+                    )}
+                  </span>
+                  <span className="flex-1">Notificações</span>
+                </Link>
+
+                <Link
                   href="/loja"
                   onClick={() => setMenuOpen(false)}
                   className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-colors hover:bg-background"
@@ -309,25 +328,6 @@ export function TopStatsBar({
                       </span>
                     )}
                   </span>
-                </Link>
-
-                <Link
-                  href="/notificacoes"
-                  onClick={() => setMenuOpen(false)}
-                  className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-colors hover:bg-background"
-                >
-                  <span className="relative flex size-9 items-center justify-center rounded-full bg-surface-border">
-                    <Bell
-                      size={18}
-                      className={unread > 0 ? "text-accent" : "text-muted"}
-                    />
-                    {unread > 0 && (
-                      <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[9px] font-bold text-white">
-                        {unread > 9 ? "9+" : unread}
-                      </span>
-                    )}
-                  </span>
-                  <span className="flex-1">Notificações</span>
                 </Link>
 
                 <button

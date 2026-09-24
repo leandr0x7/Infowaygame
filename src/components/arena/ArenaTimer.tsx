@@ -10,11 +10,19 @@ interface ArenaTimerProps {
   running: boolean;
   onExpire: () => void;
   resetKey: number | string;
+  elapsedAtStartMs?: number;
 }
 
-export function ArenaTimer({ maxSeg, running, onExpire, resetKey }: ArenaTimerProps) {
+export function ArenaTimer({
+  maxSeg,
+  running,
+  onExpire,
+  resetKey,
+  elapsedAtStartMs = 0,
+}: ArenaTimerProps) {
   const limit = safeArenaTempoMax(maxSeg);
-  const [elapsed, setElapsed] = useState(0);
+  const startElapsed = Math.max(0, elapsedAtStartMs);
+  const [elapsed, setElapsed] = useState(startElapsed);
   const onExpireRef = useRef(onExpire);
   const expiredRef = useRef(false);
 
@@ -23,13 +31,13 @@ export function ArenaTimer({ maxSeg, running, onExpire, resetKey }: ArenaTimerPr
   }, [onExpire]);
 
   useEffect(() => {
-    setElapsed(0);
+    setElapsed(startElapsed);
     expiredRef.current = false;
-  }, [resetKey]);
+  }, [resetKey, startElapsed]);
 
   useEffect(() => {
     if (!running) return;
-    const start = Date.now();
+    const start = Date.now() - startElapsed;
     const id = setInterval(() => {
       const ms = Date.now() - start;
       setElapsed(ms);
@@ -40,7 +48,7 @@ export function ArenaTimer({ maxSeg, running, onExpire, resetKey }: ArenaTimerPr
       }
     }, 50);
     return () => clearInterval(id);
-  }, [running, limit, resetKey]);
+  }, [running, limit, resetKey, startElapsed]);
 
   const remaining = Math.max(0, limit - elapsed / 1000);
   const pct = limit > 0 ? (remaining / limit) * 100 : 0;

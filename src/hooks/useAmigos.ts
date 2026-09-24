@@ -6,13 +6,14 @@ import { normalizeCodigoAmigo } from "@/lib/validators/codigo-amigo";
 import type { AmigoComRanking } from "@/types/arena-duelo";
 import { PRESENCE_HEARTBEAT_MS } from "@/hooks/usePresenceHeartbeat";
 
-export function useAmigos() {
+export function useAmigos(options?: { enabled?: boolean }) {
+  const enabled = options?.enabled ?? true;
   const supabase = createClient();
   const [amigos, setAmigos] = useState<AmigoComRanking[]>([]);
   const [pendentes, setPendentes] = useState<
     { id: string; display_name: string; username?: string; usuario_envio_id: string }[]
   >([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(enabled);
   const [erro, setErro] = useState("");
 
   const refresh = useCallback(async (opts?: { silent?: boolean }) => {
@@ -60,15 +61,20 @@ export function useAmigos() {
   }, [supabase]);
 
   useEffect(() => {
+    if (!enabled) {
+      setLoading(false);
+      return;
+    }
     void refresh();
-  }, [refresh]);
+  }, [enabled, refresh]);
 
   useEffect(() => {
+    if (!enabled) return;
     const id = setInterval(() => {
       void refresh({ silent: true });
     }, PRESENCE_HEARTBEAT_MS);
     return () => clearInterval(id);
-  }, [refresh]);
+  }, [enabled, refresh]);
 
   const buscarPorCodigo = useCallback(
     async (codigo: string) => {

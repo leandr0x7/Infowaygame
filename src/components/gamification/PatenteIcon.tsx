@@ -106,6 +106,7 @@ export function PatenteIcon({
           height={px}
           className="pointer-events-none object-contain"
           style={{ width: px, height: px, maxWidth: px, maxHeight: px }}
+          loading="lazy"
           unoptimized
         />
       </span>

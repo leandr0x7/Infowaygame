@@ -6,26 +6,51 @@ import { motion } from "framer-motion";
 import { Crown, ThumbsUp } from "@/lib/icons/game";
 import { useArenaLeaderboard } from "@/hooks/useArenaLeaderboard";
 import type { ArenaLeaderboardEntry } from "@/hooks/useArenaLeaderboard";
-import { useArenaRanking } from "@/hooks/useArenaRanking";
+import type { ArenaRankingState } from "@/hooks/useArenaRanking";
 import { useAmigos } from "@/hooks/useAmigos";
+import { rankingHashAtivo, useInViewOnce } from "@/hooks/useInViewOnce";
 import type { RankingScope } from "@/hooks/useLeaderboard";
 import { ArenaLeaderboardList } from "@/components/ranking/ArenaLeaderboardList";
 import { Card } from "@/components/ui/Card";
 import { hasTurmaIdentity } from "@/lib/data/turma-match";
 import { PatentesRankingTable } from "@/components/gamification/PatentesRankingTable";
 import { getPatente } from "@/lib/gamification/patentes";
+import {
+  professorListarMinhasTurmas,
+  type ProfessorLiberarTurma,
+} from "@/lib/data/professor-liberar";
+import {
+  entryMatchesTurma,
+  labelTurmaFromId,
+  labelTurmaRanking,
+  rerankArenaEntries,
+  turmaGroupKey,
+} from "@/lib/ranking/professor-turmas";
 import type { Profile, Turma } from "@/types/database";
 
 type RankingTab = RankingScope | "patentes" | "amigos";
 
-export function ArenaRankingSection() {
+export function ArenaRankingSection({
+  ranking: arenaMeta,
+  rankingLoading: arenaMetaLoading = false,
+}: {
+  ranking?: ArenaRankingState | null;
+  rankingLoading?: boolean;
+} = {}) {
   const [userId, setUserId] = useState<string>();
   const [meuUsername, setMeuUsername] = useState("");
   const [meuAvatar, setMeuAvatar] = useState<string | null>(null);
   const [meuRole, setMeuRole] = useState<string | null>(null);
-  const [tab, setTab] = useState<RankingTab>("global");
+  const [tab, setTab] = useState<RankingTab>("alunos");
   const [hasTurma, setHasTurma] = useState(false);
   const [meuAlunoIds, setMeuAlunoIds] = useState<Set<string>>(new Set());
+  const [minhasTurmas, setMinhasTurmas] = useState<ProfessorLiberarTurma[]>(
+    []
+  );
+  const [turmaFiltro, setTurmaFiltro] = useState<string>("todas");
+  const { ref: rankingRef, inView: rankingVisivel } = useInViewOnce({
+    initial: rankingHashAtivo(),
+  });
   const supabase = createClient();
 
   const isProfessor =
@@ -34,21 +59,25 @@ export function ArenaRankingSection() {
 
   const scopeTabs: { key: RankingTab; label: string }[] = [
     { key: "global", label: "Global" },
+    { key: "alunos", label: "Alunos" },
     { key: "turma", label: turmaTabLabel },
     { key: "amigos", label: "Amigos" },
     { key: "patentes", label: "Patentes" },
   ];
 
-  const scope: RankingScope = tab === "turma" ? "turma" : "global";
+  const scope: RankingScope =
+    tab === "turma" ? "turma" : tab === "alunos" ? "alunos" : "global";
   const {
     entries: arenaEntries,
     loading: arenaLoading,
     myPosition: myArenaPosition,
-  } = useArenaLeaderboard(userId, scope);
-  const { data: arenaMeta, loading: arenaMetaLoading } = useArenaRanking();
-  const { amigos, loading: amigosLoading } = useAmigos();
+  } = useArenaLeaderboard(userId, scope, { enabled: rankingVisivel });
+  const { amigos, loading: amigosLoading } = useAmigos({
+    enabled: rankingVisivel && tab === "amigos",
+  });
 
   useEffect(() => {
+    if (!rankingVisivel) return;
     async function load() {
       const {
         data: { user },
@@ -86,10 +115,16 @@ export function ArenaRankingSection() {
           ? alunos.filter((id): id is string => typeof id === "string")
           : [];
         setMeuAlunoIds(new Set(ids));
+        try {
+          const turmas = await professorListarMinhasTurmas(supabase);
+          setMinhasTurmas(turmas);
+        } catch {
+          setMinhasTurmas([]);
+        }
       }
     }
     load();
-  }, [supabase]);
+  }, [supabase, rankingVisivel]);
 
   const amigosEntries: ArenaLeaderboardEntry[] = useMemo(() => {
     const rows: ArenaLeaderboardEntry[] = amigos.map((a) => ({
@@ -123,33 +158,106 @@ export function ArenaRankingSection() {
   }, [amigos, userId, meuUsername, meuAvatar, meuRole, arenaMeta?.pontos_temporada]);
 
   const scopeLabel =
-    tab === "global"
-      ? "Global"
-      : tab === "turma"
-        ? turmaTabLabel
-        : "Amigos";
+    tab === "alunos"
+      ? "Alunos"
+      : tab === "global"
+        ? "Global"
+        : tab === "turma"
+          ? isProfessor && turmaFiltro !== "todas"
+            ? labelTurmaFromId(turmaFiltro, minhasTurmas)
+            : turmaTabLabel
+          : "Amigos";
   const patenteAtual = getPatente(
     arenaMeta?.pontos_temporada ?? 0,
     (arenaMeta?.posicao ?? 99) <= 3
   );
 
-  const listEntries = tab === "amigos" ? amigosEntries : arenaEntries;
-  const listLoading =
+  const alunosDoProfessor = useMemo(() => {
+    if (!isProfessor) return arenaEntries;
+    return arenaEntries.filter(
+      (e) =>
+        e.profile_id !== userId &&
+        e.role !== "teacher" &&
+        e.role !== "admin"
+    );
+  }, [isProfessor, arenaEntries, userId]);
+
+  const turmaGroups = useMemo(() => {
+    if (!isProfessor || tab !== "turma") return [];
+
+    if (turmaFiltro !== "todas") {
+      const turma = minhasTurmas.find((t) => t.id === turmaFiltro);
+      if (!turma) return [];
+      return [
+        {
+          id: turma.id,
+          label: labelTurmaRanking(turma.dia_semana, turma.turno),
+          entries: rerankArenaEntries(
+            alunosDoProfessor.filter((e) => entryMatchesTurma(e, turma))
+          ),
+        },
+      ];
+    }
+
+    const map = new Map<string, ArenaLeaderboardEntry[]>();
+    for (const entry of alunosDoProfessor) {
+      const key = turmaGroupKey(entry, minhasTurmas);
+      const list = map.get(key) ?? [];
+      list.push(entry);
+      map.set(key, list);
+    }
+
+    const orderedIds = [
+      ...minhasTurmas.map((t) => t.id),
+      ...(map.has("sem-turma") ? ["sem-turma"] : []),
+    ];
+
+    return orderedIds
+      .filter((id) => (map.get(id)?.length ?? 0) > 0)
+      .map((id) => ({
+        id,
+        label: labelTurmaFromId(id, minhasTurmas),
+        entries: rerankArenaEntries(map.get(id) ?? []),
+      }));
+  }, [isProfessor, tab, turmaFiltro, minhasTurmas, alunosDoProfessor]);
+
+  const professorTurmaAgrupada =
+    tab === "turma" && isProfessor && minhasTurmas.length > 0;
+  const listEntries =
     tab === "amigos"
+      ? amigosEntries
+      : professorTurmaAgrupada
+        ? turmaFiltro === "todas"
+          ? alunosDoProfessor
+          : (turmaGroups[0]?.entries ?? [])
+        : tab === "turma" && isProfessor
+          ? rerankArenaEntries(alunosDoProfessor)
+          : arenaEntries;
+  const listLoading =
+    !rankingVisivel ||
+    (tab === "amigos"
       ? amigosLoading || arenaMetaLoading
-      : arenaMetaLoading || arenaLoading;
+      : arenaMetaLoading || arenaLoading);
   const myAmigosPosition = amigosEntries.find((e) => e.profile_id === userId);
   const myPositionCard =
-    tab === "amigos" ? myAmigosPosition : myArenaPosition;
+    tab === "turma" && isProfessor
+      ? undefined
+      : tab === "amigos"
+        ? myAmigosPosition
+        : myArenaPosition;
 
   const turmaTabDisponivel = isProfessor || hasTurma;
 
   return (
-    <section id="ranking" className="space-y-4 scroll-mt-4">
+    <section
+      ref={rankingRef}
+      id="ranking"
+      className="space-y-4 scroll-mt-4"
+    >
       <div>
         <h2 className="text-lg font-bold">Ranking Arena</h2>
         <p className="text-sm text-muted">
-          Pontos de Arena (PA) — global, patentes, amigos
+          Pontos de Arena (PA) — global, alunos, patentes, amigos
           {isProfessor ? " e seus alunos" : " e turma"}.
         </p>
       </div>
@@ -158,6 +266,7 @@ export function ArenaRankingSection() {
         {scopeTabs.map((item) => {
           const disabled = item.key === "turma" && !turmaTabDisponivel;
           const active = tab === item.key;
+          const isGlobal = item.key === "global";
           return (
             <button
               key={item.key}
@@ -165,6 +274,8 @@ export function ArenaRankingSection() {
               disabled={disabled}
               onClick={() => setTab(item.key)}
               className={`flex flex-1 min-w-[4.5rem] items-center justify-center rounded-lg py-2 px-1 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${
+                isGlobal ? "border-2 border-accent" : "border-2 border-transparent"
+              } ${
                 active
                   ? "bg-accent text-white"
                   : disabled
@@ -189,6 +300,40 @@ export function ArenaRankingSection() {
             <p className="text-sm text-muted text-center">
               Você ainda não tem turma vinculada. O ranking global está disponível.
             </p>
+          )}
+
+          {professorTurmaAgrupada && (
+            <div className="flex gap-2 overflow-x-auto pb-1">
+              <button
+                type="button"
+                onClick={() => setTurmaFiltro("todas")}
+                className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  turmaFiltro === "todas"
+                    ? "border-accent bg-accent text-white"
+                    : "border-surface-border bg-surface-elevated text-muted hover:text-foreground"
+                }`}
+              >
+                Todas
+              </button>
+              {minhasTurmas.map((turma) => {
+                const label = labelTurmaRanking(turma.dia_semana, turma.turno);
+                return (
+                  <button
+                    key={turma.id}
+                    type="button"
+                    onClick={() => setTurmaFiltro(turma.id)}
+                    className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                      turmaFiltro === turma.id
+                        ? "border-accent bg-accent text-white"
+                        : "border-surface-border bg-surface-elevated text-muted hover:text-foreground"
+                    }`}
+                  >
+                    {label}
+                    {turma.alunos > 0 ? ` · ${turma.alunos}` : ""}
+                  </button>
+                );
+              })}
+            </div>
           )}
 
           {myPositionCard && (
@@ -224,6 +369,9 @@ export function ArenaRankingSection() {
                       {isProfessor ? " entre seus alunos" : " na sua turma"}
                     </span>
                   )}
+                  {tab === "alunos" && (
+                    <span className="text-muted"> entre alunos</span>
+                  )}
                   {tab === "amigos" && <span className="text-muted"> entre amigos</span>}
                 </p>
               </Card>
@@ -248,14 +396,40 @@ export function ArenaRankingSection() {
               <p className="text-center text-muted py-8">
                 Adicione amigos para comparar pontos aqui.
               </p>
+            ) : professorTurmaAgrupada &&
+              turmaFiltro === "todas" &&
+              turmaGroups.length === 0 ? (
+              <p className="text-center text-muted py-8">
+                Nenhum aluno vinculado ao seu nome ainda.
+              </p>
             ) : listEntries.length === 0 ? (
               <p className="text-center text-muted py-8">
                 {tab === "amigos"
                   ? "Adicione amigos para ver o ranking entre vocês."
                   : isProfessor && tab === "turma"
-                    ? "Nenhum aluno vinculado ao seu nome ainda."
+                    ? turmaFiltro === "todas"
+                      ? "Nenhum aluno vinculado ao seu nome ainda."
+                      : "Nenhum aluno nesta turma no ranking."
                     : "Nenhum aluno encontrado neste ranking."}
               </p>
+            ) : professorTurmaAgrupada && turmaFiltro === "todas" ? (
+              <div className="space-y-4">
+                {turmaGroups.map((grupo) => (
+                  <div key={grupo.id}>
+                    <p className="px-2 pb-1 text-xs font-semibold text-foreground">
+                      {grupo.label}
+                      <span className="ml-1 font-normal text-muted">
+                        · {grupo.entries.length}
+                      </span>
+                    </p>
+                    <ArenaLeaderboardList
+                      entries={grupo.entries}
+                      currentUserId={userId}
+                      meuAlunoIds={meuAlunoIds.size > 0 ? meuAlunoIds : undefined}
+                    />
+                  </div>
+                ))}
+              </div>
             ) : (
               <ArenaLeaderboardList
                 entries={listEntries}

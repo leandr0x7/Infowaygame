@@ -45,7 +45,7 @@ const PERDE = [
     icon: DoorOpen,
     titulo: "Abandonar a rodada",
     texto:
-      "Sair no meio da partida (botão voltar ou fechar a página) desconta pontos.",
+      "Clicar em Sair ou Cancelar no meio da partida desconta pontos. Atualizar a página ou trocar de aba só pausa o cronômetro.",
     destaque: "−25 pts na temporada",
   },
   {

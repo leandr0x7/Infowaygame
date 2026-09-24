@@ -16,6 +16,9 @@ export interface ArenaLeaderboardEntry {
   eu: boolean;
   /** student | teacher | admin — selo verificado só para teacher */
   role?: string | null;
+  turma_id?: string | null;
+  dia_semana?: string | null;
+  turno?: string | null;
 }
 
 function parseLeaderboard(data: unknown): ArenaLeaderboardEntry[] {
@@ -33,17 +36,19 @@ function parseLeaderboard(data: unknown): ArenaLeaderboardEntry[] {
 
 export function useArenaLeaderboard(
   currentUserId?: string,
-  scope: RankingScope = "global"
+  scope: RankingScope = "global",
+  options?: { enabled?: boolean }
 ) {
+  const enabled = options?.enabled ?? true;
   const { userId, ready } = useAuthUser();
   const [entries, setEntries] = useState<ArenaLeaderboardEntry[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(enabled);
   const [error, setError] = useState<string | null>(null);
 
   const effectiveUserId = currentUserId ?? userId;
 
   const fetchLeaderboard = useCallback(async () => {
-    if (!userId) {
+    if (!enabled || !userId) {
       setEntries([]);
       setLoading(false);
       return;
@@ -67,7 +72,7 @@ export function useArenaLeaderboard(
       setEntries([]);
     }
     setLoading(false);
-  }, [userId, scope]);
+  }, [enabled, userId, scope]);
 
   useEffect(() => {
     if (!ready) return;

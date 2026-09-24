@@ -11,7 +11,11 @@ import {
   agruparMensagensPorDia,
   formatHoraMensagem,
 } from "@/lib/social/chat-time";
-import { useChatKeyboardLift } from "@/hooks/useKeyboardOpen";
+import {
+  captureChatKeyboardBaseline,
+  useChatComposerTop,
+  useChatKeyboardLift,
+} from "@/hooks/useKeyboardOpen";
 import type { AmigoComRanking } from "@/types/arena-duelo";
 
 interface Mensagem {
@@ -30,6 +34,7 @@ interface AmigoChatProps {
   initialChatUserId?: string | null;
   onAmigoChange?: (friendId: string | null) => void;
   onMessagesRead?: () => void;
+  onComposingChange?: (composing: boolean) => void;
 }
 
 function resolveAmigoId(
@@ -74,6 +79,7 @@ export function AmigoChat({
   initialChatUserId,
   onAmigoChange,
   onMessagesRead,
+  onComposingChange,
 }: AmigoChatProps) {
   const supabase = useMemo(() => createClient(), []);
   const preSelected = Boolean(initialUsername?.trim() || initialChatUserId);
@@ -91,13 +97,16 @@ export function AmigoChat({
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const composerRef = useRef<HTMLFormElement>(null);
   const stickToBottomRef = useRef(true);
   const isInitialScrollRef = useRef(true);
   const [inputFocused, setInputFocused] = useState(false);
   const [touchUi, setTouchUi] = useState(false);
+  const [composerH, setComposerH] = useState(64);
   const keyboardLift = useChatKeyboardLift(inputFocused);
   const composing = inputFocused && (touchUi || keyboardLift > 24);
-  const docked = composing && keyboardLift > 16;
+  const docked = composing;
+  const composerTop = useChatComposerTop(docked, composerH);
   const mensagensByAmigoRef = useRef(mensagensByAmigo);
   mensagensByAmigoRef.current = mensagensByAmigo;
   const onMessagesReadRef = useRef(onMessagesRead);
@@ -316,6 +325,22 @@ export function AmigoChat({
   }, [composing]);
 
   useEffect(() => {
+    onComposingChange?.(composing);
+    return () => onComposingChange?.(false);
+  }, [composing, onComposingChange]);
+
+  useEffect(() => {
+    if (!docked) return;
+    const el = composerRef.current;
+    if (!el) return;
+    const syncH = () => setComposerH(el.offsetHeight || 64);
+    syncH();
+    const ro = new ResizeObserver(syncH);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [docked]);
+
+  useEffect(() => {
     if (!stickToBottomRef.current && !isInitialScrollRef.current) return;
     const behavior: ScrollBehavior = isInitialScrollRef.current
       ? "auto"
@@ -448,14 +473,14 @@ export function AmigoChat({
     );
 
   const composerStyle: CSSProperties | undefined = docked
-    ? ({
-        ["--chat-keyboard-lift"]: `${keyboardLift}px`,
-        bottom: keyboardLift,
-      } as CSSProperties)
+    ? composerTop != null
+      ? { top: composerTop }
+      : { bottom: Math.max(keyboardLift, 0) }
     : undefined;
 
   const composer = (
     <form
+      ref={composerRef}
       onSubmit={enviar}
       className={
         docked
@@ -469,7 +494,11 @@ export function AmigoChat({
         type="text"
         value={texto}
         onChange={(e) => setTexto(e.target.value)}
+        onPointerDown={() => {
+          captureChatKeyboardBaseline();
+        }}
         onFocus={() => {
+          captureChatKeyboardBaseline();
           setInputFocused(true);
           stickToBottomRef.current = true;
           requestAnimationFrame(() => scrollToBottom("auto"));

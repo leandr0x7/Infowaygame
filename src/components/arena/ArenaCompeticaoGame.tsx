@@ -61,8 +61,13 @@ export function ArenaCompeticaoGame() {
   const faseRef = useRef<FaseArena>("menu");
   const saindoRef = useRef(false);
   const startInFlightRef = useRef(false);
+  const autoResumeRef = useRef(false);
   const submitInFlightRef = useRef(false);
   const advancingRef = useRef(false);
+  const showResultRef = useRef(false);
+  const timerElapsedRef = useRef(0);
+  const pausedByHideRef = useRef(false);
+  const accessTokenRef = useRef<string | null>(null);
 
   const pontosTemporada = ranking?.pontos_temporada ?? 0;
   const isTop3Global =
@@ -93,8 +98,18 @@ export function ArenaCompeticaoGame() {
     questoes_total: number;
   } | null>(null);
   const [encerrandoPendente, setEncerrandoPendente] = useState(false);
+  const [timerElapsedMs, setTimerElapsedMs] = useState(0);
+  const [timerNonce, setTimerNonce] = useState(0);
 
   const focusActive = fase === "countdown" || fase === "jogando";
+
+  const aplicarRelogio = useCallback((decorridoMs: number) => {
+    const ms = Math.max(0, Math.round(decorridoMs));
+    timerElapsedRef.current = ms;
+    setTimerElapsedMs(ms);
+    setTimerNonce((n) => n + 1);
+    questaoInicioRef.current = Date.now() - ms;
+  }, []);
 
   useEffect(() => {
     partidaIdRef.current = partidaId;
@@ -107,6 +122,20 @@ export function ArenaCompeticaoGame() {
   useEffect(() => {
     saindoRef.current = saindo;
   }, [saindo]);
+
+  useEffect(() => {
+    showResultRef.current = showResult;
+  }, [showResult]);
+
+  useEffect(() => {
+    void supabase.auth.getSession().then(({ data }) => {
+      accessTokenRef.current = data.session?.access_token ?? null;
+    });
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+      accessTokenRef.current = session?.access_token ?? null;
+    });
+    return () => sub.subscription.unsubscribe();
+  }, [supabase]);
 
   const carregarPartidaPendente = useCallback(async () => {
     const { data } = await supabase.rpc("obter_partida_competitiva_pendente");
@@ -147,6 +176,10 @@ export function ArenaCompeticaoGame() {
     setFeedbackExplicacao(null);
     setTimerRunning(false);
     setUltimosPontos(0);
+    timerElapsedRef.current = 0;
+    setTimerElapsedMs(0);
+    setTimerNonce(0);
+    pausedByHideRef.current = false;
   }, []);
 
   async function iniciarCompeticao() {
@@ -180,6 +213,10 @@ export function ArenaCompeticaoGame() {
     const payload = data as {
       partida_id: string;
       questoes: QuestaoCompetitiva[];
+      pontos_rodada?: number;
+      acertos?: number;
+      retomada?: boolean;
+      decorrido_ms?: number;
     };
     if (!payload?.questoes?.length) {
       setErro("Não há perguntas suficientes para competir.");
@@ -187,17 +224,38 @@ export function ArenaCompeticaoGame() {
     }
 
     resetJogo();
+    acertosRef.current = payload.acertos ?? 0;
+    setPontosRodada(payload.pontos_rodada ?? 0);
+    aplicarRelogio(payload.retomada ? payload.decorrido_ms ?? 0 : 0);
     setPartidaId(payload.partida_id);
     setQuestoesComp(payload.questoes);
+    setPartidaPendente(null);
     setFase("countdown");
+    if (payload.retomada) {
+      void supabase.rpc("pausar_arena_competitiva", {
+        p_partida_id: payload.partida_id,
+      });
+    }
     void refreshRanking();
   }
 
   const handleCountdownComplete = useCallback(() => {
-    questaoInicioRef.current = Date.now();
-    setTimerRunning(true);
-    setFase("jogando");
-  }, []);
+    const id = partidaIdRef.current;
+    void (async () => {
+      if (id) {
+        const { data } = await supabase.rpc(
+          "retomar_relogio_arena_competitiva",
+          { p_partida_id: id }
+        );
+        const relogio = data as { decorrido_ms?: number } | null;
+        aplicarRelogio(relogio?.decorrido_ms ?? timerElapsedRef.current);
+      } else {
+        aplicarRelogio(0);
+      }
+      setTimerRunning(true);
+      setFase("jogando");
+    })();
+  }, [aplicarRelogio, supabase]);
 
   async function submitCompeticaoAnswer(
     resposta: {
@@ -308,7 +366,7 @@ export function ArenaCompeticaoGame() {
       setIndex((i) => i + 1);
       setSelectedId(null);
       setShowResult(false);
-      questaoInicioRef.current = Date.now();
+      aplicarRelogio(0);
       setTimerRunning(true);
       advancingRef.current = false;
       return;
@@ -366,6 +424,7 @@ export function ArenaCompeticaoGame() {
       questoes?: QuestaoCompetitiva[];
       pontos_rodada?: number;
       acertos?: number;
+      decorrido_ms?: number;
     } | null;
     if (error || !payload?.partida_id || !payload.questoes?.length) {
       setErro("Não foi possível retomar a rodada.");
@@ -375,11 +434,21 @@ export function ArenaCompeticaoGame() {
     resetJogo();
     acertosRef.current = payload.acertos ?? 0;
     setPontosRodada(payload.pontos_rodada ?? 0);
+    aplicarRelogio(payload.decorrido_ms ?? 0);
     setPartidaId(payload.partida_id);
     setQuestoesComp(payload.questoes);
     setPartidaPendente(null);
     setFase("countdown");
+    void supabase.rpc("pausar_arena_competitiva", {
+      p_partida_id: payload.partida_id,
+    });
   }
+
+  useEffect(() => {
+    if (fase !== "menu" || !partidaPendente || autoResumeRef.current) return;
+    autoResumeRef.current = true;
+    void retomarPartidaPendente();
+  }, [fase, partidaPendente]);
 
   async function encerrarPartidaPendente() {
     const id = partidaPendente?.partida_id;
@@ -399,6 +468,7 @@ export function ArenaCompeticaoGame() {
     }
 
     setPartidaPendente(null);
+    autoResumeRef.current = false;
     setErro("");
     void refreshRanking();
   }
@@ -451,6 +521,80 @@ export function ArenaCompeticaoGame() {
   ]);
 
   useArenaFocusSession(focusActive, sairDaRodada);
+
+  const pausarRelogioAcidental = useCallback(() => {
+    const id = partidaIdRef.current;
+    const faseAtual = faseRef.current;
+    if (!id || saindoRef.current) return;
+    if (faseAtual !== "countdown" && faseAtual !== "jogando") return;
+
+    setTimerRunning(false);
+    pausedByHideRef.current = true;
+
+    const token = accessTokenRef.current;
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    if (url && key && token) {
+      void fetch(`${url}/rest/v1/rpc/pausar_arena_competitiva`, {
+        method: "POST",
+        headers: {
+          apikey: key,
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ p_partida_id: id }),
+        keepalive: true,
+      });
+      return;
+    }
+    void supabase.rpc("pausar_arena_competitiva", { p_partida_id: id });
+  }, [supabase]);
+
+  const retomarRelogioAposVoltar = useCallback(async () => {
+    const id = partidaIdRef.current;
+    if (!id || saindoRef.current) return;
+    if (faseRef.current !== "countdown" && faseRef.current !== "jogando") {
+      return;
+    }
+
+    if (faseRef.current === "countdown") {
+      return;
+    }
+
+    const { data } = await supabase.rpc("retomar_relogio_arena_competitiva", {
+      p_partida_id: id,
+    });
+    const relogio = data as { decorrido_ms?: number } | null;
+    aplicarRelogio(relogio?.decorrido_ms ?? timerElapsedRef.current);
+    pausedByHideRef.current = false;
+    if (faseRef.current === "jogando" && !showResultRef.current) {
+      setTimerRunning(true);
+    }
+  }, [aplicarRelogio, supabase]);
+
+  useEffect(() => {
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") {
+        pausarRelogioAcidental();
+        return;
+      }
+      if (
+        document.visibilityState === "visible" &&
+        pausedByHideRef.current
+      ) {
+        void retomarRelogioAposVoltar();
+      }
+    };
+    const onPageHide = () => {
+      pausarRelogioAcidental();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("pagehide", onPageHide);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("pagehide", onPageHide);
+    };
+  }, [pausarRelogioAcidental, retomarRelogioAposVoltar]);
 
   function voltarMenu() {
     setFase("menu");
@@ -538,7 +682,8 @@ export function ArenaCompeticaoGame() {
             maxSeg={safeArenaTempoMax(qComp.tempo_max_seg)}
             running={timerRunning && !showResult}
             onExpire={handleTimerExpire}
-            resetKey={index}
+            resetKey={`${index}-${timerNonce}`}
+            elapsedAtStartMs={timerElapsedMs}
           />
 
           <AnimatePresence mode="wait">

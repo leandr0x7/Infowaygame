@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
+
+let chatClosedVisible = 0;
 
 export type VisualViewportFrame = {
   height: number;
@@ -91,13 +93,27 @@ export function useKeyboardInset(): number {
   return useVisualViewportFrame().inset;
 }
 
+function visualBottom(): number {
+  const vv = window.visualViewport;
+  if (!vv) return window.innerHeight;
+  return vv.offsetTop + vv.height;
+}
+
+/** Guarda a altura visível antes do teclado abrir (chamar no pointerdown do input). */
+export function captureChatKeyboardBaseline() {
+  if (typeof window === "undefined") return;
+  const visible = visualBottom();
+  if (visible > 160) {
+    chatClosedVisible = Math.max(chatClosedVisible, visible, window.innerHeight);
+  }
+}
+
 /**
  * Quanto subir o compositor (input + enviar) para ficar colado acima do teclado.
  * Combina layout vs visualViewport e a altura “de tela fechada” (iOS às vezes
  * encolhe innerHeight junto com o visualViewport e o inset fica 0).
  */
 export function useChatKeyboardLift(active: boolean): number {
-  const closedRef = useRef(0);
   const [lift, setLift] = useState(0);
 
   useEffect(() => {
@@ -108,7 +124,7 @@ export function useChatKeyboardLift(active: boolean): number {
       const layoutH = Math.max(
         document.documentElement?.clientHeight || 0,
         window.innerHeight || 0,
-        closedRef.current
+        chatClosedVisible
       );
       return {
         vvH,
@@ -120,14 +136,14 @@ export function useChatKeyboardLift(active: boolean): number {
     function sync() {
       const m = measure();
       if (!active) {
-        closedRef.current = Math.max(closedRef.current, m.vvH + m.vvTop);
+        captureChatKeyboardBaseline();
         setLift(0);
         return;
       }
-      if (closedRef.current < 80) {
-        closedRef.current = m.vvH + m.vvTop;
+      if (chatClosedVisible < 160) {
+        captureChatKeyboardBaseline();
       }
-      const fromBaseline = Math.max(0, closedRef.current - m.vvH - m.vvTop);
+      const fromBaseline = Math.max(0, chatClosedVisible - m.vvH - m.vvTop);
       setLift(Math.max(m.inset, fromBaseline));
     }
 
@@ -137,23 +153,52 @@ export function useChatKeyboardLift(active: boolean): number {
     vv?.addEventListener("scroll", sync);
     window.addEventListener("resize", sync);
 
-    let pulse: number | undefined;
-    let stop: number | undefined;
-    if (active) {
-      pulse = window.setInterval(sync, 50);
-      stop = window.setTimeout(() => {
-        if (pulse) window.clearInterval(pulse);
-      }, 900);
-    }
+    const pulse = window.setInterval(sync, active ? 80 : 400);
 
     return () => {
       vv?.removeEventListener("resize", sync);
       vv?.removeEventListener("scroll", sync);
       window.removeEventListener("resize", sync);
-      if (pulse) window.clearInterval(pulse);
-      if (stop) window.clearTimeout(stop);
+      window.clearInterval(pulse);
     };
   }, [active]);
 
   return lift;
+}
+
+/** `top` em px para `position:fixed` — cola o compositor na base da área visível. */
+export function useChatComposerTop(
+  active: boolean,
+  composerHeight: number
+): number | null {
+  const [top, setTop] = useState<number | null>(null);
+
+  useLayoutEffect(() => {
+    if (!active) {
+      setTop(null);
+      return;
+    }
+
+    const h = Math.max(composerHeight, 56);
+
+    function place() {
+      setTop(Math.max(0, visualBottom() - h));
+    }
+
+    place();
+    const vv = window.visualViewport;
+    vv?.addEventListener("resize", place);
+    vv?.addEventListener("scroll", place);
+    window.addEventListener("resize", place);
+    const pulse = window.setInterval(place, 80);
+
+    return () => {
+      vv?.removeEventListener("resize", place);
+      vv?.removeEventListener("scroll", place);
+      window.removeEventListener("resize", place);
+      window.clearInterval(pulse);
+    };
+  }, [active, composerHeight]);
+
+  return top;
 }

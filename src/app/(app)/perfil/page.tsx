@@ -18,6 +18,7 @@ import {
   ProfileBioBlock,
   type BadgeDisplay,
 } from "@/components/profile/ProfileSections";
+import { EditProfileSheet } from "@/components/profile/EditProfileSheet";
 import { ProfileFriendsSection } from "@/components/profile/ProfileFriendsSection";
 import type { Profile, Streak, ProgressoTrilha, Turma } from "@/types/database";
 import { buildTurmaDisplayInfo } from "@/lib/data/turma";
@@ -47,6 +48,7 @@ export default function PerfilPage() {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+  const [showEditProfile, setShowEditProfile] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
 
   const handleLogout = useCallback(async () => {
@@ -66,6 +68,10 @@ export default function PerfilPage() {
 
   const handleBioChange = useCallback((bio: string | null) => {
     setProfile((p) => (p ? { ...p, bio } : p));
+  }, []);
+
+  const handleTokensChange = useCallback((tokens: number) => {
+    setProfile((p) => (p ? { ...p, tokens_troca_nome: tokens } : p));
   }, []);
 
   const refreshCosmetics = useCallback(
@@ -201,15 +207,11 @@ export default function PerfilPage() {
           .maybeSingle();
         pa = ar?.pontos_temporada ?? 0;
 
-        const { data: rankingRpc } = await supabase.rpc("listar_ranking_arena", {
-          p_escopo: "global",
-        });
-        if (Array.isArray(rankingRpc)) {
-          const me = (
-            rankingRpc as { profile_id: string; posicao: number }[]
-          ).find((row) => row.profile_id === user.id);
-          posicao = me?.posicao ?? null;
-        }
+        const { data: posicaoRpc } = await supabase.rpc(
+          "obter_posicao_ranking_arena",
+          { p_profile_id: user.id }
+        );
+        if (typeof posicaoRpc === "number") posicao = posicaoRpc;
       }
 
       let turma: Turma | null = null;
@@ -420,18 +422,22 @@ export default function PerfilPage() {
         profile={profile}
         isOwn
         turmaLabel={turmaInfo.turmaLabel}
-        onAvatarChange={handleAvatarChange}
-        onNameChange={handleNameChange}
+        onEditProfile={() => setShowEditProfile(true)}
         pontosArena={pontosArena}
         isTop3Global={(posicaoArena ?? 99) <= 3}
         tagTexto={tagTexto}
         tagTone={tagTone}
         molduraCssClass={molduraCss}
       />
-      <ProfileBioBlock
-        bio={profile.bio}
-        isOwn
+      <ProfileBioBlock bio={profile.bio} />
+      <EditProfileSheet
+        open={showEditProfile}
+        profile={profile}
+        onClose={() => setShowEditProfile(false)}
+        onAvatarChange={handleAvatarChange}
+        onNameChange={handleNameChange}
         onBioChange={handleBioChange}
+        onTokensChange={handleTokensChange}
       />
       {profile.codigo_aluno && (
         <CodigoAlunoCard codigo={profile.codigo_aluno} isOwn />

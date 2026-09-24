@@ -89,6 +89,8 @@ export default function AmigosPage() {
 
   >([]);
 
+  const [chatComposing, setChatComposing] = useState(false);
+
 
 
   const chatUsername = searchParams.get("chat")?.replace(/^@/, "").trim() ?? "";
@@ -510,6 +512,8 @@ export default function AmigosPage() {
 
         <div className="space-y-4">
 
+          {!chatComposing && (
+
           <div className="space-y-2">
 
             <h2 className="text-sm font-bold">Conversas</h2>
@@ -527,6 +531,8 @@ export default function AmigosPage() {
             />
 
           </div>
+
+          )}
 
 
 
@@ -562,13 +568,15 @@ export default function AmigosPage() {
 
               onMessagesRead={handleMessagesRead}
 
+              onComposingChange={setChatComposing}
+
             />
 
           )}
 
 
 
-          {conversas.length === 0 && amigos.length > 0 && (
+          {!chatComposing && conversas.length === 0 && amigos.length > 0 && (
 
             <Card className="py-4 text-center">
 

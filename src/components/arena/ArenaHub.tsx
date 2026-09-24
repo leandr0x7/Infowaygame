@@ -40,7 +40,10 @@ export function ArenaHub() {
 
       <ArenaDiversaoCard />
 
-      <ArenaRankingSection />
+      <ArenaRankingSection
+        ranking={ranking}
+        rankingLoading={rankingLoading}
+      />
     </div>
   );
 }

@@ -14,6 +14,8 @@ import { Card } from "@/components/ui/Card";
 interface AvatarPickerProps {
   currentUrl: string | null;
   onSaved: (url: string) => void;
+  /** Sem o botão «Trocar avatar» — a grade já abre (folha Editar perfil). */
+  embedded?: boolean;
 }
 
 type CategoryId = "anime" | "cartoons" | "series" | "games" | "classic";
@@ -248,9 +250,9 @@ const GAMES_FRANCHISES: FranchiseDef[] = [
 ];
 
 const CATEGORIES: { id: CategoryId; label: string }[] = [
+  { id: "series", label: "Séries / Filmes" },
   { id: "anime", label: "Anime" },
   { id: "cartoons", label: "Desenhos" },
-  { id: "series", label: "Séries / Filmes" },
   { id: "games", label: "Games" },
   { id: "classic", label: "Estilos" },
 ];
@@ -412,11 +414,15 @@ const FRANCHISE_LOADERS: Record<
   fnaf: () => import("fnaf-avatars").then((m) => m.FNAF_AVATARS),
 };
 
-export function AvatarPicker({ currentUrl, onSaved }: AvatarPickerProps) {
+export function AvatarPicker({
+  currentUrl,
+  onSaved,
+  embedded = false,
+}: AvatarPickerProps) {
   const supabase = createClient();
-  const [open, setOpen] = useState(false);
-  const [category, setCategory] = useState<CategoryId>("anime");
-  const [franchiseId, setFranchiseId] = useState("naruto");
+  const [open, setOpen] = useState(embedded);
+  const [category, setCategory] = useState<CategoryId>("series");
+  const [franchiseId, setFranchiseId] = useState("avengers");
   const [selected, setSelected] = useState<string | null>(currentUrl);
   const [saving, setSaving] = useState(false);
   const [erro, setErro] = useState("");
@@ -497,10 +503,10 @@ export function AvatarPicker({ currentUrl, onSaved }: AvatarPickerProps) {
       return;
     }
     onSaved(selected);
-    setOpen(false);
+    if (!embedded) setOpen(false);
   }
 
-  if (!open) {
+  if (!open && !embedded) {
     return (
       <button
         type="button"
@@ -516,8 +522,9 @@ export function AvatarPicker({ currentUrl, onSaved }: AvatarPickerProps) {
     );
   }
 
-  return (
-    <Card className="w-full max-w-md mx-auto space-y-4">
+  const gallery = (
+    <>
+      {!embedded && (
       <div className="flex items-center justify-between">
         <h3 className="font-bold">Escolha seu avatar</h3>
         <button
@@ -528,22 +535,39 @@ export function AvatarPicker({ currentUrl, onSaved }: AvatarPickerProps) {
           Fechar
         </button>
       </div>
+      )}
 
-      <div className="flex gap-1 overflow-x-auto rounded-xl bg-background border border-surface-border p-1 scrollbar-thin">
-        {CATEGORIES.map((cat) => (
-          <button
-            key={cat.id}
-            type="button"
-            onClick={() => selectCategory(cat.id)}
-            className={`shrink-0 rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
-              category === cat.id
-                ? "bg-accent/20 text-accent border border-accent/40"
-                : "text-muted hover:text-foreground"
-            }`}
-          >
-            {cat.label}
-          </button>
-        ))}
+      <div className="space-y-1.5">
+        <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">
+          Categoria
+        </p>
+        <div
+          className="grid grid-cols-2 gap-2"
+          role="tablist"
+          aria-label="Categorias de avatar"
+        >
+          {CATEGORIES.map((cat) => {
+            const active = category === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => selectCategory(cat.id)}
+                className={`rounded-xl border px-3 py-2.5 text-center text-xs font-bold leading-tight transition-colors ${
+                  cat.id === "classic" ? "col-span-2" : ""
+                } ${
+                  active
+                    ? "border-accent bg-accent text-white shadow-md shadow-accent/25"
+                    : "border-surface-border bg-background text-foreground hover:border-accent/50 hover:bg-accent/10"
+                }`}
+              >
+                {cat.label}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {category !== "classic" && franchises.length > 0 && (
@@ -736,6 +760,12 @@ export function AvatarPicker({ currentUrl, onSaved }: AvatarPickerProps) {
       >
         {saving ? "Salvando..." : "Salvar avatar"}
       </Button>
-    </Card>
+    </>
   );
+
+  if (embedded) {
+    return <div className="space-y-4">{gallery}</div>;
+  }
+
+  return <Card className="w-full max-w-md mx-auto space-y-4">{gallery}</Card>;
 }

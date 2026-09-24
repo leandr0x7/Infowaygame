@@ -1,10 +1,9 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { Crown, Medal } from "lucide-react";
 import { getPatente, DESAFIANTE_MIN_PA } from "@/lib/gamification/patentes";
-import { bounceIn, staggerContainer } from "@/lib/motion/presets";
 import { AVATAR_FACE_CLASS } from "@/lib/avatars";
 import { AvatarImage } from "@/components/profile/AvatarImage";
 import { profilePublicName } from "@/lib/profile/display-name";
@@ -15,6 +14,7 @@ import {
   TeacherVerifiedBadge,
 } from "@/components/profile/TeacherVerifiedBadge";
 import type { ArenaLeaderboardEntry } from "@/hooks/useArenaLeaderboard";
+import { RANKING_PAGE_SIZE } from "@/lib/ranking/page-size";
 
 interface ArenaRankRowProps {
   entry: ArenaLeaderboardEntry;
@@ -125,17 +125,15 @@ function ArenaRankRow({ entry, isCurrentUser, isMeuAluno, podium }: ArenaRankRow
             : ""
   }`;
 
-  return (
-    <motion.div variants={bounceIn}>
-      {profileHref ? (
-        <Link href={profileHref} className={rowClass}>
-          {rowContent}
-        </Link>
-      ) : (
-        <div className={rowClass}>{rowContent}</div>
-      )}
-    </motion.div>
-  );
+  if (profileHref) {
+    return (
+      <Link href={profileHref} className={rowClass}>
+        {rowContent}
+      </Link>
+    );
+  }
+
+  return <div className={rowClass}>{rowContent}</div>;
 }
 
 interface ArenaLeaderboardListProps {
@@ -156,14 +154,18 @@ export function ArenaLeaderboardList({
   currentUserId,
   meuAlunoIds,
 }: ArenaLeaderboardListProps) {
+  const [shown, setShown] = useState(RANKING_PAGE_SIZE);
+
+  useEffect(() => {
+    setShown(RANKING_PAGE_SIZE);
+  }, [entries]);
+
+  const visible = entries.slice(0, shown);
+  const hidden = entries.length - visible.length;
+
   return (
-    <motion.div
-      variants={staggerContainer}
-      initial="hidden"
-      animate="visible"
-      className="flex flex-col gap-1"
-    >
-      {entries.map((entry) => (
+    <div className="flex flex-col gap-1">
+      {visible.map((entry) => (
         <ArenaRankRow
           key={entry.profile_id}
           entry={entry}
@@ -172,6 +174,15 @@ export function ArenaLeaderboardList({
           podium={podiumForPosition(entry.posicao)}
         />
       ))}
-    </motion.div>
+      {hidden > 0 && (
+        <button
+          type="button"
+          onClick={() => setShown((n) => n + RANKING_PAGE_SIZE)}
+          className="mx-2 mt-1 rounded-xl border border-surface-border py-2.5 text-sm font-semibold text-accent hover:bg-surface-elevated"
+        >
+          Mostrar mais {Math.min(hidden, RANKING_PAGE_SIZE)} de {hidden}
+        </button>
+      )}
+    </div>
   );
 }
