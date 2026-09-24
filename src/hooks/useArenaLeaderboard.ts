@@ -4,6 +4,10 @@ import { useCallback, useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useAuthUser } from "@/hooks/useAuthUser";
 import type { RankingScope } from "@/hooks/useLeaderboard";
+import {
+  getLeaderboardCache,
+  setLeaderboardCache,
+} from "@/lib/ranking/leaderboard-cache";
 
 export interface ArenaLeaderboardEntry {
   posicao: number;
@@ -41,20 +45,26 @@ export function useArenaLeaderboard(
 ) {
   const enabled = options?.enabled ?? true;
   const { userId, ready } = useAuthUser();
-  const [entries, setEntries] = useState<ArenaLeaderboardEntry[]>([]);
-  const [loading, setLoading] = useState(enabled);
+  const cached = enabled ? getLeaderboardCache(scope) : null;
+  const [entries, setEntries] = useState<ArenaLeaderboardEntry[]>(cached ?? []);
+  const [loading, setLoading] = useState(enabled && !cached);
   const [error, setError] = useState<string | null>(null);
 
   const effectiveUserId = currentUserId ?? userId;
 
-  const fetchLeaderboard = useCallback(async () => {
+  const fetchLeaderboard = useCallback(async (opts?: { silent?: boolean }) => {
     if (!enabled || !userId) {
-      setEntries([]);
       setLoading(false);
       return;
     }
 
-    setLoading(true);
+    const hit = getLeaderboardCache(scope);
+    if (hit && !opts?.silent) {
+      setEntries(hit);
+      setLoading(false);
+    } else if (!opts?.silent) {
+      setLoading(true);
+    }
     setError(null);
     const supabase = createClient();
 
@@ -63,21 +73,33 @@ export function useArenaLeaderboard(
     });
 
     if (!rpcError && data) {
-      setEntries(parseLeaderboard(data));
+      const next = parseLeaderboard(data);
+      setLeaderboardCache(scope, next);
+      setEntries(next);
     } else {
       if (rpcError) {
         console.error("[ranking] listar_ranking_arena:", rpcError.message);
         setError(rpcError.message);
       }
-      setEntries([]);
+      if (!hit) setEntries([]);
     }
     setLoading(false);
   }, [enabled, userId, scope]);
 
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || !enabled) {
+      setLoading(false);
+      return;
+    }
+    const hit = getLeaderboardCache(scope);
+    if (hit) {
+      setEntries(hit);
+      setLoading(false);
+      void fetchLeaderboard({ silent: true });
+      return;
+    }
     void fetchLeaderboard();
-  }, [ready, fetchLeaderboard]);
+  }, [ready, enabled, scope, fetchLeaderboard]);
 
   const myPosition = entries.find((e) => e.profile_id === effectiveUserId);
 

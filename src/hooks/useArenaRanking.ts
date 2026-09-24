@@ -33,10 +33,21 @@ export interface ArenaRankingState {
   leaderboard?: ArenaLeaderboardEntry[];
 }
 
+let rankingMemo: { userId: string; data: ArenaRankingState; at: number } | null =
+  null;
+const RANKING_MEMO_TTL_MS = 60_000;
+
 export function useArenaRanking() {
   const { userId, ready } = useAuthUser();
-  const [data, setData] = useState<ArenaRankingState | null>(null);
-  const [loading, setLoading] = useState(true);
+  const memo =
+    userId &&
+    rankingMemo &&
+    rankingMemo.userId === userId &&
+    Date.now() - rankingMemo.at < RANKING_MEMO_TTL_MS
+      ? rankingMemo.data
+      : null;
+  const [data, setData] = useState<ArenaRankingState | null>(memo);
+  const [loading, setLoading] = useState(!memo);
   const requestIdRef = useRef(0);
 
   const refresh = useCallback(async () => {
@@ -46,12 +57,16 @@ export function useArenaRanking() {
     }
 
     const requestId = ++requestIdRef.current;
-    setLoading(true);
+    if (!rankingMemo || rankingMemo.userId !== userId) {
+      setLoading(true);
+    }
     const supabase = createClient();
     const { data: raw, error } = await supabase.rpc("obter_ranking_arena");
     if (requestId !== requestIdRef.current) return;
     if (!error && raw && typeof raw === "object") {
-      setData(raw as ArenaRankingState);
+      const next = raw as ArenaRankingState;
+      rankingMemo = { userId, data: next, at: Date.now() };
+      setData(next);
     } else {
       if (error) {
         console.error("[arena] obter_ranking_arena:", error.message);

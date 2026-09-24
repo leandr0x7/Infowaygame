@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
+import { saveMainScroll } from "@/lib/page-session";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { MessageCircle, Swords } from "@/lib/icons/game";
@@ -471,6 +472,7 @@ export function AmigosGrid({
         >
           <Link
             href={`/perfil/${amigo.username}`}
+            onClick={() => saveMainScroll("amigos")}
             className="flex items-center gap-3 rounded-lg -m-1 p-1 hover:bg-surface-elevated/80 transition-colors"
           >
             {amigo.avatar_url ? (

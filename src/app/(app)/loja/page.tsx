@@ -15,6 +15,14 @@ import {
 } from "@/lib/data/loja";
 import type { LojaItem, LojaPayload } from "@/types/database";
 import { Coins } from "@/lib/icons/game";
+import {
+  readPageSession,
+  useMainScrollMemory,
+  writePageSession,
+} from "@/lib/page-session";
+
+let lojaMemo: { at: number; data: LojaPayload } | null = null;
+const LOJA_MEMO_TTL_MS = 60_000;
 
 type Tab = "consumivel" | "tag" | "moldura";
 
@@ -33,9 +41,20 @@ export default function LojaPage() {
 }
 
 function LojaPageContent() {
-  const [tab, setTab] = useState<Tab>("consumivel");
-  const [loja, setLoja] = useState<LojaPayload | null>(null);
-  const [loading, setLoading] = useState(true);
+  useMainScrollMemory("loja");
+  const [tab, setTab] = useState<Tab>(() => {
+    const saved = readPageSession<Tab>("loja-tab");
+    return saved === "consumivel" || saved === "tag" || saved === "moldura"
+      ? saved
+      : "consumivel";
+  });
+  const [loja, setLoja] = useState<LojaPayload | null>(
+    () =>
+      lojaMemo && Date.now() - lojaMemo.at < LOJA_MEMO_TTL_MS
+        ? lojaMemo.data
+        : null
+  );
+  const [loading, setLoading] = useState(!loja);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
@@ -44,6 +63,7 @@ function LojaPageContent() {
     const supabase = createClient();
     await supabase.rpc("sincronizar_ofensiva");
     const data = await fetchLoja(supabase);
+    lojaMemo = { at: Date.now(), data };
     setLoja(data);
   }, []);
 
@@ -177,7 +197,10 @@ function LojaPageContent() {
           <button
             key={t.id}
             type="button"
-            onClick={() => setTab(t.id)}
+            onClick={() => {
+              setTab(t.id);
+              writePageSession("loja-tab", t.id);
+            }}
             className={`flex-1 rounded-xl py-2 text-sm font-semibold transition-colors ${
               tab === t.id
                 ? "bg-accent text-white"

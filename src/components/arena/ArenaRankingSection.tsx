@@ -10,6 +10,12 @@ import type { ArenaRankingState } from "@/hooks/useArenaRanking";
 import { useAmigos } from "@/hooks/useAmigos";
 import { rankingHashAtivo, useInViewOnce } from "@/hooks/useInViewOnce";
 import type { RankingScope } from "@/hooks/useLeaderboard";
+import { useMainScrollMemory } from "@/lib/page-session";
+import {
+  patchRankingUi,
+  readRankingUi,
+  type RankingTab,
+} from "@/lib/ranking/ranking-ui";
 import { ArenaLeaderboardList } from "@/components/ranking/ArenaLeaderboardList";
 import { Card } from "@/components/ui/Card";
 import { hasTurmaIdentity } from "@/lib/data/turma-match";
@@ -28,8 +34,6 @@ import {
 } from "@/lib/ranking/professor-turmas";
 import type { Profile, Turma } from "@/types/database";
 
-type RankingTab = RankingScope | "patentes" | "amigos";
-
 export function ArenaRankingSection({
   ranking: arenaMeta,
   rankingLoading: arenaMetaLoading = false,
@@ -41,16 +45,22 @@ export function ArenaRankingSection({
   const [meuUsername, setMeuUsername] = useState("");
   const [meuAvatar, setMeuAvatar] = useState<string | null>(null);
   const [meuRole, setMeuRole] = useState<string | null>(null);
-  const [tab, setTab] = useState<RankingTab>("alunos");
+  const savedUi = readRankingUi();
+  const [tab, setTab] = useState<RankingTab>(savedUi.tab);
   const [hasTurma, setHasTurma] = useState(false);
   const [meuAlunoIds, setMeuAlunoIds] = useState<Set<string>>(new Set());
   const [minhasTurmas, setMinhasTurmas] = useState<ProfessorLiberarTurma[]>(
     []
   );
-  const [turmaFiltro, setTurmaFiltro] = useState<string>("todas");
+  const [turmaFiltro, setTurmaFiltro] = useState<string>(savedUi.turmaFiltro);
   const { ref: rankingRef, inView: rankingVisivel } = useInViewOnce({
-    initial: rankingHashAtivo(),
+    initial: rankingHashAtivo() || savedUi.visited,
   });
+  useMainScrollMemory("pratica", rankingVisivel);
+
+  useEffect(() => {
+    if (rankingVisivel) patchRankingUi({ visited: true, tab, turmaFiltro });
+  }, [rankingVisivel, tab, turmaFiltro]);
   const supabase = createClient();
 
   const isProfessor =
@@ -423,6 +433,7 @@ export function ArenaRankingSection({
                       </span>
                     </p>
                     <ArenaLeaderboardList
+                      listKey={`turma-${grupo.id}`}
                       entries={grupo.entries}
                       currentUserId={userId}
                       meuAlunoIds={meuAlunoIds.size > 0 ? meuAlunoIds : undefined}
@@ -432,6 +443,7 @@ export function ArenaRankingSection({
               </div>
             ) : (
               <ArenaLeaderboardList
+                listKey={`${tab}-${turmaFiltro}`}
                 entries={listEntries}
                 currentUserId={userId}
                 meuAlunoIds={meuAlunoIds.size > 0 ? meuAlunoIds : undefined}

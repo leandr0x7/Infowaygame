@@ -23,6 +23,7 @@ import { AmigoChat } from "@/components/arena/social/AmigoChat";
 import { ConversasList } from "@/components/arena/social/ConversasList";
 
 import { useAmigos } from "@/hooks/useAmigos";
+import { useMainScrollMemory } from "@/lib/page-session";
 
 import { useConversasAmigos } from "@/hooks/useConversasAmigos";
 
@@ -49,6 +50,7 @@ const TAB_OPTIONS: { key: AmigosTab; label: string }[] = [
 
 
 export default function AmigosPage() {
+  useMainScrollMemory("amigos");
 
   const router = useRouter();
 

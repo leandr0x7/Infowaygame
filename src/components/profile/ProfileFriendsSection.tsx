@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { OnlineStatusDot } from "@/components/social/OnlineStatusDot";
 import { PRESENCE_HEARTBEAT_MS } from "@/hooks/usePresenceHeartbeat";
+import { saveMainScroll } from "@/lib/page-session";
 
 const MAX_VISIBLE = 5;
 
@@ -273,6 +274,7 @@ export function ProfileFriendsSection({
             <Link
               href={`/perfil/${encodeURIComponent(friend.username)}`}
               title={profilePublicName(friend)}
+              onClick={() => saveMainScroll("perfil")}
               className="block hover:scale-110 transition-transform"
             >
               <FriendAvatar friend={friend} showStatus />
@@ -299,6 +301,7 @@ export function ProfileFriendsSection({
           >
             <Link
               href={`/perfil/${encodeURIComponent(friend.username)}`}
+              onClick={() => saveMainScroll("perfil")}
               className="flex items-center gap-2 min-w-0 hover:opacity-80"
             >
               <FriendAvatar friend={friend} size="sm" showStatus />

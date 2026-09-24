@@ -4,6 +4,11 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-24] — Voltar do perfil mantém aba e rolagem
+- **O que foi alterado:** o Ranking Arena grava aba, turma, quantas linhas estavam abertas e a rolagem (`sessionStorage`). A lista fica em cache ~90s e não mostra «Carregando» ao voltar. Loja e Clã guardam a aba; Amigos e Perfil guardam a rolagem. Arquivos: `page-session.ts`, `ranking-ui.ts`, `leaderboard-cache.ts`, `ArenaRankingSection.tsx`, `useArenaLeaderboard.ts`, `loja/page.tsx`, `ClanHub.tsx`.
+- **Por que foi alterado:** clicar um perfil no Global e voltar recarregava a Arena na aba Alunos, no topo, e lento.
+- **Impacto no Sistema:** só cliente. Precisa de deploy.
+
 ## [2026-09-24] — Páginas leves: só o que a tela precisa
 - **O que foi alterado:** `/aprender` abre na hora (sem esperar ofensiva/ranking). O AppShell deixou de chamar `obter_ranking_arena` e os syncs pesados na abertura — lê XP/moedas/ofensiva/PA e o resto (posição, notificações, duelo, presença, badge de atividades) sobe no idle. Notificações viraram um cache só (não disparam duas vezes). Arquivos: `AppShell.tsx`, `aprender/page.tsx`, `useNotifications.ts`, `AuthGuard.tsx`, `ArenaMatchmakingContext.tsx`, `idle.ts`.
 - **Por que foi alterado:** Aprender estava lento porque cada página puxava ranking, syncs, 80 notificações e canal de duelo antes de pintar.

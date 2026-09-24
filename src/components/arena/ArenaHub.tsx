@@ -10,8 +10,10 @@ import { ArenaDiversaoCard } from "@/components/arena/ArenaDiversaoCard";
 import { ArenaLeagueHeader } from "@/components/arena/ArenaLeagueHeader";
 import { ArenaRankingSection } from "@/components/arena/ArenaRankingSection";
 import { useArenaRanking } from "@/hooks/useArenaRanking";
+import { useMainScrollMemory } from "@/lib/page-session";
 
 export function ArenaHub() {
+  useMainScrollMemory("pratica");
   const { data: ranking, loading: rankingLoading } = useArenaRanking();
 
   const pontos = ranking?.pontos_temporada ?? 0;

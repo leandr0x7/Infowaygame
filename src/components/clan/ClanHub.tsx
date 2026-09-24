@@ -1,6 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import {
+  readPageSession,
+  useMainScrollMemory,
+  writePageSession,
+} from "@/lib/page-session";
 import { Users } from "@/lib/icons/game";
 import { useClan } from "@/hooks/useClan";
 import { ClanCreatePanel } from "@/components/clan/ClanCreatePanel";
@@ -18,8 +23,17 @@ const TAB_BASE: { key: ClanTab; label: string }[] = [
 ];
 
 export function ClanHub() {
+  useMainScrollMemory("cla");
   const { data, loading, erro, refresh, temClan } = useClan();
-  const [tab, setTab] = useState<ClanTab>("explorar");
+  const [tab, setTab] = useState<ClanTab>(() => {
+    const saved = readPageSession<ClanTab>("cla-tab");
+    return saved === "meu" ||
+      saved === "explorar" ||
+      saved === "ranking" ||
+      saved === "criar"
+      ? saved
+      : "explorar";
+  });
 
   const tabs = TAB_BASE.filter((t) => {
     if (t.key === "criar" && temClan) return false;
@@ -77,7 +91,10 @@ export function ClanHub() {
           <button
             key={t.key}
             type="button"
-            onClick={() => setTab(t.key)}
+            onClick={() => {
+              setTab(t.key);
+              writePageSession("cla-tab", t.key);
+            }}
             className={`rounded-full px-3 py-1.5 text-xs font-bold transition ${
               activeTab === t.key
                 ? "bg-accent text-white"

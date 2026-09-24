@@ -28,8 +28,10 @@ import {
   coletarTodasMoedasConquistas,
 } from "@/lib/data/badges";
 import type { LojaItem } from "@/types/database";
+import { useMainScrollMemory } from "@/lib/page-session";
 
 export default function PerfilPage() {
+  useMainScrollMemory("perfil");
   const router = useRouter();
   const [userId, setUserId] = useState<string | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);

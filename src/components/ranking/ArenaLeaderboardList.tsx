@@ -15,6 +15,8 @@ import {
 } from "@/components/profile/TeacherVerifiedBadge";
 import type { ArenaLeaderboardEntry } from "@/hooks/useArenaLeaderboard";
 import { RANKING_PAGE_SIZE } from "@/lib/ranking/page-size";
+import { patchRankingUi, readRankingUi } from "@/lib/ranking/ranking-ui";
+import { saveMainScroll } from "@/lib/page-session";
 
 interface ArenaRankRowProps {
   entry: ArenaLeaderboardEntry;
@@ -127,7 +129,11 @@ function ArenaRankRow({ entry, isCurrentUser, isMeuAluno, podium }: ArenaRankRow
 
   if (profileHref) {
     return (
-      <Link href={profileHref} className={rowClass}>
+      <Link
+        href={profileHref}
+        className={rowClass}
+        onClick={() => saveMainScroll("pratica")}
+      >
         {rowContent}
       </Link>
     );
@@ -140,6 +146,7 @@ interface ArenaLeaderboardListProps {
   entries: ArenaLeaderboardEntry[];
   currentUserId?: string;
   meuAlunoIds?: Set<string>;
+  listKey?: string;
 }
 
 function podiumForPosition(pos: number): "gold" | "silver" | "bronze" | null {
@@ -153,12 +160,24 @@ export function ArenaLeaderboardList({
   entries,
   currentUserId,
   meuAlunoIds,
+  listKey = "default",
 }: ArenaLeaderboardListProps) {
-  const [shown, setShown] = useState(RANKING_PAGE_SIZE);
+  const [shown, setShown] = useState(
+    () => readRankingUi().shown[listKey] ?? RANKING_PAGE_SIZE
+  );
 
   useEffect(() => {
-    setShown(RANKING_PAGE_SIZE);
-  }, [entries]);
+    setShown(readRankingUi().shown[listKey] ?? RANKING_PAGE_SIZE);
+  }, [listKey]);
+
+  function showMore() {
+    setShown((n) => {
+      const next = n + RANKING_PAGE_SIZE;
+      const ui = readRankingUi();
+      patchRankingUi({ shown: { ...ui.shown, [listKey]: next } });
+      return next;
+    });
+  }
 
   const visible = entries.slice(0, shown);
   const hidden = entries.length - visible.length;
@@ -177,7 +196,7 @@ export function ArenaLeaderboardList({
       {hidden > 0 && (
         <button
           type="button"
-          onClick={() => setShown((n) => n + RANKING_PAGE_SIZE)}
+          onClick={showMore}
           className="mx-2 mt-1 rounded-xl border border-surface-border py-2.5 text-sm font-semibold text-accent hover:bg-surface-elevated"
         >
           Mostrar mais {Math.min(hidden, RANKING_PAGE_SIZE)} de {hidden}
