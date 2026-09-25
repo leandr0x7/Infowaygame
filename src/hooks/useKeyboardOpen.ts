@@ -4,6 +4,9 @@ import { useEffect, useLayoutEffect, useState } from "react";
 
 let chatClosedVisible = 0;
 
+/** Folga extra acima do teclado (barra de sugestões + o que a pessoa está digitando). */
+export const KEYBOARD_FIELD_GAP = 36;
+
 export type VisualViewportFrame = {
   height: number;
   offsetTop: number;
@@ -30,8 +33,25 @@ function readViewportFrame(): VisualViewportFrame {
   };
 }
 
+function cssKeyboardInset() {
+  if (typeof document === "undefined") return 0;
+  const raw = getComputedStyle(document.documentElement)
+    .getPropertyValue("--keyboard-inset")
+    .trim();
+  return parseFloat(raw) || 0;
+}
+
+function virtualKeyboardHeight() {
+  const vk = (
+    navigator as Navigator & {
+      virtualKeyboard?: { boundingRect?: DOMRect };
+    }
+  ).virtualKeyboard;
+  return vk?.boundingRect?.height ?? 0;
+}
+
 function keyboardCoverPx() {
-  return readViewportFrame().inset;
+  return Math.max(readViewportFrame().inset, cssKeyboardInset(), virtualKeyboardHeight());
 }
 
 /** Teclado virtual aberto (viewport encolheu ou cobre a tela). */
@@ -144,7 +164,9 @@ export function useChatKeyboardLift(active: boolean): number {
         captureChatKeyboardBaseline();
       }
       const fromBaseline = Math.max(0, chatClosedVisible - m.vvH - m.vvTop);
-      setLift(Math.max(m.inset, fromBaseline));
+      setLift(
+        Math.max(m.inset, fromBaseline, cssKeyboardInset(), virtualKeyboardHeight())
+      );
     }
 
     sync();
@@ -182,7 +204,7 @@ export function useChatComposerTop(
     const h = Math.max(composerHeight, 56);
 
     function place() {
-      setTop(Math.max(0, visualBottom() - h));
+      setTop(Math.max(0, visualBottom() - h - KEYBOARD_FIELD_GAP));
     }
 
     place();
@@ -201,4 +223,156 @@ export function useChatComposerTop(
   }, [active, composerHeight]);
 
   return top;
+}
+
+function isTextField(el: EventTarget | null): el is HTMLElement {
+  if (!(el instanceof HTMLElement)) return false;
+  if (el.closest(".chat-composer-dock")) return false;
+  const tag = el.tagName;
+  if (tag === "TEXTAREA") return true;
+  if (tag === "INPUT") {
+    const type = (el as HTMLInputElement).type || "text";
+    return ![
+      "button",
+      "submit",
+      "reset",
+      "checkbox",
+      "radio",
+      "file",
+      "hidden",
+      "range",
+      "color",
+    ].includes(type);
+  }
+  return el.isContentEditable;
+}
+
+function nearestScroller(el: HTMLElement): HTMLElement | null {
+  let p: HTMLElement | null = el.parentElement;
+  while (p && p !== document.body) {
+    const oy = getComputedStyle(p).overflowY;
+    if (
+      (oy === "auto" || oy === "scroll") &&
+      p.scrollHeight > p.clientHeight + 8
+    ) {
+      return p;
+    }
+    p = p.parentElement;
+  }
+  const main = document.querySelector(".app-main-scroll");
+  return main instanceof HTMLElement ? main : null;
+}
+
+/** Sobe o campo focado para ficar acima do teclado (atividades, bio, etc.). */
+export function liftFieldAboveKeyboard(el: HTMLElement) {
+  const visibleBottom = visualBottom();
+  const rect = el.getBoundingClientRect();
+  const overflow = rect.bottom + KEYBOARD_FIELD_GAP - visibleBottom;
+  if (overflow <= 4) return;
+  const scroller = nearestScroller(el);
+  if (scroller) {
+    scroller.scrollTop += overflow;
+    return;
+  }
+  window.scrollBy({ top: overflow, left: 0, behavior: "auto" });
+}
+
+function applyMainKeyboardPad() {
+  const main = document.querySelector(".app-main-scroll");
+  if (!(main instanceof HTMLElement)) return;
+  const inset = keyboardCoverPx();
+  main.style.setProperty(
+    "--kb-scroll-pad",
+    inset > 80 ? `${inset + KEYBOARD_FIELD_GAP}px` : "0px"
+  );
+}
+
+/**
+ * Enquanto um input/textarea está focado, esconde a barra de baixo,
+ * abre espaço no scroll e mantém o campo visível acima do teclado.
+ */
+export function useKeepFocusedFieldVisible() {
+  useEffect(() => {
+    const vk = (
+      navigator as Navigator & {
+        virtualKeyboard?: {
+          overlaysContent: boolean;
+          addEventListener: (type: string, fn: () => void) => void;
+          removeEventListener: (type: string, fn: () => void) => void;
+        };
+      }
+    ).virtualKeyboard;
+    if (vk) vk.overlaysContent = true;
+
+    let focused: HTMLElement | null = null;
+    const timers: number[] = [];
+
+    function clearTimers() {
+      while (timers.length) window.clearTimeout(timers.pop());
+    }
+
+    function phoneUi() {
+      return (
+        window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768
+      );
+    }
+
+    function place() {
+      applyMainKeyboardPad();
+      const cover = keyboardCoverPx();
+      document.body.classList.toggle(
+        "keyboard-open",
+        cover > 80 || (Boolean(focused) && phoneUi())
+      );
+      if (focused && document.contains(focused)) {
+        liftFieldAboveKeyboard(focused);
+      }
+    }
+
+    function onFocusIn(e: FocusEvent) {
+      if (!isTextField(e.target)) return;
+      focused = e.target;
+      if (phoneUi()) document.body.classList.add("keyboard-open");
+      clearTimers();
+      place();
+      for (const ms of [50, 160, 320, 500]) {
+        timers.push(window.setTimeout(place, ms));
+      }
+    }
+
+    function onFocusOut() {
+      window.setTimeout(() => {
+        if (!isTextField(document.activeElement)) {
+          focused = null;
+          applyMainKeyboardPad();
+          if (keyboardCoverPx() <= 80) {
+            document.body.classList.remove("keyboard-open");
+          }
+        }
+      }, 80);
+    }
+
+    document.addEventListener("focusin", onFocusIn);
+    document.addEventListener("focusout", onFocusOut);
+    const vv = window.visualViewport;
+    vv?.addEventListener("resize", place);
+    vv?.addEventListener("scroll", place);
+    window.addEventListener("resize", place);
+    vk?.addEventListener("geometrychange", place);
+
+    return () => {
+      clearTimers();
+      document.removeEventListener("focusin", onFocusIn);
+      document.removeEventListener("focusout", onFocusOut);
+      vv?.removeEventListener("resize", place);
+      vv?.removeEventListener("scroll", place);
+      window.removeEventListener("resize", place);
+      vk?.removeEventListener("geometrychange", place);
+      document.body.classList.remove("keyboard-open");
+      const main = document.querySelector(".app-main-scroll");
+      if (main instanceof HTMLElement) {
+        main.style.removeProperty("--kb-scroll-pad");
+      }
+    };
+  }, []);
 }

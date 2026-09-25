@@ -9,6 +9,7 @@ import { AtividadeResultScreen } from "@/components/atividades/AtividadeResultSc
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { labelModuloAtividade, labelLiberacaoAtividade, ATIVIDADE_INTERVALO_DIAS } from "@/lib/gamification/atividade-progresso";
+import { captureChatKeyboardBaseline, liftFieldAboveKeyboard } from "@/hooks/useKeyboardOpen";
 
 type PageProps = {
   params: Promise<{ id: string }>;
@@ -134,9 +135,17 @@ export default function AtividadeDetailPage({ params }: PageProps) {
             <textarea
               value={respostas[questao.id] ?? ""}
               onChange={(e) => setResposta(questao.id, e.target.value)}
+              onPointerDown={() => captureChatKeyboardBaseline()}
+              onFocus={(e) => {
+                captureChatKeyboardBaseline();
+                const field = e.currentTarget;
+                window.requestAnimationFrame(() => liftFieldAboveKeyboard(field));
+                window.setTimeout(() => liftFieldAboveKeyboard(field), 160);
+                window.setTimeout(() => liftFieldAboveKeyboard(field), 360);
+              }}
               rows={4}
               placeholder="Sua resposta..."
-              className="w-full rounded-xl border border-surface-border bg-background px-4 py-3 text-sm resize-y min-h-[100px] focus:outline-none focus:ring-2 focus:ring-accent/50"
+              className="w-full scroll-mb-24 rounded-xl border border-surface-border bg-background px-4 py-3 text-base resize-y min-h-[100px] focus:outline-none focus:ring-2 focus:ring-accent/50"
               disabled={submitting}
             />
           </Card>

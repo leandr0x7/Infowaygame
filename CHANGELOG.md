@@ -4,6 +4,11 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-25] — Campo digitado sobe acima do teclado
+- **O que foi alterado:** o input do chat fica mais alto (folga de 36px acima do teclado). Nas atividades (e outros campos), o scroll sobe o textarea, some a barra de baixo e abre espaço no `app-main-scroll`. Arquivos: `useKeyboardOpen.ts`, `AppShell.tsx`, `AmigoChat.tsx`, `atividades/[id]/page.tsx`, `globals.css`, `INFO_ARCH.md`.
+- **Por que foi alterado:** no celular o teclado cobria a mensagem e a resposta da atividade — não dava para ver o que estava sendo digitado.
+- **Impacto no Sistema:** só UI mobile. Precisa de deploy.
+
 ## [2026-09-24] — 8 Ball Pool (Miniclip) na Diversão
 - **O que foi alterado:** entrou **8 Ball Pool** oficial (`8ballpool.com/en/game`) no catálogo da Área Diversão, ao lado do 9 Ball Pool. Abre em nova aba. Arquivo: `arcade-catalog.ts`.
 - **Por que foi alterado:** o 9 Ball Pool do Poki é arcade (sem PvP real). O 8 Ball Pool da Miniclip faz matchmaking contra jogadores online.

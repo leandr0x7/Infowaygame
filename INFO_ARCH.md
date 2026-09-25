@@ -105,10 +105,11 @@ Os alunos podem escolher por qual assunto querem navegar dentro destas 7 trilhas
 
 ### Chat de amigos
 - Mensagens mostram só a hora (`HH:mm`) no canto do balão. A data flutua no topo da conversa (`Hoje`, `Ontem` ou `dd/MM/aaaa`) e troca ao rolar, no estilo WhatsApp.
-- No celular, o campo e o botão Enviar saem do fundo da página e sobem com o teclado (`useChatKeyboardLift` + `bottom`). A barra inferior some enquanto digita.
+- No celular, o campo e o botão Enviar saem do fundo da página e ficam **acima** do teclado (`useChatComposerTop` + folga `KEYBOARD_FIELD_GAP`). A barra inferior some enquanto digita. Em atividades e outros campos, `useKeepFocusedFieldVisible` sobe o scroll para o texto digitado não ficar atrás do teclado.
 
 ### Atividades da apostila (turma)
 
+- No celular, o textarea de resposta sobe com o teclado (`useKeepFocusedFieldVisible`); a barra inferior some enquanto digita.
 - **Liberar até a aula** grava `turmas.atividades_marcadas_ate` (ordem_global). Alunos atuais recebem liberação + entrega marcada.
 - **Aluno novo** na mesma turma herda o recorte (`aplicar_atividades_liberadas_da_turma` no INSERT/UPDATE de `turma_id`). Não mistura com Arena.
 - **Checklist manual:** em `/professor` (e no checklist do aluno), o professor clica no X cinza, confirma a entrega e a RPC `professor_marcar_atividade_aluno` grava `atividade_respostas` (`origem` professor, `motivo` checklist_manual). Check verde não desmarca. Só turma que `professor_pode_gerir_turma`.

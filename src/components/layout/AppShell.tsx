@@ -15,6 +15,7 @@ import { InstallAppPrompt } from "@/components/pwa/InstallAppPrompt";
 import { usePresenceHeartbeat } from "@/hooks/usePresenceHeartbeat";
 import { fetchMeusPontosArena } from "@/lib/data/meus-pontos-arena";
 import { scheduleIdle } from "@/lib/idle";
+import { useKeepFocusedFieldVisible } from "@/hooks/useKeyboardOpen";
 
 const GlobalSocialOverlays = dynamic(
   () =>
@@ -35,6 +36,7 @@ let statsInflight: Promise<void> | null = null;
 
 function AppShellInner({ children, showStats = true }: AppShellProps) {
   usePresenceHeartbeat();
+  useKeepFocusedFieldVisible();
   const pathname = usePathname();
   const { isActive: arenaFocusActive } = useArenaFocus();
 

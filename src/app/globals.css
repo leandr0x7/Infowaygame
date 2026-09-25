@@ -29,6 +29,7 @@ html {
   color-scheme: dark;
   /* svh stays stable when the mobile URL bar shows/hides — avoids dvh feedback loops */
   min-height: 100svh;
+  --keyboard-inset: env(keyboard-inset-bottom, 0px);
 }
 
 select {
@@ -83,6 +84,7 @@ body {
   overflow-y: auto;
   overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
+  padding-bottom: var(--kb-scroll-pad, 0px);
 }
 
 /*
@@ -112,10 +114,15 @@ body {
   pointer-events: none;
 }
 
-body.chat-keyboard-open .bottom-nav {
+body.chat-keyboard-open .bottom-nav,
+body.keyboard-open .bottom-nav {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+}
+
+body.keyboard-open .app-main-with-nav {
+  padding-bottom: 0.75rem;
 }
 
 /* Input + Enviar do chat: colados na base da área visível (acima do teclado) */

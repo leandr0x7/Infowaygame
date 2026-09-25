@@ -13,6 +13,7 @@ import {
 } from "@/lib/social/chat-time";
 import {
   captureChatKeyboardBaseline,
+  KEYBOARD_FIELD_GAP,
   useChatComposerTop,
   useChatKeyboardLift,
 } from "@/hooks/useKeyboardOpen";
@@ -313,10 +314,15 @@ export function AmigoChat({
 
   useEffect(() => {
     const mq = window.matchMedia("(pointer: coarse)");
-    const sync = () => setTouchUi(mq.matches);
+    const narrow = window.matchMedia("(max-width: 48rem)");
+    const sync = () => setTouchUi(mq.matches || narrow.matches);
     sync();
     mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
+    narrow.addEventListener("change", sync);
+    return () => {
+      mq.removeEventListener("change", sync);
+      narrow.removeEventListener("change", sync);
+    };
   }, []);
 
   useEffect(() => {
@@ -475,7 +481,7 @@ export function AmigoChat({
   const composerStyle: CSSProperties | undefined = docked
     ? composerTop != null
       ? { top: composerTop }
-      : { bottom: Math.max(keyboardLift, 0) }
+      : { bottom: Math.max(keyboardLift, 0) + KEYBOARD_FIELD_GAP }
     : undefined;
 
   const composer = (
