@@ -66,6 +66,7 @@
     "three": "^0.185.1",
     "thundermans-avatars": "file:packages/thundermans-avatars",
     "tokyo-revengers-avatars": "file:packages/tokyo-revengers-avatars",
+    "vampire-diaries-avatars": "file:packages/vampire-diaries-avatars",
     "zod": "^4.4.3",
     "zustand": "^5.0.15"
   },

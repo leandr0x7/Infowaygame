@@ -6,7 +6,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Swords } from "@/lib/icons/game";
 import { createClient } from "@/lib/supabase/client";
 import { calcDueloPontos, arenaTempoMaxSeg, safeArenaTempoMax } from "@/lib/gamification/arena-scoring";
-import { dueloOponente } from "@/hooks/useArenaMatchmaking";
 import { useArenaMatchmakingContext } from "@/contexts/ArenaMatchmakingContext";
 import { useDueloWait } from "@/hooks/useDueloWait";
 import { Button } from "@/components/ui/Button";
@@ -17,6 +16,7 @@ import { buildArenaRpcParams, buildTimeoutRpcParams } from "@/lib/quiz/arena-ans
 import { ArenaDueloResult } from "@/components/arena/ArenaDueloResult";
 import type { ArenaReviewItem } from "@/components/arena/ArenaRoundReview";
 import { ArenaDueloWaiting } from "@/components/arena/ArenaDueloWaiting";
+import { ArenaDueloReconnect } from "@/components/arena/ArenaDueloReconnect";
 import { ArenaDueloCountdown } from "@/components/arena/ArenaDueloCountdown";
 import { ArenaSocialArea } from "@/components/arena/social/ArenaSocialArea";
 import { ArenaBackLink } from "@/components/arena/ArenaHub";
@@ -37,6 +37,20 @@ import type { FaseArena, QuestaoCompetitiva } from "@/components/arena/arena-sha
 import { ArenaTimer } from "@/components/arena/ArenaTimer";
 
 type FaseDueloUi = FaseArena | "sala_lobby" | "sala_jogo";
+
+type DueloRetomada = {
+  sala_id: string;
+  questoes?: QuestaoCompetitiva[];
+  proxima_ordem?: number;
+  decorrido_ms?: number;
+  pontos_rodada?: number;
+  acertos?: number;
+  oponente_id?: string;
+  oponente_nome?: string;
+  countdown?: boolean;
+  eu_pronto?: boolean;
+  oponente_pronto?: boolean;
+};
 
 export function ArenaDueloGame() {
   const supabase = createClient();
@@ -79,6 +93,16 @@ export function ArenaDueloGame() {
   const [timerRunning, setTimerRunning] = useState(false);
   const [ultimosPontos, setUltimosPontos] = useState(0);
   const [saindo, setSaindo] = useState(false);
+  const [esperandoReconnect, setEsperandoReconnect] = useState(false);
+  const [oponentePausado, setOponentePausado] = useState(false);
+  const [timerElapsedMs, setTimerElapsedMs] = useState(0);
+
+  const salaDueloIdRef = useRef<string | null>(null);
+  const pausedByHideRef = useRef(false);
+  const autoResumeRef = useRef(false);
+  const accessTokenRef = useRef<string | null>(null);
+  const saindoRef = useRef(false);
+  const esperandoReconnectRef = useRef(false);
 
   const focusActive = fase === "countdown" || fase === "jogando";
 
@@ -93,6 +117,18 @@ export function ArenaDueloGame() {
   useEffect(() => {
     loadingRef.current = loading;
   }, [loading]);
+
+  useEffect(() => {
+    salaDueloIdRef.current = salaDueloId;
+  }, [salaDueloId]);
+
+  useEffect(() => {
+    saindoRef.current = saindo;
+  }, [saindo]);
+
+  useEffect(() => {
+    esperandoReconnectRef.current = esperandoReconnect;
+  }, [esperandoReconnect]);
 
   // Quando o host inicia, todos no lobby entram na partida
   useEffect(() => {
@@ -114,6 +150,15 @@ export function ArenaDueloGame() {
       const uid = data.user?.id ?? null;
       setUserId(uid);
     });
+    void supabase.auth.getSession().then(({ data }) => {
+      accessTokenRef.current = data.session?.access_token ?? null;
+    });
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      accessTokenRef.current = session?.access_token ?? null;
+    });
+    return () => subscription.unsubscribe();
   }, [supabase]);
 
   const resetJogo = useCallback(() => {
@@ -134,23 +179,103 @@ export function ArenaDueloGame() {
     setFeedbackExplicacao(null);
     setTimerRunning(false);
     setUltimosPontos(0);
+    setEsperandoReconnect(false);
+    setOponentePausado(false);
+    setTimerElapsedMs(0);
   }, []);
 
-  const iniciarCountdown = useCallback(
-    (sala: DueloAceitoPayload, questoes: QuestaoCompetitiva[]) => {
-      resetJogo();
-      const oponente = userId ? dueloOponente(sala, userId) : { id: "", nome: "Oponente" };
-      setOponenteDueloNome(oponente.nome);
-      setOponenteDueloId(oponente.id || null);
-      setSalaDueloId(sala.sala_id);
-      setQuestoesComp(questoes);
-      setFase("countdown");
-    },
-    [userId, resetJogo]
-  );
+  const aplicarRetomada = useCallback((payload: DueloRetomada) => {
+    const questoes = payload.questoes ?? [];
+    const ordem = Math.max(1, payload.proxima_ordem ?? 1);
+    const idx = Math.min(Math.max(0, ordem - 1), Math.max(0, questoes.length - 1));
+    acertosRef.current = payload.acertos ?? 0;
+    historicoRef.current = [];
+    setHistoricoRodada([]);
+    setSalaDueloId(payload.sala_id);
+    setOponenteDueloId(payload.oponente_id ?? null);
+    setOponenteDueloNome(payload.oponente_nome || "Oponente");
+    setQuestoesComp(questoes);
+    setIndex(idx);
+    setPontosRodada(payload.pontos_rodada ?? 0);
+    setTimerElapsedMs(payload.decorrido_ms ?? 0);
+    setSelectedId(null);
+    setShowResult(false);
+    setFeedbackCorreta(false);
+    setFeedbackExplicacao(null);
+    setTimerRunning(false);
+    setEsperandoReconnect(false);
+    setOponentePausado(false);
+
+    if (payload.eu_pronto || ordem > 8 || !payload.countdown) {
+      setDueloWaitStats({
+        meusPontos: payload.pontos_rodada ?? 0,
+        acertos: payload.acertos ?? 0,
+        total: questoes.length || 8,
+      });
+      setAguardandoOponente(true);
+      setFase("fim");
+      return;
+    }
+    setFase("countdown");
+  }, []);
 
   const { matchmaking, registerDueloHandler, consumePendingDuelo } =
     useArenaMatchmakingContext();
+
+  const handleCountdownComplete = useCallback(() => {
+    questaoInicioRef.current = Date.now() - timerElapsedMs;
+    setTimerRunning(!esperandoReconnectRef.current);
+    setFase("jogando");
+  }, [timerElapsedMs]);
+
+  const pausarDueloAcidental = useCallback(() => {
+    const id = salaDueloIdRef.current;
+    const faseAtual = faseRef.current;
+    if (!id || saindoRef.current) return;
+    if (faseAtual !== "countdown" && faseAtual !== "jogando" && faseAtual !== "fim") {
+      return;
+    }
+
+    setTimerRunning(false);
+    pausedByHideRef.current = true;
+
+    const token = accessTokenRef.current;
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    if (url && key && token) {
+      void fetch(`${url}/rest/v1/rpc/pausar_duelo`, {
+        method: "POST",
+        headers: {
+          apikey: key,
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ p_sala_id: id }),
+        keepalive: true,
+      });
+      return;
+    }
+    void supabase.rpc("pausar_duelo", { p_sala_id: id });
+  }, [supabase]);
+
+  const retomarDueloPendente = useCallback(
+    async (salaId?: string) => {
+      const id = salaId ?? salaDueloIdRef.current;
+      if (!id || saindoRef.current) return false;
+
+      const { data, error } = await supabase.rpc("retomar_duelo", {
+        p_sala_id: id,
+      });
+      const payload = data as DueloRetomada | null;
+      if (error || !payload?.sala_id) {
+        return false;
+      }
+      aplicarRetomada(payload);
+      pausedByHideRef.current = false;
+      return true;
+    },
+    [aplicarRetomada, supabase]
+  );
 
   const iniciarDuelo = useCallback(
     async (sala: DueloAceitoPayload) => {
@@ -159,27 +284,13 @@ export function ArenaDueloGame() {
       setLoading(true);
       matchmaking.limparSala();
       matchmaking.limparConvite();
-
-      const { data, error } = await supabase.rpc("obter_duelo", {
-        p_sala_id: sala.sala_id,
-      });
+      const ok = await retomarDueloPendente(sala.sala_id);
       setLoading(false);
-
-      if (error || !data) {
+      if (!ok) {
         setErro("Não foi possível carregar o duelo.");
-        return;
       }
-
-      const payload = data as { questoes: QuestaoCompetitiva[] };
-
-      if (!payload.questoes?.length) {
-        setErro("Não há perguntas para este duelo.");
-        return;
-      }
-
-      iniciarCountdown(sala, payload.questoes);
     },
-    [supabase, iniciarCountdown, matchmaking]
+    [matchmaking, retomarDueloPendente]
   );
 
   useEffect(() => {
@@ -201,7 +312,7 @@ export function ArenaDueloGame() {
   useDueloWait(
     salaDueloId,
     oponenteDueloNome,
-    aguardandoOponente,
+    aguardandoOponente && !esperandoReconnect,
     (result) => {
       setAguardandoOponente(false);
       setResultadoDuelo({
@@ -211,11 +322,86 @@ export function ArenaDueloGame() {
     }
   );
 
-  const handleCountdownComplete = useCallback(() => {
-    questaoInicioRef.current = Date.now();
-    setTimerRunning(true);
-    setFase("jogando");
-  }, []);
+  useEffect(() => {
+    if (!userId || fase !== "menu" || autoResumeRef.current) return;
+    autoResumeRef.current = true;
+    void (async () => {
+      const { data } = await supabase.rpc("obter_duelo_pendente");
+      const pendente = data as { sala_id?: string } | null;
+      if (!pendente?.sala_id) return;
+      setLoading(true);
+      const ok = await retomarDueloPendente(pendente.sala_id);
+      setLoading(false);
+      if (!ok) {
+        setErro("Não foi possível retomar o duelo. Tente de novo.");
+      }
+    })();
+  }, [userId, fase, retomarDueloPendente, supabase]);
+
+  useEffect(() => {
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") {
+        pausarDueloAcidental();
+        return;
+      }
+      if (document.visibilityState === "visible" && pausedByHideRef.current) {
+        void retomarDueloPendente();
+      }
+    };
+    const onPageHide = () => {
+      pausarDueloAcidental();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("pagehide", onPageHide);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("pagehide", onPageHide);
+    };
+  }, [pausarDueloAcidental, retomarDueloPendente]);
+
+  useEffect(() => {
+    if (!salaDueloId) return;
+    const acompanha =
+      fase === "countdown" ||
+      fase === "jogando" ||
+      (fase === "fim" && aguardandoOponente);
+    if (!acompanha) return;
+
+    let cancelled = false;
+    const tick = async () => {
+      const { data } = await supabase.rpc("obter_duelo_conexao", {
+        p_sala_id: salaDueloId,
+      });
+      if (cancelled || !data) return;
+      const c = data as {
+        oponente_pausado?: boolean;
+        eu_pausado?: boolean;
+        status?: string;
+        decorrido_ms?: number;
+      };
+      if (c.status && c.status !== "ativo") return;
+      const opOff = Boolean(c.oponente_pausado);
+      setOponentePausado(opOff);
+      if (faseRef.current === "fim") return;
+      if (opOff || c.eu_pausado) {
+        setTimerRunning(false);
+        setEsperandoReconnect(true);
+        return;
+      }
+      if (esperandoReconnectRef.current) {
+        setTimerElapsedMs(c.decorrido_ms ?? 0);
+        setEsperandoReconnect(false);
+        setFase("countdown");
+      }
+    };
+
+    void tick();
+    const id = window.setInterval(() => void tick(), 1500);
+    return () => {
+      cancelled = true;
+      window.clearInterval(id);
+    };
+  }, [salaDueloId, fase, aguardandoOponente, supabase]);
 
   async function submitDueloAnswer(
     resposta: {
@@ -257,6 +443,11 @@ export function ArenaDueloGame() {
       const msg = error.message?.toLowerCase() ?? "";
       if (msg.includes("já respondida") || msg.includes("ja respondida")) {
         setShowResult(true);
+        return;
+      }
+      if (msg.includes("reconectar") || msg.includes("pausado")) {
+        setEsperandoReconnect(true);
+        setTimerRunning(false);
         return;
       }
       setErro("Erro ao registrar resposta. Tente novamente.");
@@ -333,8 +524,9 @@ export function ArenaDueloGame() {
         setIndex((i) => i + 1);
         setSelectedId(null);
         setShowResult(false);
+        setTimerElapsedMs(0);
         questaoInicioRef.current = Date.now();
-        setTimerRunning(true);
+        setTimerRunning(!esperandoReconnectRef.current);
         return;
       }
 
@@ -511,10 +703,14 @@ export function ArenaDueloGame() {
             confirmLeave
             confirmMessage="Cancelar o duelo agora? Seu oponente ficará sem adversário."
           />
-          <ArenaDueloCountdown
-            oponenteNome={oponenteDueloNome}
-            onComplete={handleCountdownComplete}
-          />
+          {esperandoReconnect ? (
+            <ArenaDueloReconnect oponenteNome={oponenteDueloNome} />
+          ) : (
+            <ArenaDueloCountdown
+              oponenteNome={oponenteDueloNome}
+              onComplete={handleCountdownComplete}
+            />
+          )}
         </div>
       </ArenaFocusShell>
     );
@@ -530,6 +726,7 @@ export function ArenaDueloGame() {
         onSair={sairDoDuelo}
         saindo={saindo}
         mensagem={erro || null}
+        oponenteDesconectado={oponentePausado}
       />
     );
   }
@@ -587,6 +784,23 @@ export function ArenaDueloGame() {
     const total = questoesComp.length;
     const progress = ((index + 1) / total) * 100;
 
+    if (qComp && esperandoReconnect) {
+      return (
+        <ArenaFocusShell active>
+          <div className="space-y-4">
+            <ArenaBackLink
+              label="Sair do duelo"
+              onLeave={sairDoDuelo}
+              leaving={saindo}
+              confirmLeave
+              confirmMessage="Sair do duelo agora? Você perderá o progresso desta partida."
+            />
+            <ArenaDueloReconnect oponenteNome={oponenteDueloNome} />
+          </div>
+        </ArenaFocusShell>
+      );
+    }
+
     if (qComp) {
       const previewPontos = calcDueloPontos(qComp.dificuldade, true, {
         tempoMaxSeg:
@@ -631,9 +845,10 @@ export function ArenaDueloGame() {
 
           <ArenaTimer
             maxSeg={safeArenaTempoMax(qComp.tempo_max_seg)}
-            running={timerRunning && !showResult}
+            running={timerRunning && !showResult && !esperandoReconnect}
             onExpire={handleTimerExpire}
             resetKey={index}
+            elapsedAtStartMs={timerElapsedMs}
           />
 
           <AnimatePresence mode="wait">
@@ -753,7 +968,9 @@ export function ArenaDueloGame() {
       <ArenaSocialArea matchmaking={matchmaking} />
 
       {loading && (
-        <p className="text-center text-muted">Preparando duelo...</p>
+        <p className="text-center text-muted">
+          {autoResumeRef.current ? "Retomando duelo..." : "Preparando duelo..."}
+        </p>
       )}
     </div>
   );

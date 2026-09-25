@@ -4,6 +4,21 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-25] — Abrir notificações marca como visto
+- **O que foi alterado:** `/notificacoes` chama `marcarTodasLidas` ao carregar. Saiu o botão «Marcar todas». Arquivos: `notificacoes/page.tsx`, `INFO_ARCH.md`.
+- **Por que foi alterado:** quem abre a lista já viu o que estava lá; o sino continuava vermelho até clicar uma por uma.
+- **Impacto no Sistema:** só cliente. Precisa de deploy.
+
+## [2026-09-25] — Avatares de Diários de um Vampiro
+- **O que foi alterado:** pacote `vampire-diaries-avatars` com 16 personagens principais (Elena, Stefan, Damon, Caroline, Bonnie, Matt, Tyler, Jeremy, Katherine, Klaus, Rebekah, Elijah, Alaric, Enzo, Jenna, Lexi). Franquia **Diários de um Vampiro** na aba Séries / Filmes do `AvatarPicker`. URLs da wiki Fandom (`vampirediaries`).
+- **Por que foi alterado:** pedido de franquia de série com os principais de Diários de um Vampiro.
+- **Impacto no Sistema:** só seletor de avatar. Precisa de `npm install` (dep `file:`) e deploy.
+
+## [2026-09-25] — Duelo retoma depois de sair sem querer
+- **O que foi alterado:** saída acidental (refresh/aba) chama `pausar_duelo` e congela o relógio dos dois. O oponente vê «Carregando… esperando reconectar». Reabrir o Duelo chama `retomar_duelo` (countdown 3s e segue da questão). RPCs: `pausar_duelo`, `retomar_duelo`, `obter_duelo_pendente`, `obter_duelo_conexao`. Sala zumbi Erick×Willian cancelada; Andressa×Cecilia ficou pausada para retomar. Arquivos: `20260925200000_duelo_pausar_retomar.sql`, `ArenaDueloGame.tsx`, `ArenaDueloReconnect.tsx`, `useArenaMatchmaking.ts`, `INFO_ARCH.md`.
+- **Por que foi alterado:** o duelo travava, o outro terminava, a sala `ativo` bloqueava o próximo aceite («já está em outro duelo») e a aposta/pontos ficavam com quem continuou.
+- **Impacto no Sistema:** migration no banco. O app precisa de deploy. Sair/Cancelar continua abandonando.
+
 ## [2026-09-25] — Campo digitado sobe acima do teclado
 - **O que foi alterado:** o input do chat fica mais alto (folga de 36px acima do teclado). Nas atividades (e outros campos), o scroll sobe o textarea, some a barra de baixo e abre espaço no `app-main-scroll`. Arquivos: `useKeyboardOpen.ts`, `AppShell.tsx`, `AmigoChat.tsx`, `atividades/[id]/page.tsx`, `globals.css`, `INFO_ARCH.md`.
 - **Por que foi alterado:** no celular o teclado cobria a mensagem e a resposta da atividade — não dava para ver o que estava sendo digitado.

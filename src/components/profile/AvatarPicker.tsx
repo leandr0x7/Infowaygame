@@ -189,6 +189,13 @@ const SERIES_FRANCHISES: FranchiseDef[] = [
     checkClass: "bg-lime-500/30",
   },
   {
+    id: "vampire-diaries",
+    label: "Diários de um Vampiro",
+    accent: "rose",
+    activeClass: "border-rose-400 ring-2 ring-rose-400/40 bg-rose-500/10",
+    checkClass: "bg-rose-500/30",
+  },
+  {
     id: "mentalist",
     label: "O Mentalista",
     accent: "red",
@@ -398,6 +405,8 @@ const FRANCHISE_LOADERS: Record<
     import("fantastic-four-avatars").then((m) => m.FANTASTIC_FOUR_AVATARS),
   "teen-wolf": () =>
     import("teen-wolf-avatars").then((m) => m.TEEN_WOLF_AVATARS),
+  "vampire-diaries": () =>
+    import("vampire-diaries-avatars").then((m) => m.VAMPIRE_DIARIES_AVATARS),
   mentalist: () =>
     import("mentalist-avatars").then((m) => m.MENTALIST_AVATARS),
   "harry-potter": () =>

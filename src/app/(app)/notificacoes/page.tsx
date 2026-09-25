@@ -1,12 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowLeft,
   BellOff,
   Check,
-  CheckCheck,
   CrossMark,
   Medal,
   Swords,
@@ -325,6 +324,11 @@ export default function NotificacoesPage() {
   const [respondendoId, setRespondendoId] = useState<string | null>(null);
   const [aceitosLocais, setAceitosLocais] = useState<Set<string>>(new Set());
 
+  useEffect(() => {
+    if (loading || !anyUnread) return;
+    void marcarTodasLidas();
+  }, [loading, anyUnread, marcarTodasLidas]);
+
   async function handleResponderAmizade(amizadeId: string, aceitar: boolean) {
     setRespondendoId(amizadeId);
     const res = await responderPedido(amizadeId, aceitar);
@@ -382,18 +386,7 @@ export default function NotificacoesPage() {
         <ArrowLeft size={16} />
         Voltar
       </button>
-      <div className="flex items-center justify-between">
-        <h1 className="text-xl font-bold">Notificações</h1>
-        {anyUnread && (
-          <button
-            onClick={marcarTodasLidas}
-            className="flex items-center gap-1 text-sm text-accent hover:underline"
-          >
-            <CheckCheck size={16} />
-            Marcar todas
-          </button>
-        )}
-      </div>
+      <h1 className="text-xl font-bold">Notificações</h1>
 
       {loading ? (
         <p className="text-center text-muted py-8">Carregando...</p>

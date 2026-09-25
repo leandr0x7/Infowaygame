@@ -467,6 +467,34 @@ export function useArenaMatchmaking(
     });
 
     if (error || !data) {
+      const msg = mensagemRpc(error, "Não foi possível iniciar o duelo.");
+      if (/outro duelo|em andamento/i.test(msg)) {
+        const { data: pendente } = await supabase.rpc("obter_duelo_pendente");
+        const p = pendente as {
+          sala_id?: string;
+          trilha_slug?: TrilhaDueloSlug;
+          desafiante_id?: string;
+          desafiado_id?: string;
+          oponente_nome?: string;
+          aposta_pa?: number;
+        } | null;
+        if (p?.sala_id && p.desafiante_id && p.desafiado_id && p.trilha_slug) {
+          const aceito: DueloAceitoPayload = {
+            sala_id: p.sala_id,
+            trilha_slug: p.trilha_slug,
+            trilha_nome: convite.trilha_nome,
+            desafiante_id: p.desafiante_id,
+            desafiado_id: p.desafiado_id,
+            desafiante_nome: convite.de_nome,
+            desafiado_nome: p.oponente_nome || nome,
+            aposta_pa: Math.max(0, p.aposta_pa ?? 0),
+          };
+          conviteAtivoRef.current = null;
+          setState((s) => ({ ...s, conviteAtivo: null, salaAtiva: aceito }));
+          onDueloIniciadoRef.current?.(aceito);
+          return { success: true, sala: aceito };
+        }
+      }
       const restante = Math.max(0, convite.expira_em - Date.now());
       if (restante > 0) {
         conviteAtivoRef.current = convite;
@@ -475,7 +503,7 @@ export function useArenaMatchmaking(
       }
       return {
         success: false as const,
-        error: mensagemRpc(error, "Não foi possível iniciar o duelo."),
+        error: msg,
       };
     }
 

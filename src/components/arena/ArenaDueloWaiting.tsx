@@ -14,6 +14,7 @@ interface ArenaDueloWaitingProps {
   onSair?: () => void | Promise<void>;
   saindo?: boolean;
   mensagem?: string | null;
+  oponenteDesconectado?: boolean;
 }
 
 export function ArenaDueloWaiting({
@@ -24,6 +25,7 @@ export function ArenaDueloWaiting({
   onSair,
   saindo,
   mensagem,
+  oponenteDesconectado,
 }: ArenaDueloWaitingProps) {
   return (
     <motion.div
@@ -40,9 +42,19 @@ export function ArenaDueloWaiting({
           Aguardando oponente…
         </h2>
         <p className="text-sm text-muted">
-          Você terminou! Esperando{" "}
-          <span className="font-semibold text-foreground">{oponenteNome}</span>{" "}
-          concluir as questões.
+          {oponenteDesconectado ? (
+            <>
+              Carregando… esperando{" "}
+              <span className="font-semibold text-foreground">{oponenteNome}</span>{" "}
+              reconectar. O tempo está pausado.
+            </>
+          ) : (
+            <>
+              Você terminou! Esperando{" "}
+              <span className="font-semibold text-foreground">{oponenteNome}</span>{" "}
+              concluir as questões.
+            </>
+          )}
         </p>
         {mensagem ? (
           <p className="text-sm text-yellow-400">{mensagem}</p>
