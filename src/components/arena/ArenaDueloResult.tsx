@@ -63,12 +63,12 @@ export function ArenaDueloResult({
         ? "text-base font-bold text-red-400"
         : "text-xs text-muted";
 
-  const titulo = result.cancelado
-    ? "Oponente saiu"
-    : result.empate
-      ? "Empate!"
-      : result.sou_vencedor
-        ? "Você venceu!"
+  const titulo = result.sou_vencedor
+    ? "Você venceu!"
+    : result.oponente_abandonou || result.cancelado
+      ? "Oponente saiu"
+      : result.empate
+        ? "Empate!"
         : "Duelo encerrado";
 
   return (
@@ -97,6 +97,9 @@ export function ArenaDueloResult({
         {result.oponente_nome && (
           <p className="text-sm text-muted">vs {result.oponente_nome}</p>
         )}
+        {result.oponente_abandonou && result.sou_vencedor ? (
+          <p className="text-sm text-muted">O outro jogador saiu do duelo.</p>
+        ) : null}
       </div>
 
       <Card className="grid grid-cols-2 gap-4 text-center py-6">

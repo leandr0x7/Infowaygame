@@ -103,6 +103,7 @@ export function ArenaDueloGame() {
   const accessTokenRef = useRef<string | null>(null);
   const saindoRef = useRef(false);
   const esperandoReconnectRef = useRef(false);
+  const encerrandoRef = useRef(false);
 
   const focusActive = fase === "countdown" || fase === "jogando";
 
@@ -182,6 +183,7 @@ export function ArenaDueloGame() {
     setEsperandoReconnect(false);
     setOponentePausado(false);
     setTimerElapsedMs(0);
+    encerrandoRef.current = false;
   }, []);
 
   const aplicarRetomada = useCallback((payload: DueloRetomada) => {
@@ -276,6 +278,31 @@ export function ArenaDueloGame() {
     },
     [aplicarRetomada, supabase]
   );
+
+  const aplicarEncerramento = useCallback(async () => {
+    const id = salaDueloIdRef.current;
+    if (!id || encerrandoRef.current || saindoRef.current) return;
+    encerrandoRef.current = true;
+    const { data, error } = await supabase.rpc("finalizar_duelo", {
+      p_sala_id: id,
+    });
+    const res = data as (DueloResultData & { aguardando?: boolean }) | null;
+    if (error || !res || res.aguardando) {
+      encerrandoRef.current = false;
+      return;
+    }
+    setEsperandoReconnect(false);
+    setAguardandoOponente(false);
+    setTimerRunning(false);
+    setErro("");
+    setHistoricoRodada([...historicoRef.current]);
+    setFase("fim");
+    setResultadoDuelo({
+      ...res,
+      oponente_nome: oponenteDueloNome,
+      oponente_id: oponenteDueloId ?? undefined,
+    });
+  }, [oponenteDueloId, oponenteDueloNome, supabase]);
 
   const iniciarDuelo = useCallback(
     async (sala: DueloAceitoPayload) => {
@@ -377,9 +404,13 @@ export function ArenaDueloGame() {
         oponente_pausado?: boolean;
         eu_pausado?: boolean;
         status?: string;
+        encerrado?: boolean;
         decorrido_ms?: number;
       };
-      if (c.status && c.status !== "ativo") return;
+      if (c.encerrado || (c.status && c.status !== "ativo")) {
+        void aplicarEncerramento();
+        return;
+      }
       const opOff = Boolean(c.oponente_pausado);
       setOponentePausado(opOff);
       if (faseRef.current === "fim") return;
@@ -401,7 +432,7 @@ export function ArenaDueloGame() {
       cancelled = true;
       window.clearInterval(id);
     };
-  }, [salaDueloId, fase, aguardandoOponente, supabase]);
+  }, [salaDueloId, fase, aguardandoOponente, supabase, aplicarEncerramento]);
 
   async function submitDueloAnswer(
     resposta: {
@@ -450,6 +481,14 @@ export function ArenaDueloGame() {
         setTimerRunning(false);
         return;
       }
+      if (
+        msg.includes("não está ativo") ||
+        msg.includes("nao esta ativo") ||
+        msg.includes("encerrado")
+      ) {
+        void aplicarEncerramento();
+        return;
+      }
       setErro("Erro ao registrar resposta. Tente novamente.");
       setTimerRunning(true);
       return;
@@ -461,7 +500,13 @@ export function ArenaDueloGame() {
       explicacao: string | null;
       timeout?: boolean;
       resposta_correta?: string | null;
+      encerrado?: boolean;
     };
+
+    if (res.encerrado) {
+      void aplicarEncerramento();
+      return;
+    }
 
     const esgotou = Boolean(isTimeout || res.timeout);
 
@@ -701,7 +746,7 @@ export function ArenaDueloGame() {
             onLeave={sairDoDuelo}
             leaving={saindo}
             confirmLeave
-            confirmMessage="Cancelar o duelo agora? Seu oponente ficará sem adversário."
+            confirmMessage="Sair do duelo agora? O outro jogador vence."
           />
           {esperandoReconnect ? (
             <ArenaDueloReconnect oponenteNome={oponenteDueloNome} />
@@ -793,7 +838,7 @@ export function ArenaDueloGame() {
               onLeave={sairDoDuelo}
               leaving={saindo}
               confirmLeave
-              confirmMessage="Sair do duelo agora? Você perderá o progresso desta partida."
+              confirmMessage="Sair do duelo agora? O outro jogador vence."
             />
             <ArenaDueloReconnect oponenteNome={oponenteDueloNome} />
           </div>
@@ -821,7 +866,7 @@ export function ArenaDueloGame() {
               onLeave={sairDoDuelo}
               leaving={saindo}
               confirmLeave
-              confirmMessage="Sair do duelo agora? Você perderá o progresso desta partida."
+              confirmMessage="Sair do duelo agora? O outro jogador vence."
             />
             {erro && <p className="text-sm text-red-400 text-center">{erro}</p>}
           <p className="text-center text-sm text-muted">

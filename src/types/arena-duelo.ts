@@ -143,6 +143,8 @@ export interface DueloResultData {
   oponente_id?: string;
   /** Oponente abandonou / sala cancelada */
   cancelado?: boolean;
+  /** Quem ficou ganhou porque o outro saiu. */
+  oponente_abandonou?: boolean;
   /** Valor apostado (0 = amistoso). */
   aposta_pa?: number;
   /** +N se ganhou a aposta, −N se perdeu, 0 se empate/amistoso. */

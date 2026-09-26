@@ -4,6 +4,11 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-25] — Sair do duelo dá vitória a quem ficou
+- **O que foi alterado:** `abandonar_duelo` finaliza a sala com `vencedor_id` de quem ficou (`abandonou_id` de quem saiu) e liquida a aposta. `responder_duelo` devolve `encerrado` em vez de erro. A UI mostra «Você venceu» sem «Erro ao registrar resposta». Arquivos: `20260925210000_duelo_abandono_vitoria.sql`, `ArenaDueloGame.tsx`, `ArenaDueloResult.tsx`, `useDueloWait.ts`.
+- **Por que foi alterado:** quem saía cancelava a sala; o outro tentava responder e travava no erro.
+- **Impacto no Sistema:** migration no banco (já aplicada). Precisa de deploy do app.
+
 ## [2026-09-25] — Abrir notificações marca como visto
 - **O que foi alterado:** `/notificacoes` chama `marcarTodasLidas` ao carregar. Saiu o botão «Marcar todas». Arquivos: `notificacoes/page.tsx`, `INFO_ARCH.md`.
 - **Por que foi alterado:** quem abre a lista já viu o que estava lá; o sino continuava vermelho até clicar uma por uma.
