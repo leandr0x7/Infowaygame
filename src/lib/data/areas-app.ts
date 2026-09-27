@@ -37,7 +37,7 @@ export const DEFAULT_AREA_BLOQUEADA: Record<AreaAppChave, boolean> = {
   computador_atividades: true,
   computador_online: false,
   snowboard: false,
-  clan: true,
+  clan: false,
 };
 
 const CHAVES: AreaAppChave[] = [

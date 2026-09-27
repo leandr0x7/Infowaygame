@@ -12,7 +12,7 @@ import { useNotifications } from "@/hooks/useNotifications";
 import { buildAmigosChatUrl } from "@/lib/social/chat-url";
 import type { Notificacao } from "@/types/database";
 
-const TOAST_TIPOS = new Set(["mensagem", "ultrapassagem", "conquista"]);
+const TOAST_TIPOS = new Set(["mensagem", "ultrapassagem", "conquista", "sistema"]);
 
 function notifKey(n: Notificacao): string {
   return `${n.id}:${n.created_at}`;

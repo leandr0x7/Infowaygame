@@ -23,7 +23,7 @@ export function StreakAlertToast({
           initial="hidden"
           animate="visible"
           exit={{ scale: 0.8, opacity: 0, transition: { duration: 0.2 } }}
-          className="fixed left-4 right-4 top-16 z-50 mx-auto max-w-lg"
+          className="fixed left-4 right-4 top-[calc(var(--top-stats-bar-height)+env(safe-area-inset-top,0px)+0.5rem)] z-50 mx-auto max-w-lg"
         >
           <div className="flex items-center gap-3 rounded-2xl border border-orange-500/40 bg-gradient-to-r from-orange-500/20 to-red-500/10 px-4 py-3 shadow-lg backdrop-blur-sm">
             <motion.div

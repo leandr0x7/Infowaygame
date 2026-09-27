@@ -15,6 +15,7 @@ import {
   Menu,
   Settings,
   ShieldCheck,
+  Bell,
   Users2,
   X,
   type LucideIcon,
@@ -33,7 +34,8 @@ export type PanelNavIconKey =
   | "graduation"
   | "key"
   | "shield"
-  | "settings";
+  | "settings"
+  | "bell";
 
 const PANEL_ICONS: Record<PanelNavIconKey, LucideIcon> = {
   dashboard: LayoutDashboard,
@@ -46,6 +48,7 @@ const PANEL_ICONS: Record<PanelNavIconKey, LucideIcon> = {
   key: KeyRound,
   shield: ShieldCheck,
   settings: Settings,
+  bell: Bell,
 };
 
 export interface PanelNavItem {
@@ -196,7 +199,7 @@ export function PanelSidebarLayout({
   return (
     <div className="min-h-screen bg-background md:flex">
       {/* Barra superior — somente mobile */}
-      <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-surface-border bg-background px-4 py-3 md:hidden">
+      <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-surface-border bg-background px-4 py-3 pt-[max(0.75rem,env(safe-area-inset-top))] md:hidden">
         <button
           type="button"
           onClick={() => setOpen(true)}

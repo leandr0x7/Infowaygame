@@ -1,6 +1,16 @@
 export type ClanPapel = "lider" | "vice_lider" | "anciao" | "membro";
 export type ClanPrivacidade = "aberto" | "fechado";
 
+export const CLAN_MAX_MEMBROS = 50;
+
+export function hrefPerfilAluno(username: string) {
+  return `/perfil/${encodeURIComponent(username)}`;
+}
+
+export function hrefClan(clanId: string) {
+  return `/cla/${clanId}`;
+}
+
 export const CLAN_PAPEL_LABEL: Record<ClanPapel, string> = {
   lider: "Líder",
   vice_lider: "Vice-líder",

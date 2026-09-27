@@ -7,6 +7,7 @@ export const NOTIF_IMPORTANTES: readonly TipoNotificacao[] = [
   "conquista",
   "pedido_amizade",
   "desafio_duelo",
+  "sistema",
 ];
 
 /** PA, moedas, subida de ranking — não poluem o sino nem a lista principal. */

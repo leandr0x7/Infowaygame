@@ -1,42 +1,41 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import { Search, Lock, DoorOpen } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { ClanAvatar } from "@/components/clan/ClanAvatar";
+import { hrefClan } from "@/lib/clan/roles";
 import {
   buscarClans,
   cancelarSolicitacaoClan,
   entrarClan,
-  obterClan,
   solicitarEntradaClan,
   type ClanBuscaItem,
-  type ClanDetalhe,
 } from "@/lib/data/clans";
 
 function ClanExploreCard({
   clan,
   semClan,
   onAction,
-  onVerDetalhe,
   busy,
 }: {
   clan: ClanBuscaItem;
   semClan: boolean;
   onAction: () => Promise<void>;
-  onVerDetalhe: () => void;
   busy: boolean;
 }) {
   const cheio = clan.membros >= clan.max_membros;
+  const perfil = hrefClan(clan.id);
 
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-surface-border bg-background/40 p-3">
-      <button type="button" className="shrink-0" onClick={onVerDetalhe}>
+    <div className="flex items-center gap-3 rounded-2xl border border-surface-border bg-surface-elevated/60 p-3">
+      <Link href={perfil} className="shrink-0">
         <ClanAvatar url={clan.avatar_url} tag={clan.tag} />
-      </button>
-      <button type="button" className="min-w-0 flex-1 text-left" onClick={onVerDetalhe}>
+      </Link>
+      <Link href={perfil} className="min-w-0 flex-1 text-left">
         <p className="truncate font-bold">
           {clan.nome}{" "}
           <span className="text-muted">[{clan.tag}]</span>
@@ -48,7 +47,7 @@ function ClanExploreCard({
         {clan.descricao && (
           <p className="mt-0.5 line-clamp-2 text-xs text-muted">{clan.descricao}</p>
         )}
-      </button>
+      </Link>
       {semClan && !clan.sou_membro && (
         <div className="shrink-0">
           {clan.solicitacao_pendente ? (
@@ -81,7 +80,6 @@ export function ClanExplorePanel({
 }) {
   const [busca, setBusca] = useState("");
   const [lista, setLista] = useState<ClanBuscaItem[]>([]);
-  const [detalhe, setDetalhe] = useState<ClanDetalhe | null>(null);
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [erro, setErro] = useState<string | null>(null);
@@ -105,16 +103,6 @@ export function ClanExplorePanel({
     void load();
   }, [load]);
 
-  async function abrirDetalhe(id: string) {
-    const supabase = createClient();
-    try {
-      const d = await obterClan(supabase, id);
-      setDetalhe(d);
-    } catch (e) {
-      setErro(e instanceof Error ? e.message : "Clã não encontrado");
-    }
-  }
-
   async function acaoClan(clan: ClanBuscaItem) {
     setBusyId(clan.id);
     setErro(null);
@@ -129,7 +117,6 @@ export function ClanExplorePanel({
         await solicitarEntradaClan(supabase, clan.id, mensagem.trim() || undefined);
       }
       await load(busca);
-      setDetalhe(null);
     } catch (e) {
       setErro(e instanceof Error ? e.message : "Falha na ação");
     } finally {
@@ -156,89 +143,6 @@ export function ClanExplorePanel({
         </Button>
       </Card>
 
-      {detalhe && (
-        <Card>
-          <div className="flex items-start gap-3">
-            <ClanAvatar url={detalhe.avatar_url} tag={detalhe.tag} size="lg" />
-            <div>
-              <h3 className="font-bold">
-                {detalhe.nome} [{detalhe.tag}]
-              </h3>
-              <p className="text-xs text-muted">
-                {detalhe.pontos_temporada} pts · {detalhe.vitorias}V / {detalhe.derrotas}D
-              </p>
-              {detalhe.descricao && (
-                <p className="mt-1 text-sm text-muted">{detalhe.descricao}</p>
-              )}
-            </div>
-          </div>
-          <ul className="mt-3 space-y-1">
-            {detalhe.membros.map((m) => (
-              <li key={m.profile_id} className="text-xs text-muted">
-                {m.display_name} · {m.papel.replace("_", " ")}
-              </li>
-            ))}
-          </ul>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {semClan && !detalhe.sou_membro && (
-              <>
-                {detalhe.solicitacao_pendente ? (
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    disabled={!!busyId}
-                    onClick={() =>
-                      void acaoClan({
-                        ...detalhe,
-                        membros: detalhe.membros_total,
-                        pontos: detalhe.pontos_temporada,
-                      })
-                    }
-                  >
-                    Cancelar pedido
-                  </Button>
-                ) : detalhe.membros_total >= detalhe.max_membros ? (
-                  <span className="text-xs font-bold text-muted">Clã cheio</span>
-                ) : detalhe.privacidade === "aberto" ? (
-                  <Button
-                    size="sm"
-                    disabled={!!busyId}
-                    onClick={() =>
-                      void acaoClan({
-                        ...detalhe,
-                        membros: detalhe.membros_total,
-                        pontos: detalhe.pontos_temporada,
-                        solicitacao_pendente: false,
-                      })
-                    }
-                  >
-                    Entrar no clã
-                  </Button>
-                ) : (
-                  <Button
-                    size="sm"
-                    disabled={!!busyId}
-                    onClick={() =>
-                      void acaoClan({
-                        ...detalhe,
-                        membros: detalhe.membros_total,
-                        pontos: detalhe.pontos_temporada,
-                        solicitacao_pendente: false,
-                      })
-                    }
-                  >
-                    Pedir entrada
-                  </Button>
-                )}
-              </>
-            )}
-            <Button size="sm" variant="outline" onClick={() => setDetalhe(null)}>
-              Fechar
-            </Button>
-          </div>
-        </Card>
-      )}
-
       {erro && <p className="text-xs text-red-400">{erro}</p>}
 
       {semClan && (
@@ -259,17 +163,15 @@ export function ClanExplorePanel({
       ) : (
         <div className="space-y-2">
           {lista.map((c) => (
-            <div key={c.id} className="block w-full">
-              <ClanExploreCard
-                clan={c}
-                semClan={semClan}
-                busy={busyId === c.id}
-                onVerDetalhe={() => void abrirDetalhe(c.id)}
-                onAction={async () => {
-                  await acaoClan(c);
-                }}
-              />
-            </div>
+            <ClanExploreCard
+              key={c.id}
+              clan={c}
+              semClan={semClan}
+              busy={busyId === c.id}
+              onAction={async () => {
+                await acaoClan(c);
+              }}
+            />
           ))}
         </div>
       )}

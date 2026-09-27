@@ -20,7 +20,8 @@ export type TipoNotificacao =
   | "generica"
   | "pedido_amizade"
   | "desafio_duelo"
-  | "mensagem";
+  | "mensagem"
+  | "sistema";
 
 export interface Profile {
   id: string;

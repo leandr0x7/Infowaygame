@@ -40,13 +40,13 @@ Os alunos podem escolher por qual assunto querem navegar dentro destas 7 trilhas
 ### Clãs (duelos entre clãs da escola)
 
 - **Tabelas:** `clans`, `clan_membros`, `clan_ranking_temporada`, `clan_duelo_registros`, `clan_solicitacoes`.
-- **Área:** `areas_app.chave = 'clan'` (bloqueada por padrão; liberação no Super Painel — todos ou usuários selecionados). Rota `/cla`.
-- **Campos do clã:** `nome`, `tag`, `avatar_url`, `descricao`, `privacidade` (`aberto` | `fechado`), `max_membros` (8 padrão).
+- **Área:** `areas_app.chave = 'clan'` (`modo_liberacao = todos`). Super Painel ainda pode bloquear. Rotas `/cla` e `/cla/[id]` (perfil do clã).
+- **Campos do clã:** `nome`, `tag`, `avatar_url`, `descricao`, `privacidade` (`aberto` | `fechado`), `max_membros` (**50** padrão, teto 80).
 - **Hierarquia (`clan_membros.papel`):** `lider` > `vice_lider` > `anciao` > `membro`. Líder edita clã e cargos; vice-líder+ expulsam abaixo; ancião+ aprovam pedidos.
 - **Entrada:** clã aberto → `clan_entrar`; fechado → `clan_solicitar_entrada` + aprovação (`clan_responder_solicitacao`).
 - **Pontuação:** só **vitórias em duelo 1x1** quando vencedor e perdedor estão em **clãs diferentes**. **+1 ponto** por vitória inter-clã na temporada ativa.
 - **RPCs:** `clan_criar`, `obter_meu_clan`, `clan_buscar`, `clan_obter`, `clan_entrar`, `clan_solicitar_entrada`, `clan_responder_solicitacao`, `clan_sair`, `clan_expulsar`, `clan_alterar_papel`, `clan_transferir_lideranca`, `clan_atualizar`, `listar_ranking_clans`. **Não** mistura com Competição/Arena PA.
-- **UI:** `/cla` → abas Meu clã · Explorar · Ranking · Criar (`ClanHub`).
+- **UI:** `/cla` (`ClanHub`) — card do seu clã (ou **Criar meu clã**), depois dois botões grandes **Explorar** e **Ranking**. Sem pílulas soltas nem botões duplicados. Ranking embaixo com pódio (1º–3º) e lista. Perfil `/cla/[id]` mostra descrição, privacidade, pontos e membros (link para `/perfil/[username]`). Explorar e Ranking abrem esse perfil.
 
 ### Modo Computador Online (estrutura de dados)
 
@@ -65,6 +65,7 @@ Os alunos podem escolher por qual assunto querem navegar dentro destas 7 trilhas
 - **Sino vermelho:** conta só tipos importantes — `ultrapassagem`, `mensagem`, `conquista`, `pedido_amizade`, `desafio_duelo`.
 - **Toast no topo:** mensagem, ultrapassagem e conquista aparecem na frente da tela (~4,5s). **Não** aparece em partida (`useIsInGameplay`). Pedido de amizade tem toast próprio; convite de duelo continua no modal.
 - **Lista `/notificacoes`:** importantes na lista principal. PA/moedas/ranking (`conquista_moedas`, `subiu_ranking`) e o resto ficam em **Pontos e avisos**, empilhados, com **Ver mais**. Abrir a página chama `marcar_todas_notificacoes_lidas` (o sino zera: quem entrou já viu o que estava lá).
+- **Aviso do sistema (`tipo = sistema`):** Super Painel `/painel/notificacoes` envia atualização/novidade (`painel_enviar_aviso`). Destino: `todos` | `alunos` | `professores`. Grava histórico em `painel_avisos` e um row em `notificacoes` por conta. Entra no sino vermelho, na lista principal e no toast do topo. Link opcional só caminho interno (`/aprender`). Teto 8 envios/hora. Só `is_painel_dev`. Não mistura com Arena nem `atividades`.
 
 ### PWA — aviso para instalar no celular
 
@@ -73,6 +74,8 @@ Os alunos podem escolher por qual assunto querem navegar dentro destas 7 trilhas
 - Quem **já instalou** não vê o aviso. Quem abre no navegador do celular e **ainda não instalou** vê o modal (`InstallAppPrompt`) no login e no app.
 - **Agora não** esconde só nesta sessão (`sessionStorage`). Na próxima abertura, o aviso volta se ainda não estiver instalado.
 - Não exibir durante Arena em foco, Word Online em edição nem `/jogo/*`.
+- **Safe area (iPhone):** `viewport-fit: cover` + `appleWebApp.statusBarStyle: black-translucent` pintam por baixo da barra de status. A barra de XP (`.top-stats-bar-slot`) e o `.safe-top` usam `env(safe-area-inset-top)` para o conteúdo não ficar escondido no iPhone SE / notch. A nav de baixo já usa `safe-area-inset-bottom`.
+- **Ícone da Arena (nav):** o atalho `/pratica` mostra a **patente atual** do jogador (`PatenteIcon` + PA/posição já carregados no `AppShell`), não o ícone de espadas.
 
 ### Tutoriais por área (primeira visita)
 

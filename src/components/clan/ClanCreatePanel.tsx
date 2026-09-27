@@ -45,8 +45,8 @@ export function ClanCreatePanel({ onCreated }: { onCreated: () => void }) {
     <Card>
       <h2 className="text-base font-bold">Criar clã</h2>
       <p className="mt-1 text-xs text-muted">
-        Você será o líder. Até 8 membros (expansível). Pontos vêm de duelos contra
-        outros clãs.
+        Você será o líder. Até 50 membros. Pontos vêm de duelos contra outros
+        clãs.
       </p>
 
       <form onSubmit={(e) => void submit(e)} className="mt-4 space-y-4">

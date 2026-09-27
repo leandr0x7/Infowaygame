@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/Input";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { ClanAvatar } from "@/components/clan/ClanAvatar";
 import { ClanAvatarPicker } from "@/components/clan/ClanAvatarPicker";
+import { ClanMemberLink } from "@/components/clan/ClanMemberLink";
 import {
   CLAN_PAPEL_LABEL,
   podeExpulsar,
@@ -276,10 +277,11 @@ export function ClanMyPanel({
               key={m.profile_id}
               className="flex flex-wrap items-center gap-2 rounded-xl border border-surface-border/60 px-3 py-2"
             >
-              <div className="min-w-0 flex-1">
-                <p className="text-sm font-medium">{m.display_name}</p>
-                <p className="text-[10px] text-muted">@{m.username}</p>
-              </div>
+              <ClanMemberLink
+                username={m.username}
+                displayName={m.display_name}
+                avatarUrl={m.avatar_url}
+              />
               <PapelBadge papel={m.papel} />
 
               {meuPapel === "lider" && m.papel !== "lider" && (

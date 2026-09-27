@@ -4,6 +4,31 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-27] — Área de clãs reorganizada
+- **O que foi alterado:** `ClanHub` saiu das pílulas + botões duplicados (Criar / Ver / Explorar / Ranking). Agora: card do seu clã ou «Criar meu clã», depois Explorar e Ranking em cards grandes. `ClanRankingPanel` com pódio e lista. Arquivos: `ClanHub.tsx`, `ClanRankingPanel.tsx`, `INFO_ARCH.md`.
+- **Por que foi alterado:** a tela estava bagunçada e pouco acessível no celular.
+- **Impacto no Sistema:** só UI. Precisa de deploy.
+
+## [2026-09-27] — Super Painel envia avisos (push in-app)
+- **O que foi alterado:** `/painel/notificacoes` com título, mensagem, público (todos/alunos/professores) e link interno. RPCs `painel_enviar_aviso`, `painel_listar_avisos`, `painel_contar_destinatarios_aviso`. Tipo `sistema` no sino, lista e toast. Histórico em `painel_avisos`. Arquivos: `20260927120000_painel_aviso_sistema_enum.sql`, `20260927121000_painel_avisos_sistema.sql`, `PainelAvisosView.tsx`, `painel-avisos.ts`, `importance.ts`, `INFO_ARCH.md`.
+- **Por que foi alterado:** mandar atualizações e novidades do app para os usuários sem misturar com Arena ou atividades.
+- **Impacto no Sistema:** migrations aplicadas no banco. Precisa de deploy do app. Teto 8 avisos/hora.
+
+## [2026-09-27] — Ícone da Arena é a patente do jogador
+- **O que foi alterado:** na nav de baixo, o atalho Arena deixou as espadas e passou a mostrar `PatenteIcon` da patente atual (PA + top 3). Arquivos: `BottomNav.tsx`, `INFO_ARCH.md`.
+- **Por que foi alterado:** o jogador vê o ranking atual no atalho da Arena, em vez do ícone genérico.
+- **Impacto no Sistema:** só UI. Precisa de deploy.
+
+## [2026-09-26] — Topo do app respeita a barra de status do iPhone
+- **O que foi alterado:** `.top-stats-bar-slot` ganhou `padding-top: env(safe-area-inset-top)`. Classe `.safe-top` (Arena em foco). Login/cadastro e header mobile do painel também afastam do notch. Toast de ofensiva desce junto. Arquivos: `globals.css`, `ArenaFocusShell.tsx`, `(auth)/layout.tsx`, `PanelSidebarLayout.tsx`, `StreakAlertToast.tsx`, `INFO_ARCH.md`.
+- **Por que foi alterado:** no iPhone pequeno (PWA / `viewport-fit: cover`) a barra de hora, bateria e sinal cobria XP, moedas e ofensiva.
+- **Impacto no Sistema:** só CSS/layout. Precisa de deploy. Sem migration.
+
+## [2026-09-26] — Área de clã liberada (até 50 membros)
+- **O que foi alterado:** `areas_app.clan` = `todos`. `max_membros` padrão 50. Perfil `/cla/[id]` com membros clicáveis para `/perfil/[username]`. Explorar e Ranking abrem o perfil. Arquivos: `20260926200000_clan_liberar_max_50.sql`, `cla/[id]/page.tsx`, `ClanExplorePanel`, `ClanRankingPanel`, `ClanMyPanel`, `INFO_ARCH.md`.
+- **Por que foi alterado:** ativar a área de clã com criação, entrada, cargos, ranking e perfil público. Guerra 10×10 fica para depois.
+- **Impacto no Sistema:** migration no banco (já aplicada). Precisa de deploy do app.
+
 ## [2026-09-25] — Sair do duelo dá vitória a quem ficou
 - **O que foi alterado:** `abandonar_duelo` finaliza a sala com `vencedor_id` de quem ficou (`abandonou_id` de quem saiu) e liquida a aposta. `responder_duelo` devolve `encerrado` em vez de erro. A UI mostra «Você venceu» sem «Erro ao registrar resposta». Arquivos: `20260925210000_duelo_abandono_vitoria.sql`, `ArenaDueloGame.tsx`, `ArenaDueloResult.tsx`, `useDueloWait.ts`.
 - **Por que foi alterado:** quem saía cancelava a sala; o outro tentava responder e travava no erro.

@@ -8,6 +8,7 @@ import {
   Check,
   CrossMark,
   Medal,
+  Rocket,
   Swords,
   MessageCircle,
   Trash2,
@@ -56,6 +57,13 @@ function isConquistaNotificacao(tipo: Notificacao["tipo"]): boolean {
   return tipo === "conquista" || tipo === "conquista_moedas";
 }
 
+function hrefSistemaNotificacao(n: Notificacao): string {
+  if (typeof n.data?.href === "string" && n.data.href.startsWith("/")) {
+    return n.data.href;
+  }
+  return "/notificacoes";
+}
+
 function NotifRow({
   n,
   onMarcarLida,
@@ -64,6 +72,7 @@ function NotifRow({
   onIrArena,
   onIrPerfil,
   onIrChat,
+  onIrSistema,
   respondendo,
   pedidoAceito,
 }: {
@@ -74,6 +83,7 @@ function NotifRow({
   onIrArena?: () => void;
   onIrPerfil?: () => void;
   onIrChat?: () => void;
+  onIrSistema?: () => void;
   respondendo?: boolean;
   pedidoAceito?: boolean;
 }) {
@@ -81,6 +91,8 @@ function NotifRow({
   const isDesafioDuelo = n.tipo === "desafio_duelo";
   const isConquista = isConquistaNotificacao(n.tipo);
   const isMensagem = n.tipo === "mensagem";
+  const isSistema = n.tipo === "sistema";
+  const sistemaHref = isSistema ? hrefSistemaNotificacao(n) : null;
   const amizadeId =
     isPedidoAmizade && typeof n.data?.amizade_id === "string"
       ? n.data.amizade_id
@@ -104,7 +116,9 @@ function NotifRow({
               ? onIrPerfil
               : isMensagem && onIrChat
                 ? onIrChat
-                : onMarcarLida
+                : isSistema && onIrSistema
+                  ? onIrSistema
+                  : onMarcarLida
           }
           className="flex flex-1 items-start gap-3 text-left min-w-0"
         >
@@ -213,6 +227,20 @@ function NotifRow({
           >
             <MessageCircle size={14} />
             Abrir conversa
+          </Button>
+        </div>
+      )}
+      {isSistema && onIrSistema && sistemaHref && sistemaHref !== "/notificacoes" && (
+        <div className="mt-3 pl-11">
+          <Button
+            type="button"
+            size="sm"
+            variant="duolingo"
+            onClick={onIrSistema}
+            className="gap-1"
+          >
+            <Rocket size={14} />
+            Abrir
           </Button>
         </div>
       )}
@@ -373,6 +401,12 @@ export default function NotificacoesPage() {
     router.push(hrefChatNotificacao(n));
   }
 
+  function handleIrSistema(n: Notificacao) {
+    void marcarLida(n.id);
+    const href = hrefSistemaNotificacao(n);
+    if (href !== "/notificacoes") router.push(href);
+  }
+
   const importantes = items.filter((n) => isNotificacaoImportante(n.tipo));
   const pontos = items.filter((n) => !isNotificacaoImportante(n.tipo));
 
@@ -426,6 +460,9 @@ export default function NotificacoesPage() {
                 }
                 onIrChat={
                   n.tipo === "mensagem" ? () => handleIrChat(n) : undefined
+                }
+                onIrSistema={
+                  n.tipo === "sistema" ? () => handleIrSistema(n) : undefined
                 }
                 respondendo={amizadeId !== null && respondendoId === amizadeId}
                 pedidoAceito={

@@ -3,8 +3,9 @@
 import { memo, type CSSProperties } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ClipboardList, GraduationCap, Swords, Users, User } from "@/lib/icons/game";
+import { ClipboardList, GraduationCap, Users, User } from "@/lib/icons/game";
 import { ClanNavItem } from "@/components/clan/ClanNavItem";
+import { PatenteIcon } from "@/components/gamification/PatenteIcon";
 import { useAtividadesBadge } from "@/hooks/useAtividadesBadge";
 import { useSounds } from "@/contexts/SoundsContext";
 import { getPatente } from "@/lib/gamification/patentes";
@@ -12,7 +13,7 @@ import { getPatente } from "@/lib/gamification/patentes";
 const navItems = [
   { href: "/atividades", label: "Atividades", icon: ClipboardList },
   { href: "/aprender", label: "Aprender", icon: GraduationCap },
-  { href: "/pratica", label: "Arena", icon: Swords },
+  { href: "/pratica", label: "Arena", icon: null },
   { href: "/amigos", label: "Amigos", icon: Users },
   { href: "/perfil", label: "Perfil", icon: User },
 ];
@@ -57,6 +58,8 @@ export const BottomNav = memo(function BottomNav({
               href={href}
               onClick={() => playTap()}
               tabIndex={hidden ? -1 : undefined}
+              aria-label={isArena ? `Arena — ${patenteArena.nome}` : undefined}
+              title={isArena ? patenteArena.nome : undefined}
               className={`relative flex min-w-[52px] flex-col items-center justify-center gap-0.5 rounded-xl px-2 py-1.5 sm:min-w-[60px] sm:px-3 ${
                 active && !isArena
                   ? "text-foreground"
@@ -66,22 +69,20 @@ export const BottomNav = memo(function BottomNav({
               }`}
             >
               <span
-                className={`relative flex h-[22px] w-[22px] items-center justify-center ${
+                className={`relative flex h-[26px] w-[26px] items-center justify-center ${
                   isArena ? "arena-nav-icon-glow" : ""
                 }`}
                 style={isArena ? patenteStyle : undefined}
               >
-                <Icon
-                  size={22}
-                  strokeWidth={2.5}
-                  className={
-                    isArena
-                      ? patenteArena.iconClass
-                      : active
-                        ? "text-accent"
-                        : ""
-                  }
-                />
+                {isArena ? (
+                  <PatenteIcon patente={patenteArena} size="sm" />
+                ) : Icon ? (
+                  <Icon
+                    size={22}
+                    strokeWidth={2.5}
+                    className={active ? "text-accent" : ""}
+                  />
+                ) : null}
                 {showBadge && (
                   <span className="absolute -top-1.5 -right-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[9px] font-bold text-white">
                     {atividadesConcluidas > 99 ? "99+" : atividadesConcluidas}

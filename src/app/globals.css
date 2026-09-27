@@ -10,6 +10,8 @@
   --accent-hover: #8b7ae8;
   --bottom-nav-height: 4.75rem;
   --top-stats-bar-height: 3.25rem;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 @theme inline {
@@ -67,7 +69,12 @@ body {
 }
 
 .safe-bottom {
-  padding-bottom: env(safe-area-inset-bottom, 0);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* iPhone notch / status bar — viewport-fit:cover + PWA black-translucent */
+.safe-top {
+  padding-top: max(1rem, env(safe-area-inset-top, 0px));
 }
 
 /*
@@ -135,8 +142,10 @@ body.keyboard-open .app-main-with-nav {
 }
 
 .top-stats-bar-slot {
-  min-height: var(--top-stats-bar-height);
+  min-height: calc(var(--top-stats-bar-height) + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
   flex-shrink: 0;
+  background: var(--background);
 }
 
 .app-main-with-nav {

@@ -46,6 +46,11 @@ const MODULES = [
     desc: "Buscar alunos e alterar pontos da temporada no ranking.",
   },
   {
+    href: "/painel/notificacoes",
+    title: "Push / avisos",
+    desc: "Mandar atualização ou novidade para o sino e o toast dos usuários.",
+  },
+  {
     href: "/professor",
     title: "Painel Professor",
     desc: "Abrir a área de professor (atalho).",
