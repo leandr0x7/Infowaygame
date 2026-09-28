@@ -27,6 +27,7 @@ export function ClanAvatar({
         fill
         className="object-cover"
         sizes={`${dim}px`}
+        unoptimized
       />
     </span>
   );

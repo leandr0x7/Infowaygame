@@ -11,6 +11,7 @@ import {
   Swords,
   Trophy,
   UserPlus,
+  Users,
   type AppIcon,
 } from "@/lib/icons/game";
 import type { TipoNotificacao } from "@/types/database";
@@ -27,6 +28,7 @@ const ICON_BY_TIPO: Record<
   conquista_moedas: { Icon: Coins, className: "text-yellow-400" },
   generica: { Icon: Bell, className: "text-muted" },
   pedido_amizade: { Icon: UserPlus, className: "text-sky-400" },
+  convite_clan: { Icon: Users, className: "text-amber-400" },
   desafio_duelo: { Icon: Swords, className: "text-purple-400" },
   mensagem: { Icon: MessageCircle, className: "text-accent" },
   sistema: { Icon: Rocket, className: "text-accent" },

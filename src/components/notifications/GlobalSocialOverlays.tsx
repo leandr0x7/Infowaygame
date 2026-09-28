@@ -29,6 +29,7 @@ function hrefNotificacao(n: Notificacao): string {
   }
   if (n.tipo === "conquista") return "/perfil#conquistas";
   if (n.tipo === "ultrapassagem") return "/pratica";
+  if (n.tipo === "convite_clan") return "/notificacoes";
   return "/notificacoes";
 }
 
@@ -91,7 +92,9 @@ export function GlobalSocialOverlays() {
     return (
       items.find(
         (n) =>
-          n.tipo === "pedido_amizade" && !n.lida && n.id !== toastDismissedId
+          (n.tipo === "pedido_amizade" || n.tipo === "convite_clan") &&
+          !n.lida &&
+          n.id !== toastDismissedId
       ) ?? null
     );
   }, [items, toastDismissedId, inGameplay]);

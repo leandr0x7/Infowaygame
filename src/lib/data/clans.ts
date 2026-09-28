@@ -229,3 +229,68 @@ export async function atualizarClan(
   if (error) rpcError(error);
   return data;
 }
+
+export type ClanEstadoConvitePerfil = {
+  sou_eu: boolean;
+  tenho_clan: boolean;
+  alvo_no_clan: boolean;
+  mesmo_clan: boolean;
+  convite_pendente_id: string | null;
+  pode_convidar: boolean;
+};
+
+export type ClanAmigoParaConvidar = {
+  id: string;
+  username: string;
+  display_name: string;
+  avatar_url: string | null;
+  ja_em_clan: boolean;
+  mesmo_clan: boolean;
+  convite_pendente_id: string | null;
+};
+
+export async function estadoConviteClanPerfil(
+  supabase: SupabaseClient,
+  profileId: string
+) {
+  const { data, error } = await supabase.rpc("clan_estado_convite_perfil", {
+    p_profile_id: profileId,
+  });
+  if (error) rpcError(error);
+  return data as ClanEstadoConvitePerfil;
+}
+
+export async function listarAmigosParaConvidarClan(supabase: SupabaseClient) {
+  const { data, error } = await supabase.rpc("clan_listar_amigos_para_convidar");
+  if (error) rpcError(error);
+  return (data as ClanAmigoParaConvidar[]) ?? [];
+}
+
+export async function convidarParaClan(supabase: SupabaseClient, profileId: string) {
+  const { data, error } = await supabase.rpc("clan_convidar", {
+    p_profile_id: profileId,
+  });
+  if (error) rpcError(error);
+  return data as { ok: boolean; convite_id: string; clan_id: string };
+}
+
+export async function cancelarConviteClan(supabase: SupabaseClient, conviteId: string) {
+  const { data, error } = await supabase.rpc("clan_cancelar_convite", {
+    p_convite_id: conviteId,
+  });
+  if (error) rpcError(error);
+  return data as { ok: boolean };
+}
+
+export async function responderConviteClan(
+  supabase: SupabaseClient,
+  conviteId: string,
+  aceitar: boolean
+) {
+  const { data, error } = await supabase.rpc("clan_responder_convite", {
+    p_convite_id: conviteId,
+    p_aceitar: aceitar,
+  });
+  if (error) rpcError(error);
+  return data as { ok: boolean; status: "aceito" | "recusado" };
+}

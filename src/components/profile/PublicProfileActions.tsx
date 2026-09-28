@@ -2,12 +2,18 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { UserPlus, UserCheck, Clock, Swords, MessageCircle } from "@/lib/icons/game";
+import { UserPlus, UserCheck, Clock, Swords, MessageCircle, Users } from "@/lib/icons/game";
 import { UserMinus } from "lucide-react";
 import { buildAmigosChatUrl } from "@/lib/social/chat-url";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import {
+  cancelarConviteClan,
+  convidarParaClan,
+  estadoConviteClanPerfil,
+  type ClanEstadoConvitePerfil,
+} from "@/lib/data/clans";
 
 interface PublicProfileActionsProps {
   profileId: string;
@@ -29,6 +35,8 @@ export function PublicProfileActions({
   const [amizadeId, setAmizadeId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState(false);
+  const [clanBusy, setClanBusy] = useState(false);
+  const [clanEstado, setClanEstado] = useState<ClanEstadoConvitePerfil | null>(null);
   const [msg, setMsg] = useState("");
 
   useEffect(() => {
@@ -50,13 +58,16 @@ export function PublicProfileActions({
         return;
       }
 
-      const { data: rows } = await supabase
-        .from("amizades")
-        .select("id, status, usuario_envio_id, usuario_recebe_id")
-        .or(
-          `and(usuario_envio_id.eq.${user.id},usuario_recebe_id.eq.${profileId}),and(usuario_envio_id.eq.${profileId},usuario_recebe_id.eq.${user.id})`
-        )
-        .limit(1);
+      const [{ data: rows }, clanRes] = await Promise.all([
+        supabase
+          .from("amizades")
+          .select("id, status, usuario_envio_id, usuario_recebe_id")
+          .or(
+            `and(usuario_envio_id.eq.${user.id},usuario_recebe_id.eq.${profileId}),and(usuario_envio_id.eq.${profileId},usuario_recebe_id.eq.${user.id})`
+          )
+          .limit(1),
+        estadoConviteClanPerfil(supabase, profileId).catch(() => null),
+      ]);
 
       const row = rows?.[0];
       if (!cancelled) {
@@ -65,6 +76,7 @@ export function PublicProfileActions({
         else if (row.usuario_envio_id === user.id) setState("pending_sent");
         else setState("pending_received");
         setAmizadeId(row?.id ?? null);
+        setClanEstado(clanRes);
         setLoading(false);
       }
     }
@@ -138,7 +150,48 @@ export function PublicProfileActions({
     setMsg(`${displayName} foi removido dos amigos.`);
   }
 
+  async function handleConvidarClan() {
+    setClanBusy(true);
+    setMsg("");
+    const client = createClient();
+    try {
+      const res = await convidarParaClan(client, profileId);
+      setClanEstado((prev) =>
+        prev
+          ? { ...prev, pode_convidar: false, convite_pendente_id: res.convite_id }
+          : prev
+      );
+      setMsg(`Convite enviado para ${displayName}.`);
+    } catch (e) {
+      setMsg(e instanceof Error ? e.message : "Não foi possível convidar.");
+    } finally {
+      setClanBusy(false);
+    }
+  }
+
+  async function handleCancelarConviteClan() {
+    if (!clanEstado?.convite_pendente_id) return;
+    setClanBusy(true);
+    setMsg("");
+    const client = createClient();
+    try {
+      await cancelarConviteClan(client, clanEstado.convite_pendente_id);
+      setClanEstado((prev) =>
+        prev ? { ...prev, pode_convidar: true, convite_pendente_id: null } : prev
+      );
+      setMsg("Convite cancelado.");
+    } catch (e) {
+      setMsg(e instanceof Error ? e.message : "Não foi possível cancelar.");
+    } finally {
+      setClanBusy(false);
+    }
+  }
+
   if (loading || state === "self") return null;
+
+  const mostrarConviteClan =
+    clanEstado &&
+    (clanEstado.pode_convidar || Boolean(clanEstado.convite_pendente_id));
 
   return (
     <Card className="mb-4 space-y-3 p-4">
@@ -229,6 +282,35 @@ export function PublicProfileActions({
               Aceitar
             </Button>
           </div>
+        </div>
+      )}
+      {mostrarConviteClan && clanEstado?.pode_convidar && (
+        <Button
+          type="button"
+          variant="outline"
+          className="w-full gap-2"
+          disabled={clanBusy}
+          onClick={() => void handleConvidarClan()}
+        >
+          <Users size={18} />
+          Convidar para o clã
+        </Button>
+      )}
+      {mostrarConviteClan && clanEstado?.convite_pendente_id && (
+        <div className="space-y-2">
+          <div className="flex items-center justify-center gap-2 text-sm text-muted py-1">
+            <Clock size={16} />
+            Convite do clã enviado
+          </div>
+          <Button
+            type="button"
+            variant="ghost"
+            className="w-full gap-2 text-red-400 hover:text-red-300"
+            disabled={clanBusy}
+            onClick={() => void handleCancelarConviteClan()}
+          >
+            Cancelar convite
+          </Button>
         </div>
       )}
       {msg && <p className="text-xs text-center text-muted">{msg}</p>}

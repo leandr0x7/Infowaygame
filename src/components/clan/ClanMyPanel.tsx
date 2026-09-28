@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Crown, Shield, UserMinus, Settings } from "lucide-react";
+import { Crown, Shield, UserMinus, Settings, UserPlus } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
@@ -10,6 +10,7 @@ import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { ClanAvatar } from "@/components/clan/ClanAvatar";
 import { ClanAvatarPicker } from "@/components/clan/ClanAvatarPicker";
 import { ClanMemberLink } from "@/components/clan/ClanMemberLink";
+import { ClanInviteFriendsSheet } from "@/components/clan/ClanInviteFriendsSheet";
 import {
   CLAN_PAPEL_LABEL,
   podeExpulsar,
@@ -66,6 +67,7 @@ export function ClanMyPanel({
   const [busy, setBusy] = useState<string | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const [confirmSair, setConfirmSair] = useState(false);
+  const [inviteOpen, setInviteOpen] = useState(false);
 
   async function salvarConfig() {
     setBusy("save");
@@ -179,6 +181,9 @@ export function ClanMyPanel({
         </div>
 
         <div className="mt-3 flex flex-wrap gap-2">
+          <Button size="sm" onClick={() => setInviteOpen(true)}>
+            <UserPlus size={14} className="mr-1" /> Convidar para o clã
+          </Button>
           {meuPapel === "lider" && (
             <Button size="sm" variant="outline" onClick={() => setAdminOpen((v) => !v)}>
               <Settings size={14} className="mr-1" /> Configurações
@@ -333,6 +338,8 @@ export function ClanMyPanel({
       </Card>
 
       {erro && <p className="text-xs text-red-400">{erro}</p>}
+
+      <ClanInviteFriendsSheet open={inviteOpen} onClose={() => setInviteOpen(false)} />
 
       <ConfirmDialog
         open={confirmSair}

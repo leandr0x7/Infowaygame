@@ -39,14 +39,14 @@ Os alunos podem escolher por qual assunto querem navegar dentro destas 7 trilhas
 
 ### Clãs (duelos entre clãs da escola)
 
-- **Tabelas:** `clans`, `clan_membros`, `clan_ranking_temporada`, `clan_duelo_registros`, `clan_solicitacoes`.
+- **Tabelas:** `clans`, `clan_membros`, `clan_ranking_temporada`, `clan_duelo_registros`, `clan_solicitacoes`, `clan_convites`.
 - **Área:** `areas_app.chave = 'clan'` (`modo_liberacao = todos`). Super Painel ainda pode bloquear. Rotas `/cla` e `/cla/[id]` (perfil do clã).
 - **Campos do clã:** `nome`, `tag`, `avatar_url`, `descricao`, `privacidade` (`aberto` | `fechado`), `max_membros` (**50** padrão, teto 80).
 - **Hierarquia (`clan_membros.papel`):** `lider` > `vice_lider` > `anciao` > `membro`. Líder edita clã e cargos; vice-líder+ expulsam abaixo; ancião+ aprovam pedidos.
-- **Entrada:** clã aberto → `clan_entrar`; fechado → `clan_solicitar_entrada` + aprovação (`clan_responder_solicitacao`).
+- **Entrada:** clã aberto → `clan_entrar`; fechado → `clan_solicitar_entrada` + aprovação (`clan_responder_solicitacao`). **Convite:** qualquer membro chama com `clan_convidar` (perfil público ou lista de amigos na aba do clã). O convidado aceita ou recusa em `/notificacoes` (`clan_responder_convite`). Tipo `convite_clan`. Quem já está em clã não recebe. Teto 40 convites pendentes por clã.
 - **Pontuação:** só **vitórias em duelo 1x1** quando vencedor e perdedor estão em **clãs diferentes**. **+1 ponto** por vitória inter-clã na temporada ativa.
-- **RPCs:** `clan_criar`, `obter_meu_clan`, `clan_buscar`, `clan_obter`, `clan_entrar`, `clan_solicitar_entrada`, `clan_responder_solicitacao`, `clan_sair`, `clan_expulsar`, `clan_alterar_papel`, `clan_transferir_lideranca`, `clan_atualizar`, `listar_ranking_clans`. **Não** mistura com Competição/Arena PA.
-- **UI:** `/cla` (`ClanHub`) — card do seu clã (ou **Criar meu clã**), depois dois botões grandes **Explorar** e **Ranking**. Sem pílulas soltas nem botões duplicados. Ranking embaixo com pódio (1º–3º) e lista. Perfil `/cla/[id]` mostra descrição, privacidade, pontos e membros (link para `/perfil/[username]`). Explorar e Ranking abrem esse perfil.
+- **RPCs:** `clan_criar`, `obter_meu_clan`, `clan_buscar`, `clan_obter`, `clan_entrar`, `clan_solicitar_entrada`, `clan_responder_solicitacao`, `clan_sair`, `clan_expulsar`, `clan_alterar_papel`, `clan_transferir_lideranca`, `clan_atualizar`, `listar_ranking_clans`, `clan_convidar`, `clan_estado_convite_perfil`, `clan_listar_amigos_para_convidar`, `clan_cancelar_convite`, `clan_responder_convite`. **Não** mistura com Competição/Arena PA.
+- **UI:** `/cla` (`ClanHub`) — card do seu clã (ou **Criar meu clã**), depois dois botões grandes **Explorar** e **Ranking**. Sem pílulas soltas nem botões duplicados. Ranking embaixo com pódio (1º–3º) e lista. Perfil `/cla/[id]` mostra descrição, privacidade, pontos e membros (link para `/perfil/[username]`). Explorar e Ranking abrem esse perfil. Emblemas em `/public/clans`: só retratos pintados PNG no seletor (**Criaturas** e **Emblemas**). SVGs antigos continuam no disco para clãs que já tinham escolhido vetor. `obter_meu_clan` e `clan_obter` são **VOLATILE** porque chamam `clan_garantir_ranking` (INSERT) — STABLE abria transação read-only e quebrava a criação. No perfil de outro aluno: **Convidar para o clã**. Na aba do seu clã: o mesmo botão abre a lista de amigos.
 
 ### Modo Computador Online (estrutura de dados)
 
@@ -62,8 +62,8 @@ Os alunos podem escolher por qual assunto querem navegar dentro destas 7 trilhas
 ### Notificações (sino + toast)
 
 - **Tipo `mensagem`:** INSERT em `mensagens_amigos` dispara `trg_notificar_mensagem_amigo`. Agrupa por remetente enquanto estiver não lida. Abrir o chat chama `marcar_notificacoes_mensagem_lidas`.
-- **Sino vermelho:** conta só tipos importantes — `ultrapassagem`, `mensagem`, `conquista`, `pedido_amizade`, `desafio_duelo`.
-- **Toast no topo:** mensagem, ultrapassagem e conquista aparecem na frente da tela (~4,5s). **Não** aparece em partida (`useIsInGameplay`). Pedido de amizade tem toast próprio; convite de duelo continua no modal.
+- **Sino vermelho:** conta só tipos importantes — `ultrapassagem`, `mensagem`, `conquista`, `pedido_amizade`, `desafio_duelo`, `sistema`, `convite_clan`.
+- **Toast no topo:** mensagem, ultrapassagem e conquista aparecem na frente da tela (~4,5s). **Não** aparece em partida (`useIsInGameplay`). Pedido de amizade e convite de clã têm toast próprio (abre `/notificacoes`); convite de duelo continua no modal.
 - **Lista `/notificacoes`:** importantes na lista principal. PA/moedas/ranking (`conquista_moedas`, `subiu_ranking`) e o resto ficam em **Pontos e avisos**, empilhados, com **Ver mais**. Abrir a página chama `marcar_todas_notificacoes_lidas` (o sino zera: quem entrou já viu o que estava lá).
 - **Aviso do sistema (`tipo = sistema`):** Super Painel `/painel/notificacoes` envia atualização/novidade (`painel_enviar_aviso`). Destino: `todos` | `alunos` | `professores`. Grava histórico em `painel_avisos` e um row em `notificacoes` por conta. Entra no sino vermelho, na lista principal e no toast do topo. Link opcional só caminho interno (`/aprender`). Teto 8 envios/hora. Só `is_painel_dev`. Não mistura com Arena nem `atividades`.
 

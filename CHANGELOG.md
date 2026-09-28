@@ -4,6 +4,31 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-28] — Emblemas de clã todos pintados
+- **O que foi alterado:** os SVGs saíram do seletor. Escudos, armas, elmo, coroa, caveira, torre, sol, lua, runa etc. viraram PNG no mesmo padrão das criaturas (`public/clans/clan-real-*.png`, 54 retratos). `clan-avatars.ts` só lista PNG. SVGs antigos ficam no disco.
+- **Por que foi alterado:** o seletor misturava vetor com retrato realista; o pedido era o mesmo padrão de imagem para todos.
+- **Impacto no Sistema:** só arquivos estáticos + picker. Precisa de deploy. Clã que já usava SVG continua mostrando o vetor até trocar o avatar.
+
+## [2026-09-28] — Avatares pintados de clã (criaturas)
+- **O que foi alterado:** 16 retratos PNG estilo jogo (leão, morcego, dragão, lobo, tigre, fênix, kraken…) em `public/clans/clan-real-*.png`. O seletor ganhou seção **Criaturas** (pintados) e **Emblemas** (SVG). Padrão ao criar clã: leão pintado. Arquivos: `clan-avatars.ts`, `ClanAvatarPicker.tsx`.
+- **Por que foi alterado:** os SVGs eram ícones vetoriais; o pedido era retrato gamer mais realista, tipo leão/morcego/dragão.
+- **Impacto no Sistema:** só arquivos estáticos + picker. Precisa de deploy. Clãs antigos com SVG continuam iguais.
+
+## [2026-09-28] — Mais emblemas de clã
+- **O que foi alterado:** +32 avatares em `public/clans` (urso, corvo, touro, grifo, pantera, espartano, escudo verde/azul, arco, lança, tridente, tocha, âncora, vulcão, runa, grimório…). Lista em `clan-avatars.ts`.
+- **Por que foi alterado:** o seletor de clã tinha poucos emblemas de guerra.
+- **Impacto no Sistema:** só arquivos estáticos + picker. Precisa de deploy. Clãs já criados não mudam sozinhos.
+
+## [2026-09-28] — Convite para o clã
+- **O que foi alterado:** tabela `clan_convites` + tipo `convite_clan`. Qualquer membro convida pelo perfil (`/perfil/[username]`) ou pela lista de amigos na aba do clã. O convidado aceita ou recusa no sino/lista. RPCs `clan_convidar`, `clan_estado_convite_perfil`, `clan_listar_amigos_para_convidar`, `clan_cancelar_convite`, `clan_responder_convite`. Arquivos: `20260928120000_clan_convite_enum.sql`, `20260928121000_clan_convites.sql`, `clans.ts`, `PublicProfileActions.tsx`, `ClanMyPanel.tsx`, `ClanInviteFriendsSheet.tsx`, `notificacoes/page.tsx`, `INFO_ARCH.md`.
+- **Por que foi alterado:** o dono do clã precisava chamar gente pelo ranking e pelos amigos, e quem recebia precisava aceitar ou recusar.
+- **Impacto no Sistema:** migrations aplicadas no banco. Precisa de deploy do app. Quem já está em um clã não recebe convite.
+
+## [2026-09-27] — Criar clã e emblemas de guerra
+- **O que foi alterado:** `obter_meu_clan` e `clan_obter` passaram a VOLATILE (chamam `clan_garantir_ranking`, que faz INSERT). 21 emblemas de guilda em `public/clans` (escudo, espadas, elmo, lobo, dragão, fênix…). Arquivos: `20260927210000_clan_obter_volatile.sql`, `clan-avatars.ts`, `ClanAvatarPicker.tsx`.
+- **Por que foi alterado:** criar clã falhava com «cannot execute INSERT in a read-only transaction». Os avatares antigos (DiceBear) não tinham cara de guerra de clã.
+- **Impacto no Sistema:** migration aplicada no banco. Precisa de deploy do app para os emblemas novos.
+
 ## [2026-09-27] — Área de clãs reorganizada
 - **O que foi alterado:** `ClanHub` saiu das pílulas + botões duplicados (Criar / Ver / Explorar / Ranking). Agora: card do seu clã ou «Criar meu clã», depois Explorar e Ranking em cards grandes. `ClanRankingPanel` com pódio e lista. Arquivos: `ClanHub.tsx`, `ClanRankingPanel.tsx`, `INFO_ARCH.md`.
 - **Por que foi alterado:** a tela estava bagunçada e pouco acessível no celular.

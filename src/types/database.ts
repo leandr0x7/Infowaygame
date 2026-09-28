@@ -21,7 +21,8 @@ export type TipoNotificacao =
   | "pedido_amizade"
   | "desafio_duelo"
   | "mensagem"
-  | "sistema";
+  | "sistema"
+  | "convite_clan";
 
 export interface Profile {
   id: string;

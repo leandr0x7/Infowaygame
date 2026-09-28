@@ -22,6 +22,8 @@ import { Button } from "@/components/ui/Button";
 import type { Notificacao } from "@/types/database";
 import { isNotificacaoImportante } from "@/lib/notifications/importance";
 import { buildAmigosChatUrl } from "@/lib/social/chat-url";
+import { responderConviteClan } from "@/lib/data/clans";
+import { createClient } from "@/lib/supabase/client";
 
 function tempoRelativo(iso: string): string {
   const diff = Date.now() - new Date(iso).getTime();
@@ -36,9 +38,17 @@ function tempoRelativo(iso: string): string {
 
 function pedidoJaAceito(n: Notificacao, aceitosLocais: Set<string>): boolean {
   if (n.data?.respondido === "aceito") return true;
-  const amizadeId =
-    typeof n.data?.amizade_id === "string" ? n.data.amizade_id : null;
-  return amizadeId ? aceitosLocais.has(amizadeId) : false;
+  if (n.tipo === "pedido_amizade") {
+    const amizadeId =
+      typeof n.data?.amizade_id === "string" ? n.data.amizade_id : null;
+    return amizadeId ? aceitosLocais.has(amizadeId) : false;
+  }
+  if (n.tipo === "convite_clan") {
+    const conviteId =
+      typeof n.data?.convite_id === "string" ? n.data.convite_id : null;
+    return conviteId ? aceitosLocais.has(conviteId) : false;
+  }
+  return false;
 }
 
 function hrefConquistaNotificacao(n: Notificacao): string {
@@ -69,6 +79,7 @@ function NotifRow({
   onMarcarLida,
   onExcluir,
   onResponderAmizade,
+  onResponderConviteClan,
   onIrArena,
   onIrPerfil,
   onIrChat,
@@ -80,6 +91,7 @@ function NotifRow({
   onMarcarLida: () => void;
   onExcluir: () => void;
   onResponderAmizade?: (amizadeId: string, aceitar: boolean) => void;
+  onResponderConviteClan?: (conviteId: string, aceitar: boolean) => void;
   onIrArena?: () => void;
   onIrPerfil?: () => void;
   onIrChat?: () => void;
@@ -88,6 +100,7 @@ function NotifRow({
   pedidoAceito?: boolean;
 }) {
   const isPedidoAmizade = n.tipo === "pedido_amizade";
+  const isConviteClan = n.tipo === "convite_clan";
   const isDesafioDuelo = n.tipo === "desafio_duelo";
   const isConquista = isConquistaNotificacao(n.tipo);
   const isMensagem = n.tipo === "mensagem";
@@ -96,6 +109,10 @@ function NotifRow({
   const amizadeId =
     isPedidoAmizade && typeof n.data?.amizade_id === "string"
       ? n.data.amizade_id
+      : null;
+  const conviteClanId =
+    isConviteClan && typeof n.data?.convite_id === "string"
+      ? n.data.convite_id
       : null;
 
   return (
@@ -177,6 +194,48 @@ function NotifRow({
                 variant="duolingo"
                 disabled={respondendo}
                 onClick={() => onResponderAmizade(amizadeId, true)}
+                className="gap-1"
+              >
+                <Check size={14} />
+                Aceitar
+              </Button>
+            </>
+          )}
+        </div>
+      )}
+
+      {isConviteClan && conviteClanId && onResponderConviteClan && (
+        <div className="mt-3 flex gap-2 pl-11">
+          {pedidoAceito ? (
+            <Button
+              type="button"
+              size="sm"
+              variant="ghost"
+              disabled
+              className="gap-1 text-accent font-semibold"
+            >
+              <Check size={14} />
+              Convite aceito
+            </Button>
+          ) : (
+            <>
+              <Button
+                type="button"
+                size="sm"
+                variant="ghost"
+                disabled={respondendo}
+                onClick={() => onResponderConviteClan(conviteClanId, false)}
+                className="gap-1 text-muted"
+              >
+                <CrossMark size={14} />
+                Recusar
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                variant="duolingo"
+                disabled={respondendo}
+                onClick={() => onResponderConviteClan(conviteClanId, true)}
                 className="gap-1"
               >
                 <Check size={14} />
@@ -351,6 +410,7 @@ export default function NotificacoesPage() {
   const router = useRouter();
   const [respondendoId, setRespondendoId] = useState<string | null>(null);
   const [aceitosLocais, setAceitosLocais] = useState<Set<string>>(new Set());
+  const [erroAcao, setErroAcao] = useState<string | null>(null);
 
   useEffect(() => {
     if (loading || !anyUnread) return;
@@ -371,6 +431,27 @@ export default function NotificacoesPage() {
         if (notif) await excluirNotificacao(notif.id);
       }
       await refetch();
+    }
+    setRespondendoId(null);
+  }
+
+  async function handleResponderConviteClan(conviteId: string, aceitar: boolean) {
+    setRespondendoId(conviteId);
+    setErroAcao(null);
+    const supabase = createClient();
+    try {
+      await responderConviteClan(supabase, conviteId, aceitar);
+      if (aceitar) {
+        setAceitosLocais((prev) => new Set(prev).add(conviteId));
+      } else {
+        const notif = items.find(
+          (n) => n.tipo === "convite_clan" && n.data?.convite_id === conviteId
+        );
+        if (notif) await excluirNotificacao(notif.id);
+      }
+      await refetch();
+    } catch (e) {
+      setErroAcao(e instanceof Error ? e.message : "Não foi possível responder");
     }
     setRespondendoId(null);
   }
@@ -421,6 +502,7 @@ export default function NotificacoesPage() {
         Voltar
       </button>
       <h1 className="text-xl font-bold">Notificações</h1>
+      {erroAcao ? <p className="text-sm text-red-400">{erroAcao}</p> : null}
 
       {loading ? (
         <p className="text-center text-muted py-8">Carregando...</p>
@@ -440,6 +522,12 @@ export default function NotificacoesPage() {
               typeof n.data?.amizade_id === "string"
                 ? n.data.amizade_id
                 : null;
+            const conviteClanId =
+              n.tipo === "convite_clan" &&
+              typeof n.data?.convite_id === "string"
+                ? n.data.convite_id
+                : null;
+            const acaoId = amizadeId ?? conviteClanId;
 
             return (
               <NotifRow
@@ -448,6 +536,7 @@ export default function NotificacoesPage() {
                 onMarcarLida={() => marcarLida(n.id)}
                 onExcluir={() => excluirNotificacao(n.id)}
                 onResponderAmizade={handleResponderAmizade}
+                onResponderConviteClan={handleResponderConviteClan}
                 onIrArena={
                   n.tipo === "desafio_duelo"
                     ? () => handleIrArena(n)
@@ -464,9 +553,9 @@ export default function NotificacoesPage() {
                 onIrSistema={
                   n.tipo === "sistema" ? () => handleIrSistema(n) : undefined
                 }
-                respondendo={amizadeId !== null && respondendoId === amizadeId}
+                respondendo={acaoId !== null && respondendoId === acaoId}
                 pedidoAceito={
-                  n.tipo === "pedido_amizade"
+                  n.tipo === "pedido_amizade" || n.tipo === "convite_clan"
                     ? pedidoJaAceito(n, aceitosLocais)
                     : false
                 }
