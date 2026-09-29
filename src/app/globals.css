@@ -132,13 +132,13 @@ body.keyboard-open .app-main-with-nav {
   padding-bottom: 0.75rem;
 }
 
-/* Input + Enviar do chat: colados na base da área visível (acima do teclado) */
+/* Input + Enviar do chat: fixos na viewport, `bottom` sobe com o teclado */
 .chat-composer-dock {
   position: fixed;
   left: 0;
   right: 0;
-  z-index: 60;
-  bottom: auto;
+  z-index: 80;
+  bottom: 0;
 }
 
 .top-stats-bar-slot {

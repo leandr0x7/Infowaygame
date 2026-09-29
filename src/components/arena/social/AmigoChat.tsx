@@ -13,8 +13,7 @@ import {
 } from "@/lib/social/chat-time";
 import {
   captureChatKeyboardBaseline,
-  KEYBOARD_FIELD_GAP,
-  useChatComposerTop,
+  useChatComposerBottom,
   useChatKeyboardLift,
 } from "@/hooks/useKeyboardOpen";
 import type { AmigoComRanking } from "@/types/arena-duelo";
@@ -103,11 +102,10 @@ export function AmigoChat({
   const isInitialScrollRef = useRef(true);
   const [inputFocused, setInputFocused] = useState(false);
   const [touchUi, setTouchUi] = useState(false);
-  const [composerH, setComposerH] = useState(64);
   const keyboardLift = useChatKeyboardLift(inputFocused);
   const composing = inputFocused && (touchUi || keyboardLift > 24);
   const docked = composing;
-  const composerTop = useChatComposerTop(docked, composerH);
+  const composerBottom = useChatComposerBottom(docked);
   const mensagensByAmigoRef = useRef(mensagensByAmigo);
   mensagensByAmigoRef.current = mensagensByAmigo;
   const onMessagesReadRef = useRef(onMessagesRead);
@@ -336,17 +334,6 @@ export function AmigoChat({
   }, [composing, onComposingChange]);
 
   useEffect(() => {
-    if (!docked) return;
-    const el = composerRef.current;
-    if (!el) return;
-    const syncH = () => setComposerH(el.offsetHeight || 64);
-    syncH();
-    const ro = new ResizeObserver(syncH);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [docked]);
-
-  useEffect(() => {
     if (!stickToBottomRef.current && !isInitialScrollRef.current) return;
     const behavior: ScrollBehavior = isInitialScrollRef.current
       ? "auto"
@@ -479,53 +466,8 @@ export function AmigoChat({
     );
 
   const composerStyle: CSSProperties | undefined = docked
-    ? composerTop != null
-      ? { top: composerTop }
-      : { bottom: Math.max(keyboardLift, 0) + KEYBOARD_FIELD_GAP }
+    ? { bottom: composerBottom }
     : undefined;
-
-  const composer = (
-    <form
-      ref={composerRef}
-      onSubmit={enviar}
-      className={
-        docked
-          ? "chat-composer-dock mx-auto flex w-full max-w-lg gap-2 border-t border-surface-border bg-background px-4 py-3"
-          : "flex shrink-0 gap-2 border-t border-surface-border bg-background p-3"
-      }
-      style={composerStyle}
-    >
-      <input
-        ref={inputRef}
-        type="text"
-        value={texto}
-        onChange={(e) => setTexto(e.target.value)}
-        onPointerDown={() => {
-          captureChatKeyboardBaseline();
-        }}
-        onFocus={() => {
-          captureChatKeyboardBaseline();
-          setInputFocused(true);
-          stickToBottomRef.current = true;
-          requestAnimationFrame(() => scrollToBottom("auto"));
-        }}
-        onBlur={() => {
-          window.setTimeout(() => {
-            if (document.activeElement !== inputRef.current) {
-              setInputFocused(false);
-            }
-          }, 80);
-        }}
-        placeholder="Digite uma mensagem..."
-        maxLength={2000}
-        enterKeyHint="send"
-        className="flex-1 rounded-lg border border-surface-border bg-surface-elevated px-3 py-2 text-base"
-      />
-      <Button type="submit" disabled={enviando || !texto.trim()}>
-        Enviar
-      </Button>
-    </form>
-  );
 
   return (
     <>
@@ -645,7 +587,47 @@ export function AmigoChat({
       </div>
 
       {docked ? <div className="h-[4.25rem] shrink-0" aria-hidden /> : null}
-      {composer}
+      <form
+        ref={composerRef}
+        onSubmit={enviar}
+        className={
+          docked
+            ? "chat-composer-dock mx-auto flex w-full max-w-lg gap-2 border-t border-surface-border bg-background px-4 py-3"
+            : "flex shrink-0 gap-2 border-t border-surface-border bg-background p-3"
+        }
+        style={composerStyle}
+      >
+        <input
+          ref={inputRef}
+          type="text"
+          value={texto}
+          onChange={(e) => setTexto(e.target.value)}
+          onPointerDown={() => {
+            captureChatKeyboardBaseline();
+          }}
+          onFocus={() => {
+            captureChatKeyboardBaseline();
+            setInputFocused(true);
+            stickToBottomRef.current = true;
+            requestAnimationFrame(() => scrollToBottom("auto"));
+          }}
+          onBlur={() => {
+            window.setTimeout(() => {
+              if (document.activeElement !== inputRef.current) {
+                setInputFocused(false);
+              }
+            }, 80);
+          }}
+          placeholder="Digite uma mensagem..."
+          maxLength={2000}
+          enterKeyHint="send"
+          autoComplete="off"
+          className="flex-1 rounded-lg border border-surface-border bg-surface-elevated px-3 py-2 text-base"
+        />
+        <Button type="submit" disabled={enviando || !texto.trim()}>
+          Enviar
+        </Button>
+      </form>
       </Card>
       <ConfirmDialog
         open={Boolean(apagarId)}

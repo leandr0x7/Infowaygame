@@ -129,6 +129,25 @@ export function captureChatKeyboardBaseline() {
 }
 
 /**
+ * Quanto o teclado cobre agora (px), usando viewport + baseline do chat.
+ * Com `interactive-widget: overlays-content` o visualViewport às vezes não encolhe;
+ * aí só o baseline (altura antes de focar) detecta o teclado.
+ */
+export function measureChatKeyboardCover(): number {
+  const vv = window.visualViewport;
+  const vvH = vv?.height ?? window.innerHeight;
+  const vvTop = vv?.offsetTop ?? 0;
+  const layoutH = Math.max(
+    document.documentElement?.clientHeight || 0,
+    window.innerHeight || 0,
+    chatClosedVisible
+  );
+  const inset = Math.max(0, layoutH - vvH - vvTop);
+  const fromBaseline = Math.max(0, chatClosedVisible - vvH - vvTop);
+  return Math.max(inset, fromBaseline, cssKeyboardInset(), virtualKeyboardHeight());
+}
+
+/**
  * Quanto subir o compositor (input + enviar) para ficar colado acima do teclado.
  * Combina layout vs visualViewport e a altura “de tela fechada” (iOS às vezes
  * encolhe innerHeight junto com o visualViewport e o inset fica 0).
@@ -137,24 +156,7 @@ export function useChatKeyboardLift(active: boolean): number {
   const [lift, setLift] = useState(0);
 
   useEffect(() => {
-    function measure() {
-      const vv = window.visualViewport;
-      const vvH = vv?.height ?? window.innerHeight;
-      const vvTop = vv?.offsetTop ?? 0;
-      const layoutH = Math.max(
-        document.documentElement?.clientHeight || 0,
-        window.innerHeight || 0,
-        chatClosedVisible
-      );
-      return {
-        vvH,
-        vvTop,
-        inset: Math.max(0, layoutH - vvH - vvTop),
-      };
-    }
-
     function sync() {
-      const m = measure();
       if (!active) {
         captureChatKeyboardBaseline();
         setLift(0);
@@ -163,10 +165,7 @@ export function useChatKeyboardLift(active: boolean): number {
       if (chatClosedVisible < 160) {
         captureChatKeyboardBaseline();
       }
-      const fromBaseline = Math.max(0, chatClosedVisible - m.vvH - m.vvTop);
-      setLift(
-        Math.max(m.inset, fromBaseline, cssKeyboardInset(), virtualKeyboardHeight())
-      );
+      setLift(measureChatKeyboardCover());
     }
 
     sync();
@@ -174,6 +173,15 @@ export function useChatKeyboardLift(active: boolean): number {
     vv?.addEventListener("resize", sync);
     vv?.addEventListener("scroll", sync);
     window.addEventListener("resize", sync);
+    const vk = (
+      navigator as Navigator & {
+        virtualKeyboard?: {
+          addEventListener: (type: string, fn: () => void) => void;
+          removeEventListener: (type: string, fn: () => void) => void;
+        };
+      }
+    ).virtualKeyboard;
+    vk?.addEventListener("geometrychange", sync);
 
     const pulse = window.setInterval(sync, active ? 80 : 400);
 
@@ -181,6 +189,7 @@ export function useChatKeyboardLift(active: boolean): number {
       vv?.removeEventListener("resize", sync);
       vv?.removeEventListener("scroll", sync);
       window.removeEventListener("resize", sync);
+      vk?.removeEventListener("geometrychange", sync);
       window.clearInterval(pulse);
     };
   }, [active]);
@@ -188,7 +197,54 @@ export function useChatKeyboardLift(active: boolean): number {
   return lift;
 }
 
-/** `top` em px para `position:fixed` — cola o compositor na base da área visível. */
+/**
+ * `bottom` em px para `position:fixed` — sobe o compositor junto com o teclado.
+ * Preferimos `bottom` (não `top`): com overlays-content o `top` baseado só em
+ * visualBottom deixava input+Enviar grudados no rodapé, atrás do teclado.
+ */
+export function useChatComposerBottom(active: boolean): number {
+  const [bottom, setBottom] = useState(KEYBOARD_FIELD_GAP);
+
+  useLayoutEffect(() => {
+    if (!active) {
+      setBottom(KEYBOARD_FIELD_GAP);
+      return;
+    }
+
+    function place() {
+      if (chatClosedVisible < 160) captureChatKeyboardBaseline();
+      setBottom(measureChatKeyboardCover() + KEYBOARD_FIELD_GAP);
+    }
+
+    place();
+    const vv = window.visualViewport;
+    vv?.addEventListener("resize", place);
+    vv?.addEventListener("scroll", place);
+    window.addEventListener("resize", place);
+    const vk = (
+      navigator as Navigator & {
+        virtualKeyboard?: {
+          addEventListener: (type: string, fn: () => void) => void;
+          removeEventListener: (type: string, fn: () => void) => void;
+        };
+      }
+    ).virtualKeyboard;
+    vk?.addEventListener("geometrychange", place);
+    const pulse = window.setInterval(place, 80);
+
+    return () => {
+      vv?.removeEventListener("resize", place);
+      vv?.removeEventListener("scroll", place);
+      window.removeEventListener("resize", place);
+      vk?.removeEventListener("geometrychange", place);
+      window.clearInterval(pulse);
+    };
+  }, [active]);
+
+  return bottom;
+}
+
+/** @deprecated Prefer useChatComposerBottom — mantido para imports antigos. */
 export function useChatComposerTop(
   active: boolean,
   composerHeight: number
@@ -204,7 +260,9 @@ export function useChatComposerTop(
     const h = Math.max(composerHeight, 56);
 
     function place() {
-      setTop(Math.max(0, visualBottom() - h - KEYBOARD_FIELD_GAP));
+      if (chatClosedVisible < 160) captureChatKeyboardBaseline();
+      const cover = measureChatKeyboardCover();
+      setTop(Math.max(0, visualBottom() - cover - h - KEYBOARD_FIELD_GAP));
     }
 
     place();

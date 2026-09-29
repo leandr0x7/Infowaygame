@@ -4,6 +4,11 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-29] — Chat sobe de verdade com o teclado
+- **O que foi alterado:** o campo «Digite uma mensagem» + Enviar usam `bottom` com a altura real do teclado (`useChatComposerBottom`), em vez de `top` só com `visualViewport`. Arquivos: `useKeyboardOpen.ts`, `AmigoChat.tsx`, `globals.css`.
+- **Por que foi alterado:** no celular o input e o Enviar continuavam fixos no footer da seção quando o teclado abria.
+- **Impacto no Sistema:** só o chat de amigos no celular. Precisa de deploy.
+
 ## [2026-09-28] — Emblemas de clã todos pintados
 - **O que foi alterado:** os SVGs saíram do seletor. Escudos, armas, elmo, coroa, caveira, torre, sol, lua, runa etc. viraram PNG no mesmo padrão das criaturas (`public/clans/clan-real-*.png`, 54 retratos). `clan-avatars.ts` só lista PNG. SVGs antigos ficam no disco.
 - **Por que foi alterado:** o seletor misturava vetor com retrato realista; o pedido era o mesmo padrão de imagem para todos.
