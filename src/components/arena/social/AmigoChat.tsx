@@ -12,7 +12,9 @@ import {
   formatHoraMensagem,
 } from "@/lib/social/chat-time";
 import {
+  armChatKeyboardEstimate,
   captureChatKeyboardBaseline,
+  disarmChatKeyboardEstimate,
   ensureVirtualKeyboardOverlays,
   useChatComposerBottom,
   useChatKeyboardLift,
@@ -102,10 +104,12 @@ export function AmigoChat({
   const stickToBottomRef = useRef(true);
   const isInitialScrollRef = useRef(true);
   const [inputFocused, setInputFocused] = useState(false);
+  /** Teclado de fato aberto — sobe o campo; ao fechar, desce mesmo com foco. */
+  const [keyboardRaised, setKeyboardRaised] = useState(false);
   const [touchUi, setTouchUi] = useState(false);
-  const keyboardLift = useChatKeyboardLift(inputFocused);
-  const composing = inputFocused && (touchUi || keyboardLift > 24);
-  const docked = composing;
+  const keyboardLift = useChatKeyboardLift(keyboardRaised);
+  const composing = keyboardRaised;
+  const docked = keyboardRaised && (touchUi || keyboardLift > 24 || inputFocused);
   const composerBottom = useChatComposerBottom(docked);
   const mensagensByAmigoRef = useRef(mensagensByAmigo);
   mensagensByAmigoRef.current = mensagensByAmigo;
@@ -315,6 +319,41 @@ export function AmigoChat({
     ensureVirtualKeyboardOverlays();
   }, []);
 
+  // Quando o teclado fecha (API ou blur), desce o campo
+  useEffect(() => {
+    if (!keyboardRaised) return;
+
+    const vk = (
+      navigator as Navigator & {
+        virtualKeyboard?: {
+          boundingRect?: DOMRect;
+          addEventListener: (type: string, fn: () => void) => void;
+          removeEventListener: (type: string, fn: () => void) => void;
+        };
+      }
+    ).virtualKeyboard;
+
+    let sawOpen = false;
+
+    function onGeometry() {
+      const h = vk?.boundingRect?.height ?? 0;
+      if (h > 80) {
+        sawOpen = true;
+        return;
+      }
+      // Fechou depois de ter aberto
+      if (sawOpen && h < 40) {
+        disarmChatKeyboardEstimate();
+        setKeyboardRaised(false);
+        setInputFocused(false);
+        inputRef.current?.blur();
+      }
+    }
+
+    vk?.addEventListener("geometrychange", onGeometry);
+    return () => vk?.removeEventListener("geometrychange", onGeometry);
+  }, [keyboardRaised]);
+
   useEffect(() => {
     const mq = window.matchMedia("(pointer: coarse)");
     const narrow = window.matchMedia("(max-width: 48rem)");
@@ -507,6 +546,15 @@ export function AmigoChat({
       <div
         ref={scrollRef}
         onScroll={handleScroll}
+        onPointerDown={() => {
+          // Toque nas mensagens fecha o teclado e desce o campo
+          if (keyboardRaised || inputFocused) {
+            disarmChatKeyboardEstimate();
+            setKeyboardRaised(false);
+            setInputFocused(false);
+            inputRef.current?.blur();
+          }
+        }}
         className="h-72 overflow-y-auto overflow-x-hidden p-3 bg-surface-elevated/30"
       >
         {bootstrapping ? (
@@ -615,19 +663,32 @@ export function AmigoChat({
           onChange={(e) => setTexto(e.target.value)}
           onPointerDown={() => {
             captureChatKeyboardBaseline();
+            armChatKeyboardEstimate();
           }}
           onFocus={() => {
             captureChatKeyboardBaseline();
+            armChatKeyboardEstimate();
             setInputFocused(true);
+            setKeyboardRaised(true);
             stickToBottomRef.current = true;
             requestAnimationFrame(() => scrollToBottom("auto"));
           }}
           onBlur={() => {
             window.setTimeout(() => {
-              if (document.activeElement !== inputRef.current) {
-                setInputFocused(false);
-              }
+              const active = document.activeElement;
+              if (active === inputRef.current) return;
+              if (composerRef.current?.contains(active)) return;
+              disarmChatKeyboardEstimate();
+              setInputFocused(false);
+              setKeyboardRaised(false);
             }, 80);
+          }}
+          onKeyDown={() => {
+            // Se o teclado voltar a abrir com o campo ainda focado
+            if (!keyboardRaised) {
+              armChatKeyboardEstimate();
+              setKeyboardRaised(true);
+            }
           }}
           placeholder="Digite uma mensagem..."
           maxLength={2000}

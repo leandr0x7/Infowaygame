@@ -3,6 +3,8 @@
 import { useEffect, useLayoutEffect, useState } from "react";
 
 let chatClosedVisible = 0;
+/** Enquanto true, no Android usamos a estimativa de altura do teclado. */
+let chatEstimateLift = false;
 
 /** Folga extra acima do teclado (barra de sugestões + o que a pessoa está digitando). */
 export const KEYBOARD_FIELD_GAP = 36;
@@ -128,11 +130,25 @@ export function captureChatKeyboardBaseline() {
   }
 }
 
+/** Liga a estimativa (Android) — chamar ao focar o input do chat. */
+export function armChatKeyboardEstimate() {
+  chatEstimateLift = true;
+}
+
+/** Desliga a estimativa — chamar ao fechar o teclado / blur. */
+export function disarmChatKeyboardEstimate() {
+  chatEstimateLift = false;
+}
+
+export function isChatKeyboardEstimateArmed() {
+  return chatEstimateLift;
+}
+
 /**
  * Quanto o teclado cobre agora (px), usando viewport + baseline do chat.
  * Com `interactive-widget: overlays-content` o visualViewport no Android/Gboard
- * muitas vezes NÃO encolhe e a VirtualKeyboard API também falha — aí usamos
- * uma estimativa (~45% da tela) enquanto o input do chat estiver focado.
+ * muitas vezes NÃO encolhe — aí usamos estimativa (~45%) só enquanto
+ * `chatEstimateLift` estiver armado. Ao fechar o teclado, desarma e o campo desce.
  */
 export function measureChatKeyboardCover(active = false): number {
   const vv = window.visualViewport;
@@ -148,17 +164,18 @@ export function measureChatKeyboardCover(active = false): number {
     chatClosedVisible > 160
       ? Math.max(0, chatClosedVisible - vvH - vvTop)
       : 0;
-  let cover = Math.max(
-    inset,
-    fromBaseline,
-    cssKeyboardInset(),
-    virtualKeyboardHeight()
-  );
+  const vkH = virtualKeyboardHeight();
+  let cover = Math.max(inset, fromBaseline, cssKeyboardInset(), vkH);
 
-  // Android: teclado aberto, APIs em 0 → estima altura típica do Gboard
-  if (active && cover < 120) {
+  if (cover >= 120) {
+    chatEstimateLift = true;
+    return cover;
+  }
+
+  // Android sem medição: sobe só com estimativa armada (foco + teclado aberto)
+  if (active && chatEstimateLift) {
     const base = Math.max(chatClosedVisible, layoutH, window.innerHeight);
-    cover = Math.min(Math.round(base * 0.45), Math.max(0, base - 140));
+    return Math.min(Math.round(base * 0.45), Math.max(0, base - 140));
   }
 
   return cover;
@@ -191,6 +208,7 @@ export function useChatKeyboardLift(active: boolean): number {
 
     function sync() {
       if (!active) {
+        disarmChatKeyboardEstimate();
         captureChatKeyboardBaseline();
         setLift(0);
         return;
@@ -242,13 +260,15 @@ export function useChatComposerBottom(active: boolean): number {
     ensureVirtualKeyboardOverlays();
 
     if (!active) {
-      setBottom(KEYBOARD_FIELD_GAP);
+      disarmChatKeyboardEstimate();
+      setBottom(0);
       return;
     }
 
     function place() {
       if (chatClosedVisible < 160) captureChatKeyboardBaseline();
-      setBottom(measureChatKeyboardCover(true) + KEYBOARD_FIELD_GAP);
+      const cover = measureChatKeyboardCover(true);
+      setBottom(cover > 0 ? cover + KEYBOARD_FIELD_GAP : 0);
     }
 
     place();

@@ -4,6 +4,11 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-29] — Chat desce quando o teclado fecha
+- **O que foi alterado:** a elevação do input+Enviar só vale com a estimativa «armada». No blur, ao tocar nas mensagens ou quando a VirtualKeyboard reporta altura 0, desarma e o campo volta ao rodapé. Arquivos: `useKeyboardOpen.ts`, `AmigoChat.tsx`.
+- **Por que foi alterado:** no Android o teclado fechava e o campo ficava flutuando no meio da tela.
+- **Impacto no Sistema:** só o chat de amigos no celular. Precisa de deploy.
+
 ## [2026-09-29] — Chat sobe no Android (Gboard)
 - **O que foi alterado:** quando o teclado abre e a API não reporta altura (comum no Android com `overlays-content`), o chat estima ~45% da tela e sobe input+Enviar com `bottom`. Também liga `virtualKeyboard.overlaysContent` e re-mede nos primeiros 700ms. Arquivos: `useKeyboardOpen.ts`, `AmigoChat.tsx`, `globals.css`.
 - **Por que foi alterado:** no celular o Gboard cobria o campo «Digite uma mensagem» — o texto digitado ficava invisível.
