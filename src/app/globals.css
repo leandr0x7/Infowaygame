@@ -134,11 +134,14 @@ body.keyboard-open .app-main-with-nav {
 
 /* Input + Enviar do chat: fixos na viewport, `bottom` sobe com o teclado */
 .chat-composer-dock {
-  position: fixed;
+  position: fixed !important;
   left: 0;
   right: 0;
-  z-index: 80;
-  bottom: 0;
+  z-index: 90;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+  background: var(--background, #12122b);
 }
 
 .top-stats-bar-slot {

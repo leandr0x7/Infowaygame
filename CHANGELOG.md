@@ -4,6 +4,11 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-29] — Chat sobe no Android (Gboard)
+- **O que foi alterado:** quando o teclado abre e a API não reporta altura (comum no Android com `overlays-content`), o chat estima ~45% da tela e sobe input+Enviar com `bottom`. Também liga `virtualKeyboard.overlaysContent` e re-mede nos primeiros 700ms. Arquivos: `useKeyboardOpen.ts`, `AmigoChat.tsx`, `globals.css`.
+- **Por que foi alterado:** no celular o Gboard cobria o campo «Digite uma mensagem» — o texto digitado ficava invisível.
+- **Impacto no Sistema:** só o chat de amigos no celular. Precisa de deploy.
+
 ## [2026-09-29] — Chat sobe de verdade com o teclado
 - **O que foi alterado:** o campo «Digite uma mensagem» + Enviar usam `bottom` com a altura real do teclado (`useChatComposerBottom`), em vez de `top` só com `visualViewport`. Arquivos: `useKeyboardOpen.ts`, `AmigoChat.tsx`, `globals.css`.
 - **Por que foi alterado:** no celular o input e o Enviar continuavam fixos no footer da seção quando o teclado abria.

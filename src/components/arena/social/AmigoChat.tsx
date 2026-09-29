@@ -13,6 +13,7 @@ import {
 } from "@/lib/social/chat-time";
 import {
   captureChatKeyboardBaseline,
+  ensureVirtualKeyboardOverlays,
   useChatComposerBottom,
   useChatKeyboardLift,
 } from "@/hooks/useKeyboardOpen";
@@ -311,6 +312,10 @@ export function AmigoChat({
   useEffect(() => () => clearPress(), [clearPress]);
 
   useEffect(() => {
+    ensureVirtualKeyboardOverlays();
+  }, []);
+
+  useEffect(() => {
     const mq = window.matchMedia("(pointer: coarse)");
     const narrow = window.matchMedia("(max-width: 48rem)");
     const sync = () => setTouchUi(mq.matches || narrow.matches);
@@ -466,7 +471,13 @@ export function AmigoChat({
     );
 
   const composerStyle: CSSProperties | undefined = docked
-    ? { bottom: composerBottom }
+    ? {
+        bottom: composerBottom,
+        left: 0,
+        right: 0,
+        // Garante que sobe mesmo se a 1ª medição for 0 (Android)
+        transform: "translateZ(0)",
+      }
     : undefined;
 
   return (
@@ -592,7 +603,7 @@ export function AmigoChat({
         onSubmit={enviar}
         className={
           docked
-            ? "chat-composer-dock mx-auto flex w-full max-w-lg gap-2 border-t border-surface-border bg-background px-4 py-3"
+            ? "chat-composer-dock mx-auto flex w-full max-w-lg gap-2 border-t border-surface-border bg-background px-4 py-3 shadow-[0_-8px_24px_rgba(0,0,0,0.45)]"
             : "flex shrink-0 gap-2 border-t border-surface-border bg-background p-3"
         }
         style={composerStyle}

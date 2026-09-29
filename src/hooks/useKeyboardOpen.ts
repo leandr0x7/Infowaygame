@@ -130,10 +130,11 @@ export function captureChatKeyboardBaseline() {
 
 /**
  * Quanto o teclado cobre agora (px), usando viewport + baseline do chat.
- * Com `interactive-widget: overlays-content` o visualViewport às vezes não encolhe;
- * aí só o baseline (altura antes de focar) detecta o teclado.
+ * Com `interactive-widget: overlays-content` o visualViewport no Android/Gboard
+ * muitas vezes NÃO encolhe e a VirtualKeyboard API também falha — aí usamos
+ * uma estimativa (~45% da tela) enquanto o input do chat estiver focado.
  */
-export function measureChatKeyboardCover(): number {
+export function measureChatKeyboardCover(active = false): number {
   const vv = window.visualViewport;
   const vvH = vv?.height ?? window.innerHeight;
   const vvTop = vv?.offsetTop ?? 0;
@@ -143,8 +144,38 @@ export function measureChatKeyboardCover(): number {
     chatClosedVisible
   );
   const inset = Math.max(0, layoutH - vvH - vvTop);
-  const fromBaseline = Math.max(0, chatClosedVisible - vvH - vvTop);
-  return Math.max(inset, fromBaseline, cssKeyboardInset(), virtualKeyboardHeight());
+  const fromBaseline =
+    chatClosedVisible > 160
+      ? Math.max(0, chatClosedVisible - vvH - vvTop)
+      : 0;
+  let cover = Math.max(
+    inset,
+    fromBaseline,
+    cssKeyboardInset(),
+    virtualKeyboardHeight()
+  );
+
+  // Android: teclado aberto, APIs em 0 → estima altura típica do Gboard
+  if (active && cover < 120) {
+    const base = Math.max(chatClosedVisible, layoutH, window.innerHeight);
+    cover = Math.min(Math.round(base * 0.45), Math.max(0, base - 140));
+  }
+
+  return cover;
+}
+
+/** Liga VirtualKeyboard overlays-content (Chrome Android) para geometrychange. */
+export function ensureVirtualKeyboardOverlays() {
+  try {
+    const vk = (
+      navigator as Navigator & {
+        virtualKeyboard?: { overlaysContent: boolean };
+      }
+    ).virtualKeyboard;
+    if (vk) vk.overlaysContent = true;
+  } catch {
+    /* ignore */
+  }
 }
 
 /**
@@ -156,6 +187,8 @@ export function useChatKeyboardLift(active: boolean): number {
   const [lift, setLift] = useState(0);
 
   useEffect(() => {
+    ensureVirtualKeyboardOverlays();
+
     function sync() {
       if (!active) {
         captureChatKeyboardBaseline();
@@ -165,7 +198,7 @@ export function useChatKeyboardLift(active: boolean): number {
       if (chatClosedVisible < 160) {
         captureChatKeyboardBaseline();
       }
-      setLift(measureChatKeyboardCover());
+      setLift(measureChatKeyboardCover(true));
     }
 
     sync();
@@ -183,7 +216,7 @@ export function useChatKeyboardLift(active: boolean): number {
     ).virtualKeyboard;
     vk?.addEventListener("geometrychange", sync);
 
-    const pulse = window.setInterval(sync, active ? 80 : 400);
+    const pulse = window.setInterval(sync, active ? 50 : 400);
 
     return () => {
       vv?.removeEventListener("resize", sync);
@@ -206,6 +239,8 @@ export function useChatComposerBottom(active: boolean): number {
   const [bottom, setBottom] = useState(KEYBOARD_FIELD_GAP);
 
   useLayoutEffect(() => {
+    ensureVirtualKeyboardOverlays();
+
     if (!active) {
       setBottom(KEYBOARD_FIELD_GAP);
       return;
@@ -213,10 +248,16 @@ export function useChatComposerBottom(active: boolean): number {
 
     function place() {
       if (chatClosedVisible < 160) captureChatKeyboardBaseline();
-      setBottom(measureChatKeyboardCover() + KEYBOARD_FIELD_GAP);
+      setBottom(measureChatKeyboardCover(true) + KEYBOARD_FIELD_GAP);
     }
 
     place();
+    // Teclado demora ~100–300ms para abrir no Android — re-medir
+    const kick: number[] = [];
+    for (const ms of [50, 120, 220, 400, 700]) {
+      kick.push(window.setTimeout(place, ms));
+    }
+
     const vv = window.visualViewport;
     vv?.addEventListener("resize", place);
     vv?.addEventListener("scroll", place);
@@ -230,9 +271,10 @@ export function useChatComposerBottom(active: boolean): number {
       }
     ).virtualKeyboard;
     vk?.addEventListener("geometrychange", place);
-    const pulse = window.setInterval(place, 80);
+    const pulse = window.setInterval(place, 50);
 
     return () => {
+      for (const id of kick) window.clearTimeout(id);
       vv?.removeEventListener("resize", place);
       vv?.removeEventListener("scroll", place);
       window.removeEventListener("resize", place);
@@ -261,7 +303,7 @@ export function useChatComposerTop(
 
     function place() {
       if (chatClosedVisible < 160) captureChatKeyboardBaseline();
-      const cover = measureChatKeyboardCover();
+      const cover = measureChatKeyboardCover(true);
       setTop(Math.max(0, visualBottom() - cover - h - KEYBOARD_FIELD_GAP));
     }
 
