@@ -8,7 +8,8 @@ import { Bell, Coins, Flame, Lock, LogOut, Volume2, VolumeX } from "@/lib/icons/
 import { useSounds } from "@/contexts/SoundsContext";
 import { signOutAndGoLogin } from "@/lib/auth/sign-out-client";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
-import { formatXp } from "@/lib/gamification/xp";
+import { nivelConta } from "@/lib/gamification/xp";
+import { NivelXpButton } from "@/components/gamification/NivelXpButton";
 import { streakFlameState } from "@/lib/gamification/streak";
 import { getPatente } from "@/lib/gamification/patentes";
 import { PatenteIcon } from "@/components/gamification/PatenteIcon";
@@ -142,17 +143,19 @@ export function TopStatsBar({
       <div className="grid grid-cols-[1fr_auto_auto] items-center gap-1.5 px-3 py-2 sm:grid-cols-[1fr_auto_1fr] sm:gap-2 sm:px-4 sm:py-3">
         {/* Stats — always visible, compact on mobile */}
         <div className="flex min-w-0 items-center gap-1 sm:gap-1.5">
-          <motion.div className="flex shrink-0 items-center gap-1 rounded-full border border-surface-border bg-surface-elevated px-2 py-1 sm:gap-1.5 sm:px-2.5 sm:py-1.5">
+          <NivelXpButton
+            xp={xp}
+            className="inline-flex shrink-0 items-center gap-1 rounded-full border border-surface-border bg-surface-elevated px-2 py-1 sm:gap-1.5 sm:px-2.5 sm:py-1.5"
+          >
             <span className="text-[10px] font-black tracking-wide text-accent">
-              XP
+              NV
             </span>
             <AnimatedCounter
-              value={xp}
-              format={formatXp}
+              value={nivelConta(xp)}
               className="text-sm font-bold tabular-nums"
               pulseOnChange
             />
-          </motion.div>
+          </NivelXpButton>
 
           <MoedaInfoBadge
             className="shrink-0 rounded-full border border-yellow-400/35 bg-yellow-400/10 px-2 py-1 sm:px-2.5 sm:py-1.5"

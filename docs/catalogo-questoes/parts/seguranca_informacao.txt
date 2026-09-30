@@ -1,0 +1,1842 @@
+### Q1. [multipla_escolha] (basico)
+Módulo: 1. Inteligência Artificial
+Lição: O que é Inteligência Artificial?
+
+O que é Inteligência Artificial (IA)?
+
+Alternativas:
+- [CORRETA] Tecnologia que faz máquinas simularem a inteligência humana
+- Um tipo de cabo de rede
+- Uma marca de computador
+- Um aplicativo de música
+
+Explicação: IA é a tecnologia que permite às máquinas simular a inteligência humana, aprendendo e tomando decisões.
+
+--------------------------------------------------
+
+### Q2. [verdadeiro_falso] (basico)
+Módulo: 1. Inteligência Artificial
+Lição: O que é Inteligência Artificial?
+
+A IA está presente no nosso dia a dia, como em assistentes de voz e recomendações de vídeos.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: A IA já faz parte da rotina: assistentes, buscas e recomendações usam IA.
+
+--------------------------------------------------
+
+### Q3. [multipla_escolha] (intermediario)
+Módulo: 1. Inteligência Artificial
+Lição: O que é Inteligência Artificial?
+
+Qual destas é uma Inteligência Artificial do Google?
+
+Alternativas:
+- [CORRETA] Gemini
+- Windows
+- Excel
+- Photoshop
+
+Explicação: O Gemini é a IA desenvolvida pelo Google.
+
+--------------------------------------------------
+
+### Q4. [verdadeiro_falso] (intermediario)
+Módulo: 1. Inteligência Artificial
+Lição: O que é Inteligência Artificial?
+
+Devemos confiar 100% em tudo que uma IA responde, sem verificar.
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: A IA pode errar; é importante checar as informações em fontes confiáveis.
+
+--------------------------------------------------
+
+### Q5. [multipla_escolha] (avancado)
+Módulo: 1. Inteligência Artificial
+Lição: O que é Inteligência Artificial?
+
+Qual é um bom cuidado ao usar ferramentas de IA?
+
+Alternativas:
+- [CORRETA] Não compartilhar dados pessoais e sensíveis
+- Enviar suas senhas para a IA
+- Acreditar em tudo sem checar
+- Compartilhar dados do cartão de crédito
+
+Explicação: Nunca devemos compartilhar dados pessoais e sensíveis com IAs.
+
+--------------------------------------------------
+
+### Q6. [multipla_escolha] (basico)
+Módulo: 1. Inteligência Artificial
+Lição: Cuidados com IA e deepfakes
+
+O que é um deepfake?
+
+Alternativas:
+- [CORRETA] Vídeo ou imagem falsa criada por IA imitando uma pessoa
+- Um tipo de antivírus
+- Uma rede social nova
+- Um modelo de celular
+
+Explicação: Deepfake é um vídeo ou imagem falsa criada por IA que imita uma pessoa real.
+
+--------------------------------------------------
+
+### Q7. [verdadeiro_falso] (basico)
+Módulo: 1. Inteligência Artificial
+Lição: Cuidados com IA e deepfakes
+
+Deepfakes podem ser usados para enganar pessoas e espalhar notícias falsas.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Deepfakes são uma ameaça por permitir golpes e desinformação convincentes.
+
+--------------------------------------------------
+
+### Q8. [multipla_escolha] (intermediario)
+Módulo: 1. Inteligência Artificial
+Lição: Cuidados com IA e deepfakes
+
+Ao ver um vídeo suspeito de uma celebridade pedindo dinheiro, o que devemos fazer?
+
+Alternativas:
+- [CORRETA] Desconfiar e checar em fontes oficiais
+- Enviar dinheiro imediatamente
+- Compartilhar com todos os amigos
+- Clicar em todos os links do vídeo
+
+Explicação: Devemos desconfiar e checar em fontes oficiais, pois pode ser um deepfake.
+
+--------------------------------------------------
+
+### Q9. [verdadeiro_falso] (intermediario)
+Módulo: 1. Inteligência Artificial
+Lição: Cuidados com IA e deepfakes
+
+A IA só traz benefícios e nunca pode ser usada para o mal.
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: A IA pode ser usada para o bem ou para golpes; por isso precisamos ter cuidado.
+
+--------------------------------------------------
+
+### Q10. [multipla_escolha] (avancado)
+Módulo: 1. Inteligência Artificial
+Lição: Cuidados com IA e deepfakes
+
+Qual destas é uma desvantagem do uso indevido da IA?
+
+Alternativas:
+- [CORRETA] Criação de deepfakes e notícias falsas
+- Ajudar em pesquisas escolares
+- Traduzir textos
+- Organizar a agenda
+
+Explicação: A criação de deepfakes e notícias falsas é um risco do uso indevido da IA.
+
+--------------------------------------------------
+
+### Q11. [multipla_escolha] (basico)
+Módulo: 1. Inteligência Artificial
+Lição: Engenharia social e phishing
+
+O que é phishing?
+
+Alternativas:
+- [CORRETA] Golpe que usa mensagens falsas para roubar dados
+- Um programa de edição de fotos
+- Um tipo de pescaria esportiva
+- Uma rede social
+
+Explicação: Phishing é um golpe que usa mensagens falsas para roubar dados e senhas das vítimas.
+
+--------------------------------------------------
+
+### Q12. [verdadeiro_falso] (basico)
+Módulo: 1. Inteligência Artificial
+Lição: Engenharia social e phishing
+
+Engenharia social é a técnica de manipular pessoas para obter informações ou acesso.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: A engenharia social explora a confiança das pessoas, não falhas técnicas.
+
+--------------------------------------------------
+
+### Q13. [multipla_escolha] (intermediario)
+Módulo: 1. Inteligência Artificial
+Lição: Engenharia social e phishing
+
+Um golpe de phishing aplicado por SMS (mensagem de texto) é chamado de:
+
+Alternativas:
+- [CORRETA] Smishing
+- Vishing
+- Spam
+- Spyware
+
+Explicação: Smishing é o phishing feito por SMS.
+
+--------------------------------------------------
+
+### Q14. [verdadeiro_falso] (intermediario)
+Módulo: 1. Inteligência Artificial
+Lição: Engenharia social e phishing
+
+O golpe de phishing feito por ligação telefônica é chamado de vishing.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Vishing é o phishing por voz, feito em chamadas telefônicas.
+
+--------------------------------------------------
+
+### Q15. [multipla_escolha] (avancado)
+Módulo: 1. Inteligência Artificial
+Lição: Engenharia social e phishing
+
+Você recebe um e-mail pedindo sua senha do banco com urgência. O que fazer?
+
+Alternativas:
+- [CORRETA] Não responder e não clicar em nenhum link
+- Responder com a senha rapidamente
+- Clicar no link para confirmar
+- Encaminhar para todos os contatos
+
+Explicação: Bancos nunca pedem senha por e-mail; não responda e não clique em links.
+
+--------------------------------------------------
+
+### Q16. [pratica_windows] (avancado)
+Módulo: 1. Inteligência Artificial
+Lição: Prática Simulador — Segurança S1
+
+Ao se ausentar do computador em ambiente corporativo, a política de segurança exige bloqueio imediato da sessão. Execute o atalho Windows + L no teclado virtual, na ordem correta, sem ajuda visual nas teclas.
+
+Alternativas:
+(sem alternativas)
+
+Explicação: Windows + L bloqueia a tela instantaneamente.
+
+--------------------------------------------------
+
+### Q17. [pratica_windows] (avancado)
+Módulo: 1. Inteligência Artificial
+Lição: Prática Simulador — Segurança S2
+
+Protocolos seguros de navegação utilizam o prefixo HTTPS. Digite HTTPS no teclado para configurar o endereço do portal institucional simulado.
+
+Alternativas:
+(sem alternativas)
+
+Explicação: Conhecer a tecla Windows ajuda a acessar o Menu Iniciar rapidamente.
+
+--------------------------------------------------
+
+### Q18. [pratica_windows] (intermediario)
+Módulo: 1. Inteligência Artificial
+Lição: Prática Simulador — Segurança S3
+
+Para copiar uma senha temporária exibida na tela de treinamento, utilize o atalho padrão de cópia do Windows. Pressione Control e em seguida C, sem dicas visuais no teclado.
+
+Alternativas:
+(sem alternativas)
+
+Explicação: Ctrl + C copia conteúdo selecionado sem alterar o original.
+
+--------------------------------------------------
+
+### Q19. [multipla_escolha] (intermediario)
+Módulo: 1. Inteligência Artificial
+Lição: Reserva (reorg 5q)
+
+O princípio da disponibilidade significa que:
+
+Alternativas:
+- [CORRETA] Informações e serviços devem estar acessíveis quando necessários aos usuários autorizados.
+- Todos os dados devem ser públicos.
+- Nenhum dispositivo pode ser desligado.
+- A rede deve funcionar sem qualquer manutenção.
+
+Explicação: Disponibilidade: informação/serviço acessível quando o autorizado precisa.
+
+--------------------------------------------------
+
+### Q20. [complete_lacuna] (intermediario)
+Módulo: 1. Inteligência Artificial
+Lição: Reserva (reorg 5q)
+
+Disponibilidade significa que informações e serviços devem estar _____ quando necessários.
+
+Alternativas:
+- [CORRETA] acessíveis
+- públicos
+- apagados
+- ocultos
+
+Explicação: Autorizados acessam no momento certo.
+
+--------------------------------------------------
+
+### Q21. [ordenacao_blocos] (intermediario)
+Módulo: 1. Inteligência Artificial
+Lição: Reserva (reorg 5q)
+
+Ordene o princípio da disponibilidade:
+
+Blocos (ordem correta):
+- (1) Usuário autorizado
+- (2) Precisa do serviço
+- (3) Acesso disponível no momento certo
+
+Explicação: Autorizado → necessidade → acesso.
+
+--------------------------------------------------
+
+### Q22. [multipla_escolha] (basico)
+Módulo: 2. Redes Sociais e Golpes
+Lição: Golpes e ataques psicológicos
+
+O que é um perfil falso nas redes sociais?
+
+Alternativas:
+- [CORRETA] Conta com identidade falsa criada para enganar
+- Uma conta verificada oficial
+- Um jogo online
+- Um filtro de fotos
+
+Explicação: É uma conta criada com identidade falsa para enganar e aplicar golpes.
+
+--------------------------------------------------
+
+### Q23. [verdadeiro_falso] (basico)
+Módulo: 2. Redes Sociais e Golpes
+Lição: Golpes e ataques psicológicos
+
+Criar senhas fortes e diferentes ajuda a proteger contra ataques a credenciais.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Senhas fortes e únicas dificultam o roubo de contas.
+
+--------------------------------------------------
+
+### Q24. [multipla_escolha] (intermediario)
+Módulo: 2. Redes Sociais e Golpes
+Lição: Golpes e ataques psicológicos
+
+Golpistas costumam criar SENSO DE URGÊNCIA ("aja agora!") para:
+
+Alternativas:
+- [CORRETA] Fazer a vítima agir sem pensar
+- Ajudar a vítima a refletir
+- Dar mais segurança
+- Economizar tempo da vítima
+
+Explicação: A urgência tira o tempo de pensar, fazendo a vítima agir por impulso.
+
+--------------------------------------------------
+
+### Q25. [verdadeiro_falso] (intermediario)
+Módulo: 2. Redes Sociais e Golpes
+Lição: Golpes e ataques psicológicos
+
+Espalhar boatos e informações falsas é chamado de desinformação.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Desinformação é a propagação de conteúdo falso, muitas vezes proposital.
+
+--------------------------------------------------
+
+### Q26. [multipla_escolha] (avancado)
+Módulo: 2. Redes Sociais e Golpes
+Lição: Golpes e ataques psicológicos
+
+Um amigo manda mensagem pedindo dinheiro por um app de pagamento, com pressa. O ideal é:
+
+Alternativas:
+- [CORRETA] Confirmar por outro meio antes de enviar dinheiro
+- Enviar o dinheiro na hora
+- Ignorar e bloquear o banco
+- Compartilhar sua senha com o amigo
+
+Explicação: Confirme por outro meio (ligação), pois o perfil pode ter sido sequestrado.
+
+--------------------------------------------------
+
+### Q27. [complete_lacuna] (intermediario)
+Módulo: 2. Redes Sociais e Golpes
+Lição: 2FA, vazamentos e malware
+
+A verificação em duas etapas é conhecida pela sigla _____.
+
+Alternativas:
+- [CORRETA] 2FA
+- VPN
+- HTTP
+- PDF
+
+Explicação: 2FA (Two-Factor Authentication) adiciona uma segunda camada além da senha.
+
+--------------------------------------------------
+
+### Q28. [complete_lacuna] (avancado)
+Módulo: 2. Redes Sociais e Golpes
+Lição: 2FA, vazamentos e malware
+
+O site usado para verificar se seu e-mail foi exposto em vazamentos de dados chama-se "Have I Been _____".
+
+Alternativas:
+- [CORRETA] Pwned
+- Hacked
+- Stolen
+- Leaked
+
+Explicação: Have I Been Pwned permite checar se um e-mail apareceu em vazamentos conhecidos.
+
+--------------------------------------------------
+
+### Q29. [multipla_escolha] (basico)
+Módulo: 2. Redes Sociais e Golpes
+Lição: 2FA, vazamentos e malware
+
+O que é um malware?
+
+Alternativas:
+- [CORRETA] Software malicioso criado para danificar ou invadir
+- Um programa antivírus
+- Um tipo de hardware
+- Uma rede social
+
+Explicação: Malware é qualquer software malicioso criado para danificar ou invadir sistemas.
+
+--------------------------------------------------
+
+### Q30. [verdadeiro_falso] (intermediario)
+Módulo: 2. Redes Sociais e Golpes
+Lição: 2FA, vazamentos e malware
+
+O ransomware "sequestra" arquivos e exige pagamento de resgate para liberá-los.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: O ransomware criptografa os arquivos e cobra resgate para devolvê-los.
+
+--------------------------------------------------
+
+### Q31. [multipla_escolha] (intermediario)
+Módulo: 2. Redes Sociais e Golpes
+Lição: 2FA, vazamentos e malware
+
+Qual malware se disfarça de programa legítimo para enganar o usuário?
+
+Alternativas:
+- [CORRETA] Trojan (Cavalo de Troia)
+- Antivírus
+- Firewall
+- Backup
+
+Explicação: O Trojan (Cavalo de Troia) se passa por um programa útil para invadir o PC.
+
+--------------------------------------------------
+
+### Q32. [verdadeiro_falso] (intermediario)
+Módulo: 3. Malware e Proteção
+Lição: Spyware, ransomware e proteção
+
+O spyware é um malware que espiona e rouba informações do usuário.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Spyware monitora e coleta dados sem o conhecimento da vítima.
+
+--------------------------------------------------
+
+### Q33. [multipla_escolha] (avancado)
+Módulo: 3. Malware e Proteção
+Lição: Spyware, ransomware e proteção
+
+Qual é uma boa forma de se proteger contra malwares?
+
+Alternativas:
+- [CORRETA] Usar antivírus atualizado e evitar links suspeitos
+- Clicar em todos os anúncios
+- Baixar programas de sites desconhecidos
+- Desligar o antivírus
+
+Explicação: Manter um antivírus atualizado e evitar links suspeitos protege o computador.
+
+--------------------------------------------------
+
+### Q34. [complete_lacuna] (avancado)
+Módulo: 3. Malware e Proteção
+Lição: Spyware, ransomware e proteção
+
+O malware que grava tudo o que o usuário digita no teclado chama-se _____.
+
+Alternativas:
+- [CORRETA] Keylogger
+- Firewall
+- Cookie
+- Spam
+
+Explicação: O keylogger registra teclas digitadas para roubar senhas e dados.
+
+--------------------------------------------------
+
+### Q35. [multipla_escolha] (basico)
+Módulo: 3. Malware e Proteção
+Lição: Spyware, ransomware e proteção
+
+Um vírus que se espalha sozinho pela rede, sem precisar de um arquivo hospedeiro, é chamado de:
+
+Alternativas:
+- [CORRETA] Worm
+- Planilha
+- Firewall
+- Backup
+
+Explicação: O worm se replica e se espalha sozinho pelas redes.
+
+--------------------------------------------------
+
+### Q36. [verdadeiro_falso] (basico)
+Módulo: 3. Malware e Proteção
+Lição: Spyware, ransomware e proteção
+
+Phishing é um exemplo de engenharia social.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: O phishing manipula a vítima psicologicamente, sendo engenharia social.
+
+--------------------------------------------------
+
+### Q37. [multipla_escolha] (intermediario)
+Módulo: 3. Malware e Proteção
+Lição: Segurança prática e sequestro
+
+Qual destas atitudes é a MAIS SEGURA?
+
+Alternativas:
+- [CORRETA] Usar senhas fortes e diferentes para cada conta
+- Usar a mesma senha em tudo
+- Anotar a senha em um post-it no monitor
+- Compartilhar a senha com amigos
+
+Explicação: Usar senhas fortes e diferentes para cada conta é a atitude mais segura.
+
+--------------------------------------------------
+
+### Q38. [verdadeiro_falso] (intermediario)
+Módulo: 3. Malware e Proteção
+Lição: Segurança prática e sequestro
+
+O adware é um malware que exibe anúncios indesejados de forma insistente.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Adware enche o sistema de propagandas indesejadas.
+
+--------------------------------------------------
+
+### Q39. [multipla_escolha] (intermediario)
+Módulo: 3. Malware e Proteção
+Lição: Segurança prática e sequestro
+
+O "sequestro de perfil" em redes sociais acontece quando:
+
+Alternativas:
+- [CORRETA] Um golpista invade e assume o controle da conta
+- O usuário troca a foto de perfil
+- A conta ganha um selo de verificação
+- O app é atualizado
+
+Explicação: É quando um golpista invade e assume o controle da conta da vítima.
+
+--------------------------------------------------
+
+### Q40. [verdadeiro_falso] (intermediario)
+Módulo: 3. Malware e Proteção
+Lição: Segurança prática e sequestro
+
+Devemos clicar em qualquer link recebido por mensagem se o remetente parecer um amigo.
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: Mesmo de "amigos", links podem ser golpes; sempre desconfie e confirme.
+
+--------------------------------------------------
+
+### Q41. [multipla_escolha] (avancado)
+Módulo: 3. Malware e Proteção
+Lição: Segurança prática e sequestro
+
+Qual é a finalidade principal de um golpe financeiro online?
+
+Alternativas:
+- [CORRETA] Roubar dinheiro ou dados bancários
+- Ajudar o usuário a economizar
+- Organizar as finanças
+- Dar dinheiro de graça
+
+Explicação: Golpes financeiros visam roubar dinheiro ou dados bancários da vítima.
+
+--------------------------------------------------
+
+### Q42. [multipla_escolha] (avancado)
+Módulo: 3. Malware e Proteção
+Lição: Desafio Final: Segurança Digital
+
+Qual lei brasileira regula a proteção de dados pessoais?
+
+Alternativas:
+- [CORRETA] LGPD (Lei Geral de Proteção de Dados)
+- Código Penal
+- Lei do Software
+- Marco Civil da Internet
+
+Explicação: A LGPD (Lei Geral de Proteção de Dados) regula o tratamento de dados pessoais no Brasil.
+
+--------------------------------------------------
+
+### Q43. [verdadeiro_falso] (avancado)
+Módulo: 3. Malware e Proteção
+Lição: Desafio Final: Segurança Digital
+
+Cerca de 60% das empresas já sofreram algum tipo de ataque cibernético.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Verdadeiro segundo estatísticas amplamente citadas em materiais de conscientização — a maioria das organizações já enfrentou incidentes.
+
+--------------------------------------------------
+
+### Q44. [multipla_escolha] (intermediario)
+Módulo: 3. Malware e Proteção
+Lição: Desafio Final: Segurança Digital
+
+O princípio da integridade busca garantir que:
+
+Alternativas:
+- Todos os dados sejam públicos.
+- [CORRETA] Os dados não sejam alterados indevidamente.
+- Os dispositivos funcionem sem energia.
+- As informações sejam sempre apagadas.
+
+Explicação: Integridade garante que os dados não sejam alterados indevidamente.
+
+--------------------------------------------------
+
+### Q45. [complete_lacuna] (intermediario)
+Módulo: 3. Malware e Proteção
+Lição: Desafio Final: Segurança Digital
+
+O princípio da _____ busca garantir que os dados não sejam alterados indevidamente.
+
+Alternativas:
+- [CORRETA] integridade
+- disponibilidade
+- publicidade
+- velocidade
+
+Explicação: CIA: Confidencialidade, Integridade, Disponibilidade.
+
+--------------------------------------------------
+
+### Q46. [ordenacao_blocos] (intermediario)
+Módulo: 3. Malware e Proteção
+Lição: Desafio Final: Segurança Digital
+
+Ordene o sentido da integridade:
+
+Blocos (ordem correta):
+- (1) Dados existentes
+- (2) Sem alteração indevida
+- (3) Confiabilidade da informação
+
+Explicação: Dados → intactos → confiáveis.
+
+--------------------------------------------------
+
+### Q47. [multipla_escolha] (intermediario)
+Módulo: 4. Segurança digital
+Lição: Fundamentos e ameaças iniciais
+
+A segurança digital busca proteger informações e recursos computacionais contra ameaças que possam comprometer sua utilização. Nesse contexto, um dos objetivos fundamentais da segurança da informação é preservar:
+
+Alternativas:
+- exclusivamente a velocidade de processamento dos computadores.
+- [CORRETA] a confidencialidade, a integridade e a disponibilidade das informações.
+- apenas os arquivos armazenados localmente.
+- somente as senhas utilizadas pelos usuários.
+
+Explicação: Segurança digital protege confidencialidade, integridade e disponibilidade (tríade CIA).
+
+--------------------------------------------------
+
+### Q48. [verdadeiro_falso] (intermediario)
+Módulo: 4. Segurança digital
+Lição: Fundamentos e ameaças iniciais
+
+A confidencialidade está relacionada à garantia de que uma informação somente seja acessada por pessoas, processos ou entidades devidamente autorizados.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Confidencialidade restringe o acesso à informação a quem está autorizado.
+
+--------------------------------------------------
+
+### Q49. [multipla_escolha] (intermediario)
+Módulo: 4. Segurança digital
+Lição: Fundamentos e ameaças iniciais
+
+Um usuário deixa seu computador desbloqueado ao se afastar temporariamente de sua estação de trabalho. Considerando princípios básicos de segurança digital, essa conduta:
+
+Alternativas:
+- elimina a necessidade de autenticação posterior.
+- [CORRETA] pode permitir acesso indevido às informações disponíveis na sessão.
+- aumenta automaticamente a disponibilidade do sistema.
+- impede ataques de engenharia social.
+
+Explicação: PC desbloqueado facilita acesso indevido às informações da sessão.
+
+--------------------------------------------------
+
+### Q50. [complete_lacuna] (basico)
+Módulo: 4. Segurança digital
+Lição: Fundamentos e ameaças iniciais
+
+O software desenvolvido para causar danos, obter acesso indevido ou realizar ações maliciosas chama-se _____.
+
+Alternativas:
+- [CORRETA] malware
+- firmware
+- freeware
+- middleware
+
+Explicação: Malware = software malicioso.
+
+--------------------------------------------------
+
+### Q51. [multipla_escolha] (basico)
+Módulo: 4. Segurança digital
+Lição: Fundamentos e ameaças iniciais
+
+Qual alternativa apresenta apenas exemplos de malware?
+
+Alternativas:
+- [CORRETA] Vírus, worm e ransomware .
+- Firewall, antivírus e VPN.
+- Backup, firewall e autenticação multifator .
+- Navegador, antivírus e sistema operacional.
+
+Explicação: Vírus, worm e ransomware são exemplos de malware.
+
+--------------------------------------------------
+
+### Q52. [multipla_escolha] (basico)
+Módulo: 4. Segurança digital
+Lição: Senhas, phishing e malware
+
+Assinale a alternativa que apresenta uma característica desejável para uma senha segura.
+
+Alternativas:
+- Ser igual ao nome de usuário.
+- Ser reutilizada em todos os serviços.
+- Conter informações públicas sobre o usuário.
+- [CORRETA] Ser suficientemente longa e difícil de adivinhar.
+
+Explicação: Senha segura: longa e difícil de adivinhar; sem reuso óbvio ou dados públicos.
+
+--------------------------------------------------
+
+### Q53. [multipla_escolha] (basico)
+Módulo: 4. Segurança digital
+Lição: Senhas, phishing e malware
+
+O termo phishing está associado principalmente:
+
+Alternativas:
+- à criação de cópias de segurança.
+- [CORRETA] à tentativa fraudulenta de obter informações por meio de mensagens ou páginas enganosas.
+- à atualização automática do sistema operacional.
+- à compactação de arquivos.
+
+Explicação: Phishing tenta obter dados por engano (e-mail, site, mensagem).
+
+--------------------------------------------------
+
+### Q54. [multipla_escolha] (basico)
+Módulo: 4. Segurança digital
+Lição: Senhas, phishing e malware
+
+Um worm diferencia-se de um vírus tradicional principalmente porque:
+
+Alternativas:
+- não pode causar danos ao sistema.
+- é exclusivamente utilizado para proteger redes.
+- [CORRETA] pode possuir capacidade de propagação automática pela rede.
+- somente existe em dispositivos móveis.
+
+Explicação: Worm destaca-se pela propagação automática em rede.
+
+--------------------------------------------------
+
+### Q55. [verdadeiro_falso] (intermediario)
+Módulo: 4. Segurança digital
+Lição: Senhas, phishing e malware
+
+O ransomware é um tipo de malware que pode impedir o acesso aos dados da vítima, frequentemente mediante criptografia, e exigir pagamento para suposta recuperação.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Ransomware cifra/bloqueia dados e exige pagamento.
+
+--------------------------------------------------
+
+### Q56. [multipla_escolha] (basico)
+Módulo: 4. Segurança digital
+Lição: Senhas, phishing e malware
+
+O uso de autenticação multifator tem como principal finalidade:
+
+Alternativas:
+- eliminar completamente a necessidade de senhas em qualquer sistema.
+- [CORRETA] adicionar diferentes fatores de verificação à autenticação.
+- aumentar a capacidade de armazenamento do computador.
+- impedir exclusivamente ataques físicos.
+
+Explicação: MFA adiciona fatores além da senha.
+
+--------------------------------------------------
+
+### Q57. [complete_lacuna] (basico)
+Módulo: 4. Segurança digital
+Lição: Multifator, firewall e atualizações
+
+Em autenticação multifator, os fatores envolvem algo que o usuário _____, algo que ele _____ e algo que ele _____.
+
+Alternativas:
+- [CORRETA] conhece; possui; é
+- possui; conhece; é
+- instala; conhece; compartilha
+- conhece; instala; possui
+
+Explicação: Fatores: conhece (senha), possui (token), é (biometria).
+
+--------------------------------------------------
+
+### Q58. [verdadeiro_falso] (intermediario)
+Módulo: 4. Segurança digital
+Lição: Multifator, firewall e atualizações
+
+Receber um código de autenticação por SMS significa, por si só, que uma conta está absolutamente protegida contra qualquer forma de comprometimento.
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: SMS sozinho não torna a conta absolutamente segura.
+
+--------------------------------------------------
+
+### Q59. [multipla_escolha] (basico)
+Módulo: 4. Segurança digital
+Lição: Multifator, firewall e atualizações
+
+A principal finalidade de um firewall é:
+
+Alternativas:
+- substituir o sistema operacional.
+- [CORRETA] controlar e filtrar determinados fluxos de comunicação de rede conforme regras estabelecidas.
+- criar documentos automaticamente.
+- recuperar arquivos apagados.
+
+Explicação: Firewall filtra/controla tráfego conforme regras.
+
+--------------------------------------------------
+
+### Q60. [verdadeiro_falso] (basico)
+Módulo: 4. Segurança digital
+Lição: Multifator, firewall e atualizações
+
+Um firewall pode ser utilizado para controlar conexões de rede de acordo com regras previamente estabelecidas.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Firewalls aplicam regras de conexão definidas.
+
+--------------------------------------------------
+
+### Q61. [multipla_escolha] (basico)
+Módulo: 4. Segurança digital
+Lição: Multifator, firewall e atualizações
+
+Sobre atualizações de segurança de um sistema operacional, assinale a alternativa correta.
+
+Alternativas:
+- São desnecessárias quando o computador possui antivírus.
+- [CORRETA] Podem corrigir vulnerabilidades conhecidas.
+- Devem ser evitadas para preservar versões antigas dos programas.
+- Servem somente para alterar a aparência do sistema.
+
+Explicação: Atualizações corrigem vulnerabilidades conhecidas.
+
+--------------------------------------------------
+
+### Q62. [complete_lacuna] (basico)
+Módulo: 4. Segurança digital
+Lição: Integridade, backup e engenharia social
+
+A propriedade de segurança da informação que assegura que os dados não sejam alterados de forma indevida chama-se _____.
+
+Alternativas:
+- [CORRETA] integridade
+- disponibilidade
+- autenticidade
+- confidencialidade
+
+Explicação: Integridade: dados sem alteração indevida ou não autorizada.
+
+--------------------------------------------------
+
+### Q63. [verdadeiro_falso] (basico)
+Módulo: 4. Segurança digital
+Lição: Integridade, backup e engenharia social
+
+Manter o sistema operacional e os aplicativos atualizados pode reduzir a exposição a vulnerabilidades já conhecidas.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Manter SO/apps atualizados reduz exposição.
+
+--------------------------------------------------
+
+### Q64. [multipla_escolha] (basico)
+Módulo: 4. Segurança digital
+Lição: Integridade, backup e engenharia social
+
+No contexto de segurança digital, um backup é:
+
+Alternativas:
+- [CORRETA] uma cópia de dados destinada a possibilitar recuperação em caso de perda ou comprometimento.
+- um mecanismo exclusivo de autenticação.
+- um programa utilizado somente para detectar vírus.
+- uma forma de impedir qualquer ataque cibernético.
+
+Explicação: Backup = cópia para recuperação.
+
+--------------------------------------------------
+
+### Q65. [multipla_escolha] (basico)
+Módulo: 4. Segurança digital
+Lição: Integridade, backup e engenharia social
+
+A engenharia social explora principalmente:
+
+Alternativas:
+- falhas exclusivamente físicas em discos rígidos.
+- [CORRETA] vulnerabilidades humanas para induzir comportamentos favoráveis ao atacante.
+- exclusivamente erros matemáticos de processadores.
+- apenas falhas no sistema de arquivos.
+
+Explicação: Engenharia social explora o fator humano.
+
+--------------------------------------------------
+
+### Q66. [complete_lacuna] (basico)
+Módulo: 4. Segurança digital
+Lição: Integridade, backup e engenharia social
+
+Obter informações confidenciais enganando diretamente uma pessoa é um exemplo de _____.
+
+Alternativas:
+- [CORRETA] engenharia social
+- virtualização
+- desfragmentação
+- compressão
+
+Explicação: Enganar a pessoa para obter dados = engenharia social.
+
+--------------------------------------------------
+
+### Q67. [verdadeiro_falso] (intermediario)
+Módulo: 4. Segurança digital
+Lição: Credenciais, e-mail e HTTPS
+
+Uma senha composta apenas por informações facilmente relacionadas ao usuário, como nome, data de nascimento ou nome de familiar, tende a ser mais segura do que uma senha aleatória de maior complexidade.
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: Senhas com dados pessoais/públicos são fáceis de adivinhar.
+
+--------------------------------------------------
+
+### Q68. [ordenacao_blocos] (basico)
+Módulo: 4. Segurança digital
+Lição: Credenciais, e-mail e HTTPS
+
+Ordene as etapas para tratar uma senha comprometida:
+
+Blocos (ordem correta):
+- (0) Identificar que a credencial foi exposta
+- (1) Alterar a senha comprometida
+- (2) Verificar outras contas que utilizavam a mesma senha
+- (3) Substituir a senha também nos demais serviços afetados
+
+Explicação: Identificar exposição → trocar senha → checar reuso → trocar nos demais serviços.
+
+--------------------------------------------------
+
+### Q69. [multipla_escolha] (intermediario)
+Módulo: 4. Segurança digital
+Lição: Credenciais, e-mail e HTTPS
+
+Um usuário recebe um e-mail aparentemente enviado por um banco informando que sua conta será bloqueada caso ele não confirme imediatamente seus dados por meio de um link. A mensagem utiliza tom de urgência e solicita senha. A conduta mais segura é:
+
+Alternativas:
+- clicar no link e confirmar os dados.
+- responder ao remetente solicitando confirmação.
+- [CORRETA] acessar o banco por meio de um canal oficial, sem utilizar o link recebido.
+- encaminhar a mensagem para outros usuários.
+
+Explicação: Use canal oficial; não clique no link do e-mail suspeito.
+
+--------------------------------------------------
+
+### Q70. [verdadeiro_falso] (intermediario)
+Módulo: 4. Segurança digital
+Lição: Credenciais, e-mail e HTTPS
+
+A utilização de HTTPS garante que o site acessado seja necessariamente legítimo e que o conteúdo apresentado não seja utilizado para aplicar golpes.
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: HTTPS cifra o canal; não prova legitimidade absoluta do site.
+
+--------------------------------------------------
+
+### Q71. [verdadeiro_falso] (intermediario)
+Módulo: 4. Segurança digital
+Lição: Credenciais, e-mail e HTTPS
+
+A reutilização de senhas aumenta o impacto potencial de um vazamento, pois uma credencial obtida em um serviço pode ser testada em outros serviços.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Reusar senha amplia o impacto de um vazamento.
+
+--------------------------------------------------
+
+### Q72. [multipla_escolha] (intermediario)
+Módulo: 4. Segurança digital
+Lição: Canais seguros e menor privilégio
+
+Sobre HTTPS, é correto afirmar que ele:
+
+Alternativas:
+- garante que todo conteúdo do site seja verdadeiro.
+- [CORRETA] fornece proteção criptográfica à comunicação entre cliente e servidor, quando corretamente implementado.
+- impede qualquer tipo de phishing .
+- substitui antivírus e firewall.
+
+Explicação: HTTPS protege a comunicação navegador↔servidor.
+
+--------------------------------------------------
+
+### Q73. [ordenacao_blocos] (intermediario)
+Módulo: 4. Segurança digital
+Lição: Canais seguros e menor privilégio
+
+Ordene as ações prudentes ao suspeitar de phishing:
+
+Blocos (ordem correta):
+- (0) Evitar clicar em links ou abrir anexos suspeitos
+- (1) Verificar cuidadosamente o remetente e o endereço real dos links
+- (2) Confirmar a solicitação por um canal oficial independente
+- (3) Caso seja fraude, denunciar ou excluir adequadamente
+
+Explicação: Não clicar → inspecionar → confirmar por canal oficial → denunciar/excluir.
+
+--------------------------------------------------
+
+### Q74. [multipla_escolha] (intermediario)
+Módulo: 4. Segurança digital
+Lição: Canais seguros e menor privilégio
+
+No contexto de segurança digital, o princípio do menor privilégio recomenda que:
+
+Alternativas:
+- todos os usuários tenham privilégios administrativos.
+- [CORRETA] cada usuário receba apenas os privilégios necessários para desempenhar suas funções.
+- nenhum usuário utilize senha.
+- os arquivos sejam sempre públicos.
+
+Explicação: Menor privilégio: só o necessário à função.
+
+--------------------------------------------------
+
+### Q75. [verdadeiro_falso] (intermediario)
+Módulo: 4. Segurança digital
+Lição: Canais seguros e menor privilégio
+
+Conceder privilégios administrativos a todos os usuários de um computador é uma prática recomendada porque elimina restrições e, consequentemente, aumenta a segurança.
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: Admin para todos aumenta o impacto de malware/erros.
+
+--------------------------------------------------
+
+### Q76. [multipla_escolha] (intermediario)
+Módulo: 4. Segurança digital
+Lição: Canais seguros e menor privilégio
+
+Em um computador com Windows utilizado por diversos usuários, qual prática tende a contribuir para a segurança?
+
+Alternativas:
+- Utilizar uma única conta administrativa compartilhada.
+- Desativar mecanismos de autenticação.
+- [CORRETA] Utilizar contas individuais com permissões adequadas às funções de cada usuário.
+- Compartilhar a senha de administrador.
+
+Explicação: Contas individuais com permissões adequadas.
+
+--------------------------------------------------
+
+### Q77. [complete_lacuna] (intermediario)
+Módulo: 4. Segurança digital
+Lição: Disponibilidade, engenharia e mídias
+
+O princípio segundo o qual a informação deve estar acessível quando necessária a usuários autorizados chama-se _____.
+
+Alternativas:
+- [CORRETA] disponibilidade
+- integridade
+- confidencialidade
+- anonimização
+
+Explicação: Disponibilidade = acesso quando necessário (e autorizado).
+
+--------------------------------------------------
+
+### Q78. [multipla_escolha] (intermediario)
+Módulo: 4. Segurança digital
+Lição: Disponibilidade, engenharia e mídias
+
+Um funcionário recebe uma ligação de uma pessoa que se identifica como integrante da equipe de suporte de TI e solicita sua senha administrativa para “corrigir uma falha urgente”. Essa situação caracteriza principalmente:
+
+Alternativas:
+- backup incremental.
+- [CORRETA] engenharia social.
+- criptografia assimétrica.
+- redundância de dados.
+
+Explicação: Ligação fingindo TI para pedir senha = engenharia social.
+
+--------------------------------------------------
+
+### Q79. [verdadeiro_falso] (intermediario)
+Módulo: 4. Segurança digital
+Lição: Disponibilidade, engenharia e mídias
+
+Um atacante pode utilizar informações disponíveis publicamente sobre uma vítima para tornar uma tentativa de engenharia social mais convincente.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Dados públicos ajudam a personalizar ataques.
+
+--------------------------------------------------
+
+### Q80. [multipla_escolha] (intermediario)
+Módulo: 4. Segurança digital
+Lição: Disponibilidade, engenharia e mídias
+
+Um usuário conecta ao computador uma unidade USB encontrada em local público. Sob a perspectiva da segurança digital, a principal preocupação é:
+
+Alternativas:
+- [CORRETA] a possibilidade de o dispositivo conter arquivos ou softwares maliciosos.
+- a obrigatoriedade de formatação do Windows.
+- a redução automática da capacidade do processador.
+- o aumento da velocidade da internet.
+
+Explicação: USB desconhecido pode trazer malware.
+
+--------------------------------------------------
+
+### Q81. [verdadeiro_falso] (intermediario)
+Módulo: 4. Segurança digital
+Lição: Disponibilidade, engenharia e mídias
+
+Dispositivos removíveis desconhecidos devem ser tratados com cautela, pois podem ser utilizados como vetor para introdução de códigos maliciosos.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Trate mídias desconhecidas com cautela.
+
+--------------------------------------------------
+
+### Q82. [multipla_escolha] (intermediario)
+Módulo: 4. Segurança digital
+Lição: Integridade, autenticação e autorização
+
+Um arquivo é alterado por uma pessoa não autorizada, mas continua acessível aos usuários. Qual propriedade da segurança da informação foi diretamente comprometida?
+
+Alternativas:
+- Disponibilidade.
+- [CORRETA] Integridade.
+- Confidencialidade.
+- Portabilidade.
+
+Explicação: Alteração não autorizada viola a integridade.
+
+--------------------------------------------------
+
+### Q83. [multipla_escolha] (intermediario)
+Módulo: 4. Segurança digital
+Lição: Integridade, autenticação e autorização
+
+Uma diferença importante entre autenticação e autorização é que:
+
+Alternativas:
+- [CORRETA] autenticação verifica identidade, enquanto autorização define permissões de acesso.
+- autenticação define permissões, enquanto autorização verifica identidade.
+- ambas são exatamente o mesmo processo.
+- autorização ocorre exclusivamente antes da autenticação.
+
+Explicação: Autenticação = quem é; autorização = o que pode.
+
+--------------------------------------------------
+
+### Q84. [complete_lacuna] (intermediario)
+Módulo: 4. Segurança digital
+Lição: Integridade, autenticação e autorização
+
+O processo de verificar se determinado usuário é realmente quem afirma ser chama-se _____.
+
+Alternativas:
+- [CORRETA] autenticação
+- autorização
+- auditoria
+- criptografia
+
+Explicação: Verificar identidade = autenticação.
+
+--------------------------------------------------
+
+### Q85. [verdadeiro_falso] (intermediario)
+Módulo: 4. Segurança digital
+Lição: Integridade, autenticação e autorização
+
+Depois que um usuário é autenticado, ele necessariamente possui autorização para acessar todos os recursos existentes no sistema.
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: Autenticado ≠ autorizado a tudo.
+
+--------------------------------------------------
+
+### Q86. [multipla_escolha] (intermediario)
+Módulo: 4. Segurança digital
+Lição: Integridade, autenticação e autorização
+
+Um usuário possui permissão para ler determinado documento, mas não possui permissão para modificá-lo. Nesse caso, o controle de acesso está permitindo:
+
+Alternativas:
+- somente escrita.
+- [CORRETA] somente leitura.
+- execução administrativa.
+- alteração de proprietário.
+
+Explicação: Permissão só de leitura = somente leitura.
+
+--------------------------------------------------
+
+### Q87. [multipla_escolha] (intermediario)
+Módulo: 4. Segurança digital
+Lição: Criptografia e cópias de segurança
+
+A criptografia pode ser utilizada para:
+
+Alternativas:
+- [CORRETA] transformar dados de modo que somente entidades autorizadas, com os meios apropriados, possam recuperar seu conteúdo original.
+- eliminar definitivamente qualquer risco de ataque.
+- impedir que um computador seja furtado.
+- substituir a autenticação.
+
+Explicação: Criptografia limita leitura a quem tem a chave/autorização.
+
+--------------------------------------------------
+
+### Q88. [verdadeiro_falso] (intermediario)
+Módulo: 4. Segurança digital
+Lição: Criptografia e cópias de segurança
+
+A criptografia, isoladamente, não elimina todos os riscos de segurança, pois sistemas criptográficos podem ser utilizados dentro de ambientes que ainda possuem outras vulnerabilidades.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Criptografia sozinha não zera todos os riscos.
+
+--------------------------------------------------
+
+### Q89. [multipla_escolha] (intermediario)
+Módulo: 4. Segurança digital
+Lição: Criptografia e cópias de segurança
+
+Sobre cópias de segurança, assinale a alternativa INCORRETA .
+
+Alternativas:
+- Backups podem auxiliar na recuperação após perda de dados.
+- Backups podem ser importantes em cenários envolvendo ransomware.
+- [CORRETA] Uma única cópia armazenada no mesmo equipamento é uma estratégia de proteção completa contra qualquer incidente.
+- Backups devem ser protegidos contra acesso não autorizado.
+
+Explicação: Uma única cópia no mesmo PC não é proteção completa.
+
+--------------------------------------------------
+
+### Q90. [verdadeiro_falso] (intermediario)
+Módulo: 4. Segurança digital
+Lição: Criptografia e cópias de segurança
+
+Um backup que nunca foi testado quanto à possibilidade de restauração pode não fornecer a segurança esperada em uma situação de recuperação.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Backup não testado pode falhar na restauração.
+
+--------------------------------------------------
+
+### Q91. [multipla_escolha] (intermediario)
+Módulo: 4. Segurança digital
+Lição: Criptografia e cópias de segurança
+
+Uma política de segurança recomenda que usuários não instalem programas obtidos de fontes desconhecidas. O principal objetivo dessa recomendação é:
+
+Alternativas:
+- [CORRETA] reduzir o risco de execução de software malicioso ou adulterado.
+- aumentar a capacidade do disco.
+- impedir a atualização do Windows.
+- eliminar a necessidade de antivírus.
+
+Explicação: Evitar fontes duvidosas reduz malware.
+
+--------------------------------------------------
+
+### Q92. [ordenacao_blocos] (intermediario)
+Módulo: 4. Segurança digital
+Lição: Incidentes e alertas do navegador
+
+Ordene a resposta básica a um incidente com possível malware:
+
+Blocos (ordem correta):
+- (0) Identificar sinais de comprometimento
+- (1) Isolar o equipamento quando apropriado
+- (2) Investigar e realizar procedimentos de recuperação
+- (3) Adotar medidas para reduzir a possibilidade de recorrência
+
+Explicação: Identificar → isolar → investigar/recuperar → prevenir recorrência.
+
+--------------------------------------------------
+
+### Q93. [verdadeiro_falso] (intermediario)
+Módulo: 4. Segurança digital
+Lição: Incidentes e alertas do navegador
+
+Desconectar um computador suspeito de comprometimento da rede pode, dependendo do incidente, contribuir para limitar determinadas formas de comunicação do malware.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Isolar da rede pode conter a propagação.
+
+--------------------------------------------------
+
+### Q94. [multipla_escolha] (intermediario)
+Módulo: 4. Segurança digital
+Lição: Incidentes e alertas do navegador
+
+Um navegador apresenta um alerta indicando que o certificado de segurança de determinado site não pôde ser validado. A atitude mais prudente é:
+
+Alternativas:
+- ignorar o alerta sempre que o site parecer visualmente legítimo.
+- inserir imediatamente dados bancários.
+- [CORRETA] investigar a causa do alerta antes de prosseguir.
+- desativar os mecanismos de segurança do navegador.
+
+Explicação: Alerta de certificado exige investigação antes de seguir.
+
+--------------------------------------------------
+
+### Q95. [verdadeiro_falso] (intermediario)
+Módulo: 4. Segurança digital
+Lição: Incidentes e alertas do navegador
+
+Ataques de segurança digital podem explorar tanto vulnerabilidades técnicas quanto falhas humanas e organizacionais.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Ataques exploram técnica e/ou pessoas.
+
+--------------------------------------------------
+
+### Q96. [multipla_escolha] (intermediario)
+Módulo: 4. Segurança digital
+Lição: Incidentes e alertas do navegador
+
+Qual das situações representa melhor uma política de defesa em profundidade ?
+
+Alternativas:
+- Confiar exclusivamente em um antivírus.
+- [CORRETA] Utilizar múltiplas camadas de proteção, como controle de acesso, atualizações, firewall, backups e conscientização dos usuários.
+- Utilizar apenas senhas longas.
+- Bloquear completamente o acesso à internet de todos os computadores.
+
+Explicação: Defesa em profundidade = várias camadas.
+
+--------------------------------------------------
+
+### Q97. [verdadeiro_falso] (avancado)
+Módulo: 4. Segurança digital
+Lição: Camadas de defesa e MFA
+
+A utilização simultânea de diversos mecanismos de segurança garante que um sistema esteja imune a ataques, desde que pelo menos um deles permaneça funcionando.
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: Muitos controles não garantem segurança absoluta.
+
+--------------------------------------------------
+
+### Q98. [multipla_escolha] (avancado)
+Módulo: 4. Segurança digital
+Lição: Camadas de defesa e MFA
+
+Um atacante obtém a senha de um usuário por meio de phishing . A conta utiliza autenticação multifator baseada em um segundo fator. Nesse cenário, é correto afirmar que:
+
+Alternativas:
+- o phishing deixa de representar qualquer risco.
+- [CORRETA] a autenticação multifator pode dificultar o comprometimento, embora determinados ataques possam tentar contornar ou explorar o segundo fator.
+- a senha obtida torna automaticamente o segundo fator inútil.
+- o usuário não precisa mais verificar mensagens recebidas.
+
+Explicação: MFA dificulta, mas não anula o phishing.
+
+--------------------------------------------------
+
+### Q99. [verdadeiro_falso] (avancado)
+Módulo: 4. Segurança digital
+Lição: Camadas de defesa e MFA
+
+A autenticação multifator constitui uma camada adicional de proteção, mas não deve ser interpretada como garantia absoluta contra comprometimento de contas.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: MFA é camada adicional, não garantia total.
+
+--------------------------------------------------
+
+### Q100. [multipla_escolha] (avancado)
+Módulo: 4. Segurança digital
+Lição: Camadas de defesa e MFA
+
+Um usuário recebe uma mensagem com um link que aparenta direcioná-lo para determinado serviço, mas o endereço real do link aponta para um domínio diferente. Essa característica deve ser considerada:
+
+Alternativas:
+- evidência suficiente para concluir, sem qualquer outra análise, que o computador está infectado.
+- [CORRETA] um possível indicador de phishing ou fraude.
+- prova de que o site é legítimo.
+- um mecanismo normal de backup.
+
+Explicação: URL diferente do esperado indica possível phishing.
+
+--------------------------------------------------
+
+### Q101. [multipla_escolha] (avancado)
+Módulo: 4. Segurança digital
+Lição: Camadas de defesa e MFA
+
+Um sistema apresenta uma vulnerabilidade conhecida para a qual já existe uma atualização de segurança. O administrador decide não aplicar a correção porque “nenhum ataque foi observado até o momento”. Essa decisão:
+
+Alternativas:
+- elimina o risco por ausência de incidentes anteriores.
+- é adequada porque vulnerabilidades conhecidas não representam ameaça.
+- [CORRETA] mantém uma exposição desnecessária a uma vulnerabilidade conhecida.
+- substitui a necessidade de monitoramento.
+
+Explicação: Não aplicar patch conhecido mantém exposição.
+
+--------------------------------------------------
+
+### Q102. [ordenacao_blocos] (avancado)
+Módulo: 4. Segurança digital
+Lição: Phishing avançado e privilégios
+
+Ordene a análise de uma possível página de phishing:
+
+Blocos (ordem correta):
+- (0) Examinar o endereço real do site
+- (1) Evitar inserir credenciais enquanto houver dúvida
+- (2) Confirmar o serviço por meio de um canal oficial
+- (3) Prosseguir somente após verificar a legitimidade
+
+Explicação: URL → não digitar senha → canal oficial → só então prosseguir.
+
+--------------------------------------------------
+
+### Q103. [verdadeiro_falso] (avancado)
+Módulo: 4. Segurança digital
+Lição: Phishing avançado e privilégios
+
+A ausência de evidência de exploração de uma vulnerabilidade não significa necessariamente ausência de risco.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Falta de evidência ≠ ausência de risco.
+
+--------------------------------------------------
+
+### Q104. [multipla_escolha] (avancado)
+Módulo: 4. Segurança digital
+Lição: Phishing avançado e privilégios
+
+Em relação ao princípio do menor privilégio, considere: I. Um usuário deve receber somente as permissões necessárias para sua função. II. Privilégios administrativos devem ser concedidos indiscriminadamente para facilitar tarefas. III. Reduzir privilégios pode limitar o impacto de determinados comprometimentos. Está correto o que se afirma em:
+
+Alternativas:
+- I apenas.
+- II apenas.
+- [CORRETA] I e III apenas.
+- II e III apenas.
+
+Explicação: I e III corretos; II (admin indiscriminado) é errado.
+
+--------------------------------------------------
+
+### Q105. [verdadeiro_falso] (avancado)
+Módulo: 4. Segurança digital
+Lição: Phishing avançado e privilégios
+
+Caso um malware seja executado utilizando uma conta com privilégios elevados, suas possibilidades de causar alterações no sistema podem ser maiores do que seriam com privilégios restritos, dependendo das características do ambiente.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Malware com privilégios altos causa mais dano.
+
+--------------------------------------------------
+
+### Q106. [multipla_escolha] (avancado)
+Módulo: 4. Segurança digital
+Lição: Phishing avançado e privilégios
+
+Uma organização armazena seus backups exclusivamente em uma pasta do mesmo computador que contém os arquivos originais. Após uma infecção por ransomware , tanto os arquivos originais quanto os backups são criptografados. A principal falha dessa estratégia foi:
+
+Alternativas:
+- utilização de autenticação multifator .
+- [CORRETA] ausência de segregação adequada das cópias de segurança.
+- excesso de disponibilidade.
+- uso obrigatório de firewall.
+
+Explicação: Backup só na mesma máquina falha na segregação.
+
+--------------------------------------------------
+
+### Q107. [verdadeiro_falso] (avancado)
+Módulo: 4. Segurança digital
+Lição: Resiliência e defesa em profundidade
+
+Para aumentar a resiliência contra determinados incidentes, backups podem ser mantidos em locais ou meios separados do sistema principal, reduzindo a possibilidade de comprometimento simultâneo.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Cópias offline/separadas aumentam resiliência.
+
+--------------------------------------------------
+
+### Q108. [multipla_escolha] (avancado)
+Módulo: 4. Segurança digital
+Lição: Resiliência e defesa em profundidade
+
+Um usuário afirma: “Meu computador está seguro porque tenho antivírus instalado”. A avaliação mais adequada dessa afirmação é:
+
+Alternativas:
+- correta, pois o antivírus elimina todos os riscos.
+- correta apenas se o computador utilizar Windows.
+- [CORRETA] incompleta, pois segurança depende de múltiplos controles e comportamentos, além da proteção antimalware .
+- incorreta porque antivírus não possui nenhuma utilidade.
+
+Explicação: Só antivírus é visão incompleta da segurança.
+
+--------------------------------------------------
+
+### Q109. [complete_lacuna] (avancado)
+Módulo: 4. Segurança digital
+Lição: Resiliência e defesa em profundidade
+
+A estratégia de múltiplas camadas de proteção, de modo que a falha de uma não comprometa tudo de imediato, chama-se defesa em _____.
+
+Alternativas:
+- [CORRETA] profundidade
+- superfície
+- sequência
+- isolamento
+
+Explicação: Defesa em profundidade.
+
+--------------------------------------------------
+
+### Q110. [multipla_escolha] (avancado)
+Módulo: 4. Segurança digital
+Lição: Resiliência e defesa em profundidade
+
+Em uma análise de segurança, um usuário possui acesso legítimo a determinado arquivo confidencial, mas posteriormente copia o arquivo para um local não autorizado. Nesse caso, a situação demonstra que:
+
+Alternativas:
+- autenticação e autorização tornam impossível o uso indevido de informações por usuários legítimos.
+- [CORRETA] controles de acesso podem precisar ser complementados por outros mecanismos de monitoramento e proteção.
+- a confidencialidade deixa de ser relevante após a autenticação.
+- apenas o firewall pode impedir o problema.
+
+Explicação: Controles de acesso precisam de monitoramento e outras camadas.
+
+--------------------------------------------------
+
+### Q111. [multipla_escolha] (avancado)
+Módulo: 4. Segurança digital
+Lição: Resiliência e defesa em profundidade
+
+Um atacante envia uma mensagem cuidadosamente personalizada utilizando o nome do destinatário, informações sobre seu cargo e referência a um projeto real da organização. A técnica empregada representa principalmente:
+
+Alternativas:
+- phishing genérico sem personalização.
+- [CORRETA] engenharia social direcionada.
+- backup diferencial.
+- criptografia de disco.
+
+Explicação: Mensagem altamente personalizada = engenharia social direcionada.
+
+--------------------------------------------------
+
+### Q112. [multipla_escolha] (avancado)
+Módulo: 4. Segurança digital
+Lição: CIA, resposta e softwares
+
+Considere as afirmações: I. Confidencialidade está relacionada ao acesso autorizado à informação. II. Integridade está relacionada à manutenção da exatidão e consistência da informação. III. Disponibilidade está relacionada ao acesso à informação quando necessário e autorizado. Está correto o que se afirma em:
+
+Alternativas:
+- I apenas.
+- II apenas.
+- I e II apenas.
+- [CORRETA] I, II e III.
+
+Explicação: As três afirmações da tríade CIA estão corretas.
+
+--------------------------------------------------
+
+### Q113. [ordenacao_blocos] (avancado)
+Módulo: 4. Segurança digital
+Lição: CIA, resposta e softwares
+
+Ordene a resposta coerente a comprometimento de uma estação:
+
+Blocos (ordem correta):
+- (0) Identificar e avaliar o incidente
+- (1) Conter o incidente, quando apropriado
+- (2) Erradicar a causa e recuperar o ambiente
+- (3) Avaliar o ocorrido e implementar melhorias
+
+Explicação: Identificar → conter → erradicar/recuperar → lições aprendidas.
+
+--------------------------------------------------
+
+### Q114. [multipla_escolha] (avancado)
+Módulo: 4. Segurança digital
+Lição: CIA, resposta e softwares
+
+Um usuário instala um aplicativo aparentemente gratuito obtido em um site não oficial. O programa funciona normalmente, mas também instala componentes adicionais sem informar claramente o usuário. “Do ponto de vista da segurança, essa situação demonstra principalmente a importância de:”
+
+Alternativas:
+- [CORRETA] instalar softwares somente de fontes confiáveis e verificar o que está sendo instalado.
+- desativar todas as atualizações.
+- utilizar a mesma senha em todos os serviços.
+- conceder privilégios administrativos a todos os aplicativos.
+
+Explicação: Instale só de fontes confiáveis e oficiais.
+
+--------------------------------------------------
+
+### Q115. [verdadeiro_falso] (avancado)
+Módulo: 4. Segurança digital
+Lição: CIA, resposta e softwares
+
+Um software legítimo obtido de uma fonte não confiável pode representar risco caso tenha sido adulterado ou substituído por uma versão maliciosa.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Pacote adulterado de fonte duvidosa é risco.
+
+--------------------------------------------------
+
+### Q116. [multipla_escolha] (avancado)
+Módulo: 4. Segurança digital
+Lição: CIA, resposta e softwares
+
+Em um ambiente Windows, determinado usuário recebe uma solicitação de elevação de privilégios para que um programa possa realizar alterações no sistema. Considerando boas práticas de segurança, o usuário deve:
+
+Alternativas:
+- sempre aceitar a solicitação, pois ela é proveniente do próprio Windows.
+- rejeitar todas as solicitações sem analisar o contexto.
+- [CORRETA] verificar a origem e a necessidade da ação antes de conceder privilégios elevados.
+- fornecer sua senha a qualquer programa que solicite acesso.
+
+Explicação: Antes de elevar privilégios, verifique origem e necessidade.
+
+--------------------------------------------------
+
+### Q117. [verdadeiro_falso] (basico)
+Módulo: 4. Segurança digital
+Lição: UAC, mitos e MFA no dia a dia
+
+Uma mensagem fraudulenta pode utilizar logotipos, nomes e elementos visuais de empresas legítimas para aumentar a aparência de autenticidade.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Fraudadores imitam marcas legítimas para parecer confiáveis.
+
+--------------------------------------------------
+
+### Q118. [verdadeiro_falso] (intermediario)
+Módulo: 4. Segurança digital
+Lição: UAC, mitos e MFA no dia a dia
+
+Todo vírus de computador necessariamente se espalha de forma independente pela rede, sem depender da execução ou interação com outro arquivo ou programa.
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: Vírus clássico depende de hospedeiro/ação; worm pode se propagar sozinho.
+
+--------------------------------------------------
+
+### Q119. [verdadeiro_falso] (basico)
+Módulo: 4. Segurança digital
+Lição: UAC, mitos e MFA no dia a dia
+
+A existência de um backup significa que um computador não poderá ser infectado por ransomware .
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: Backup não impede infecção; ajuda na recuperação.
+
+--------------------------------------------------
+
+### Q120. [verdadeiro_falso] (avancado)
+Módulo: 4. Segurança digital
+Lição: UAC, mitos e MFA no dia a dia
+
+O simples fato de uma solicitação de elevação de privilégios ser apresentada pelo sistema operacional não significa que o programa que a solicitou seja necessariamente confiável.
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: O prompt UAC não prova automaticamente que a ação é segura.
+
+--------------------------------------------------
+
+### Q121. [verdadeiro_falso] (avancado)
+Módulo: 4. Segurança digital
+Lição: UAC, mitos e MFA no dia a dia
+
+A autenticação multifator reduz o risco de comprometimento de contas, mas não elimina a possibilidade de ataques que explorem outros fatores ou mecanismos de acesso.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: MFA reduz risco, mas não elimina comprometimento.
+
+--------------------------------------------------

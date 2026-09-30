@@ -1,0 +1,135 @@
+### Q1. [multipla_escolha] (basico)
+Módulo: 1. Introdução à Informática
+Lição: O que é um computador?
+
+Qual componente é considerado o "cérebro" do computador?
+
+Alternativas:
+- [CORRETA] CPU (Processador)
+- Monitor
+- Teclado
+- Mouse
+
+Explicação: A CPU (Central Processing Unit) processa instruções e cálculos.
+
+--------------------------------------------------
+
+### Q2. [verdadeiro_falso] (intermediario)
+Módulo: 1. Introdução à Informática
+Lição: O que é um computador?
+
+A memória RAM armazena dados permanentemente mesmo sem energia.
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: A RAM é volátil — perde os dados quando desligamos o computador.
+
+--------------------------------------------------
+
+### Q3. [multipla_escolha] (basico)
+Módulo: 1. Introdução à Informática
+Lição: Hardware vs Software
+
+O Windows 11 é um exemplo de:
+
+Alternativas:
+- Hardware
+- [CORRETA] Software
+- Periférico de entrada
+- Firmware apenas
+
+Explicação: Sistemas operacionais são software — programas que gerenciam o hardware.
+
+--------------------------------------------------
+
+### Q4. [verdadeiro_falso] (intermediario)
+Módulo: 1. Introdução à Informática
+Lição: Hardware vs Software
+
+O SSD é um dispositivo de armazenamento físico.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: SSD é hardware — componente físico do computador.
+
+--------------------------------------------------
+
+### Q5. [multipla_escolha] (basico)
+Módulo: 1. Introdução à Informática
+Lição: Revisão: Fundamentos
+
+Qual periférico é de ENTRADA de dados?
+
+Alternativas:
+- Impressora
+- [CORRETA] Webcam
+- Caixa de som
+- Monitor
+
+
+
+--------------------------------------------------
+
+### Q6. [verdadeiro_falso] (avancado)
+Módulo: 1. Introdução à Informática
+Lição: Revisão: Fundamentos
+
+O Microsoft Word é um software de produtividade.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+
+
+--------------------------------------------------
+
+### Q7. [multipla_escolha] (basico)
+Módulo: 2. Windows e Produtividade
+Lição: Área de Trabalho do Windows
+
+Na Área de Trabalho do Windows, os ícones representam:
+
+Alternativas:
+- [CORRETA] Atalhos para programas, pastas ou arquivos
+- Apenas hardware conectado
+- Vírus do sistema
+- Drivers da placa-mãe
+
+
+
+--------------------------------------------------
+
+### Q8. [multipla_escolha] (basico)
+Módulo: 2. Windows e Produtividade
+Lição: Atalhos de Teclado
+
+Qual atalho copia o texto selecionado?
+
+Alternativas:
+- [CORRETA] Ctrl + C
+- Ctrl + X
+- Ctrl + Z
+- Alt + F4
+
+
+
+--------------------------------------------------
+
+### Q9. [verdadeiro_falso] (intermediario)
+Módulo: 2. Windows e Produtividade
+Lição: Atalhos de Teclado
+
+Ctrl + V cola o conteúdo da área de transferência.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+
+
+--------------------------------------------------

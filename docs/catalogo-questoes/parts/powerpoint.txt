@@ -1,0 +1,2078 @@
+### Q1. [multipla_escolha] (basico)
+Módulo: 1. Criando Apresentações
+Lição: Interface e guias do PowerPoint
+
+Qual a principal função do PowerPoint?
+
+Alternativas:
+- [CORRETA] Criar e exibir apresentações de slides
+- Fazer cálculos em planilhas
+- Editar textos longos como livros
+- Navegar na internet
+
+Explicação: O PowerPoint serve para criar, editar e exibir apresentações de slides.
+
+--------------------------------------------------
+
+### Q2. [verdadeiro_falso] (basico)
+Módulo: 1. Criando Apresentações
+Lição: Interface e guias do PowerPoint
+
+Cada página de uma apresentação do PowerPoint é chamada de slide.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Cada "tela" da apresentação é um slide.
+
+--------------------------------------------------
+
+### Q3. [multipla_escolha] (intermediario)
+Módulo: 1. Criando Apresentações
+Lição: Interface e guias do PowerPoint
+
+Em qual guia podemos alterar e personalizar o TEMA da apresentação?
+
+Alternativas:
+- [CORRETA] Design
+- Inserir
+- Revisão
+- Exibir
+
+Explicação: A guia Design permite mudar o tema e o plano de fundo dos slides.
+
+--------------------------------------------------
+
+### Q4. [verdadeiro_falso] (intermediario)
+Módulo: 1. Criando Apresentações
+Lição: Interface e guias do PowerPoint
+
+A ferramenta LAYOUT é usada para escolher a organização dos elementos do slide.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: O Layout define a disposição de títulos, textos e conteúdos no slide.
+
+--------------------------------------------------
+
+### Q5. [multipla_escolha] (avancado)
+Módulo: 1. Criando Apresentações
+Lição: Interface e guias do PowerPoint
+
+Qual é a extensão padrão de um arquivo do PowerPoint?
+
+Alternativas:
+- [CORRETA] .pptx
+- .docx
+- .xlsx
+- .mp3
+
+Explicação: O arquivo do PowerPoint é salvo com a extensão .pptx.
+
+--------------------------------------------------
+
+### Q6. [complete_lacuna] (basico)
+Módulo: 1. Criando Apresentações
+Lição: Painel, formas, transições e animações
+
+O painel lateral que mostra miniaturas dos slides chama-se Painel de _____.
+
+Alternativas:
+- [CORRETA] Miniaturas
+- Transições
+- Animações
+- Notas
+
+Explicação: O Painel de Miniaturas fica à esquerda e ajuda a navegar e reorganizar os slides.
+
+--------------------------------------------------
+
+### Q7. [verdadeiro_falso] (intermediario)
+Módulo: 1. Criando Apresentações
+Lição: Painel, formas, transições e animações
+
+O PowerPoint só funciona no sistema operacional Windows.
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: Falso. Existe versão para Mac e alternativas; o conceito de apresentação não é exclusivo do Windows.
+
+--------------------------------------------------
+
+### Q8. [multipla_escolha] (basico)
+Módulo: 1. Criando Apresentações
+Lição: Painel, formas, transições e animações
+
+Qual a função da ferramenta TRANSIÇÃO?
+
+Alternativas:
+- [CORRETA] Criar efeitos na passagem de um slide para outro
+- Mudar a cor da fonte
+- Fazer cálculos
+- Salvar o arquivo
+
+Explicação: A transição é o efeito visual aplicado na passagem de um slide para outro.
+
+--------------------------------------------------
+
+### Q9. [verdadeiro_falso] (basico)
+Módulo: 1. Criando Apresentações
+Lição: Painel, formas, transições e animações
+
+As ANIMAÇÕES são aplicadas a textos, objetos e imagens dentro de um slide.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: As animações dão movimento aos elementos dentro do slide.
+
+--------------------------------------------------
+
+### Q10. [multipla_escolha] (intermediario)
+Módulo: 1. Criando Apresentações
+Lição: Painel, formas, transições e animações
+
+Em qual guia adicionamos as Formas no PowerPoint?
+
+Alternativas:
+- [CORRETA] Inserir
+- Design
+- Transições
+- Revisão
+
+Explicação: As formas ficam na guia Inserir.
+
+--------------------------------------------------
+
+### Q11. [pratica_windows] (intermediario)
+Módulo: 1. Criando Apresentações
+Lição: Prática Simulador — PowerPoint S1
+
+A apresentação do seminário será montada no PowerPoint. Abra o aplicativo pelo Menu Iniciar no simulador, consultando a área de trabalho na imagem de contexto.
+
+Alternativas:
+(sem alternativas)
+
+Explicação: O PowerPoint abre pelo Menu Iniciar.
+
+--------------------------------------------------
+
+### Q12. [pratica_windows] (avancado)
+Módulo: 1. Criando Apresentações
+Lição: Prática Simulador — PowerPoint S2
+
+Cada apresentação deve ser identificada pelo código SLIDES2024 no cabeçalho interno. Digite esse código no teclado virtual.
+
+Alternativas:
+(sem alternativas)
+
+Explicação: A tecla Windows abre o Menu Iniciar.
+
+--------------------------------------------------
+
+### Q13. [pratica_windows] (intermediario)
+Módulo: 1. Criando Apresentações
+Lição: Prática Simulador — PowerPoint S2
+
+Para desfazer a última formatação aplicada ao slide, o atalho padrão é Control + Z. Execute-o no teclado na ordem correta, sem destaque visual nas teclas.
+
+Alternativas:
+(sem alternativas)
+
+Explicação: Backspace apaga caracteres ao editar títulos nos slides.
+
+--------------------------------------------------
+
+### Q14. [verdadeiro_falso] (intermediario)
+Módulo: 1. Criando Apresentações
+Lição: Reserva (reorg 5q)
+
+O PowerPoint permite salvar a apresentação como PDF.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Em Salvar como (F12), é possível escolher o formato PDF.
+
+--------------------------------------------------
+
+### Q15. [multipla_escolha] (intermediario)
+Módulo: 1. Criando Apresentações
+Lição: Reserva (reorg 5q)
+
+As formas (retângulos, círculos, estrelas) servem para:
+
+Alternativas:
+- [CORRETA] Compor o design e criar destaques
+- Fazer cálculos
+- Enviar e-mails
+- Navegar na internet
+
+Explicação: As formas compõem o design e podem criar destaques e animações.
+
+--------------------------------------------------
+
+### Q16. [verdadeiro_falso] (intermediario)
+Módulo: 1. Criando Apresentações
+Lição: Reserva (reorg 5q)
+
+Para inserir uma imagem no slide, usamos a guia Inserir.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: A guia Inserir contém o botão Imagens.
+
+--------------------------------------------------
+
+### Q17. [multipla_escolha] (avancado)
+Módulo: 1. Criando Apresentações
+Lição: Reserva (reorg 5q)
+
+Para uma apresentação rodar sozinha, configuramos o avanço automático na guia:
+
+Alternativas:
+- [CORRETA] Transições
+- Página Inicial
+- Revisão
+- Inserir
+
+Explicação: Na guia Transições, definimos o tempo de avanço automático dos slides.
+
+--------------------------------------------------
+
+### Q18. [verdadeiro_falso] (intermediario)
+Módulo: 2. Recursos Avançados
+Lição: SmartArt, Transformar e mídia
+
+É possível configurar os slides para avançarem automaticamente após um tempo.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Na guia Transições, podemos definir o avanço automático após X segundos.
+
+--------------------------------------------------
+
+### Q19. [multipla_escolha] (avancado)
+Módulo: 2. Recursos Avançados
+Lição: SmartArt, Transformar e mídia
+
+Qual tecla inicia a apresentação de slides do começo (tela cheia)?
+
+Alternativas:
+- [CORRETA] F5
+- F2
+- Esc
+- Tab
+
+Explicação: A tecla F5 inicia a apresentação do começo em tela cheia.
+
+--------------------------------------------------
+
+### Q20. [multipla_escolha] (basico)
+Módulo: 2. Recursos Avançados
+Lição: SmartArt, Transformar e mídia
+
+O que é uma SmartArt no PowerPoint?
+
+Alternativas:
+- [CORRETA] Um recurso para criar diagramas e organogramas
+- Um tipo de vírus
+- Uma fonte de letra
+- Um navegador
+
+Explicação: SmartArt é um recurso para criar diagramas e organogramas de forma visual.
+
+--------------------------------------------------
+
+### Q21. [verdadeiro_falso] (basico)
+Módulo: 2. Recursos Avançados
+Lição: SmartArt, Transformar e mídia
+
+A transição "Transformar" cria animações suaves entre slides parecidos.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: O efeito Transformar anima as mudanças de posição, tamanho e cor entre slides.
+
+--------------------------------------------------
+
+### Q22. [verdadeiro_falso] (intermediario)
+Módulo: 2. Recursos Avançados
+Lição: SmartArt, Transformar e mídia
+
+É possível transformar uma apresentação do PowerPoint em vídeo (MP4).
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Em Arquivo > Exportar > Criar um Vídeo, salvamos a apresentação como vídeo.
+
+--------------------------------------------------
+
+### Q23. [multipla_escolha] (intermediario)
+Módulo: 3. Interatividade
+Lição: Hiperlinks entre slides
+
+Para inserir um modelo 3D, qual guia devemos usar?
+
+Alternativas:
+- [CORRETA] Inserir
+- Design
+- Transições
+- Revisão
+
+Explicação: Os modelos 3D ficam na guia Inserir.
+
+--------------------------------------------------
+
+### Q24. [multipla_escolha] (avancado)
+Módulo: 3. Interatividade
+Lição: Hiperlinks entre slides
+
+Como adicionar uma música (áudio) à apresentação?
+
+Alternativas:
+- [CORRETA] Inserir > Áudio
+- Design > Cor
+- Revisão > Ortografia
+- Layout > Slide
+
+Explicação: Em Inserir > Áudio, escolhemos um arquivo de som para a apresentação.
+
+--------------------------------------------------
+
+### Q25. [multipla_escolha] (basico)
+Módulo: 3. Interatividade
+Lição: Hiperlinks entre slides
+
+Qual a função de um hiperlink no PowerPoint?
+
+Alternativas:
+- [CORRETA] Saltar para outro slide, documento ou site ao clicar
+- Mudar a cor de fundo
+- Apagar um slide
+- Salvar o arquivo
+
+Explicação: O hiperlink permite saltar para outro slide, documento ou site ao ser clicado.
+
+--------------------------------------------------
+
+### Q26. [verdadeiro_falso] (intermediario)
+Módulo: 3. Interatividade
+Lição: Hiperlinks entre slides
+
+O hiperlink só pode ser usado em imagens, nunca em textos ou formas.
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: O hiperlink pode ser aplicado a textos, imagens, formas e botões.
+
+--------------------------------------------------
+
+### Q27. [multipla_escolha] (intermediario)
+Módulo: 3. Interatividade
+Lição: Hiperlinks entre slides
+
+Quando é mais útil usar hiperlinks entre slides?
+
+Alternativas:
+- [CORRETA] Em apresentações grandes, para ir direto a um slide
+- Apenas em apresentações de 1 slide
+- Nunca é útil
+- Somente para imprimir
+
+Explicação: Hiperlinks são úteis em apresentações grandes, para ir direto ao slide desejado.
+
+--------------------------------------------------
+
+### Q28. [verdadeiro_falso] (intermediario)
+Módulo: 3. Interatividade
+Lição: Desafio Final: PowerPoint
+
+Um botão de ação "Ir para Página Inicial" tem o formato de uma casinha.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: O botão de ação de página inicial é representado por uma casinha.
+
+--------------------------------------------------
+
+### Q29. [multipla_escolha] (avancado)
+Módulo: 3. Interatividade
+Lição: Desafio Final: PowerPoint
+
+Para criar um link que leve a outro slide, usamos a opção:
+
+Alternativas:
+- [CORRETA] Inserir > Link > Colocar neste documento
+- Design > Tema
+- Transições > Som
+- Revisão > Comentário
+
+Explicação: Em Inserir > Link, escolhemos "Colocar neste documento" para apontar a outro slide.
+
+--------------------------------------------------
+
+### Q30. [multipla_escolha] (basico)
+Módulo: 3. Interatividade
+Lição: Desafio Final: PowerPoint
+
+Qual atalho cria um NOVO slide na apresentação?
+
+Alternativas:
+- [CORRETA] Ctrl + M
+- Ctrl + N
+- Ctrl + S
+- Ctrl + P
+
+Explicação: Ctrl + M insere um novo slide.
+
+--------------------------------------------------
+
+### Q31. [verdadeiro_falso] (basico)
+Módulo: 3. Interatividade
+Lição: Desafio Final: PowerPoint
+
+A diferença entre transição e animação: transição é ENTRE slides; animação é DENTRO do slide.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Transição ocorre na troca de slides; animação move elementos dentro do slide.
+
+--------------------------------------------------
+
+### Q32. [multipla_escolha] (intermediario)
+Módulo: 3. Interatividade
+Lição: Desafio Final: PowerPoint
+
+Para iniciar a apresentação a partir do slide atual, usamos:
+
+Alternativas:
+- [CORRETA] Shift + F5
+- F5
+- Ctrl + F5
+- Alt + F5
+
+Explicação: Shift + F5 inicia a apresentação a partir do slide selecionado.
+
+--------------------------------------------------
+
+### Q33. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Slides, atalhos e exclusão
+
+Ao criar um novo slide no PowerPoint, o usuário pode escolher diferentes estruturas predefinidas para organizar os espaços destinados a títulos, textos e outros objetos. Essa estrutura é denominada:
+
+Alternativas:
+- Tema
+- Transição
+- [CORRETA] Layout
+- Estilo
+
+Explicação: Layout é a estrutura predefinida de espaços no slide.
+
+--------------------------------------------------
+
+### Q34. [multipla_escolha] (basico)
+Módulo: 4. PowerPoint na prática
+Lição: Slides, atalhos e exclusão
+
+No PowerPoint, a tecla F5 , quando utilizada a partir da interface principal do programa, possui como finalidade:
+
+Alternativas:
+- abrir a caixa de diálogo Imprimir.
+- [CORRETA] iniciar a apresentação de slides a partir do primeiro slide.
+- iniciar a apresentação a partir do slide atual.
+- abrir o modo de classificação de slides.
+
+Explicação: F5 inicia a apresentação desde o primeiro slide.
+
+--------------------------------------------------
+
+### Q35. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Slides, atalhos e exclusão
+
+Em uma apresentação do PowerPoint, determinado usuário deseja duplicar rapidamente um objeto selecionado. Um dos procedimentos possíveis consiste em utilizar:
+
+Alternativas:
+- [CORRETA] Ctrl + D
+- Ctrl + R
+- Ctrl + Shift + D
+- Alt + D
+
+Explicação: Ctrl+D duplica o objeto selecionado.
+
+--------------------------------------------------
+
+### Q36. [multipla_escolha] (basico)
+Módulo: 4. PowerPoint na prática
+Lição: Slides, atalhos e exclusão
+
+No Microsoft PowerPoint, a combinação Ctrl + M é normalmente utilizada para:
+
+Alternativas:
+- abrir uma nova janela do PowerPoint.
+- [CORRETA] inserir um novo slide.
+- iniciar a apresentação.
+- abrir o Mestre de Slides.
+
+Explicação: Ctrl+M insere um novo slide.
+
+--------------------------------------------------
+
+### Q37. [multipla_escolha] (basico)
+Módulo: 4. PowerPoint na prática
+Lição: Slides, atalhos e exclusão
+
+Sobre a exclusão de um slide no PowerPoint, assinale a alternativa correta.
+
+Alternativas:
+- O slide somente pode ser excluído pelo menu Arquivo.
+- Um slide excluído não pode ser recuperado em nenhuma circunstância.
+- [CORRETA] O slide selecionado pode ser excluído utilizando a tecla Delete.
+- A tecla Backspace não pode ser utilizada para excluir conteúdo.
+
+Explicação: O slide selecionado pode ser excluído (Delete/Backspace, conforme contexto).
+
+--------------------------------------------------
+
+### Q38. [complete_lacuna] (basico)
+Módulo: 4. PowerPoint na prática
+Lição: Tema, texto e orientação
+
+No PowerPoint, o conjunto de cores, fontes e efeitos visuais padronizados chama-se ______.
+
+Alternativas:
+- Layout
+- [CORRETA] Tema
+- Transição
+- Animação
+
+Explicação: Tema define cores, fontes e efeitos de forma padronizada.
+
+--------------------------------------------------
+
+### Q39. [complete_lacuna] (basico)
+Módulo: 4. PowerPoint na prática
+Lição: Tema, texto e orientação
+
+O recurso para digitar texto livre em qualquer ponto do slide é a ______.
+
+Alternativas:
+- [CORRETA] Caixa de Texto.
+- Caixa de Layout.
+- Campo Mestre.
+- Texto Rápido.
+
+Explicação: Caixa de Texto permite digitar texto em qualquer ponto.
+
+--------------------------------------------------
+
+### Q40. [multipla_escolha] (basico)
+Módulo: 4. PowerPoint na prática
+Lição: Tema, texto e orientação
+
+Em relação aos objetos inseridos em uma apresentação, assinale a alternativa correta.
+
+Alternativas:
+- Um objeto inserido em um slide não pode ser redimensionado.
+- [CORRETA] Imagens podem ser redimensionadas e reposicionadas.
+- Formas não podem receber texto.
+- Textos não podem ser alinhados.
+
+Explicação: Imagens (e outros objetos) podem ser redimensionadas e reposicionadas.
+
+--------------------------------------------------
+
+### Q41. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Tema, texto e orientação
+
+Um usuário deseja alterar a orientação de uma apresentação do formato horizontal para vertical. No PowerPoint, essa configuração está relacionada às opções de:
+
+Alternativas:
+- [CORRETA] Tamanho do Slide.
+- Animação.
+- Transição.
+- Mestre de Animação.
+
+Explicação: Orientação/tamanho do slide fica em Tamanho do Slide.
+
+--------------------------------------------------
+
+### Q42. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Tema, texto e orientação
+
+Um usuário deseja aplicar a mesma aparência geral a vários slides de uma apresentação. Para isso, poderá utilizar principalmente:
+
+Alternativas:
+- [CORRETA] Tema.
+- Transição.
+- Animação de entrada.
+- Classificação de Slides.
+
+Explicação: Tema aplica aparência geral a vários slides.
+
+--------------------------------------------------
+
+### Q43. [multipla_escolha] (basico)
+Módulo: 4. PowerPoint na prática
+Lição: Classificação e transições
+
+Assinale a alternativa que apresenta corretamente a diferença entre transição e animação no PowerPoint.
+
+Alternativas:
+- Transição é aplicada aos objetos; animação é aplicada aos slides.
+- Ambas são aplicadas exclusivamente aos slides.
+- [CORRETA] Transição está relacionada à passagem entre slides; animação pode controlar a entrada, ênfase ou saída de objetos.
+- Animação somente pode ser aplicada a imagens.
+
+Explicação: Transição = passagem entre slides; animação = efeitos em objetos.
+
+--------------------------------------------------
+
+### Q44. [complete_lacuna] (basico)
+Módulo: 4. PowerPoint na prática
+Lição: Classificação e transições
+
+O modo que mostra miniaturas de vários slides ao mesmo tempo é a ______ de Slides.
+
+Alternativas:
+- Apresentação de Slides.
+- [CORRETA] Classificação de Slides.
+- Leitura.
+- Anotações.
+
+Explicação: Classificação de Slides mostra miniaturas lado a lado.
+
+--------------------------------------------------
+
+### Q45. [multipla_escolha] (basico)
+Módulo: 4. PowerPoint na prática
+Lição: Classificação e transições
+
+Ao utilizar o modo Classificação de Slides , o usuário pode, entre outras operações:
+
+Alternativas:
+- editar diretamente todos os textos dos slides simultaneamente.
+- [CORRETA] reorganizar a ordem dos slides.
+- alterar exclusivamente o conteúdo das notas.
+- executar macros automaticamente.
+
+Explicação: Nesse modo dá para reordenar os slides arrastando.
+
+--------------------------------------------------
+
+### Q46. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Classificação e transições
+
+A transição de slides é aplicada:
+
+Alternativas:
+- exclusivamente ao texto.
+- [CORRETA] à passagem de um slide para outro.
+- somente a imagens.
+- aos comentários.
+
+Explicação: Transição age na passagem de um slide ao outro.
+
+--------------------------------------------------
+
+### Q47. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Classificação e transições
+
+É possível aplicar uma transição diferente a cada slide?
+
+Alternativas:
+- Não, somente uma transição pode existir em toda apresentação.
+- [CORRETA] Sim.
+- Somente em apresentações PDF.
+- Somente em vídeos.
+
+Explicação: Sim: cada slide pode ter transição própria.
+
+--------------------------------------------------
+
+### Q48. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Imagens, grupo e formatação
+
+Ao selecionar uma imagem no PowerPoint, o usuário pode utilizar ferramentas específicas para:
+
+Alternativas:
+- [CORRETA] cortar a imagem.
+- alterar o sistema operacional.
+- modificar o formato do arquivo executável do Windows.
+- converter automaticamente a apresentação em banco de dados.
+
+Explicação: Ferramentas de imagem incluem cortar/ajustar a foto.
+
+--------------------------------------------------
+
+### Q49. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Imagens, grupo e formatação
+
+Um usuário inseriu uma fotografia no PowerPoint e deseja retirar visualmente parte de suas bordas, mantendo o restante da imagem no slide. O recurso apropriado é:
+
+Alternativas:
+- Compactar Mídia.
+- [CORRETA] Cortar.
+- Agrupar.
+- Recolher.
+
+Explicação: Cortar (crop) remove visualmente partes da imagem.
+
+--------------------------------------------------
+
+### Q50. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Imagens, grupo e formatação
+
+No PowerPoint, o agrupamento de objetos permite:
+
+Alternativas:
+- transformar obrigatoriamente todos os objetos em uma única imagem.
+- [CORRETA] tratar vários objetos como uma unidade para determinadas operações.
+- impedir permanentemente qualquer alteração nos objetos.
+- converter os objetos em slides independentes.
+
+Explicação: Agrupar trata vários objetos como uma unidade.
+
+--------------------------------------------------
+
+### Q51. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Imagens, grupo e formatação
+
+Um conjunto de três formas foi agrupado. Posteriormente, o usuário deseja modificar apenas uma dessas formas. Nesse caso:
+
+Alternativas:
+- é impossível modificar qualquer integrante do grupo.
+- o grupo precisa necessariamente ser excluído.
+- [CORRETA] o usuário pode desagrupar os objetos para editá-los individualmente.
+- é necessário salvar o arquivo como PDF.
+
+Explicação: Desagrupar permite editar um objeto do grupo.
+
+--------------------------------------------------
+
+### Q52. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Imagens, grupo e formatação
+
+A ferramenta Pincel de Formatação é utilizada para:
+
+Alternativas:
+- [CORRETA] copiar características de formatação.
+- inserir vídeos.
+- criar gráficos.
+- executar slides.
+
+Explicação: Pincel copia formatação de um objeto para outro.
+
+--------------------------------------------------
+
+### Q53. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: SmartArt, WordArt e gráficos
+
+No PowerPoint, o recurso SmartArt é especialmente utilizado para:
+
+Alternativas:
+- [CORRETA] criar representações gráficas de informações e relações.
+- executar apresentações remotamente.
+- compactar arquivos de áudio.
+- criar sistemas operacionais.
+
+Explicação: SmartArt cria diagramas de informação.
+
+--------------------------------------------------
+
+### Q54. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: SmartArt, WordArt e gráficos
+
+Um usuário precisa representar graficamente uma sequência hierárquica de cargos de uma empresa. Entre os recursos disponíveis no PowerPoint, é especialmente apropriado utilizar:
+
+Alternativas:
+- [CORRETA] SmartArt .
+- Transição Morph .
+- WordArt exclusivamente.
+- Notas do Apresentador.
+
+Explicação: Hierarquia de cargos → SmartArt.
+
+--------------------------------------------------
+
+### Q55. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: SmartArt, WordArt e gráficos
+
+Sobre o WordArt , assinale a alternativa correta.
+
+Alternativas:
+- É destinado exclusivamente à inserção de vídeos.
+- [CORRETA] Permite aplicar efeitos e estilos visuais a textos.
+- Só funciona no modo de apresentação.
+- Substitui obrigatoriamente as caixas de texto.
+
+Explicação: WordArt aplica estilos e efeitos a texto.
+
+--------------------------------------------------
+
+### Q56. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: SmartArt, WordArt e gráficos
+
+No PowerPoint, determinado usuário deseja adicionar uma tabela para organizar informações em linhas e colunas. O recurso apropriado encontra-se associado à opção:
+
+Alternativas:
+- [CORRETA] Inserir.
+- Transições.
+- Apresentação de Slides.
+- Revisão exclusivamente.
+
+Explicação: Tabelas ficam na guia Inserir.
+
+--------------------------------------------------
+
+### Q57. [complete_lacuna] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: SmartArt, WordArt e gráficos
+
+Dados numéricos representados por categorias e séries no slide usam um ______.
+
+Alternativas:
+- comentário.
+- [CORRETA] gráfico.
+- hiperlink.
+- cabeçalho.
+
+Explicação: Gráfico representa dados numericamente.
+
+--------------------------------------------------
+
+### Q58. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Hiperlinks e dados do gráfico
+
+Sobre os temas do PowerPoint, assinale a alternativa INCORRETA .
+
+Alternativas:
+- Um tema pode definir combinações de cores.
+- Um tema pode definir fontes.
+- Um tema pode incluir efeitos visuais.
+- [CORRETA] A aplicação de um tema elimina obrigatoriamente todos os objetos previamente inseridos.
+
+Explicação: Aplicar tema não elimina obrigatoriamente todo o conteúdo — essa é a INCORRETA.
+
+--------------------------------------------------
+
+### Q59. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Hiperlinks e dados do gráfico
+
+Ao inserir um gráfico no PowerPoint, os dados utilizados para construí-lo podem ser editados em uma estrutura semelhante a uma planilha. Essa característica permite:
+
+Alternativas:
+- [CORRETA] modificar os valores representados no gráfico.
+- alterar o sistema de arquivos do computador.
+- transformar o PowerPoint em um editor de vídeo profissional.
+- substituir automaticamente o sistema operacional.
+
+Explicação: Os dados do gráfico podem ser editados na planilha embutida.
+
+--------------------------------------------------
+
+### Q60. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Hiperlinks e dados do gráfico
+
+Sobre os gráficos do PowerPoint, assinale a alternativa correta.
+
+Alternativas:
+- Um gráfico só pode ser criado com dados textuais.
+- [CORRETA] É possível alterar o tipo de gráfico depois de sua criação.
+- Gráficos não podem ser redimensionados.
+- Gráficos não podem receber títulos.
+
+Explicação: É possível mudar o tipo de gráfico depois de inserido.
+
+--------------------------------------------------
+
+### Q61. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Hiperlinks e dados do gráfico
+
+Um usuário deseja fazer com que determinada informação apareça somente quando clicar sobre um determinado objeto durante a apresentação. Um recurso que pode ser utilizado para essa finalidade é:
+
+Alternativas:
+- [CORRETA] Hiperlink ou ação.
+- Classificação de Slides.
+- Mestre de Slides exclusivamente.
+- Tamanho do Slide.
+
+Explicação: Hiperlink/ação mostra conteúdo ao clicar.
+
+--------------------------------------------------
+
+### Q62. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Hiperlinks e dados do gráfico
+
+Sobre hiperlinks no PowerPoint, assinale a correta:
+
+Alternativas:
+- Só podem apontar para sites.
+- [CORRETA] Podem apontar para páginas da própria apresentação.
+- Não podem ser associados a formas.
+- Funcionam somente durante a edição.
+
+Explicação: Hiperlinks podem apontar para slides da própria apresentação.
+
+--------------------------------------------------
+
+### Q63. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Painel e tempos de animação
+
+O recurso utilizado para controlar a sequência em que vários efeitos de animação são executados é:
+
+Alternativas:
+- [CORRETA] Painel de Animação.
+- Mestre de Slides.
+- Classificação de Slides.
+- Painel de Seleção exclusivamente.
+
+Explicação: Painel de Animação controla a ordem dos efeitos.
+
+--------------------------------------------------
+
+### Q64. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Painel e tempos de animação
+
+Uma animação configurada como Ao clicar será executada:
+
+Alternativas:
+- automaticamente ao abrir o arquivo.
+- após o término do áudio.
+- [CORRETA] quando ocorrer o clique correspondente durante a apresentação.
+- somente depois da impressão.
+
+Explicação: Ao clicar = executa no clique do apresentador.
+
+--------------------------------------------------
+
+### Q65. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Painel e tempos de animação
+
+Na configuração de animações, a opção Com o anterior indica que o efeito:
+
+Alternativas:
+- [CORRETA] será executado simultaneamente com o efeito anterior.
+- será executado sempre antes do anterior.
+- será executado somente mediante clique.
+- será excluído.
+
+Explicação: Com o anterior = simultâneo ao efeito anterior.
+
+--------------------------------------------------
+
+### Q66. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Painel e tempos de animação
+
+A opção Após o anterior , em uma animação, indica que:
+
+Alternativas:
+- o efeito depende de um clique manual.
+- [CORRETA] o efeito começa depois que termina o efeito anterior.
+- o efeito ocorre antes do anterior.
+- o slide será encerrado.
+
+Explicação: Após o anterior = começa quando o anterior termina.
+
+--------------------------------------------------
+
+### Q67. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Painel e tempos de animação
+
+A opção Repetir em uma animação permite:
+
+Alternativas:
+- [CORRETA] executar determinado efeito mais de uma vez.
+- duplicar o slide.
+- repetir toda a apresentação obrigatoriamente.
+- duplicar o arquivo.
+
+Explicação: Repetir faz o efeito rodar mais de uma vez.
+
+--------------------------------------------------
+
+### Q68. [complete_lacuna] (basico)
+Módulo: 4. PowerPoint na prática
+Lição: Transições Morph e Esc
+
+Para iniciar a apresentação a partir do slide atual, usa-se a tecla ______.
+
+Alternativas:
+- F1
+- F3
+- F5
+- [CORRETA] Shift + F5
+
+Explicação: Shift+F5 começa a partir do slide atual.
+
+--------------------------------------------------
+
+### Q69. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Transições Morph e Esc
+
+O comando Aplicar a Todos , na área de transições, tem como finalidade:
+
+Alternativas:
+- [CORRETA] aplicar a transição selecionada a todos os slides.
+- excluir todos os slides.
+- copiar todos os objetos.
+- aplicar uma animação a todos os textos.
+
+Explicação: Aplicar a Todos replica a transição em todos os slides.
+
+--------------------------------------------------
+
+### Q70. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Transições Morph e Esc
+
+Sobre a transição Morph /Transformação , assinale a alternativa correta:
+
+Alternativas:
+- [CORRETA] É um tipo de transição destinado a produzir uma transformação visual entre slides compatíveis.
+- É exclusivamente uma animação de texto.
+- Serve somente para imprimir slides.
+- Remove objetos automaticamente.
+
+Explicação: Morph/Transformação suaviza movimento entre slides.
+
+--------------------------------------------------
+
+### Q71. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Transições Morph e Esc
+
+Sobre a apresentação de slides, assinale a correta:
+
+Alternativas:
+- [CORRETA] É possível iniciar a apresentação a partir do primeiro slide ou de um slide específico.
+- Sempre começa obrigatoriamente pelo último slide.
+- Não permite utilização de ponteiros.
+- Não permite navegação entre slides.
+
+Explicação: Dá para iniciar a apresentação a partir do slide desejado.
+
+--------------------------------------------------
+
+### Q72. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Transições Morph e Esc
+
+Durante uma apresentação, pressionar a tecla Esc normalmente:
+
+Alternativas:
+- salva a apresentação.
+- [CORRETA] encerra o modo de apresentação de slides.
+- exclui o slide atual.
+- fecha o PowerPoint obrigatoriamente.
+
+Explicação: Esc encerra o modo de apresentação.
+
+--------------------------------------------------
+
+### Q73. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Mestre de Slides
+
+No PowerPoint, o Mestre de Slides é utilizado principalmente para:
+
+Alternativas:
+- [CORRETA] padronizar elementos visuais e layouts da apresentação.
+- criar arquivos executáveis.
+- editar vídeos profissionalmente.
+- alterar o sistema operacional.
+
+Explicação: Mestre padroniza layouts e elementos visuais.
+
+--------------------------------------------------
+
+### Q74. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Mestre de Slides
+
+Uma alteração realizada no slide mestre pode afetar:
+
+Alternativas:
+- apenas o computador utilizado.
+- [CORRETA] os slides que utilizam layouts associados àquele mestre.
+- todos os arquivos existentes no computador.
+- apenas arquivos PDF.
+
+Explicação: Mudanças no mestre afetam slides dos layouts associados.
+
+--------------------------------------------------
+
+### Q75. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Mestre de Slides
+
+Uma empresa deseja colocar seu logotipo automaticamente em diversos slides de uma apresentação. Uma solução adequada é inserir o logotipo:
+
+Alternativas:
+- [CORRETA] no Mestre de Slides.
+- somente no primeiro slide.
+- nas notas.
+- no Painel de Animação.
+
+Explicação: Logotipo padronizado → Mestre de Slides.
+
+--------------------------------------------------
+
+### Q76. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Mestre de Slides
+
+Um usuário modificou o logotipo no Mestre de Slides, mas determinado slide não apresentou a alteração. Uma possível explicação é que:
+
+Alternativas:
+- [CORRETA] o slide pode estar utilizando outro mestre/layout ou possuir uma configuração que impeça a visualização daquele elemento.
+- o Mestre de Slides nunca afeta slides existentes.
+- o PowerPoint não permite imagens no Mestre.
+- logotipos só podem ser inseridos em notas.
+
+Explicação: O slide pode usar outro mestre/layout.
+
+--------------------------------------------------
+
+### Q77. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Mestre de Slides
+
+Um usuário criou uma apresentação utilizando um determinado layout. Posteriormente, modificou o layout no Mestre de Slides. Os slides associados àquele layout poderão refletir a alteração porque:
+
+Alternativas:
+- o layout funciona independentemente do mestre.
+- [CORRETA] os slides podem estar vinculados à estrutura definida pelo layout.
+- slides nunca utilizam layouts.
+- o PowerPoint converte automaticamente todos os slides em imagens.
+
+Explicação: Slides podem herdar a estrutura do mestre/layout.
+
+--------------------------------------------------
+
+### Q78. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Seleção, camadas e alinhamento
+
+O Painel de Seleção é especialmente útil para:
+
+Alternativas:
+- [CORRETA] visualizar e gerenciar objetos presentes no slide.
+- controlar a velocidade da apresentação.
+- editar notas.
+- criar gráficos automaticamente.
+
+Explicação: Painel de Seleção lista e gerencia objetos do slide.
+
+--------------------------------------------------
+
+### Q79. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Seleção, camadas e alinhamento
+
+Em um slide com vários objetos sobrepostos, o Painel de Seleção pode auxiliar o usuário a:
+
+Alternativas:
+- [CORRETA] localizar e selecionar objetos individualmente.
+- converter todos em PDF.
+- apagar automaticamente todos os objetos.
+- criar novos slides.
+
+Explicação: Ajuda a achar objetos sobrepostos.
+
+--------------------------------------------------
+
+### Q80. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Seleção, camadas e alinhamento
+
+Sobre a ordem de sobreposição dos objetos, é correto afirmar que comandos como Trazer para Frente e Enviar para Trás permitem:
+
+Alternativas:
+- [CORRETA] alterar a posição dos objetos na ordem de camadas.
+- modificar o tamanho do slide.
+- alterar o idioma.
+- criar uma nova apresentação.
+
+Explicação: Trazer para Frente/Enviar altera a ordem de camadas.
+
+--------------------------------------------------
+
+### Q81. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Seleção, camadas e alinhamento
+
+O comando Alinhar pode ser utilizado para:
+
+Alternativas:
+- [CORRETA] organizar objetos segundo determinadas referências de alinhamento.
+- executar a apresentação.
+- alterar o conteúdo de vídeos.
+- inserir áudio.
+
+Explicação: Alinhar organiza objetos por regras de alinhamento.
+
+--------------------------------------------------
+
+### Q82. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Seleção, camadas e alinhamento
+
+O recurso Distribuir Horizontalmente tem como finalidade:
+
+Alternativas:
+- [CORRETA] distribuir objetos ao longo do eixo horizontal.
+- aumentar a altura dos objetos.
+- alterar a orientação do slide.
+- inserir uma tabela.
+
+Explicação: Distribuir Horizontalmente equaliza o espaçamento no eixo X.
+
+--------------------------------------------------
+
+### Q83. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Grade, notas e apresentador
+
+Para facilitar a organização precisa de objetos, o PowerPoint oferece recursos como:
+
+Alternativas:
+- [CORRETA] guias e linhas de grade.
+- somente animações.
+- somente transições.
+- apenas hiperlinks.
+
+Explicação: Guias e grade ajudam o posicionamento preciso.
+
+--------------------------------------------------
+
+### Q84. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Grade, notas e apresentador
+
+A opção Ajustar à Grade , quando disponível e habilitada, está relacionada:
+
+Alternativas:
+- [CORRETA] ao posicionamento dos objetos em relação à grade.
+- à impressão.
+- ao áudio.
+- à criação de vídeos.
+
+Explicação: Ajustar à Grade encaixa objetos na grade.
+
+--------------------------------------------------
+
+### Q85. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Grade, notas e apresentador
+
+No PowerPoint, as Notas do Apresentador podem ser utilizadas para:
+
+Alternativas:
+- [CORRETA] fornecer informações de apoio ao apresentador.
+- alterar obrigatoriamente o conteúdo do slide.
+- inserir comandos no sistema operacional.
+- criar novos arquivos executáveis.
+
+Explicação: Notas do Apresentador são apoio ao orador.
+
+--------------------------------------------------
+
+### Q86. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Grade, notas e apresentador
+
+Durante uma apresentação, as notas do apresentador:
+
+Alternativas:
+- necessariamente aparecem para o público.
+- [CORRETA] podem ser utilizadas como apoio ao apresentador sem fazer parte do conteúdo visual destinado ao público.
+- substituem os slides.
+- são impressas automaticamente em todos os casos.
+
+Explicação: Notas apoiam o apresentador; não precisam aparecer ao público.
+
+--------------------------------------------------
+
+### Q87. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Grade, notas e apresentador
+
+O Modo de Exibição do Apresentador pode fornecer ao apresentador informações como:
+
+Alternativas:
+- [CORRETA] slide atual e ferramentas de apoio.
+- somente o primeiro slide.
+- código-fonte do PowerPoint.
+- estrutura interna do Windows.
+
+Explicação: Modo do Apresentador mostra slide atual e ferramentas.
+
+--------------------------------------------------
+
+### Q88. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Mídia e avanço automático
+
+Um usuário configurou uma apresentação para avançar automaticamente após determinado intervalo de tempo. Sobre essa configuração, assinale a alternativa correta.
+
+Alternativas:
+- Ela necessariamente elimina todas as animações.
+- [CORRETA] Ela pode ser utilizada para controlar automaticamente o avanço entre slides.
+- Ela somente funciona em arquivos PDF.
+- Ela impede qualquer interação do usuário em todos os casos.
+
+Explicação: Avanço automático controla o tempo entre slides.
+
+--------------------------------------------------
+
+### Q89. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Mídia e avanço automático
+
+Uma apresentação contém um vídeo inserido em um slide. O apresentador deseja que o vídeo seja reproduzido automaticamente quando o slide for exibido. Para isso, deverá configurar adequadamente a opção relacionada ao:
+
+Alternativas:
+- [CORRETA] início da reprodução do vídeo.
+- tamanho do slide.
+- tema.
+- layout.
+
+Explicação: Configura-se o início da reprodução do vídeo.
+
+--------------------------------------------------
+
+### Q90. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Mídia e avanço automático
+
+Em relação aos arquivos de áudio inseridos em uma apresentação, é possível configurar:
+
+Alternativas:
+- [CORRETA] opções de reprodução.
+- somente a fonte do texto.
+- apenas a orientação do slide.
+- somente o layout.
+
+Explicação: Áudio tem opções de reprodução.
+
+--------------------------------------------------
+
+### Q91. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Mídia e avanço automático
+
+Um usuário deseja que uma música continue sendo reproduzida enquanto vários slides são exibidos. Para isso, deverá utilizar configurações de áudio relacionadas à reprodução:
+
+Alternativas:
+- [CORRETA] entre slides.
+- somente no slide atual.
+- exclusivamente durante a edição.
+- apenas nas notas.
+
+Explicação: Música pode tocar durante vários slides.
+
+--------------------------------------------------
+
+### Q92. [multipla_escolha] (intermediario)
+Módulo: 4. PowerPoint na prática
+Lição: Mídia e avanço automático
+
+Um hiperlink pode direcionar o usuário para:
+
+Alternativas:
+- uma página da Web.
+- outro slide.
+- um arquivo.
+- [CORRETA] Todas as alternativas anteriores.
+
+Explicação: Web, slide, arquivo e e-mail são destinos possíveis.
+
+--------------------------------------------------
+
+### Q93. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Personalizada e ocultar slide
+
+No PowerPoint, o recurso de Apresentação Personalizada permite:
+
+Alternativas:
+- [CORRETA] criar uma apresentação alternativa utilizando uma seleção de slides da apresentação existente.
+- criar obrigatoriamente um novo arquivo.
+- alterar o sistema operacional.
+- excluir os slides não selecionados definitivamente.
+
+Explicação: Apresentação Personalizada usa um subconjunto de slides.
+
+--------------------------------------------------
+
+### Q94. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Personalizada e ocultar slide
+
+Uma apresentação possui 40 slides, mas determinado público deve visualizar apenas os slides 1, 3, 7, 12 e 20. Uma solução apropriada é:
+
+Alternativas:
+- [CORRETA] criar uma Apresentação Personalizada.
+- excluir definitivamente os demais slides.
+- alterar o tema.
+- usar o Mestre de Slides.
+
+Explicação: Crie uma personalizada só com os slides do público.
+
+--------------------------------------------------
+
+### Q95. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Personalizada e ocultar slide
+
+Sobre uma Apresentação Personalizada, é correto afirmar que:
+
+Alternativas:
+- ela necessariamente duplica fisicamente todos os slides.
+- [CORRETA] pode permitir uma sequência específica utilizando slides existentes.
+- não permite alterar a ordem de exibição.
+- somente pode conter slides consecutivos.
+
+Explicação: Permite sequência específica sem duplicar o arquivo.
+
+--------------------------------------------------
+
+### Q96. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Personalizada e ocultar slide
+
+No PowerPoint, a opção Ocultar Slide :
+
+Alternativas:
+- exclui permanentemente o slide.
+- [CORRETA] impede que o slide seja exibido normalmente durante a apresentação, sem necessariamente excluí-lo do arquivo.
+- remove o slide do arquivo.
+- transforma o slide em imagem.
+
+Explicação: Ocultar Slide não exclui; só some na exibição normal.
+
+--------------------------------------------------
+
+### Q97. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Personalizada e ocultar slide
+
+Um professor possui um slide com informações adicionais que não deseja apresentar à turma naquele momento, mas também não deseja excluí-lo. Uma alternativa adequada é:
+
+Alternativas:
+- [CORRETA] ocultar o slide.
+- apagar o slide.
+- excluir o arquivo.
+- converter a apresentação em texto.
+
+Explicação: Ocultar mantém o slide no arquivo sem mostrar à turma.
+
+--------------------------------------------------
+
+### Q98. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Zoom e seções
+
+Sobre o recurso de Zoom no PowerPoint, assinale a alternativa correta.
+
+Alternativas:
+- [CORRETA] Pode permitir uma navegação mais dinâmica entre determinadas partes da apresentação.
+- Serve exclusivamente para aumentar o tamanho da fonte durante a edição.
+- Só funciona em arquivos PDF.
+- Substitui o Mestre de Slides.
+
+Explicação: Zoom permite navegação mais dinâmica entre partes.
+
+--------------------------------------------------
+
+### Q99. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Zoom e seções
+
+O Zoom de Resumo pode ser utilizado para:
+
+Alternativas:
+- [CORRETA] criar uma página inicial de navegação com elementos relacionados a seções ou slides selecionados.
+- alterar a resolução do computador.
+- compactar imagens.
+- criar um gráfico.
+
+Explicação: Zoom de Resumo cria uma página inicial de navegação.
+
+--------------------------------------------------
+
+### Q100. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Zoom e seções
+
+Em uma apresentação com grande quantidade de slides, o recurso Seções é particularmente útil para:
+
+Alternativas:
+- [CORRETA] organizar grupos de slides.
+- substituir todos os layouts.
+- eliminar animações.
+- converter vídeos.
+
+Explicação: Seções organizam grupos de slides.
+
+--------------------------------------------------
+
+### Q101. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Zoom e seções
+
+No PowerPoint, uma seção pode ser:
+
+Alternativas:
+- renomeada.
+- utilizada para organizar slides.
+- excluída.
+- [CORRETA] Todas as alternativas anteriores.
+
+Explicação: Seção pode ser renomeada, movida, excluída e usada para organizar.
+
+--------------------------------------------------
+
+### Q102. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Zoom e seções
+
+Uma apresentação possui 100 slides distribuídos em quatro grandes partes: Introdução, Desenvolvimento, Resultados e Conclusão. O usuário deseja organizar melhor a estrutura do arquivo e facilitar a localização de cada parte durante a edição. O recurso mais diretamente relacionado a essa necessidade é:
+
+Alternativas:
+- WordArt .
+- [CORRETA] Seções.
+- Transições.
+- Animações.
+
+Explicação: Grandes blocos temáticos → Seções.
+
+--------------------------------------------------
+
+### Q103. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Compactação e gráficos avançados
+
+Um usuário deseja inserir em uma apresentação uma representação gráfica que demonstre o crescimento percentual de vendas ao longo dos meses. O recurso mais apropriado é:
+
+Alternativas:
+- [CORRETA] gráfico.
+- transição.
+- Mestre de Slides.
+- nota.
+
+Explicação: Crescimento ao longo do tempo → gráfico.
+
+--------------------------------------------------
+
+### Q104. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Compactação e gráficos avançados
+
+Um usuário deseja destacar determinada parte de um gráfico com uma animação. Considerando os recursos disponíveis, é possível:
+
+Alternativas:
+- [CORRETA] aplicar efeitos de animação a elementos de determinados gráficos.
+- apenas animar o slide inteiro.
+- animar somente o plano de fundo.
+- animar somente notas.
+
+Explicação: É possível animar partes/elementos do gráfico.
+
+--------------------------------------------------
+
+### Q105. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Compactação e gráficos avançados
+
+A opção Compactar Mídia está relacionada principalmente:
+
+Alternativas:
+- [CORRETA] à redução do tamanho de determinados arquivos de mídia incorporados à apresentação.
+- à compactação do teclado.
+- à alteração do tema.
+- à criação de tabelas.
+
+Explicação: Compactar Mídia reduz o tamanho de áudio/vídeo no arquivo.
+
+--------------------------------------------------
+
+### Q106. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Compactação e gráficos avançados
+
+Sobre a compactação de mídia, assinale a alternativa correta:
+
+Alternativas:
+- [CORRETA] Pode reduzir o tamanho do arquivo, dependendo dos recursos utilizados.
+- Sempre aumenta a qualidade do vídeo.
+- Exclui todos os vídeos.
+- Converte a apresentação automaticamente em Word.
+
+Explicação: A compactação pode reduzir o arquivo (com possível perda de qualidade).
+
+--------------------------------------------------
+
+### Q107. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Compactação e gráficos avançados
+
+Um arquivo de apresentação possui grande quantidade de imagens em alta resolução. Para reduzir o tamanho do arquivo, uma alternativa é utilizar recursos relacionados à:
+
+Alternativas:
+- [CORRETA] compactação de imagens.
+- animação.
+- transição.
+- classificação de slides.
+
+Explicação: Compactar imagens alivia arquivos pesados de fotos.
+
+--------------------------------------------------
+
+### Q108. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Exportação e extensões
+
+Ao utilizar a opção de Remover Plano de Fundo de uma imagem, o objetivo principal é:
+
+Alternativas:
+- [CORRETA] remover determinadas áreas do fundo da imagem.
+- excluir o slide.
+- alterar o tema.
+- converter a imagem em áudio.
+
+Explicação: Remover Plano de Fundo isola o objeto da foto.
+
+--------------------------------------------------
+
+### Q109. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Exportação e extensões
+
+Um usuário deseja transformar uma apresentação em um arquivo que possa ser visualizado sem depender da edição no PowerPoint. Uma opção frequentemente utilizada é exportá-la para:
+
+Alternativas:
+- [CORRETA] PDF.
+- EXE exclusivamente.
+- DLL.
+- SYS.
+
+Explicação: PDF permite visualizar sem editar no PowerPoint.
+
+--------------------------------------------------
+
+### Q110. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Exportação e extensões
+
+A extensão de arquivo tradicionalmente associada às apresentações modernas do PowerPoint é:
+
+Alternativas:
+- . docx
+- . xlsx
+- [CORRETA] . pptx
+- . txt
+
+Explicação: .pptx é a extensão moderna padrão.
+
+--------------------------------------------------
+
+### Q111. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Exportação e extensões
+
+A extensão . ppsx está associada a:
+
+Alternativas:
+- [CORRETA] apresentação de slides do PowerPoint.
+- documento de texto do Word.
+- planilha do Excel.
+- banco de dados.
+
+Explicação: .ppsx abre diretamente em modo apresentação.
+
+--------------------------------------------------
+
+### Q112. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Exportação e extensões
+
+Uma característica relevante de um arquivo . ppsx , em comparação com um . pptx , é que:
+
+Alternativas:
+- [CORRETA] é destinado a iniciar a apresentação de slides quando aberto, em vez de abrir prioritariamente no modo de edição.
+- não pode conter imagens.
+- não pode conter animações.
+- não pode conter áudio.
+
+Explicação: .ppsx inicia a apresentação ao abrir.
+
+--------------------------------------------------
+
+### Q113. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Macros, ortografia e desfazer
+
+O formato . pptm é especialmente associado a apresentações que:
+
+Alternativas:
+- [CORRETA] podem conter macros.
+- contêm somente imagens.
+- são exclusivamente PDF.
+- não podem conter texto.
+
+Explicação: .pptm admite macros.
+
+--------------------------------------------------
+
+### Q114. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Macros, ortografia e desfazer
+
+Uma apresentação que contém macros pode exigir um formato de arquivo compatível com macros. Nesse contexto, é apropriado considerar o formato:
+
+Alternativas:
+- [CORRETA] . pptm
+- . pptx
+- . jpg
+- . txt
+
+Explicação: Macros pedem formato .pptm.
+
+--------------------------------------------------
+
+### Q115. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Macros, ortografia e desfazer
+
+No PowerPoint, o recurso de Verificação Ortográfica é utilizado para:
+
+Alternativas:
+- [CORRETA] identificar possíveis erros ortográficos.
+- criar animações.
+- alterar transições.
+- inserir vídeos.
+
+Explicação: Verificação ortográfica aponta possíveis erros de escrita.
+
+--------------------------------------------------
+
+### Q116. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Macros, ortografia e desfazer
+
+O comando Ctrl + Z normalmente é utilizado para:
+
+Alternativas:
+- [CORRETA] desfazer uma ação.
+- salvar.
+- imprimir.
+- abrir.
+
+Explicação: Ctrl+Z desfaz.
+
+--------------------------------------------------
+
+### Q117. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Macros, ortografia e desfazer
+
+O comando Ctrl + Y normalmente está associado à:
+
+Alternativas:
+- [CORRETA] repetição/refazer de uma ação, conforme o contexto.
+- exclusão do arquivo.
+- abertura do Mestre de Slides.
+- inserção de vídeo.
+
+Explicação: Ctrl+Y refaz/repete.
+
+--------------------------------------------------
+
+### Q118. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Atalhos e animação na prática
+
+A combinação Ctrl + S é utilizada para:
+
+Alternativas:
+- iniciar a apresentação.
+- selecionar todos os objetos.
+- abrir o PowerPoint.
+- [CORRETA] salvar a apresentação.
+
+Explicação: Ctrl+S salva.
+
+--------------------------------------------------
+
+### Q119. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Atalhos e animação na prática
+
+A combinação Ctrl + P normalmente abre:
+
+Alternativas:
+- [CORRETA] opções de impressão.
+- Painel de Animação.
+- Mestre de Slides.
+- apresentação personalizada.
+
+Explicação: Ctrl+P abre impressão.
+
+--------------------------------------------------
+
+### Q120. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Atalhos e animação na prática
+
+A combinação Ctrl + Shift + S pode ser utilizada para acessar recursos relacionados a:
+
+Alternativas:
+- SmartArt .
+- apresentação de slides.
+- Mestre de Slides.
+- [CORRETA] Salvar como.
+
+Explicação: Ctrl+Shift+S → Salvar como.
+
+--------------------------------------------------
+
+### Q121. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Atalhos e animação na prática
+
+Durante a edição de texto, Ctrl + I normalmente aplica:
+
+Alternativas:
+- sublinhado.
+- negrito.
+- [CORRETA] itálico.
+- centralização.
+
+Explicação: Ctrl+I aplica itálico.
+
+--------------------------------------------------
+
+### Q122. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Atalhos e animação na prática
+
+Um usuário aplica uma animação a uma caixa de texto e uma transição ao slide. Durante a apresentação, o usuário percebe que os dois efeitos ocorrem em momentos diferentes. A explicação correta é:
+
+Alternativas:
+- [CORRETA] a animação está associada ao objeto, enquanto a transição está associada à mudança de slide.
+- ambos os recursos são exatamente a mesma coisa.
+- a transição é aplicada somente ao texto.
+- a animação substitui a transição.
+
+Explicação: Animação no objeto; transição na passagem do slide.
+
+--------------------------------------------------
+
+### Q123. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Tema, mestre e painel na prática
+
+Sobre tema, mestre e layout , assinale a alternativa correta.
+
+Alternativas:
+- São recursos completamente equivalentes.
+- [CORRETA] O tema está relacionado à aparência; o mestre permite padronização; o layout organiza espaços e estruturas de conteúdo.
+- O layout controla exclusivamente transições.
+- O mestre é usado exclusivamente para animações.
+
+Explicação: Tema = aparência; mestre/layout = estrutura e espaços.
+
+--------------------------------------------------
+
+### Q124. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Tema, mestre e painel na prática
+
+Em uma apresentação, um objeto possui três animações configuradas: 1. Entrada; 2. Ênfase; 3. Saída. Para controlar a ordem e o comportamento desses efeitos, o recurso mais apropriado é:
+
+Alternativas:
+- [CORRETA] Painel de Animação.
+- Mestre de Slides.
+- Classificação de Slides.
+- Design.
+
+Explicação: Sequência Entrada/Ênfase/Saída → Painel de Animação.
+
+--------------------------------------------------
+
+### Q125. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Tema, mestre e painel na prática
+
+Uma apresentação possui diversos objetos animados em um mesmo slide. O responsável deseja visualizar a sequência dos efeitos, modificar a ordem de execução e ajustar individualmente o momento em que cada animação ocorre. Nesse caso, o recurso mais apropriado é:
+
+Alternativas:
+- Classificação de Slides
+- [CORRETA] Painel de Animação
+- Mestre de Slides
+- Painel de Seleção
+
+Explicação: Ordem de vários objetos animados → Painel de Animação.
+
+--------------------------------------------------
+
+### Q126. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Tema, mestre e painel na prática
+
+Considere uma animação configurada com a opção "Com o anterior" . Durante a apresentação, o efeito deverá:
+
+Alternativas:
+- iniciar somente após um clique do apresentador.
+- ser executado depois que o slide seguinte for exibido.
+- substituir automaticamente a animação anterior.
+- [CORRETA] iniciar simultaneamente com o efeito anterior.
+
+Explicação: Com o anterior = simultâneo ao efeito anterior.
+
+--------------------------------------------------
+
+### Q127. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Tema, mestre e painel na prática
+
+Em uma apresentação automática, determinada animação foi configurada com a opção "Após o anterior" . Considerando o comportamento dessa configuração, assinale a alternativa correta.
+
+Alternativas:
+- O efeito será executado antes do efeito anterior.
+- O efeito será executado simultaneamente com o efeito anterior.
+- A configuração transforma a animação em uma transição.
+- [CORRETA] O efeito será iniciado depois da conclusão do efeito anterior.
+
+Explicação: Após o anterior = inicia depois que o anterior termina.
+
+--------------------------------------------------
+
+### Q128. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Navegação e entrega da apresentação
+
+Um usuário alterou determinado elemento diretamente em um slide, embora esse elemento também esteja relacionado à estrutura definida no Mestre de Slides. Sobre essa situação, assinale a alternativa correta.
+
+Alternativas:
+- Um slide não pode apresentar alterações locais.
+- O Mestre de Slides é utilizado exclusivamente para transições.
+- Elementos provenientes do Mestre nunca podem ser substituídos.
+- [CORRETA] Dependendo do elemento e da configuração, um slide pode apresentar uma alteração local diferente do padrão definido no Mestre.
+
+Explicação: Override local pode coexistir com o mestre, conforme o elemento.
+
+--------------------------------------------------
+
+### Q129. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Navegação e entrega da apresentação
+
+Um professor criou uma apresentação com vários slides e deseja utilizar o primeiro slide como uma espécie de menu, permitindo acessar diferentes partes da apresentação durante a exposição. Entre os recursos do PowerPoint, uma solução adequada seria utilizar:
+
+Alternativas:
+- apenas o Mestre de Slides.
+- apenas a Classificação de Slides.
+- apenas o Painel de Seleção.
+- [CORRETA] recursos de navegação, como hiperlinks ou Zoom.
+
+Explicação: Sumário clicável → hiperlinks ou Zoom.
+
+--------------------------------------------------
+
+### Q130. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Navegação e entrega da apresentação
+
+Um candidato recebeu uma apresentação contendo 80 slides. O responsável deseja apresentar apenas os slides 2, 5, 8, 12 e 20, sem excluir os demais slides do arquivo original. Nesse caso, uma alternativa adequada é:
+
+Alternativas:
+- excluir todos os slides que não serão apresentados.
+- utilizar somente o Mestre de Slides.
+- transformar os slides restantes em imagens.
+- [CORRETA] criar uma Apresentação Personalizada com os slides desejados.
+
+Explicação: Subconjunto de 80 slides → Apresentação Personalizada.
+
+--------------------------------------------------
+
+### Q131. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Navegação e entrega da apresentação
+
+Um usuário pretende distribuir uma apresentação para outras pessoas, permitindo que elas visualizem o conteúdo de maneira adequada, mas sem necessariamente entregar o arquivo original editável do PowerPoint. Uma alternativa apropriada seria:
+
+Alternativas:
+- salvar obrigatoriamente como . xlsx .
+- [CORRETA] exportar ou salvar uma cópia em PDF.
+- alterar o layout de todos os slides.
+- remover todas as animações.
+
+Explicação: Distribuir só para ver → PDF (ou similar).
+
+--------------------------------------------------
+
+### Q132. [multipla_escolha] (avancado)
+Módulo: 4. PowerPoint na prática
+Lição: Navegação e entrega da apresentação
+
+Uma empresa possui uma apresentação com 60 slides. Ela precisa manter um logotipo padronizado, organizar os slides por departamentos, criar uma navegação entre determinadas partes da apresentação e utilizar efeitos visuais nos objetos. Qual combinação de recursos atende de forma mais adequada às necessidades apresentadas?
+
+Alternativas:
+- WordArt , comentários, notas e classificação de slides.
+- somente transições e temas.
+- apenas SmartArt e gráficos.
+- [CORRETA] Mestre de Slides, Seções, recursos de navegação e Animações.
+
+Explicação: Pacote típico: Mestre + Seções + navegação.
+
+--------------------------------------------------

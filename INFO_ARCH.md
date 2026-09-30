@@ -223,6 +223,14 @@ Não é um tipo novo. Qualquer formato pedagógico acima pode ter um print junto
 - **Proibido** micro-tópico que force cluster (“Atalhos de negrito e realce”).
 - Cada lição ativa: **exatamente 5 questões**, misturando assuntos do módulo.
 
+### IPD — pacote de revisão (2026-09-30)
+
+- Módulos **6 a 15** (`ordem` 5–14), título `N. Revisão espaçada`, depois do caminho que já existia.
+- 100 lições `tipo = review`, ativas, 5 questões cada (500). Títulos amplos; a segunda metade de cada módulo leva o sufixo `(continuação)`.
+- O mesmo conceito não se repete na mesma lição nem antes de 3 lições de distância, dentro desse bloco.
+- `resposta_digitada` desse pacote fica em `dificuldade = basico`.
+- Quem já concluiu a lição `a3a3a3a3-0000-4000-8000-000000000623` recebe a primeira lição nova como `available`.
+
 ---
 
 ## 4. Modelagem de banco de dados (padrão SQL seed)
@@ -285,6 +293,8 @@ VALUES
 - Ao criar queries de sorteio na Arena (`arena_questoes`), aplique o filtro `WHERE trilha_slug != 'informatica_avancada'` por padrão, a menos que o parâmetro do usuário explicitamente autorize a trilha avançada.
 - **Ofensiva (foguinho):** aluno zera se pular um dia (`sincronizar_ofensiva`). `teacher` e `admin` têm piso 2 (`ofensiva_piso_staff`): na queda não descem de 2 e o foguinho laranja permanece; se jogarem, `atualizar_streak` sobe normalmente acima de 2.
 - **Moedas / loja:** saldo em `profiles.moedas`; coleta via conquistas (`coletar_moedas_conquista`); gastos em `loja_itens` (restaurar ofensiva, tags, molduras). Não misturar com Atividades.
+- **Nível da conta:** derivado de `profiles.xp_total` (`nivelConta`: 1 + floor(xp / 100)). A barra e o perfil mostram só o nível. O clique abre a barra de XP até o próximo (`progressoNivel`). Não é a patente da Arena (essa usa PA).
+- **Conquistas:** `conceder_badges` roda ao terminar lição/quiz e, na Competição, no gatilho de `arena_ranking` (PA/partidas). Abrir o app (`sincronizar_notificacoes_conquistas`) reavalia quem já cumpriu e ainda não tinha a badge. Série `trilhas` conta só lições `ativo = true` de trilhas ativas (igual ao percentual do perfil). Prática Simulador e reservas suspensas não travam a conquista.
 - Ao seedar conteúdo: respeitar §3 (espaçamento de variantes, títulos amplos, distratores, ordenação só procedural, `resposta_digitada` só em básico).
 
 ## 📏 6. DIRETRIZ DE ESCALA DE CONTEÚDO (META: 100 LIÇÕES)

@@ -1,0 +1,2133 @@
+### Q1. [multipla_escolha] (basico)
+Módulo: 1. Conhecendo o Windows 11
+Lição: Introdução ao Windows 11
+
+O Windows 11 é um exemplo de qual tipo de programa?
+
+Alternativas:
+- [CORRETA] Sistema operacional
+- Antivírus
+- Navegador
+- Planilha
+
+Explicação: O Windows 11 é um sistema operacional, o software que gerencia todo o computador.
+
+--------------------------------------------------
+
+### Q2. [pratica_windows] (intermediario)
+Módulo: 1. Desktop e Menu Iniciar
+Lição: Menu Iniciar e Barra de Tarefas
+
+Em um laboratório de informática, o professor solicita que cada aluno acesse o Menu Iniciar antes de abrir qualquer programa. Observe a área de trabalho na imagem e, no simulador abaixo, abra o Menu Iniciar sem utilizar atalhos de teclado — apenas interação na interface simulada.
+
+Alternativas:
+(sem alternativas)
+
+Explicação: O Menu Iniciar centralizado é uma das marcas do Windows 11. Use o botão Windows na barra de tarefas.
+
+--------------------------------------------------
+
+### Q3. [verdadeiro_falso] (basico)
+Módulo: 1. Conhecendo o Windows 11
+Lição: Introdução ao Windows 11
+
+No Windows 11, o Menu Iniciar fica centralizado por padrão.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: O Windows 11 trouxe o Menu Iniciar centralizado na barra de tarefas.
+
+--------------------------------------------------
+
+### Q4. [verdadeiro_falso] (basico)
+Módulo: 1. Desktop e Menu Iniciar
+Lição: Menu Iniciar e Barra de Tarefas
+
+O botão do Menu Iniciar no Windows 11 fica centralizado na barra de tarefas.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: No Windows 11, o ícone do Windows foi movido para o centro da barra de tarefas.
+
+--------------------------------------------------
+
+### Q5. [multipla_escolha] (intermediario)
+Módulo: 1. Conhecendo o Windows 11
+Lição: Introdução ao Windows 11
+
+Qual versão do Windows introduziu o Menu Iniciar pela primeira vez?
+
+Alternativas:
+- [CORRETA] Windows 95
+- Windows 11
+- Windows XP
+- Windows 10
+
+Explicação: O Windows 95 foi o primeiro a trazer o Menu Iniciar.
+
+--------------------------------------------------
+
+### Q6. [multipla_escolha] (basico)
+Módulo: 1. Desktop e Menu Iniciar
+Lição: Menu Iniciar e Barra de Tarefas
+
+Qual tecla do teclado abre o Menu Iniciar no Windows?
+
+Alternativas:
+- [CORRETA] Tecla Windows
+- Tecla Ctrl
+- Tecla Alt
+- Tecla Shift
+
+Explicação: A tecla com o símbolo Windows abre o Menu Iniciar em qualquer versão do Windows.
+
+--------------------------------------------------
+
+### Q7. [multipla_escolha] (intermediario)
+Módulo: 1. Conhecendo o Windows 11
+Lição: Introdução ao Windows 11
+
+Qual é o navegador de internet que já vem instalado no Windows 11?
+
+Alternativas:
+- [CORRETA] Microsoft Edge
+- Google Chrome
+- Mozilla Firefox
+- Safari
+
+Explicação: O Microsoft Edge é o navegador padrão do Windows.
+
+--------------------------------------------------
+
+### Q8. [verdadeiro_falso] (avancado)
+Módulo: 1. Conhecendo o Windows 11
+Lição: Introdução ao Windows 11
+
+A loja de aplicativos do Windows 11 se chama Microsoft Store.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: A Microsoft Store é a loja oficial de apps e jogos do Windows.
+
+--------------------------------------------------
+
+### Q9. [multipla_escolha] (basico)
+Módulo: 1. Conhecendo o Windows 11
+Lição: Janelas, barra e área de trabalho
+
+Qual botão da janela a faz desaparecer da tela, mas mantém o programa aberto na barra de tarefas?
+
+Alternativas:
+- [CORRETA] Minimizar
+- Fechar
+- Maximizar
+- Restaurar
+
+Explicação: O botão Minimizar esconde a janela sem fechar o programa.
+
+--------------------------------------------------
+
+### Q10. [pratica_windows] (intermediario)
+Módulo: 1. Desktop e Menu Iniciar
+Lição: Área de Trabalho e Pastas
+
+A coordenação pediu que os arquivos do projeto fiquem em uma pasta dedicada no Desktop. Na imagem, o Explorador mostra a estrutura de pastas do usuário. No simulador, crie uma nova pasta na área de trabalho usando o menu de contexto (clique longo em área vazia).
+
+Alternativas:
+(sem alternativas)
+
+Explicação: Organizar arquivos em pastas é um hábito fundamental. No simulador, use o clique longo na área de trabalho.
+
+--------------------------------------------------
+
+### Q11. [verdadeiro_falso] (basico)
+Módulo: 1. Conhecendo o Windows 11
+Lição: Janelas, barra e área de trabalho
+
+Usar vários programas ao mesmo tempo no Windows é chamado de multitarefa.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Multitarefa é a capacidade de executar vários programas simultaneamente.
+
+--------------------------------------------------
+
+### Q12. [verdadeiro_falso] (basico)
+Módulo: 1. Desktop e Menu Iniciar
+Lição: Área de Trabalho e Pastas
+
+Para criar uma pasta no Windows pelo menu de contexto, o primeiro passo é clicar com o botão direito em uma área vazia da área de trabalho.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: O menu de contexto oferece a opção Novo → Pasta na área de trabalho.
+
+--------------------------------------------------
+
+### Q13. [multipla_escolha] (intermediario)
+Módulo: 1. Conhecendo o Windows 11
+Lição: Janelas, barra e área de trabalho
+
+Para que serve a Lixeira na Área de Trabalho?
+
+Alternativas:
+- [CORRETA] Guardar arquivos apagados para poder restaurá-los
+- Instalar novos programas
+- Navegar na internet
+- Aumentar a memória RAM
+
+Explicação: A Lixeira guarda arquivos apagados, permitindo restaurá-los depois.
+
+--------------------------------------------------
+
+### Q14. [verdadeiro_falso] (intermediario)
+Módulo: 1. Conhecendo o Windows 11
+Lição: Janelas, barra e área de trabalho
+
+A Barra de Tarefas do Windows 11 fica na parte inferior da tela com os ícones centralizados.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: A barra de tarefas fica embaixo e, no Windows 11, traz os ícones ao centro.
+
+--------------------------------------------------
+
+### Q15. [multipla_escolha] (avancado)
+Módulo: 1. Conhecendo o Windows 11
+Lição: Janelas, barra e área de trabalho
+
+Pela barra de títulos de uma janela é possível:
+
+Alternativas:
+- [CORRETA] Mover a janela pela tela
+- Apagar o arquivo
+- Imprimir o documento
+- Desligar o computador
+
+Explicação: Clicando e arrastando a barra de títulos, movemos a janela pela tela.
+
+--------------------------------------------------
+
+### Q16. [verdadeiro_falso] (avancado)
+Módulo: 1. Conhecendo o Windows 11
+Lição: Atalhos: copiar, colar e explorar
+
+No Windows 11, é possível criar múltiplas áreas de trabalho virtuais usando Win + Ctrl + D.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Verdadeiro. Win + Ctrl + D cria uma nova área de trabalho virtual.
+
+--------------------------------------------------
+
+### Q17. [multipla_escolha] (basico)
+Módulo: 1. Conhecendo o Windows 11
+Lição: Atalhos: copiar, colar e explorar
+
+Qual atalho COPIA o item selecionado?
+
+Alternativas:
+- [CORRETA] Ctrl + C
+- Ctrl + V
+- Ctrl + X
+- Ctrl + Z
+
+Explicação: Ctrl + C copia o item selecionado para a área de transferência.
+
+--------------------------------------------------
+
+### Q18. [verdadeiro_falso] (basico)
+Módulo: 1. Conhecendo o Windows 11
+Lição: Atalhos: copiar, colar e explorar
+
+O atalho Ctrl + V serve para COLAR o item copiado.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Ctrl + V cola o conteúdo da área de transferência.
+
+--------------------------------------------------
+
+### Q19. [multipla_escolha] (intermediario)
+Módulo: 1. Conhecendo o Windows 11
+Lição: Atalhos: copiar, colar e explorar
+
+Qual atalho abre o Explorador de Arquivos?
+
+Alternativas:
+- [CORRETA] Windows + E
+- Windows + D
+- Windows + L
+- Windows + R
+
+Explicação: Windows + E abre o Explorador de Arquivos.
+
+--------------------------------------------------
+
+### Q20. [verdadeiro_falso] (avancado)
+Módulo: 1. Conhecendo o Windows 11
+Lição: Atalhos: copiar, colar e explorar
+
+O atalho Alt + F4 fecha o aplicativo ativo.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Alt + F4 fecha a janela ou programa que está em uso.
+
+--------------------------------------------------
+
+### Q21. [multipla_escolha] (avancado)
+Módulo: 1. Conhecendo o Windows 11
+Lição: Atalhos avançados e arquivos
+
+Qual atalho serve para DESFAZER a última ação?
+
+Alternativas:
+- [CORRETA] Ctrl + Z
+- Ctrl + C
+- Ctrl + S
+- F2
+
+Explicação: Ctrl + Z desfaz a última ação realizada.
+
+--------------------------------------------------
+
+### Q22. [pratica_windows] (basico)
+Módulo: 1. Conhecendo o Windows 11
+Lição: Prática: Menu e Desktop
+
+Prática: abra o Menu Iniciar do Windows 11
+
+Alternativas:
+(sem alternativas)
+
+Explicação: O Menu Iniciar centralizado é uma das marcas do Windows 11. Use o botão Windows na barra de tarefas.
+
+--------------------------------------------------
+
+### Q23. [pratica_windows] (basico)
+Módulo: 1. Conhecendo o Windows 11
+Lição: Prática: Menu e Desktop
+
+Prática: crie uma pasta no Desktop
+
+Alternativas:
+(sem alternativas)
+
+Explicação: Organizar arquivos em pastas é um hábito fundamental de informática. No Windows, use o clique longo na área de trabalho.
+
+--------------------------------------------------
+
+### Q24. [verdadeiro_falso] (avancado)
+Módulo: 1. Conhecendo o Windows 11
+Lição: Atalhos avançados e arquivos
+
+O atalho ALT + ENTER exibe as propriedades de um item selecionado.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Verdadeiro. Alt + Enter abre a janela de Propriedades do item selecionado no Explorador.
+
+--------------------------------------------------
+
+### Q25. [pratica_windows] (avancado)
+Módulo: 1. Conhecendo o Windows 11
+Lição: Prática: Menu e Desktop
+
+Prática: abra o Excel pelo Menu Iniciar
+
+Alternativas:
+(sem alternativas)
+
+Explicação: O Microsoft Excel faz parte do pacote Office e pode ser aberto pelo Menu Iniciar, como qualquer aplicativo instalado.
+
+--------------------------------------------------
+
+### Q26. [complete_lacuna] (intermediario)
+Módulo: 1. Conhecendo o Windows 11
+Lição: Atalhos avançados e arquivos
+
+O atalho para abrir o Gerenciador de Tarefas é Ctrl + Shift + _____.
+
+Alternativas:
+- [CORRETA] Esc
+- Del
+- Tab
+- Enter
+
+Explicação: Ctrl + Shift + Esc abre o Gerenciador de Tarefas diretamente.
+
+--------------------------------------------------
+
+### Q27. [multipla_escolha] (basico)
+Módulo: 1. Conhecendo o Windows 11
+Lição: Atalhos avançados e arquivos
+
+Como se chama o programa do Windows usado para encontrar e organizar arquivos?
+
+Alternativas:
+- [CORRETA] Explorador de Arquivos
+- Painel de Controle
+- Bloco de Notas
+- Calculadora
+
+Explicação: O Explorador de Arquivos (Windows Explorer) gerencia pastas e arquivos.
+
+--------------------------------------------------
+
+### Q28. [multipla_escolha] (basico)
+Módulo: 1. Conhecendo o Windows 11
+Lição: Atalhos avançados e arquivos
+
+PNG e JPEG são tipos de arquivos de:
+
+Alternativas:
+- [CORRETA] Imagem
+- Texto
+- Música
+- Vídeo
+
+Explicação: PNG e JPEG são formatos de arquivos de imagem.
+
+--------------------------------------------------
+
+### Q29. [verdadeiro_falso] (intermediario)
+Módulo: 2. Arquivos e Configurações
+Lição: Pastas, exclusão e Painel
+
+Os arquivos no Windows são organizados dentro de pastas e subpastas.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: As pastas servem para organizar e agrupar os arquivos.
+
+--------------------------------------------------
+
+### Q30. [pratica_windows] (intermediario)
+Módulo: 2. Organização e Programas
+Lição: Abrir Programas pelo Menu
+
+Para a aula de planilhas, é necessário abrir o Microsoft Excel a partir do Menu Iniciar. Consulte a imagem do ambiente Windows e execute a abertura do Excel no simulador interativo.
+
+Alternativas:
+(sem alternativas)
+
+Explicação: O Microsoft Excel pode ser aberto pelo Menu Iniciar, como qualquer aplicativo instalado.
+
+--------------------------------------------------
+
+### Q31. [multipla_escolha] (intermediario)
+Módulo: 2. Arquivos e Configurações
+Lição: Pastas, exclusão e Painel
+
+Qual atalho exclui um arquivo de forma PERMANENTE (sem ir para a lixeira)?
+
+Alternativas:
+- [CORRETA] Shift + Delete
+- Ctrl + Delete
+- Apenas Delete
+- Alt + Delete
+
+Explicação: Shift + Delete exclui o arquivo definitivamente, sem passar pela Lixeira.
+
+--------------------------------------------------
+
+### Q32. [multipla_escolha] (intermediario)
+Módulo: 2. Organização e Programas
+Lição: Abrir Programas pelo Menu
+
+Qual atalho de teclado minimiza todas as janelas e mostra a área de trabalho no Windows?
+
+Alternativas:
+- [CORRETA] Windows + D
+- Ctrl + Alt + Del
+- Alt + Tab
+- Windows + E
+
+Explicação: Windows + D minimiza ou restaura todas as janelas abertas, revelando a área de trabalho.
+
+--------------------------------------------------
+
+### Q33. [verdadeiro_falso] (avancado)
+Módulo: 2. Arquivos e Configurações
+Lição: Pastas, exclusão e Painel
+
+MP3 e WAV são formatos de arquivos de música/áudio.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: MP3 e WAV são formatos comuns de arquivos de som.
+
+--------------------------------------------------
+
+### Q34. [multipla_escolha] (basico)
+Módulo: 2. Arquivos e Configurações
+Lição: Pastas, exclusão e Painel
+
+Para que serve o Painel de Controle do Windows?
+
+Alternativas:
+- [CORRETA] Configurar e personalizar o sistema
+- Navegar na internet
+- Editar fotos
+- Criar apresentações
+
+Explicação: O Painel de Controle permite configurar e personalizar o sistema.
+
+--------------------------------------------------
+
+### Q35. [multipla_escolha] (basico)
+Módulo: 2. Arquivos e Configurações
+Lição: Pastas, exclusão e Painel
+
+Quais são os dois tipos de conta de usuário no Windows 11?
+
+Alternativas:
+- [CORRETA] Usuário Padrão e Administrador
+- Básica e Avançada
+- Visitante e Convidado
+- Local e Global
+
+Explicação: As contas são: Usuário Padrão e Administrador.
+
+--------------------------------------------------
+
+### Q36. [verdadeiro_falso] (intermediario)
+Módulo: 2. Arquivos e Configurações
+Lição: Contas de usuário e software
+
+A conta de Administrador tem mais permissões que a conta de Usuário Padrão.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: O Administrador pode instalar programas e gerenciar outras contas.
+
+--------------------------------------------------
+
+### Q37. [pratica_windows] (intermediario)
+Módulo: 2. Organização e Programas
+Lição: Teclado e Atalhos
+
+Na planilha exibida, a célula ativa está destacada na coluna B, linha 3. Sem consultar dicas no teclado, digite exatamente a referência dessa célula no campo de prática abaixo.
+
+Alternativas:
+(sem alternativas)
+
+Explicação: Shift (⇧) deixa letras maiúsculas enquanto pressionada e fica nas laterais inferiores do teclado.
+
+--------------------------------------------------
+
+### Q38. [multipla_escolha] (intermediario)
+Módulo: 2. Arquivos e Configurações
+Lição: Contas de usuário e software
+
+O que é um software livre?
+
+Alternativas:
+- [CORRETA] Programa que pode ser usado, copiado e modificado livremente
+- Programa que custa muito caro
+- Programa que só funciona no Mac
+- Um tipo de vírus
+
+Explicação: Software livre pode ser executado, copiado, modificado e redistribuído livremente.
+
+--------------------------------------------------
+
+### Q39. [pratica_windows] (avancado)
+Módulo: 2. Organização e Programas
+Lição: Teclado e Atalhos
+
+O setor administrativo padronizou pastas com o nome DOCUMENTOS em maiúsculas. Utilizando o teclado virtual, digite a palavra completa DOCUMENTOS (use Shift para as letras maiúsculas quando necessário).
+
+Alternativas:
+(sem alternativas)
+
+Explicação: Caps Lock mantém as letras em maiúsculas até ser desligado. Fica acima da tecla A.
+
+--------------------------------------------------
+
+### Q40. [verdadeiro_falso] (avancado)
+Módulo: 2. Arquivos e Configurações
+Lição: Contas de usuário e software
+
+Para desinstalar um programa, usamos a opção "Desinstalar um programa" do Painel de Controle.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Pelo Painel de Controle é possível desinstalar programas com segurança.
+
+--------------------------------------------------
+
+### Q41. [pratica_windows] (avancado)
+Módulo: 2. Organização e Programas
+Lição: Teclado e Atalhos
+
+Ao revisar um relatório, você precisa corrigir o nome do arquivo para RELATORIO (sem acento). Digite o termo completo no teclado. Use Backspace se errar um caractere.
+
+Alternativas:
+(sem alternativas)
+
+Explicação: Backspace (⌫) apaga o caractere à esquerda do cursor — útil para corrigir erros de digitação.
+
+--------------------------------------------------
+
+### Q42. [multipla_escolha] (basico)
+Módulo: 2. Arquivos e Configurações
+Lição: Contas de usuário e software
+
+Qual é o serviço de e-mail da empresa Google?
+
+Alternativas:
+- [CORRETA] Gmail
+- Outlook
+- iCloud
+- Yahoo
+
+Explicação: O Gmail é o serviço de e-mail do Google.
+
+--------------------------------------------------
+
+### Q43. [pratica_windows] (intermediario)
+Módulo: 2. Organização e Programas
+Lição: Teclado e Atalhos
+
+Você selecionou um trecho de texto na planilha e precisa copiá-lo para outra célula. Execute o atalho padrão do Windows para copiar (segure Control e pressione C, na ordem correta). Nenhuma tecla será destacada — memorize o atalho.
+
+Alternativas:
+(sem alternativas)
+
+Explicação: Ctrl+C copia o texto ou arquivo selecionado para a área de transferência. Segure Ctrl e depois pressione C.
+
+--------------------------------------------------
+
+### Q44. [verdadeiro_falso] (intermediario)
+Módulo: 2. Arquivos e Configurações
+Lição: Contas de usuário e software
+
+O Outlook é o serviço de e-mail da Microsoft.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: O Outlook pertence à Microsoft e dá acesso a serviços como a Microsoft Store.
+
+--------------------------------------------------
+
+### Q45. [pratica_windows] (intermediario)
+Módulo: 2. Organização e Programas
+Lição: Teclado e Atalhos
+
+Para abrir rapidamente o Menu Iniciar sem usar o mouse, o Windows oferece uma tecla dedicada no teclado. Pressione apenas a tecla Windows (⊞) no teclado virtual, conforme o padrão do sistema.
+
+Alternativas:
+(sem alternativas)
+
+Explicação: A tecla Windows (⊞) abre o Menu Iniciar em qualquer versão do Windows — mesmo atalho do botão na barra de tarefas.
+
+--------------------------------------------------
+
+### Q46. [multipla_escolha] (intermediario)
+Módulo: 3. Internet, E-mail e Nuvem
+Lição: E-mail e anexos
+
+Para enviar um arquivo junto com o e-mail, usamos o recurso de:
+
+Alternativas:
+- [CORRETA] Anexo
+- Assunto
+- Assinatura
+- Rascunho
+
+Explicação: O anexo permite enviar arquivos junto da mensagem de e-mail.
+
+--------------------------------------------------
+
+### Q47. [verdadeiro_falso] (intermediario)
+Módulo: 3. Internet, E-mail e Nuvem
+Lição: E-mail e anexos
+
+O ícone usado para anexar arquivos costuma ser um clipe de papel.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: O símbolo de anexar é um clipe de papel na maioria dos serviços de e-mail.
+
+--------------------------------------------------
+
+### Q48. [verdadeiro_falso] (avancado)
+Módulo: 3. Internet, E-mail e Nuvem
+Lição: E-mail e anexos
+
+É possível enviar o mesmo e-mail para várias pessoas ao mesmo tempo.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Basta adicionar vários endereços no campo de destinatários.
+
+--------------------------------------------------
+
+### Q49. [multipla_escolha] (basico)
+Módulo: 3. Internet, E-mail e Nuvem
+Lição: E-mail e anexos
+
+O que é armazenamento em nuvem?
+
+Alternativas:
+- [CORRETA] Guardar arquivos em servidores acessíveis pela internet
+- Guardar arquivos apenas no HD do PC
+- Imprimir documentos
+- Um tipo de vírus
+
+Explicação: É guardar arquivos em servidores remotos, acessíveis pela internet.
+
+--------------------------------------------------
+
+### Q50. [verdadeiro_falso] (intermediario)
+Módulo: 3. Internet, E-mail e Nuvem
+Lição: E-mail e anexos
+
+O Google Drive é um serviço de armazenamento em nuvem.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: O Google Drive guarda arquivos na nuvem, acessíveis de qualquer dispositivo.
+
+--------------------------------------------------
+
+### Q51. [multipla_escolha] (intermediario)
+Módulo: 3. Internet, E-mail e Nuvem
+Lição: Nuvem e extensões do Chrome
+
+Qual destes NÃO é um serviço de armazenamento em nuvem?
+
+Alternativas:
+- [CORRETA] Paint
+- OneDrive
+- Dropbox
+- iCloud
+
+Explicação: O Paint é um programa de desenho, não um serviço de nuvem.
+
+--------------------------------------------------
+
+### Q52. [verdadeiro_falso] (intermediario)
+Módulo: 3. Internet, E-mail e Nuvem
+Lição: Nuvem e extensões do Chrome
+
+Para acessar arquivos na nuvem é necessário ter conexão com a internet.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: A nuvem depende da internet para acessar e sincronizar os arquivos.
+
+--------------------------------------------------
+
+### Q53. [multipla_escolha] (avancado)
+Módulo: 3. Internet, E-mail e Nuvem
+Lição: Nuvem e extensões do Chrome
+
+O que são extensões do Google Chrome?
+
+Alternativas:
+- [CORRETA] Pequenos programas que adicionam funções ao navegador
+- Tipos de cabo de internet
+- Peças do computador
+- Modelos de impressora
+
+Explicação: Extensões são pequenos programas que adicionam recursos ao navegador.
+
+--------------------------------------------------
+
+### Q54. [multipla_escolha] (basico)
+Módulo: 3. Internet, E-mail e Nuvem
+Lição: Nuvem e extensões do Chrome
+
+Em que ano o Windows 11 foi lançado?
+
+Alternativas:
+- [CORRETA] 2021
+- 2015
+- 2001
+- 2010
+
+Explicação: O Windows 11 foi lançado em 2021.
+
+--------------------------------------------------
+
+### Q55. [multipla_escolha] (basico)
+Módulo: 3. Internet, E-mail e Nuvem
+Lição: Nuvem e extensões do Chrome
+
+Qual atalho RECORTA o item selecionado?
+
+Alternativas:
+- [CORRETA] Ctrl + X
+- Ctrl + C
+- Ctrl + V
+- Ctrl + A
+
+Explicação: Ctrl + X recorta (move) o item selecionado.
+
+--------------------------------------------------
+
+### Q56. [verdadeiro_falso] (intermediario)
+Módulo: 3. Internet, E-mail e Nuvem
+Lição: Desafio Final: Windows 11
+
+O atalho Windows + D exibe a Área de Trabalho minimizando as janelas.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Windows + D mostra a área de trabalho rapidamente.
+
+--------------------------------------------------
+
+### Q57. [multipla_escolha] (intermediario)
+Módulo: 3. Internet, E-mail e Nuvem
+Lição: Desafio Final: Windows 11
+
+Qual a melhor forma de armazenar arquivos para acessá-los de qualquer dispositivo?
+
+Alternativas:
+- [CORRETA] Na nuvem (Google Drive, OneDrive)
+- Apenas em um caderno
+- Apenas no Bloco de Notas
+- Apenas imprimindo tudo
+
+Explicação: A nuvem permite acesso de qualquer lugar com internet.
+
+--------------------------------------------------
+
+### Q58. [verdadeiro_falso] (intermediario)
+Módulo: 3. Internet, E-mail e Nuvem
+Lição: Desafio Final: Windows 11
+
+EXE, DLL e SYS são exemplos de arquivos do sistema.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Esses formatos fazem parte do funcionamento do sistema operacional.
+
+--------------------------------------------------
+
+### Q59. [multipla_escolha] (avancado)
+Módulo: 3. Internet, E-mail e Nuvem
+Lição: Desafio Final: Windows 11
+
+Qual atalho serve para RENOMEAR um arquivo selecionado?
+
+Alternativas:
+- [CORRETA] F2
+- F5
+- Ctrl + R
+- Alt + Tab
+
+Explicação: A tecla F2 renomeia o item selecionado.
+
+--------------------------------------------------
+
+### Q60. [verdadeiro_falso] (avancado)
+Módulo: 3. Internet, E-mail e Nuvem
+Lição: Desafio Final: Windows 11
+
+Apenas a conta de Administrador pode excluir outras contas de usuário.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Somente o Administrador tem permissão para gerenciar e excluir contas.
+
+--------------------------------------------------
+
+### Q61. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Windows
+Lição: Interface e arquivos
+
+Sobre o Menu Iniciar do Windows 11, marque as alternativas corretas.
+
+Alternativas:
+- Fica oculto por padrão e só aparece após reiniciar o computador.
+- [CORRETA] Pode ser reposicionado para a esquerda nas configurações do Windows.
+- [CORRETA] É exibido centralizado na Barra de Tarefas por padrão.
+- Só pode ser aberto com o mouse.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: Pode ser reposicionado para a esquerda nas configurações do Windows. | É exibido centralizado na Barra de Tarefas por padrão.
+
+--------------------------------------------------
+
+### Q62. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Windows
+Lição: Interface e arquivos
+
+Sobre o Microsoft Edge, marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] É utilizado para navegar na internet.
+- É um editor de imagens desenvolvido pela Microsoft.
+- Gerencia os componentes internos do computador.
+- [CORRETA] Já vem instalado no Windows.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: É utilizado para navegar na internet. | Já vem instalado no Windows.
+
+--------------------------------------------------
+
+### Q63. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Windows
+Lição: Interface e arquivos
+
+Sobre a exclusão de arquivos, marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] A Lixeira armazena arquivos excluídos temporariamente.
+- Todo arquivo apagado desaparece definitivamente.
+- [CORRETA] É possível restaurar arquivos que ainda estão na Lixeira.
+- A Lixeira serve para guardar programas instalados.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: A Lixeira armazena arquivos excluídos temporariamente. | É possível restaurar arquivos que ainda estão na Lixeira.
+
+--------------------------------------------------
+
+### Q64. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Windows
+Lição: Interface e arquivos
+
+Sobre o Painel de Controle, marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] Permite configurar usuários do sistema.
+- Serve apenas para acessar a internet.
+- [CORRETA] Permite desinstalar programas.
+- É utilizado exclusivamente para editar imagens.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: Permite configurar usuários do sistema. | Permite desinstalar programas.
+
+--------------------------------------------------
+
+### Q65. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Windows
+Lição: Interface e arquivos
+
+Sobre o Windows 11, marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] Foi lançado oficialmente em 2021.
+- [CORRETA] É um sistema operacional da Microsoft.
+- Substituiu o Windows 7 diretamente em todos os computadores.
+- [CORRETA] É utilizado para gerenciar os recursos do computador.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: Foi lançado oficialmente em 2021. | É um sistema operacional da Microsoft. | É utilizado para gerenciar os recursos do computador.
+
+--------------------------------------------------
+
+### Q66. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Windows
+Lição: Sistema e atalhos
+
+Sobre o Gerenciador de Tarefas, marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] O atalho Ctrl + Shift + Esc abre o Gerenciador de Tarefas.
+- [CORRETA] É possível visualizar processos em execução.
+- É aberto apenas pelo Painel de Controle.
+- É utilizado para editar imagens.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: O atalho Ctrl + Shift + Esc abre o Gerenciador de Tarefas. | É possível visualizar processos em execução.
+
+--------------------------------------------------
+
+### Q67. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Windows
+Lição: Sistema e atalhos
+
+Sobre o atalho Win + L, marque as alternativas corretas.
+
+Alternativas:
+- Abre o Explorador de Arquivos.
+- [CORRETA] Bloqueia o computador.
+- [CORRETA] Ajuda a proteger o computador quando o usuário se afasta.
+- Desliga o computador imediatamente.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: Bloqueia o computador. | Ajuda a proteger o computador quando o usuário se afasta.
+
+--------------------------------------------------
+
+### Q68. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Windows
+Lição: Sistema e atalhos
+
+Sobre a computação em nuvem, marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] Permite acessar arquivos pela internet em diferentes dispositivos.
+- Funciona apenas em computadores sem internet.
+- [CORRETA] É utilizada por serviços como OneDrive.
+- Substitui completamente o HD do computador.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: Permite acessar arquivos pela internet em diferentes dispositivos. | É utilizada por serviços como OneDrive.
+
+--------------------------------------------------
+
+### Q69. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Windows
+Lição: Sistema e atalhos
+
+Sobre arquivos .png e .jpeg, marque as alternativas corretas.
+
+Alternativas:
+- São formatos de vídeo.
+- [CORRETA] São formatos de imagem.
+- [CORRETA] Podem armazenar fotografias.
+- São utilizados apenas para planilhas.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: São formatos de imagem. | Podem armazenar fotografias.
+
+--------------------------------------------------
+
+### Q70. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Windows
+Lição: Sistema e atalhos
+
+Sobre os botões das janelas, marque as alternativas corretas.
+
+Alternativas:
+- O botão Fechar minimiza a janela.
+- O botão Restaurar exclui a janela.
+- [CORRETA] O botão Minimizar envia a janela para a barra de tarefas.
+- [CORRETA] O botão Maximizar amplia a janela.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: O botão Minimizar envia a janela para a barra de tarefas. | O botão Maximizar amplia a janela.
+
+--------------------------------------------------
+
+### Q71. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Windows
+Lição: Contas e produtividade
+
+Sobre o atalho Ctrl + Z, marque as alternativas corretas.
+
+Alternativas:
+- É utilizado para copiar arquivos.
+- [CORRETA] Desfaz a última ação realizada.
+- [CORRETA] Funciona em diversos programas.
+- Reinicia o computador.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: Desfaz a última ação realizada. | Funciona em diversos programas.
+
+--------------------------------------------------
+
+### Q72. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Windows
+Lição: Contas e produtividade
+
+Sobre Software Livre, marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] Pode ser estudado e modificado pelos usuários, conforme sua licença.
+- É obrigatório ser pago.
+- [CORRETA] Pode ser copiado e redistribuído conforme sua licença.
+- Só funciona em sistemas Linux.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: Pode ser estudado e modificado pelos usuários, conforme sua licença. | Pode ser copiado e redistribuído conforme sua licença.
+
+--------------------------------------------------
+
+### Q73. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Windows
+Lição: Contas e produtividade
+
+Sobre áreas de trabalho virtuais, marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] O atalho Win + Ctrl + D cria uma nova área de trabalho virtual.
+- Excluem automaticamente os programas abertos.
+- [CORRETA] Ajudam a organizar diferentes tarefas.
+- Existem apenas no Windows XP.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: O atalho Win + Ctrl + D cria uma nova área de trabalho virtual. | Ajudam a organizar diferentes tarefas.
+
+--------------------------------------------------
+
+### Q74. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Windows
+Lição: Contas e produtividade
+
+Sobre o atalho Shift + Delete, marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] Exclui o arquivo sem enviá-lo para a Lixeira.
+- Renomeia o arquivo selecionado.
+- [CORRETA] Pode dificultar a recuperação do arquivo.
+- Abre as propriedades do arquivo.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: Exclui o arquivo sem enviá-lo para a Lixeira. | Pode dificultar a recuperação do arquivo.
+
+--------------------------------------------------
+
+### Q75. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Windows
+Lição: Contas e produtividade
+
+Sobre a conta Administrador, marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] Possui permissões totais sobre o sistema.
+- Tem menos permissões que um usuário comum.
+- [CORRETA] Pode instalar e remover programas.
+- Só pode acessar arquivos de texto.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: Possui permissões totais sobre o sistema. | Pode instalar e remover programas.
+
+--------------------------------------------------
+
+### Q76. [verdadeiro_falso] (basico)
+Módulo: 4. Seleção múltipla — Windows
+Lição: Revisão: bloqueio e áreas virtuais
+
+O atalho Win + L bloqueia a sessão do Windows.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Verdadeiro.
+
+--------------------------------------------------
+
+### Q77. [resposta_digitada] (basico)
+Módulo: 4. Seleção múltipla — Windows
+Lição: Revisão: bloqueio e áreas virtuais
+
+Qual atalho abre o Explorador de Arquivos no Windows?
+
+Alternativas:
+- [CORRETA] Win+E
+- [CORRETA] Win + E
+- [CORRETA] Windows+E
+
+Explicação: Win + E.
+
+--------------------------------------------------
+
+### Q78. [resposta_digitada] (basico)
+Módulo: 4. Seleção múltipla — Windows
+Lição: Revisão: bloqueio e áreas virtuais
+
+Qual atalho desfaz a última ação na maioria dos programas?
+
+Alternativas:
+- [CORRETA] Ctrl+Z
+- [CORRETA] Ctrl + Z
+
+Explicação: Ctrl + Z.
+
+--------------------------------------------------
+
+### Q79. [multipla_escolha] (intermediario)
+Módulo: 4. Seleção múltipla — Windows
+Lição: Revisão: bloqueio e áreas virtuais
+
+Para que servem as áreas de trabalho virtuais no Windows 11?
+
+Alternativas:
+- [CORRETA] Organizar janelas em espaços separados na mesma máquina
+- Apagar definitivamente arquivos sem passar pela Lixeira
+- Substituir o antivírus do sistema
+- Formatar automaticamente o HD todas as noites
+
+Explicação: Organizar janelas em espaços separados.
+
+--------------------------------------------------
+
+### Q80. [resposta_digitada] (basico)
+Módulo: 4. Seleção múltipla — Windows
+Lição: Revisão: bloqueio e áreas virtuais
+
+Qual atalho abre diretamente o Gerenciador de Tarefas?
+
+Alternativas:
+- [CORRETA] Ctrl+Shift+Esc
+- [CORRETA] Ctrl + Shift + Esc
+
+Explicação: Ctrl + Shift + Esc.
+
+--------------------------------------------------
+
+### Q81. [verdadeiro_falso] (intermediario)
+Módulo: 5. Windows na prática
+Lição: Arquivos e interface
+
+No Windows 10 e no Windows 11, o usuário pode utilizar o mouse para selecionar um arquivo e, em seguida, pressionar a tecla Delete para enviá-lo à Lixeira, quando aplicável.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Delete envia o item à Lixeira (quando aplicável), permitindo restaurar depois.
+
+--------------------------------------------------
+
+### Q82. [multipla_escolha] (basico)
+Módulo: 5. Windows na prática
+Lição: Arquivos e interface
+
+No Windows, quando uma janela está maximizada e o usuário deseja restaurá-la para um tamanho menor, mantendo-a aberta, deve utilizar o botão:
+
+Alternativas:
+- Fechar.
+- Minimizar.
+- [CORRETA] Restaurar.
+- Suspender.
+
+Explicação: Restaurar devolve a janela maximizada ao tamanho anterior, sem fechar.
+
+--------------------------------------------------
+
+### Q83. [complete_lacuna] (basico)
+Módulo: 5. Windows na prática
+Lição: Arquivos e interface
+
+No Windows, a combinação Windows + _____ abre a Central de Ações/área de notificações (em versões com esse atalho).
+
+Alternativas:
+- [CORRETA] A
+- B
+- N
+- Q
+
+Explicação: Windows + A abre a Central de Ações / notificações no Windows 10/11.
+
+--------------------------------------------------
+
+### Q84. [ordenacao_blocos] (basico)
+Módulo: 5. Windows na prática
+Lição: Arquivos e interface
+
+Ordene os passos para criar uma nova pasta no Explorador de Arquivos:
+
+Blocos (ordem correta):
+- (0) Abrir o local onde a pasta será criada
+- (1) Escolher a opção Nova pasta
+- (2) Informar o nome da nova pasta
+- (3) Confirmar o nome
+
+Explicação: Abra o local → Nova pasta → digite o nome → confirme.
+
+--------------------------------------------------
+
+### Q85. [verdadeiro_falso] (intermediario)
+Módulo: 5. Windows na prática
+Lição: Arquivos e interface
+
+A Área de Trabalho do Windows pode conter atalhos para aplicativos, arquivos, pastas e outros elementos, mas um atalho não representa necessariamente uma segunda cópia física do arquivo original.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Atalho aponta para o original; não é uma segunda cópia física do arquivo.
+
+--------------------------------------------------
+
+### Q86. [verdadeiro_falso] (intermediario)
+Módulo: 5. Windows na prática
+Lição: Mouse, teclado e busca
+
+Ao clicar duas vezes, com o botão esquerdo do mouse, sobre um arquivo no Explorador de Arquivos, o Windows normalmente tenta abri-lo utilizando o aplicativo associado ao seu tipo.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: O duplo clique abre com o aplicativo associado ao tipo do arquivo.
+
+--------------------------------------------------
+
+### Q87. [multipla_escolha] (basico)
+Módulo: 5. Windows na prática
+Lição: Mouse, teclado e busca
+
+No Windows, a tecla Esc , em diversos contextos, pode ser utilizada para:
+
+Alternativas:
+- [CORRETA] Sair, Cancelar ou interromper uma operação em andamento.
+- Abrir as propriedades do arquivo.
+- Renomear automaticamente um arquivo.
+- Desligar obrigatoriamente o computador.
+
+Explicação: Esc costuma cancelar ou interromper a operação em andamento.
+
+--------------------------------------------------
+
+### Q88. [multipla_escolha] (basico)
+Módulo: 5. Windows na prática
+Lição: Mouse, teclado e busca
+
+No Windows 11, o menu de contexto exibido ao clicar com o botão direito sobre um arquivo pode apresentar opções como:
+
+Alternativas:
+- [CORRETA] Copiar, renomear e excluir.
+- Somente abrir e fechar.
+- Apenas opções relacionadas ao BIOS.
+- Exclusivamente configurações de rede.
+
+Explicação: O menu de contexto traz ações como copiar, renomear e excluir.
+
+--------------------------------------------------
+
+### Q89. [multipla_escolha] (basico)
+Módulo: 5. Windows na prática
+Lição: Mouse, teclado e busca
+
+No Windows, a combinação Windows + S está relacionada principalmente à:
+
+Alternativas:
+- [CORRETA] Pesquisa.
+- Suspensão.
+- Segurança do BIOS.
+- Configuração de impressoras.
+
+Explicação: Windows + S abre a Pesquisa.
+
+--------------------------------------------------
+
+### Q90. [verdadeiro_falso] (intermediario)
+Módulo: 5. Windows na prática
+Lição: Mouse, teclado e busca
+
+No Windows 11, a aparência e a posição de alguns elementos da interface podem diferir das encontradas no Windows 10, embora diversos conceitos fundamentais de gerenciamento de arquivos permaneçam semelhantes.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: A interface muda entre Win10 e Win11, mas a lógica de arquivos permanece semelhante.
+
+--------------------------------------------------
+
+### Q91. [complete_lacuna] (basico)
+Módulo: 5. Windows na prática
+Lição: Atalhos e organização na tela
+
+O atalho Windows + _____ bloqueia rapidamente a sessão atual do usuário.
+
+Alternativas:
+- [CORRETA] L
+- B
+- R
+- S
+
+Explicação: Windows + L bloqueia a sessão imediatamente.
+
+--------------------------------------------------
+
+### Q92. [complete_lacuna] (basico)
+Módulo: 5. Windows na prática
+Lição: Atalhos e organização na tela
+
+No Windows, Alt + Tab é usado principalmente para alternar entre _____ abertas.
+
+Alternativas:
+- [CORRETA] janelas
+- contas
+- impressoras
+- unidades
+
+Explicação: Alt + Tab alterna entre janelas abertas.
+
+--------------------------------------------------
+
+### Q93. [ordenacao_blocos] (basico)
+Módulo: 5. Windows na prática
+Lição: Atalhos e organização na tela
+
+Ordene os passos para abrir um arquivo baixado da Internet:
+
+Blocos (ordem correta):
+- (0) Abrir o Explorador de Arquivos
+- (1) Identificar a pasta de Downloads
+- (2) Localizar o arquivo
+- (3) Abrir o arquivo
+
+Explicação: Explorador → pasta Downloads → localizar → abrir.
+
+--------------------------------------------------
+
+### Q94. [multipla_escolha] (intermediario)
+Módulo: 5. Windows na prática
+Lição: Atalhos e organização na tela
+
+No Windows 11, o recurso Layouts de Ajuste (Snap Layouts) tem como principal finalidade:
+
+Alternativas:
+- Organizar automaticamente arquivos em pastas.
+- [CORRETA] Dividir e organizar as janelas abertas em diferentes regiões da tela.
+- Compactar arquivos selecionados.
+- Criar pontos de restauração.
+
+Explicação: Snap Layouts organiza janelas em regiões da tela.
+
+--------------------------------------------------
+
+### Q95. [multipla_escolha] (intermediario)
+Módulo: 5. Windows na prática
+Lição: Atalhos e organização na tela
+
+Um usuário deseja copiar um arquivo e colá-lo em outra pasta, mantendo o arquivo original em seu local de origem. A sequência adequada de operações é:
+
+Alternativas:
+- Recortar e colar.
+- Excluir e restaurar.
+- [CORRETA] Copiar e colar.
+- Renomear e colar.
+
+Explicação: Copiar e colar mantém o original; recortar move.
+
+--------------------------------------------------
+
+### Q96. [multipla_escolha] (intermediario)
+Módulo: 5. Windows na prática
+Lição: Tipos de arquivo e linha de comando
+
+A respeito das extensões de arquivos no Windows, assinale a alternativa correta.
+
+Alternativas:
+- A extensão determina obrigatoriamente o tamanho máximo do arquivo.
+- [CORRETA] A extensão auxilia o sistema a identificar o tipo de arquivo e o aplicativo associado a ele.
+- Todo arquivo do Windows obrigatoriamente possui uma extensão visível.
+- Alterar a extensão sempre converte o conteúdo do arquivo para o novo formato.
+
+Explicação: A extensão ajuda o Windows a escolher o aplicativo associado.
+
+--------------------------------------------------
+
+### Q97. [multipla_escolha] (intermediario)
+Módulo: 5. Windows na prática
+Lição: Tipos de arquivo e linha de comando
+
+O atalho Windows + Shift + S , no Windows 11, está associado:
+
+Alternativas:
+- À abertura do Gerenciador de Tarefas.
+- [CORRETA] À ferramenta de captura de tela.
+- À suspensão do computador.
+- À abertura das Configurações.
+
+Explicação: Windows + Shift + S abre a ferramenta de captura.
+
+--------------------------------------------------
+
+### Q98. [multipla_escolha] (intermediario)
+Módulo: 5. Windows na prática
+Lição: Tipos de arquivo e linha de comando
+
+Sobre o NTFS , sistema de arquivos utilizado pelo Windows, é correto afirmar que ele:
+
+Alternativas:
+- Não permite controle de permissões de arquivos e pastas.
+- É incompatível com arquivos maiores que 4 GB.
+- [CORRETA] Suporta recursos como permissões de acesso e journaling .
+- É exclusivamente utilizado em mídias ópticas.
+
+Explicação: NTFS suporta permissões e journaling.
+
+--------------------------------------------------
+
+### Q99. [multipla_escolha] (intermediario)
+Módulo: 5. Windows na prática
+Lição: Tipos de arquivo e linha de comando
+
+O Prompt de Comando (cmd.exe) é:
+
+Alternativas:
+- [CORRETA] Uma interface de linha de comando utilizada para executar comandos no Windows.
+- Um aplicativo exclusivamente destinado à edição de textos.
+- Um componente utilizado apenas durante a instalação do Windows.
+- Um antivírus integrado ao sistema.
+
+Explicação: cmd.exe é a interface de linha de comando clássica.
+
+--------------------------------------------------
+
+### Q100. [multipla_escolha] (intermediario)
+Módulo: 5. Windows na prática
+Lição: Tipos de arquivo e linha de comando
+
+A combinação Windows + R abre:
+
+Alternativas:
+- O Gerenciador de Tarefas.
+- [CORRETA] A caixa de diálogo Executar.
+- O Explorador de Arquivos.
+- A Central de Segurança.
+
+Explicação: Windows + R abre a caixa Executar.
+
+--------------------------------------------------
+
+### Q101. [multipla_escolha] (intermediario)
+Módulo: 5. Windows na prática
+Lição: Clipboard, projeção e ajuste de janelas
+
+No Windows 11, o atalho Windows + Z está relacionado:
+
+Alternativas:
+- À abertura do histórico da Área de Transferência.
+- [CORRETA] Aos Layouts de Ajuste de janelas.
+- Ao bloqueio do computador.
+- À abertura do Explorador de Arquivos.
+
+Explicação: Windows + Z abre os Layouts de Ajuste.
+
+--------------------------------------------------
+
+### Q102. [multipla_escolha] (intermediario)
+Módulo: 5. Windows na prática
+Lição: Clipboard, projeção e ajuste de janelas
+
+No Windows 10 e 11, o Área de Transferência (Clipboard) pode armazenar temporariamente:
+
+Alternativas:
+- Apenas arquivos executáveis.
+- [CORRETA] Dados que foram copiados ou recortados pelo usuário.
+- Somente imagens capturadas pela câmera.
+- Apenas configurações do sistema.
+
+Explicação: A Área de Transferência guarda o que foi copiado ou recortado.
+
+--------------------------------------------------
+
+### Q103. [multipla_escolha] (intermediario)
+Módulo: 5. Windows na prática
+Lição: Clipboard, projeção e ajuste de janelas
+
+No Windows 10 e 11, o recurso Histórico da Área de Transferência , quando habilitado, pode ser acessado por meio de:
+
+Alternativas:
+- [CORRETA] Windows + V.
+- Windows + C.
+- Windows + H.
+- Windows + P.
+
+Explicação: Windows + V abre o histórico da Área de Transferência.
+
+--------------------------------------------------
+
+### Q104. [multipla_escolha] (intermediario)
+Módulo: 5. Windows na prática
+Lição: Clipboard, projeção e ajuste de janelas
+
+Um usuário deseja alterar rapidamente a forma como o conteúdo é exibido em um monitor conectado ao computador. No Windows, o atalho Windows + P está relacionado a:
+
+Alternativas:
+- Configurações de energia.
+- [CORRETA] Opções de projeção/exibição em telas.
+- Impressão de documentos.
+- Proteção contra vírus.
+
+Explicação: Windows + P controla projeção/exibição em monitores.
+
+--------------------------------------------------
+
+### Q105. [multipla_escolha] (intermediario)
+Módulo: 5. Windows na prática
+Lição: Clipboard, projeção e ajuste de janelas
+
+No Windows 10 e 11, o atalho Windows + H está associado:
+
+Alternativas:
+- [CORRETA] À digitação por voz.
+- À abertura do Gerenciador de Dispositivos.
+- Ao histórico de arquivos.
+- À hibernação.
+
+Explicação: Windows + H inicia a digitação por voz.
+
+--------------------------------------------------
+
+### Q106. [multipla_escolha] (intermediario)
+Módulo: 5. Windows na prática
+Lição: Monitores, drivers e foco
+
+Um usuário conecta dois monitores ao computador e deseja utilizar ambos como uma extensão da área de trabalho. No Windows, a opção correspondente é:
+
+Alternativas:
+- Duplicar.
+- Somente segunda tela.
+- [CORRETA] Estender.
+- Desconectar.
+
+Explicação: Estender usa os monitores como uma área de trabalho ampliada.
+
+--------------------------------------------------
+
+### Q107. [multipla_escolha] (intermediario)
+Módulo: 5. Windows na prática
+Lição: Monitores, drivers e foco
+
+No Windows 10 e 11, o Gerenciador de Dispositivos permite:
+
+Alternativas:
+- [CORRETA] Gerenciar e visualizar dispositivos de hardware e seus respectivos drivers.
+- Criar exclusivamente documentos de texto.
+- Gerenciar somente contas de e-mail.
+- Excluir automaticamente vírus.
+
+Explicação: O Gerenciador de Dispositivos gerencia hardware e drivers.
+
+--------------------------------------------------
+
+### Q108. [multipla_escolha] (intermediario)
+Módulo: 5. Windows na prática
+Lição: Monitores, drivers e foco
+
+No Windows 10 e 11, um driver pode ser definido, de maneira geral, como:
+
+Alternativas:
+- [CORRETA] Um componente de software que permite ao sistema operacional interagir com determinado hardware.
+- Um dispositivo físico utilizado para armazenar dados.
+- Um tipo de memória exclusivamente volátil.
+- Um arquivo utilizado apenas para navegação na Internet.
+
+Explicação: Driver é o software que permite ao SO falar com o hardware.
+
+--------------------------------------------------
+
+### Q109. [multipla_escolha] (intermediario)
+Módulo: 5. Windows na prática
+Lição: Monitores, drivers e foco
+
+Um usuário deseja impedir temporariamente que determinadas notificações interrompam sua atividade durante uma apresentação. No Windows 11, um recurso relacionado a essa finalidade é:
+
+Alternativas:
+- [CORRETA] Não Perturbe.
+- BitLocker .
+- Gerenciador de Dispositivos.
+- Registro do Windows.
+
+Explicação: Não Perturbe silencia notificações temporariamente.
+
+--------------------------------------------------
+
+### Q110. [multipla_escolha] (intermediario)
+Módulo: 5. Windows na prática
+Lição: Monitores, drivers e foco
+
+No Windows 10 e 11, o Modo Avião tem como finalidade principal:
+
+Alternativas:
+- Aumentar a velocidade do processador.
+- [CORRETA] Desativar ou restringir determinadas comunicações sem fio do dispositivo.
+- Criptografar todos os arquivos do computador.
+- Criar uma rede local automaticamente.
+
+Explicação: Modo Avião restringe comunicações sem fio.
+
+--------------------------------------------------
+
+### Q111. [multipla_escolha] (intermediario)
+Módulo: 5. Windows na prática
+Lição: Energia, contas e configurações rápidas
+
+No Windows, quando dois monitores estão configurados no modo Duplicar , o sistema:
+
+Alternativas:
+- Exibe conteúdos diferentes obrigatoriamente em cada monitor.
+- [CORRETA] Utiliza os monitores para apresentar essencialmente a mesma imagem.
+- Desativa o monitor principal.
+- Transforma o segundo monitor em memória RAM.
+
+Explicação: Duplicar mostra a mesma imagem nos monitores.
+
+--------------------------------------------------
+
+### Q112. [multipla_escolha] (intermediario)
+Módulo: 5. Windows na prática
+Lição: Energia, contas e configurações rápidas
+
+No Windows, o recurso Suspender diferencia-se de um desligamento completo porque:
+
+Alternativas:
+- [CORRETA] Mantém o sistema em um estado de baixo consumo, permitindo retomada mais rápida da atividade.
+- Remove todos os arquivos temporários.
+- Formata a unidade do sistema.
+- Encerra obrigatoriamente todas as contas de usuário.
+
+Explicação: Suspender mantém estado em baixo consumo para retomada rápida.
+
+--------------------------------------------------
+
+### Q113. [multipla_escolha] (avancado)
+Módulo: 5. Windows na prática
+Lição: Energia, contas e configurações rápidas
+
+No Windows, a opção Inicialização Rápida está relacionada:
+
+Alternativas:
+- [CORRETA] Ao processo de inicialização do sistema e utiliza mecanismos semelhantes aos da hibernação para reduzir o tempo de inicialização.
+- À aceleração da velocidade da Internet.
+- À instalação automática de memória RAM.
+- À compactação dos arquivos pessoais.
+
+Explicação: Inicialização Rápida usa técnicas parecidas com hibernação no boot.
+
+--------------------------------------------------
+
+### Q114. [multipla_escolha] (intermediario)
+Módulo: 5. Windows na prática
+Lição: Energia, contas e configurações rápidas
+
+No Windows 11, o recurso Quick Settings (Configurações rápidas) pode ser acessado pela área correspondente aos ícones de:
+
+Alternativas:
+- [CORRETA] Rede, volume e bateria, conforme o dispositivo.
+- Somente arquivos recentes.
+- Somente programas instalados.
+- Apenas contas administrativas.
+
+Explicação: Configurações rápidas ficam nos ícones de rede, volume e bateria.
+
+--------------------------------------------------
+
+### Q115. [verdadeiro_falso] (intermediario)
+Módulo: 5. Windows na prática
+Lição: Energia, contas e configurações rápidas
+
+No Windows 10 e no Windows 11, uma conta de usuário pode possuir configurações e arquivos próprios, separados dos de outros usuários do mesmo computador.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Cada conta tem arquivos e configurações próprios.
+
+--------------------------------------------------
+
+### Q116. [multipla_escolha] (intermediario)
+Módulo: 5. Windows na prática
+Lição: Atualização e configuração do sistema
+
+Sobre a Hibernação do Windows, assinale a alternativa correta.
+
+Alternativas:
+- [CORRETA] O estado da sessão pode ser salvo no armazenamento para posterior retomada.
+- A hibernação apaga a sessão atual.
+- É equivalente à exclusão de todos os processos.
+- Exige conexão permanente com a Internet.
+
+Explicação: Hibernação grava o estado no disco para retomar depois.
+
+--------------------------------------------------
+
+### Q117. [complete_lacuna] (avancado)
+Módulo: 5. Windows na prática
+Lição: Atualização e configuração do sistema
+
+O utilitário msconfig é tradicionalmente conhecido como Configuração do _____.
+
+Alternativas:
+- [CORRETA] Sistema
+- Disco
+- Usuário
+- Registro
+
+Explicação: msconfig = Configuração do Sistema.
+
+--------------------------------------------------
+
+### Q118. [multipla_escolha] (intermediario)
+Módulo: 5. Windows na prática
+Lição: Atualização e configuração do sistema
+
+O comando shutdown no Windows pode ser utilizado para:
+
+Alternativas:
+- [CORRETA] Controlar operações relacionadas ao desligamento ou reinicialização do sistema.
+- Alterar permissões NTFS.
+- Criar partições automaticamente.
+- Consultar servidores DNS.
+
+Explicação: shutdown controla desligamento/reinício.
+
+--------------------------------------------------
+
+### Q119. [verdadeiro_falso] (intermediario)
+Módulo: 5. Windows na prática
+Lição: Atualização e configuração do sistema
+
+O Windows Update pode distribuir atualizações relacionadas ao sistema operacional e, em determinadas situações, também atualizações de drivers e outros componentes.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: O Windows Update também pode trazer drivers e componentes.
+
+--------------------------------------------------
+
+### Q120. [ordenacao_blocos] (intermediario)
+Módulo: 5. Windows na prática
+Lição: Atualização e configuração do sistema
+
+Ordene o fluxo geral de atualização pelo Windows Update:
+
+Blocos (ordem correta):
+- (0) Acessar o Windows Update
+- (1) Verificar atualizações disponíveis
+- (2) Baixar as atualizações
+- (3) Instalar conforme as condições aplicáveis
+
+Explicação: Abrir Update → verificar → baixar → instalar.
+
+--------------------------------------------------
+
+### Q121. [multipla_escolha] (avancado)
+Módulo: 5. Windows na prática
+Lição: Ferramentas administrativas
+
+No Windows, o Visualizador de Eventos é uma ferramenta que permite:
+
+Alternativas:
+- [CORRETA] Consultar registros de eventos relacionados ao funcionamento do sistema e aplicativos.
+- Editar documentos de texto.
+- Criar imagens vetoriais.
+- Gerenciar somente arquivos compactados.
+
+Explicação: O Visualizador de Eventos consulta logs do sistema e apps.
+
+--------------------------------------------------
+
+### Q122. [multipla_escolha] (avancado)
+Módulo: 5. Windows na prática
+Lição: Ferramentas administrativas
+
+O Agendador de Tarefas do Windows pode ser utilizado para:
+
+Alternativas:
+- [CORRETA] Programar determinadas tarefas para serem executadas automaticamente de acordo com condições definidas.
+- Criar exclusivamente arquivos de texto.
+- Gerenciar somente impressoras.
+- Substituir o antivírus.
+
+Explicação: O Agendador executa tarefas automaticamente sob condições.
+
+--------------------------------------------------
+
+### Q123. [verdadeiro_falso] (intermediario)
+Módulo: 5. Windows na prática
+Lição: Ferramentas administrativas
+
+O Windows permite que um arquivo possua atributos como "Somente leitura" e "Oculto", que podem influenciar a forma como ele é tratado ou exibido pelo sistema.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Atributos como Somente leitura e Oculto mudam exibição/tratamento.
+
+--------------------------------------------------
+
+### Q124. [multipla_escolha] (intermediario)
+Módulo: 5. Windows na prática
+Lição: Ferramentas administrativas
+
+No Windows, o recurso utilizado para administrar impressoras instaladas, conforme a interface e versão do sistema, está relacionado às configurações de:
+
+Alternativas:
+- Personalização
+- [CORRETA] Impressoras e dispositivos
+- Área de Trabalho Virtual
+- Inicialização
+
+Explicação: Impressoras ficam em Impressoras e dispositivos / configurações.
+
+--------------------------------------------------
+
+### Q125. [multipla_escolha] (avancado)
+Módulo: 5. Windows na prática
+Lição: Ferramentas administrativas
+
+Um administrador deseja iniciar o Windows em um ambiente destinado principalmente à identificação e solução de problemas, carregando apenas componentes essenciais do sistema. O recurso tradicionalmente utilizado para esse objetivo é:
+
+Alternativas:
+- [CORRETA] Modo de Segurança.
+- Modo Avião.
+- Área de Transferência.
+- Suspensão Híbrida.
+
+Explicação: Modo de Segurança carrega o mínimo para diagnosticar.
+
+--------------------------------------------------
+
+### Q126. [verdadeiro_falso] (avancado)
+Módulo: 5. Windows na prática
+Lição: Shell, registro e transferência entre discos
+
+Os logs do Visualizador de Eventos podem auxiliar na investigação de erros, avisos e informações registrados pelo Windows e por aplicativos.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Logs ajudam a investigar erros e avisos.
+
+--------------------------------------------------
+
+### Q127. [multipla_escolha] (avancado)
+Módulo: 5. Windows na prática
+Lição: Shell, registro e transferência entre discos
+
+Um usuário possui duas unidades, C: e D:. Ele move um arquivo de C: para D: utilizando uma operação de arrastar e soltar no Explorador de Arquivos. Considerando o comportamento padrão do Windows ao arrastar entre unidades diferentes, a operação tende a:
+
+Alternativas:
+- [CORRETA] Copiar o arquivo para D:, mantendo o original em C:.
+- Mover o arquivo automaticamente, sem possibilidade de alteração.
+- Excluir o arquivo original antes da transferência.
+- Compactar o arquivo antes de transferi-lo.
+
+Explicação: Arrastar entre unidades diferentes copia por padrão.
+
+--------------------------------------------------
+
+### Q128. [multipla_escolha] (avancado)
+Módulo: 5. Windows na prática
+Lição: Shell, registro e transferência entre discos
+
+Sobre o PowerShell , assinale a alternativa correta.
+
+Alternativas:
+- É apenas uma versão gráfica do Explorador de Arquivos.
+- [CORRETA] É um ambiente de linha de comando e automação que possui recursos próprios de gerenciamento do sistema.
+- Substitui obrigatoriamente o BIOS.
+- É utilizado exclusivamente para edição de documentos.
+
+Explicação: PowerShell é ambiente de linha de comando e automação.
+
+--------------------------------------------------
+
+### Q129. [multipla_escolha] (avancado)
+Módulo: 5. Windows na prática
+Lição: Shell, registro e transferência entre discos
+
+Um administrador deseja consultar e modificar determinadas configurações do Registro do Windows por meio de uma interface própria. O utilitário tradicionalmente associado a essa tarefa é:
+
+Alternativas:
+- taskmgr.exe
+- [CORRETA] regedit.exe
+- explorer.exe
+- notepad.exe
+
+Explicação: regedit.exe edita o Registro do Windows.
+
+--------------------------------------------------
+
+### Q130. [multipla_escolha] (avancado)
+Módulo: 5. Windows na prática
+Lição: Shell, registro e transferência entre discos
+
+Considere a execução do comando ipconfig em um terminal do Windows. Esse comando está associado principalmente:
+
+Alternativas:
+- [CORRETA] À configuração e consulta de informações relacionadas às interfaces e à configuração IP.
+- À criação de usuários locais.
+- À desfragmentação do disco.
+- À alteração das permissões NTFS.
+
+Explicação: ipconfig consulta/configura informações IP das interfaces.
+
+--------------------------------------------------
+
+### Q131. [multipla_escolha] (avancado)
+Módulo: 5. Windows na prática
+Lição: Inicialização, serviços e manutenção
+
+No Windows, ao manter pressionada a tecla Ctrl durante uma operação de arrastar e soltar um arquivo no Explorador de Arquivos, o comportamento pode ser utilizado para:
+
+Alternativas:
+- [CORRETA] Forçar uma operação de cópia.
+- Forçar a exclusão definitiva.
+- Abrir o Editor do Registro.
+- Alterar as permissões NTFS.
+
+Explicação: Ctrl + arrastar força cópia.
+
+--------------------------------------------------
+
+### Q132. [multipla_escolha] (avancado)
+Módulo: 5. Windows na prática
+Lição: Inicialização, serviços e manutenção
+
+Em relação aos processos e serviços do Windows, assinale a alternativa correta.
+
+Alternativas:
+- Todo processo do Windows obrigatoriamente corresponde a um serviço.
+- [CORRETA] Serviços podem ser configurados para iniciar automaticamente durante a inicialização do sistema.
+- Processos não podem ser finalizados pelo Gerenciador de Tarefas.
+- Serviços existem exclusivamente para aplicativos de terceiros.
+
+Explicação: Serviços podem iniciar automaticamente com o Windows.
+
+--------------------------------------------------
+
+### Q133. [multipla_escolha] (avancado)
+Módulo: 5. Windows na prática
+Lição: Inicialização, serviços e manutenção
+
+Um administrador deseja verificar quais programas estão configurados para iniciar juntamente com o Windows, com o objetivo de reduzir o impacto na inicialização do sistema. Uma ferramenta adequada para essa análise é:
+
+Alternativas:
+- [CORRETA] Gerenciador de Tarefas, na área relacionada aos aplicativos de inicialização.
+- Lixeira.
+- Paint .
+- Calculadora.
+
+Explicação: A aba Inicialização do Gerenciador de Tarefas lista apps no boot.
+
+--------------------------------------------------
+
+### Q134. [multipla_escolha] (avancado)
+Módulo: 5. Windows na prática
+Lição: Inicialização, serviços e manutenção
+
+Sobre Restauração do Sistema , assinale a alternativa correta.
+
+Alternativas:
+- Sua finalidade é criar uma cópia integral e idêntica de todos os arquivos pessoais do usuário.
+- [CORRETA] Pode permitir a reversão de determinados componentes e configurações do sistema para um estado anterior, conforme os pontos disponíveis.
+- Substitui obrigatoriamente qualquer estratégia de backup.
+- Recupera necessariamente todos os arquivos pessoais apagados.
+
+Explicação: Restauração do Sistema volta configurações a um ponto anterior.
+
+--------------------------------------------------
+
+### Q135. [multipla_escolha] (avancado)
+Módulo: 5. Windows na prática
+Lição: Inicialização, serviços e manutenção
+
+Um administrador deseja verificar a integridade lógica de um sistema de arquivos em uma unidade do Windows. Entre os utilitários tradicionalmente empregados para essa finalidade está:
+
+Alternativas:
+- [CORRETA] chkdsk
+- ipconfig
+- ping
+- whoami
+
+Explicação: chkdsk verifica a integridade do sistema de arquivos.
+
+--------------------------------------------------
+
+### Q136. [multipla_escolha] (avancado)
+Módulo: 5. Windows na prática
+Lição: Comandos e reparo do sistema
+
+No Windows, o comando sfc / scannow está relacionado:
+
+Alternativas:
+- [CORRETA] À verificação e tentativa de reparação de arquivos protegidos do sistema operacional.
+- À alteração do endereço IP.
+- À criação de uma conta de usuário.
+- À formatação de uma unidade.
+
+Explicação: sfc /scannow repara arquivos protegidos do Windows.
+
+--------------------------------------------------
+
+### Q137. [multipla_escolha] (avancado)
+Módulo: 5. Windows na prática
+Lição: Comandos e reparo do sistema
+
+No Windows, o comando hostname está relacionado:
+
+Alternativas:
+- [CORRETA] À exibição do nome atribuído ao computador na rede.
+- À exclusão do nome do usuário.
+- À alteração do sistema de arquivos.
+- À consulta exclusiva de servidores DNS.
+
+Explicação: hostname mostra o nome do computador na rede.
+
+--------------------------------------------------
+
+### Q138. [resposta_digitada] (basico)
+Módulo: 5. Windows na prática
+Lição: Comandos e reparo do sistema
+
+No Prompt de Comando, qual comando lista arquivos e pastas do diretório atual?
+
+Alternativas:
+- [CORRETA] dir
+
+Explicação: O comando dir lista o conteúdo do diretório atual.
+
+--------------------------------------------------
+
+### Q139. [resposta_digitada] (basico)
+Módulo: 5. Windows na prática
+Lição: Comandos e reparo do sistema
+
+No Prompt de Comando, qual comando altera o diretório atual?
+
+Alternativas:
+- [CORRETA] cd
+
+Explicação: O comando cd (change directory) muda a pasta atual.
+
+--------------------------------------------------
+
+### Q140. [multipla_escolha] (intermediario)
+Módulo: 5. Windows na prática
+Lição: Comandos e reparo do sistema
+
+Um dispositivo apresenta um problema de funcionamento e o Windows indica uma falha relacionada ao respectivo driver. Uma ferramenta apropriada para investigar esse tipo de situação é:
+
+Alternativas:
+- [CORRETA] Gerenciador de Dispositivos.
+- Lixeira.
+- Calculadora.
+- Paint .
+
+Explicação: Problemas de driver investigam-se no Gerenciador de Dispositivos.
+
+--------------------------------------------------

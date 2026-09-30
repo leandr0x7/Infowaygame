@@ -1,0 +1,157 @@
+### Q1. [multipla_escolha] (intermediario)
+Módulo: 1. Fundamentos Avançados
+Lição: O que é Informática e Interface
+
+O conceito de interface de usuário evoluiu das linhas de comando textuais (CLI) para as interfaces gráficas (GUI). Qual das alternativas apresenta o elemento principal que define uma interface estritamente gráfica?
+
+Alternativas:
+- [CORRETA] Ícones, janelas e ponteiros de mouse interativos.
+- Compiladores de código-fonte.
+- Terminais de execução em modo texto puro.
+- Protocolos de transferência de arquivos em lote.
+
+Explicação: Interfaces GUI dependem de elementos visuais interativos como janelas, ícones e ponteiros para facilitar a navegação do usuário.
+
+--------------------------------------------------
+
+### Q2. [complete_lacuna] (avancado)
+Módulo: 1. Fundamentos Avançados
+Lição: O que é Informática e Interface
+
+Na história da computação, a arquitetura clássica que divide o computador em Unidade de Controle, Unidade Lógica e Aritmética (ULA) e Memória é chamada de Arquitetura de _____.
+
+Alternativas:
+- [CORRETA] Von Neumann
+- Turing
+- Moore
+- Gates
+
+Explicação: A arquitetura de Von Neumann é a base conceitual de praticamente todos os computadores modernos.
+
+--------------------------------------------------
+
+### Q3. [multipla_escolha] (avancado)
+Módulo: 1. Fundamentos Avançados
+Lição: Hardware e Software
+
+Um usuário técnico deseja rodar múltiplos sistemas operacionais simultaneamente em uma única máquina física para testes de laboratório. O tipo de software responsável por criar, gerenciar e isolar essas máquinas virtuais diretamente no hardware é o:
+
+Alternativas:
+- [CORRETA] Hypervisor (ou Gerenciador de Máquina Virtual).
+- Firmware de inicialização.
+- Driver de barramento de vídeo.
+- Kernel monolítico de rede.
+
+Explicação: O hypervisor (gerenciador de máquina virtual) cria e isola ambientes virtuais sobre o hardware físico.
+
+--------------------------------------------------
+
+### Q4. [ordenacao_blocos] (intermediario)
+Módulo: 1. Fundamentos Avançados
+Lição: Hardware e Software
+
+Ordene as camadas de funcionamento do computador, partindo do usuário humano até chegar na peça física (Hardware):
+
+Blocos (ordem correta):
+- (1) Usuário final interage com o sistema.
+- (2) Aplicativo (Software de Aplicação) processa o comando.
+- (3) Sistema Operacional (Software de Sistema) traduz para a máquina.
+- (4) Hardware executa a instrução física.
+
+Explicação: O fluxo vai do usuário → aplicativo → sistema operacional → hardware.
+
+--------------------------------------------------
+
+### Q5. [multipla_escolha] (avancado)
+Módulo: 1. Fundamentos Avançados
+Lição: Bits, Bytes e Unidades de Medida
+
+Se um arquivo de imagem possui exatamente 2 Megabytes (MB) de tamanho, teoricamente quantos Kilobytes (KB) esse arquivo possui considerando a base binária padrão dos computadores?
+
+Alternativas:
+- [CORRETA] 2048 KB
+- 2000 KB
+- 1024 KB
+- 4096 KB
+
+Explicação: Na base binária, 1 MB = 1024 KB; portanto 2 MB = 2048 KB.
+
+--------------------------------------------------
+
+### Q6. [verdadeiro_falso] (avancado)
+Módulo: 1. Fundamentos Avançados
+Lição: Bits, Bytes e Unidades de Medida
+
+A velocidade de transmissão de dados na internet é medida comercialmente em bytes por segundo (Bps), enquanto o tamanho de arquivos armazenados no HD é medido em bits (b).
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: É o inverso! A internet usa megabits por segundo (Mbps), e arquivos usam Megabytes (MB).
+
+--------------------------------------------------
+
+### Q7. [multipla_escolha] (avancado)
+Módulo: 2. Por Dentro do PC Avançado
+Lição: Componentes Internos
+
+Ao analisar as especificações de um processador moderno para compra, o instrutor Leandro aponta para dois fatores que determinam a velocidade de processamento: a frequência de operação e a quantidade de núcleos de processamento. Esses termos são chamados tecnicamente de:
+
+Alternativas:
+- [CORRETA] Clock e Cores.
+- SATA e NVMe.
+- RPM e Cache.
+- Bus e Threads.
+
+Explicação: Clock (frequência) e Cores (núcleos) definem a capacidade de processamento do CPU.
+
+--------------------------------------------------
+
+### Q8. [complete_lacuna] (avancado)
+Módulo: 2. Por Dentro do PC Avançado
+Lição: Componentes Internos
+
+Existe um tipo de memória integrada diretamente dentro do chip da CPU, muito mais rápida que a memória RAM, cujo objetivo é guardar as instruções mais utilizadas pelo processador. Essa é a memória _____.
+
+Alternativas:
+- [CORRETA] Cache
+- RAM
+- ROM
+- Buffer
+
+Explicação: A memória Cache (L1, L2, L3) fica integrada ao processador e acelera o acesso a dados frequentes.
+
+--------------------------------------------------
+
+### Q9. [multipla_escolha] (intermediario)
+Módulo: 2. Por Dentro do PC Avançado
+Lição: Componentes Internos
+
+Qual tecnologia de armazenamento atual substituiu os antigos HDs mecânicos, utilizando chips de memória flash que eliminam partes móveis e reduzem o tempo de inicialização do Windows para poucos segundos?
+
+Alternativas:
+- [CORRETA] SSD NVMe (PCIe).
+- Memória ROM.
+- Disco Rígido IDE.
+- Disquete Magnético.
+
+Explicação: SSDs NVMe (PCIe) usam flash sem partes móveis e oferecem velocidades muito superiores aos HDs mecânicos.
+
+--------------------------------------------------
+
+### Q10. [multipla_escolha] (intermediario)
+Módulo: 2. Por Dentro do PC Avançado
+Lição: Periféricos de Entrada e Saída
+
+Existem periféricos que realizam as duas funções ao mesmo tempo: enviam dados para o computador e exibem os resultados para o usuário. Qual das alternativas apresenta um periférico estritamente de ENTRADA e SAÍDA (Híbrido)?
+
+Alternativas:
+- [CORRETA] Monitor Touchscreen (sensível ao toque).
+- Scanner de mesa.
+- Caixa de som Bluetooth.
+- Protetor de tela.
+
+Explicação: O monitor touchscreen recebe toques (entrada) e exibe imagens (saída), sendo um periférico híbrido.
+
+--------------------------------------------------

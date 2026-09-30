@@ -1,0 +1,1120 @@
+### Q1. [multipla_escolha] (basico)
+Módulo: 1. Conhecendo o Workspace
+Lição: Google Workspace e Google Keep
+
+O que é o Google Workspace?
+
+Alternativas:
+- [CORRETA] O conjunto de aplicativos do Google na nuvem
+- Um tipo de computador
+- Um antivírus
+- Uma rede social
+
+Explicação: O Google Workspace é o conjunto de aplicativos do Google integrados na nuvem.
+
+--------------------------------------------------
+
+### Q2. [verdadeiro_falso] (basico)
+Módulo: 1. Conhecendo o Workspace
+Lição: Google Workspace e Google Keep
+
+Os aplicativos do Google Workspace ficam integrados na nuvem e salvam automaticamente.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Por estarem na nuvem, as alterações são salvas automaticamente.
+
+--------------------------------------------------
+
+### Q3. [multipla_escolha] (intermediario)
+Módulo: 1. Conhecendo o Workspace
+Lição: Google Workspace e Google Keep
+
+Para que serve o Google Keep?
+
+Alternativas:
+- [CORRETA] Criar anotações, lembretes e listas de tarefas
+- Fazer cálculos complexos
+- Editar vídeos profissionais
+- Jogar online
+
+Explicação: O Google Keep é focado na criação de anotações, lembretes e listas de tarefas.
+
+--------------------------------------------------
+
+### Q4. [multipla_escolha] (intermediario)
+Módulo: 1. Conhecendo o Workspace
+Lição: Google Workspace e Google Keep
+
+Qual destes é um aplicativo do Google Workspace?
+
+Alternativas:
+- [CORRETA] Gmail
+- Microsoft Word
+- Adobe Photoshop
+- Paint
+
+Explicação: Gmail, Drive, Meet e Agenda fazem parte do Google Workspace.
+
+--------------------------------------------------
+
+### Q5. [verdadeiro_falso] (avancado)
+Módulo: 1. Conhecendo o Workspace
+Lição: Google Workspace e Google Keep
+
+No Google Keep é possível adicionar imagens e cores para personalizar as notas.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: O Keep permite personalizar notas com cores, imagens e temas.
+
+--------------------------------------------------
+
+### Q6. [complete_lacuna] (basico)
+Módulo: 1. Conhecendo o Workspace
+Lição: Forms, Drive e Docs
+
+Para criar formulários e pesquisas online, usamos o Google _____.
+
+Alternativas:
+- [CORRETA] Forms
+- Meet
+- Maps
+- Chrome
+
+Explicação: Google Forms cria formulários, quizzes e pesquisas com respostas na nuvem.
+
+--------------------------------------------------
+
+### Q7. [multipla_escolha] (basico)
+Módulo: 1. Conhecendo o Workspace
+Lição: Forms, Drive e Docs
+
+O que é o Google Drive?
+
+Alternativas:
+- [CORRETA] Um serviço de armazenamento de arquivos na nuvem
+- Um editor de vídeo
+- Um antivírus
+- Um jogo online
+
+Explicação: O Google Drive é um serviço de armazenamento de arquivos na nuvem.
+
+--------------------------------------------------
+
+### Q8. [verdadeiro_falso] (basico)
+Módulo: 1. Conhecendo o Workspace
+Lição: Forms, Drive e Docs
+
+O Google Docs é uma alternativa gratuita ao Microsoft Word.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: O Google Docs é um editor de texto online, gratuito, semelhante ao Word.
+
+--------------------------------------------------
+
+### Q9. [multipla_escolha] (intermediario)
+Módulo: 1. Conhecendo o Workspace
+Lição: Forms, Drive e Docs
+
+No Google Drive, como compartilhamos uma pasta com colegas?
+
+Alternativas:
+- [CORRETA] Botão direito na pasta > Compartilhar
+- Apagando a pasta
+- Imprimindo a pasta
+- Desligando o computador
+
+Explicação: Clicamos com o botão direito na pasta e escolhemos "Compartilhar", por e-mail ou link.
+
+--------------------------------------------------
+
+### Q10. [verdadeiro_falso] (intermediario)
+Módulo: 1. Conhecendo o Workspace
+Lição: Forms, Drive e Docs
+
+Para enviar um arquivo do computador para o Drive, usamos a opção "Upload de arquivo".
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: O upload envia arquivos do computador para a nuvem do Drive.
+
+--------------------------------------------------
+
+### Q11. [pratica_windows] (intermediario)
+Módulo: 1. Conhecendo o Workspace
+Lição: Prática Simulador — Workspace S1
+
+No ambiente de produtividade em nuvem, o primeiro passo no computador local é acessar o Menu Iniciar para abrir o navegador ou aplicativos. Reproduza a abertura do Menu Iniciar no simulador.
+
+Alternativas:
+(sem alternativas)
+
+Explicação: O Google Workspace roda no navegador — o Menu Iniciar abre o Edge.
+
+--------------------------------------------------
+
+### Q12. [pratica_windows] (intermediario)
+Módulo: 1. Conhecendo o Workspace
+Lição: Prática Simulador — Workspace S2
+
+A planilha compartilhada na nuvem será editada localmente no Excel antes do upload. Abra o Excel pelo Menu Iniciar conforme a imagem de referência.
+
+Alternativas:
+(sem alternativas)
+
+Explicação: Planilhas do Google Sheets têm interface similar ao Excel.
+
+--------------------------------------------------
+
+### Q13. [pratica_windows] (intermediario)
+Módulo: 1. Conhecendo o Workspace
+Lição: Prática Simulador — Workspace S3
+
+Para colar um link do Google Drive em um documento, primeiro copie o endereço com Control + C. Execute o atalho de cópia no teclado virtual.
+
+Alternativas:
+(sem alternativas)
+
+Explicação: Ctrl + C funciona em Docs, Sheets e no navegador.
+
+--------------------------------------------------
+
+### Q14. [pratica_windows] (avancado)
+Módulo: 1. Conhecendo o Workspace
+Lição: Prática Simulador — Workspace S3
+
+Serviços em nuvem exigem conexão segura. Digite a palavra CLOUD no teclado para registrar o ambiente de armazenamento configurado na turma.
+
+Alternativas:
+(sem alternativas)
+
+Explicação: A tecla Windows permite alternar rapidamente entre aplicativos.
+
+--------------------------------------------------
+
+### Q15. [verdadeiro_falso] (intermediario)
+Módulo: 1. Conhecendo o Workspace
+Lição: Reserva (reorg 5q)
+
+O Google Docs, o Apresentações e o Drive precisam de internet para funcionar plenamente.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Por serem serviços na nuvem, dependem da conexão com a internet.
+
+--------------------------------------------------
+
+### Q16. [multipla_escolha] (intermediario)
+Módulo: 1. Conhecendo o Workspace
+Lição: Reserva (reorg 5q)
+
+Qual a melhor forma de fazer um trabalho em grupo no Drive?
+
+Alternativas:
+- [CORRETA] Compartilhar a pasta como editor com os colegas
+- Enviar tudo por carta
+- Imprimir e entregar à mão
+- Manter o arquivo só no seu PC
+
+Explicação: Compartilhar a pasta/arquivo como editor permite que vários colegas colaborem.
+
+--------------------------------------------------
+
+### Q17. [verdadeiro_falso] (intermediario)
+Módulo: 1. Conhecendo o Workspace
+Lição: Reserva (reorg 5q)
+
+O Google Keep é o aplicativo indicado para criar listas de tarefas e lembretes.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: O Keep é focado em anotações, listas e lembretes.
+
+--------------------------------------------------
+
+### Q18. [multipla_escolha] (avancado)
+Módulo: 1. Conhecendo o Workspace
+Lição: Reserva (reorg 5q)
+
+Para acessar os aplicativos do Google, clicamos em qual elemento ao lado do perfil?
+
+Alternativas:
+- [CORRETA] No ícone de pontinhos (menu de apps)
+- No botão de desligar
+- Na tecla Delete
+- No botão de imprimir
+
+Explicação: Clicamos no ícone de "pontinhos" (menu de apps) ao lado do perfil Google.
+
+--------------------------------------------------
+
+### Q19. [multipla_escolha] (avancado)
+Módulo: 2. Drive e Docs
+Lição: Planilhas, Docs e histórico
+
+Uma vantagem do Google Docs em relação ao Word é que:
+
+Alternativas:
+- [CORRETA] Os arquivos são salvos automaticamente na nuvem
+- Ele funciona sem energia elétrica
+- Ele não precisa de internet
+- Ele imprime sozinho
+
+Explicação: No Docs não é preciso salvar manualmente: tudo é salvo automaticamente na nuvem.
+
+--------------------------------------------------
+
+### Q20. [multipla_escolha] (intermediario)
+Módulo: 2. Drive e Docs
+Lição: Planilhas, Docs e histórico
+
+Qual o limite de armazenamento gratuito padrão em uma conta Google pessoal?
+
+Alternativas:
+- [CORRETA] 15 GB
+- 5 GB
+- 50 GB
+- Ilimitado
+
+Explicação: Contas Google pessoais costumam ter 15 GB compartilhados entre Drive, Gmail e Fotos.
+
+--------------------------------------------------
+
+### Q21. [complete_lacuna] (basico)
+Módulo: 2. Drive e Docs
+Lição: Planilhas, Docs e histórico
+
+O aplicativo de planilhas do Google chama-se Google _____.
+
+Alternativas:
+- [CORRETA] Sheets
+- Docs
+- Slides
+- Keep
+
+Explicação: Google Sheets (Planilhas) é a planilha eletrônica do Workspace.
+
+--------------------------------------------------
+
+### Q22. [verdadeiro_falso] (intermediario)
+Módulo: 2. Drive e Docs
+Lição: Planilhas, Docs e histórico
+
+O "Histórico de Versões" permite recuperar o que foi escrito em um documento dias atrás.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Verdadeiro. O histórico de versões do Docs permite restaurar estados anteriores do arquivo.
+
+--------------------------------------------------
+
+### Q23. [multipla_escolha] (intermediario)
+Módulo: 2. Drive e Docs
+Lição: Planilhas, Docs e histórico
+
+O Google possui programas que podem ser utilizados como alternativas aos programas de escritório da Microsoft, assinale a alternativa que contém os programas Google em questão.
+
+Alternativas:
+- Google Workspace, Google Fotos, Google Agenda
+- [CORRETA] Google Docs, Google planilhas, Google apresentações
+- Google Drive, Google Earth, Google Maps
+- Google Keep, Youtube, Google Meet
+
+Explicação: Google Docs, Planilhas e Apresentações equivalem a Word, Excel e PowerPoint.
+
+--------------------------------------------------
+
+### Q24. [complete_lacuna] (basico)
+Módulo: 3. Apresentações e Meet
+Lição: Apresentações e Google Meet
+
+O equivalente Google ao Microsoft Word é o Google _____.
+
+Alternativas:
+- [CORRETA] Docs
+- Drive
+- Keep
+- Meet
+
+Explicação: Docs = texto; Planilhas = Excel; Apresentações = PowerPoint.
+
+--------------------------------------------------
+
+### Q25. [ordenacao_blocos] (basico)
+Módulo: 3. Apresentações e Meet
+Lição: Apresentações e Google Meet
+
+Ordene Microsoft → Google:
+
+Blocos (ordem correta):
+- (1) Word → Google Docs
+- (2) Excel → Google Planilhas
+- (3) PowerPoint → Google Apresentações
+
+Explicação: Tríade Office ↔ Workspace.
+
+--------------------------------------------------
+
+### Q26. [multipla_escolha] (basico)
+Módulo: 3. Apresentações e Meet
+Lição: Apresentações e Google Meet
+
+O Google Apresentações é uma alternativa a qual programa?
+
+Alternativas:
+- [CORRETA] PowerPoint
+- Excel
+- Paint
+- Calculadora
+
+Explicação: O Google Apresentações é uma alternativa gratuita ao PowerPoint.
+
+--------------------------------------------------
+
+### Q27. [verdadeiro_falso] (intermediario)
+Módulo: 3. Apresentações e Meet
+Lição: Apresentações e Google Meet
+
+O Google Meet serve para fazer chamadas de vídeo e reuniões online.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: O Meet é a ferramenta de videochamadas e reuniões do Google.
+
+--------------------------------------------------
+
+### Q28. [multipla_escolha] (intermediario)
+Módulo: 3. Apresentações e Meet
+Lição: Apresentações e Google Meet
+
+Qual recurso do Google Meet permite mostrar a sua tela aos participantes?
+
+Alternativas:
+- [CORRETA] Compartilhamento de tela
+- Bloqueio de teclado
+- Formatação condicional
+- Letra capitular
+
+Explicação: O compartilhamento de tela exibe seu conteúdo aos demais participantes.
+
+--------------------------------------------------
+
+### Q29. [verdadeiro_falso] (intermediario)
+Módulo: 3. Apresentações e Meet
+Lição: Desafio Final: Workspace
+
+No Google Meet, podemos entrar em uma reunião através de um link enviado por outra pessoa.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Basta clicar no link da reunião para participar da chamada.
+
+--------------------------------------------------
+
+### Q30. [multipla_escolha] (avancado)
+Módulo: 3. Apresentações e Meet
+Lição: Desafio Final: Workspace
+
+Em qual guia do Google Apresentações inserimos formas, imagens e tabelas?
+
+Alternativas:
+- [CORRETA] Inserir
+- Arquivo
+- Ajuda
+- Ver
+
+Explicação: Na guia Inserir adicionamos formas, imagens, tabelas e outros elementos.
+
+--------------------------------------------------
+
+### Q31. [multipla_escolha] (basico)
+Módulo: 3. Apresentações e Meet
+Lição: Desafio Final: Workspace
+
+Qual aplicativo do Google usamos para localizar um endereço/mapa?
+
+Alternativas:
+- [CORRETA] Google Maps
+- Google Meet
+- Google Keep
+- Google Docs
+
+Explicação: O Google Maps é usado para localizar endereços e mapas.
+
+--------------------------------------------------
+
+### Q32. [verdadeiro_falso] (basico)
+Módulo: 3. Apresentações e Meet
+Lição: Desafio Final: Workspace
+
+Todos os aplicativos do Workspace funcionam integrados na nuvem.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: A integração na nuvem é a principal característica do Workspace.
+
+--------------------------------------------------
+
+### Q33. [multipla_escolha] (intermediario)
+Módulo: 3. Apresentações e Meet
+Lição: Desafio Final: Workspace
+
+Para criar uma reunião online com a turma, qual ferramenta é a ideal?
+
+Alternativas:
+- [CORRETA] Google Meet
+- Google Docs
+- Google Keep
+- Google Drive
+
+Explicação: O Google Meet é a ferramenta para videochamadas e reuniões online.
+
+--------------------------------------------------
+
+### Q34. [multipla_escolha] (intermediario)
+Módulo: 4. Workspace na prática
+Lição: Mapa dos apps do Workspace
+
+O Google Workspace é um conjunto de serviços voltados à produtividade e colaboração, disponibilizados principalmente em ambiente de computação em nuvem. Assinale a alternativa que apresenta somente serviços pertencentes ao Google Workspace .
+
+Alternativas:
+- [CORRETA] Gmail, Google Drive, Google Docs e Google Sheets .
+- Gmail, Microsoft Word, Google Drive e Google Meet.
+- Google Chrome, Windows, Google Docs e Gmail.
+- Google Drive, LibreOffice Writer, Google Meet e Gmail.
+
+Explicação: Só entram serviços Google (Gmail, Drive, Docs, Sheets).
+
+--------------------------------------------------
+
+### Q35. [complete_lacuna] (basico)
+Módulo: 4. Workspace na prática
+Lição: Mapa dos apps do Workspace
+
+No Google Workspace, o serviço de envio e recebimento de e-mail é o ______.
+
+Alternativas:
+- Google Drive
+- [CORRETA] Gmail
+- Google Meet
+- Google Forms
+
+Explicação: Gmail é o correio eletrônico do Workspace.
+
+--------------------------------------------------
+
+### Q36. [multipla_escolha] (intermediario)
+Módulo: 4. Workspace na prática
+Lição: Mapa dos apps do Workspace
+
+Um usuário precisa criar um documento de texto que possa ser editado simultaneamente por várias pessoas, sem que seja necessário enviar diferentes versões do arquivo por e-mail. O serviço mais apropriado é:
+
+Alternativas:
+- Google Forms .
+- Google Calendar .
+- [CORRETA] Google Docs.
+- Google Meet.
+
+Explicação: Docs permite edição simultânea sem trocar versões por e-mail.
+
+--------------------------------------------------
+
+### Q37. [multipla_escolha] (basico)
+Módulo: 4. Workspace na prática
+Lição: Mapa dos apps do Workspace
+
+No Google Workspace , o serviço utilizado para criação de planilhas eletrônicas é o:
+
+Alternativas:
+- Google Docs.
+- Google Slides.
+- [CORRETA] Google Sheets .
+- Google Forms .
+
+Explicação: Planilhas = Google Sheets.
+
+--------------------------------------------------
+
+### Q38. [multipla_escolha] (intermediario)
+Módulo: 4. Workspace na prática
+Lição: Mapa dos apps do Workspace
+
+Uma empresa deseja realizar uma reunião por videoconferência com funcionários que trabalham remotamente. O serviço do Google Workspace mais diretamente relacionado a essa finalidade é:
+
+Alternativas:
+- Google Drive.
+- [CORRETA] Google Meet.
+- Google Forms .
+- Google Sheets .
+
+Explicação: Videoconferência = Google Meet.
+
+--------------------------------------------------
+
+### Q39. [verdadeiro_falso] (intermediario)
+Módulo: 4. Workspace na prática
+Lição: Drive, Slides e colaboração
+
+O Google Drive é utilizado exclusivamente para armazenar arquivos criados pelos aplicativos Google Docs , Google Sheets e Google Slides, não permitindo o armazenamento de arquivos produzidos por outros programas.
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: ERRADO: o Drive também guarda PDF, imagens, Office etc.
+
+--------------------------------------------------
+
+### Q40. [verdadeiro_falso] (intermediario)
+Módulo: 4. Workspace na prática
+Lição: Drive, Slides e colaboração
+
+No Google Workspace , um arquivo armazenado no Google Drive pode ser compartilhado com outras pessoas mediante diferentes níveis de permissão, conforme as configurações disponíveis para aquele arquivo.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: CERTO: dá para compartilhar com níveis de permissão.
+
+--------------------------------------------------
+
+### Q41. [complete_lacuna] (basico)
+Módulo: 4. Workspace na prática
+Lição: Drive, Slides e colaboração
+
+O serviço do Google Workspace para criar apresentações de slides é o ______.
+
+Alternativas:
+- [CORRETA] Google Slides
+- Google Docs
+- Google Drawings
+- Google Forms
+
+Explicação: Apresentações = Google Slides.
+
+--------------------------------------------------
+
+### Q42. [multipla_escolha] (basico)
+Módulo: 4. Workspace na prática
+Lição: Drive, Slides e colaboração
+
+Assinale a alternativa que apresenta uma associação INCORRETA .
+
+Alternativas:
+- Gmail — correio eletrônico.
+- Google Drive — armazenamento e compartilhamento de arquivos.
+- Google Sheets — planilhas eletrônicas.
+- [CORRETA] Google Forms — edição profissional de vídeos.
+
+Explicação: Forms cria formulários; não edita vídeo — associação INCORRETA.
+
+--------------------------------------------------
+
+### Q43. [verdadeiro_falso] (intermediario)
+Módulo: 4. Workspace na prática
+Lição: Drive, Slides e colaboração
+
+Uma das características fundamentais do Google Workspace é possibilitar o trabalho colaborativo em arquivos, permitindo que diferentes usuários trabalhem sobre um mesmo documento, respeitadas as permissões concedidas.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: CERTO: colaboração com permissões.
+
+--------------------------------------------------
+
+### Q44. [multipla_escolha] (intermediario)
+Módulo: 4. Workspace na prática
+Lição: Permissões no Drive
+
+Ao compartilhar um arquivo armazenado no Google Drive, uma permissão que normalmente permite ao usuário visualizar o conteúdo sem realizar alterações é:
+
+Alternativas:
+- Editor.
+- Proprietário.
+- [CORRETA] Leitor/Visualizador.
+- Administrador.
+
+Explicação: Leitor/Visualizador vê sem editar.
+
+--------------------------------------------------
+
+### Q45. [verdadeiro_falso] (intermediario)
+Módulo: 4. Workspace na prática
+Lição: Permissões no Drive
+
+Um usuário com permissão de editor em determinado arquivo possui, necessariamente, a mesma capacidade de alterar as configurações de compartilhamento que o proprietário do arquivo.
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: ERRADO: editor não tem, por padrão, o mesmo poder do proprietário sobre o compartilhamento.
+
+--------------------------------------------------
+
+### Q46. [multipla_escolha] (intermediario)
+Módulo: 4. Workspace na prática
+Lição: Permissões no Drive
+
+Um servidor compartilhou determinado documento com um colega apenas para que este pudesse consultar seu conteúdo. Entretanto, o colega também precisa realizar alterações no documento. A permissão mais adequada é:
+
+Alternativas:
+- Visualizador.
+- [CORRETA] Editor.
+- Bloqueado.
+- Público obrigatório.
+
+Explicação: Para alterar o conteúdo, a permissão adequada é Editor.
+
+--------------------------------------------------
+
+### Q47. [multipla_escolha] (intermediario)
+Módulo: 4. Workspace na prática
+Lição: Permissões no Drive
+
+Em uma organização, determinado arquivo contém informações internas e não deve ser disponibilizado indiscriminadamente na internet. Entre as opções abaixo, a prática mais adequada é:
+
+Alternativas:
+- Tornar o arquivo público para facilitar o acesso.
+- [CORRETA] Compartilhar o arquivo apenas com os usuários autorizados.
+- Remover todas as permissões do proprietário.
+- Converter o arquivo obrigatoriamente para PDF.
+
+Explicação: Arquivo interno: compartilhe só com autorizados.
+
+--------------------------------------------------
+
+### Q48. [verdadeiro_falso] (intermediario)
+Módulo: 4. Workspace na prática
+Lição: Permissões no Drive
+
+No Google Drive, compartilhar um arquivo com determinada pessoa não significa necessariamente que todos os arquivos pertencentes ao usuário serão compartilhados com essa pessoa.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: CERTO: o share é por arquivo/pasta, não de tudo automaticamente.
+
+--------------------------------------------------
+
+### Q49. [complete_lacuna] (intermediario)
+Módulo: 4. Workspace na prática
+Lição: Pastas, busca e compartilhamento
+
+No Google Drive, uma pasta serve principalmente para ______ arquivos.
+
+Alternativas:
+- compactar obrigatoriamente
+- [CORRETA] organizar
+- criptografar obrigatoriamente
+- converter
+
+Explicação: Pastas organizam arquivos no Drive.
+
+--------------------------------------------------
+
+### Q50. [verdadeiro_falso] (intermediario)
+Módulo: 4. Workspace na prática
+Lição: Pastas, busca e compartilhamento
+
+Ao mover um arquivo de uma pasta para outra dentro do Google Drive, o arquivo deixa de existir na conta do usuário e passa a ser criado novamente na pasta de destino.
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: ERRADO: mover só muda a pasta; o arquivo continua o mesmo.
+
+--------------------------------------------------
+
+### Q51. [multipla_escolha] (intermediario)
+Módulo: 4. Workspace na prática
+Lição: Pastas, busca e compartilhamento
+
+Um usuário pretende localizar rapidamente um arquivo específico em uma grande quantidade de documentos armazenados no Google Drive. O recurso mais adequado é:
+
+Alternativas:
+- [CORRETA] Utilizar a pesquisa do Drive.
+- Criar uma nova apresentação.
+- Abrir o Google Meet.
+- Utilizar o Google Forms .
+
+Explicação: A pesquisa do Drive localiza arquivos rapidamente.
+
+--------------------------------------------------
+
+### Q52. [verdadeiro_falso] (intermediario)
+Módulo: 4. Workspace na prática
+Lição: Pastas, busca e compartilhamento
+
+O compartilhamento de um arquivo no Google Drive pode ser realizado diretamente com pessoas específicas, mediante a indicação de suas contas, dependendo das políticas de compartilhamento aplicadas.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: CERTO: dá para compartilhar com pessoas específicas.
+
+--------------------------------------------------
+
+### Q53. [multipla_escolha] (avancado)
+Módulo: 4. Workspace na prática
+Lição: Pastas, busca e compartilhamento
+
+Um arquivo armazenado no Google Drive pode ser compartilhado com determinado usuário para edição, enquanto outro usuário pode receber apenas permissão de visualização para o mesmo arquivo, conforme as configurações estabelecidas.
+
+Alternativas:
+- Errado.
+- [CORRETA] Certo.
+- Somente se os usuários estiverem no mesmo computador.
+- Apenas quando o arquivo for uma planilha.
+
+Explicação: É possível dar editor a um e só visualização a outro.
+
+--------------------------------------------------
+
+### Q54. [complete_lacuna] (avancado)
+Módulo: 4. Workspace na prática
+Lição: Gmail: caixa, responder e anexos
+
+No Gmail, a seção das mensagens recebidas chama-se ______.
+
+Alternativas:
+- Enviados.
+- [CORRETA] Caixa de entrada.
+- Lixeira.
+- Rascunhos.
+
+Explicação: Mensagens recebidas ficam na Caixa de entrada.
+
+--------------------------------------------------
+
+### Q55. [multipla_escolha] (avancado)
+Módulo: 4. Workspace na prática
+Lição: Gmail: caixa, responder e anexos
+
+Ao clicar em "Responder" em uma mensagem de e-mail, o usuário normalmente pretende:
+
+Alternativas:
+- [CORRETA] responder ao remetente da mensagem.
+- excluir a conta.
+- criar uma planilha.
+- criar um evento automaticamente.
+
+Explicação: Responder envia a resposta ao remetente.
+
+--------------------------------------------------
+
+### Q56. [multipla_escolha] (avancado)
+Módulo: 4. Workspace na prática
+Lição: Gmail: caixa, responder e anexos
+
+O recurso de anexar arquivos em uma mensagem do Gmail permite:
+
+Alternativas:
+- [CORRETA] incluir arquivos junto à mensagem, observados os limites e políticas aplicáveis.
+- transformar obrigatoriamente o arquivo em planilha.
+- excluir o arquivo do computador automaticamente.
+- impedir o recebimento da mensagem.
+
+Explicação: Anexar inclui arquivos na mensagem (respeitando limites).
+
+--------------------------------------------------
+
+### Q57. [multipla_escolha] (avancado)
+Módulo: 4. Workspace na prática
+Lição: Gmail: caixa, responder e anexos
+
+Uma mensagem arquivada deixa de aparecer, normalmente, na:
+
+Alternativas:
+- [CORRETA] Caixa de entrada.
+- conta Google.
+- pesquisa do Gmail.
+- estrutura de mensagens armazenadas.
+
+Explicação: Arquivar tira a mensagem da Caixa de entrada (ainda pesquisável).
+
+--------------------------------------------------
+
+### Q58. [multipla_escolha] (avancado)
+Módulo: 4. Workspace na prática
+Lição: Gmail: caixa, responder e anexos
+
+No Gmail, o recurso de pesquisa pode ser utilizado para:
+
+Alternativas:
+- [CORRETA] localizar mensagens segundo diferentes critérios.
+- apenas apagar mensagens.
+- somente enviar arquivos.
+- criar apresentações.
+
+Explicação: A pesquisa encontra mensagens por critérios.
+
+--------------------------------------------------
+
+### Q59. [multipla_escolha] (avancado)
+Módulo: 4. Workspace na prática
+Lição: Rascunhos, Cco e Calendar
+
+Uma mensagem eletrônica que ainda está sendo redigida, mas não foi enviada, normalmente pode ser encontrada em:
+
+Alternativas:
+- Spam.
+- Lixeira.
+- [CORRETA] Rascunhos.
+- Arquivados.
+
+Explicação: Não enviadas ficam em Rascunhos.
+
+--------------------------------------------------
+
+### Q60. [multipla_escolha] (avancado)
+Módulo: 4. Workspace na prática
+Lição: Rascunhos, Cco e Calendar
+
+Um servidor envia uma mensagem para João e deseja incluir Maria de forma que João não visualize o endereço eletrônico de Maria. O campo mais apropriado para Maria é:
+
+Alternativas:
+- Para.
+- Cc.
+- [CORRETA] Cco / Bcc .
+- Assunto.
+
+Explicação: Cco/Bcc oculta o destinatário dos demais.
+
+--------------------------------------------------
+
+### Q61. [multipla_escolha] (avancado)
+Módulo: 4. Workspace na prática
+Lição: Rascunhos, Cco e Calendar
+
+O Google Calendar é utilizado principalmente para:
+
+Alternativas:
+- editar documentos de texto.
+- armazenar arquivos na nuvem.
+- [CORRETA] gerenciar eventos, compromissos e agendas.
+- criar apresentações.
+
+Explicação: Calendar gerencia eventos e agendas.
+
+--------------------------------------------------
+
+### Q62. [multipla_escolha] (avancado)
+Módulo: 4. Workspace na prática
+Lição: Rascunhos, Cco e Calendar
+
+Um evento criado no Google Calendar pode conter informações como data, horário e participantes.
+
+Alternativas:
+- [CORRETA] Certo.
+- Errado.
+- Somente se o evento for público.
+- Somente em contas pessoais.
+
+Explicação: Eventos podem ter data, horário e participantes.
+
+--------------------------------------------------
+
+### Q63. [multipla_escolha] (avancado)
+Módulo: 4. Workspace na prática
+Lição: Rascunhos, Cco e Calendar
+
+Um servidor precisa agendar uma reunião para a próxima semana e deseja registrar data, horário e participantes do compromisso. O serviço mais apropriado para essa finalidade é o:
+
+Alternativas:
+- Google Docs.
+- Google Drive.
+- Google Slides.
+- [CORRETA] Google Calendar .
+
+Explicação: Agendar compromisso → Google Calendar.
+
+--------------------------------------------------
+
+### Q64. [multipla_escolha] (avancado)
+Módulo: 4. Workspace na prática
+Lição: Meet, Forms e Sheets
+
+Uma reunião virtual previamente agendada pode ser associada, dentro do ecossistema Google, a:
+
+Alternativas:
+- uma planilha do Google Sheets , exclusivamente.
+- um formulário do Google Forms , exclusivamente.
+- [CORRETA] um evento do Google Calendar com uma reunião do Google Meet.
+- uma apresentação do Google Slides, obrigatoriamente.
+
+Explicação: Reunião virtual costuma ser Calendar + Meet.
+
+--------------------------------------------------
+
+### Q65. [multipla_escolha] (avancado)
+Módulo: 4. Workspace na prática
+Lição: Meet, Forms e Sheets
+
+O Google Forms é um serviço destinado principalmente à:
+
+Alternativas:
+- criação de apresentações.
+- [CORRETA] criação de formulários e questionários.
+- realização de videoconferências.
+- edição de textos.
+
+Explicação: Forms = formulários e questionários.
+
+--------------------------------------------------
+
+### Q66. [multipla_escolha] (avancado)
+Módulo: 4. Workspace na prática
+Lição: Meet, Forms e Sheets
+
+Uma escola deseja realizar uma pesquisa de satisfação com seus alunos, permitindo que as respostas sejam preenchidas eletronicamente. A ferramenta mais diretamente adequada é:
+
+Alternativas:
+- Google Slides.
+- Google Meet.
+- [CORRETA] Google Forms .
+- Google Calendar .
+
+Explicação: Pesquisa de satisfação → Forms.
+
+--------------------------------------------------
+
+### Q67. [multipla_escolha] (avancado)
+Módulo: 4. Workspace na prática
+Lição: Meet, Forms e Sheets
+
+Após coletar respostas utilizando o Google Forms , o responsável deseja analisar os dados em formato de tabela. O serviço mais apropriado para essa finalidade é:
+
+Alternativas:
+- Google Slides.
+- Google Calendar .
+- Gmail.
+- [CORRETA] Google Sheets .
+
+Explicação: Respostas em tabela → Google Sheets.
+
+--------------------------------------------------
+
+### Q68. [multipla_escolha] (avancado)
+Módulo: 4. Workspace na prática
+Lição: Meet, Forms e Sheets
+
+Google Forms e Google Sheets podem ser utilizados conjuntamente em um processo de coleta, organização e análise de dados.
+
+Alternativas:
+- Errado.
+- [CORRETA] Certo.
+- Somente se os dados forem inseridos manualmente.
+- Apenas em contas gratuitas.
+
+Explicação: Forms e Sheets trabalham juntos na coleta/análise.
+
+--------------------------------------------------
+
+### Q69. [multipla_escolha] (avancado)
+Módulo: 4. Workspace na prática
+Lição: Admin e segurança na nuvem
+
+Em um formulário, uma pergunta configurada no formato de múltipla escolha normalmente permite ao respondente:
+
+Alternativas:
+- editar a planilha vinculada ao formulário.
+- [CORRETA] selecionar uma opção entre as alternativas apresentadas.
+- modificar as configurações administrativas da conta.
+- alterar o proprietário do formulário.
+
+Explicação: Múltipla escolha: o respondente escolhe uma opção.
+
+--------------------------------------------------
+
+### Q70. [multipla_escolha] (avancado)
+Módulo: 4. Workspace na prática
+Lição: Admin e segurança na nuvem
+
+Em uma organização que utiliza Google Workspace , a administração centralizada de usuários, serviços e configurações está relacionada principalmente ao:
+
+Alternativas:
+- Google Slides.
+- Google Forms .
+- [CORRETA] Google Admin Console.
+- Google Docs.
+
+Explicação: Admin Console centraliza usuários e serviços da org.
+
+--------------------------------------------------
+
+### Q71. [multipla_escolha] (avancado)
+Módulo: 4. Workspace na prática
+Lição: Admin e segurança na nuvem
+
+Em um ambiente Google Workspace administrado por uma organização, o administrador pode aplicar políticas que influenciam a utilização de determinados serviços pelos usuários.
+
+Alternativas:
+- Errado.
+- [CORRETA] Certo.
+- Somente em computadores sem acesso à Internet.
+- Apenas em contas pessoais.
+
+Explicação: O administrador pode aplicar políticas nos serviços.
+
+--------------------------------------------------
+
+### Q72. [multipla_escolha] (avancado)
+Módulo: 4. Workspace na prática
+Lição: Admin e segurança na nuvem
+
+Um funcionário recebe pelo Google Drive um arquivo que contém informações confidenciais. Antes de compartilhá-lo com outros usuários, a atitude mais adequada é:
+
+Alternativas:
+- [CORRETA] verificar as permissões e compartilhar somente com pessoas autorizadas.
+- tornar o arquivo público para facilitar o acesso.
+- publicar o arquivo em uma rede social.
+- encaminhá-lo para todos os contatos.
+
+Explicação: Antes de redistribuir, confira permissões e autorizados.
+
+--------------------------------------------------
+
+### Q73. [multipla_escolha] (avancado)
+Módulo: 4. Workspace na prática
+Lição: Admin e segurança na nuvem
+
+A colaboração em nuvem elimina a necessidade de controle de permissões, pois todos os usuários podem trabalhar livremente nos arquivos.
+
+Alternativas:
+- Certo.
+- [CORRETA] Errado.
+- Apenas em organizações públicas.
+- Somente quando o arquivo é do Google Docs.
+
+Explicação: ERRADO: colaboração na nuvem ainda exige controle de permissões.
+
+--------------------------------------------------

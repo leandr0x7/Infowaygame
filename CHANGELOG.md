@@ -4,6 +4,36 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-30] — Revisão espaçada de IPD
+- **O que foi alterado:** 10 módulos novos na trilha IPD (6 a 15), 100 lições de revisão com 5 questões cada (500) e 1.707 alternativas. Quem já tinha concluído «Revisão rápida: termos e atalhos» recebeu a primeira lição nova liberada. SQL: `supabase/migrations/20260930140000_ipd_revisao_espacada.sql`.
+- **Por que foi alterado:** o pacote novo de IPD entra inteiro, mas o mesmo assunto fica separado por pelo menos 3 lições, como revisão, em vez de ficar empilhado.
+- **Impacto no Sistema:** dados já gravados no Supabase. Sem variável nova e sem deploy de código. `informatica_avancada` continua fora da Arena global. Lições de redes do IPD não foram alteradas.
+
+## [2026-09-30] — Nível sem XP na vista
+- **O que foi alterado:** header e card do perfil mostram só o nível. O clique abre a barra com o XP deste nível e quanto falta para o próximo. Arquivos: `xp.ts`, `NivelXpButton.tsx`, `TopStatsBar.tsx`, `ProfileSections.tsx`.
+- **Por que foi alterado:** o total de XP (ex.: 1.271) não deve ficar na vista; o progresso fica no clique.
+- **Impacto no Sistema:** só UI. Sem migração.
+
+## [2026-09-30] — Nível da conta pelo XP
+- **O que foi alterado:** `nivelConta` (1 nível a cada 100 XP) na barra do app, ao lado do XP, e no card do perfil (próprio e público). Arquivos: `src/lib/gamification/xp.ts`, `TopStatsBar.tsx`, `ProfileSections.tsx`.
+- **Por que foi alterado:** a conta só mostrava o total de XP; o nível passa a ser a leitura desse número.
+- **Impacto no Sistema:** só UI. Sem migração. Patente da Arena continua pelo PA.
+
+## [2026-09-30] — Conquistas de trilha ignoram lição suspensa
+- **O que foi alterado:** `conceder_badges` passa a contar trilha completa só com lições `ativo = true` (igual ao percentual do perfil). Backfill da série `trilhas`. Arquivo: `supabase/migrations/20260930130000_conquistas_trilha_so_licoes_ativas.sql`.
+- **Por que foi alterado:** Prática Simulador e reservas estão `ativo = false` e não aparecem no caminho, mas a conquista exigia 100% de todas as linhas. Quem fechou as lições ativas ficava com 0 trilhas no perfil de conquistas.
+- **Impacto no Sistema:** migração já aplicada. Andressa ficou com 6 trilhas (IPD ainda tem o módulo de redes ativo e incompleto). As outras metas dela (ofensiva 15 dias, 200 lições, 1.725 PA, etc.) continuam bloqueadas porque o número ainda não bate.
+
+## [2026-09-30] — Conquistas atrasadas liberadas
+- **O que foi alterado:** backfill das badges já cumpridas e não concedidas. Gatilho em `arena_ranking` chama `conceder_badges` quando PA ou partidas sobem. `sincronizar_notificacoes_conquistas` passa a reavaliar ao abrir o app. Arquivo: `supabase/migrations/20260930120000_liberar_conquistas_pendentes.sql`.
+- **Por que foi alterado:** `finalizar_arena_competitiva` somava PA sem conceder conquista (lição/quiz concediam). Andressa tinha 1.713 PA e a série parava em 1.650. O sync do app só lembrava moedas.
+- **Impacto no Sistema:** migração já aplicada no Supabase. Quem estava atrasado recebeu as badges e um aviso único no sino. Próximas rodadas da Competição liberam na hora.
+
+## [2026-09-29] — Catálogo completo de questões (texto)
+- **O que foi alterado:** gerado `docs/TODAS_QUESTOES.txt` com as **994** questões ao vivo do Supabase (enunciado, tipo, alternativas/`[CORRETA]`, explicação, módulo/lição). Atualizado `docs/CATALOGO_QUESTOES_TRILHAS.md` (resumo + ponteiro para o `.txt`). Scripts auxiliares: `scripts/assemble-catalogo-questoes.mjs`, `scripts/extract-mcp-catalogo-parts.mjs`; partes em `docs/catalogo-questoes/parts/`.
+- **Por que foi alterado:** o catálogo antigo (jul/2026, 292 Q do seed) estava desatualizado; pedido de arquivo de texto com todas as questões do sistema.
+- **Impacto no Sistema:** só documentação/export. Não muda app nem banco. Regenerar: exportar cada trilha para `parts/<slug>.txt` e rodar `node scripts/assemble-catalogo-questoes.mjs`.
+
 ## [2026-09-29] — Chat desce quando o teclado fecha
 - **O que foi alterado:** a elevação do input+Enviar só vale com a estimativa «armada». No blur, ao tocar nas mensagens ou quando a VirtualKeyboard reporta altura 0, desarma e o campo volta ao rodapé. Arquivos: `useKeyboardOpen.ts`, `AmigoChat.tsx`.
 - **Por que foi alterado:** no Android o teclado fechava e o campo ficava flutuando no meio da tela.

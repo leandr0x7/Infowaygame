@@ -1,0 +1,21 @@
+import { T, mc, cl, vf, ms, or, rd } from "../h.mjs";
+
+T("Revisão de segurança digital");
+mc("F", "Qual destes é um cuidado básico ao usar redes sociais?", ["Não divulgar endereço e telefone", "Publicar a rotina completa", "Aceitar todos os convites", "Usar a senha 1234"], "Preservar informações pessoais é a primeira defesa contra golpes.");
+mc("F", "Lúcia pediu a um chatbot que criasse a imagem de um gato peludo. Que tipo de tecnologia ela usou?", ["Inteligência artificial", "Firewall", "Backup", "Estabilizador"], "Chatbots como o Gemini usam IA para gerar textos, imagens, traduções e respostas a partir do que o usuário pede.");
+mc("F", "Qual destes é um malware?", ["Ransomware", "Firewall", "Backup", "Atualização"], "Ransomware sequestra arquivos e pede resgate.");
+mc("F", "Por que um golpista usa o nome e o logotipo de um banco em uma mensagem falsa?", ["Para parecer confiável e enganar a vítima", "Para proteger a vítima", "Para avisar de uma promoção verdadeira", "Para corrigir dados da vítima"], "Bancos, lojas e correios são imitados justamente para inspirar confiança. O que denuncia o golpe é a urgência e o link ou remetente estranho.");
+mc("F", "Qual destas ações protege sua conta?", ["Ativar a verificação em duas etapas", "Compartilhar a senha", "Usar a mesma senha em tudo", "Anotar a senha em um post-it no monitor"], "A verificação em duas etapas adiciona uma camada extra de proteção.");
+mc("F", "Deepfakes são...", ["Conteúdos falsos criados com IA", "Antivírus", "Cabos", "Aplicativos de anotações"], "Deepfakes são áudios, vídeos e mensagens falsos criados com IA.");
+mc("M", "Você recebe um SMS dizendo que seu pacote foi retido e pede pagamento por link. Como se chama esse golpe?", ["Smishing", "Vishing", "Ransomware", "Backup"], "Smishing é o phishing por SMS.");
+mc("M", "Qual destes é um sinal de página profissional sequestrada?", ["Publicações que você não fez", "Uma foto atualizada por você", "Mais seguidores por indicação", "Uma nova curtida"], "Ver conteúdos ou anúncios que você não publicou indica invasão.");
+mc("M", "Qual destes sinais NÃO indica perfil falso?", ["Histórico longo e muitos amigos em comum reais", "Conta muito nova", "Biografia vazia", "Pedido de dinheiro"], "Histórico coerente e amigos reais sugerem perfil legítimo.");
+mc("D", "Qual destas frases sobre engenharia social está CORRETA?", ["Ela explora a confiança das pessoas para obter informações", "Só funciona com vírus", "Depende de falhas do monitor", "Não envolve conversa"], "A engenharia social engana pessoas, sendo o fator humano o alvo.");
+vf("F", "Golpistas criam urgência para a vítima agir sem pensar.", true, "Verdadeiro. A pressa impede a análise.");
+vf("M", "O ransomware apenas mostra anúncios.", false, "Falso. Quem mostra anúncios é o adware. O ransomware bloqueia arquivos e pede resgate.");
+vf("M", "Conteúdos exagerados e agressivos são um sinal de possível desinformação.", true, "Verdadeiro. Golpistas exploram emoções fortes para que as pessoas compartilhem sem checar.");
+ms("F", "Quais destes são golpes por meios diferentes?", ["Phishing (e-mail e links)", "Smishing (SMS)", "Vishing (ligação)"], ["Backup", "Atualização"], "Phishing, smishing e vishing usam meios diferentes para o mesmo fim.");
+ms("M", "Quais destas são boas práticas de segurança?", ["Usar senhas fortes e diferentes", "Ativar a verificação em duas etapas", "Manter os dispositivos atualizados"], ["Instalar programas de origem duvidosa", "Clicar em links suspeitos"], "As três primeiras protegem; as duas últimas expõem a riscos.");
+or("F", "Ordene o que fazer ao suspeitar de um golpe por mensagem:", ["Não clicar em links", "Verificar por outro meio", "Bloquear ou denunciar", "Avisar amigos e familiares"], "Sem clicar, você confirma, bloqueia, denuncia e alerta quem conhece.");
+or("M", "Ordene as ações após descobrir que uma conta foi invadida:", ["Tentar recuperar o acesso", "Trocar a senha e ativar a verificação em duas etapas", "Avisar os contatos", "Denunciar à plataforma"], "Recuperar, reforçar, avisar e denunciar formam uma resposta organizada.");
+rd("M", "Qual sigla identifica o sequestro de dados mediante resgate? (ransomware, uma palavra)", ["ransomware"], "Ransomware bloqueia arquivos e pede pagamento para liberar.");

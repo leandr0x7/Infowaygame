@@ -1,0 +1,1837 @@
+### Q1. [multipla_escolha] (basico)
+Módulo: 1. Fundamentos do Computador
+Lição: O que é Informática?
+
+O que significa a palavra "informática"?
+
+Alternativas:
+- [CORRETA] Informação automática
+- Informação manual
+- Forma de internet
+- Tipo de monitor
+
+Explicação: Informática vem de "informação automática": o tratamento automático da informação por computadores.
+
+--------------------------------------------------
+
+### Q2. [verdadeiro_falso] (basico)
+Módulo: 1. Fundamentos do Computador
+Lição: O que é Informática?
+
+A pessoa que opera o computador é chamada de usuário.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: O usuário é quem interage e utiliza o computador para realizar suas tarefas.
+
+--------------------------------------------------
+
+### Q3. [multipla_escolha] (intermediario)
+Módulo: 1. Fundamentos do Computador
+Lição: O que é Informática?
+
+Qual destes é um tipo de computador?
+
+Alternativas:
+- [CORRETA] Notebook
+- Estabilizador
+- Cabo de força
+- Tomada
+
+Explicação: Notebook, desktop, tablet e smartphone são tipos de computadores de uso pessoal.
+
+--------------------------------------------------
+
+### Q4. [verdadeiro_falso] (intermediario)
+Módulo: 1. Fundamentos do Computador
+Lição: O que é Informática?
+
+A interface é a parte do sistema com a qual o usuário interage (telas, ícones e botões).
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: A interface é justamente o meio de comunicação entre o usuário e o computador.
+
+--------------------------------------------------
+
+### Q5. [multipla_escolha] (avancado)
+Módulo: 1. Fundamentos do Computador
+Lição: O que é Informática?
+
+Qual tecla do teclado serve para apagar o caractere à esquerda do cursor?
+
+Alternativas:
+- [CORRETA] Backspace
+- Caps Lock
+- Enter
+- Shift
+
+Explicação: A tecla Backspace apaga o caractere imediatamente à esquerda do cursor.
+
+--------------------------------------------------
+
+### Q6. [ordenacao_blocos] (intermediario)
+Módulo: 1. Fundamentos do Computador
+Lição: Turing e a máquina histórica
+
+Ordene o fluxo básico de interação entre usuário e computador, do primeiro passo ao feedback visual na tela:
+
+Blocos (ordem correta):
+- (1) Usuário interage com a interface
+- (2) O sistema processa o comando interno
+- (3) A tela exibe o feedback visual
+
+Explicação: Primeiro o usuário age na interface; o sistema processa internamente; por fim a tela mostra o resultado.
+
+--------------------------------------------------
+
+### Q7. [multipla_escolha] (intermediario)
+Módulo: 1. Fundamentos do Computador
+Lição: IBM PC e hardware vs software
+
+A IBM (International Business Machines Corporation) é uma das maiores e mais antigas empresas de tecnologia do mundo. O primeiro computador pessoal (PC) da marca foi o IBM PC 5150, lançado em 12 de agosto de 1981.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Verdadeiro. O IBM PC 5150 foi lançado em 12/08/1981.
+
+--------------------------------------------------
+
+### Q8. [complete_lacuna] (basico)
+Módulo: 1. Fundamentos do Computador
+Lição: IBM PC e hardware vs software
+
+O primeiro PC da IBM foi o IBM PC _____, de 1981.
+
+Alternativas:
+- [CORRETA] 5150
+- 386
+- 486
+- XT
+
+Explicação: IBM PC 5150 — marco dos PCs modernos.
+
+--------------------------------------------------
+
+### Q9. [ordenacao_blocos] (basico)
+Módulo: 1. Fundamentos do Computador
+Lição: IBM PC e hardware vs software
+
+Ordene o marco histórico da IBM:
+
+Blocos (ordem correta):
+- (1) IBM
+- (2) PC 5150
+- (3) Lançamento em 1981
+
+Explicação: IBM → 5150 → 1981.
+
+--------------------------------------------------
+
+### Q10. [multipla_escolha] (basico)
+Módulo: 1. Fundamentos do Computador
+Lição: IBM PC e hardware vs software
+
+O que é HARDWARE?
+
+Alternativas:
+- [CORRETA] A parte física do computador
+- Os programas instalados
+- A conexão de internet
+- Um tipo de vírus
+
+Explicação: Hardware é a parte física do computador, ou seja, tudo que podemos tocar.
+
+--------------------------------------------------
+
+### Q11. [verdadeiro_falso] (basico)
+Módulo: 1. Fundamentos do Computador
+Lição: IBM PC e hardware vs software
+
+O Windows 11 é um exemplo de software.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: O sistema operacional é um software: um programa que gerencia o computador.
+
+--------------------------------------------------
+
+### Q12. [multipla_escolha] (intermediario)
+Módulo: 1. Fundamentos do Computador
+Lição: Software, teclado e bits
+
+Qual destes é um exemplo de SOFTWARE?
+
+Alternativas:
+- [CORRETA] Microsoft Word
+- Monitor
+- Mouse
+- Placa-mãe
+
+Explicação: O Microsoft Word é um programa (software); os demais são peças físicas (hardware).
+
+--------------------------------------------------
+
+### Q13. [verdadeiro_falso] (intermediario)
+Módulo: 1. Fundamentos do Computador
+Lição: Software, teclado e bits
+
+O teclado é um componente de hardware.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: O teclado é físico, portanto é hardware.
+
+--------------------------------------------------
+
+### Q14. [multipla_escolha] (avancado)
+Módulo: 1. Fundamentos do Computador
+Lição: Software, teclado e bits
+
+Software pode ser definido como:
+
+Alternativas:
+- [CORRETA] A parte lógica: os programas e instruções
+- As peças internas do gabinete
+- Os cabos de energia
+- A tela do monitor
+
+Explicação: Software é a parte lógica: os programas e instruções que comandam o hardware.
+
+--------------------------------------------------
+
+### Q15. [complete_lacuna] (basico)
+Módulo: 1. Fundamentos do Computador
+Lição: Software, teclado e bits
+
+Se o monitor, o mouse e o gabinete são considerados partes físicas, o sistema operacional que gerencia tudo isso é classificado como _____.
+
+Alternativas:
+- [CORRETA] Software
+- Hardware
+- Periférico
+
+Explicação: O sistema operacional é software: a parte lógica que comanda o hardware físico.
+
+--------------------------------------------------
+
+### Q16. [multipla_escolha] (basico)
+Módulo: 1. Fundamentos do Computador
+Lição: Software, teclado e bits
+
+Qual é a menor unidade de informação de um computador?
+
+Alternativas:
+- [CORRETA] O bit
+- O byte
+- O gigabyte
+- O megabyte
+
+Explicação: O bit é a menor unidade e assume apenas dois valores: 0 ou 1.
+
+--------------------------------------------------
+
+### Q17. [verdadeiro_falso] (basico)
+Módulo: 1. Fundamentos do Computador
+Lição: Bytes, estabilizador e nobreak
+
+Um byte é formado por 8 bits.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Cada byte é composto por um conjunto de 8 bits.
+
+--------------------------------------------------
+
+### Q18. [multipla_escolha] (intermediario)
+Módulo: 1. Fundamentos do Computador
+Lição: Bytes, estabilizador e nobreak
+
+Qual dispositivo protege o computador contra variações de energia (sobe e desce de tensão)?
+
+Alternativas:
+- [CORRETA] Estabilizador
+- Mouse
+- Monitor
+- Pen drive
+
+Explicação: O estabilizador regula a tensão, protegendo contra picos e quedas de energia.
+
+--------------------------------------------------
+
+### Q19. [verdadeiro_falso] (avancado)
+Módulo: 1. Fundamentos do Computador
+Lição: Bytes, estabilizador e nobreak
+
+O nobreak mantém o computador ligado por alguns minutos mesmo quando falta energia.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: O nobreak possui bateria interna que alimenta o PC durante quedas de energia.
+
+--------------------------------------------------
+
+### Q20. [multipla_escolha] (avancado)
+Módulo: 1. Fundamentos do Computador
+Lição: Bytes, estabilizador e nobreak
+
+Coloque em ordem crescente de tamanho:
+
+Alternativas:
+- [CORRETA] Bit, byte, kilobyte, megabyte, gigabyte
+- Byte, bit, megabyte, kilobyte, gigabyte
+- Gigabyte, megabyte, kilobyte, byte, bit
+- Kilobyte, bit, byte, gigabyte, megabyte
+
+Explicação: A ordem correta é: bit, byte, kilobyte, megabyte, gigabyte.
+
+--------------------------------------------------
+
+### Q21. [multipla_escolha] (intermediario)
+Módulo: 1. Fundamentos do Computador
+Lição: Bytes, estabilizador e nobreak
+
+Durante uma queda de energia, você precisa manter o computador ligado por cerca de 10 minutos para salvar seus arquivos com segurança. Qual dispositivo foi projetado exatamente para essa função?
+
+Alternativas:
+- [CORRETA] Nobreak (UPS)
+- Estabilizador
+- Filtro de linha
+- Transformador
+
+Explicação: O nobreak (UPS) possui bateria interna e mantém o PC ligado durante faltas de energia. O estabilizador apenas regula a tensão, sem fornecer energia de reserva.
+
+--------------------------------------------------
+
+### Q22. [multipla_escolha] (basico)
+Módulo: 1. Fundamentos do Computador
+Lição: CPU, RAM e placa-mãe
+
+Qual componente é considerado o "cérebro" do computador?
+
+Alternativas:
+- [CORRETA] CPU (Processador)
+- Monitor
+- Teclado
+- Impressora
+
+Explicação: A CPU (processador) executa as instruções e cálculos do computador.
+
+--------------------------------------------------
+
+### Q23. [verdadeiro_falso] (basico)
+Módulo: 1. Fundamentos do Computador
+Lição: CPU, RAM e placa-mãe
+
+A memória RAM perde seus dados quando o computador é desligado.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: A RAM é uma memória volátil: seu conteúdo é apagado ao desligar o PC.
+
+--------------------------------------------------
+
+### Q24. [multipla_escolha] (intermediario)
+Módulo: 1. Fundamentos do Computador
+Lição: CPU, RAM e placa-mãe
+
+Qual peça conecta e integra todos os componentes do computador?
+
+Alternativas:
+- [CORRETA] Placa-mãe
+- Mouse
+- Caixa de som
+- Webcam
+
+Explicação: A placa-mãe é a base que liga CPU, memória e demais componentes.
+
+--------------------------------------------------
+
+### Q25. [multipla_escolha] (intermediario)
+Módulo: 1. Fundamentos do Computador
+Lição: CPU, RAM e placa-mãe
+
+Entre HD e SSD, qual costuma ser mais rápido?
+
+Alternativas:
+- [CORRETA] SSD
+- HD
+- Os dois têm a mesma velocidade
+- Disquete
+
+Explicação: O SSD não tem partes móveis e acessa os dados muito mais rápido que o HD.
+
+--------------------------------------------------
+
+### Q26. [verdadeiro_falso] (avancado)
+Módulo: 1. Fundamentos do Computador
+Lição: CPU, RAM e placa-mãe
+
+A BIOS é responsável por iniciar o computador e reconhecer o hardware básico.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: A BIOS faz a checagem inicial e dá a partida no sistema (boot).
+
+--------------------------------------------------
+
+### Q27. [pratica_windows] (intermediario)
+Módulo: 1. Fundamentos do Computador
+Lição: Prática Simulador — IPD S1
+
+A disciplina de Introdução à Informática exige que cada aluno organize o Desktop criando uma pasta antes da primeira entrega. No simulador, crie uma nova pasta na área de trabalho. Consulte a imagem do Explorador para entender a hierarquia de diretórios.
+
+Alternativas:
+(sem alternativas)
+
+Explicação: Organizar arquivos em pastas é um hábito básico de informática. No simulador, use o clique longo na área de trabalho.
+
+--------------------------------------------------
+
+### Q28. [pratica_windows] (avancado)
+Módulo: 1. Fundamentos do Computador
+Lição: Prática Simulador — IPD S2
+
+O professor cadastrou a turma com o código TURMA2024. Digite exatamente esse identificador no teclado virtual para registrar presença no sistema simulado.
+
+Alternativas:
+(sem alternativas)
+
+Explicação: Shift deixa letras maiúsculas enquanto pressionada.
+
+--------------------------------------------------
+
+### Q29. [pratica_windows] (intermediario)
+Módulo: 1. Fundamentos do Computador
+Lição: Prática Simulador — IPD S2
+
+Em hardware, a sigla USB identifica a porta universal serial. Digite USB em letras maiúsculas no teclado, usando Shift quando necessário.
+
+Alternativas:
+(sem alternativas)
+
+Explicação: Caps Lock mantém as letras em maiúsculas até ser desligado.
+
+--------------------------------------------------
+
+### Q30. [pratica_windows] (intermediario)
+Módulo: 1. Fundamentos do Computador
+Lição: Prática Simulador — IPD S3
+
+Antes de instalar um programa, o técnico de TI orienta abrir o Menu Iniciar para verificar aplicativos instalados. Reproduza essa ação no simulador Windows.
+
+Alternativas:
+(sem alternativas)
+
+Explicação: O Menu Iniciar é o ponto de partida para abrir qualquer software.
+
+--------------------------------------------------
+
+### Q31. [multipla_escolha] (avancado)
+Módulo: 1. Fundamentos do Computador
+Lição: Reserva (reorg 5q)
+
+Qual afirmação sobre redes e Internet está INCORRETA?
+
+Alternativas:
+- [CORRETA] O DNS traduz endereços IP em nomes de domínio para o navegador
+- IPv6 possui mais endereços disponíveis que IPv4
+- 2,4 GHz alcança distâncias maiores que 5 GHz em geral
+- 192.168.0.1 é um endereço IP privado típico de roteadores
+
+Explicação: DNS traduz nomes em IPs — não traduz IP em URL. IPv6 tem MAIS endereços que IPv4, não menos. 5 GHz não alcança mais longe que 2,4 GHz. Pegadinhas clássicas de concurso.
+
+--------------------------------------------------
+
+### Q32. [multipla_escolha] (basico)
+Módulo: 2. Por Dentro do PC
+Lição: Periféricos de entrada e saída
+
+Qual destes é um periférico de ENTRADA de dados?
+
+Alternativas:
+- [CORRETA] Teclado
+- Monitor
+- Impressora
+- Caixa de som
+
+Explicação: O teclado envia dados PARA o computador, sendo um periférico de entrada.
+
+--------------------------------------------------
+
+### Q33. [verdadeiro_falso] (basico)
+Módulo: 2. Por Dentro do PC
+Lição: Periféricos de entrada e saída
+
+O monitor é um periférico de saída.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: O monitor exibe informações ao usuário, sendo periférico de saída.
+
+--------------------------------------------------
+
+### Q34. [multipla_escolha] (intermediario)
+Módulo: 2. Por Dentro do PC
+Lição: Periféricos de entrada e saída
+
+Qual destes é um periférico de SAÍDA?
+
+Alternativas:
+- [CORRETA] Impressora
+- Teclado
+- Mouse
+- Scanner
+
+Explicação: A impressora recebe dados do PC e os imprime: é periférico de saída.
+
+--------------------------------------------------
+
+### Q35. [verdadeiro_falso] (intermediario)
+Módulo: 2. Por Dentro do PC
+Lição: Periféricos de entrada e saída
+
+A webcam é um periférico de entrada, pois captura imagem e envia ao computador.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: A webcam captura dados (imagem) e os envia ao PC: é entrada.
+
+--------------------------------------------------
+
+### Q36. [complete_lacuna] (basico)
+Módulo: 2. Por Dentro do PC
+Lição: Teclado, mouse e Enter
+
+O teclado pode ser dividido em _____ partes principais.
+
+Alternativas:
+- [CORRETA] 3
+- 2
+- 5
+- 10
+
+Explicação: O teclado costuma ser dividido em 3 partes principais: alfanumérica, numérica e de funções.
+
+--------------------------------------------------
+
+### Q37. [verdadeiro_falso] (basico)
+Módulo: 2. Por Dentro do PC
+Lição: Teclado, mouse e Enter
+
+O botão direito do mouse é o botão padrão para selecionar e abrir arquivos.
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: Falso. O botão esquerdo é o padrão para selecionar e abrir; o direito abre o menu de contexto.
+
+--------------------------------------------------
+
+### Q38. [verdadeiro_falso] (basico)
+Módulo: 2. Por Dentro do PC
+Lição: Teclado, mouse e Enter
+
+A tecla SHIFT é usada para alternar entre letras maiúsculas e minúsculas ou acessar caracteres superiores das teclas.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Verdadeiro. O Shift ativa maiúsculas temporariamente e os símbolos da parte de cima das teclas.
+
+--------------------------------------------------
+
+### Q39. [multipla_escolha] (basico)
+Módulo: 2. Por Dentro do PC
+Lição: Teclado, mouse e Enter
+
+A tecla Enter é utilizada principalmente para:
+
+Alternativas:
+- Excluir caracteres
+- [CORRETA] Criar um novo parágrafo
+- Copiar textos
+- Abrir arquivos
+
+Explicação: Enter cria um novo parágrafo (quebra de parágrafo).
+
+--------------------------------------------------
+
+### Q40. [complete_lacuna] (basico)
+Módulo: 2. Por Dentro do PC
+Lição: Teclado, mouse e Enter
+
+A tecla _____ cria principalmente um novo parágrafo.
+
+Alternativas:
+- [CORRETA] Enter
+- Tab
+- Delete
+- Esc
+
+Explicação: Enter = novo parágrafo; Backspace/Delete = apagar.
+
+--------------------------------------------------
+
+### Q41. [ordenacao_blocos] (basico)
+Módulo: 2. Por Dentro do PC
+Lição: Delete e classificação hardware
+
+Ordene o efeito da tecla Enter no texto:
+
+Blocos (ordem correta):
+- (1) Cursor no fim do parágrafo
+- (2) Pressionar Enter
+- (3) Novo parágrafo começa
+
+Explicação: Cursor → Enter → novo parágrafo.
+
+--------------------------------------------------
+
+### Q42. [multipla_escolha] (basico)
+Módulo: 2. Por Dentro do PC
+Lição: Delete e classificação hardware
+
+A tecla Delete (Del) geralmente exclui:
+
+Alternativas:
+- O caractere à esquerda do cursor
+- [CORRETA] O caractere à direita do cursor
+- O documento inteiro automaticamente
+- O programa Word
+
+Explicação: Delete exclui o caractere à direita do cursor; Backspace, à esquerda.
+
+--------------------------------------------------
+
+### Q43. [complete_lacuna] (basico)
+Módulo: 2. Por Dentro do PC
+Lição: Delete e classificação hardware
+
+A tecla Delete exclui o caractere à _____ do cursor.
+
+Alternativas:
+- [CORRETA] direita
+- esquerda
+- acima
+- abaixo
+
+Explicação: Delete = direita; Backspace = esquerda.
+
+--------------------------------------------------
+
+### Q44. [ordenacao_blocos] (basico)
+Módulo: 2. Por Dentro do PC
+Lição: Delete e classificação hardware
+
+Ordene: tecla → lado → efeito:
+
+Blocos (ordem correta):
+- (1) Tecla Delete
+- (2) Caractere à direita
+- (3) Caractere é removido
+
+Explicação: Delete remove à direita do cursor.
+
+--------------------------------------------------
+
+### Q45. [multipla_escolha] (basico)
+Módulo: 2. Por Dentro do PC
+Lição: Delete e classificação hardware
+
+Classifique: o mouse é hardware ou software?
+
+Alternativas:
+- [CORRETA] Hardware
+- Software
+- Um aplicativo
+- Um sistema operacional
+
+Explicação: O mouse é uma peça física, portanto é hardware.
+
+--------------------------------------------------
+
+### Q46. [verdadeiro_falso] (basico)
+Módulo: 2. Por Dentro do PC
+Lição: Desafio: fundamentos do PC
+
+A CPU faz parte do software do computador.
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: A CPU é hardware: um componente físico, não um programa.
+
+--------------------------------------------------
+
+### Q47. [multipla_escolha] (basico)
+Módulo: 2. Por Dentro do PC
+Lição: Desafio: fundamentos do PC
+
+Quantos bits formam 1 byte?
+
+Alternativas:
+- [CORRETA] 8 bits
+- 2 bits
+- 10 bits
+- 100 bits
+
+Explicação: Um byte é formado por 8 bits.
+
+--------------------------------------------------
+
+### Q48. [multipla_escolha] (intermediario)
+Módulo: 2. Por Dentro do PC
+Lição: Desafio: fundamentos do PC
+
+Qual a principal diferença entre o estabilizador e o nobreak?
+
+Alternativas:
+- [CORRETA] O nobreak tem bateria e segura o PC ligado na falta de energia
+- Não há diferença entre eles
+- O estabilizador tem bateria interna
+- O nobreak serve para imprimir documentos
+
+Explicação: O nobreak tem bateria e mantém o PC ligado na falta de energia; o estabilizador apenas regula a tensão.
+
+--------------------------------------------------
+
+### Q49. [verdadeiro_falso] (intermediario)
+Módulo: 2. Por Dentro do PC
+Lição: Desafio: fundamentos do PC
+
+O SSD é um dispositivo de armazenamento de dados.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: O SSD guarda arquivos e o sistema operacional de forma permanente.
+
+--------------------------------------------------
+
+### Q50. [multipla_escolha] (avancado)
+Módulo: 2. Por Dentro do PC
+Lição: Desafio: fundamentos do PC
+
+Qual conjunto contém APENAS periféricos de entrada?
+
+Alternativas:
+- [CORRETA] Teclado, mouse e scanner
+- Monitor, impressora e caixa de som
+- Teclado, monitor e impressora
+- Mouse, caixa de som e webcam
+
+Explicação: Teclado, mouse e scanner enviam dados ao computador, sendo todos de entrada.
+
+--------------------------------------------------
+
+### Q51. [verdadeiro_falso] (avancado)
+Módulo: 3. Armazenamento e Arquivos
+Lição: Memória vs armazenamento
+
+A memória RAM é uma memória de armazenamento permanente como o HD.
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: A RAM é volátil (temporária); o HD/SSD é que armazena de forma permanente.
+
+--------------------------------------------------
+
+### Q52. [multipla_escolha] (basico)
+Módulo: 3. Armazenamento e Arquivos
+Lição: Memória vs armazenamento
+
+Qual componente guarda os programas em execução enquanto o computador está ligado?
+
+Alternativas:
+- [CORRETA] Memória RAM
+- SSD ou HD
+- Placa de vídeo
+- Monitor
+
+Explicação: A RAM (memória) armazena temporariamente os dados dos programas abertos. O SSD/HD guarda arquivos de forma permanente.
+
+--------------------------------------------------
+
+### Q53. [verdadeiro_falso] (basico)
+Módulo: 3. Armazenamento e Arquivos
+Lição: Memória vs armazenamento
+
+Ao desligar o computador, todo o conteúdo da memória RAM é apagado.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: A RAM é volátil: perde os dados quando a energia é cortada. Por isso salvamos documentos no disco (SSD/HD).
+
+--------------------------------------------------
+
+### Q54. [complete_lacuna] (intermediario)
+Módulo: 3. Armazenamento e Arquivos
+Lição: Memória vs armazenamento
+
+A memória RAM é classificada como memória _____ porque perde os dados ao desligar o PC.
+
+Alternativas:
+- [CORRETA] volátil
+- permanente
+- magnética
+- compactada
+
+Explicação: Volátil = temporária. O oposto seria memória não volátil, como SSD, HD e pen drive.
+
+--------------------------------------------------
+
+### Q55. [multipla_escolha] (intermediario)
+Módulo: 3. Armazenamento e Arquivos
+Lição: Memória vs armazenamento
+
+Um arquivo salvo na Área de Trabalho permanece disponível mesmo após reiniciar o computador. Onde ele fica armazenado?
+
+Alternativas:
+- [CORRETA] No SSD ou HD (armazenamento permanente)
+- Somente na memória RAM
+- No processador (CPU)
+- Na placa de rede
+
+Explicação: Arquivos salvos no disco (SSD ou HD) persistem após o desligamento. A RAM só guarda dados temporários.
+
+--------------------------------------------------
+
+### Q56. [ordenacao_blocos] (avancado)
+Módulo: 3. Armazenamento e Arquivos
+Lição: HD vs SSD na prática
+
+Ordene o fluxo ao abrir um programa já instalado no disco:
+
+Blocos (ordem correta):
+- (1) Sistema operacional lê o programa do disco
+- (2) Programa é carregado na memória RAM
+- (3) CPU executa as instruções do programa
+
+Explicação: O SO lê o programa do armazenamento permanente, carrega na RAM para execução e a CPU processa as instruções.
+
+--------------------------------------------------
+
+### Q57. [multipla_escolha] (basico)
+Módulo: 3. Armazenamento e Arquivos
+Lição: HD vs SSD na prática
+
+Qual tecnologia de armazenamento usa discos magnéticos giratórios e um braço de leitura?
+
+Alternativas:
+- [CORRETA] HD (HDD)
+- SSD
+- Pen drive
+- CD-ROM
+
+Explicação: O HD (HDD) usa pratos magnéticos e partes mecânicas. O SSD usa chips de memória flash, sem partes móveis.
+
+--------------------------------------------------
+
+### Q58. [verdadeiro_falso] (basico)
+Módulo: 3. Armazenamento e Arquivos
+Lição: HD vs SSD na prática
+
+O SSD não possui partes mecânicas móveis, o que o torna mais resistente a impactos que o HD.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Sem discos girando, o SSD aguenta melhor quedas e vibrações. O HD depende de mecanismos delicados.
+
+--------------------------------------------------
+
+### Q59. [complete_lacuna] (intermediario)
+Módulo: 3. Armazenamento e Arquivos
+Lição: HD vs SSD na prática
+
+Um SSD conectado via NVMe costuma ser _____ que um SSD SATA, pois usa o barramento PCIe com maior largura de banda.
+
+Alternativas:
+- [CORRETA] mais rápido
+- mais lento
+- mais barato
+- mais pesado
+
+Explicação: NVMe aproveita o PCIe (até milhares de MB/s). SATA III limita em cerca de 550 MB/s — comum em provas de concurso.
+
+--------------------------------------------------
+
+### Q60. [multipla_escolha] (intermediario)
+Módulo: 3. Armazenamento e Arquivos
+Lição: HD vs SSD na prática
+
+Em um notebook silencioso, qual dispositivo de armazenamento interno tende a produzir menos ruído?
+
+Alternativas:
+- [CORRETA] SSD
+- HD mecânico
+- Os dois produzem o mesmo ruído
+- Nenhum produz ruído
+
+Explicação: O HD emite ruído mecânico (discos e braço). O SSD é eletrônico e praticamente silencioso.
+
+--------------------------------------------------
+
+### Q61. [ordenacao_blocos] (avancado)
+Módulo: 3. Armazenamento e Arquivos
+Lição: Compressão e tamanho de arquivos
+
+Ordene do mais lento ao mais rápido em tempo de boot típico:
+
+Blocos (ordem correta):
+- (1) HD mecânico (HDD)
+- (2) SSD SATA
+- (3) SSD NVMe
+
+Explicação: HD mecânico é o mais lento; SSD SATA é intermediário; SSD NVMe é o mais rápido para iniciar o sistema.
+
+--------------------------------------------------
+
+### Q62. [multipla_escolha] (basico)
+Módulo: 3. Armazenamento e Arquivos
+Lição: Compressão e tamanho de arquivos
+
+Para enviar vários arquivos em um único pacote menor pela internet, qual formato é mais usado no Windows?
+
+Alternativas:
+- [CORRETA] Arquivo .zip
+- Arquivo .exe
+- Arquivo .txt
+- Arquivo .dll
+
+Explicação: Arquivos .zip (e .rar) compactam um ou mais arquivos em um único pacote, reduzindo o tamanho para transferência.
+
+--------------------------------------------------
+
+### Q63. [verdadeiro_falso] (basico)
+Módulo: 3. Armazenamento e Arquivos
+Lição: Compressão e tamanho de arquivos
+
+A compressão de arquivos reduz o espaço ocupado no disco, facilitando backup e envio por e-mail.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Algoritmos de compressão eliminam redundâncias nos dados. Arquivos já comprimidos (como .jpg) ganham pouco.
+
+--------------------------------------------------
+
+### Q64. [complete_lacuna] (intermediario)
+Módulo: 3. Armazenamento e Arquivos
+Lição: Compressão e tamanho de arquivos
+
+No sistema binário usado pela memória e pelos discos, 1024 kilobytes equivalem a 1 _____.
+
+Alternativas:
+- [CORRETA] megabyte
+- gigabyte
+- kilobyte
+- terabyte
+
+Explicação: 1 KB = 1024 bytes; 1 MB = 1024 KB; 1 GB = 1024 MB. Fabricantes de HD às vezes usam base 1000 (pegadinha de prova).
+
+--------------------------------------------------
+
+### Q65. [multipla_escolha] (avancado)
+Módulo: 3. Armazenamento e Arquivos
+Lição: Compressão e tamanho de arquivos
+
+Um pen drive de 32 GB mostra apenas 29,8 GB disponíveis no Windows. Qual explicação é a mais correta?
+
+Alternativas:
+- [CORRETA] Diferença entre base decimal (fabricante) e binária (Windows)
+- O pen drive está com vírus
+- 32 GB é menor que 29,8 GB
+- O Windows não reconhece pen drives
+
+Explicação: Fabricantes usam 1 GB = 1000 MB (decimal). O Windows usa 1 GB = 1024 MB (binário). Soma-se o espaço do sistema de arquivos.
+
+--------------------------------------------------
+
+### Q66. [ordenacao_blocos] (intermediario)
+Módulo: 3. Armazenamento e Arquivos
+Lição: Sistemas de arquivos e pendrives
+
+Ordene os passos para compactar uma pasta no Windows (clique direito):
+
+Blocos (ordem correta):
+- (1) Clique direito na pasta desejada
+- (2) Selecione "Enviar para" → "Pasta compactada"
+- (3) Aguarde a criação do arquivo .zip
+
+Explicação: Selecione a pasta → menu Enviar para → Pasta compactada → o Windows gera o arquivo .zip.
+
+--------------------------------------------------
+
+### Q67. [multipla_escolha] (basico)
+Módulo: 3. Armazenamento e Arquivos
+Lição: Sistemas de arquivos e pendrives
+
+Qual sistema de arquivos impede copiar um único arquivo maior que 4 GB em um pen drive?
+
+Alternativas:
+- [CORRETA] FAT32
+- NTFS
+- exFAT
+- ReFS
+
+Explicação: FAT32 limita cada arquivo a no máximo 4 GB (2³² bytes). NTFS e exFAT suportam arquivos muito maiores.
+
+--------------------------------------------------
+
+### Q68. [verdadeiro_falso] (basico)
+Módulo: 3. Armazenamento e Arquivos
+Lição: Sistemas de arquivos e pendrives
+
+O NTFS, padrão em discos do Windows, permite armazenar arquivos individuais maiores que 4 GB.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: NTFS foi criado para substituir o FAT32 em discos modernos, suportando arquivos e partições muito grandes.
+
+--------------------------------------------------
+
+### Q69. [complete_lacuna] (intermediario)
+Módulo: 3. Armazenamento e Arquivos
+Lição: Sistemas de arquivos e pendrives
+
+No sistema FAT32, o tamanho máximo de um único arquivo é de _____ GB.
+
+Alternativas:
+- [CORRETA] 4
+- 2
+- 8
+- 16
+
+Explicação: 4 GB é o limite clássico do FAT32 — muito cobrado em concursos. Para vídeos 4K ou ISOs grandes, use NTFS ou exFAT.
+
+--------------------------------------------------
+
+### Q70. [multipla_escolha] (intermediario)
+Módulo: 3. Armazenamento e Arquivos
+Lição: Sistemas de arquivos e pendrives
+
+Você precisa gravar um filme de 6 GB em um pen drive usado no Windows e no Mac. Qual formatação é a mais indicada?
+
+Alternativas:
+- [CORRETA] exFAT
+- FAT32
+- NTFS sem drivers no Mac
+- CDFS
+
+Explicação: exFAT aceita arquivos grandes e é compatível com Windows e macOS. NTFS tem leitura limitada no Mac; FAT32 não aceita 6 GB.
+
+--------------------------------------------------
+
+### Q71. [ordenacao_blocos] (avancado)
+Módulo: 3. Armazenamento e Arquivos
+Lição: BOSS — Desafio de armazenamento
+
+Ordene os passos para formatar um pen drive no Windows 11:
+
+Blocos (ordem correta):
+- (1) Conecte o pen drive ao computador
+- (2) Abra Este Computador e clique direito na unidade
+- (3) Escolha Formatar, selecione o sistema de arquivos e clique em Iniciar
+
+Explicação: Conecte o pen drive → abra Este Computador → clique direito na unidade → Formatar → escolha o sistema de arquivos → Iniciar.
+
+--------------------------------------------------
+
+### Q72. [complete_lacuna] (avancado)
+Módulo: 3. Armazenamento e Arquivos
+Lição: BOSS — Desafio de armazenamento
+
+Enquanto você edita um documento no Word, as alterações não salvas ficam principalmente na _____.
+
+Alternativas:
+- [CORRETA] RAM
+- SSD
+- BIOS
+- Cache do processador
+
+Explicação: Até clicar em Salvar, o conteúdo em edição reside na RAM. Ao salvar, vai para o armazenamento permanente (SSD/HD).
+
+--------------------------------------------------
+
+### Q73. [ordenacao_blocos] (avancado)
+Módulo: 3. Armazenamento e Arquivos
+Lição: BOSS — Desafio de armazenamento
+
+Ordene as unidades de armazenamento da menor para a maior capacidade típica em um PC doméstico:
+
+Blocos (ordem correta):
+- (1) Memória RAM (8–32 GB)
+- (2) Pen drive (8–128 GB)
+- (3) SSD interno (256 GB – 2 TB)
+- (4) HD secundário (1–8 TB)
+
+Explicação: Pelas capacidades típicas dos blocos: RAM 8–32 GB, pen drive 8–128 GB, SSD interno 256 GB–2 TB, HD secundário 1–8 TB.
+
+--------------------------------------------------
+
+### Q74. [multipla_escolha] (avancado)
+Módulo: 3. Armazenamento e Arquivos
+Lição: BOSS — Desafio de armazenamento
+
+Um técnico diz que "trocar a RAM de 8 GB para 16 GB vai acelerar a abertura de programas já instalados no SSD". Essa afirmação é:
+
+Alternativas:
+- [CORRETA] Parcialmente correta: mais RAM ajuda multitarefa, mas não substitui um SSD rápido
+- Totalmente correta: RAM é o único fator de velocidade
+- Totalmente incorreta: RAM não influencia em nada
+- Correta: RAM acelera o disco magnético
+
+Explicação: Mais RAM ajuda a manter mais programas abertos simultaneamente, mas a velocidade de abrir apps depende sobretudo do SSD/HD e da CPU.
+
+--------------------------------------------------
+
+### Q75. [verdadeiro_falso] (intermediario)
+Módulo: 3. Armazenamento e Arquivos
+Lição: BOSS — Desafio de armazenamento
+
+Formatar um pen drive apaga todos os dados e recria a estrutura do sistema de arquivos na unidade.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Formatação destrói a tabela de alocação e marca o espaço como livre. Dados podem ser recuperáveis com ferramentas forenses, mas para o usuário comum são perdidos.
+
+--------------------------------------------------
+
+### Q76. [multipla_escolha] (avancado)
+Módulo: 4. Introdução a Redes e Internet
+Lição: Internet e endereços IP
+
+Qual afirmação sobre armazenamento está INCORRETA?
+
+Alternativas:
+- [CORRETA] A RAM é um dispositivo de armazenamento permanente como o HD
+- O FAT32 limita arquivos individuais a 4 GB
+- 1 MB = 1024 KB no sistema binário
+- SSD NVMe é mais rápido que SSD SATA
+
+Explicação: SSD e HD são armazenamento não volátil (permanente). RAM é volátil. Confundir os dois é a pegadinha clássica de prova.
+
+--------------------------------------------------
+
+### Q77. [multipla_escolha] (basico)
+Módulo: 4. Introdução a Redes e Internet
+Lição: Internet e endereços IP
+
+O que é a Internet, em termos técnicos?
+
+Alternativas:
+- [CORRETA] Rede global de computadores interconectados
+- Um único servidor da Google
+- Um programa instalado no Windows
+- Um tipo de cabo de rede
+
+Explicação: A Internet é uma rede global de computadores interconectados que trocam dados usando protocolos padronizados (como TCP/IP). Não é um único servidor nem um programa.
+
+--------------------------------------------------
+
+### Q78. [verdadeiro_falso] (basico)
+Módulo: 4. Introdução a Redes e Internet
+Lição: Internet e endereços IP
+
+Um endereço IPv4 é formado por 32 bits, geralmente escrito em quatro grupos decimais (ex.: 192.168.1.1).
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: IPv4 usa endereços de 32 bits (4 octetos). IPv6 usa 128 bits e notação hexadecimal — pegadinha comum em provas.
+
+--------------------------------------------------
+
+### Q79. [complete_lacuna] (intermediario)
+Módulo: 4. Introdução a Redes e Internet
+Lição: Internet e endereços IP
+
+Endereços como 192.168.1.10 ou 10.0.0.5 são classificados como IP _____ porque só funcionam dentro da rede local.
+
+Alternativas:
+- [CORRETA] privado
+- público
+- dinâmico
+- estático
+
+Explicação: IPs privados (faixas 10.x, 172.16–31.x e 192.168.x) não são roteados diretamente na Internet. O roteador usa NAT para traduzir para um IP público.
+
+--------------------------------------------------
+
+### Q80. [multipla_escolha] (intermediario)
+Módulo: 4. Introdução a Redes e Internet
+Lição: Internet e endereços IP
+
+Qual é a principal vantagem do IPv6 sobre o IPv4?
+
+Alternativas:
+- [CORRETA] Espaço de endereçamento muito maior (128 bits)
+- Velocidade garantida de 1 Gbps em todo lugar
+- Substitui completamente o DNS
+- Usa apenas endereços privados 192.168.x.x
+
+Explicação: IPv6 oferece cerca de 340 undecilhões de endereços (128 bits) contra ~4,3 bilhões do IPv4 (32 bits). Velocidade depende da infraestrutura, não só da versão do protocolo.
+
+--------------------------------------------------
+
+### Q81. [ordenacao_blocos] (avancado)
+Módulo: 4. Introdução a Redes e Internet
+Lição: Modems, roteadores e cabos
+
+Ordene o caminho simplificado de um pacote de dados na Internet entre dois computadores distantes:
+
+Blocos (ordem correta):
+- (1) Pacote sai do computador de origem
+- (2) Roteadores intermediários encaminham o pacote
+- (3) Pacote chega ao computador de destino
+
+Explicação: O pacote sai da origem, passa por roteadores intermediários que escolhem o melhor caminho, e chega ao destino final.
+
+--------------------------------------------------
+
+### Q82. [multipla_escolha] (basico)
+Módulo: 4. Introdução a Redes e Internet
+Lição: Modems, roteadores e cabos
+
+Qual é a função principal do modem em uma conexão residencial?
+
+Alternativas:
+- [CORRETA] Converter o sinal da operadora para a rede doméstica
+- Distribuir Wi-Fi para vários celulares
+- Armazenar sites visitados no disco
+- Traduzir nomes de domínio em IP
+
+Explicação: O modem (modulador-demodulador) converte o sinal da operadora (fibra, cabo ou DSL) em sinal que a rede doméstica pode usar. O roteador distribui essa conexão aos dispositivos.
+
+--------------------------------------------------
+
+### Q83. [verdadeiro_falso] (basico)
+Módulo: 4. Introdução a Redes e Internet
+Lição: Modems, roteadores e cabos
+
+O roteador distribui a conexão de internet para vários dispositivos na rede local e gerencia o tráfego entre eles.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Roteadores criam a rede local (LAN), atribuem IPs internos e encaminham pacotes. Modems apenas conectam à operadora — funções diferentes, embora muitos aparelhos combinem os dois.
+
+--------------------------------------------------
+
+### Q84. [complete_lacuna] (intermediario)
+Módulo: 4. Introdução a Redes e Internet
+Lição: Modems, roteadores e cabos
+
+Cabos de rede Ethernet com par trançado usam o conector padrão chamado _____.
+
+Alternativas:
+- [CORRETA] RJ45
+- RJ11
+- USB-A
+- HDMI
+
+Explicação: RJ45 é o conector de 8 pinos usado em cabos Ethernet (Cat5e, Cat6). RJ11 é menor e usado em telefone — pegadinha clássica de concurso.
+
+--------------------------------------------------
+
+### Q85. [multipla_escolha] (intermediario)
+Módulo: 4. Introdução a Redes e Internet
+Lição: Modems, roteadores e cabos
+
+Comparando fibra óptica e cabo de cobre (par trançado), qual afirmação está correta?
+
+Alternativas:
+- [CORRETA] Fibra transmite luz e mantém velocidade em longas distâncias
+- Cobre sempre é mais rápido que fibra
+- Fibra usa sinais elétricos como o par trançado
+- Par trançado não sofre interferência eletromagnética
+
+Explicação: Fibra transmite pulsos de luz, suporta velocidades muito altas e perde menos sinal em longas distâncias. Cobre é mais barato e comum em redes locais, mas sofre mais com interferência e distância.
+
+--------------------------------------------------
+
+### Q86. [ordenacao_blocos] (avancado)
+Módulo: 4. Introdução a Redes e Internet
+Lição: Wi-Fi 2,4 GHz vs 5 GHz
+
+Ordene o fluxo da internet desde a operadora até o seu notebook conectado por Wi-Fi:
+
+Blocos (ordem correta):
+- (1) Sinal chega da operadora (fibra/cabo/telefone)
+- (2) Modem converte o sinal da operadora
+- (3) Roteador distribui internet ao notebook via Wi-Fi
+
+Explicação: Sinal da operadora → modem converte → roteador distribui (Wi-Fi ou cabo) → dispositivo recebe IP local e acessa a web.
+
+--------------------------------------------------
+
+### Q87. [multipla_escolha] (basico)
+Módulo: 4. Introdução a Redes e Internet
+Lição: Wi-Fi 2,4 GHz vs 5 GHz
+
+Em uma casa com paredes grossas, qual banda Wi-Fi costuma alcançar cômodos mais distantes do roteador?
+
+Alternativas:
+- [CORRETA] 2,4 GHz
+- 5 GHz
+- As duas bandas têm o mesmo alcance
+- Nenhuma atravessa paredes
+
+Explicação: 2,4 GHz tem ondas de menor frequência, penetram paredes melhor e alcançam mais longe. 5 GHz é mais rápido, mas o alcance é menor.
+
+--------------------------------------------------
+
+### Q88. [verdadeiro_falso] (basico)
+Módulo: 4. Introdução a Redes e Internet
+Lição: Wi-Fi 2,4 GHz vs 5 GHz
+
+A banda de 5 GHz tende a sofrer menos interferência de micro-ondas e Bluetooth do que a de 2,4 GHz.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Micro-ondas, Bluetooth e muitos roteadores vizinhos operam na faixa de 2,4 GHz, congestionando o espectro. 5 GHz tem mais canais livres, mas alcance menor.
+
+--------------------------------------------------
+
+### Q89. [complete_lacuna] (intermediario)
+Módulo: 4. Introdução a Redes e Internet
+Lição: Wi-Fi 2,4 GHz vs 5 GHz
+
+Para streaming em 4K perto do roteador, prefira a banda de _____ GHz pela maior velocidade disponível.
+
+Alternativas:
+- [CORRETA] 5
+- 2,4
+- 1
+- 10
+
+Explicação: 5 GHz oferece taxas de transferência maiores e menos congestionamento. Use 2,4 GHz quando a distância ou as paredes forem o problema, não a velocidade.
+
+--------------------------------------------------
+
+### Q90. [multipla_escolha] (intermediario)
+Módulo: 4. Introdução a Redes e Internet
+Lição: Wi-Fi 2,4 GHz vs 5 GHz
+
+Por que o Wi-Fi 2,4 GHz é mais lento que o 5 GHz na mesma distância próxima ao roteador?
+
+Alternativas:
+- [CORRETA] Canais mais estreitos e muito congestionamento na faixa de 2,4 GHz
+- 2,4 GHz usa fibra óptica internamente
+- 5 GHz não suporta streaming
+- 2,4 GHz só funciona com cabo RJ45
+
+Explicação: 2,4 GHz usa canais mais estreitos e compartilha o espectro com muitos dispositivos (micro-ondas, Bluetooth, vizinhos). 5 GHz tem banda mais larga e menos interferência.
+
+--------------------------------------------------
+
+### Q91. [ordenacao_blocos] (avancado)
+Módulo: 4. Introdução a Redes e Internet
+Lição: Servidores DNS
+
+Ordene os passos para diagnosticar Wi-Fi lento em casa:
+
+Blocos (ordem correta):
+- (1) Verifique distância e obstáculos entre dispositivo e roteador
+- (2) Teste trocar de banda (2,4 GHz ↔ 5 GHz)
+- (3) Reinicie o roteador se o problema continuar
+
+Explicação: Primeiro verifique distância/obstáculos; depois teste trocar de banda (2,4 ↔ 5 GHz); por fim reinicie o roteador se o problema persistir.
+
+--------------------------------------------------
+
+### Q92. [multipla_escolha] (basico)
+Módulo: 4. Introdução a Redes e Internet
+Lição: Servidores DNS
+
+Qual é a função principal do serviço DNS?
+
+Alternativas:
+- [CORRETA] Traduzir nomes de domínio (URL) em endereços IP
+- Compactar arquivos para download
+- Criptografar senhas do Wi-Fi
+- Medir a velocidade da internet
+
+Explicação: DNS (Domain Name System) traduz nomes de domínio legíveis (ex.: www.google.com) em endereços IP numéricos que os computadores usam para se conectar.
+
+--------------------------------------------------
+
+### Q93. [verdadeiro_falso] (basico)
+Módulo: 4. Introdução a Redes e Internet
+Lição: Servidores DNS
+
+Ao digitar uma URL no navegador, o DNS é consultado para descobrir o endereço IP do servidor daquele site.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Sem DNS, teríamos que memorizar IPs como 142.250.185.78 em vez de nomes amigáveis. O navegador consulta DNS antes de abrir a conexão HTTP/HTTPS.
+
+--------------------------------------------------
+
+### Q94. [complete_lacuna] (intermediario)
+Módulo: 4. Introdução a Redes e Internet
+Lição: Servidores DNS
+
+O DNS converte nomes de domínio em endereços _____, que identificam servidores na rede.
+
+Alternativas:
+- [CORRETA] IP
+- URL
+- HTML
+- HTTP
+
+Explicação: IP é o endereço numérico real. DNS é a agenda telefônica da Internet — traduz nomes para IPs. Confundir URL com IP é pegadinha comum.
+
+--------------------------------------------------
+
+### Q95. [multipla_escolha] (intermediario)
+Módulo: 4. Introdução a Redes e Internet
+Lição: Servidores DNS
+
+Um site específico não abre, mas outros sites funcionam normalmente. Qual causa relacionada a DNS é mais provável?
+
+Alternativas:
+- [CORRETA] Cache DNS corrompido ou registro DNS desatualizado daquele site
+- O cabo RJ45 está desconectado do roteador
+- O SSD do computador está cheio
+- O monitor está em resolução errada
+
+Explicação: Cache DNS corrompido ou registro DNS desatualizado do site podem afetar apenas aquele domínio. Se nada abrir, o problema tende a ser conexão ou DNS geral (roteador/provedor).
+
+--------------------------------------------------
+
+### Q96. [ordenacao_blocos] (avancado)
+Módulo: 4. Introdução a Redes e Internet
+Lição: BOSS — Desafio de redes
+
+Ordene as etapas de resolução DNS ao acessar www.exemplo.com.br:
+
+Blocos (ordem correta):
+- (1) Navegador consulta o servidor DNS
+- (2) DNS retorna o endereço IP do servidor
+- (3) Navegador conecta ao IP e carrega a página
+
+Explicação: Navegador pede IP ao DNS → DNS retorna o endereço → navegador conecta ao servidor e carrega a página.
+
+--------------------------------------------------
+
+### Q97. [complete_lacuna] (avancado)
+Módulo: 4. Introdução a Redes e Internet
+Lição: BOSS — Desafio de redes
+
+O endereço 172.16.50.2 é um IP _____ usado apenas dentro de redes locais corporativas ou domésticas.
+
+Alternativas:
+- [CORRETA] privado
+- público
+- loopback
+- multicast
+
+Explicação: A faixa 172.16.0.0 a 172.31.255.255 é privada (RFC 1918), assim como 10.x.x.x e 192.168.x.x. Não é visível diretamente na Internet pública.
+
+--------------------------------------------------
+
+### Q98. [ordenacao_blocos] (avancado)
+Módulo: 4. Introdução a Redes e Internet
+Lição: BOSS — Desafio de redes
+
+Ordene a jornada completa ao abrir https://www.gov.br no navegador de um PC em casa:
+
+Blocos (ordem correta):
+- (1) DNS resolve www.gov.br para um endereço IP
+- (2) Pacote passa pelo roteador (NAT/IP público)
+- (3) Pacote trafega pela Internet até o servidor
+- (4) Servidor responde e o navegador exibe a página
+
+Explicação: DNS traduz o domínio → pacote passa pelo roteador (NAT) → trafega pela Internet → servidor responde → navegador renderiza a página.
+
+--------------------------------------------------
+
+### Q99. [multipla_escolha] (avancado)
+Módulo: 4. Introdução a Redes e Internet
+Lição: BOSS — Desafio de redes
+
+Um aluno afirma: Modem e roteador são sempre a mesma coisa — basta um aparelho para tudo. Essa afirmação é:
+
+Alternativas:
+- [CORRETA] Incorreta: são funções diferentes, embora existam aparelhos combinados
+- Correta: modem e roteador são sinônimos
+- Correta: só o roteador conecta à operadora
+- Correta: o modem distribui Wi-Fi na casa
+
+Explicação: São funções distintas: modem conecta à operadora; roteador distribui na LAN. Muitos equipamentos combinam ambos (modem-roteador), mas conceitualmente são papéis diferentes — pegadinha de prova.
+
+--------------------------------------------------
+
+### Q100. [verdadeiro_falso] (intermediario)
+Módulo: 4. Introdução a Redes e Internet
+Lição: BOSS — Desafio de redes
+
+O IP público identifica seu roteador na Internet, enquanto endereços 192.168.x.x são privados e não roteáveis globalmente.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: NAT no roteador traduz IPs privados (192.168.x.x) para um IP público compartilhado. Vários dispositivos em casa usam o mesmo IP público visto de fora.
+
+--------------------------------------------------
+
+### Q101. [multipla_selecao] (intermediario)
+Módulo: 5. Seleção múltipla — fundamentos
+Lição: Hardware e periféricos
+
+Sobre hardware e software, marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] Hardware corresponde às partes físicas do computador.
+- Hardware é formado pelos programas instalados no computador.
+- [CORRETA] Software corresponde aos programas e sistemas do computador.
+- Software é o nome dado aos componentes físicos.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: Hardware corresponde às partes físicas do computador. | Software corresponde aos programas e sistemas do computador.
+
+--------------------------------------------------
+
+### Q102. [multipla_selecao] (intermediario)
+Módulo: 5. Seleção múltipla — fundamentos
+Lição: Hardware e periféricos
+
+Quais dispositivos podem ser utilizados para selecionar itens na tela?
+
+Alternativas:
+- Impressora.
+- [CORRETA] Mouse.
+- [CORRETA] Touchpad.
+- Estabilizador.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: Mouse. | Touchpad.
+
+--------------------------------------------------
+
+### Q103. [multipla_selecao] (intermediario)
+Módulo: 5. Seleção múltipla — fundamentos
+Lição: Hardware e periféricos
+
+Sobre a organização do teclado, marque as alternativas corretas.
+
+Alternativas:
+- O teclado pode ser dividido em cinco partes principais.
+- [CORRETA] O teclado pode ser dividido em três partes principais.
+- [CORRETA] Uma das partes é o teclado numérico.
+- O teclado possui apenas uma única seção.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: O teclado pode ser dividido em três partes principais. | Uma das partes é o teclado numérico.
+
+--------------------------------------------------
+
+### Q104. [multipla_selecao] (intermediario)
+Módulo: 5. Seleção múltipla — fundamentos
+Lição: Hardware e periféricos
+
+Sobre os botões do mouse, marque as alternativas corretas.
+
+Alternativas:
+- O botão direito é o padrão para abrir arquivos.
+- [CORRETA] O botão esquerdo é usado para selecionar itens.
+- [CORRETA] O botão esquerdo também é usado para abrir arquivos com duplo clique.
+- O botão direito substitui completamente o esquerdo.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: O botão esquerdo é usado para selecionar itens. | O botão esquerdo também é usado para abrir arquivos com duplo clique.
+
+--------------------------------------------------
+
+### Q105. [multipla_selecao] (intermediario)
+Módulo: 5. Seleção múltipla — fundamentos
+Lição: Hardware e periféricos
+
+Sobre a placa-mãe, marque as alternativas corretas.
+
+Alternativas:
+- É um periférico de entrada.
+- É responsável apenas pelo armazenamento de arquivos.
+- [CORRETA] É a principal placa do computador.
+- [CORRETA] Nela são conectados os principais componentes do computador.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: É a principal placa do computador. | Nela são conectados os principais componentes do computador.
+
+--------------------------------------------------
+
+### Q106. [multipla_selecao] (intermediario)
+Módulo: 5. Seleção múltipla — fundamentos
+Lição: CPU, memória e atalhos
+
+Quais dos dispositivos abaixo são periféricos de entrada?
+
+Alternativas:
+- Monitor.
+- Impressora.
+- [CORRETA] Teclado.
+- [CORRETA] Mouse.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: Teclado. | Mouse.
+
+--------------------------------------------------
+
+### Q107. [multipla_selecao] (intermediario)
+Módulo: 5. Seleção múltipla — fundamentos
+Lição: CPU, memória e atalhos
+
+Sobre a CPU, marque as alternativas corretas.
+
+Alternativas:
+- CPU é um periférico de entrada.
+- [CORRETA] CPU significa Central Processing Unit .
+- CPU é um programa do sistema operacional.
+- [CORRETA] CPU é uma peça do hardware do computador.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: CPU significa Central Processing Unit . | CPU é uma peça do hardware do computador.
+
+--------------------------------------------------
+
+### Q108. [multipla_selecao] (intermediario)
+Módulo: 5. Seleção múltipla — fundamentos
+Lição: CPU, memória e atalhos
+
+Sobre a tecla SHIFT, marque as alternativas corretas.
+
+Alternativas:
+- Serve para desligar o computador rapidamente.
+- [CORRETA] Permite acessar os caracteres superiores das teclas.
+- É utilizada para abrir o Explorador de Arquivos.
+- [CORRETA] Permite digitar letras maiúsculas enquanto estiver pressionada.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: Permite acessar os caracteres superiores das teclas. | Permite digitar letras maiúsculas enquanto estiver pressionada.
+
+--------------------------------------------------
+
+### Q109. [multipla_selecao] (intermediario)
+Módulo: 5. Seleção múltipla — fundamentos
+Lição: CPU, memória e atalhos
+
+Sobre os tipos de usuários em sistemas operacionais, marque as alternativas corretas.
+
+Alternativas:
+- Gamer.
+- [CORRETA] Administrador.
+- Técnico.
+- [CORRETA] Usuário comum.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: Administrador. | Usuário comum.
+
+--------------------------------------------------
+
+### Q110. [multipla_selecao] (intermediario)
+Módulo: 5. Seleção múltipla — fundamentos
+Lição: CPU, memória e atalhos
+
+Sobre os dispositivos de proteção elétrica, marque as alternativas corretas.
+
+Alternativas:
+- Melhoram a qualidade da imagem do monitor.
+- [CORRETA] Ajudam a proteger o computador contra variações de energia.
+- Aumentam a velocidade da internet.
+- [CORRETA] Podem reduzir os riscos de danos causados pela rede elétrica.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: Ajudam a proteger o computador contra variações de energia. | Podem reduzir os riscos de danos causados pela rede elétrica.
+
+--------------------------------------------------
+
+### Q111. [multipla_selecao] (intermediario)
+Módulo: 5. Seleção múltipla — fundamentos
+Lição: Processador e teclas
+
+Sobre o atalho Windows + E, marque as alternativas corretas.
+
+Alternativas:
+- Fecha todos os programas abertos.
+- Abre o Gerenciador de Tarefas.
+- [CORRETA] É um atalho para acessar o Explorador de Arquivos.
+- [CORRETA] Agiliza na hora de abrir o Explorador de Arquivos.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: É um atalho para acessar o Explorador de Arquivos. | Agiliza na hora de abrir o Explorador de Arquivos.
+
+--------------------------------------------------
+
+### Q112. [multipla_selecao] (intermediario)
+Módulo: 5. Seleção múltipla — fundamentos
+Lição: Processador e teclas
+
+Sobre o processador (CPU), marque as alternativas corretas.
+
+Alternativas:
+- Armazena arquivos permanentemente.
+- [CORRETA] Coordena a execução das instruções dos programas.
+- Exibe imagens diretamente no monitor.
+- [CORRETA] Executa cálculos e processa dados.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: Coordena a execução das instruções dos programas. | Executa cálculos e processa dados.
+
+--------------------------------------------------
+
+### Q113. [multipla_selecao] (intermediario)
+Módulo: 5. Seleção múltipla — fundamentos
+Lição: Processador e teclas
+
+Sobre a memória cache, marque as alternativas corretas.
+
+Alternativas:
+- Substitui completamente a memória RAM.
+- É utilizada apenas para armazenar fotos e vídeos.
+- [CORRETA] Armazena temporariamente dados acessados com frequência pelo processador.
+- [CORRETA] É uma memória muito rápida.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: Armazena temporariamente dados acessados com frequência pelo processador. | É uma memória muito rápida.
+
+--------------------------------------------------
+
+### Q114. [multipla_selecao] (intermediario)
+Módulo: 5. Seleção múltipla — fundamentos
+Lição: Processador e teclas
+
+Sobre o atalho ALT + ENTER, marque as alternativas corretas.
+
+Alternativas:
+- Cria uma nova pasta.
+- [CORRETA] Exibe as propriedades de um item selecionado.
+- Exclui permanentemente o item selecionado.
+- [CORRETA] Permite visualizar informações como tamanho, tipo e localização do arquivo.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: Exibe as propriedades de um item selecionado. | Permite visualizar informações como tamanho, tipo e localização do arquivo.
+
+--------------------------------------------------
+
+### Q115. [multipla_selecao] (intermediario)
+Módulo: 5. Seleção múltipla — fundamentos
+Lição: Processador e teclas
+
+Sobre a tecla F2, marque as alternativas corretas.
+
+Alternativas:
+- É utilizada para desligar o computador.
+- [CORRETA] É uma tecla de função do teclado.
+- [CORRETA] É utilizada para renomear um arquivo ou pasta selecionado.
+- Serve para abrir o menu Iniciar.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: É uma tecla de função do teclado. | É utilizada para renomear um arquivo ou pasta selecionado.
+
+--------------------------------------------------
+
+### Q116. [verdadeiro_falso] (basico)
+Módulo: 5. Seleção múltipla — fundamentos
+Lição: Revisão rápida: termos e atalhos
+
+A CPU (processador) armazena arquivos de forma permanente no computador.
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: Falso. A CPU processa; armazenamento permanente fica em HD/SSD.
+
+--------------------------------------------------
+
+### Q117. [complete_lacuna] (basico)
+Módulo: 5. Seleção múltipla — fundamentos
+Lição: Revisão rápida: termos e atalhos
+
+CPU significa Unidade Central de _____.
+
+Alternativas:
+- [CORRETA] Processamento
+- Programação
+- Permanência
+- Partição
+
+Explicação: CPU = Unidade Central de Processamento.
+
+--------------------------------------------------
+
+### Q118. [resposta_digitada] (basico)
+Módulo: 5. Seleção múltipla — fundamentos
+Lição: Revisão rápida: termos e atalhos
+
+Qual tecla ativa maiúsculas temporárias e símbolos superiores das teclas?
+
+Alternativas:
+- [CORRETA] SHIFT
+- [CORRETA] Shift
+- [CORRETA] shift
+
+Explicação: SHIFT.
+
+--------------------------------------------------
+
+### Q119. [resposta_digitada] (basico)
+Módulo: 5. Seleção múltipla — fundamentos
+Lição: Revisão rápida: termos e atalhos
+
+Qual tecla de função costuma renomear um arquivo ou pasta selecionada?
+
+Alternativas:
+- [CORRETA] F2
+- [CORRETA] f2
+
+Explicação: F2.
+
+--------------------------------------------------
+
+### Q120. [multipla_escolha] (intermediario)
+Módulo: 5. Seleção múltipla — fundamentos
+Lição: Revisão rápida: termos e atalhos
+
+Para que serve principalmente a memória cache da CPU?
+
+Alternativas:
+- [CORRETA] Guardar temporariamente dados usados com frequência pela CPU
+- Substituir completamente o HD ou SSD
+- Imprimir documentos em alta velocidade
+- Conectar o computador à internet Wi-Fi
+
+Explicação: Guarda dados/instruções recentes para acelerar a CPU.
+
+--------------------------------------------------

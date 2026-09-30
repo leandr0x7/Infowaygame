@@ -18,7 +18,8 @@ import {
   Lock,
   type AppIcon,
 } from "@/lib/icons/game";
-import { formatXp } from "@/lib/gamification/xp";
+import { nivelConta } from "@/lib/gamification/xp";
+import { NivelXpButton } from "@/components/gamification/NivelXpButton";
 import { getPatente } from "@/lib/gamification/patentes";
 import { PatenteBadge } from "@/components/gamification/PatenteBadge";
 import { PatenteIcon } from "@/components/gamification/PatenteIcon";
@@ -582,11 +583,13 @@ export function StatsGrid({
         </Card>
       </motion.div>
       <motion.div variants={bounceIn}>
-        <Card className="flex flex-col items-center py-3 text-center">
-          <Zap size={20} className="text-yellow-400 mb-1" />
-          <span className="text-lg font-bold">{formatXp(xpTotal)}</span>
-          <span className="text-[10px] text-muted uppercase">XP</span>
-        </Card>
+        <NivelXpButton xp={xpTotal} className="w-full border-0 bg-transparent p-0 text-inherit">
+          <Card className="flex w-full flex-col items-center py-3 text-center hover:border-accent/40 transition-colors">
+            <Zap size={20} className="text-yellow-400 mb-1" />
+            <span className="text-lg font-bold tabular-nums">{nivelConta(xpTotal)}</span>
+            <span className="text-[10px] text-muted uppercase">Nível</span>
+          </Card>
+        </NivelXpButton>
       </motion.div>
       <motion.div variants={bounceIn}>
         <PatenteTrigger

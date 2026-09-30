@@ -1,0 +1,3781 @@
+### Q1. [multipla_escolha] (basico)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Conhecendo o Word
+
+LibreWriter, LibreCalc e LibreImpress são alternativas gratuitas aos tradicionais programas do Pacote Office (Word, Excel, PowerPoint)
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Verdadeiro. LibreOffice Writer, Calc e Impress são alternativas gratuitas ao Office.
+
+--------------------------------------------------
+
+### Q2. [multipla_escolha] (basico)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Conhecendo o Word
+
+Ao utilizar a ferramenta maiúsculas e minúsculas no Word é possível alterar textos que já foram inseridos no documento
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Verdadeiro. Maiúsculas/minúsculas altera texto já digitado sem redigitar.
+
+--------------------------------------------------
+
+### Q3. [multipla_escolha] (intermediario)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Conhecendo o Word
+
+Qual o nome da ferramenta responsável por limpar a formatação no Word e por qual figura ela é representada?
+
+Alternativas:
+- Limpeza de formatação, é representada pela figura da letra A com uma linha vermelha embaixo
+- Limpar formato, a figura que a representa é um A estilizado com contorno azul
+- [CORRETA] Limpar Toda a Formatação, a figura representativa é a letra A com uma borracha
+- Limpe o Formato, representada pela netra A com uma seta azul
+
+Explicação: Limpar Toda a Formatação é representada pela letra A com uma borracha.
+
+--------------------------------------------------
+
+### Q4. [multipla_escolha] (basico)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Conhecendo o Word
+
+Em qual guia é possível mudar a cor da página no Word?
+
+Alternativas:
+- Inserir
+- Página Inicial
+- [CORRETA] Design
+- Referências
+
+Explicação: A cor da página fica na guia Design.
+
+--------------------------------------------------
+
+### Q5. [multipla_escolha] (basico)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Conhecendo o Word
+
+Qual das alternativas abaixo apresenta nomes de guias que fazem parte do Word?
+
+Alternativas:
+- [CORRETA] Página Inicial, Inserir, Design
+- Página Inicial, Extra, Colar
+- Página Inicial, Layout, Título
+- Negrito, Itálico, Sublinhado
+
+Explicação: Página Inicial, Inserir e Design são guias reais da Faixa de Opções do Word.
+
+--------------------------------------------------
+
+### Q6. [multipla_escolha] (basico)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Interface e visualização
+
+Para deixar um texto em negrito, utiliza-se o atalho:
+
+Alternativas:
+- Ctrl + I
+- Ctrl + Shift + S
+- [CORRETA] Ctrl + B
+- [CORRETA] Ctrl + N
+
+Explicação: No Word em português, Ctrl+N (Negrito) e Ctrl+B (Bold) aplicam negrito. Vale Control N, Ctrl+N, Ctrl + B…
+
+--------------------------------------------------
+
+### Q7. [multipla_escolha] (basico)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Interface e visualização
+
+Na maioria dos programas de edição de texto qual o atalho utilizado para deixar um texto em negrito?
+
+Alternativas:
+- Ctrl + I
+- Ctrl + U
+- [CORRETA] Ctrl + B
+- [CORRETA] Ctrl + N
+
+Explicação: No Word em português, Ctrl+N (Negrito) e Ctrl+B (Bold) aplicam negrito. Vale Control N, Ctrl+N, Ctrl + B…
+
+--------------------------------------------------
+
+### Q8. [multipla_escolha] (basico)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Interface e visualização
+
+Uma tabela no Word é formada por:
+
+Alternativas:
+- Slides e páginas
+- [CORRETA] Linhas e colunas
+- Parágrafos e margens
+- Fontes e estilos
+
+Explicação: Tabelas são formadas por linhas e colunas (células na interseção).
+
+--------------------------------------------------
+
+### Q9. [multipla_escolha] (basico)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Interface e visualização
+
+No Word, a opção Novo documento serve para:
+
+Alternativas:
+- Fechar o programa
+- [CORRETA] Criar um novo documento
+- Imprimir o documento
+- Excluir um arquivo
+
+Explicação: Novo documento cria um arquivo em branco para começar a digitar.
+
+--------------------------------------------------
+
+### Q10. [multipla_escolha] (basico)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Interface e visualização
+
+O recurso Realce do Texto é utilizado para:
+
+Alternativas:
+- [CORRETA] Destacar o texto com uma cor de marcação
+- Excluir o texto
+- Aumentar a margem
+- Inserir uma tabela
+
+Explicação: Realce do Texto aplica uma cor de marcação (marca-texto).
+
+--------------------------------------------------
+
+### Q11. [multipla_escolha] (intermediario)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Documentos e arquivos
+
+A opção Quebra de Página serve para:
+
+Alternativas:
+- [CORRETA] Iniciar o conteúdo seguinte em uma nova página
+- Excluir uma página
+- Diminuir o tamanho da página
+- Alterar o formato do arquivo
+
+Explicação: Quebra de Página força o conteúdo seguinte a começar em nova página.
+
+--------------------------------------------------
+
+### Q12. [multipla_escolha] (intermediario)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Documentos e arquivos
+
+No Microsoft Word, a função Localizar e Substituir permite:
+
+Alternativas:
+- Localizar apenas imagens e substituí-las por tabelas.
+- [CORRETA] Encontrar um texto específico e substituí-lo por outro conteúdo.
+- Localizar somente erros ortográficos automaticamente.
+- Substituir exclusivamente palavras por símbolos.
+
+Explicação: Localizar e Substituir encontra um texto e troca por outro.
+
+--------------------------------------------------
+
+### Q13. [multipla_escolha] (avancado)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Documentos e arquivos
+
+Sobre a função Controlar Alterações, é correto afirmar que:
+
+Alternativas:
+- Impede qualquer alteração no documento.
+- [CORRETA] Registra modificações feitas no documento para posterior análise.
+- Salva automaticamente o documento em formato PDF.
+- Corrige automaticamente todos os erros de digitação.
+
+Explicação: Controlar Alterações registra edições para revisão posterior.
+
+--------------------------------------------------
+
+### Q14. [multipla_escolha] (intermediario)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Documentos e arquivos
+
+No Word, a Área de Transferência permite:
+
+Alternativas:
+- [CORRETA] Armazenar temporariamente itens copiados ou recortados.
+- Armazenar permanentemente todos os documentos.
+- Corrigir erros gramaticais.
+- Alterar as margens da página.
+
+Explicação: Área de Transferência guarda temporariamente itens copiados/recortados.
+
+--------------------------------------------------
+
+### Q15. [multipla_escolha] (intermediario)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Documentos e arquivos
+
+A opção Em frente ao texto, aplicada a uma imagem, permite que:
+
+Alternativas:
+- [CORRETA] A imagem fique posicionada sobre o texto.
+- O texto fique sempre acima da imagem.
+- A imagem seja transformada em texto.
+- A imagem seja automaticamente excluída.
+
+Explicação: Em frente ao texto posiciona a imagem sobre o texto.
+
+--------------------------------------------------
+
+### Q16. [resposta_digitada] (basico)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Formatação de texto I
+
+No LibreOffice, o equivalente ao Word chama-se LibreOffice _____.
+
+Alternativas:
+- [CORRETA] Writer
+
+Explicação: Writer = texto; Calc = planilha; Impress = apresentação.
+
+--------------------------------------------------
+
+### Q17. [complete_lacuna] (basico)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Formatação de texto I
+
+A ferramenta _____ e minúsculas altera textos já inseridos no Word.
+
+Alternativas:
+- [CORRETA] Maiúsculas
+- Fontes
+- Estilos
+- Margens
+
+Explicação: Maiúsculas e minúsculas muda o case do texto selecionado.
+
+--------------------------------------------------
+
+### Q18. [complete_lacuna] (intermediario)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Formatação de texto I
+
+A ferramenta Limpar Toda a _____ remove estilos do texto no Word.
+
+Alternativas:
+- [CORRETA] Formatação
+- Página
+- Tabela
+- Imagem
+
+Explicação: Remove negrito, cores, estilos etc., mantendo o texto.
+
+--------------------------------------------------
+
+### Q19. [resposta_digitada] (basico)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Formatação de texto I
+
+Para mudar a cor da página no Word, use a guia _____.
+
+Alternativas:
+- [CORRETA] Design
+
+Explicação: Design → Cor da Página.
+
+--------------------------------------------------
+
+### Q20. [resposta_digitada] (basico)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Formatação de texto I
+
+A guia _____ Inicial concentra fontes, alinhamento e estilos básicos.
+
+Alternativas:
+- [CORRETA] Página
+
+Explicação: Página Inicial é a guia principal de formatação de texto.
+
+--------------------------------------------------
+
+### Q21. [resposta_digitada] (basico)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Formatação de texto II
+
+O atalho Ctrl + _____ deixa o texto em negrito.
+
+Alternativas:
+- [CORRETA] B
+- [CORRETA] N
+
+Explicação: No Word em português, Ctrl+N (Negrito) e Ctrl+B (Bold) aplicam negrito. Vale Control N, Ctrl+N, Ctrl + B…
+
+--------------------------------------------------
+
+### Q22. [resposta_digitada] (basico)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Formatação de texto II
+
+Em editores de texto, o atalho padrão de negrito é Ctrl + _____.
+
+Alternativas:
+- [CORRETA] B
+- [CORRETA] N
+
+Explicação: No Word em português, Ctrl+N (Negrito) e Ctrl+B (Bold) aplicam negrito. Vale Control N, Ctrl+N, Ctrl + B…
+
+--------------------------------------------------
+
+### Q23. [resposta_digitada] (basico)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Formatação de texto II
+
+Uma tabela no Word é formada por linhas e _____.
+
+Alternativas:
+- [CORRETA] colunas
+
+Explicação: Linhas × colunas = células.
+
+--------------------------------------------------
+
+### Q24. [complete_lacuna] (basico)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Formatação de texto II
+
+A opção Novo _____ serve para criar um arquivo em branco no Word.
+
+Alternativas:
+- [CORRETA] documento
+- slide
+- planilha
+- e-mail
+
+Explicação: Arquivo → Novo → Documento em branco.
+
+--------------------------------------------------
+
+### Q25. [resposta_digitada] (basico)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Formatação de texto II
+
+O recurso Realce do Texto aplica uma cor de _____ no trecho.
+
+Alternativas:
+- [CORRETA] marcação
+
+Explicação: Funciona como marca-texto digital.
+
+--------------------------------------------------
+
+### Q26. [complete_lacuna] (intermediario)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Estilos e atalhos I
+
+A Quebra de _____ inicia o conteúdo seguinte em uma nova folha.
+
+Alternativas:
+- [CORRETA] Página
+- Seção
+- Coluna
+- Linha
+
+Explicação: Inserir → Quebra de Página (Ctrl+Enter).
+
+--------------------------------------------------
+
+### Q27. [complete_lacuna] (intermediario)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Estilos e atalhos I
+
+Localizar e _____ troca um texto específico por outro no documento.
+
+Alternativas:
+- [CORRETA] Substituir
+- Imprimir
+- Proteger
+- Exportar
+
+Explicação: Ctrl+U (Localizar) / Ctrl+R (Substituir) no Word em PT-BR.
+
+--------------------------------------------------
+
+### Q28. [complete_lacuna] (avancado)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Estilos e atalhos I
+
+O recurso Controlar _____ registra modificações no documento.
+
+Alternativas:
+- [CORRETA] Alterações
+- Imagens
+- Fontes
+- Margens
+
+Explicação: Guia Revisão → Controlar Alterações.
+
+--------------------------------------------------
+
+### Q29. [complete_lacuna] (intermediario)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Estilos e atalhos I
+
+A Área de _____ armazena temporariamente o que foi copiado ou recortado.
+
+Alternativas:
+- [CORRETA] Transferência
+- Impressão
+- Navegação
+- Revisão
+
+Explicação: Ctrl+C / Ctrl+X → fica na Área de Transferência.
+
+--------------------------------------------------
+
+### Q30. [complete_lacuna] (intermediario)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Estilos e atalhos I
+
+A opção Em frente ao _____ coloca a imagem sobre o texto.
+
+Alternativas:
+- [CORRETA] texto
+- slide
+- gráfico
+- rodapé
+
+Explicação: Opções de Layout da imagem → Em frente ao texto.
+
+--------------------------------------------------
+
+### Q31. [resposta_digitada] (basico)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Estilos e atalhos II
+
+Qual o nome do equivalente ao Word no LibreOffice?
+
+Alternativas:
+- [CORRETA] Writer
+
+Explicação: Correspondência Office ↔ LibreOffice.
+
+--------------------------------------------------
+
+### Q32. [ordenacao_blocos] (basico)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Estilos e atalhos II
+
+Ordene os passos para mudar o case de um texto:
+
+Blocos (ordem correta):
+- (1) Selecionar o texto
+- (2) Abrir Maiúsculas e minúsculas
+- (3) Escolher o formato desejado
+
+Explicação: Selecionar → ferramenta → aplicar.
+
+--------------------------------------------------
+
+### Q33. [ordenacao_blocos] (intermediario)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Estilos e atalhos II
+
+Ordene para limpar a formatação de um trecho:
+
+Blocos (ordem correta):
+- (1) Selecionar o texto formatado
+- (2) Clicar em Limpar Toda a Formatação
+- (3) Texto fica sem estilos extras
+
+Explicação: Selecionar → limpar → texto limpo.
+
+--------------------------------------------------
+
+### Q34. [ordenacao_blocos] (basico)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Estilos e atalhos II
+
+Ordene os passos para colorir a página:
+
+Blocos (ordem correta):
+- (1) Abrir a guia Design
+- (2) Escolher Cor da Página
+- (3) Selecionar a cor
+
+Explicação: Design → Cor da Página → cor.
+
+--------------------------------------------------
+
+### Q35. [ordenacao_blocos] (basico)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Estilos e atalhos II
+
+Ordene três guias típicas do Word (da esquerda):
+
+Blocos (ordem correta):
+- (1) Página Inicial
+- (2) Inserir
+- (3) Design
+
+Explicação: Sequência comum na Faixa de Opções.
+
+--------------------------------------------------
+
+### Q36. [resposta_digitada] (basico)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Parágrafo e tipografia I
+
+Qual o atalho de teclado para negrito no Word?
+
+Alternativas:
+- [CORRETA] Ctrl+B
+- [CORRETA] Ctrl + B
+- [CORRETA] B
+- [CORRETA] Ctrl+N
+- [CORRETA] N
+- [CORRETA] Control N
+
+Explicação: No Word em português, Ctrl+N (Negrito) e Ctrl+B (Bold) aplicam negrito. Vale Control N, Ctrl+N, Ctrl + B…
+
+--------------------------------------------------
+
+### Q37. [resposta_digitada] (basico)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Parágrafo e tipografia I
+
+Qual o atalho padrao de negrito na maioria dos editores?
+
+Alternativas:
+- [CORRETA] Ctrl+B
+- [CORRETA] Ctrl + B
+- [CORRETA] B
+- [CORRETA] Ctrl+N
+- [CORRETA] N
+- [CORRETA] Control N
+
+Explicação: No Word em português, Ctrl+N (Negrito) e Ctrl+B (Bold) aplicam negrito. Vale Control N, Ctrl+N, Ctrl + B…
+
+--------------------------------------------------
+
+### Q38. [ordenacao_blocos] (basico)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Parágrafo e tipografia I
+
+Ordene a estrutura de uma tabela:
+
+Blocos (ordem correta):
+- (1) Linhas
+- (2) Colunas
+- (3) Células na interseção
+
+Explicação: Linhas + colunas → células.
+
+--------------------------------------------------
+
+### Q39. [ordenacao_blocos] (basico)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Parágrafo e tipografia I
+
+Ordene os passos para criar um documento novo:
+
+Blocos (ordem correta):
+- (1) Abrir o Word
+- (2) Escolher Novo documento
+- (3) Começar a digitar
+
+Explicação: Abrir → Novo → digitar.
+
+--------------------------------------------------
+
+### Q40. [ordenacao_blocos] (basico)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Parágrafo e tipografia I
+
+Ordene para realçar um trecho:
+
+Blocos (ordem correta):
+- (1) Selecionar o texto
+- (2) Clicar em Realce do Texto
+- (3) Escolher a cor
+
+Explicação: Selecionar → Realce → cor.
+
+--------------------------------------------------
+
+### Q41. [ordenacao_blocos] (intermediario)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Parágrafo e tipografia II
+
+Ordene para inserir uma quebra de página:
+
+Blocos (ordem correta):
+- (1) Posicionar o cursor
+- (2) Inserir Quebra de Página
+- (3) Conteúdo segue na página seguinte
+
+Explicação: Cursor → quebra → nova página.
+
+--------------------------------------------------
+
+### Q42. [ordenacao_blocos] (intermediario)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Parágrafo e tipografia II
+
+Ordene o uso de Localizar e Substituir:
+
+Blocos (ordem correta):
+- (1) Abrir Localizar e Substituir
+- (2) Digitar o texto atual
+- (3) Informar o novo texto e substituir
+
+Explicação: Abrir → achar → trocar.
+
+--------------------------------------------------
+
+### Q43. [ordenacao_blocos] (avancado)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Parágrafo e tipografia II
+
+Ordene o fluxo de revisão com Controlar Alterações:
+
+Blocos (ordem correta):
+- (1) Ativar Controlar Alterações
+- (2) Editar o documento
+- (3) Aceitar ou rejeitar mudanças
+
+Explicação: Ativar → editar → revisar.
+
+--------------------------------------------------
+
+### Q44. [ordenacao_blocos] (intermediario)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Parágrafo e tipografia II
+
+Ordene o ciclo da Área de Transferência:
+
+Blocos (ordem correta):
+- (1) Copiar ou recortar
+- (2) Conteúdo vai para a Área de Transferência
+- (3) Colar no destino
+
+Explicação: Copiar → clipboard → colar.
+
+--------------------------------------------------
+
+### Q45. [ordenacao_blocos] (intermediario)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Parágrafo e tipografia II
+
+Ordene para colocar imagem sobre o texto:
+
+Blocos (ordem correta):
+- (1) Selecionar a imagem
+- (2) Abrir opções de layout
+- (3) Escolher Em frente ao texto
+
+Explicação: Imagem → layout → em frente.
+
+--------------------------------------------------
+
+### Q46. [multipla_escolha] (avancado)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Revisão rápida - módulo 1
+
+Ao proteger um documento com senha, o usuário pode:
+
+Alternativas:
+- [CORRETA] Restringir o acesso ou determinadas alterações no documento.
+- Aumentar automaticamente a qualidade da impressão.
+- Corrigir erros de ortografia.
+- Criar um novo sistema operacional.
+
+Explicação: Senha pode restringir abertura ou edição do documento.
+
+--------------------------------------------------
+
+### Q47. [multipla_escolha] (avancado)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Revisão rápida - módulo 1
+
+No Microsoft Word, a opção “Diferente na primeira página”, aplicada ao cabeçalho e rodapé, permite:
+
+Alternativas:
+- Excluir permanentemente a primeira página.
+- [CORRETA] Utilizar um cabeçalho ou rodapé diferente na primeira página.
+- Alterar automaticamente a orientação da primeira página.
+- Criar uma nova seção sem quebra de página.
+
+Explicação: Diferente na primeira página permite cabeçalho/rodapé distintos na capa.
+
+--------------------------------------------------
+
+### Q48. [multipla_escolha] (avancado)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Revisão rápida - módulo 1
+
+Para que um sumário automático seja atualizado corretamente após alterações no documento, é necessário:
+
+Alternativas:
+- [CORRETA] Atualizar o campo do sumário.
+- Salvar o documento como imagem.
+- Recriar manualmente todos os títulos.
+- Excluir o sumário e inserir outro.
+
+Explicação: Após mudanças, é preciso atualizar o campo do sumário automático.
+
+--------------------------------------------------
+
+### Q49. [multipla_escolha] (avancado)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Revisão rápida - módulo 1
+
+O recurso “Inspecionar Documento” pode ajudar a:
+
+Alternativas:
+- [CORRETA] Identificar informações ocultas ou propriedades presentes no documento.
+- Criar novas páginas automaticamente.
+- Corrigir problemas físicos no computador.
+- Alterar o sistema operacional.
+
+Explicação: Inspecionar Documento acha metadados e informações ocultas.
+
+--------------------------------------------------
+
+### Q50. [multipla_escolha] (intermediario)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Revisão rápida - módulo 1
+
+As propriedades do documento podem conter informações como:
+
+Alternativas:
+- [CORRETA] Autor e título do documento.
+- Apenas o número de páginas.
+- Apenas o tamanho da fonte.
+- Apenas o nome da impressora.
+
+Explicação: Propriedades incluem autor, título e outros metadados.
+
+--------------------------------------------------
+
+### Q51. [pratica_windows] (intermediario)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Prática Simulador — Word S1
+
+O trabalho de conclusão deve ser redigido no Microsoft Word. Observe a interface na imagem e abra o Word pelo Menu Iniciar no simulador.
+
+Alternativas:
+(sem alternativas)
+
+Explicação: O Word é aberto como qualquer aplicativo pelo Menu Iniciar.
+
+--------------------------------------------------
+
+### Q52. [pratica_windows] (intermediario)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Prática Simulador — Word S2
+
+O documento na imagem ainda não foi salvo (indicador no título). Execute o atalho de teclado para Salvar sem usar o mouse. Memorize: Control + S.
+
+Alternativas:
+(sem alternativas)
+
+Explicação: No Word, Ctrl + C copia o trecho selecionado.
+
+--------------------------------------------------
+
+### Q53. [pratica_windows] (avancado)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Prática Simulador — Word S2
+
+Trabalhos acadêmicos seguem normas ABNT. Digite a sigla ABNT em letras maiúsculas no teclado virtual para registrar o padrão de formatação do documento.
+
+Alternativas:
+(sem alternativas)
+
+Explicação: Backspace apaga o caractere à esquerda do cursor.
+
+--------------------------------------------------
+
+### Q54. [pratica_windows] (avancado)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Prática Simulador — Word S3
+
+O rodapé do trabalho deve conter a palavra REFERENCIAS (sem acento, conforme orientação do professor). Digite o termo completo no teclado.
+
+Alternativas:
+(sem alternativas)
+
+Explicação: Shift + letra produz maiúscula.
+
+--------------------------------------------------
+
+### Q55. [pratica_windows] (basico)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Prática Simulador — Word S4
+
+No editor, o título do trabalho ainda está sem ênfase. Toque no título e aplique negrito na faixa Início.
+
+Alternativas:
+(sem alternativas)
+
+Explicação: Negrito (N) destaca títulos. Na faixa Início, selecione o trecho e toque em N.
+
+--------------------------------------------------
+
+### Q56. [pratica_windows] (intermediario)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Prática Simulador — Word S4
+
+Títulos de capa costumam ficar centralizados. Toque no título e use o alinhamento central na faixa Início.
+
+Alternativas:
+(sem alternativas)
+
+Explicação: Centralizar (grupo Parágrafo) posiciona o título no meio da página — padrão de capa e ABNT.
+
+--------------------------------------------------
+
+### Q57. [pratica_windows] (intermediario)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Prática Simulador — Word S4
+
+O segundo parágrafo deve aparecer em itálico, como observação. Toque nele e aplique I na faixa Início.
+
+Alternativas:
+(sem alternativas)
+
+Explicação: Itálico (I) destaca trechos sem o peso do negrito — útil em observações e títulos de obras.
+
+--------------------------------------------------
+
+### Q58. [pratica_windows] (intermediario)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Prática Simulador — Word S5
+
+O texto do TCC já está na página. Selecione o título (clique e arraste) e deixe-o em negrito, tamanho 18, centralizado e azul.
+
+Alternativas:
+(sem alternativas)
+
+Explicação: No Word, o título se destaca com negrito, tamanho maior, alinhamento central e cor. Selecione só o título antes de formatar.
+
+--------------------------------------------------
+
+### Q59. [pratica_windows] (intermediario)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Prática Simulador — Word S5
+
+Todo trabalho precisa identificar a instituição e a página. Abra Inserir e preencha o cabeçalho com Colégio Infoway e o rodapé com Página 1.
+
+Alternativas:
+(sem alternativas)
+
+Explicação: Cabeçalho e rodapé repetem em todas as páginas do Word. Use a faixa Inserir e toque nas áreas pontilhadas no topo e na base da folha.
+
+--------------------------------------------------
+
+### Q60. [pratica_windows] (avancado)
+Módulo: 1. Interface e Primeiros Passos
+Lição: Prática Simulador — Word S5
+
+Na faixa Design, pinte a página de creme e aplique uma borda. Depois selecione só a sigla ABNT no texto e deixe em vermelho.
+
+Alternativas:
+(sem alternativas)
+
+Explicação: Design muda a folha (cor e borda). A cor da fonte na faixa Início vale só para o trecho selecionado — por isso arraste só a palavra ABNT.
+
+--------------------------------------------------
+
+### Q61. [multipla_escolha] (intermediario)
+Módulo: 2. Layout e Estrutura
+Lição: Página e layout I
+
+A opção “Ignorar Tudo” durante a verificação ortográfica geralmente indica que:
+
+Alternativas:
+- [CORRETA] O Word deve ignorar todas as ocorrências daquela palavra durante a revisão.
+- O documento inteiro deve ser ignorado.
+- A palavra deve ser excluída do documento.
+- O Word deve fechar a janela de revisão.
+
+Explicação: Ignorar Tudo pula todas as ocorrências daquela palavra na revisão.
+
+--------------------------------------------------
+
+### Q62. [multipla_escolha] (avancado)
+Módulo: 2. Layout e Estrutura
+Lição: Página e layout I
+
+O recurso Referências Cruzadas permite:
+
+Alternativas:
+- [CORRETA] Criar referências para elementos do próprio documento, como títulos, figuras e tabelas.
+- Comparar dois documentos diferentes automaticamente.
+- Criar cópias de segurança.
+- Alterar o formato do arquivo.
+
+Explicação: Referências Cruzadas apontam para títulos, figuras e tabelas do próprio doc.
+
+--------------------------------------------------
+
+### Q63. [multipla_escolha] (intermediario)
+Módulo: 2. Layout e Estrutura
+Lição: Página e layout I
+
+No Microsoft Word, o recurso Painel de Navegação permite:
+
+Alternativas:
+- Alterar automaticamente a orientação de todas as páginas.
+- [CORRETA] Navegar pelo documento utilizando títulos, páginas ou pesquisas.
+- Criar uma nova conta de usuário.
+- Excluir todos os títulos do documento.
+
+Explicação: Painel de Navegação permite saltar por títulos, páginas ou busca.
+
+--------------------------------------------------
+
+### Q64. [multipla_escolha] (intermediario)
+Módulo: 2. Layout e Estrutura
+Lição: Página e layout I
+
+Com as marcas de formatação ativadas, o símbolo ¶ representa:
+
+Alternativas:
+- Uma quebra de página.
+- [CORRETA] Uma marca de parágrafo.
+- Uma imagem.
+- Um comentário.
+
+Explicação: O símbolo ¶ é a marca de parágrafo.
+
+--------------------------------------------------
+
+### Q65. [multipla_escolha] (basico)
+Módulo: 2. Layout e Estrutura
+Lição: Página e layout I
+
+O uso da tecla Tab no início de um parágrafo pode:
+
+Alternativas:
+- [CORRETA] Aplicar um recuo de primeira linha ou inserir uma tabulação.
+- Excluir o parágrafo.
+- Criar automaticamente um sumário.
+- Fechar o documento.
+
+Explicação: Tab no início do parágrafo aplica recuo ou tabulação.
+
+--------------------------------------------------
+
+### Q66. [multipla_escolha] (avancado)
+Módulo: 2. Layout e Estrutura
+Lição: Página e layout II
+
+A opção Kerning no Word está relacionada:
+
+Alternativas:
+- À organização das páginas.
+- À criação de tabelas.
+- [CORRETA] Ao ajuste do espaçamento entre determinados pares de caracteres.
+- À revisão ortográfica.
+
+Explicação: Kerning ajusta o espaçamento entre pares específicos de caracteres.
+
+--------------------------------------------------
+
+### Q67. [multipla_escolha] (avancado)
+Módulo: 2. Layout e Estrutura
+Lição: Página e layout II
+
+Em um documento com várias seções, a opção “Vincular ao Anterior” em um cabeçalho significa que:
+
+Alternativas:
+- O cabeçalho será automaticamente excluído da seção atual.
+- [CORRETA] O cabeçalho da seção atual manterá a ligação de conteúdo e formatação com o da seção anterior.
+- O cabeçalho será vinculado ao rodapé da seção anterior.
+- O documento será vinculado automaticamente a outro arquivo.
+
+Explicação: Vincular ao Anterior mantém o cabeçalho ligado ao da seção anterior.
+
+--------------------------------------------------
+
+### Q68. [multipla_escolha] (avancado)
+Módulo: 2. Layout e Estrutura
+Lição: Página e layout II
+
+No recurso Controlar Alterações, a opção de aceitar uma alteração:
+
+Alternativas:
+- [CORRETA] Incorpora a alteração ao documento e deixa de exibi-la como uma alteração pendente.
+- Exclui automaticamente o documento original.
+- Rejeita todas as demais alterações.
+- Bloqueia o documento contra futuras modificações.
+
+Explicação: Aceitar incorpora a mudança e remove o status de alteração pendente.
+
+--------------------------------------------------
+
+### Q69. [multipla_escolha] (avancado)
+Módulo: 2. Layout e Estrutura
+Lição: Página e layout II
+
+A função Comparar Documentos permite:
+
+Alternativas:
+- Comparar apenas imagens inseridas no documento.
+- Comparar automaticamente dois arquivos quanto ao tamanho físico.
+- [CORRETA] Identificar diferenças entre duas versões de um documento.
+- Unificar obrigatoriamente os dois documentos.
+
+Explicação: Comparar Documentos mostra diferenças entre duas versões.
+
+--------------------------------------------------
+
+### Q70. [multipla_escolha] (intermediario)
+Módulo: 2. Layout e Estrutura
+Lição: Página e layout II
+
+O Microsoft Word é muito utilizado em praticamente qualquer ambiente que precise criar, editar e organizar documentos de texto. Os principais lugares são: escritório, órgãos públicos, empresas, escolas, universidades e hospitais.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Verdadeiro. O Word é usado em escritórios, escolas, hospitais etc.
+
+--------------------------------------------------
+
+### Q71. [complete_lacuna] (avancado)
+Módulo: 2. Layout e Estrutura
+Lição: Estrutura do documento I
+
+Proteger com _____ restringe acesso ou alterações no documento.
+
+Alternativas:
+- [CORRETA] senha
+- zoom
+- estilo
+- sumário
+
+Explicação: Arquivo → Informações → Proteger Documento.
+
+--------------------------------------------------
+
+### Q72. [complete_lacuna] (avancado)
+Módulo: 2. Layout e Estrutura
+Lição: Estrutura do documento I
+
+A opção Diferente na _____ página permite cabeçalho distinto na capa.
+
+Alternativas:
+- [CORRETA] primeira
+- última
+- ímpares
+- pares
+
+Explicação: Cabeçalho e Rodapé → Diferente na primeira página.
+
+--------------------------------------------------
+
+### Q73. [complete_lacuna] (avancado)
+Módulo: 2. Layout e Estrutura
+Lição: Estrutura do documento I
+
+Para refrescar o sumário automático, é preciso _____ o campo.
+
+Alternativas:
+- [CORRETA] atualizar
+- excluir
+- imprimir
+- proteger
+
+Explicação: Clique direito no sumário → Atualizar campo.
+
+--------------------------------------------------
+
+### Q74. [complete_lacuna] (avancado)
+Módulo: 2. Layout e Estrutura
+Lição: Estrutura do documento I
+
+Inspecionar _____ ajuda a achar informações ocultas no arquivo.
+
+Alternativas:
+- [CORRETA] Documento
+- Hardware
+- Windows
+- Navegador
+
+Explicação: Arquivo → Informações → Verificar Problemas → Inspecionar.
+
+--------------------------------------------------
+
+### Q75. [complete_lacuna] (intermediario)
+Módulo: 2. Layout e Estrutura
+Lição: Estrutura do documento I
+
+As propriedades do documento podem mostrar autor e _____ do arquivo.
+
+Alternativas:
+- [CORRETA] título
+- processador
+- placa de vídeo
+- antivírus
+
+Explicação: Metadados: autor, título, assuntos etc.
+
+--------------------------------------------------
+
+### Q76. [complete_lacuna] (intermediario)
+Módulo: 2. Layout e Estrutura
+Lição: Estrutura do documento II
+
+Ignorar _____ na ortografia ignora todas as ocorrências da palavra.
+
+Alternativas:
+- [CORRETA] Tudo
+- Uma
+- Página
+- Arquivo
+
+Explicação: Ignorar = uma vez; Ignorar Tudo = todas nesta revisão.
+
+--------------------------------------------------
+
+### Q77. [complete_lacuna] (avancado)
+Módulo: 2. Layout e Estrutura
+Lição: Estrutura do documento II
+
+Referências _____ ligam a títulos, figuras ou tabelas do documento.
+
+Alternativas:
+- [CORRETA] Cruzadas
+- Externas
+- Ocultas
+- Temporárias
+
+Explicação: Inserir → Referência Cruzada.
+
+--------------------------------------------------
+
+### Q78. [complete_lacuna] (intermediario)
+Módulo: 2. Layout e Estrutura
+Lição: Estrutura do documento II
+
+O Painel de _____ permite navegar por títulos e páginas no Word.
+
+Alternativas:
+- [CORRETA] Navegação
+- Transferência
+- Revisão
+- Impressão
+
+Explicação: Ctrl+F ou Exibir → Painel de Navegação.
+
+--------------------------------------------------
+
+### Q79. [complete_lacuna] (intermediario)
+Módulo: 2. Layout e Estrutura
+Lição: Estrutura do documento II
+
+Com marcas de formatação ativas, o símbolo ¶ representa uma marca de _____.
+
+Alternativas:
+- [CORRETA] parágrafo
+- página
+- imagem
+- comentário
+
+Explicação: ¶ = fim/marca de parágrafo.
+
+--------------------------------------------------
+
+### Q80. [resposta_digitada] (basico)
+Módulo: 2. Layout e Estrutura
+Lição: Estrutura do documento II
+
+A tecla _____ no início do parágrafo pode aplicar recuo de primeira linha.
+
+Alternativas:
+- [CORRETA] Tab
+
+Explicação: Tab = tabulação/recuo; melhor ainda usar régua/estilo.
+
+--------------------------------------------------
+
+### Q81. [complete_lacuna] (avancado)
+Módulo: 2. Layout e Estrutura
+Lição: Elementos visuais I
+
+Kerning no Word ajusta o _____ entre pares de caracteres.
+
+Alternativas:
+- [CORRETA] espaçamento
+- zoom
+- sumário
+- cabeçalho
+
+Explicação: Tipografia: aproxima/afasta pares como AV, To.
+
+--------------------------------------------------
+
+### Q82. [complete_lacuna] (avancado)
+Módulo: 2. Layout e Estrutura
+Lição: Elementos visuais I
+
+Vincular ao _____ no cabeçalho liga a seção atual à seção anterior.
+
+Alternativas:
+- [CORRETA] Anterior
+- Próximo
+- Sumário
+- Rodapé
+
+Explicação: Desative para cabeçalhos diferentes por seção.
+
+--------------------------------------------------
+
+### Q83. [complete_lacuna] (avancado)
+Módulo: 2. Layout e Estrutura
+Lição: Elementos visuais I
+
+Aceitar uma alteração _____ a mudança ao documento final.
+
+Alternativas:
+- [CORRETA] incorpora
+- exclui
+- esconde
+- imprime
+
+Explicação: Revisão → Aceitar (ou rejeitar).
+
+--------------------------------------------------
+
+### Q84. [complete_lacuna] (avancado)
+Módulo: 2. Layout e Estrutura
+Lição: Elementos visuais I
+
+Comparar Documentos identifica _____ entre duas versões do arquivo.
+
+Alternativas:
+- [CORRETA] diferenças
+- vírus
+- fontes do sistema
+- drivers
+
+Explicação: Revisão → Comparar.
+
+--------------------------------------------------
+
+### Q85. [resposta_digitada] (basico)
+Módulo: 2. Layout e Estrutura
+Lição: Elementos visuais I
+
+O Microsoft _____ é amplamente usado para criar e editar documentos de texto.
+
+Alternativas:
+- [CORRETA] Word
+
+Explicação: Word = editor de texto do Office.
+
+--------------------------------------------------
+
+### Q86. [ordenacao_blocos] (avancado)
+Módulo: 2. Layout e Estrutura
+Lição: Elementos visuais II
+
+Ordene para proteger o documento:
+
+Blocos (ordem correta):
+- (1) Arquivo → Informações
+- (2) Proteger Documento
+- (3) Definir a senha
+
+Explicação: Arquivo → proteger → senha.
+
+--------------------------------------------------
+
+### Q87. [ordenacao_blocos] (avancado)
+Módulo: 2. Layout e Estrutura
+Lição: Elementos visuais II
+
+Ordene para cabeçalho diferente na capa:
+
+Blocos (ordem correta):
+- (1) Abrir Cabeçalho e Rodapé
+- (2) Marcar Diferente na primeira página
+- (3) Editar o cabeçalho da capa
+
+Explicação: Abrir → marcar → editar capa.
+
+--------------------------------------------------
+
+### Q88. [ordenacao_blocos] (avancado)
+Módulo: 2. Layout e Estrutura
+Lição: Elementos visuais II
+
+Ordene para atualizar o sumário:
+
+Blocos (ordem correta):
+- (1) Alterar títulos no documento
+- (2) Clicar no sumário
+- (3) Atualizar o campo
+
+Explicação: Editar → clicar → atualizar.
+
+--------------------------------------------------
+
+### Q89. [ordenacao_blocos] (avancado)
+Módulo: 2. Layout e Estrutura
+Lição: Elementos visuais II
+
+Ordene a inspeção do documento:
+
+Blocos (ordem correta):
+- (1) Arquivo → Informações
+- (2) Inspecionar Documento
+- (3) Remover dados indesejados
+
+Explicação: Informações → inspecionar → limpar.
+
+--------------------------------------------------
+
+### Q90. [resposta_digitada] (basico)
+Módulo: 2. Layout e Estrutura
+Lição: Elementos visuais II
+
+Cite um exemplo de propriedade do documento (ex.: autor).
+
+Alternativas:
+- [CORRETA] autor
+
+Explicação: Autor + título + metadados.
+
+--------------------------------------------------
+
+### Q91. [ordenacao_blocos] (intermediario)
+Módulo: 2. Layout e Estrutura
+Lição: Tabelas e dados
+
+Ordene o uso de Ignorar Tudo:
+
+Blocos (ordem correta):
+- (1) Ortografia marca a palavra
+- (2) Escolher Ignorar Tudo
+- (3) Demais ocorrências são puladas
+
+Explicação: Marca → Ignorar Tudo → segue.
+
+--------------------------------------------------
+
+### Q92. [ordenacao_blocos] (avancado)
+Módulo: 2. Layout e Estrutura
+Lição: Tabelas e dados
+
+Ordene para criar uma referência cruzada:
+
+Blocos (ordem correta):
+- (1) Posicionar o cursor
+- (2) Inserir Referência Cruzada
+- (3) Escolher o elemento alvo
+
+Explicação: Cursor → inserir → escolher alvo.
+
+--------------------------------------------------
+
+### Q93. [ordenacao_blocos] (intermediario)
+Módulo: 2. Layout e Estrutura
+Lição: Tabelas e dados
+
+Ordene o uso do Painel de Navegação:
+
+Blocos (ordem correta):
+- (1) Abrir o Painel de Navegação
+- (2) Clicar em um título
+- (3) O Word salta para o trecho
+
+Explicação: Abrir → clicar título → ir ao trecho.
+
+--------------------------------------------------
+
+### Q94. [ordenacao_blocos] (intermediario)
+Módulo: 2. Layout e Estrutura
+Lição: Tabelas e dados
+
+Ordene para ver a marca ¶:
+
+Blocos (ordem correta):
+- (1) Ativar Mostrar/Ocultar ¶
+- (2) Ver símbolos de formatação
+- (3) Identificar a marca de parágrafo
+
+Explicação: Mostrar ¶ → ver → identificar.
+
+--------------------------------------------------
+
+### Q95. [ordenacao_blocos] (basico)
+Módulo: 2. Layout e Estrutura
+Lição: Tabelas e dados
+
+Ordene o efeito do Tab no parágrafo:
+
+Blocos (ordem correta):
+- (1) Cursor no início do parágrafo
+- (2) Pressionar Tab
+- (3) Recuo ou tabulação aplicada
+
+Explicação: Início → Tab → recuo.
+
+--------------------------------------------------
+
+### Q96. [resposta_digitada] (basico)
+Módulo: 2. Layout e Estrutura
+Lição: Modelos e padrões
+
+Kerning no Word ajusta o espaco entre o que?
+
+Alternativas:
+- [CORRETA] caracteres
+
+Explicação: Selecionar → fonte avançada → kerning.
+
+--------------------------------------------------
+
+### Q97. [resposta_digitada] (basico)
+Módulo: 2. Layout e Estrutura
+Lição: Modelos e padrões
+
+Vincular ao Anterior no cabecalho liga a secao atual a qual secao?
+
+Alternativas:
+- [CORRETA] anterior
+
+Explicação: Seções → cabeçalho → vínculo.
+
+--------------------------------------------------
+
+### Q98. [ordenacao_blocos] (avancado)
+Módulo: 2. Layout e Estrutura
+Lição: Modelos e padrões
+
+Ordene ao aceitar uma alteração:
+
+Blocos (ordem correta):
+- (1) Ver a marcação da alteração
+- (2) Clicar em Aceitar
+- (3) Mudança deixa de ser pendente
+
+Explicação: Ver → Aceitar → incorporada.
+
+--------------------------------------------------
+
+### Q99. [ordenacao_blocos] (avancado)
+Módulo: 2. Layout e Estrutura
+Lição: Modelos e padrões
+
+Ordene para comparar dois documentos:
+
+Blocos (ordem correta):
+- (1) Abrir Comparar Documentos
+- (2) Escolher original e revisado
+- (3) Analisar as diferenças
+
+Explicação: Abrir → escolher → analisar.
+
+--------------------------------------------------
+
+### Q100. [resposta_digitada] (basico)
+Módulo: 2. Layout e Estrutura
+Lição: Modelos e padrões
+
+Cite um tipo de ambiente em que o Word e muito usado (ex.: escritorio).
+
+Alternativas:
+- [CORRETA] escritorio
+
+Explicação: Uso transversal em vários setores.
+
+--------------------------------------------------
+
+### Q101. [multipla_escolha] (basico)
+Módulo: 2. Layout e Estrutura
+Lição: Ferramentas de edição
+
+O Word é o software mais popular de edição de texto para Computadores Pessoais.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Verdadeiro. O Word é o editor de texto mais popular em PCs.
+
+--------------------------------------------------
+
+### Q102. [multipla_escolha] (basico)
+Módulo: 2. Layout e Estrutura
+Lição: Ferramentas de edição
+
+A extensão padrão dos documentos atuais do Word é:
+
+Alternativas:
+- .jpg
+- .xlsx
+- .pptx
+- [CORRETA] .docx
+
+Explicação: A extensão padrão atual é .docx.
+
+--------------------------------------------------
+
+### Q103. [multipla_escolha] (basico)
+Módulo: 2. Layout e Estrutura
+Lição: Ferramentas de edição
+
+O recurso de verificação ortográfica ajuda a:
+
+Alternativas:
+- [CORRETA] Identificar possíveis erros de ortografia
+- Criar apresentações
+- Editar vídeos
+- Alterar o sistema operacional
+
+Explicação: Verificação ortográfica ajuda a identificar possíveis erros de escrita.
+
+--------------------------------------------------
+
+### Q104. [multipla_escolha] (avancado)
+Módulo: 2. Layout e Estrutura
+Lição: Ferramentas de edição
+
+No Word, a opção “Modo de Exibição Protegido” pode ser utilizada para:
+
+Alternativas:
+- Impedir qualquer tipo de impressão.
+- [CORRETA] Aumentar a segurança ao abrir arquivos provenientes de locais potencialmente não confiáveis.
+- Aumentar automaticamente o tamanho da fonte.
+- Criar cópias de segurança do documento.
+
+Explicação: Modo de Exibição Protegido aumenta segurança ao abrir arquivos duvidosos.
+
+--------------------------------------------------
+
+### Q105. [multipla_escolha] (avancado)
+Módulo: 2. Layout e Estrutura
+Lição: Ferramentas de edição
+
+No Word, o comando “Atualizar Campo” pode ser utilizado para:
+
+Alternativas:
+- [CORRETA] Atualizar informações dinâmicas inseridas no documento.
+- Atualizar a versão do Microsoft Word.
+- Atualizar o sistema operacional.
+- Atualizar automaticamente todos os programas do computador.
+
+Explicação: Atualizar Campo refresca informações dinâmicas (sumário, datas, refs).
+
+--------------------------------------------------
+
+### Q106. [multipla_escolha] (basico)
+Módulo: 2. Layout e Estrutura
+Lição: Revisão rápida - módulo 2
+
+Para que serve o Microsoft Word?
+
+Alternativas:
+- [CORRETA] Criar e formatar documentos de texto
+- Apenas cria slides e animacoes, como o PowerPoint
+- Serve so para editar planilhas e graficos financeiros
+- E um antivirus que protege arquivos .docx
+
+Explicação: O Word é um editor de texto usado para criar, formatar e aprimorar documentos.
+
+--------------------------------------------------
+
+### Q107. [verdadeiro_falso] (basico)
+Módulo: 2. Layout e Estrutura
+Lição: Revisão rápida - módulo 2
+
+No Word, as ferramentas ficam agrupadas em GUIAS (como Página Inicial e Inserir).
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: As guias organizam os comandos por função no Word.
+
+--------------------------------------------------
+
+### Q108. [multipla_escolha] (intermediario)
+Módulo: 2. Layout e Estrutura
+Lição: Revisão rápida - módulo 2
+
+Qual destes é uma alternativa GRATUITA ao Microsoft Word?
+
+Alternativas:
+- [CORRETA] LibreOffice Writer
+- Adobe Photoshop
+- Windows 11
+- Microsoft Excel
+
+Explicação: O LibreOffice Writer e o Google Docs são alternativas gratuitas ao Word.
+
+--------------------------------------------------
+
+### Q109. [verdadeiro_falso] (intermediario)
+Módulo: 2. Layout e Estrutura
+Lição: Revisão rápida - módulo 2
+
+Formatar um texto significa apenas digitar palavras.
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: Formatar é mudar a aparência: fonte, cor, tamanho, alinhamento, etc.
+
+--------------------------------------------------
+
+### Q110. [multipla_escolha] (avancado)
+Módulo: 2. Layout e Estrutura
+Lição: Revisão rápida - módulo 2
+
+Qual atalho serve para SALVAR um documento no Word?
+
+Alternativas:
+- [CORRETA] Ctrl + B
+- Ctrl + P
+- Ctrl + C
+- Ctrl + W
+
+Explicação: Ctrl + B (ou F12) salva o documento no Word em português.
+
+--------------------------------------------------
+
+### Q111. [resposta_digitada] (basico)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Revisão e segurança I
+
+O controle de _____ permite aumentar ou diminuir a visualização da folha.
+
+Alternativas:
+- [CORRETA] Zoom
+
+Explicação: O Zoom controla o tamanho da visualização do documento na tela.
+
+--------------------------------------------------
+
+### Q112. [multipla_escolha] (intermediario)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Revisão e segurança I
+
+Qual comando gera automaticamente parágrafos de texto para teste?
+
+Alternativas:
+- [CORRETA] =RAND()
+- =TEXTO()
+- =WORD()
+- =TESTE()
+
+Explicação: O comando =RAND() insere parágrafos de texto de exemplo no Word.
+
+--------------------------------------------------
+
+### Q113. [multipla_escolha] (basico)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Revisão e segurança I
+
+Qual atalho aplica NEGRITO no texto selecionado?
+
+Alternativas:
+- [CORRETA] Ctrl + N
+- [CORRETA] Ctrl + B
+- Ctrl + I
+- Alt + B
+
+Explicação: No Word em português, Ctrl+N (Negrito) e Ctrl+B (Bold) aplicam negrito. Vale Control N, Ctrl+N, Ctrl + B…
+
+--------------------------------------------------
+
+### Q114. [verdadeiro_falso] (basico)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Revisão e segurança I
+
+Os quatro tipos de alinhamento de texto são: esquerda, direita, centralizado e justificar.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Esses são os quatro alinhamentos disponíveis no Word.
+
+--------------------------------------------------
+
+### Q115. [multipla_escolha] (intermediario)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Revisão e segurança I
+
+O tamanho da letra de um documento também é chamado de:
+
+Alternativas:
+- [CORRETA] Corpo da fonte
+- Estilo da fonte
+- Cor da fonte
+- Alinhamento
+
+Explicação: O tamanho da letra é chamado de "corpo da fonte"; o padrão é 11.
+
+--------------------------------------------------
+
+### Q116. [complete_lacuna] (basico)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Revisão e segurança II
+
+O Word é o software mais popular de edição de _____ em PCs.
+
+Alternativas:
+- [CORRETA] texto
+- vídeo
+- áudio
+- planilha
+
+Explicação: Editor de texto para computadores pessoais.
+
+--------------------------------------------------
+
+### Q117. [resposta_digitada] (basico)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Revisão e segurança II
+
+A extensão padrão dos documentos atuais do Word é _____.
+
+Alternativas:
+- [CORRETA] .docx
+
+Explicação: .doc era o legado; .docx é o padrão atual.
+
+--------------------------------------------------
+
+### Q118. [resposta_digitada] (basico)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Revisão e segurança II
+
+A verificação _____ ajuda a identificar possíveis erros de escrita.
+
+Alternativas:
+- [CORRETA] ortográfica
+
+Explicação: Sublinha em vermelho/azul possíveis problemas.
+
+--------------------------------------------------
+
+### Q119. [complete_lacuna] (avancado)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Revisão e segurança II
+
+O Modo de Exibição _____ reduz riscos ao abrir arquivos de locais não confiáveis.
+
+Alternativas:
+- [CORRETA] Protegido
+- Paisagem
+- Leitura
+- Rascunho
+
+Explicação: Arquivo abre com edição limitada até confiar.
+
+--------------------------------------------------
+
+### Q120. [complete_lacuna] (avancado)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Revisão e segurança II
+
+Atualizar _____ refresca informações dinâmicas do documento.
+
+Alternativas:
+- [CORRETA] Campo
+- Windows
+- Office
+- Driver
+
+Explicação: F9 ou clique direito → Atualizar campo.
+
+--------------------------------------------------
+
+### Q121. [verdadeiro_falso] (intermediario)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Referências e navegação I
+
+O atalho Ctrl + I aplica o estilo itálico no texto.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Ctrl + I deixa o texto em itálico.
+
+--------------------------------------------------
+
+### Q122. [multipla_escolha] (avancado)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Referências e navegação I
+
+Qual atalho seleciona TODO o texto do documento?
+
+Alternativas:
+- [CORRETA] Ctrl + T
+- Ctrl + A
+- Ctrl + S
+- Ctrl + E
+
+Explicação: Ctrl + T seleciona todo o texto no Word em português.
+
+--------------------------------------------------
+
+### Q123. [multipla_escolha] (basico)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Referências e navegação I
+
+Em qual guia ficam as opções de configuração de página, margens e orientação?
+
+Alternativas:
+- [CORRETA] Layout
+- Página Inicial
+- Revisão
+- Exibir
+
+Explicação: As opções de página ficam na guia Layout.
+
+--------------------------------------------------
+
+### Q124. [verdadeiro_falso] (basico)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Referências e navegação I
+
+As duas orientações de página possíveis são Retrato e Paisagem.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Retrato (vertical) e Paisagem (horizontal) são as orientações disponíveis.
+
+--------------------------------------------------
+
+### Q125. [multipla_escolha] (intermediario)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Referências e navegação I
+
+O que são as margens de um documento?
+
+Alternativas:
+- [CORRETA] Os espaços em branco ao redor do conteúdo
+- A cor de fundo da página
+- O número de páginas
+- O tipo de fonte usada
+
+Explicação: As margens são os espaços em branco ao redor do conteúdo da página.
+
+--------------------------------------------------
+
+### Q126. [multipla_escolha] (intermediario)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Referências e navegação II
+
+Em qual guia encontramos as opções de Cabeçalho e Rodapé?
+
+Alternativas:
+- [CORRETA] Inserir
+- Layout
+- Design
+- Correspondências
+
+Explicação: Cabeçalho e Rodapé ficam na guia Inserir.
+
+--------------------------------------------------
+
+### Q127. [verdadeiro_falso] (avancado)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Referências e navegação II
+
+O atalho Ctrl + P abre as opções de impressão do documento.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Ctrl + P abre a tela de impressão no Word.
+
+--------------------------------------------------
+
+### Q128. [multipla_escolha] (basico)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Referências e navegação II
+
+O recurso de COLUNAS no Word permite organizar o texto como em:
+
+Alternativas:
+- [CORRETA] Um jornal
+- Uma planilha
+- Um vídeo
+- Um e-mail
+
+Explicação: As colunas organizam o texto como em um jornal, em duas ou mais divisões.
+
+--------------------------------------------------
+
+### Q129. [verdadeiro_falso] (basico)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Referências e navegação II
+
+A letra capitular é uma letra maiúscula grande no início de um parágrafo, usada como decoração.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: A capitular é uma letra grande decorativa que inicia o parágrafo.
+
+--------------------------------------------------
+
+### Q130. [multipla_escolha] (intermediario)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Referências e navegação II
+
+Em qual guia ficam as opções de Bordas de Página e Cor da Página?
+
+Alternativas:
+- [CORRETA] Design
+- Página Inicial
+- Referências
+- Revisão
+
+Explicação: Bordas de Página e Cor da Página ficam na guia Design.
+
+--------------------------------------------------
+
+### Q131. [resposta_digitada] (basico)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Colaboração no documento
+
+O Word e o software mais popular de edicao de qual tipo de conteudo?
+
+Alternativas:
+- [CORRETA] texto
+
+Explicação: Editor → popular → cotidiano.
+
+--------------------------------------------------
+
+### Q132. [resposta_digitada] (basico)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Colaboração no documento
+
+Qual a extensao padrao dos documentos atuais do Word?
+
+Alternativas:
+- [CORRETA] .docx
+
+Explicação: Word → documento → .docx.
+
+--------------------------------------------------
+
+### Q133. [ordenacao_blocos] (basico)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Colaboração no documento
+
+Ordene o fluxo da verificação ortográfica:
+
+Blocos (ordem correta):
+- (1) Word marca a palavra suspeita
+- (2) Revisar sugestões
+- (3) Corrigir ou ignorar
+
+Explicação: Marca → revisar → decidir.
+
+--------------------------------------------------
+
+### Q134. [ordenacao_blocos] (avancado)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Colaboração no documento
+
+Ordene o papel do Modo Protegido:
+
+Blocos (ordem correta):
+- (1) Abrir arquivo de origem duvidosa
+- (2) Word usa Modo Protegido
+- (3) Habilitar edição só se confiar
+
+Explicação: Abrir → proteger → liberar se seguro.
+
+--------------------------------------------------
+
+### Q135. [ordenacao_blocos] (avancado)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Colaboração no documento
+
+Ordene para atualizar um campo:
+
+Blocos (ordem correta):
+- (1) Selecionar o campo
+- (2) Escolher Atualizar Campo
+- (3) Valores dinâmicos são recalculados
+
+Explicação: Selecionar → atualizar → novo valor.
+
+--------------------------------------------------
+
+### Q136. [multipla_escolha] (intermediario)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Verificação e proteção
+
+Em qual guia encontramos a opção para inserir a letra capitular?
+
+Alternativas:
+- [CORRETA] Inserir
+- Layout
+- Exibir
+- Design
+
+Explicação: A letra capitular fica na guia Inserir.
+
+--------------------------------------------------
+
+### Q137. [verdadeiro_falso] (avancado)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Verificação e proteção
+
+No Word só é possível usar bordas de linha simples, sem desenhos.
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: O Word oferece bordas artísticas com desenhos, além das simples.
+
+--------------------------------------------------
+
+### Q138. [multipla_escolha] (basico)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Verificação e proteção
+
+Como se chama cada "quadradinho" de uma tabela (cruzamento de linha e coluna)?
+
+Alternativas:
+- [CORRETA] Célula
+- Linha
+- Coluna
+- Margem
+
+Explicação: Cada quadradinho da tabela é chamado de célula.
+
+--------------------------------------------------
+
+### Q139. [verdadeiro_falso] (intermediario)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Verificação e proteção
+
+As tabelas são formadas por linhas (horizontais) e colunas (verticais).
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Linhas são horizontais e colunas são verticais.
+
+--------------------------------------------------
+
+### Q140. [multipla_escolha] (intermediario)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Verificação e proteção
+
+Em qual guia encontramos a opção de inserir tabelas e gráficos?
+
+Alternativas:
+- [CORRETA] Inserir
+- Layout
+- Revisão
+- Exibir
+
+Explicação: Tabelas e gráficos ficam na guia Inserir.
+
+--------------------------------------------------
+
+### Q141. [multipla_escolha] (intermediario)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Campos e atualização
+
+Para que servem os gráficos em um documento?
+
+Alternativas:
+- [CORRETA] Representar dados de forma visual e fácil de entender
+- Deixar o documento mais pesado
+- Substituir o texto por imagens
+- Apagar as tabelas
+
+Explicação: Gráficos transformam números em imagens, facilitando a interpretação dos dados.
+
+--------------------------------------------------
+
+### Q142. [verdadeiro_falso] (avancado)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Campos e atualização
+
+Unir duas ou mais células de uma tabela em uma só é chamado de "mesclar células".
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Mesclar células junta várias células em uma única.
+
+--------------------------------------------------
+
+### Q143. [multipla_escolha] (basico)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Campos e atualização
+
+O que são os MODELOS de documento do Word?
+
+Alternativas:
+- [CORRETA] Documentos pré-formatados prontos para editar
+- Um tipo de vírus
+- Peças do computador
+- Modelos de impressora
+
+Explicação: Modelos são documentos pré-formatados (cartas, currículos, etc.) prontos para editar.
+
+--------------------------------------------------
+
+### Q144. [verdadeiro_falso] (intermediario)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Campos e atualização
+
+É possível criar um currículo no Word usando um modelo pronto.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: O Word oferece modelos de currículo prontos para personalizar.
+
+--------------------------------------------------
+
+### Q145. [multipla_escolha] (intermediario)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Campos e atualização
+
+Quais são as duas fontes recomendadas pelas normas da ABNT para trabalhos acadêmicos?
+
+Alternativas:
+- [CORRETA] Arial e Times New Roman
+- Comic Sans e Impact
+- Algerian e Tahoma
+- Courier New e Georgia
+
+Explicação: A ABNT recomenda as fontes Arial ou Times New Roman, tamanho 12.
+
+--------------------------------------------------
+
+### Q146. [multipla_escolha] (intermediario)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Consolidação
+
+Em qual guia encontramos a opção de criar um Sumário automático?
+
+Alternativas:
+- [CORRETA] Referências
+- Inserir
+- Design
+- Layout
+
+Explicação: O Sumário fica na guia Referências.
+
+--------------------------------------------------
+
+### Q147. [verdadeiro_falso] (avancado)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Consolidação
+
+Em um currículo, é correto mentir sobre habilidades e experiências.
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: Nunca minta no currículo; isso pode ser descoberto na entrevista.
+
+--------------------------------------------------
+
+### Q148. [complete_lacuna] (avancado)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Consolidação
+
+Para proteger um documento com senha, acessamos as opções de _____ do arquivo.
+
+Alternativas:
+- [CORRETA] Segurança
+- Design
+- Revisão
+- Exibir
+
+Explicação: A proteção por senha fica nas opções de Segurança/Proteção do arquivo (Arquivo → Informações).
+
+--------------------------------------------------
+
+### Q149. [multipla_escolha] (basico)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Consolidação
+
+Qual atalho aplica SUBLINHADO no texto selecionado?
+
+Alternativas:
+- [CORRETA] Ctrl + S
+- Ctrl + N
+- Ctrl + I
+- Ctrl + P
+
+Explicação: Ctrl + S aplica sublinhado no Word em português.
+
+--------------------------------------------------
+
+### Q150. [verdadeiro_falso] (basico)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Consolidação
+
+O alinhamento JUSTIFICADO deixa o texto alinhado nas duas margens (esquerda e direita).
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Justificar alinha o texto em ambas as margens, deixando-o "reto" dos dois lados.
+
+--------------------------------------------------
+
+### Q151. [multipla_escolha] (intermediario)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Desafio Final: Word e ABNT
+
+Para inserir uma tabela de 3 colunas e 10 linhas, devemos ir à guia:
+
+Alternativas:
+- [CORRETA] Inserir
+- Layout
+- Design
+- Revisão
+
+Explicação: Inserir > Tabela permite definir o número de colunas e linhas.
+
+--------------------------------------------------
+
+### Q152. [verdadeiro_falso] (intermediario)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Desafio Final: Word e ABNT
+
+Segundo a ABNT, as margens superior e esquerda devem ser de 3 cm.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: A ABNT define 3 cm para margens superior e esquerda, e 2 cm para inferior e direita.
+
+--------------------------------------------------
+
+### Q153. [multipla_escolha] (intermediario)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Desafio Final: Word e ABNT
+
+Qual recurso permite criar um link clicável para um site dentro do documento?
+
+Alternativas:
+- [CORRETA] Hiperlink
+- Sumário
+- Capitular
+- Rodapé
+
+Explicação: O hiperlink cria uma conexão clicável para sites, e-mails ou outras partes do documento.
+
+--------------------------------------------------
+
+### Q154. [verdadeiro_falso] (avancado)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Desafio Final: Word e ABNT
+
+O atalho Ctrl + ] aumenta o tamanho da fonte do texto selecionado.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Ctrl + ] aumenta e Ctrl + [ diminui o tamanho da fonte.
+
+--------------------------------------------------
+
+### Q155. [multipla_escolha] (avancado)
+Módulo: 3. Recursos Avançados e ABNT
+Lição: Desafio Final: Word e ABNT
+
+Para um documento ABNT, qual o espaçamento entre linhas recomendado?
+
+Alternativas:
+- [CORRETA] 1,5
+- 3,0
+- 0,5
+- 5,0
+
+Explicação: A ABNT recomenda espaçamento de 1,5 entre as linhas do texto.
+
+--------------------------------------------------
+
+### Q156. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Word
+Lição: Editor e formatação
+
+Sobre os hiperlinks no Word, marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] Podem direcionar o usuário para uma página da internet.
+- [CORRETA] Permitem criar links para endereços de e-mail.
+- São utilizados apenas para alterar a cor do texto.
+- [CORRETA] Também podem levar a outra parte do mesmo documento.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: Podem direcionar o usuário para uma página da internet. | Permitem criar links para endereços de e-mail. | Também podem levar a outra parte do mesmo documento.
+
+--------------------------------------------------
+
+### Q157. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Word
+Lição: Editor e formatação
+
+Sobre o Microsoft Word, marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] O Microsoft Word é um editor de textos.
+- [CORRETA] Permite criar cartas, currículos e documentos.
+- É utilizado principalmente para criar planilhas eletrônicas.
+- [CORRETA] Possui ferramentas de formatação de texto.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: O Microsoft Word é um editor de textos. | Permite criar cartas, currículos e documentos. | Possui ferramentas de formatação de texto.
+
+--------------------------------------------------
+
+### Q158. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Word
+Lição: Editor e formatação
+
+Sobre a guia Página Inicial, marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] Permite alterar o tipo da fonte.
+- É utilizada para inserir gráficos estatísticos automaticamente.
+- [CORRETA] Permite alterar o tamanho da fonte.
+- [CORRETA] Contém opções básicas de formatação de texto.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: Permite alterar o tipo da fonte. | Permite alterar o tamanho da fonte. | Contém opções básicas de formatação de texto.
+
+--------------------------------------------------
+
+### Q159. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Word
+Lição: Editor e formatação
+
+Sobre o Zoom do Word, marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] O Zoom altera apenas a visualização do documento.
+- [CORRETA] Aumenta ou diminui o tamanho com que a página é exibida.
+- Modifica permanentemente o tamanho da fonte do texto.
+- [CORRETA] Pode facilitar a leitura de documentos.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: O Zoom altera apenas a visualização do documento. | Aumenta ou diminui o tamanho com que a página é exibida. | Pode facilitar a leitura de documentos.
+
+--------------------------------------------------
+
+### Q160. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Word
+Lição: Editor e formatação
+
+Sobre os modelos do Word, marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] O Word oferece modelos prontos para currículos.
+- [CORRETA] Os modelos ajudam na criação de documentos com aparência profissional.
+- Os modelos existem apenas na versão para celular.
+- [CORRETA] É possível editar um modelo depois de escolhê-lo.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: O Word oferece modelos prontos para currículos. | Os modelos ajudam na criação de documentos com aparência profissional. | É possível editar um modelo depois de escolhê-lo.
+
+--------------------------------------------------
+
+### Q161. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Word
+Lição: Página e layout
+
+Sobre o alinhamento de textos, marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] Um título pode ser centralizado utilizando o alinhamento de parágrafo.
+- [CORRETA] O alinhamento central posiciona o texto no meio da linha.
+- O alinhamento central apaga os recuos do documento.
+- O alinhamento central altera automaticamente a cor da fonte.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: Um título pode ser centralizado utilizando o alinhamento de parágrafo. | O alinhamento central posiciona o texto no meio da linha.
+
+--------------------------------------------------
+
+### Q162. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Word
+Lição: Página e layout
+
+Sobre o comando =RAND(), marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] O comando =RAND() gera texto de exemplo no Word.
+- [CORRETA] É útil para testar formatações do documento.
+- O comando =RAND() cria gráficos automaticamente.
+- O comando =RAND() é utilizado apenas no Excel.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: O comando =RAND() gera texto de exemplo no Word. | É útil para testar formatações do documento.
+
+--------------------------------------------------
+
+### Q163. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Word
+Lição: Página e layout
+
+Sobre a orientação Paisagem, marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] Deixa a página na posição horizontal.
+- [CORRETA] É útil para tabelas e imagens largas.
+- É a orientação padrão de todos os documentos do Word.
+- [CORRETA] Pode ser alterada na configuração da página.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: Deixa a página na posição horizontal. | É útil para tabelas e imagens largas. | Pode ser alterada na configuração da página.
+
+--------------------------------------------------
+
+### Q164. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Word
+Lição: Página e layout
+
+Sobre as margens, marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] As margens são os espaços em branco ao redor do texto.
+- [CORRETA] Podem ser personalizadas pelo usuário.
+- São utilizadas apenas para inserir imagens.
+- Não podem ser modificadas após criar o documento.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: As margens são os espaços em branco ao redor do texto. | Podem ser personalizadas pelo usuário.
+
+--------------------------------------------------
+
+### Q165. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Word
+Lição: Página e layout
+
+Sobre o Cabeçalho, marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] O cabeçalho aparece na parte superior das páginas.
+- [CORRETA] Pode conter informações repetidas em todas as páginas.
+- O cabeçalho serve apenas para inserir imagens.
+- [CORRETA] É comum inserir títulos ou logotipos no cabeçalho.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: O cabeçalho aparece na parte superior das páginas. | Pode conter informações repetidas em todas as páginas. | É comum inserir títulos ou logotipos no cabeçalho.
+
+--------------------------------------------------
+
+### Q166. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Word
+Lição: Documentos e hiperlinks
+
+Sobre hiperlinks, marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] Podem abrir páginas da internet.
+- [CORRETA] Podem direcionar para um endereço de e-mail.
+- Servem apenas para alterar a cor do texto.
+- [CORRETA] Também podem direcionar para outro ponto do documento.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: Podem abrir páginas da internet. | Podem direcionar para um endereço de e-mail. | Também podem direcionar para outro ponto do documento.
+
+--------------------------------------------------
+
+### Q167. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Word
+Lição: Documentos e hiperlinks
+
+Sobre a letra capitular, marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] É uma letra ampliada no início de um parágrafo.
+- [CORRETA] É utilizada principalmente para destacar o começo de capítulos.
+- Serve para criar listas numeradas automaticamente.
+- [CORRETA] É um recurso de formatação do Word.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: É uma letra ampliada no início de um parágrafo. | É utilizada principalmente para destacar o começo de capítulos. | É um recurso de formatação do Word.
+
+--------------------------------------------------
+
+### Q168. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Word
+Lição: Documentos e hiperlinks
+
+Sobre as colunas no Word, marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] O Word permite dividir o texto em colunas.
+- [CORRETA] Esse recurso pode ser utilizado em jornais e boletins.
+- O recurso de colunas só existe no PowerPoint.
+- O uso de colunas impede a impressão do documento.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: O Word permite dividir o texto em colunas. | Esse recurso pode ser utilizado em jornais e boletins.
+
+--------------------------------------------------
+
+### Q169. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Word
+Lição: Documentos e hiperlinks
+
+Sobre o Sumário Automático, marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] Está disponível na guia Referências .
+- [CORRETA] Utiliza os estilos de título para organizar o sumário.
+- Está localizado na guia Layout .
+- [CORRETA] Pode ser atualizado quando o documento sofrer alterações.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: Está disponível na guia Referências . | Utiliza os estilos de título para organizar o sumário. | Pode ser atualizado quando o documento sofrer alterações.
+
+--------------------------------------------------
+
+### Q170. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Word
+Lição: Documentos e hiperlinks
+
+Sobre a proteção de documentos, marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] O Word permite proteger documentos com senha.
+- [CORRETA] A proteção é configurada nas opções de proteção/segurança do arquivo.
+- Documentos protegidos nunca mais poderão ser editados.
+- [CORRETA] A proteção ajuda a restringir acessos não autorizados.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: O Word permite proteger documentos com senha. | A proteção é configurada nas opções de proteção/segurança do arquivo. | A proteção ajuda a restringir acessos não autorizados.
+
+--------------------------------------------------
+
+### Q171. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Word
+Lição: Revisão Word (checkbox + reforço)
+
+Sobre editores de texto, marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] O LibreOffice Writer é uma alternativa gratuita ao Microsoft Word.
+- [CORRETA] O Google Docs permite criar e editar documentos de texto.
+- O Google Docs funciona exclusivamente sem internet.
+- [CORRETA] Ambos são alternativas ao Microsoft Word.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: O LibreOffice Writer é uma alternativa gratuita ao Microsoft Word. | O Google Docs permite criar e editar documentos de texto. | Ambos são alternativas ao Microsoft Word.
+
+--------------------------------------------------
+
+### Q172. [verdadeiro_falso] (basico)
+Módulo: 4. Seleção múltipla — Word
+Lição: Revisão Word (checkbox + reforço)
+
+O Zoom do Word altera permanentemente o tamanho da fonte do documento.
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: Falso. Zoom só muda a visualização.
+
+--------------------------------------------------
+
+### Q173. [resposta_digitada] (basico)
+Módulo: 4. Seleção múltipla — Word
+Lição: Revisão Word (checkbox + reforço)
+
+No Word, arquivos prontos com formatação pré-definida para currículos ou cartas são chamados de quê?
+
+Alternativas:
+- [CORRETA] modelos
+- [CORRETA] Modelos
+- [CORRETA] modelo
+
+Explicação: Modelos (templates).
+
+--------------------------------------------------
+
+### Q174. [resposta_digitada] (basico)
+Módulo: 4. Seleção múltipla — Word
+Lição: Revisão Word (checkbox + reforço)
+
+Qual guia do Word concentra fonte, tamanho e formatação básica de texto?
+
+Alternativas:
+- [CORRETA] Página Inicial
+- [CORRETA] Pagina Inicial
+- [CORRETA] página inicial
+
+Explicação: Página Inicial.
+
+--------------------------------------------------
+
+### Q175. [resposta_digitada] (basico)
+Módulo: 4. Seleção múltipla — Word
+Lição: Revisão Word (checkbox + reforço)
+
+Como se chama o alinhamento que distribui o texto igualmente entre as margens?
+
+Alternativas:
+- [CORRETA] justificado
+- [CORRETA] Justificado
+
+Explicação: Justificado.
+
+--------------------------------------------------
+
+### Q176. [multipla_escolha] (basico)
+Módulo: 5. Word na prática
+Lição: Páginas, seleção e listas
+
+Um usuário deseja inserir uma nova página no documento sem precisar pressionar repetidamente a tecla Enter . O recurso mais apropriado é:
+
+Alternativas:
+- [CORRETA] Quebra de página
+- Recuo especial
+- Espaçamento entre linhas
+- Colunas
+
+Explicação: Quebra de página insere página nova sem Enter repetido.
+
+--------------------------------------------------
+
+### Q177. [verdadeiro_falso] (basico)
+Módulo: 5. Word na prática
+Lição: Páginas, seleção e listas
+
+A tecla Enter , quando pressionada ao final de um parágrafo no Word, cria necessariamente uma quebra de página.
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: Enter cria parágrafo (ou quebra de linha com Shift+Enter), não página.
+
+--------------------------------------------------
+
+### Q178. [multipla_escolha] (basico)
+Módulo: 5. Word na prática
+Lição: Páginas, seleção e listas
+
+O atalho geralmente utilizado no Word para selecionar todo o conteúdo do documento é:
+
+Alternativas:
+- Ctrl + S
+- [CORRETA] Ctrl + T
+- Ctrl + A
+
+Explicação: No Word em português (Brasil), Ctrl+T seleciona tudo.
+
+--------------------------------------------------
+
+### Q179. [multipla_escolha] (basico)
+Módulo: 5. Word na prática
+Lição: Páginas, seleção e listas
+
+Qual dos seguintes recursos permite criar uma lista com símbolos posicionados antes dos itens?
+
+Alternativas:
+- [CORRETA] Marcadores
+- Colunas
+- Tabulação
+- Cabeçalho
+
+Explicação: Marcadores criam lista com símbolos.
+
+--------------------------------------------------
+
+### Q180. [verdadeiro_falso] (basico)
+Módulo: 5. Word na prática
+Lição: Páginas, seleção e listas
+
+No Word, uma lista numerada é necessariamente limitada aos números de 1 a 10.
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: Lista numerada não se limita a 1–10.
+
+--------------------------------------------------
+
+### Q181. [multipla_escolha] (basico)
+Módulo: 5. Word na prática
+Lição: Localizar, tabelas e cabeçalho
+
+No Word, a função principal do recurso Localizar é:
+
+Alternativas:
+- Alterar a orientação da página.
+- [CORRETA] Procurar determinado conteúdo dentro do documento.
+- Inserir uma tabela automaticamente.
+- Corrigir todas as palavras do documento.
+
+Explicação: Localizar procura conteúdo no documento.
+
+--------------------------------------------------
+
+### Q182. [verdadeiro_falso] (basico)
+Módulo: 5. Word na prática
+Lição: Localizar, tabelas e cabeçalho
+
+O recurso Localizar e Substituir permite procurar uma determinada sequência de caracteres e substituí-la por outra.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Localizar e Substituir troca uma sequência por outra.
+
+--------------------------------------------------
+
+### Q183. [multipla_escolha] (basico)
+Módulo: 5. Word na prática
+Lição: Localizar, tabelas e cabeçalho
+
+Para inserir uma tabela no Word, o usuário pode utilizar o comando correspondente localizado, normalmente, na guia:
+
+Alternativas:
+- Revisão
+- [CORRETA] Inserir
+- Exibir
+- Referências
+
+Explicação: Tabelas ficam na guia Inserir.
+
+--------------------------------------------------
+
+### Q184. [multipla_escolha] (basico)
+Módulo: 5. Word na prática
+Lição: Localizar, tabelas e cabeçalho
+
+O recurso utilizado para colocar uma informação repetidamente na parte superior das páginas de um documento é:
+
+Alternativas:
+- Rodapé
+- [CORRETA] Cabeçalho
+- Nota de rodapé
+- Legenda
+
+Explicação: Cabeçalho repete conteúdo no topo das páginas.
+
+--------------------------------------------------
+
+### Q185. [complete_lacuna] (basico)
+Módulo: 5. Word na prática
+Lição: Localizar, tabelas e cabeçalho
+
+A informação na região inferior das páginas pelo recurso específico do Word é o _____.
+
+Alternativas:
+- [CORRETA] rodapé
+- cabeçalho
+- título
+- legenda
+
+Explicação: Rodapé fica na região inferior das páginas.
+
+--------------------------------------------------
+
+### Q186. [verdadeiro_falso] (basico)
+Módulo: 5. Word na prática
+Lição: Rodapé, desfazer e arquivos
+
+O cabeçalho e o rodapé podem conter elementos como texto, números de página e imagens.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Cabeçalho/rodapé aceitam texto, números e imagens.
+
+--------------------------------------------------
+
+### Q187. [multipla_escolha] (basico)
+Módulo: 5. Word na prática
+Lição: Rodapé, desfazer e arquivos
+
+Um usuário deseja desfazer a última ação realizada no Word. O atalho mais apropriado é:
+
+Alternativas:
+- [CORRETA] Ctrl + Z
+- Ctrl + Y
+- Ctrl + X
+- Ctrl + W
+
+Explicação: Ctrl+Z desfaz a última ação.
+
+--------------------------------------------------
+
+### Q188. [verdadeiro_falso] (intermediario)
+Módulo: 5. Word na prática
+Lição: Rodapé, desfazer e arquivos
+
+O comando Refazer pode ser utilizado para reaplicar uma ação que tenha sido anteriormente desfeita, desde que a operação ainda esteja disponível no histórico de ações.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Refazer reaplica o que foi desfeito (quando disponível).
+
+--------------------------------------------------
+
+### Q189. [multipla_escolha] (basico)
+Módulo: 5. Word na prática
+Lição: Rodapé, desfazer e arquivos
+
+Assinale a alternativa que apresenta uma extensão normalmente associada ao formato padrão moderno de documentos do Microsoft Word.
+
+Alternativas:
+- . xlsx
+- . pptx
+- [CORRETA] . docx
+- . accdb
+
+Explicação: .docx é o formato moderno padrão do Word.
+
+--------------------------------------------------
+
+### Q190. [verdadeiro_falso] (basico)
+Módulo: 5. Word na prática
+Lição: Rodapé, desfazer e arquivos
+
+Um arquivo com extensão . docx é, em regra, um documento do Microsoft Word baseado no formato Office Open XML.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: .docx usa Office Open XML.
+
+--------------------------------------------------
+
+### Q191. [verdadeiro_falso] (intermediario)
+Módulo: 5. Word na prática
+Lição: Formatação, zoom e atalhos
+
+No Microsoft Word, o atalho Ctrl + B , em sua configuração padrão, pode ser utilizado para aplicar ou remover o efeito de negrito no texto selecionado.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Ctrl+B aplica/remove negrito (atalho padrão internacional; no Word PT-BR também usado).
+
+--------------------------------------------------
+
+### Q192. [complete_lacuna] (basico)
+Módulo: 5. Word na prática
+Lição: Formatação, zoom e atalhos
+
+O alinhamento que deixa as margens esquerda e direita do parágrafo alinhadas chama-se _____.
+
+Alternativas:
+- centralizado
+- [CORRETA] justificado
+- à esquerda
+- à direita
+
+Explicação: Justificado alinha as duas margens do parágrafo.
+
+--------------------------------------------------
+
+### Q193. [multipla_escolha] (basico)
+Módulo: 5. Word na prática
+Lição: Formatação, zoom e atalhos
+
+No Word, o recurso Zoom permite:
+
+Alternativas:
+- [CORRETA] aumentar ou diminuir a visualização do documento na tela.
+- aumentar permanentemente o tamanho da fonte.
+- alterar a resolução do monitor.
+- aumentar o tamanho do arquivo.
+
+Explicação: Zoom só altera a visualização na tela.
+
+--------------------------------------------------
+
+### Q194. [multipla_escolha] (basico)
+Módulo: 5. Word na prática
+Lição: Formatação, zoom e atalhos
+
+A orientação de página denominada Paisagem caracteriza-se por:
+
+Alternativas:
+- utilizar exclusivamente papel A4.
+- [CORRETA] apresentar a página em disposição horizontal.
+- eliminar as margens laterais.
+- utilizar obrigatoriamente duas colunas.
+
+Explicação: Paisagem = página na horizontal.
+
+--------------------------------------------------
+
+### Q195. [ordenacao_blocos] (basico)
+Módulo: 5. Word na prática
+Lição: Formatação, zoom e atalhos
+
+Ordene as funções na sequência: Colar → Desfazer → Copiar → Recortar (atalhos padrão):
+
+Blocos (ordem correta):
+- (0) Colar (Ctrl+V)
+- (1) Desfazer (Ctrl+Z)
+- (2) Copiar (Ctrl+C)
+- (3) Recortar (Ctrl+X)
+
+Explicação: Colar=Ctrl+V; Desfazer=Ctrl+Z; Copiar=Ctrl+C; Recortar=Ctrl+X.
+
+--------------------------------------------------
+
+### Q196. [verdadeiro_falso] (basico)
+Módulo: 5. Word na prática
+Lição: Impressão e estilos
+
+Ao utilizar o comando de impressão do Word, é possível selecionar determinadas páginas do documento em vez de necessariamente imprimir todas.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Na impressão dá para escolher páginas específicas.
+
+--------------------------------------------------
+
+### Q197. [multipla_escolha] (intermediario)
+Módulo: 5. Word na prática
+Lição: Impressão e estilos
+
+No Microsoft Word, a utilização de estilos apresenta como uma de suas principais vantagens:
+
+Alternativas:
+- impedir alterações no documento.
+- [CORRETA] aplicar conjuntos predefinidos de formatação de maneira consistente.
+- substituir automaticamente todas as imagens.
+- converter documentos em planilhas.
+
+Explicação: Estilos aplicam conjuntos predefinidos de formatação.
+
+--------------------------------------------------
+
+### Q198. [verdadeiro_falso] (intermediario)
+Módulo: 5. Word na prática
+Lição: Impressão e estilos
+
+A aplicação consistente de estilos de título pode facilitar a criação automática de um sumário no Word.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Estilos de título alimentam o sumário automático.
+
+--------------------------------------------------
+
+### Q199. [complete_lacuna] (intermediario)
+Módulo: 5. Word na prática
+Lição: Impressão e estilos
+
+Para um sumário automático adequado, os títulos devem usar _____.
+
+Alternativas:
+- [CORRETA] estilos de título
+- comentários
+- marcas d'água
+- notas de rodapé
+
+Explicação: Sumário automático depende de estilos de título.
+
+--------------------------------------------------
+
+### Q200. [multipla_escolha] (intermediario)
+Módulo: 5. Word na prática
+Lição: Impressão e estilos
+
+Considere um documento com títulos formatados adequadamente como Título 1 , Título 2 e Título 3 . Nesse contexto, o Word pode utilizar essa estrutura para:
+
+Alternativas:
+- [CORRETA] gerar automaticamente uma estrutura hierárquica no sumário.
+- converter o documento em apresentação.
+- bloquear a edição dos títulos.
+- remover a numeração das páginas.
+
+Explicação: Título 1/2/3 estruturam a hierarquia e o sumário.
+
+--------------------------------------------------
+
+### Q201. [verdadeiro_falso] (intermediario)
+Módulo: 5. Word na prática
+Lição: Títulos, seções e orientação
+
+A simples aplicação manual de negrito e aumento do tamanho da fonte em um texto faz com que o Word necessariamente o reconheça como um título estrutural para fins de sumário automático.
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: Negrito manual não vira estilo Título automaticamente.
+
+--------------------------------------------------
+
+### Q202. [multipla_escolha] (intermediario)
+Módulo: 5. Word na prática
+Lição: Títulos, seções e orientação
+
+A quebra de seção é especialmente útil quando se deseja:
+
+Alternativas:
+- inserir caracteres especiais.
+- [CORRETA] aplicar configurações diferentes a partes distintas do documento.
+- excluir todos os parágrafos.
+- corrigir erros ortográficos.
+
+Explicação: Quebra de seção permite layouts diferentes por trecho.
+
+--------------------------------------------------
+
+### Q203. [verdadeiro_falso] (intermediario)
+Módulo: 5. Word na prática
+Lição: Títulos, seções e orientação
+
+Diferentes seções de um mesmo documento podem possuir configurações distintas de orientação de página.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Seções podem ter orientações distintas.
+
+--------------------------------------------------
+
+### Q204. [multipla_escolha] (intermediario)
+Módulo: 5. Word na prática
+Lição: Títulos, seções e orientação
+
+Um documento possui dez páginas. O usuário deseja que apenas uma determinada página fique em orientação paisagem, mantendo as demais em retrato. Uma solução apropriada envolve:
+
+Alternativas:
+- [CORRETA] utilizar uma quebra de seção antes e depois da página desejada.
+- alterar apenas o zoom da página.
+- inserir uma quebra de linha.
+- modificar o tamanho da fonte.
+
+Explicação: Paisagem só em uma página exige quebras de seção.
+
+--------------------------------------------------
+
+### Q205. [verdadeiro_falso] (intermediario)
+Módulo: 5. Word na prática
+Lição: Títulos, seções e orientação
+
+Uma quebra de página e uma quebra de seção possuem exatamente a mesma finalidade no Word.
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: Quebra de página ≠ quebra de seção.
+
+--------------------------------------------------
+
+### Q206. [multipla_escolha] (intermediario)
+Módulo: 5. Word na prática
+Lição: Revisão e comentários
+
+No Word, a opção Controlar Alterações é utilizada principalmente para:
+
+Alternativas:
+- [CORRETA] acompanhar modificações realizadas no documento.
+- aumentar a resolução das imagens.
+- corrigir automaticamente todas as fórmulas.
+- converter texto em tabela.
+
+Explicação: Controlar Alterações registra modificações para revisão.
+
+--------------------------------------------------
+
+### Q207. [verdadeiro_falso] (intermediario)
+Módulo: 5. Word na prática
+Lição: Revisão e comentários
+
+Com o recurso Controlar Alterações ativado, modificações realizadas no documento podem ser registradas para posterior análise e aceitação ou rejeição.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Com o controle ativo, dá para aceitar/rejeitar depois.
+
+--------------------------------------------------
+
+### Q208. [multipla_escolha] (intermediario)
+Módulo: 5. Word na prática
+Lição: Revisão e comentários
+
+Os comentários no Word são particularmente úteis para:
+
+Alternativas:
+- [CORRETA] fazer observações ou sugestões relacionadas ao conteúdo sem necessariamente alterar diretamente o texto principal.
+- alterar a orientação do papel.
+- substituir o recurso de cabeçalho.
+- criar automaticamente gráficos.
+
+Explicação: Comentários servem para observações e sugestões.
+
+--------------------------------------------------
+
+### Q209. [verdadeiro_falso] (intermediario)
+Módulo: 5. Word na prática
+Lição: Revisão e comentários
+
+Excluir um comentário é necessariamente equivalente a rejeitar uma alteração registrada pelo recurso Controlar Alterações.
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: Excluir comentário não é rejeitar alteração.
+
+--------------------------------------------------
+
+### Q210. [multipla_escolha] (intermediario)
+Módulo: 5. Word na prática
+Lição: Revisão e comentários
+
+No Word, o recurso Pincel de Formatação permite:
+
+Alternativas:
+- [CORRETA] copiar a formatação de um trecho e aplicá-la em outro.
+- copiar somente imagens.
+- apagar a formatação do documento inteiro.
+- transformar texto em imagem.
+
+Explicação: Pincel copia formatação de um trecho para outro.
+
+--------------------------------------------------
+
+### Q211. [verdadeiro_falso] (intermediario)
+Módulo: 5. Word na prática
+Lição: Pincel, navegação e ortografia
+
+O Pincel de Formatação pode ser utilizado para transferir características de formatação, como fonte, tamanho e estilo, para outro conteúdo.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Pincel transfere fonte, tamanho, estilo etc.
+
+--------------------------------------------------
+
+### Q212. [multipla_escolha] (intermediario)
+Módulo: 5. Word na prática
+Lição: Pincel, navegação e ortografia
+
+Em um documento longo, o recurso Navegação pode ser particularmente útil para:
+
+Alternativas:
+- [CORRETA] localizar e percorrer títulos e conteúdo do documento.
+- substituir o sistema operacional.
+- criar automaticamente um arquivo PDF sem qualquer comando.
+- alterar a memória RAM.
+
+Explicação: Navegação percorre títulos e trechos em docs longos.
+
+--------------------------------------------------
+
+### Q213. [complete_lacuna] (intermediario)
+Módulo: 5. Word na prática
+Lição: Pincel, navegação e ortografia
+
+A ferramenta do Word para examinar ortografia e gramática chama-se _____.
+
+Alternativas:
+- [CORRETA] Editor
+- Mala Direta
+- WordArt
+- Navegação
+
+Explicação: No Word atual, o recurso chama-se Editor (ortografia/gramática).
+
+--------------------------------------------------
+
+### Q214. [verdadeiro_falso] (intermediario)
+Módulo: 5. Word na prática
+Lição: Pincel, navegação e ortografia
+
+A correção ortográfica automática do Word garante que todo erro de conteúdo, contexto ou informação factual existente no documento será identificado.
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: Ortografia não garante correção factual/conteúdo.
+
+--------------------------------------------------
+
+### Q215. [multipla_escolha] (intermediario)
+Módulo: 5. Word na prática
+Lição: Pincel, navegação e ortografia
+
+A Mala Direta é um recurso especialmente adequado quando se deseja:
+
+Alternativas:
+- [CORRETA] criar documentos personalizados a partir de uma estrutura comum e dados variáveis.
+- criar somente desenhos vetoriais.
+- alterar o sistema de arquivos.
+- controlar a velocidade do processador.
+
+Explicação: Mala Direta gera documentos personalizados em massa.
+
+--------------------------------------------------
+
+### Q216. [verdadeiro_falso] (intermediario)
+Módulo: 5. Word na prática
+Lição: Mala direta e células
+
+Em uma mala direta, é possível utilizar uma fonte de dados contendo informações variáveis, como nomes e endereços, para gerar documentos personalizados.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Usa fonte de dados (nomes, endereços…) na mesclagem.
+
+--------------------------------------------------
+
+### Q217. [complete_lacuna] (intermediario)
+Módulo: 5. Word na prática
+Lição: Mala direta e células
+
+Unir duas ou mais células adjacentes de uma tabela chama-se _____.
+
+Alternativas:
+- [CORRETA] Mesclar células
+- Dividir células
+- Distribuir linhas
+- AutoAjuste
+
+Explicação: Mesclar células une células adjacentes.
+
+--------------------------------------------------
+
+### Q218. [verdadeiro_falso] (intermediario)
+Módulo: 5. Word na prática
+Lição: Mala direta e células
+
+Ao mesclar células de uma tabela, duas ou mais células selecionadas podem ser transformadas em uma única célula.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Mesclar transforma várias células em uma.
+
+--------------------------------------------------
+
+### Q219. [multipla_escolha] (intermediario)
+Módulo: 5. Word na prática
+Lição: Mala direta e células
+
+Um usuário deseja transformar um conjunto de dados separados por tabulações em uma tabela do Word. Um recurso apropriado para essa tarefa é:
+
+Alternativas:
+- [CORRETA] Converter texto em tabela.
+- Controlar Alterações.
+- Mala Direta.
+- Quebra de seção.
+
+Explicação: Converter texto em tabela usa separadores (tab etc.).
+
+--------------------------------------------------
+
+### Q220. [multipla_escolha] (intermediario)
+Módulo: 5. Word na prática
+Lição: Mala direta e células
+
+No Word, uma nota de rodapé normalmente aparece:
+
+Alternativas:
+- no início do documento.
+- na margem superior.
+- [CORRETA] na parte inferior da página correspondente.
+- exclusivamente na última página.
+
+Explicação: Nota de rodapé fica no rodapé da página correspondente.
+
+--------------------------------------------------
+
+### Q221. [verdadeiro_falso] (intermediario)
+Módulo: 5. Word na prática
+Lição: Notas, imagens e margens
+
+Notas de rodapé e notas de fim possuem, entre outras diferenças, a localização em que suas informações são apresentadas no documento.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Nota de rodapé e nota de fim diferem na localização.
+
+--------------------------------------------------
+
+### Q222. [multipla_escolha] (intermediario)
+Módulo: 5. Word na prática
+Lição: Notas, imagens e margens
+
+O recurso Quebra automática de texto , aplicado a uma imagem, está relacionado:
+
+Alternativas:
+- [CORRETA] à maneira como o texto se posiciona em relação ao objeto.
+- à correção ortográfica.
+- à criação de índices.
+- ao controle de versões.
+
+Explicação: Quebra automática define como o texto flui em torno da imagem.
+
+--------------------------------------------------
+
+### Q223. [verdadeiro_falso] (intermediario)
+Módulo: 5. Word na prática
+Lição: Notas, imagens e margens
+
+Uma imagem inserida no Word pode ser configurada para que o texto fique ao seu redor, dependendo da opção de disposição escolhida.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Dá para configurar texto ao redor da imagem.
+
+--------------------------------------------------
+
+### Q224. [multipla_escolha] (intermediario)
+Módulo: 5. Word na prática
+Lição: Notas, imagens e margens
+
+Em relação às margens de um documento, assinale a alternativa correta.
+
+Alternativas:
+- Definem exclusivamente o tamanho da fonte.
+- [CORRETA] Determinam espaços entre o conteúdo e as extremidades da página.
+- Controlam exclusivamente o espaçamento entre linhas.
+- Não interferem na área disponível para o texto.
+
+Explicação: Margens são o espaço entre conteúdo e bordas da página.
+
+--------------------------------------------------
+
+### Q225. [verdadeiro_falso] (intermediario)
+Módulo: 5. Word na prática
+Lição: Notas, imagens e margens
+
+A utilização de seções permite que determinadas configurações de cabeçalho e rodapé sejam diferenciadas entre partes do documento, conforme a configuração de vínculo entre seções.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Seções permitem cabeçalhos/rodapés diferentes.
+
+--------------------------------------------------
+
+### Q226. [multipla_escolha] (avancado)
+Módulo: 5. Word na prática
+Lição: Numeração e cabeçalhos por seção
+
+Em um documento extenso, um usuário deseja numerar capítulos automaticamente, mantendo a hierarquia entre capítulos, seções e subseções. A combinação mais adequada é:
+
+Alternativas:
+- Negrito + tabulação manual.
+- [CORRETA] Estilos de título + lista multinível.
+- WordArt + quebra de página.
+- Marcadores + comentários.
+
+Explicação: Estilos de título + lista multinível numeram hierarquia.
+
+--------------------------------------------------
+
+### Q227. [verdadeiro_falso] (avancado)
+Módulo: 5. Word na prática
+Lição: Numeração e cabeçalhos por seção
+
+A utilização de uma lista multinível associada aos estilos de título pode permitir a numeração hierárquica de títulos de maneira estruturada.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Lista multinível com estilos estrutura a numeração.
+
+--------------------------------------------------
+
+### Q228. [multipla_escolha] (avancado)
+Módulo: 5. Word na prática
+Lição: Numeração e cabeçalhos por seção
+
+Considere um documento com três seções. O usuário deseja que a segunda seção possua cabeçalho diferente da primeira, mas percebe que a alteração realizada na segunda também modifica a primeira. Uma possível causa é:
+
+Alternativas:
+- o recurso Zoom estar desativado.
+- [CORRETA] as seções estarem vinculadas aos cabeçalhos anteriores.
+- a fonte utilizada ser incompatível.
+- o documento estar no modo de leitura.
+
+Explicação: Cabeçalhos vinculados (Vincular ao Anterior) sincronizam seções.
+
+--------------------------------------------------
+
+### Q229. [verdadeiro_falso] (avancado)
+Módulo: 5. Word na prática
+Lição: Numeração e cabeçalhos por seção
+
+Para obter cabeçalhos independentes entre determinadas seções, pode ser necessário desativar a opção que vincula o cabeçalho ao anterior.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Desative Vincular ao Anterior para cabeçalhos independentes.
+
+--------------------------------------------------
+
+### Q230. [verdadeiro_falso] (avancado)
+Módulo: 5. Word na prática
+Lição: Numeração e cabeçalhos por seção
+
+Uma quebra de seção pode permitir que propriedades de layout, como orientação e configuração de página, sejam aplicadas de maneira diferente em partes do documento.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Quebra de seção permite layouts distintos por parte.
+
+--------------------------------------------------
+
+### Q231. [verdadeiro_falso] (avancado)
+Módulo: 5. Word na prática
+Lição: Sumário, legendas e campos
+
+Um sumário automático baseado em estilos de título pode precisar ser atualizado depois que títulos ou páginas do documento são modificados.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Após mudar títulos/páginas, atualize o sumário.
+
+--------------------------------------------------
+
+### Q232. [multipla_escolha] (avancado)
+Módulo: 5. Word na prática
+Lição: Sumário, legendas e campos
+
+Em um documento acadêmico, deseja-se criar uma lista automática de figuras acompanhada das respectivas páginas. Para isso, é fundamental utilizar:
+
+Alternativas:
+- comentários.
+- [CORRETA] legendas nas figuras.
+- marcadores manuais.
+- caixas de texto.
+
+Explicação: Lista de figuras usa legendas nas ilustrações.
+
+--------------------------------------------------
+
+### Q233. [verdadeiro_falso] (avancado)
+Módulo: 5. Word na prática
+Lição: Sumário, legendas e campos
+
+A inserção de legendas estruturadas nas figuras pode ser utilizada pelo Word como base para a criação de um índice ou lista de ilustrações.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Legendas estruturam índice/lista de ilustrações.
+
+--------------------------------------------------
+
+### Q234. [multipla_escolha] (avancado)
+Módulo: 5. Word na prática
+Lição: Sumário, legendas e campos
+
+Em relação aos campos do Word, assinale a alternativa que melhor descreve sua finalidade.
+
+Alternativas:
+- [CORRETA] São elementos que podem inserir ou atualizar informações dinamicamente no documento.
+- Servem exclusivamente para armazenar imagens.
+- São utilizados apenas para configurar margens.
+- Funcionam somente em tabelas.
+
+Explicação: Campos inserem/atualizam informações dinâmicas.
+
+--------------------------------------------------
+
+### Q235. [verdadeiro_falso] (avancado)
+Módulo: 5. Word na prática
+Lição: Sumário, legendas e campos
+
+Campos do Word podem ser utilizados em recursos como numeração de páginas, referências e outras informações que podem ser atualizadas conforme o documento é alterado.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Campos servem a numeração, referências etc.
+
+--------------------------------------------------
+
+### Q236. [multipla_escolha] (avancado)
+Módulo: 5. Word na prática
+Lição: Referências e proteção
+
+Em um documento extenso, uma referência cruzada pode ser utilizada para:
+
+Alternativas:
+- [CORRETA] criar uma referência dinâmica a elementos do próprio documento, como títulos, tabelas ou figuras.
+- substituir o sistema de impressão.
+- converter texto em áudio.
+- modificar a extensão do arquivo.
+
+Explicação: Referência cruzada aponta dinamicamente a outro elemento.
+
+--------------------------------------------------
+
+### Q237. [verdadeiro_falso] (avancado)
+Módulo: 5. Word na prática
+Lição: Referências e proteção
+
+Uma referência cruzada pode ser atualizada quando o elemento ao qual ela se refere sofre alterações estruturais no documento.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: A referência pode atualizar se o alvo mudar.
+
+--------------------------------------------------
+
+### Q238. [multipla_escolha] (avancado)
+Módulo: 5. Word na prática
+Lição: Referências e proteção
+
+Em relação à proteção de documentos no Word, assinale a alternativa correta.
+
+Alternativas:
+- Toda proteção aplicada ao documento utiliza necessariamente criptografia completa.
+- [CORRETA] O Word possui recursos que permitem restringir determinados tipos de edição.
+- Um documento protegido jamais poderá ser visualizado.
+- A proteção elimina automaticamente todos os metadados.
+
+Explicação: Há recursos para restringir edição/proteger o doc.
+
+--------------------------------------------------
+
+### Q239. [verdadeiro_falso] (avancado)
+Módulo: 5. Word na prática
+Lição: Referências e proteção
+
+Restringir a edição de um documento não deve ser confundido, necessariamente, com criptografar o arquivo para impedir seu acesso sem senha.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Restringir edição ≠ criptografar com senha de abertura.
+
+--------------------------------------------------
+
+### Q240. [multipla_escolha] (avancado)
+Módulo: 5. Word na prática
+Lição: Referências e proteção
+
+Um documento contém alterações feitas por vários revisores. Para analisar sistematicamente as modificações antes de incorporá-las ao documento final, o recurso mais apropriado é:
+
+Alternativas:
+- [CORRETA] Controlar Alterações.
+- WordArt .
+- AutoCorreção .
+- Colunas.
+
+Explicação: Use Controlar Alterações para revisar modificações.
+
+--------------------------------------------------
+
+### Q241. [verdadeiro_falso] (avancado)
+Módulo: 5. Word na prática
+Lição: Mesclagem e colagem
+
+Quando o recurso Controlar Alterações está ativo, aceitar uma alteração e rejeitar uma alteração são operações distintas e podem produzir resultados diferentes no texto final.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Aceitar e rejeitar são operações distintas.
+
+--------------------------------------------------
+
+### Q242. [multipla_escolha] (avancado)
+Módulo: 5. Word na prática
+Lição: Mesclagem e colagem
+
+Considere uma mala direta utilizada para gerar cartas individualizadas para centenas de destinatários. Se o campo que contém o nome do destinatário estiver corretamente associado à fonte de dados, o Word poderá:
+
+Alternativas:
+- [CORRETA] inserir automaticamente o valor correspondente em cada documento gerado.
+- alterar automaticamente o sistema operacional.
+- transformar todos os nomes em imagens.
+- impedir qualquer personalização.
+
+Explicação: Campo de mesclagem traz o valor da fonte de dados.
+
+--------------------------------------------------
+
+### Q243. [ordenacao_blocos] (avancado)
+Módulo: 5. Word na prática
+Lição: Mesclagem e colagem
+
+Ordene as etapas conceituais de uma Mala Direta:
+
+Blocos (ordem correta):
+- (0) Definir o documento principal
+- (1) Selecionar ou criar a fonte de dados
+- (2) Inserir campos de mesclagem
+- (3) Concluir a mesclagem
+
+Explicação: Documento principal → fonte de dados → campos → concluir mesclagem.
+
+--------------------------------------------------
+
+### Q244. [multipla_escolha] (avancado)
+Módulo: 5. Word na prática
+Lição: Mesclagem e colagem
+
+Um usuário copia texto de uma página da Internet e o cola em um documento do Word. O conteúdo apresenta diversas fontes, cores e tamanhos diferentes. Para aplicar a formatação do documento de destino ao conteúdo colado, uma alternativa apropriada é utilizar:
+
+Alternativas:
+- [CORRETA] uma opção de colagem que mantenha somente o texto.
+- WordArt .
+- Controle de Alterações.
+- Mala Direta.
+
+Explicação: Cole mantendo só o texto para limpar formatação estranha.
+
+--------------------------------------------------
+
+### Q245. [verdadeiro_falso] (avancado)
+Módulo: 5. Word na prática
+Lição: Mesclagem e colagem
+
+As opções de colagem do Word podem determinar se a formatação original do conteúdo copiado será mantida, combinada ou descartada, conforme a situação.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Opções de colagem controlam se a formatação vem junto.
+
+--------------------------------------------------
+
+### Q246. [multipla_escolha] (avancado)
+Módulo: 5. Word na prática
+Lição: Estrutura, AutoTexto e idioma
+
+Em um documento contendo diferentes capítulos, um usuário deseja garantir que cada capítulo comece em uma nova página e, ao mesmo tempo, manter uma estrutura que permita reorganizar o conteúdo sem depender de múltiplos pressionamentos da tecla Enter . A solução mais adequada é utilizar:
+
+Alternativas:
+- [CORRETA] quebras de página ou configurações de parágrafo apropriadas, em vez de linhas vazias repetidas.
+- dezenas de espaços.
+- múltiplas tabulações.
+- somente o alinhamento justificado.
+
+Explicação: Use quebras/configurações de parágrafo, não Enter à toa.
+
+--------------------------------------------------
+
+### Q247. [verdadeiro_falso] (avancado)
+Módulo: 5. Word na prática
+Lição: Estrutura, AutoTexto e idioma
+
+Em documentos profissionais extensos, utilizar repetidamente a tecla Enter para criar espaços verticais é uma prática estruturalmente mais adequada do que utilizar recursos próprios de parágrafo, paginação e quebra de seção.
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: Enter repetido é má prática estrutural.
+
+--------------------------------------------------
+
+### Q248. [multipla_escolha] (avancado)
+Módulo: 5. Word na prática
+Lição: Estrutura, AutoTexto e idioma
+
+No Word, o recurso AutoTexto é utilizado para:
+
+Alternativas:
+- [CORRETA] Criar entradas reutilizáveis.
+- Controlar alterações.
+- Proteger imagens.
+- Criar planilhas.
+
+Explicação: AutoTexto guarda entradas reutilizáveis.
+
+--------------------------------------------------
+
+### Q249. [multipla_escolha] (avancado)
+Módulo: 5. Word na prática
+Lição: Estrutura, AutoTexto e idioma
+
+No Word, o recurso Hifenização permite:
+
+Alternativas:
+- [CORRETA] Dividir palavras automaticamente no final das linhas.
+- Corrigir fórmulas matemáticas.
+- Criar índices remissivos.
+- Bloquear parágrafos.
+
+Explicação: Hifenização parte palavras no fim da linha.
+
+--------------------------------------------------
+
+### Q250. [verdadeiro_falso] (avancado)
+Módulo: 5. Word na prática
+Lição: Estrutura, AutoTexto e idioma
+
+No Word, o recurso Dicionário de Sinônimos pode sugerir palavras de significado semelhante para um termo selecionado.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Sinônimos sugere palavras de sentido semelhante.
+
+--------------------------------------------------

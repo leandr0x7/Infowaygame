@@ -1,0 +1,2131 @@
+### Q1. [multipla_escolha] (basico)
+Módulo: 1. Fundamentos do Excel
+Lição: Interface e estrutura do Excel
+
+O que é o Microsoft Excel?
+
+Alternativas:
+- [CORRETA] Um software de planilha eletrônica
+- Um editor de texto
+- Um navegador de internet
+- Um jogo
+
+Explicação: O Excel é um software de planilha eletrônica usado para organizar e analisar dados.
+
+--------------------------------------------------
+
+### Q2. [verdadeiro_falso] (basico)
+Módulo: 1. Fundamentos do Excel
+Lição: Interface e estrutura do Excel
+
+No Excel, o cruzamento de uma linha com uma coluna é chamado de célula.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: A célula é o encontro de uma linha com uma coluna.
+
+--------------------------------------------------
+
+### Q3. [multipla_escolha] (intermediario)
+Módulo: 1. Fundamentos do Excel
+Lição: Interface e estrutura do Excel
+
+No Excel, as colunas são identificadas por:
+
+Alternativas:
+- [CORRETA] Letras (A, B, C...)
+- Números (1, 2, 3...)
+- Símbolos (#, @, $...)
+- Cores
+
+Explicação: As colunas são rotuladas por letras (A, B, C...) e as linhas por números.
+
+--------------------------------------------------
+
+### Q4. [verdadeiro_falso] (intermediario)
+Módulo: 1. Fundamentos do Excel
+Lição: Interface e estrutura do Excel
+
+As linhas do Excel são identificadas por números (1, 2, 3...).
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: As linhas são numeradas sequencialmente.
+
+--------------------------------------------------
+
+### Q5. [multipla_escolha] (avancado)
+Módulo: 1. Fundamentos do Excel
+Lição: Interface e estrutura do Excel
+
+O conjunto de planilhas que formam um arquivo do Excel é chamado de:
+
+Alternativas:
+- [CORRETA] Pasta de Trabalho
+- Documento
+- Slide
+- Célula
+
+Explicação: O arquivo do Excel é a "Pasta de Trabalho", que contém várias planilhas.
+
+--------------------------------------------------
+
+### Q6. [multipla_escolha] (basico)
+Módulo: 1. Fundamentos do Excel
+Lição: História do Excel e fórmulas
+
+A primeira versão do Excel estava presente no Macintosh, computador pessoal da Apple
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Verdadeiro. A primeira versão do Excel foi lançada para Macintosh (Apple).
+
+--------------------------------------------------
+
+### Q7. [complete_lacuna] (basico)
+Módulo: 1. Fundamentos do Excel
+Lição: História do Excel e fórmulas
+
+A primeira versão do Excel foi lançada para o computador _____.
+
+Alternativas:
+- [CORRETA] Macintosh
+- IBM PC
+- Commodore
+- Amiga
+
+Explicação: Excel 1.0 estreou no Macintosh da Apple.
+
+--------------------------------------------------
+
+### Q8. [ordenacao_blocos] (basico)
+Módulo: 1. Fundamentos do Excel
+Lição: História do Excel e fórmulas
+
+Ordene a origem histórica do Excel:
+
+Blocos (ordem correta):
+- (1) Apple Macintosh
+- (2) Primeira versão do Excel
+- (3) Depois chegou ao Windows
+
+Explicação: Mac primeiro, depois Windows.
+
+--------------------------------------------------
+
+### Q9. [multipla_escolha] (basico)
+Módulo: 1. Fundamentos do Excel
+Lição: História do Excel e fórmulas
+
+Qual caractere devemos digitar para INICIAR uma fórmula no Excel?
+
+Alternativas:
+- [CORRETA] O sinal de igual (=)
+- O sinal de mais (+)
+- O ponto (.)
+- A letra X
+
+Explicação: Toda fórmula no Excel começa com o sinal de igual (=).
+
+--------------------------------------------------
+
+### Q10. [multipla_escolha] (basico)
+Módulo: 1. Fundamentos do Excel
+Lição: História do Excel e fórmulas
+
+Qual sinal é usado para MULTIPLICAÇÃO no Excel?
+
+Alternativas:
+- [CORRETA] Asterisco (*)
+- Barra (/)
+- Sinal de mais (+)
+- Letra X
+
+Explicação: O asterisco (*) representa a multiplicação no Excel.
+
+--------------------------------------------------
+
+### Q11. [verdadeiro_falso] (intermediario)
+Módulo: 1. Fundamentos do Excel
+Lição: Operações e formatação condicional
+
+A fórmula =B3+C3 soma os valores das células B3 e C3.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: O sinal + soma os valores das células indicadas.
+
+--------------------------------------------------
+
+### Q12. [multipla_escolha] (intermediario)
+Módulo: 1. Fundamentos do Excel
+Lição: Operações e formatação condicional
+
+Qual sinal é usado para DIVISÃO no Excel?
+
+Alternativas:
+- [CORRETA] Barra (/)
+- Asterisco (*)
+- Sinal de menos (-)
+- Til (~)
+
+Explicação: A barra (/) representa a divisão no Excel.
+
+--------------------------------------------------
+
+### Q13. [verdadeiro_falso] (avancado)
+Módulo: 1. Fundamentos do Excel
+Lição: Operações e formatação condicional
+
+A formatação condicional muda a cor das células de acordo com seus valores.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: A formatação condicional destaca células conforme regras de valor.
+
+--------------------------------------------------
+
+### Q14. [complete_lacuna] (intermediario)
+Módulo: 1. Fundamentos do Excel
+Lição: Operações e formatação condicional
+
+O símbolo de "ponto e vírgula" (;) em uma fórmula significa _____.
+
+Alternativas:
+- [CORRETA] e
+- até
+- dividir
+- multiplicar
+
+Explicação: Na versão em português do Excel, o ponto e vírgula separa argumentos ("e" / um e outro).
+
+--------------------------------------------------
+
+### Q15. [multipla_escolha] (basico)
+Módulo: 1. Fundamentos do Excel
+Lição: Operações e formatação condicional
+
+O que faz a função =SOMA(B2:E2)?
+
+Alternativas:
+- [CORRETA] Soma os valores de B2 até E2
+- Multiplica B2 por E2
+- Subtrai E2 de B2
+- Apaga as células de B2 a E2
+
+Explicação: Ela soma todos os valores das células de B2 até E2.
+
+--------------------------------------------------
+
+### Q16. [pratica_windows] (intermediario)
+Módulo: 1. Fundamentos do Excel
+Lição: Prática Simulador — Excel S1
+
+A planilha de controle de estoque será editada no Excel. Com base na imagem da interface de planilha, abra o Microsoft Excel pelo Menu Iniciar no simulador.
+
+Alternativas:
+(sem alternativas)
+
+Explicação: O Excel abre pelo Menu Iniciar como qualquer aplicativo do Office.
+
+--------------------------------------------------
+
+### Q17. [pratica_windows] (avancado)
+Módulo: 1. Fundamentos do Excel
+Lição: Prática Simulador — Excel S2
+
+Na planilha de vendas, o intervalo A1:A10 contém os valores do primeiro trimestre. Digite a fórmula completa de SOMA para esse intervalo, exatamente como deve aparecer na barra de fórmulas (incluindo = e parênteses).
+
+Alternativas:
+(sem alternativas)
+
+Explicação: Ctrl + C copia células ou fórmulas selecionadas no Excel.
+
+--------------------------------------------------
+
+### Q18. [pratica_windows] (intermediario)
+Módulo: 1. Fundamentos do Excel
+Lição: Prática Simulador — Excel S2
+
+O gestor pediu para verificar o valor na célula B3 da planilha exibida. Digite somente a referência da célula ativa, sem espaços adicionais.
+
+Alternativas:
+(sem alternativas)
+
+Explicação: Shift permite selecionar intervalos contíguos de células no Excel.
+
+--------------------------------------------------
+
+### Q19. [multipla_escolha] (avancado)
+Módulo: 1. Fundamentos do Excel
+Lição: Reserva (reorg 5q)
+
+Quais são os 3 elementos que formam uma planilha do Excel?
+
+Alternativas:
+- [CORRETA] Linhas, colunas e células
+- Texto, imagem e vídeo
+- Slides, formas e animações
+- Fonte, cor e tamanho
+
+Explicação: Uma planilha é formada por linhas, colunas e células.
+
+--------------------------------------------------
+
+### Q20. [verdadeiro_falso] (basico)
+Módulo: 2. Funções Essenciais
+Lição: SOMA, MÉDIA, MÁXIMO e MÍNIMO
+
+A função MÉDIA retorna a média aritmética dos valores.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: A função MÉDIA calcula a média aritmética dos números informados.
+
+--------------------------------------------------
+
+### Q21. [multipla_escolha] (intermediario)
+Módulo: 2. Funções Essenciais
+Lição: SOMA, MÉDIA, MÁXIMO e MÍNIMO
+
+Qual função retorna o MAIOR valor de um intervalo?
+
+Alternativas:
+- [CORRETA] MÁXIMO
+- MÍNIMO
+- MÉDIA
+- SOMA
+
+Explicação: A função MÁXIMO retorna o maior valor do intervalo.
+
+--------------------------------------------------
+
+### Q22. [verdadeiro_falso] (intermediario)
+Módulo: 2. Funções Essenciais
+Lição: SOMA, MÉDIA, MÁXIMO e MÍNIMO
+
+Nas fórmulas, os "dois pontos" (:) significam "até" (um intervalo de células).
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: B2:E2 significa "de B2 até E2"; os dois pontos indicam intervalo.
+
+--------------------------------------------------
+
+### Q23. [multipla_escolha] (avancado)
+Módulo: 2. Funções Essenciais
+Lição: SOMA, MÉDIA, MÁXIMO e MÍNIMO
+
+A função =MÍNIMO(B3:E3) retorna qual valor?
+
+Alternativas:
+- [CORRETA] O menor valor do intervalo
+- O maior valor do intervalo
+- A soma dos valores
+- A média dos valores
+
+Explicação: A função MÍNIMO retorna o menor valor do intervalo.
+
+--------------------------------------------------
+
+### Q24. [multipla_escolha] (basico)
+Módulo: 2. Funções Essenciais
+Lição: SOMA, MÉDIA, MÁXIMO e MÍNIMO
+
+Em qual guia ficam os ícones para adicionar gráficos no Excel?
+
+Alternativas:
+- [CORRETA] Inserir
+- Página Inicial
+- Fórmulas
+- Dados
+
+Explicação: Os gráficos ficam na guia Inserir.
+
+--------------------------------------------------
+
+### Q25. [verdadeiro_falso] (intermediario)
+Módulo: 2. Funções Essenciais
+Lição: Criando gráficos
+
+Antes de criar um gráfico, devemos selecionar os dados da tabela.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: É preciso selecionar os dados que serão representados no gráfico.
+
+--------------------------------------------------
+
+### Q26. [multipla_escolha] (intermediario)
+Módulo: 2. Funções Essenciais
+Lição: Criando gráficos
+
+Qual gráfico mostra os dados como "fatias" de um todo (porcentagens)?
+
+Alternativas:
+- [CORRETA] Gráfico de pizza
+- Gráfico de linhas
+- Gráfico de colunas
+- Gráfico de barras
+
+Explicação: O gráfico de pizza mostra as porções de um todo em porcentagens.
+
+--------------------------------------------------
+
+### Q27. [verdadeiro_falso] (intermediario)
+Módulo: 2. Funções Essenciais
+Lição: Criando gráficos
+
+O gráfico de linhas é ideal para acompanhar dados ao longo do tempo.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: O gráfico de linhas mostra bem a evolução dos dados no tempo.
+
+--------------------------------------------------
+
+### Q28. [multipla_escolha] (avancado)
+Módulo: 2. Funções Essenciais
+Lição: Criando gráficos
+
+O que é um minigráfico (sparkline) no Excel?
+
+Alternativas:
+- [CORRETA] Um gráfico pequeno que cabe em uma célula
+- Um gráfico que ocupa a tela inteira
+- Um tipo de fórmula
+- Uma planilha extra
+
+Explicação: É um gráfico pequeno que cabe dentro de uma única célula.
+
+--------------------------------------------------
+
+### Q29. [multipla_escolha] (basico)
+Módulo: 2. Funções Essenciais
+Lição: Criando gráficos
+
+Para que serve a função SE no Excel?
+
+Alternativas:
+- [CORRETA] Exibir um resultado ou outro conforme uma condição
+- Somar todos os valores
+- Criar um gráfico
+- Mudar a cor da célula
+
+Explicação: A função SE exibe um resultado ou outro dependendo de uma condição.
+
+--------------------------------------------------
+
+### Q30. [verdadeiro_falso] (intermediario)
+Módulo: 3. Condicionais e Desafio
+Lição: A função SE
+
+A sintaxe correta é =SE(teste_lógico; valor_se_verdadeiro; valor_se_falso).
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Essa é exatamente a estrutura da função SE.
+
+--------------------------------------------------
+
+### Q31. [multipla_escolha] (intermediario)
+Módulo: 3. Condicionais e Desafio
+Lição: A função SE
+
+Quantos argumentos a função SE possui?
+
+Alternativas:
+- [CORRETA] 3 argumentos
+- 1 argumento
+- 5 argumentos
+- 10 argumentos
+
+Explicação: A função SE tem 3 argumentos: teste, valor se verdadeiro e valor se falso.
+
+--------------------------------------------------
+
+### Q32. [verdadeiro_falso] (intermediario)
+Módulo: 3. Condicionais e Desafio
+Lição: A função SE
+
+Na fórmula =SE(F3>=7;"Aprovado";"Reprovado"), se F3 for 8, o resultado é "Aprovado".
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Como 8 é maior ou igual a 7, a condição é verdadeira e retorna "Aprovado".
+
+--------------------------------------------------
+
+### Q33. [multipla_escolha] (avancado)
+Módulo: 3. Condicionais e Desafio
+Lição: A função SE
+
+O que representa o primeiro argumento da função SE (o "teste lógico")?
+
+Alternativas:
+- [CORRETA] A condição que será verificada
+- A cor do texto
+- O nome da planilha
+- O tamanho da fonte
+
+Explicação: O teste lógico é a condição que será verificada (verdadeira ou falsa).
+
+--------------------------------------------------
+
+### Q34. [multipla_escolha] (basico)
+Módulo: 3. Condicionais e Desafio
+Lição: A função SE
+
+O que faz a função CONT.SE?
+
+Alternativas:
+- [CORRETA] Conta as células que atendem a um critério
+- Soma todos os valores sem critério
+- Cria um gráfico de pizza
+- Apaga as células vazias
+
+Explicação: A função CONT.SE conta quantas células atendem a um determinado critério.
+
+--------------------------------------------------
+
+### Q35. [verdadeiro_falso] (intermediario)
+Módulo: 3. Condicionais e Desafio
+Lição: SOMASE e CONT.SE
+
+A função SOMASE soma valores que atendem a um critério específico.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: A SOMASE soma apenas os valores que satisfazem a condição informada.
+
+--------------------------------------------------
+
+### Q36. [multipla_escolha] (intermediario)
+Módulo: 3. Condicionais e Desafio
+Lição: SOMASE e CONT.SE
+
+Na função SOMASE, o que é o "critério"?
+
+Alternativas:
+- [CORRETA] A condição que define o que será somado
+- A cor da célula
+- O nome da planilha
+- O tamanho da fonte
+
+Explicação: O critério é a condição que define quais valores serão somados.
+
+--------------------------------------------------
+
+### Q37. [verdadeiro_falso] (avancado)
+Módulo: 3. Condicionais e Desafio
+Lição: SOMASE e CONT.SE
+
+A fórmula =CONT.SE(A2:A7;"A") conta quantas células do intervalo contêm o valor "A".
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Ela conta quantas vezes "A" aparece no intervalo A2:A7.
+
+--------------------------------------------------
+
+### Q38. [multipla_escolha] (avancado)
+Módulo: 3. Condicionais e Desafio
+Lição: SOMASE e CONT.SE
+
+Na função SOMASE/CONT.SE, o que é o "intervalo"?
+
+Alternativas:
+- [CORRETA] O conjunto de células onde o critério é aplicado
+- O resultado final da soma
+- Um tipo de gráfico
+- A cor de fundo
+
+Explicação: O intervalo é o conjunto de células onde o critério será aplicado.
+
+--------------------------------------------------
+
+### Q39. [multipla_escolha] (basico)
+Módulo: 3. Condicionais e Desafio
+Lição: SOMASE e CONT.SE
+
+Qual o resultado da fórmula =B3*C3 se B3=4 e C3=5?
+
+Alternativas:
+- [CORRETA] 20
+- 9
+- 1
+- 45
+
+Explicação: O asterisco multiplica: 4 x 5 = 20.
+
+--------------------------------------------------
+
+### Q40. [verdadeiro_falso] (basico)
+Módulo: 3. Condicionais e Desafio
+Lição: Desafio Final: Excel
+
+A função SOMA é equivalente a somar célula por célula com o sinal de mais.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: =SOMA(A1:A3) equivale a =A1+A2+A3.
+
+--------------------------------------------------
+
+### Q41. [multipla_escolha] (intermediario)
+Módulo: 3. Condicionais e Desafio
+Lição: Desafio Final: Excel
+
+Qual função usaríamos para classificar um aluno como "Aprovado" ou "Reprovado"?
+
+Alternativas:
+- [CORRETA] Função SE
+- Função SOMA
+- Função MÁXIMO
+- Função MÍNIMO
+
+Explicação: A função SE permite mostrar um texto conforme a condição da nota.
+
+--------------------------------------------------
+
+### Q42. [verdadeiro_falso] (intermediario)
+Módulo: 3. Condicionais e Desafio
+Lição: Desafio Final: Excel
+
+O Excel diferencia maiúsculas de minúsculas no nome das funções (=SOMA é diferente de =soma).
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: O Excel NÃO diferencia maiúsculas/minúsculas nos nomes das funções.
+
+--------------------------------------------------
+
+### Q43. [multipla_escolha] (intermediario)
+Módulo: 3. Condicionais e Desafio
+Lição: Desafio Final: Excel
+
+Para somar apenas as vendas do produto "Camisa", qual função é a mais indicada?
+
+Alternativas:
+- [CORRETA] SOMASE
+- SOMA
+- MÉDIA
+- MÁXIMO
+
+Explicação: A SOMASE soma valores que atendem ao critério (ex.: "Camisa").
+
+--------------------------------------------------
+
+### Q44. [verdadeiro_falso] (avancado)
+Módulo: 3. Condicionais e Desafio
+Lição: Desafio Final: Excel
+
+Para calcular a média de notas de B3 até E3, usamos =MÉDIA(B3:E3).
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: A função MÉDIA com o intervalo B3:E3 calcula a média dessas células.
+
+--------------------------------------------------
+
+### Q45. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Excel
+Lição: Células e fórmulas
+
+Sobre as células do Excel, marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] Uma célula é formada pelo encontro entre uma linha e uma coluna.
+- [CORRETA] Uma planilha do Excel é composta por várias células organizadas.
+- O nome da planilha representa uma célula específica.
+- [CORRETA] As células possuem endereços como A1, B2 e C5.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: Uma célula é formada pelo encontro entre uma linha e uma coluna. | Uma planilha do Excel é composta por várias células organizadas. | As células possuem endereços como A1, B2 e C5.
+
+--------------------------------------------------
+
+### Q46. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Excel
+Lição: Células e fórmulas
+
+Sobre as fórmulas no Excel, marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] O sinal de igual (=) indica que uma fórmula será calculada.
+- [CORRETA] Fórmulas podem realizar operações matemáticas e cálculos.
+- Toda fórmula deve começar com o símbolo de porcentagem (%).
+- O Excel não permite criar fórmulas personalizadas.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: O sinal de igual (=) indica que uma fórmula será calculada. | Fórmulas podem realizar operações matemáticas e cálculos.
+
+--------------------------------------------------
+
+### Q47. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Excel
+Lição: Células e fórmulas
+
+Sobre a identificação das colunas no Excel, marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] As colunas são identificadas por letras.
+- [CORRETA] Depois da coluna Z, aparecem colunas como AA e AB.
+- As colunas são identificadas por números.
+- [CORRETA] Cada coluna possui uma identificação única dentro da planilha.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: As colunas são identificadas por letras. | Depois da coluna Z, aparecem colunas como AA e AB. | Cada coluna possui uma identificação única dentro da planilha.
+
+--------------------------------------------------
+
+### Q48. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Excel
+Lição: Células e fórmulas
+
+Sobre a função SOMA(), marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] A função SOMA pode adicionar valores de várias células.
+- A função =MÉDIA() é usada para somar intervalos.
+- [CORRETA] É possível utilizar SOMA em um intervalo de células.
+- [CORRETA] A função SOMA retorna o total dos valores informados.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: A função SOMA pode adicionar valores de várias células. | É possível utilizar SOMA em um intervalo de células. | A função SOMA retorna o total dos valores informados.
+
+--------------------------------------------------
+
+### Q49. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Excel
+Lição: Células e fórmulas
+
+Sobre as linhas do Excel, marque as alternativas corretas.
+
+Alternativas:
+- As linhas são identificadas por letras.
+- [CORRETA] As linhas são identificadas por números.
+- [CORRETA] A linha 1 aparece antes da linha 2 em uma planilha.
+- As linhas não podem ser adicionadas em uma planilha existente.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: As linhas são identificadas por números. | A linha 1 aparece antes da linha 2 em uma planilha.
+
+--------------------------------------------------
+
+### Q50. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Excel
+Lição: SOMA e intervalos
+
+Sobre o intervalo na função =SOMA(A1:A10), marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] O símbolo ":" representa um intervalo entre células.
+- A fórmula soma apenas as células A1 e A10.
+- [CORRETA] O intervalo inclui as células entre A1 e A10.
+- O símbolo ":" significa multiplicação.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: O símbolo ":" representa um intervalo entre células. | O intervalo inclui as células entre A1 e A10.
+
+--------------------------------------------------
+
+### Q51. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Excel
+Lição: SOMA e intervalos
+
+Sobre a função MÁXIMO(), marque as alternativas corretas.
+
+Alternativas:
+- Retorna o menor valor encontrado em uma lista.
+- [CORRETA] Retorna o maior valor entre os valores informados.
+- [CORRETA] Pode ser utilizada para encontrar o maior número de um conjunto.
+- Substitui a função SOMA() em qualquer situação.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: Retorna o maior valor entre os valores informados. | Pode ser utilizada para encontrar o maior número de um conjunto.
+
+--------------------------------------------------
+
+### Q52. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Excel
+Lição: SOMA e intervalos
+
+Sobre operadores matemáticos no Excel, marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] O símbolo "*" representa a multiplicação.
+- [CORRETA] O símbolo "+" representa soma.
+- A letra "x" é utilizada como operador padrão de multiplicação.
+- [CORRETA] O símbolo "/" representa divisão.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: O símbolo "*" representa a multiplicação. | O símbolo "+" representa soma. | O símbolo "/" representa divisão.
+
+--------------------------------------------------
+
+### Q53. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Excel
+Lição: SOMA e intervalos
+
+Sobre o uso do ponto e vírgula (;) nas fórmulas, marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] Separa argumentos dentro de uma função.
+- Representa uma operação de divisão.
+- [CORRETA] Permite informar diferentes valores ou condições em uma função.
+- É utilizado apenas em fórmulas matemáticas simples.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: Separa argumentos dentro de uma função. | Permite informar diferentes valores ou condições em uma função.
+
+--------------------------------------------------
+
+### Q54. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Excel
+Lição: SOMA e intervalos
+
+Sobre a função MÉDIA(), marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] Calcula a média dos valores informados.
+- Realiza a soma dos valores sem dividir pela quantidade de itens.
+- [CORRETA] Divide a soma dos valores pela quantidade de elementos.
+- Retorna sempre o maior valor encontrado.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: Calcula a média dos valores informados. | Divide a soma dos valores pela quantidade de elementos.
+
+--------------------------------------------------
+
+### Q55. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Excel
+Lição: Funções e formatação
+
+Sobre a função SE(), marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] Permite criar condições dentro de uma fórmula.
+- [CORRETA] A estrutura correta é =SE(teste_lógico; valor_se_verdadeiro; valor_se_falso).
+- É usada exclusivamente para somar valores.
+- Não permite resultados diferentes dependendo da condição.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: Permite criar condições dentro de uma fórmula. | A estrutura correta é =SE(teste_lógico; valor_se_verdadeiro; valor_se_falso).
+
+--------------------------------------------------
+
+### Q56. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Excel
+Lição: Funções e formatação
+
+Sobre a função CONT.SE(), marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] Conta quantas células atendem a um determinado critério.
+- [CORRETA] É utilizada para contar ocorrências de valores em uma lista.
+- Serve apenas para criar gráficos.
+- Substitui a função SOMA em cálculos de total.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: Conta quantas células atendem a um determinado critério. | É utilizada para contar ocorrências de valores em uma lista.
+
+--------------------------------------------------
+
+### Q57. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Excel
+Lição: Funções e formatação
+
+Sobre a função SOMASE(), marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] Realiza uma soma baseada em uma condição.
+- Soma todos os valores de uma planilha sem critérios.
+- [CORRETA] Pode ser usada para somar valores que atendem a uma regra específica.
+- Serve exclusivamente para contar células.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: Realiza uma soma baseada em uma condição. | Pode ser usada para somar valores que atendem a uma regra específica.
+
+--------------------------------------------------
+
+### Q58. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Excel
+Lição: Funções e formatação
+
+Sobre a Formatação Condicional, marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] Pode alterar a aparência das células conforme seus valores.
+- É usada para criar senhas de proteção na planilha.
+- [CORRETA] Permite destacar informações importantes automaticamente.
+- Apaga dados que não atendem a uma regra.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: Pode alterar a aparência das células conforme seus valores. | Permite destacar informações importantes automaticamente.
+
+--------------------------------------------------
+
+### Q59. [multipla_selecao] (intermediario)
+Módulo: 4. Seleção múltipla — Excel
+Lição: Funções e formatação
+
+Sobre o comando Mesclar e Centralizar, marque as alternativas corretas.
+
+Alternativas:
+- [CORRETA] Junta duas ou mais células em uma única célula.
+- É utilizado para criar funções matemáticas.
+- [CORRETA] Pode centralizar o conteúdo da célula resultante.
+- Serve para bloquear uma planilha.
+
+Explicação: Marque todas as alternativas corretas. Gabarito: Junta duas ou mais células em uma única célula. | Pode centralizar o conteúdo da célula resultante.
+
+--------------------------------------------------
+
+### Q60. [resposta_digitada] (basico)
+Módulo: 4. Seleção múltipla — Excel
+Lição: Revisão: fórmulas, Mesclar e SE
+
+Com qual caractere toda fórmula do Excel deve começar?
+
+Alternativas:
+- [CORRETA] =
+- [CORRETA] igual
+
+Explicação: Sinal de igual (=).
+
+--------------------------------------------------
+
+### Q61. [resposta_digitada] (basico)
+Módulo: 4. Seleção múltipla — Excel
+Lição: Revisão: fórmulas, Mesclar e SE
+
+Qual função do Excel soma valores de um intervalo?
+
+Alternativas:
+- [CORRETA] SOMA
+- [CORRETA] soma
+
+Explicação: SOMA.
+
+--------------------------------------------------
+
+### Q62. [complete_lacuna] (basico)
+Módulo: 4. Seleção múltipla — Excel
+Lição: Revisão: fórmulas, Mesclar e SE
+
+O comando Mesclar e _____ une células e centraliza o conteúdo.
+
+Alternativas:
+- [CORRETA] Centralizar
+- Dividir
+- Ocultar
+- Filtrar
+
+Explicação: Centralizar.
+
+--------------------------------------------------
+
+### Q63. [multipla_escolha] (intermediario)
+Módulo: 4. Seleção múltipla — Excel
+Lição: Revisão: fórmulas, Mesclar e SE
+
+O que faz o comando Mesclar e Centralizar no Excel?
+
+Alternativas:
+- [CORRETA] Une as células selecionadas e centraliza o conteúdo
+- Soma automaticamente todos os valores da planilha
+- Cria um gráfico de pizza com um clique
+- Protege a planilha com senha de administrador
+
+Explicação: Une células e centraliza o texto.
+
+--------------------------------------------------
+
+### Q64. [ordenacao_blocos] (intermediario)
+Módulo: 4. Seleção múltipla — Excel
+Lição: Revisão: fórmulas, Mesclar e SE
+
+Ordene os pedaços para montar a estrutura básica da função SE no Excel (PT-BR):
+
+Blocos (ordem correta):
+- (1) =SE(
+- (2) condição;
+- (3) se_verdadeiro;
+- (4) se_falso)
+
+Explicação: =SE( → condição; → se_verdadeiro; → se_falso)
+
+--------------------------------------------------
+
+### Q65. [multipla_escolha] (basico)
+Módulo: 5. Excel na prática
+Lição: Células, arquivos e seleção
+
+Em uma planilha do Excel, a referência D7 indica:
+
+Alternativas:
+- A coluna 7 e a linha D.
+- [CORRETA] A linha 7 e a coluna D.
+- A quarta linha e a sétima coluna.
+- A sétima coluna e a quarta linha.
+
+Explicação: D7 = coluna D, linha 7.
+
+--------------------------------------------------
+
+### Q66. [multipla_escolha] (basico)
+Módulo: 5. Excel na prática
+Lição: Células, arquivos e seleção
+
+A extensão padrão utilizada nas versões atuais do Excel para uma pasta de trabalho é:
+
+Alternativas:
+- . xlsm
+- [CORRETA] . xlsx
+- . docx
+- . csvx
+
+Explicação: .xlsx é o formato padrão moderno da pasta de trabalho.
+
+--------------------------------------------------
+
+### Q67. [multipla_escolha] (basico)
+Módulo: 5. Excel na prática
+Lição: Células, arquivos e seleção
+
+Para selecionar uma coluna inteira no Excel, o usuário pode:
+
+Alternativas:
+- Clicar no número da primeira célula.
+- [CORRETA] Clicar na letra que identifica a coluna.
+- Pressionar somente Enter .
+- Clicar duas vezes na barra de fórmulas.
+
+Explicação: Clique na letra do cabeçalho para selecionar a coluna inteira.
+
+--------------------------------------------------
+
+### Q68. [verdadeiro_falso] (basico)
+Módulo: 5. Excel na prática
+Lição: Células, arquivos e seleção
+
+Ao clicar no cabeçalho numérico de uma linha, toda a linha correspondente pode ser selecionada.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Clicar no número da linha seleciona a linha inteira.
+
+--------------------------------------------------
+
+### Q69. [verdadeiro_falso] (basico)
+Módulo: 5. Excel na prática
+Lição: Células, arquivos e seleção
+
+Uma célula do Excel pode armazenar texto, números, datas, valores lógicos ou fórmulas.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: A célula guarda texto, números, datas, lógicos ou fórmulas.
+
+--------------------------------------------------
+
+### Q70. [verdadeiro_falso] (basico)
+Módulo: 5. Excel na prática
+Lição: Edição e formatação de células
+
+O conteúdo exibido em uma célula pode ser diferente da fórmula armazenada nela.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: A célula mostra o resultado; a barra guarda a fórmula.
+
+--------------------------------------------------
+
+### Q71. [multipla_escolha] (basico)
+Módulo: 5. Excel na prática
+Lição: Edição e formatação de células
+
+A opção utilizada para apresentar um texto longo em várias linhas dentro da própria célula é conhecida como:
+
+Alternativas:
+- [CORRETA] Quebrar Texto Automaticamente
+- Classificar
+- Consolidar
+- Preencher
+
+Explicação: Quebrar Texto Automaticamente mostra o texto em várias linhas na célula.
+
+--------------------------------------------------
+
+### Q72. [multipla_escolha] (basico)
+Módulo: 5. Excel na prática
+Lição: Edição e formatação de células
+
+Para alterar a largura de uma coluna de modo que ela se ajuste automaticamente ao conteúdo, pode-se:
+
+Alternativas:
+- Aplicar filtro.
+- [CORRETA] Dar duplo clique no limite entre os cabeçalhos das colunas.
+- Pressionar F4.
+- Utilizar a função LARGURA.
+
+Explicação: Duplo clique na borda da coluna ajusta a largura ao conteúdo.
+
+--------------------------------------------------
+
+### Q73. [verdadeiro_falso] (basico)
+Módulo: 5. Excel na prática
+Lição: Edição e formatação de células
+
+O conteúdo de uma célula pode ser alterado diretamente na barra de fórmulas.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Dá para editar o conteúdo na barra de fórmulas.
+
+--------------------------------------------------
+
+### Q74. [multipla_escolha] (basico)
+Módulo: 5. Excel na prática
+Lição: Edição e formatação de células
+
+A tecla F2, no Excel, é utilizada para:
+
+Alternativas:
+- Fechar o programa.
+- [CORRETA] Editar o conteúdo da célula ativa.
+- Inserir uma nova planilha.
+- Abrir a impressão.
+
+Explicação: F2 entra no modo de edição da célula ativa.
+
+--------------------------------------------------
+
+### Q75. [complete_lacuna] (basico)
+Módulo: 5. Excel na prática
+Lição: Mesclar, mínimo e precedência
+
+A função =MÍNIMO(B2:B8) retorna o ______ valor numérico do intervalo.
+
+Alternativas:
+- [CORRETA] Menor
+- maior
+- Médio
+- Primeiro
+
+Explicação: MÍNIMO devolve o menor valor numérico do intervalo.
+
+--------------------------------------------------
+
+### Q76. [verdadeiro_falso] (basico)
+Módulo: 5. Excel na prática
+Lição: Mesclar, mínimo e precedência
+
+A função SOMA pode receber como argumento um intervalo de células.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: SOMA aceita intervalos como argumento.
+
+--------------------------------------------------
+
+### Q77. [verdadeiro_falso] (basico)
+Módulo: 5. Excel na prática
+Lição: Mesclar, mínimo e precedência
+
+Mesclar células significa combinar duas ou mais células em uma única área de célula.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Mesclar combina duas ou mais células em uma.
+
+--------------------------------------------------
+
+### Q78. [multipla_escolha] (basico)
+Módulo: 5. Excel na prática
+Lição: Mesclar, mínimo e precedência
+
+A opção Mesclar e Centralizar está relacionada principalmente à:
+
+Alternativas:
+- Exclusão de planilhas.
+- [CORRETA] União de células e centralização do conteúdo.
+- Criação de fórmulas.
+- Classificação de dados.
+
+Explicação: Mesclar e Centralizar une células e centraliza o conteúdo.
+
+--------------------------------------------------
+
+### Q79. [multipla_escolha] (basico)
+Módulo: 5. Excel na prática
+Lição: Mesclar, mínimo e precedência
+
+Considere A1 = 20 e A2 = 10 . A fórmula =A1+A2*2 retorna:
+
+Alternativas:
+- 60
+- [CORRETA] 40
+- 50
+- 30
+
+Explicação: Multiplicação tem precedência: 20+10*2 = 40.
+
+--------------------------------------------------
+
+### Q80. [multipla_escolha] (basico)
+Módulo: 5. Excel na prática
+Lição: Intervalos, SOMA e lógica OU/E
+
+A fórmula =SOMA(C2:C6) considera:
+
+Alternativas:
+- Apenas C2 e C6.
+- [CORRETA] As células C2 até C6.
+- As células C3 até C5.
+- Toda a coluna C.
+
+Explicação: SOMA(C2:C6) soma de C2 até C6 inclusive.
+
+--------------------------------------------------
+
+### Q81. [multipla_escolha] (basico)
+Módulo: 5. Excel na prática
+Lição: Intervalos, SOMA e lógica OU/E
+
+No Excel, um intervalo contínuo pode ser representado pela notação:
+
+Alternativas:
+- A1-A10
+- A1/A10
+- [CORRETA] A1:A10
+- A1;A10
+
+Explicação: Intervalo contínuo usa dois pontos: A1:A10.
+
+--------------------------------------------------
+
+### Q82. [multipla_escolha] (intermediario)
+Módulo: 5. Excel na prática
+Lição: Intervalos, SOMA e lógica OU/E
+
+Considere A1 = 15. A fórmula =SE(A1>=10;"APROVADO";"REPROVADO") retornará:
+
+Alternativas:
+- 10
+- VERDADEIRO
+- [CORRETA] APROVADO
+- REPROVADO
+
+Explicação: 15>=10 → APROVADO.
+
+--------------------------------------------------
+
+### Q83. [verdadeiro_falso] (intermediario)
+Módulo: 5. Excel na prática
+Lição: Intervalos, SOMA e lógica OU/E
+
+A função OU retorna VERDADEIRO quando pelo menos uma das condições avaliadas for verdadeira.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: OU é verdadeiro se pelo menos uma condição for verdadeira.
+
+--------------------------------------------------
+
+### Q84. [multipla_escolha] (intermediario)
+Módulo: 5. Excel na prática
+Lição: Intervalos, SOMA e lógica OU/E
+
+A função E diferencia-se da função OU porque:
+
+Alternativas:
+- [CORRETA] E exige que todas as condições sejam verdadeiras para retornar VERDADEIRO.
+- E sempre retorna texto.
+- OU exige que todas as condições sejam verdadeiras.
+- E só funciona com números.
+
+Explicação: E exige que todas as condições sejam verdadeiras.
+
+--------------------------------------------------
+
+### Q85. [multipla_escolha] (intermediario)
+Módulo: 5. Excel na prática
+Lição: SE, MÍNIMO e CONT.SE
+
+=SE(B2>=7;"Aprovado";"Reprovado") Se B2 contiver o valor 6,5, o resultado será:
+
+Alternativas:
+- Aprovado
+- [CORRETA] Reprovado
+- 6,5
+- VERDADEIRO
+
+Explicação: 6,5 < 7 → Reprovado.
+
+--------------------------------------------------
+
+### Q86. [verdadeiro_falso] (intermediario)
+Módulo: 5. Excel na prática
+Lição: SE, MÍNIMO e CONT.SE
+
+A fórmula =SE(A1>10;A1*2;A1/2) pode produzir resultados diferentes dependendo do conteúdo de A1.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Os ramos do SE mudam conforme o valor de A1.
+
+--------------------------------------------------
+
+### Q87. [multipla_escolha] (intermediario)
+Módulo: 5. Excel na prática
+Lição: SE, MÍNIMO e CONT.SE
+
+Considere: A1 = 12 B1 = 8 Qual fórmula retornará o menor desses dois valores?
+
+Alternativas:
+- =MÁXIMO(A1:B1)
+- [CORRETA] =MÍNIMO(A1:B1)
+- =MENOR(A1:B1)
+- =SE(A1<B1;B1;A1)
+
+Explicação: MÍNIMO(A1:B1) devolve o menor entre 12 e 8.
+
+--------------------------------------------------
+
+### Q88. [multipla_escolha] (intermediario)
+Módulo: 5. Excel na prática
+Lição: SE, MÍNIMO e CONT.SE
+
+No Excel, a função CONT.SE permite:
+
+Alternativas:
+- Somar todos os valores de um intervalo.
+- [CORRETA] Contar células que atendam a determinado critério.
+- Calcular a média condicional.
+- Localizar o maior valor.
+
+Explicação: CONT.SE conta células que atendem a um critério.
+
+--------------------------------------------------
+
+### Q89. [multipla_escolha] (intermediario)
+Módulo: 5. Excel na prática
+Lição: SE, MÍNIMO e CONT.SE
+
+Considere A1:A5 contendo os valores 4, 9, 9, 12 e 15. A fórmula =CONT.SE(A1:A5;9) retorna:
+
+Alternativas:
+- 1
+- [CORRETA] 2
+- 3
+- 4
+
+Explicação: Há dois valores iguais a 9 → 2.
+
+--------------------------------------------------
+
+### Q90. [multipla_escolha] (intermediario)
+Módulo: 5. Excel na prática
+Lição: CONT.SE, SOMASE e outras planilhas
+
+Considere o intervalo A1:A6: 5, 12, 18, 7, 25, 30. O resultado de =CONT.SE(A1:A6;">10") é:
+
+Alternativas:
+- 2
+- 3
+- [CORRETA] 4
+- 5
+
+Explicação: Valores >10: 12,18,25,30 → 4.
+
+--------------------------------------------------
+
+### Q91. [verdadeiro_falso] (intermediario)
+Módulo: 5. Excel na prática
+Lição: CONT.SE, SOMASE e outras planilhas
+
+A função SOMASE permite utilizar um critério para determinar quais valores serão considerados em uma soma.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: SOMASE soma só o que passa no critério.
+
+--------------------------------------------------
+
+### Q92. [multipla_escolha] (intermediario)
+Módulo: 5. Excel na prática
+Lição: CONT.SE, SOMASE e outras planilhas
+
+Considere A1:A5 = 10, 20, 30, 40, 50. O resultado de =SOMASE(A1:A5;">25") será:
+
+Alternativas:
+- 50
+- 70
+- 90
+- [CORRETA] 120
+
+Explicação: 30+40+50 = 120.
+
+--------------------------------------------------
+
+### Q93. [multipla_escolha] (intermediario)
+Módulo: 5. Excel na prática
+Lição: CONT.SE, SOMASE e outras planilhas
+
+Para somar valores considerando mais de um critério, utiliza-se, em português, principalmente:
+
+Alternativas:
+- SOMA
+- SOMASE
+- [CORRETA] SOMASES
+- CONT.SE
+
+Explicação: Vários critérios → SOMASES.
+
+--------------------------------------------------
+
+### Q94. [verdadeiro_falso] (intermediario)
+Módulo: 5. Excel na prática
+Lição: CONT.SE, SOMASE e outras planilhas
+
+Uma fórmula pode conter referências a células localizadas em outra planilha da mesma pasta de trabalho.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Fórmulas podem referenciar outras planilhas da pasta.
+
+--------------------------------------------------
+
+### Q95. [multipla_escolha] (intermediario)
+Módulo: 5. Excel na prática
+Lição: Referências relativas e absolutas
+
+Considere uma fórmula na célula C2 : =A2+B2 Ao copiá-la para C3, a fórmula será automaticamente ajustada para:
+
+Alternativas:
+- =A2+B2
+- [CORRETA] =A3+B3
+- =A1+B1
+- =$A$2+$B$2
+
+Explicação: Referências relativas ajustam ao copiar: A2+B2 → A3+B3.
+
+--------------------------------------------------
+
+### Q96. [multipla_escolha] (intermediario)
+Módulo: 5. Excel na prática
+Lição: Referências relativas e absolutas
+
+Considere a fórmula: =$A$1+B1 Ao copiá-la uma linha abaixo, para B2, a referência:
+
+Alternativas:
+- A1 será alterada e B1 permanecerá fixa.
+- [CORRETA] A1 permanecerá fixa e B1 será ajustada.
+- Ambas permanecerão fixas.
+- Ambas serão alteradas.
+
+Explicação: $A$1 fica fixo; B1 ajusta para B2.
+
+--------------------------------------------------
+
+### Q97. [multipla_escolha] (intermediario)
+Módulo: 5. Excel na prática
+Lição: Referências relativas e absolutas
+
+O símbolo $ em uma referência do Excel é utilizado para:
+
+Alternativas:
+- Indicar moeda obrigatoriamente.
+- [CORRETA] Fixar linha e/ou coluna em uma referência.
+- Multiplicar valores.
+- Indicar texto.
+
+Explicação: $ fixa linha e/ou coluna na referência.
+
+--------------------------------------------------
+
+### Q98. [multipla_escolha] (intermediario)
+Módulo: 5. Excel na prática
+Lição: Referências relativas e absolutas
+
+A referência $C7 possui:
+
+Alternativas:
+- Coluna relativa e linha relativa.
+- [CORRETA] Coluna absoluta e linha relativa.
+- Coluna relativa e linha absoluta.
+- Coluna e linha absolutas.
+
+Explicação: $C7: coluna absoluta, linha relativa.
+
+--------------------------------------------------
+
+### Q99. [multipla_escolha] (intermediario)
+Módulo: 5. Excel na prática
+Lição: Referências relativas e absolutas
+
+A referência D$9 possui:
+
+Alternativas:
+- Coluna absoluta e linha relativa.
+- [CORRETA] Coluna relativa e linha absoluta.
+- Ambas absolutas.
+- Ambas relativas.
+
+Explicação: D$9: coluna relativa, linha absoluta.
+
+--------------------------------------------------
+
+### Q100. [verdadeiro_falso] (intermediario)
+Módulo: 5. Excel na prática
+Lição: Cópias mistas e SE aninhado
+
+A referência $B$4 permanece apontando para B4 quando a fórmula que a contém é copiada para outra célula.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: $B$4 permanece em B4 ao copiar a fórmula.
+
+--------------------------------------------------
+
+### Q101. [multipla_escolha] (intermediario)
+Módulo: 5. Excel na prática
+Lição: Cópias mistas e SE aninhado
+
+Considere a fórmula em C3 : =$A3+B$2 Ao copiá-la para D4, será obtida:
+
+Alternativas:
+- [CORRETA] =$A4+C$2
+- =$B4+C$3
+- =$A3+B$2
+- =A4+$B2
+
+Explicação: De C3 para D4: $A3→$A4 e B$2→C$2.
+
+--------------------------------------------------
+
+### Q102. [verdadeiro_falso] (intermediario)
+Módulo: 5. Excel na prática
+Lição: Cópias mistas e SE aninhado
+
+A função SE pode ser combinada com outras funções do Excel.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: SE pode combinar com E, OU, CONT.SE etc.
+
+--------------------------------------------------
+
+### Q103. [multipla_escolha] (intermediario)
+Módulo: 5. Excel na prática
+Lição: Cópias mistas e SE aninhado
+
+Considere a fórmula: =SE(A1>=7;"A";SE(A1>=5;"B";"C")) Se A1 = 6, o resultado será:
+
+Alternativas:
+- A
+- [CORRETA] B
+- C
+- VERDADEIRO
+
+Explicação: 6 não ≥7, mas ≥5 → B.
+
+--------------------------------------------------
+
+### Q104. [multipla_escolha] (intermediario)
+Módulo: 5. Excel na prática
+Lição: Cópias mistas e SE aninhado
+
+A utilização de uma função SE dentro de outra função SE é conhecida como:
+
+Alternativas:
+- Referência circular.
+- [CORRETA] SE aninhado.
+- Intervalo nomeado.
+- Matriz dinâmica.
+
+Explicação: SE dentro de SE = SE aninhado.
+
+--------------------------------------------------
+
+### Q105. [multipla_escolha] (intermediario)
+Módulo: 5. Excel na prática
+Lição: E, OU e SOMASE na prática
+
+Considere: A1 = 80 B1 = 60 A fórmula =SE(E(A1>=70;B1>=70);"OK";"NÃO") retornará:
+
+Alternativas:
+- OK
+- [CORRETA] NÃO
+- VERDADEIRO
+- 140
+
+Explicação: E(A1>=70;B1>=70) falha (60<70) → NÃO.
+
+--------------------------------------------------
+
+### Q106. [multipla_escolha] (intermediario)
+Módulo: 5. Excel na prática
+Lição: E, OU e SOMASE na prática
+
+Considere: A1 = 80 B1 = 60 A fórmula =SE (OU( A1>=70;B1>=70);"OK";"NÃO") retornará:
+
+Alternativas:
+- [CORRETA] OK
+- NÃO
+- VERDADEIRO
+- 140
+
+Explicação: OU: A1>=70 é verdadeiro → OK.
+
+--------------------------------------------------
+
+### Q107. [verdadeiro_falso] (intermediario)
+Módulo: 5. Excel na prática
+Lição: E, OU e SOMASE na prática
+
+Se todas as condições fornecidas à função forem E verdadeiras, seu resultado lógico será VERDADEIRO.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Função E: todas verdadeiras → VERDADEIRO.
+
+--------------------------------------------------
+
+### Q108. [multipla_escolha] (intermediario)
+Módulo: 5. Excel na prática
+Lição: E, OU e SOMASE na prática
+
+Considere A1:A4 = 5, 8, 12 e 20. A fórmula =SOMASE(A1:A4;">=10";A1:A4) retorna:
+
+Alternativas:
+- 12
+- 20
+- [CORRETA] 32
+- 40
+
+Explicação: 12+20 = 32.
+
+--------------------------------------------------
+
+### Q109. [multipla_escolha] (intermediario)
+Módulo: 5. Excel na prática
+Lição: E, OU e SOMASE na prática
+
+Uma planilha possui na coluna A nomes de funcionários e na coluna B seus salários. Para somar os salários apenas dos funcionários cujo nome corresponda a determinado critério, pode-se utilizar:
+
+Alternativas:
+- [CORRETA] SOMASE
+- MÁXIMO
+- CONT.NÚM
+- MÉDIA
+
+Explicação: Somar salários por critério de nome → SOMASE.
+
+--------------------------------------------------
+
+### Q110. [verdadeiro_falso] (intermediario)
+Módulo: 5. Excel na prática
+Lição: Texto, ARRED e valor vs exibição
+
+A função CONT.VALORES conta células preenchidas, inclusive aquelas que contenham texto.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: CONT.VALORES conta células preenchidas, inclusive texto.
+
+--------------------------------------------------
+
+### Q111. [multipla_escolha] (intermediario)
+Módulo: 5. Excel na prática
+Lição: Texto, ARRED e valor vs exibição
+
+Uma célula contém a fórmula =A1&"-"&B1. O operador & está sendo utilizado para:
+
+Alternativas:
+- Dividir os valores.
+- Comparar valores.
+- [CORRETA] Concatenar conteúdos.
+- Multiplicar valores.
+
+Explicação: & concatena textos.
+
+--------------------------------------------------
+
+### Q112. [multipla_escolha] (intermediario)
+Módulo: 5. Excel na prática
+Lição: Texto, ARRED e valor vs exibição
+
+Se A1 contém João e B1 contém Silva, o resultado de =A1&" "&B1 será:
+
+Alternativas:
+- JoãoSilva
+- [CORRETA] João Silva
+- João + Silva
+- João/Silva
+
+Explicação: João + espaço + Silva.
+
+--------------------------------------------------
+
+### Q113. [multipla_escolha] (intermediario)
+Módulo: 5. Excel na prática
+Lição: Texto, ARRED e valor vs exibição
+
+A função ARRED é utilizada para:
+
+Alternativas:
+- Classificar dados.
+- [CORRETA] Arredondar um número de acordo com a quantidade de casas especificada.
+- Somar números arredondados.
+- Transformar texto em número.
+
+Explicação: ARRED arredonda conforme as casas pedidas.
+
+--------------------------------------------------
+
+### Q114. [verdadeiro_falso] (intermediario)
+Módulo: 5. Excel na prática
+Lição: Texto, ARRED e valor vs exibição
+
+Alterar apenas a quantidade de casas decimais exibidas necessariamente altera o valor armazenado pela célula.
+
+Alternativas:
+- Verdadeiro
+- [CORRETA] Falso
+
+Explicação: Mudar casas decimais na exibição não altera o valor armazenado.
+
+--------------------------------------------------
+
+### Q115. [multipla_escolha] (intermediario)
+Módulo: 5. Excel na prática
+Lição: Filtro, classificação e Tabela
+
+Uma célula possui o valor 15,6789 e está formatada para exibir duas casas decimais. Visualmente, poderá ser apresentado:
+
+Alternativas:
+- 15
+- 15,6
+- [CORRETA] 15,67
+- 15,6789
+
+Explicação: Com 2 casas, 15,6789 aparece como 15,67.
+
+--------------------------------------------------
+
+### Q116. [multipla_escolha] (intermediario)
+Módulo: 5. Excel na prática
+Lição: Filtro, classificação e Tabela
+
+A formatação condicional permite:
+
+Alternativas:
+- [CORRETA] Alterar automaticamente a aparência de células conforme regras definidas.
+- Excluir fórmulas automaticamente.
+- Criar uma nova pasta de trabalho.
+- Alterar o idioma do Excel.
+
+Explicação: Formatação condicional muda a aparência conforme regras/valores.
+
+--------------------------------------------------
+
+### Q117. [verdadeiro_falso] (intermediario)
+Módulo: 5. Excel na prática
+Lição: Filtro, classificação e Tabela
+
+A classificação de dados pode organizar registros em ordem crescente ou decrescente.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Classificar organiza em ordem crescente ou decrescente.
+
+--------------------------------------------------
+
+### Q118. [multipla_escolha] (intermediario)
+Módulo: 5. Excel na prática
+Lição: Filtro, classificação e Tabela
+
+Uma tabela contém nomes e respectivas notas. Para exibir apenas alunos com nota superior a 8, pode-se utilizar o recurso:
+
+Alternativas:
+- [CORRETA] Filtro.
+- Mesclar.
+- Quebrar Texto.
+- Congelar Painéis.
+
+Explicação: Filtro exibe só as linhas que atendem ao critério.
+
+--------------------------------------------------
+
+### Q119. [multipla_escolha] (intermediario)
+Módulo: 5. Excel na prática
+Lição: Filtro, classificação e Tabela
+
+Uma tabela possui várias colunas relacionadas. Para transformar rapidamente um conjunto organizado de dados em uma estrutura com recursos de filtros e expansão automática, pode-se utilizar:
+
+Alternativas:
+- [CORRETA] Uma Tabela do Excel.
+- Uma caixa de texto.
+- Um comentário.
+- Uma imagem.
+
+Explicação: Inserir como Tabela do Excel estrutura o intervalo.
+
+--------------------------------------------------
+
+### Q120. [verdadeiro_falso] (intermediario)
+Módulo: 5. Excel na prática
+Lição: Exclusões e taxa absoluta
+
+A exclusão de uma coluna pode provocar o deslocamento de outras colunas e alterar referências de fórmulas.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Excluir coluna desloca dados e pode quebrar referências.
+
+--------------------------------------------------
+
+### Q121. [verdadeiro_falso] (intermediario)
+Módulo: 5. Excel na prática
+Lição: Exclusões e taxa absoluta
+
+Considere que A1 contém 5 e B1 contém 10. Se a fórmula =A1+B1 estiver em C1 e a coluna A for excluída, o Excel poderá ajustar a fórmula para manter a referência ao dado original, conforme a estrutura resultante.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: O Excel tenta ajustar a fórmula após exclusão de coluna.
+
+--------------------------------------------------
+
+### Q122. [verdadeiro_falso] (avancado)
+Módulo: 5. Excel na prática
+Lição: Exclusões e taxa absoluta
+
+Em uma fórmula, referências absolutas e relativas podem ser utilizadas simultaneamente.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Absoluta e relativa podem coexistir na mesma fórmula.
+
+--------------------------------------------------
+
+### Q123. [multipla_escolha] (avancado)
+Módulo: 5. Excel na prática
+Lição: Exclusões e taxa absoluta
+
+Uma planilha possui uma taxa fixa armazenada em $F$1 . Em várias linhas, deseja-se calcular um valor multiplicando cada valor da coluna B pela taxa fixa. A fórmula adequada na primeira linha é:
+
+Alternativas:
+- =B2 F1
+- =$B$2 $F$1
+- [CORRETA] =B2*$F$1
+- =$B2 F$1
+
+Explicação: Taxa fixa em $F$1: =B2*$F$1.
+
+--------------------------------------------------
+
+### Q124. [verdadeiro_falso] (avancado)
+Módulo: 5. Excel na prática
+Lição: Exclusões e taxa absoluta
+
+Em uma função SOMASES, podem ser utilizados múltiplos intervalos de critérios para restringir os valores que serão somados.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: SOMASES aceita vários intervalos de critérios.
+
+--------------------------------------------------
+
+### Q125. [multipla_escolha] (avancado)
+Módulo: 5. Excel na prática
+Lição: SE composto e célula vazia
+
+Considere: A1 = 10 B1 = 15 C1 = 20 A fórmula: =SE(OU(A1>20;E(B1>=15;C1>15));100;0) retornará:
+
+Alternativas:
+- 0
+- 15
+- 20
+- [CORRETA] 100
+
+Explicação: OU(..., E(...)) fica verdadeiro → 100.
+
+--------------------------------------------------
+
+### Q126. [multipla_escolha] (avancado)
+Módulo: 5. Excel na prática
+Lição: SE composto e célula vazia
+
+Considere a fórmula: =SE(A1>10;SE(B1>10;"X";"Y");"Z") Se A1 = 15 e B1 = 8, o resultado será:
+
+Alternativas:
+- X
+- [CORRETA] Y
+- Z
+- VERDADEIRO
+
+Explicação: A1>10 e B1≤10 → Y.
+
+--------------------------------------------------
+
+### Q127. [multipla_escolha] (avancado)
+Módulo: 5. Excel na prática
+Lição: SE composto e célula vazia
+
+Uma célula contém a fórmula: =SE(A1="";"SEM DADO";A1*2) Se A1 estiver vazia, o resultado esperado será:
+
+Alternativas:
+- 0
+- [CORRETA] SEM DADO
+- 2
+- FALSO
+
+Explicação: A1 vazio → SEM DADO.
+
+--------------------------------------------------
+
+### Q128. [verdadeiro_falso] (avancado)
+Módulo: 5. Excel na prática
+Lição: SE composto e célula vazia
+
+Uma fórmula do Excel pode verificar se determinada célula está vazia utilizando uma condição lógica.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: Dá para testar célula vazia com condição lógica.
+
+--------------------------------------------------
+
+### Q129. [multipla_escolha] (avancado)
+Módulo: 5. Excel na prática
+Lição: SE composto e célula vazia
+
+Considere a expressão: =SE(E(A1>=18;B1="SIM");"AUTORIZADO";"NEGADO") Para obter AUTORIZADO , é necessário que:
+
+Alternativas:
+- Apenas A1 seja maior ou igual a 18.
+- Apenas B1 seja SIM.
+- [CORRETA] Ambas as condições sejam verdadeiras.
+- Uma das condições seja verdadeira.
+
+Explicação: E exige as duas condições para AUTORIZADO.
+
+--------------------------------------------------
+
+### Q130. [multipla_escolha] (avancado)
+Módulo: 5. Excel na prática
+Lição: Tipos de referência e erros
+
+Considere as referências: $A$1 B$2 $C3 D4 Essas quatro referências representam, respectivamente:
+
+Alternativas:
+- Relativa, absoluta, mista e mista.
+- [CORRETA] Absoluta, mista, mista e relativa.
+- Absoluta, relativa, absoluta e relativa.
+- Mista, absoluta, relativa e absoluta.
+
+Explicação: $A$1 absoluta; B$2 e $C3 mistas; D4 relativa.
+
+--------------------------------------------------
+
+### Q131. [multipla_escolha] (avancado)
+Módulo: 5. Excel na prática
+Lição: Tipos de referência e erros
+
+Considere a fórmula: =SOMA(A1:A5;C1:C5) Ela realiza:
+
+Alternativas:
+- A soma apenas de A1 e C1.
+- [CORRETA] A soma dos dois intervalos especificados.
+- A média dos dois intervalos.
+- A contagem dos intervalos.
+
+Explicação: SOMA(A1:A5;C1:C5) soma os dois intervalos.
+
+--------------------------------------------------
+
+### Q132. [verdadeiro_falso] (avancado)
+Módulo: 5. Excel na prática
+Lição: Tipos de referência e erros
+
+Na utilização convencional da função MÉDIA, células vazias existentes em um intervalo não são tratadas como valores numéricos zero para compor a média.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: MÉDIA ignora vazias (não as trata como zero).
+
+--------------------------------------------------
+
+### Q133. [multipla_escolha] (avancado)
+Módulo: 5. Excel na prática
+Lição: Tipos de referência e erros
+
+Uma célula contém a fórmula: =A1/B1 Se B1 possuir valor zero, o Excel poderá apresentar:
+
+Alternativas:
+- [CORRETA] #DIV/0!
+- #NOME?
+- #REF!
+- #N/D
+
+Explicação: Divisão por zero → #DIV/0!.
+
+--------------------------------------------------
+
+### Q134. [multipla_escolha] (avancado)
+Módulo: 5. Excel na prática
+Lição: Tipos de referência e erros
+
+O erro #REF! está relacionado, em geral, a:
+
+Alternativas:
+- Divisão por zero.
+- [CORRETA] Referência inválida ou inexistente.
+- Nome de função inexistente.
+- Texto excessivamente longo.
+
+Explicação: #REF! = referência inválida/inexistente.
+
+--------------------------------------------------
+
+### Q135. [multipla_escolha] (avancado)
+Módulo: 5. Excel na prática
+Lição: SOMASES, CONT.SES e MÉDIASE
+
+O erro #NOME? pode ocorrer quando:
+
+Alternativas:
+- [CORRETA] Uma fórmula contém um nome ou função que o Excel não reconhece.
+- Uma célula está vazia.
+- Uma divisão resulta em zero.
+- A planilha está protegida.
+
+Explicação: #NOME? = nome/função não reconhecido.
+
+--------------------------------------------------
+
+### Q136. [multipla_escolha] (avancado)
+Módulo: 5. Excel na prática
+Lição: SOMASES, CONT.SES e MÉDIASE
+
+Uma planilha possui 10.000 registros. Um usuário deseja realizar uma soma considerando simultaneamente os critérios "Região = Nordeste" e "Valor > 5000". A função mais apropriada é:
+
+Alternativas:
+- CONT.SE
+- [CORRETA] SOMASES
+- MÁXIMO
+- SOMA
+
+Explicação: Vários critérios em massa → SOMASES.
+
+--------------------------------------------------
+
+### Q137. [verdadeiro_falso] (avancado)
+Módulo: 5. Excel na prática
+Lição: SOMASES, CONT.SES e MÉDIASE
+
+A função CONT.SES pode ser utilizada quando se deseja contar registros que satisfaçam simultaneamente múltiplos critérios.
+
+Alternativas:
+- [CORRETA] Verdadeiro
+- Falso
+
+Explicação: CONT.SES conta com múltiplos critérios.
+
+--------------------------------------------------
+
+### Q138. [multipla_escolha] (avancado)
+Módulo: 5. Excel na prática
+Lição: SOMASES, CONT.SES e MÉDIASE
+
+Considere a fórmula: =SE(CONT.SE(A1:A10;">100")>3;"ALTO";"NORMAL") Essa fórmula retornará " ALTO " quando:
+
+Alternativas:
+- O intervalo tiver exatamente três valores.
+- [CORRETA] Houver mais de três valores superiores a 100.
+- Houver pelo menos um valor superior a 100.
+- A soma for superior a 100.
+
+Explicação: ALTO se CONT.SE>3 valores acima de 100.
+
+--------------------------------------------------
+
+### Q139. [multipla_escolha] (avancado)
+Módulo: 5. Excel na prática
+Lição: SOMASES, CONT.SES e MÉDIASE
+
+Uma planilha apresenta os valores de vendas na coluna D e as regiões na coluna B. Deseja-se calcular a média das vendas apenas para registros cuja região seja "Sul". A função mais diretamente relacionada a esse objetivo é:
+
+Alternativas:
+- MÉDIA
+- [CORRETA] MÉDIASE
+- SOMASE
+- CONT.SE
+
+Explicação: Média condicional por região → MÉDIASE.
+
+--------------------------------------------------
