@@ -22,6 +22,12 @@ export interface CharacterAsset {
   introRun?: boolean;
   /** Textura PBR aplicada nos meshes do personagem (ex.: camuflagem). */
   skinTexture?: string;
+  /** Rig dos riders gerados no Blender: pose procedural (lib/riderRig) e stance de lado. */
+  rig?: "infoplay";
+  /** Itens descobertos na Coleção para liberar (0/undefined = livre). */
+  desbloqueio?: number;
+  /** Cor de destaque na loja */
+  cor?: string;
 }
 
 export interface BoardAsset {
@@ -87,7 +93,17 @@ const DEFAULT_CHAR_TRANSFORM: ModelTransform = {
   position: [0, 0, 0],
 };
 
+/** Rider de lado: rosto pro lado da prancha, nariz à esquerda (stance regular). */
+const RIDER_TRANSFORM: ModelTransform = { scale: 1, rotation: [0, Math.PI / 2, 0], position: [0, 0, 0] };
+
 export const CHARACTERS: CharacterAsset[] = [
+  // Riders low-poly gerados por scripts/gen_riders_blender.py (de lado na prancha)
+  { id: "rider-byte", name: "Byte", skin: "Robô de Entrada", description: "Robô que lê teclado, mouse e webcam de longe.", path: "/models/characters/rider-byte.glb", transform: RIDER_TRANSFORM, rig: "infoplay", cor: "#06b6d4" },
+  { id: "rider-pixel", name: "Pixel", skin: "Capacete Neon", description: "Curvas rápidas, olho nos periféricos.", path: "/models/characters/rider-pixel.glb", transform: RIDER_TRANSFORM, rig: "infoplay", cor: "#f97316" },
+  { id: "rider-hacker", name: "Hacker", skin: "Moletom + Fone", description: "Desvia de armadilha sem pensar.", path: "/models/characters/rider-hacker.glb", transform: RIDER_TRANSFORM, rig: "infoplay", cor: "#8b5cf6", desbloqueio: 6 },
+  { id: "rider-nuvem", name: "Nuvem", skin: "Jaqueta Fofa", description: "Guarda tudo na nuvem — e na memória.", path: "/models/characters/rider-nuvem.glb", transform: RIDER_TRANSFORM, rig: "infoplay", cor: "#60a5fa", desbloqueio: 12 },
+  { id: "rider-chip", name: "Chip", skin: "Boné ao Contrário", description: "Processa a pista na velocidade da luz.", path: "/models/characters/rider-chip.glb", transform: RIDER_TRANSFORM, rig: "infoplay", cor: "#22c55e", desbloqueio: 18 },
+  { id: "rider-luna", name: "Luna", skin: "Protetor de Orelha", description: "Navega por todos os navegadores.", path: "/models/characters/rider-luna.glb", transform: RIDER_TRANSFORM, rig: "infoplay", cor: "#ec4899", desbloqueio: 24 },
   {
     id: "penguin",
     name: "Pingüim Dev",

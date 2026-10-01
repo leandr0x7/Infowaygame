@@ -231,6 +231,14 @@ Não é um tipo novo. Qualquer formato pedagógico acima pode ter um print junto
 - `resposta_digitada` desse pacote fica em `dificuldade = basico`.
 - Quem já concluiu a lição `a3a3a3a3-0000-4000-8000-000000000623` recebe a primeira lição nova como `available`.
 
+### Windows e Segurança — pacote de revisão (2026-09-30)
+
+- Windows: módulos **6 a 15** (`ordem` 5–14). Segurança da informação: módulos **5 a 14** (`ordem` 4–13). Título `N. Revisão espaçada`, depois do caminho que já existia.
+- Cada trilha ganha 100 lições `tipo = review`, ativas, 5 questões cada (500). Títulos amplos; a segunda metade de cada módulo leva o sufixo `(continuação)`.
+- O mesmo conceito não se repete na mesma lição nem antes de 3 lições de distância, dentro de cada bloco.
+- `resposta_digitada` desses pacotes fica em `dificuldade = basico`.
+- Quem já concluiu `a3a3a3a3-0000-4000-8000-000000000641` (Windows) ou `a3a3a3a3-0000-4000-8000-000000000664` (Segurança) recebe a primeira lição nova como `available`.
+
 ---
 
 ## 4. Modelagem de banco de dados (padrão SQL seed)

@@ -16,6 +16,7 @@ import {
   type JointPose,
 } from "../lib/posture";
 import { useCastShadows } from "../useShadowQuality";
+import { RiderRig, poseFromRide, poseLobby } from "../lib/riderRig";
 
 /** Personagens com armature + clips Walk (loja: andar / tchau). */
 export const LOBBY_CLIP_INTRO_IDS = new Set([
@@ -204,6 +205,9 @@ export type PoseDrive = {
   justJumped: boolean;
   compression: number;
   speed01: number;
+  /** giro da prancha (rad/s) e tuck — pose dos riders infoplay */
+  turn?: number;
+  tuck?: boolean;
   lobbyAnim?: { kind: LobbyAnimKind; phase: number };
 };
 
@@ -256,6 +260,7 @@ export function SnowboardCharacter({
   const softT = useRef(0);
   const armMul = 1;
   const hasArmature = useRef(false);
+  const rigRef = useRef<RiderRig | null>(null);
   const lobbyClipMode = useRef<LobbyAnimKind | "off" | "game">("off");
   const lastGameClipName = useRef<string | null>(null);
   const clipGameplay = Boolean(character.clipGameplay);
@@ -314,11 +319,15 @@ export function SnowboardCharacter({
     bonesRef.current = findBones(model);
     bindRef.current = captureBind(bonesRef.current);
     hasArmature.current = countPoseBones(bonesRef.current) >= 2;
+    rigRef.current =
+      character.rig === "infoplay" && hasArmature.current
+        ? new RiderRig(model, bonesRef.current)
+        : null;
     lobbyClipMode.current = "off";
     lastGameClipName.current = null;
 
     return model;
-  }, [scene, heightMul, rx, ry, rz, deckY]);
+  }, [scene, heightMul, rx, ry, rz, deckY, character.rig]);
 
   // useAnimations liga os clips do GLB ao group (esqueleto clonado) — padrão R3F
   const { actions, mixer, names } = useAnimations(animations, groupRef);
@@ -452,6 +461,28 @@ export function SnowboardCharacter({
     }
 
     const kind = lobby?.kind ?? "none";
+
+    // Riders infoplay: pose procedural própria (agacha, torce, equilibra)
+    const rig = rigRef.current;
+    if (rig) {
+      const pose =
+        kind !== "none"
+          ? poseLobby(softT.current, kind === "wave")
+          : poseFromRide({
+              airborne: drive?.airborne ?? false,
+              airHeight: drive?.airHeight ?? 0,
+              lean: drive?.lean ?? 0,
+              turn: drive?.turn ?? 0,
+              brake: drive?.brake ?? 0,
+              compression: drive?.compression ?? 0,
+              speed01: drive?.speed01 ?? 0,
+              tuck: drive?.tuck ?? false,
+              t: softT.current,
+            });
+      rig.apply(pose);
+      prepared.position.y = baseY.current - rig.hipDrop * prepared.scale.y;
+      return;
+    }
 
     if (kind === "walk" || kind === "wave" || kind === "stand" || kind === "ride") {
       prepared.position.y = baseY.current;

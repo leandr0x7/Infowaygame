@@ -1,19 +1,24 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-import { SNOW_TRAIL_WIDTH_MUL, VFX_TRAIL_SEGMENTS } from "../constants";
+import { SNOW_TRAIL_WIDTH_MUL } from "../constants";
 import type { PhysicsRef } from "../useSnowboardPhysics";
 
-const SEGMENTS = VFX_TRAIL_SEGMENTS;
-/** Histerese: sulco quase contínuo em movimento; some quando para/ar. */
-const CARVE_ON = 0.18;
-const CARVE_OFF = 0.1;
+/** Segmentos no anel — ~800 u de marca atrás do rider. */
+const MAX_SEG = 1600;
+/** Comprimento de cada segmento (u). */
+const STEP = 0.5;
+/** Meia-largura: carve = linha fina; prancha atravessada = faixa da prancha. */
+const HALF_CARVE = 0.11;
+const HALF_SKID = 0.85;
 
 /**
- * Sulco da prancha no Explorar (Etapa 16/20): ribbon contínuo atrás da board,
- * some com o tempo; largura por snowType (powder fundo, ice fino).
+ * Marca persistente da prancha na neve (1 draw call).
+ * Anel de segmentos independentes (2 triângulos cada): o mais velho é
+ * sobrescrito, só o segmento novo sobe pra GPU. Pulo/parada/teleporte
+ * quebram a marca. Bordas seguem a encosta pela normal do terreno.
  */
 export function CarveTrail({
   physicsRef,
@@ -22,123 +27,94 @@ export function CarveTrail({
   physicsRef: PhysicsRef;
   playing: boolean;
 }) {
-  const mesh = useRef<THREE.Mesh>(null!);
   const geo = useMemo(() => {
     const g = new THREE.BufferGeometry();
-    const pos = new Float32Array(SEGMENTS * 2 * 3);
-    const idx: number[] = [];
-    for (let i = 0; i < SEGMENTS - 1; i++) {
-      const a = i * 2;
-      idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
-    }
-    g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    g.setIndex(idx);
+    g.setAttribute(
+      "position",
+      new THREE.BufferAttribute(new Float32Array(MAX_SEG * 6 * 3), 3).setUsage(
+        THREE.DynamicDrawUsage
+      )
+    );
     return g;
   }, []);
+  const slot = useRef(0);
+  /** Borda esquerda/direita do último ponto gravado (null = marca quebrada). */
+  const prev = useRef<Float32Array | null>(null);
+  const cur = useMemo(() => new Float32Array(6), []);
 
-  const history = useRef<
-    { x: number; y: number; z: number; yaw: number; w: number; age: number }[]
-  >([]);
-  const carving = useRef(false);
-  const fade = useRef(0);
+  useEffect(() => () => geo.dispose(), [geo]);
 
-  useFrame((_, delta) => {
-    if (!mesh.current) return;
+  useEffect(() => {
+    if (!playing) return;
+    (geo.attributes.position!.array as Float32Array).fill(0);
+    geo.attributes.position!.needsUpdate = true;
+    slot.current = 0;
+    prev.current = null;
+  }, [playing, geo]);
+
+  useFrame(() => {
+    if (!playing) return;
     const p = physicsRef.current;
-    if (!playing) {
-      mesh.current.visible = false;
-      history.current = [];
-      carving.current = false;
-      fade.current = 0;
+    const x = p.playerX;
+    const z = -p.worldScroll;
+
+    if (p.airborne || p.grinding || Math.abs(p.speed) < 0.6) {
+      prev.current = null;
       return;
     }
-
-    const carveAmt =
-      Math.abs(p.lean) * 0.85 +
-      Math.abs(p.yaw) * 0.7 +
-      Math.abs(p.steer) * 0.55 +
-      p.brake * 0.35 +
-      Math.min(1, Math.abs(p.speed) / 18) * 0.25;
-
-    const want =
-      !p.airborne &&
-      !p.grinding &&
-      Math.abs(p.speed) > 2.4 &&
-      carveAmt > (carving.current ? CARVE_OFF : CARVE_ON);
-    carving.current = want;
-
-    const powder =
-      p.snowType === "powder" || p.snowType === "off" || p.snowType === "slush";
-    const widthMul = SNOW_TRAIL_WIDTH_MUL[p.snowType] ?? 1;
-
-    const fadeTarget = want ? Math.min(1, 0.4 + carveAmt * 0.65) : 0;
-    fade.current += (fadeTarget - fade.current) * Math.min(1, 8 * delta);
-
-    // Envelhece pontos (some com tempo)
-    for (const h of history.current) h.age += delta;
-    history.current = history.current.filter((h) => h.age < 4.2);
-
-    if (want) {
-      const halfW = (0.12 + carveAmt * 0.28) * widthMul;
-      history.current.push({
-        x: p.playerX,
-        y: p.playerY + 0.04,
-        z: -p.worldScroll,
-        yaw: p.yaw,
-        w: halfW,
-        age: 0,
-      });
-      if (history.current.length > SEGMENTS) history.current.shift();
-    } else if (fade.current < 0.03 && history.current.length === 0) {
-      mesh.current.visible = false;
-      return;
+    const pv = prev.current;
+    if (pv) {
+      const d = Math.hypot(x - (pv[0]! + pv[3]!) / 2, z - (pv[2]! + pv[5]!) / 2);
+      if (d < STEP) return;
+      if (d > 6) prev.current = null; // lift / warp: marca nova
     }
 
-    if (history.current.length < 2) {
-      mesh.current.visible = false;
-      return;
-    }
+    const skid = Math.min(1, Math.max(p.brake * 1.4, p.slip - 0.35));
+    const half =
+      (HALF_CARVE + (HALF_SKID - HALF_CARVE) * skid) *
+      (SNOW_TRAIL_WIDTH_MUL[p.snowType] ?? 1);
+    // Largura ⊥ ao nariz da prancha: atravessada deixa faixa larga
+    const ax = Math.cos(p.yaw);
+    const az = Math.sin(p.yaw);
+    const dy = -(p.normalX * ax + p.normalZ * az) / Math.max(0.3, p.normalY);
+    const y = p.playerY + 0.03;
+    cur.set([
+      x - ax * half, y - dy * half, z - az * half,
+      x + ax * half, y + dy * half, z + az * half,
+    ]);
 
-    mesh.current.visible = true;
-    const pos = mesh.current.geometry.attributes
-      .position as THREE.BufferAttribute;
-    const n = history.current.length;
-    for (let i = 0; i < SEGMENTS; i++) {
-      const src =
-        history.current[
-          Math.min(n - 1, Math.floor((i / (SEGMENTS - 1)) * (n - 1)))
-        ]!;
-      // Lateral do sulco ⊥ ao yaw da board (eixo “across”)
-      const acrossX = Math.cos(src.yaw);
-      const acrossZ = -Math.sin(src.yaw);
-      const life = Math.max(0.15, 1 - src.age / 4.2);
-      const taper = 0.2 + (i / (SEGMENTS - 1)) * 0.8;
-      const w = src.w * taper * life;
-      pos.setXYZ(i * 2, src.x - acrossX * w, src.y, src.z - acrossZ * w);
-      pos.setXYZ(i * 2 + 1, src.x + acrossX * w, src.y, src.z + acrossZ * w);
+    if (prev.current) {
+      const a = prev.current;
+      const pos = geo.attributes.position as THREE.BufferAttribute;
+      const arr = pos.array as Float32Array;
+      const o = slot.current * 18;
+      // tri 1: aL, aR, bL — tri 2: aR, bR, bL
+      arr.set(a.subarray(0, 3), o);
+      arr.set(a.subarray(3, 6), o + 3);
+      arr.set(cur.subarray(0, 3), o + 6);
+      arr.set(a.subarray(3, 6), o + 9);
+      arr.set(cur.subarray(3, 6), o + 12);
+      arr.set(cur.subarray(0, 3), o + 15);
+      pos.clearUpdateRanges();
+      pos.addUpdateRange(o, 18);
+      pos.needsUpdate = true;
+      slot.current = (slot.current + 1) % MAX_SEG;
+      a.set(cur);
+    } else {
+      prev.current = Float32Array.from(cur);
     }
-    pos.needsUpdate = true;
-    // LOD: bounding sphere a cada 4 frames basta p/ culling
-    if ((history.current.length & 3) === 0) {
-      mesh.current.geometry.computeBoundingSphere();
-    }
-
-    const mat = mesh.current.material as THREE.MeshBasicMaterial;
-    const ageFade =
-      history.current.reduce((a, h) => a + Math.max(0, 1 - h.age / 4.2), 0) /
-      history.current.length;
-    mat.opacity = (0.12 + fade.current * 0.38) * ageFade;
-    // Sulco neve escurecida (não gel cyan arcade)
-    mat.color.set(powder ? "#6a7f94" : "#5a7088");
   });
 
   return (
-    <mesh ref={mesh} geometry={geo} frustumCulled={false} visible={false} renderOrder={2}>
+    <mesh geometry={geo} frustumCulled={false} renderOrder={1}>
       <meshBasicMaterial
-        color="#5a7088"
+        color="#8ea3bb"
         transparent
-        opacity={0.32}
+        opacity={0.55}
         depthWrite={false}
+        polygonOffset
+        polygonOffsetFactor={-2}
+        polygonOffsetUnits={-2}
         side={THREE.DoubleSide}
       />
     </mesh>

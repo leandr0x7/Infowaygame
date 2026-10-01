@@ -1,0 +1,15 @@
+INSERT INTO alternativas (id, questao_id, texto, correta, ordem) VALUES
+  ('8dd19d51-3ec4-425f-a6be-49a25ad58445', 'd5c914e6-5492-4f32-8a76-b9ce6aa84a07', $a307_0$Saída$a307_0$, true, 0),
+  ('e5b225ae-1e5e-4598-9cc7-518f8456f652', 'd5c914e6-5492-4f32-8a76-b9ce6aa84a07', $a307_1$Entrada$a307_1$, false, 1),
+  ('4e63d167-19ad-48ce-a3b6-1a90f1226ece', 'd5c914e6-5492-4f32-8a76-b9ce6aa84a07', $a307_2$Ênfase$a307_2$, false, 2),
+  ('fe5ba111-22fd-4b5a-9b11-c0f7fec44b63', 'd5c914e6-5492-4f32-8a76-b9ce6aa84a07', $a307_3$Transição$a307_3$, false, 3),
+  ('e047c06d-f9aa-4190-9f1d-edb63fcf8fe3', 'f3f7681d-9f0a-4ae6-8877-2f44c243acb1', $a14_0$Painel de miniaturas$a14_0$, false, 0),
+  ('84081855-f7fa-42df-8892-483a387724c9', 'f3f7681d-9f0a-4ae6-8877-2f44c243acb1', $a14_1$Slide principal$a14_1$, true, 1),
+  ('bb090c56-94cf-436a-bf0f-2988dfaf1c74', 'f3f7681d-9f0a-4ae6-8877-2f44c243acb1', $a14_2$Barra de status$a14_2$, false, 2),
+  ('6ecdf20f-2e24-4ee5-85e0-39e3cfb338d5', 'f3f7681d-9f0a-4ae6-8877-2f44c243acb1', $a14_3$Painel de anotações$a14_3$, false, 3),
+  ('54721bc1-54d9-4455-9d4d-8ed6a7efc655', '5fb64f22-ef25-4901-ab8b-fd03c573668f', $a471_0$fragmentar$a471_0$, true, 0),
+  ('7d6f0928-7918-421f-95a7-408fc8010d16', '5fb64f22-ef25-4901-ab8b-fd03c573668f', $a471_1$combinar$a471_1$, false, 1),
+  ('103d0457-1a6d-4eef-a7ae-ccdd1d648746', '5fb64f22-ef25-4901-ab8b-fd03c573668f', $a471_2$unir$a471_2$, false, 2),
+  ('3ff46b31-e902-4418-968d-bdba2828a91d', '5fb64f22-ef25-4901-ab8b-fd03c573668f', $a471_3$subtrair apenas$a471_3$, false, 3),
+  ('60b9c081-7064-4b60-8329-689840065c13', '9ba08dbb-0be8-4509-92b5-7426c0c49971', $a481_0$transformar$a481_0$, true, 0),
+  ('f0520e2f-72aa-40e8-b90c-728dddd5bfc6', '9ba08dbb-0be8-4509-92b5-7426c0c49971', $a481_1$morph$a481_1$, true, 1);

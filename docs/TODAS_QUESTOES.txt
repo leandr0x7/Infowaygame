@@ -6080,10 +6080,10 @@ Para deixar um texto em negrito, utiliza-se o atalho:
 Alternativas:
 - Ctrl + I
 - Ctrl + Shift + S
-- [CORRETA] Ctrl + B
+- Ctrl + B
 - [CORRETA] Ctrl + N
 
-Explicação: No Word em português, Ctrl+N (Negrito) e Ctrl+B (Bold) aplicam negrito. Vale Control N, Ctrl+N, Ctrl + B…
+Explicação: No Word em português, negrito é Ctrl+N. Ctrl+B salva o documento.
 
 --------------------------------------------------
 
@@ -6096,10 +6096,10 @@ Na maioria dos programas de edição de texto qual o atalho utilizado para deixa
 Alternativas:
 - Ctrl + I
 - Ctrl + U
-- [CORRETA] Ctrl + B
+- Ctrl + B
 - [CORRETA] Ctrl + N
 
-Explicação: No Word em português, Ctrl+N (Negrito) e Ctrl+B (Bold) aplicam negrito. Vale Control N, Ctrl+N, Ctrl + B…
+Explicação: No Word em português, negrito é Ctrl+N. Ctrl+B salva o documento.
 
 --------------------------------------------------
 
@@ -6309,10 +6309,9 @@ Lição: Formatação de texto II
 O atalho Ctrl + _____ deixa o texto em negrito.
 
 Alternativas:
-- [CORRETA] B
 - [CORRETA] N
 
-Explicação: No Word em português, Ctrl+N (Negrito) e Ctrl+B (Bold) aplicam negrito. Vale Control N, Ctrl+N, Ctrl + B…
+Explicação: No Word em português, negrito é Ctrl+N. Ctrl+B salva o documento.
 
 --------------------------------------------------
 
@@ -6323,10 +6322,9 @@ Lição: Formatação de texto II
 Em editores de texto, o atalho padrão de negrito é Ctrl + _____.
 
 Alternativas:
-- [CORRETA] B
 - [CORRETA] N
 
-Explicação: No Word em português, Ctrl+N (Negrito) e Ctrl+B (Bold) aplicam negrito. Vale Control N, Ctrl+N, Ctrl + B…
+Explicação: No Word em português, negrito é Ctrl+N. Ctrl+B salva o documento.
 
 --------------------------------------------------
 
@@ -6532,14 +6530,11 @@ Lição: Parágrafo e tipografia I
 Qual o atalho de teclado para negrito no Word?
 
 Alternativas:
-- [CORRETA] Ctrl+B
-- [CORRETA] Ctrl + B
-- [CORRETA] B
 - [CORRETA] Ctrl+N
 - [CORRETA] N
 - [CORRETA] Control N
 
-Explicação: No Word em português, Ctrl+N (Negrito) e Ctrl+B (Bold) aplicam negrito. Vale Control N, Ctrl+N, Ctrl + B…
+Explicação: No Word em português, negrito é Ctrl+N. Ctrl+B salva o documento.
 
 --------------------------------------------------
 
@@ -6550,14 +6545,11 @@ Lição: Parágrafo e tipografia I
 Qual o atalho padrao de negrito na maioria dos editores?
 
 Alternativas:
-- [CORRETA] Ctrl+B
-- [CORRETA] Ctrl + B
-- [CORRETA] B
 - [CORRETA] Ctrl+N
 - [CORRETA] N
 - [CORRETA] Control N
 
-Explicação: No Word em português, Ctrl+N (Negrito) e Ctrl+B (Bold) aplicam negrito. Vale Control N, Ctrl+N, Ctrl + B…
+Explicação: No Word em português, negrito é Ctrl+N. Ctrl+B salva o documento.
 
 --------------------------------------------------
 
@@ -7650,7 +7642,7 @@ Alternativas:
 - Ctrl + C
 - Ctrl + W
 
-Explicação: Ctrl + B (ou F12) salva o documento no Word em português.
+Explicação: No Word em português, Ctrl+B salva o documento. F12 abre Salvar como.
 
 --------------------------------------------------
 
@@ -7691,11 +7683,11 @@ Qual atalho aplica NEGRITO no texto selecionado?
 
 Alternativas:
 - [CORRETA] Ctrl + N
-- [CORRETA] Ctrl + B
+- Ctrl + B
 - Ctrl + I
 - Alt + B
 
-Explicação: No Word em português, Ctrl+N (Negrito) e Ctrl+B (Bold) aplicam negrito. Vale Control N, Ctrl+N, Ctrl + B…
+Explicação: No Word em português, negrito é Ctrl+N. Ctrl+B salva o documento.
 
 --------------------------------------------------
 
@@ -8878,10 +8870,10 @@ Lição: Formatação, zoom e atalhos
 No Microsoft Word, o atalho Ctrl + B , em sua configuração padrão, pode ser utilizado para aplicar ou remover o efeito de negrito no texto selecionado.
 
 Alternativas:
-- [CORRETA] Verdadeiro
-- Falso
+- Verdadeiro
+- [CORRETA] Falso
 
-Explicação: Ctrl+B aplica/remove negrito (atalho padrão internacional; no Word PT-BR também usado).
+Explicação: No Word em português, negrito é Ctrl+N. Ctrl+B salva o documento.
 
 --------------------------------------------------
 

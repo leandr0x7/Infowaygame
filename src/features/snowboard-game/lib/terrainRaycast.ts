@@ -54,9 +54,9 @@ export function raycastSnowHit(
 
   const threeZ = -worldZ;
   // Altura do deck resort pode passar de 100 após scale — origem bem acima
-  origin.set(x, Math.max(rayLift + 400, 600), threeZ);
+  origin.set(x, Math.max(rayLift + 400, 5000), threeZ);
   raycaster.set(origin, down);
-  raycaster.far = 2000;
+  raycaster.far = 10000;
 
   hits.length = 0;
   const list = Array.from(terrainMeshes);

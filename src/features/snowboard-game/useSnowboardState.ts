@@ -29,6 +29,7 @@ import {
   type SnowType,
 } from "./constants";
 import { DRAGLIFT_RELEASE_SPEED } from "./lib/lift";
+import { aplicarCombo } from "./lib/missions";
 
 export type GameStatus = "IDLE" | "PLAYING" | "LIFTING" | "GAME_OVER";
 
@@ -58,6 +59,11 @@ interface GameState {
   timeLeft: number;
   status: GameStatus;
   itemsCollected: number;
+  /** Itens/portões errados na descida */
+  wrongPicks: number;
+  /** Acertos seguidos (multiplica o ponto; erro zera) */
+  sequencia: number;
+  maxSequencia: number;
   gatesPassed: number;
   gatesMissed: number;
   gatesTotal: number;
@@ -116,6 +122,9 @@ interface GameState {
   setEntities: (entities: SpawnedEntity[]) => void;
   spawnEntity: (entity: SpawnedEntity) => void;
   collectEntity: (id: string) => void;
+  /** Acerto/erro de missão: aplica a sequência e devolve os pontos dados */
+  pontuar: (base: number, ok: boolean) => number;
+  finishRun: () => void;
 }
 
 let entityCounter = 0;
@@ -198,6 +207,9 @@ export const useSnowboardState = create<GameState>((set, get) => ({
   timeLeft: INITIAL_TIME,
   status: "IDLE",
   itemsCollected: 0,
+  wrongPicks: 0,
+  sequencia: 0,
+  maxSequencia: 0,
   gatesPassed: 0,
   gatesMissed: 0,
   gatesTotal: GATES_TOTAL,
@@ -239,6 +251,9 @@ export const useSnowboardState = create<GameState>((set, get) => ({
       timeLeft: isRace ? 0 : INITIAL_TIME,
       status: "PLAYING",
       itemsCollected: 0,
+      wrongPicks: 0,
+      sequencia: 0,
+      maxSequencia: 0,
       gatesPassed: 0,
       gatesMissed: 0,
       gatesTotal: isRace ? RACE_GATES_TOTAL : GATES_TOTAL,
@@ -283,6 +298,9 @@ export const useSnowboardState = create<GameState>((set, get) => ({
       scorePopup: 0,
       timeLeft: isRace ? 0 : INITIAL_TIME,
       itemsCollected: 0,
+      wrongPicks: 0,
+      sequencia: 0,
+      maxSequencia: 0,
       gatesPassed: 0,
       gatesMissed: 0,
       gatesTotal: isRace ? RACE_GATES_TOTAL : GATES_TOTAL,
@@ -460,6 +478,25 @@ export const useSnowboardState = create<GameState>((set, get) => ({
     set((state) => ({
       entities: [...state.entities, entity],
     })),
+
+  pontuar: (base, ok) => {
+    const s = get();
+    const sequencia = ok ? s.sequencia + 1 : 0;
+    const pontos = ok ? aplicarCombo(base, s.sequencia) : base;
+    set({
+      score: Math.max(0, s.score + pontos),
+      scorePopup: pontos,
+      itemsCollected: s.itemsCollected + (ok ? 1 : 0),
+      wrongPicks: s.wrongPicks + (ok ? 0 : 1),
+      sequencia,
+      maxSequencia: Math.max(s.maxSequencia, sequencia),
+    });
+    return pontos;
+  },
+
+  finishRun: () => {
+    if (get().status === "PLAYING") set({ status: "GAME_OVER" });
+  },
 
   collectEntity: (id) => {
     const state = get();

@@ -18,7 +18,12 @@ import {
   registerTerrainMesh,
   unregisterTerrainMesh,
 } from "../lib/terrainRaycast";
-import { registerPropCollidersFromObject3D, clearPropColliders } from "../lib/propColliders";
+import {
+  classifyPropName,
+  clearPropColliders,
+  registerPropCollider,
+  registerPropCollidersFromObject3D,
+} from "../lib/propColliders";
 import {
   registerMapGrindFromObject3D,
   clearMapGrindRails,
@@ -32,12 +37,13 @@ function isPeakMesh(name: string) {
   return RESORT_PEAK_NAME_HINTS.some((h) => name.includes(h));
 }
 
-const SNOW_PISTE = new THREE.Color("#e4eef8"); // packed — mais “lisa”
-const SNOW_POWDER = new THREE.Color("#f4f7fc"); // off-piste fofa
-const SNOW_STEEP = new THREE.Color("#9aafc6"); // gelo / face íngreme
-const SNOW_VALLEY = new THREE.Color("#b7c6d8"); // fundo do vale
-const SNOW_CORD_GROOVE = new THREE.Color("#c5d4e6"); // sulco corduroy
-const SNOW_CORD_RIDGE = new THREE.Color("#eef5fc"); // crista groomed
+// Neve bem branca (ref.): o relevo vem da luz/sombra, não de tinta escura
+const SNOW_PISTE = new THREE.Color("#f1f6fc"); // packed — mais “lisa”
+const SNOW_POWDER = new THREE.Color("#fbfdff"); // off-piste fofa
+const SNOW_STEEP = new THREE.Color("#cbd9ea"); // gelo / face íngreme
+const SNOW_VALLEY = new THREE.Color("#dce6f1"); // fundo do vale
+const SNOW_CORD_GROOVE = new THREE.Color("#dde7f2"); // sulco corduroy
+const SNOW_CORD_RIDGE = new THREE.Color("#f7fbff"); // crista groomed
 
 /**
  * Neve fofa + corduroy no eixo (Etapas 15/21): piste tratada vs powder fora.
@@ -105,6 +111,31 @@ function hardenMaterial(mat: THREE.Material) {
   if ("fog" in mat) (mat as THREE.MeshStandardMaterial).fog = true;
 }
 
+/**
+ * Colisores exportados pelo Blender como extras (`MAP_COLLIDERS`):
+ * props mesclados por tile não têm um mesh por árvore.
+ * Formato: [tipo, blenderX, blenderY, raio, altura].
+ */
+function registerExtraColliders(inner: THREE.Object3D) {
+  const raw = inner.getObjectByName("MAP_COLLIDERS")?.userData?.colliders;
+  if (typeof raw !== "string") return;
+  const list = JSON.parse(raw) as [string, number, number, number, number][];
+  const v = new THREE.Vector3();
+  const scale = inner.getWorldScale(new THREE.Vector3()).x;
+  list.forEach(([kind, bx, by, r, h], i) => {
+    // Blender (x, y) → glTF (x, ·, −y) → mundo do jogo
+    inner.localToWorld(v.set(bx, 0, -by));
+    registerPropCollider({
+      id: `${kind}_${i}`,
+      kind: classifyPropName(kind) ?? "hard",
+      x: v.x,
+      scroll: -v.z,
+      radius: r * scale,
+      height: h * scale,
+    });
+  });
+}
+
 function ResortMapInner() {
   const gltf = useGLTF(RESORT_MAP_GLB_PATH);
   const registered = useRef<THREE.Mesh[]>([]);
@@ -139,8 +170,8 @@ function ResortMapInner() {
       const peak = isPeakMesh(mesh.name);
       mesh.castShadow = !snow;
       mesh.receiveShadow = true;
-      // Deck sem cull (raycast); props podem cullar
-      mesh.frustumCulled = !snow;
+      // Deck em tiles: culling por tile (raycast não depende disso)
+      mesh.frustumCulled = true;
 
       if (snow) {
         mesh.geometry.computeVertexNormals();
@@ -257,6 +288,7 @@ function ResortMapInner() {
     wrapRef.current?.updateMatrixWorld(true);
     if (wrapRef.current) {
       registerPropCollidersFromObject3D(wrapRef.current);
+      registerExtraColliders(inner);
       registerMapGrindFromObject3D(wrapRef.current);
     }
     return () => {

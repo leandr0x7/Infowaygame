@@ -1,0 +1,25 @@
+import { T, mc, cl, vf, ms, or, rd } from "../h.mjs";
+
+T("Guias e recursos: revisão geral");
+mc("F", "Qual recurso você usa para mudar a cor da letra?", ["Cor da Fonte, na guia Página Inicial", "Margens, na guia Layout", "Sumário, na guia Referências", "Gráfico, na guia Inserir"], "A cor da fonte está na Página Inicial, junto com tamanho, nome da fonte e estilos.");
+mc("F", "Qual recurso você usa para dividir o texto em colunas?", ["Colunas, na guia Layout", "Tabela, na guia Inserir", "Sumário, na guia Referências", "Cor da Página, na guia Design"], "Colunas de texto ficam em Layout.");
+mc("F", "Qual recurso você usa para criar o sumário?", ["Sumário, na guia Referências", "Letra Capitular, na guia Inserir", "Margens, na guia Layout", "Cor da Página, na guia Design"], "O sumário está em Referências.");
+mc("F", "Qual recurso você usa para pintar o fundo da página?", ["Cor da Página, na guia Design", "Zoom, na guia Exibir", "Colunas, na guia Layout", "Capa, na guia Inserir"], "Design tem Cor da Página e Bordas de Página.");
+mc("F", "Qual recurso você usa para criar uma tabela?", ["Tabela, na guia Inserir", "Margens, na guia Layout", "Sumário, na guia Referências", "Zoom, na guia Exibir"], "Tabelas ficam em Inserir.");
+mc("F", "Qual recurso você usa para mudar a orientação para paisagem?", ["Orientação, na guia Layout", "Tabela, na guia Inserir", "Cor da Página, na guia Design", "Sumário, na guia Referências"], "Orientação está em Layout.");
+mc("F", "Qual guia tem o botão de Zoom e a Régua?", ["Exibir", "Inserir", "Layout", "Revisão"], "Exibir controla a visualização.");
+mc("F", "O que significa o botão S na faixa de opções do Word em português?", ["Sublinhado", "Salvar", "Sumário", "Seleção"], "S é sublinhado; N, negrito; I, itálico.");
+mc("F", "O que o Ctrl + Z faz?", ["Desfaz a última ação", "Salva", "Imprime", "Seleciona tudo"], "Ctrl + Z desfaz. Existe também o Refazer na barra de acesso rápido.");
+mc("F", "Em qual guia está a opção Imagens?", ["Inserir", "Layout", "Revisão", "Exibir"], "Imagens, formas, tabelas e gráficos ficam em Inserir.");
+mc("F", "Qual destes é um estilo de fonte?", ["Itálico", "Centralizado", "Justificar", "Paisagem"], "Itálico é um estilo de fonte.");
+mc("F", "Qual é a extensão padrão dos documentos modernos do Word?", [".docx", ".xlsx", ".pptx", ".mp3"], "DOCX é o formato dos documentos do Word.");
+vf("F", "As colunas de uma tabela ficam na horizontal.", false, "Falso. As colunas ficam na vertical; as linhas é que ficam na horizontal.");
+cl("F", "O atalho Ctrl + Z _____ a última ação.", ["desfaz", "repete", "salva", "imprime"], "Ctrl + Z desfaz a última ação, como um texto apagado sem querer. O contrário é o comando Refazer.");
+cl("M", "O sumário é criado na guia _____.", ["Referências", "Inserir", "Layout", "Design"], "No Word, o botão Sumário fica na guia Referências e usa os estilos de título.");
+ms("F", "Quais destes itens NÃO ficam na guia Inserir?", ["Margens", "Orientação"], ["Tabela", "Imagens"], "Margens e orientação ficam em Layout. Tabela e imagens ficam em Inserir.");
+ms("F", "Quais destes são alinhamentos de parágrafo?", ["Esquerda", "Direita", "Centralizado"], ["Negrito", "Itálico"], "Negrito e itálico são estilos de fonte.");
+mc("F", "Qual destes NÃO é um estilo de fonte?", ["Justificar", "Negrito", "Itálico", "Sublinhado"], "Justificar é alinhamento de parágrafo. Negrito, itálico e sublinhado são estilos de fonte.");
+ms("M", "Quais destes recursos ficam na guia Design?", ["Cor da Página", "Bordas de Página"], ["Sumário", "Margens"], "Sumário está em Referências e margens em Layout.");
+or("F", "Ordene os passos para abrir o Word e começar um documento em branco:", ["Abrir o Word", "Escolher Novo documento em branco", "Começar a digitar"], "Com o documento em branco, basta digitar.");
+or("F", "Ordene os passos para salvar o documento pela primeira vez:", ["Apertar F12", "Escolher a pasta", "Digitar o nome do arquivo", "Clicar em Salvar"], "F12 abre o Salvar como.");
+rd("F", "Qual é a extensão padrão do Word? (ponto e 4 letras)", [".docx", "docx"], "DOCX é o formato dos documentos modernos do Word.");

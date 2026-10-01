@@ -4,23 +4,13 @@ import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import {
-  GLACIER_DRESSING,
   MAX_SPEED,
-  PISTE_HALF_WIDTH,
-  RUN_FINISH_SCROLL,
-  START_SCROLL,
   VFX_RUSH_COUNT,
   VFX_SNOW_COUNT,
   VFX_WIND_COUNT,
 } from "../constants";
-import {
-  sampleCanyonEnvelope,
-  sampleCanyonSide,
-  sampleDecorHeight,
-  sampleLakeCenterX,
-  samplePisteCenterX,
-} from "../lib/heightmap";
 import type { PhysicsRef } from "../useSnowboardPhysics";
+import { softDot } from "../lib/softDot";
 
 /**
  * Etapa 8 — neve ambiente leve + vento + slope-rush.
@@ -43,7 +33,9 @@ export function AtmosphereFX({
     }
     root.current.visible = true;
     const p = physicsRef.current;
-    root.current.position.set(p.playerX, 0, -p.worldScroll);
+    // Na altura do rider e virado pra onde ele olha (câmera gira 360°)
+    root.current.position.set(p.playerX, p.playerY, -p.worldScroll);
+    root.current.rotation.y = -p.yaw;
   });
 
   return (
@@ -53,7 +45,6 @@ export function AtmosphereFX({
         <WindStreaks physicsRef={physicsRef} playing={playing} />
         <SlopeRush physicsRef={physicsRef} playing={playing} />
       </group>
-      <ValleyMist physicsRef={physicsRef} playing={playing} />
     </>
   );
 }
@@ -109,9 +100,10 @@ function AmbientSnow({
       </bufferGeometry>
       <pointsMaterial
         color="#f8fafc"
-        size={0.11}
+        size={0.2}
+        map={softDot()}
         transparent
-        opacity={0.55}
+        opacity={0.75}
         depthWrite={false}
         sizeAttenuation
       />
@@ -174,6 +166,7 @@ function WindStreaks({
       <pointsMaterial
         color="#e2e8f0"
         size={0.15}
+        map={softDot()}
         transparent
         opacity={0.3}
         depthWrite={false}
@@ -237,81 +230,12 @@ function SlopeRush({
       <pointsMaterial
         color="#cbd5e1"
         size={0.09}
+        map={softDot()}
         transparent
         opacity={0.25}
         depthWrite={false}
         sizeAttenuation
       />
     </points>
-  );
-}
-
-/** Mar de névoa no cânion e no fundo do vale (gma-08). */
-function ValleyMist({
-  physicsRef,
-  playing,
-}: {
-  physicsRef: PhysicsRef;
-  playing: boolean;
-}) {
-  const canyon = useRef<THREE.Mesh>(null!);
-  const far = useRef<THREE.Mesh>(null!);
-
-  useFrame(() => {
-    if (!canyon.current || !far.current) return;
-    if (!playing) {
-      canyon.current.visible = false;
-      far.current.visible = false;
-      return;
-    }
-    const p = physicsRef.current;
-    const drop = sampleCanyonEnvelope(p.worldScroll);
-    const center = samplePisteCenterX(p.worldScroll);
-    const side = sampleCanyonSide(p.worldScroll);
-    const threeZ = -p.worldScroll;
-
-    canyon.current.visible = drop > 0.12;
-    if (drop > 0.12) {
-      const x = center + side * (PISTE_HALF_WIDTH + 22);
-      const y = sampleDecorHeight(center, p.worldScroll) - 7.5;
-      canyon.current.position.set(x, y, threeZ - 18);
-      const mat = canyon.current.material as THREE.MeshBasicMaterial;
-      mat.opacity = 0.28 + drop * 0.38;
-    }
-
-    const farZ = START_SCROLL + 0.78 * (RUN_FINISH_SCROLL - START_SCROLL);
-    far.current.visible = p.worldScroll < farZ - 30;
-    const fx = sampleLakeCenterX(farZ);
-    far.current.position.set(fx, sampleDecorHeight(fx, farZ) + 4, -farZ);
-    const fmat = far.current.material as THREE.MeshBasicMaterial;
-    fmat.opacity = 0.22 + drop * 0.2;
-  });
-
-  const nearMist = GLACIER_DRESSING ? "#c8dff2" : "#e4d0b4";
-  const farMist = GLACIER_DRESSING ? "#b5d4ec" : "#dcc6ae";
-
-  return (
-    <group>
-      <mesh ref={canyon} rotation={[-Math.PI / 2.15, 0, 0]} visible={false}>
-        <planeGeometry args={[54, 70]} />
-        <meshBasicMaterial
-          color={nearMist}
-          transparent
-          opacity={0.4}
-          depthWrite={false}
-          side={THREE.DoubleSide}
-        />
-      </mesh>
-      <mesh ref={far} rotation={[-Math.PI / 2.08, 0, 0]} visible={false}>
-        <planeGeometry args={[90, 80]} />
-        <meshBasicMaterial
-          color={farMist}
-          transparent
-          opacity={0.28}
-          depthWrite={false}
-          side={THREE.DoubleSide}
-        />
-      </mesh>
-    </group>
   );
 }

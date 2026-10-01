@@ -7,7 +7,7 @@ import {
   ROUTE_WAYPOINTS,
   waypointScroll,
 } from "../config/routeWaypoints";
-import { sampleGroundSurfaceY } from "../lib/terrainRaycast";
+import { isTerrainReady, sampleGroundSurfaceY } from "../lib/terrainRaycast";
 import type { PhysicsRef } from "../useSnowboardPhysics";
 
 /**
@@ -21,6 +21,8 @@ export function RouteMarkers({
   playing: boolean;
 }) {
   const group = useRef<THREE.Group>(null);
+  /** Terreno é estático: 1 raycast por marco, não por frame. */
+  const placed = useRef(false);
 
   useFrame(() => {
     if (!group.current || !playing) return;
@@ -30,10 +32,11 @@ export function RouteMarkers({
       if (!wp) return;
       const wz = waypointScroll(wp);
       child.visible = wz > scroll - 40 && wz < scroll + 220;
-      // Cola no deck (raycast) quando disponível
-      const y = sampleGroundSurfaceY(wp.x, wz) + 1.2;
-      child.position.y = y;
+      if (!placed.current && isTerrainReady()) {
+        child.position.y = sampleGroundSurfaceY(wp.x, wz) + 1.2;
+      }
     });
+    if (isTerrainReady()) placed.current = true;
   });
 
   return (

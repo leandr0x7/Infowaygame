@@ -2,6 +2,14 @@
   "mcpServers": {
     "supabase-infoplay": {
       "url": "https://mcp.supabase.com/mcp?project_ref=erwpykvdhqckdmtfjizw"
+    },
+    "blender": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "C:\\Users\\leandro\\.local\\bin\\uvx.exe",
+        "blender-mcp"
+      ]
     }
   }
 }

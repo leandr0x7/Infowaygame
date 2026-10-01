@@ -98,28 +98,16 @@ export const MAX_SPEED = 58;
 export const INITIAL_SPEED = 5.5;
 export const SPEED_TO_KMH = 2.55;
 
-/**
- * Direção / freio / pulo — mapeados de player.yaml (valores exatos GMA).
- * Acelera até `TURN_GROUND_MAX_RAD`; desacelera com `GROUND_DECELERATION`.
- */
-export const STEER_RATE = TURN_GROUND_MAX_RAD * 2.35;
-/**
- * Cap de virada no solo — GMA `turn_cap_deg` (~30° standard / 50° sharp).
- * ±π/4 evita acumular yaw até inverter o personagem.
- */
-export const YAW_MAX = Math.PI / 4;
 /** Lean corporal (roll) — leve, nunca flip */
-export const PLAYER_LEAN_MAX = 0.55;
+export const PLAYER_LEAN_MAX = 0.75;
 /** Carve visual: inclinação máxima prancha+rider no eixo Z local (graus → rad) */
-export const BOARD_LEAN_MAX = (25 * Math.PI) / 180;
+export const BOARD_LEAN_MAX = (40 * Math.PI) / 180;
 /** Velocidade do lerp de inclinação (input → roll) */
 export const BOARD_LEAN_SPEED = 5;
 /** Inclinação máx. acompanhando o terreno (pitch/roll da normal) */
 export const PLAYER_SLOPE_TILT_MAX = 0.85;
 /** player.frame_interpolation — base do slerp visual */
 export const PLAYER_FRAME_INTERP = 10;
-/** Fallback expo — o loop aplica ground_deceleration linear no solo */
-export const YAW_DAMP = 1.05;
 export const STEER_SMOOTH = 9.5;
 
 /** Atrito base — leve o bastante pra planar, com controle */
@@ -161,8 +149,6 @@ export const SHIMMY_ENERGY_DECAY = 0.95;
 /** Rebolada puxa pro lado mais baixo (sair de buracos). */
 export const SHIMMY_SEEK_LATERAL = 9;
 export const SHIMMY_SEEK_YAW = 1.6;
-/** Em paredão: ainda esquiável, sem boost de “motor”. */
-export const WALL_SKI_ALIGN = 0.2;
 export const WALL_SKI_BOOST = 0;
 /** Esq e Dir pressionados dentro desta janela = pulo (não confunde com rebolada) */
 export const BOTH_JUMP_WINDOW_MS = 140;
@@ -220,18 +206,18 @@ export const RIDER_TARGET_HEIGHT = 1.45;
 export const START_SCROLL = 82;
 
 /**
- * Comprimento da descida (alongar neve ×1.35: span Y 564→737 → ~1141 u).
- * Antes: 874. Platô da cidadizinha preservado (~t≥0.87).
+ * Comprimento da descida — mapa "Descida Longa" (scripts/gen_descida_longa_blender.py),
+ * 1 u Blender = 1 u de jogo. ~3 min de descida na física sem motor.
  */
-export const RUN_FINISH_SCROLL = START_SCROLL + 1141;
+export const RUN_FINISH_SCROLL = START_SCROLL + 3400;
 
-/**
- * Largada do rider. Cume ainda tem platô; a descida útil começa um pouco abaixo.
- * (mesma fração relativa pós-alongar neve)
- */
-export const RIDE_SPAWN_SCROLL = RESORT_MAP_GLB ? 211 : START_SCROLL;
+/** Largada: platô do cume, antes do arco verde (s=26 no Blender). */
+export const RIDE_SPAWN_SCROLL = START_SCROLL + 14;
 
 export const RUN_PLAZA_END = RUN_FINISH_SCROLL + 24;
+
+/** Fim da partida: arco vermelho de chegada (t=0.92), antes da vila e do lift. */
+export const CHEGADA_SCROLL = START_SCROLL + 0.92 * (RUN_FINISH_SCROLL - START_SCROLL);
 
 /**
  * Fim navegável. A malha do resort termina em `RUN_FINISH_SCROLL`; passar disso
@@ -241,7 +227,7 @@ export const RUN_PLAZA_END = RUN_FINISH_SCROLL + 24;
 export const RIDE_END_SCROLL = RESORT_MAP_GLB
   ? RUN_FINISH_SCROLL - 10
   : RUN_PLAZA_END;
-export const LIFT_DURATION_SEC = 18;
+export const LIFT_DURATION_SEC = 40;
 export const LIFT_BOARD_MAX_SPEED = 5.5;
 
 /** Carve vs derrapagem (Etapa 2) */
@@ -249,14 +235,7 @@ export const GRIP_CARVE = 0.94;
 export const GRIP_SKID = 0.42;
 export const SKID_STEER_THRESH = 0.78;
 export const EDGE_PRESSURE = 0.95;
-/**
- * Gravidade ao longo da prancha — ritmo de descida controlável.
- */
-export const FALL_LINE_GRAVITY = 30;
-/** Amostra de altura à frente da prancha p/ calcular grade */
-export const BOARD_GRADE_LOOKAHEAD = 2.8;
 
-export const TUCK_SPEED_BONUS = 1.2;
 export const MANEUVER_COOLDOWN = 0.55;
 
 export const CAMERA_ZOOM_MIN = 0.7;
@@ -267,13 +246,13 @@ export const CAMERA_ZOOM_DEFAULT = 1;
  * Constantes espelhadas de GMA Wonderlands `camera.yaml`
  * (assets/config/_decoded/camera.yaml).
  */
-export const CAM_FOV_BASE = 42; // tilt-shift / isométrico GMA
+export const CAM_FOV_BASE = 55; // câmera de perseguição (horizonte visível)
 export const CAM_NEAR = 0.1; // evita clipping perto do rider
-/** Far alto — sem “vazio/limbo” no horizonte da montanha */
-export const CAM_FAR = 3000;
+/** Névoa apaga tudo além de ~1250 — não desenhar o que já é só neblina. */
+export const CAM_FAR = 1500;
 /** Pitch permitido (graus) — camera.degree_range */
-export const CAM_DEGREE_MIN = 40;
-export const CAM_DEGREE_MAX = 55;
+export const CAM_DEGREE_MIN = 10;
+export const CAM_DEGREE_MAX = 32;
 /** Offset isométrico GMA ≈ [0, 20, 20] (phi 45°, dist √800) */
 /**
  * Pitch da câmera. 45° (GMA original) na descida do mapa Blender aponta só
@@ -314,7 +293,7 @@ export const CAM_SHAKE_POWER = 0.7;
 const CAM_PHI_RAD = (CAM_BEHIND_PHI_DEG * Math.PI) / 180;
 
 /** Vista isométrica / tilt-shift estilo Grand Mountain Adventure. */
-export const CAM_AERIAL = true;
+export const CAM_AERIAL = false;
 export const CAM_AERIAL_HEIGHT = CAM_BEHIND_DIST * Math.sin(CAM_PHI_RAD);
 export const CAM_AERIAL_BACK = CAM_BEHIND_DIST * Math.cos(CAM_PHI_RAD);
 export const CAM_AERIAL_LOOK_AHEAD = CAM_BEHIND_DIST * (1 - CAM_BEHIND_PLAYER_T);
@@ -329,11 +308,13 @@ export const CAM_LOOK_SPRING_K = 32 * CAM_ROT_SPEED_MUL;
 export const CAM_LOOK_SPRING_C = 15;
 export const CAM_YAW_SPRING_K = 12 * CAM_ROT_SPEED_MUL;
 export const CAM_YAW_SPRING_C = 8;
-export const CAM_FOLLOW_BACK =
-  CAM_BEHIND_DIST * Math.cos(CAM_PHI_RAD) * CAM_OFFSET_DIST_MUL;
-export const CAM_FOLLOW_HEIGHT = CAM_BEHIND_DIST * Math.sin(CAM_PHI_RAD);
-export const CAM_LOOK_AHEAD = CAM_BEHIND_DIST * (1 - CAM_BEHIND_PLAYER_T) * 0.45;
-export const CAM_LOOK_Y = CAM_FOLLOW_HEIGHT * CAM_PLAYER_SCREEN_Y;
+/** Perseguição baixa atrás do rider (ref.: gif de referência). */
+export const CAM_FOLLOW_BACK = 8.2;
+export const CAM_FOLLOW_HEIGHT = 3.1;
+export const CAM_LOOK_AHEAD = 14;
+export const CAM_LOOK_Y = 1.1;
+/** Altura mínima da câmera sobre a neve (encosta atrás do rider). */
+export const CAM_GROUND_CLEARANCE = 1.6;
 export const CAM_FOV_SPEED = 0.35;
 export const CAM_FOV_AIR = 8;
 export const CAM_FOV_SKID = 6;
@@ -354,12 +335,12 @@ export const TRACK_GROOVE_SINK = 0.035;
 /** Vida do sulco (segundos) */
 export const TRACK_LIFE_SEC = DESCENT_ONLY ? 14 : 24;
 /** Spray — cap mobile (Etapa 22) */
-export const VFX_SPRAY_POWDER = DESCENT_ONLY ? 48 : 96;
-export const VFX_SPRAY_ICE = DESCENT_ONLY ? 16 : 32;
+export const VFX_SPRAY_POWDER = DESCENT_ONLY ? 96 : 128;
+export const VFX_SPRAY_ICE = DESCENT_ONLY ? 24 : 32;
 /** Clumps de neve na borda do rastro (carve) */
-export const VFX_TRACK_EDGE_CLUMPS = DESCENT_ONLY ? 16 : 36;
+export const VFX_TRACK_EDGE_CLUMPS = DESCENT_ONLY ? 36 : 48;
 /** Taxa máx. de spawn de pó / frame */
-export const VFX_SPRAY_SPAWN_CAP = DESCENT_ONLY ? 6 : 12;
+export const VFX_SPRAY_SPAWN_CAP = DESCENT_ONLY ? 10 : 14;
 /** Ribbon carve / wake — segmentos (LOD) */
 export const VFX_TRAIL_SEGMENTS = DESCENT_ONLY ? 28 : 56;
 export const VFX_WAKE_SEGMENTS = DESCENT_ONLY ? 10 : 18;

@@ -28,6 +28,9 @@ const CHAR_THUMB: Record<
   string,
   { accent: string; emoji: string; badge?: "gift" | "event" | "new" }
 > = {
+  "rider-byte": { accent: "#06b6d4", emoji: "🤖", badge: "new" },
+  "rider-pixel": { accent: "#f97316", emoji: "🏂", badge: "new" },
+  "rider-hacker": { accent: "#8b5cf6", emoji: "🎧", badge: "new" },
   penguin: { accent: "#22d3ee", emoji: "🐧", badge: "gift" },
   carl: { accent: "#fb923c", emoji: "🏂" },
   "business-man": { accent: "#94a3b8", emoji: "💼" },

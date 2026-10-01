@@ -85,7 +85,7 @@ export function SnowWake({
 
     const carve =
       Math.abs(p.lean) * 0.9 +
-      Math.abs(p.yaw) * 0.55 +
+      Math.abs(p.yawVel) * 0.2 +
       Math.abs(p.steer) * 0.4 +
       p.brake * 0.5;
 

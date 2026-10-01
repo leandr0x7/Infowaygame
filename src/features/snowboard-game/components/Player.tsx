@@ -12,7 +12,6 @@ import {
   PLAYER_FRAME_INTERP,
   PLAYER_LEAN_MAX,
   PLAYER_SLOPE_TILT_MAX,
-  YAW_MAX,
 } from "../constants";
 import { wrapPi } from "../lib/trickScore";
 import { useSelectedBoard, useSelectedCharacter } from "../useSnowboardLoadout";
@@ -23,6 +22,7 @@ import {
   LOBBY_CLIP_INTRO_IDS,
   SnowboardCharacter,
   type LobbyAnimKind,
+  type PoseDrive,
 } from "./SnowboardCharacter";
 import { SnowSpray } from "./SnowSpray";
 
@@ -47,11 +47,10 @@ const FACE_CAMERA_Y = Math.PI;
 const WALK_FACE_Y = FACE_CAMERA_Y - Math.PI / 2;
 
 /** Roll procedural no eixo Z — prancha + rider (input ou lean da física). */
+/** Borda da prancha segue a inclinação física (mesmo sinal com ou sem botão). */
 function boardRollTarget(p: PhysicsSnapshot): number {
-  const inputDir = THREE.MathUtils.clamp(p.steer, -1, 1);
   const lean01 = THREE.MathUtils.clamp(p.lean / PLAYER_LEAN_MAX, -1, 1);
-  const dir = Math.abs(inputDir) > 0.08 ? inputDir : lean01;
-  let roll = -dir * BOARD_LEAN_MAX;
+  let roll = lean01 * BOARD_LEAN_MAX;
   if (p.airborne) roll *= 0.35;
   if (p.grinding) roll *= 0.15;
   return THREE.MathUtils.clamp(roll, -BOARD_LEAN_MAX, BOARD_LEAN_MAX);
@@ -68,7 +67,7 @@ function idlePoseDrive(
   speed01: number,
   lobbyKind: LobbyAnimKind = "none",
   lobbyPhase = 0
-) {
+): PoseDrive {
   return {
     airborne: false,
     airHeight: 0,
@@ -471,6 +470,8 @@ export function Player({
       justJumped: p.justJumped,
       compression: p.compression,
       speed01: Math.min(1, Math.abs(p.speed) / MAX_SPEED),
+      turn: p.yawVel,
+      tuck: p.tuck,
       lobbyAnim: { kind: "none", phase: 0 },
     };
 
@@ -487,8 +488,8 @@ export function Player({
     up.current.normalize();
     if (up.current.y < 0) up.current.negate();
 
-    // Y: só esquerda/direita (cap GMA turn_cap)
-    const yaw = THREE.MathUtils.clamp(p.yaw, -YAW_MAX, YAW_MAX);
+    // Y: prancha livre em 360°
+    const yaw = p.yaw;
     forwardHint.current.set(Math.sin(yaw), 0, -Math.cos(yaw));
     const dot = forwardHint.current.dot(up.current);
     forwardHint.current.addScaledVector(up.current, -dot);
@@ -563,7 +564,7 @@ export function Player({
     );
     const torsoYaw = p.airborne
       ? 0
-      : THREE.MathUtils.clamp(-yaw * 0.35, -0.2, 0.2);
+      : THREE.MathUtils.clamp(-p.yawVel * 0.08, -0.2, 0.2);
     const pitch = THREE.MathUtils.clamp(
       p.airborne
         ? THREE.MathUtils.clamp(p.flip, -0.85, 0.85) * 0.55

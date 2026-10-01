@@ -38,7 +38,8 @@ export function NivelXpButton({ xp, children, className = "" }: NivelXpButtonPro
   return (
     <span
       ref={rootRef}
-      className={`relative inline-flex max-w-full ${full ? "w-full" : ""}`}
+      // shrink-0: na barra do topo (linha flex min-w-0) o wrapper encolhia e espremia a pílula
+      className={`relative inline-flex max-w-full ${full ? "w-full" : "shrink-0"}`}
     >
       <button
         type="button"

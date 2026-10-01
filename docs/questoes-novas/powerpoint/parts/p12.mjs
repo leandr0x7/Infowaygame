@@ -1,0 +1,22 @@
+import { T, mc, cl, vf, ms, or, rd } from "../h.mjs";
+
+T("Revisão rápida do PowerPoint");
+mc("F", "Miguel quer colocar um gráfico e um vídeo no slide. Em qual guia ele encontra esses botões?", ["Inserir", "Design", "Transições", "Exibir"], "A guia Inserir reúne os objetos que podem ser colocados no slide, como gráficos, vídeos, imagens e formas.");
+mc("F", "Em qual guia você escolhe o efeito de passagem entre slides?", ["Transições", "Animações", "Design", "Inserir"], "Transições cuidam da passagem entre slides.");
+mc("F", "Em qual guia você escolhe o efeito para um texto entrar no slide?", ["Animações", "Transições", "Design", "Exibir"], "Animações agem nos objetos dentro do slide.");
+mc("F", "Ana está no slide 7 e quer testar daí em diante, sem voltar ao início. O que aperta?", ["Shift + F5", "F5", "F12", "Ctrl + M"], "Shift + F5 começa a apresentação pelo slide selecionado; F5 começaria do primeiro.");
+mc("F", "Qual formato é o padrão de um arquivo de apresentação?", [".pptx", ".docx", ".xlsx", ".pdf apenas"], "PPTX é o formato padrão do PowerPoint.");
+mc("F", "O que são as animações de entrada?", ["Efeitos que fazem um objeto aparecer no slide", "Efeitos que fazem um objeto sair", "Efeitos entre slides", "Efeitos de som"], "Entrada faz o objeto aparecer.");
+mc("F", "Qual recurso cria um organograma no PowerPoint?", ["SmartArt", "Transformar", "Hiperlink", "Áudio"], "SmartArt cria diagramas e organogramas.");
+mc("F", "Qual forma tem o botão de ação que leva à página inicial?", ["Casinha", "Seta para baixo", "Estrela", "Quadrado"], "O botão de casinha leva ao primeiro slide.");
+mc("M", "Qual destas guias NÃO pertence ao PowerPoint?", ["Fórmulas de planilha", "Inserir", "Design", "Animações"], "Fórmulas é guia do Excel, com funções de cálculo.");
+mc("M", "Qual destes NÃO é formato de áudio citado na aula?", ["DOCX", "MP3", "WAV", "Áudio em geral"], "DOCX é formato de documento do Word.");
+mc("M", "Qual destes NÃO serve para navegar entre slides?", ["Transição Transformar", "Hiperlink", "Botão de casinha", "Seções"], "O Transformar anima a passagem entre slides, mas não serve para navegação dirigida pelo usuário.");
+mc("M", "Qual destas afirmações sobre o PowerPoint está INCORRETA?", ["Ele serve principalmente para fazer cálculos", "Ele cria apresentações de slides", "Ele permite inserir imagens", "Ele permite inserir vídeos"], "Cálculos são feitos no Excel. O PowerPoint cria apresentações.");
+vf("F", "Formas e imagens podem ser combinadas para criar capas criativas.", true, "Verdadeiro. A aula mostra capas feitas com formas e imagens.");
+vf("M", "O Transformar exige slides totalmente diferentes entre si.", false, "Falso. Ele funciona melhor com slides parecidos, com objetos em comum.");
+cl("F", "A guia _____ tem os efeitos que agem nos objetos do slide.", ["Animações", "Transições", "Design", "Exibir"], "Animações agem nos objetos.");
+ms("M", "Quais destes são formatos de exportação?", ["PDF", "MP4", "WMV"], ["DOCX como vídeo", "MP3 como slide"], "PDF, MP4 e WMV são formatos de exportação usados na aula.");
+or("F", "Ordene os passos para abrir o PowerPoint e começar uma apresentação do zero:", ["Clicar em Iniciar", "Digitar «PowerPoint»", "Abrir o programa", "Clicar em Apresentação em branco"], "Assim você começa uma apresentação do zero.");
+rd("F", "Qual extensão salva apresentação de slides pronta para exibir? (ponto e 4 letras)", [".ppsx", "ppsx"], "PPSX abre já em tela cheia.");
+rd("M", "Qual guia tem o botão SmartArt? (uma palavra)", ["inserir"], "SmartArt fica na guia Inserir.");

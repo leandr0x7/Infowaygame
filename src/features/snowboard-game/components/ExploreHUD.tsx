@@ -4,6 +4,10 @@ import { canBoardResortLift } from "../config/liftStation";
 import { nextWaypoint } from "../config/routeWaypoints";
 import { useSnowboardState } from "../useSnowboardState";
 import { HudResortMap } from "./ResortMap";
+import { PickupPopups } from "./PickupPopups";
+import { RideHUD } from "./RideHUD";
+import { MissionHUD } from "./MissionHUD";
+import { ScreenSplash } from "./ScreenSplash";
 
 /**
  * HUD mínimo do modo explorar — Sair + marco + mapa + teleférico.
@@ -15,6 +19,7 @@ export function ExploreHUD() {
   const speed = useSnowboardState((s) => s.speed);
   const returnToLobby = useSnowboardState((s) => s.returnToLobby);
   const beginLift = useSnowboardState((s) => s.beginLift);
+  const hazard = useSnowboardState((s) => s.hazardBanner);
   const playing = status === "PLAYING" || status === "LIFTING";
 
   if (!playing) return null;
@@ -25,6 +30,14 @@ export function ExploreHUD() {
 
   return (
     <div className="pointer-events-none absolute inset-0 z-20">
+      <PickupPopups />
+      {status === "PLAYING" && <ScreenSplash />}
+      {status === "PLAYING" && <MissionHUD />}
+      {hazard && status === "PLAYING" && (
+        <p className="absolute left-1/2 top-[calc(max(0.75rem,env(safe-area-inset-top))+4.4rem)] -translate-x-1/2 animate-pulse rounded-full border border-rose-200/60 bg-rose-600/85 px-4 py-1 text-xs font-black tracking-wide text-white shadow-lg">
+          ⚠ {hazard}
+        </p>
+      )}
       <HudResortMap
         worldScroll={worldScroll}
         lifting={status === "LIFTING"}
@@ -51,14 +64,18 @@ export function ExploreHUD() {
         <button
           type="button"
           onClick={beginLift}
-          className="pointer-events-auto absolute bottom-20 left-1/2 z-30 -translate-x-1/2 rounded-full border border-cyan-200/50 bg-cyan-600/90 px-5 py-2.5 text-sm font-black uppercase tracking-wide text-white shadow-lg backdrop-blur-md active:scale-95"
+          className="pointer-events-auto absolute bottom-28 left-1/2 z-30 -translate-x-1/2 rounded-full border border-cyan-200/50 bg-cyan-600/90 px-5 py-2.5 text-sm font-black uppercase tracking-wide text-white shadow-lg backdrop-blur-md active:scale-95"
         >
           Pegar teleférico
         </button>
       )}
-      <p className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-black/40 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white/70">
-        {status === "LIFTING" ? "Subindo" : "Explorar"}
-      </p>
+      {status === "PLAYING" ? (
+        <RideHUD />
+      ) : (
+        <p className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-black/40 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white/70">
+          Subindo
+        </p>
+      )}
     </div>
   );
 }

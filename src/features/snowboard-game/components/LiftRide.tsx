@@ -18,6 +18,7 @@ import {
   dragliftRideHeight,
 } from "../lib/lift";
 import { sampleGroundSurfaceY } from "../lib/terrainRaycast";
+import { LIFT_LINE_X } from "../config/liftStation";
 import { useSnowboardState } from "../useSnowboardState";
 import type { PhysicsRef } from "../useSnowboardPhysics";
 
@@ -70,9 +71,9 @@ export function LiftRide({ physicsRef }: { physicsRef: PhysicsRef }) {
       Math.max(0, Math.min(1, hang));
 
     const targetScroll = RESORT_MAP_GLB ? RIDE_SPAWN_SCROLL : START_SCROLL;
-    // Linha do lift: lateral direita (~14) → perto do spawn
+    // Linha do lift (lateral) → centro no spawn
     const targetX = RESORT_MAP_GLB
-      ? THREE.MathUtils.lerp(14, 2, e)
+      ? THREE.MathUtils.lerp(LIFT_LINE_X, 0, e * e)
       : samplePisteCenterX(targetScroll);
 
     const scroll = THREE.MathUtils.lerp(fromScroll.current, targetScroll, e);

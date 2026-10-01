@@ -1,0 +1,47 @@
+import { T, mc, cl, vf, ms, or, rd } from "../h.mjs";
+
+T("Slides: organizar, duplicar e ocultar");
+mc("F", "Como se chama cada página de uma apresentação?", ["Slide", "Célula", "Parágrafo", "Coluna"], "Uma apresentação é um conjunto de slides que são exibidos em sequência.");
+mc("F", "Para mudar a ordem de um slide, o que se pode fazer no painel de miniaturas?", ["Arrastar a miniatura para a nova posição", "Apagar o slide e digitar de novo", "Mudar o tema", "Apertar F5"], "Arrastar e soltar as miniaturas reorganiza a apresentação.");
+mc("F", "Como excluir um slide selecionado?", ["Apertar a tecla Delete", "Apertar Ctrl + M", "Apertar F5", "Apertar F12"], "O slide selecionado é excluído com a tecla Delete.");
+mc("M", "Qual recurso impede que um slide apareça na apresentação, sem apagá-lo do arquivo?", ["Ocultar slide", "Excluir slide", "Duplicar slide", "Copiar slide"], "O slide oculto continua no arquivo, mas não é exibido normalmente.");
+mc("M", "Um professor tem um slide de reforço que só usará se sobrar tempo. Qual é a melhor opção?", ["Ocultar o slide", "Apagar o slide", "Mudar o tema", "Salvar em outro arquivo e apagar"], "Ao ocultar, o slide fica guardado para usar se precisar.");
+mc("M", "O recurso Seções serve para...", ["Organizar grupos de slides em partes, como Introdução e Conclusão", "Apagar slides", "Mudar o tema", "Criar vídeos"], "É muito útil em apresentações longas.");
+mc("M", "Qual modo de exibição mostra miniaturas de vários slides ao mesmo tempo e permite reorganizá-los?", ["Classificação de Slides", "Anotações", "Leitura", "Apresentação de Slides"], "Nesse modo, dá para arrastar slides e ver a estrutura geral.");
+mc("M", "Como criar uma cópia de um slide para aproveitar o design e mudar só o conteúdo?", ["Duplicar o slide", "Apagar o slide", "Mudar o tema", "Criar uma seção"], "Duplicar mantém todos os elementos do slide original.");
+mc("D", "Qual é a principal vantagem de duplicar um slide antes de usar a transição Transformar?", ["Manter os mesmos objetos e mudar só posição ou tamanho", "Reduzir o tamanho do arquivo", "Apagar os objetos", "Mudar o tema"], "O Transformar precisa de objetos em comum entre os dois slides.");
+mc("D", "O que acontece com os slides de uma seção se a seção for renomeada?", ["Nada muda nos slides; só o nome da seção", "Os slides são apagados", "Os slides mudam de tema", "Os slides viram vídeo"], "Seções apenas organizam os slides em grupos.");
+vf("F", "Ocultar um slide o exclui permanentemente do arquivo.", false, "Falso. Ele continua no arquivo, mas não aparece na apresentação normal.");
+vf("M", "O modo Classificação de Slides permite reorganizar a ordem dos slides.", true, "Verdadeiro. Mostra miniaturas para arrastar.");
+vf("M", "Seções ajudam a organizar apresentações com muitos slides.", true, "Verdadeiro. Elas agrupam slides por tema ou parte.");
+cl("F", "Cada página de uma apresentação é chamada de _____.", ["slide", "célula", "coluna", "parágrafo"], "Slide é a unidade da apresentação.");
+cl("M", "O recurso _____ agrupa slides em partes, como Introdução e Conclusão.", ["Seções", "Transições", "Animações", "Hiperlinks"], "Seções organizam a estrutura.");
+ms("M", "Quais destas ações são possíveis com slides?", ["Duplicar", "Ocultar", "Reordenar"], ["Somar", "Imprimir só o teclado"], "Essas ações ajudam a organizar a apresentação.");
+or("M", "Ordene os passos para reordenar um slide:", ["Abrir o painel de miniaturas", "Clicar na miniatura do slide", "Arrastar para a nova posição", "Soltar o slide"], "O slide muda de lugar na sequência.");
+rd("F", "Qual tecla exclui o slide selecionado? (uma palavra em inglês: Delete)", ["delete", "del"], "A tecla Delete exclui o slide selecionado.");
+
+T("Modos de exibição");
+mc("F", "Qual modo de exibição é o principal, usado para editar os slides?", ["Normal", "Apresentação de Slides", "Leitura", "Classificação"], "O modo Normal mostra miniaturas, slide principal e anotações.");
+mc("F", "Qual modo de exibição mostra os slides em tela cheia, como o público verá?", ["Apresentação de Slides", "Normal", "Classificação de Slides", "Anotações"], "É o modo ativado, por exemplo, pela tecla F5.");
+mc("M", "Qual modo mostra o slide e as anotações do apresentador para impressão ou leitura?", ["Anotações", "Classificação de Slides", "Leitura", "Apresentação de Slides"], "Útil para ver as notas junto do slide.");
+mc("M", "Em qual guia ficam as opções de modo de exibição?", ["Exibir", "Inserir", "Design", "Transições"], "Na guia Exibir, escolhe-se o modo desejado.");
+mc("M", "Em qual modo o público vê a tela sem barras e menus?", ["Apresentação de Slides", "Normal", "Anotações", "Classificação de Slides"], "A apresentação ocupa a tela toda.");
+vf("F", "O modo Normal é usado para editar os slides.", true, "Verdadeiro. É o modo padrão.");
+vf("M", "No modo Apresentação de Slides, o público vê os painéis de edição.", false, "Falso. Ele mostra só os slides em tela cheia.");
+cl("M", "O modo _____ de Slides mostra miniaturas de vários slides e permite reorganizá-los.", ["Classificação", "Apresentação", "Leitura", "Anotações"], "Classificação de Slides facilita a reorganização.");
+or("M", "Ordene os modos por uso típico: editar, reorganizar, exibir:", ["Normal", "Classificação de Slides", "Apresentação de Slides"], "Cada modo tem um propósito.");
+rd("M", "Qual modo de exibição é o padrão de edição? (uma palavra)", ["normal"], "O modo Normal é o padrão de edição.");
+
+T("Layouts, temas e caixas de texto");
+mc("F", "Qual guia tem os temas (conjuntos de cores, fontes e efeitos)?", ["Design", "Inserir", "Transições", "Exibir"], "O tema dá identidade visual à apresentação.");
+mc("F", "O que é o layout de um slide?", ["A organização dos espaços para título, texto e objetos", "A cor do tema", "O tamanho do arquivo", "O volume do áudio"], "Exemplos: Slide de Título, Título e Conteúdo, Imagem com Legenda.");
+mc("M", "Qual recurso permite escrever texto livre em qualquer lugar do slide?", ["Caixa de texto", "Transição", "Tema", "Seção"], "A caixa de texto fica em Inserir.");
+mc("M", "Qual recurso aplica efeitos artísticos ao texto, como sombra e preenchimento diferente?", ["WordArt", "Tabela", "Transição", "Seção"], "O WordArt dá estilo visual a textos.");
+mc("M", "O que o Mestre de Slides permite?", ["Padronizar elementos como logotipo e fontes em vários slides", "Apagar slides", "Gravar vídeo", "Fazer cálculos"], "Uma mudança no mestre aparece nos slides que usam aquele layout.");
+mc("D", "Uma empresa quer o logotipo em todos os slides. Onde colocar?", ["No Mestre de Slides", "Somente no primeiro slide", "Nas anotações", "Na barra de status"], "No mestre, o logotipo aparece em todos os slides que o usam.");
+vf("F", "Um tema define combinações de cores e fontes.", true, "Verdadeiro. Também pode incluir efeitos visuais.");
+vf("M", "Aplicar um tema apaga automaticamente os objetos do slide.", false, "Falso. O tema muda a aparência, e os objetos permanecem.");
+cl("M", "A _____ de texto permite escrever livremente no slide.", ["caixa", "seção", "transição", "animação"], "Caixa de texto fica em Inserir.");
+ms("M", "O que o tema pode definir?", ["Cores", "Fontes", "Efeitos visuais"], ["O número de slides", "O sistema operacional"], "O tema padroniza a aparência.");
+or("M", "Ordene os passos para aplicar um tema:", ["Abrir a guia Design", "Escolher um tema", "Verificar os slides", "Ajustar cores se necessário"], "O tema afeta toda a apresentação.");
+rd("M", "Qual recurso padroniza elementos como logotipo em vários slides? (Mestre de ...)", ["slides", "slide"], "O Mestre de Slides controla o padrão visual.");

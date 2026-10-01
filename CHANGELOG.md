@@ -4,6 +4,48 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-09-30] — Atalhos do Word em português
+- **O que foi alterado:** no banco, negrito deixou de aceitar Ctrl+B. Nas questões Q6, Q7, Q21, Q22, Q36, Q37 e Q113 a única resposta de negrito passou a ser Ctrl+N. A Q191 (verdadeiro/falso) passou a ser falsa. A Q110 continua com Ctrl+B como salvar; a explicação agora diz que F12 abre Salvar como. SQL em `supabase/migrations/20260930180000_word_atalhos_ptbr.sql`. Catálogo em `docs/catalogo-questoes/parts/word.txt` e `docs/TODAS_QUESTOES.txt`.
+- **Por que foi alterado:** no Word em português, negrito é Ctrl+N, itálico é Ctrl+I, sublinhado é Ctrl+S e Ctrl+B salva. Ctrl+T seleciona tudo e F12 abre Salvar como.
+- **Impacto no Sistema:** já aplicado no banco ao vivo. A migration é idempotente. Quem tinha acertado marcando Ctrl+B como negrito não é reavaliado.
+
+## [2026-09-30] — Revisão espaçada de Windows e Segurança
+- **O que foi alterado:** 500 questões de Windows e 500 de Segurança da informação entraram no banco como revisão. Cada trilha ganhou 10 módulos e 100 lições de 5 questões (`tipo = review`). SQL em `supabase/migrations/20260930160000_windows_revisao_espacada.sql` e `supabase/migrations/20260930170000_seguranca_revisao_espacada.sql`, gerado por `scripts/pack-revisao-trilha.mjs`. Nota em `INFO_ARCH.md`.
+- **Por que foi alterado:** o pacote novo precisava entrar no caminho de aprender sem empilhar o mesmo conceito na mesma lição ou em lições seguidas.
+- **Impacto no Sistema:** já aplicado no banco ao vivo. Não rode essas migrations de novo (as chaves já existem). Quem tinha concluído a última lição de cada trilha recebe a primeira lição nova como disponível. `resposta_digitada` desses pacotes ficou em dificuldade básico.
+
+## [2026-09-30] — Snowboard: HUD de vidro, portões de gelo, sombras e neve voando
+- **O que foi alterado:**
+  - **HUD:** barra de vidro embaixo (`RideHUD`) com XP (✔/✖), fluxo e multiplicador, km/h, tempo e portões, mais a linha de progresso.
+  - **Portões de gelo:** 19 portões de cristal translúcido (`IceGates`, `lib/iceGates.ts`), 3 draw calls. Passar dá bônus e combo; perder marca ✖.
+  - **Sombras:** o sol segue o rider, com uma caixa de sombra de 120 u à frente dele (mapa 2048 no desktop, 1024 no celular). O preenchimento de luz foi reduzido para a sombra azul aparecer na neve branca.
+  - **Neve voando:** blocos de neve arremessados pela borda na curva, com gravidade, em coordenadas do mundo.
+  - **Flocos caindo:** `AtmosphereFX` ligado; os flocos agora ficam na altura do rider e giram com ele.
+  - **Dica de controles:** some depois de 8 s.
+- **Por que foi alterado:** para chegar ao GIF de referência.
+- **Impacto no Sistema:** só cliente, sem migração. Até ~357k triângulos e 144 draw calls por quadro no desktop, contando o passe de sombra.
+
+## [2026-09-30] — Snowboard: câmera de perseguição, prancha de lado, marca na neve e avalanche
+- **O que foi alterado:**
+  - **Câmera:** baixa, atrás do rider, gira 360° junto com ele e inclina com a encosta (`CameraFollow`). Nunca entra na neve.
+  - **Inclinação na curva:** vem da física (`atan(v·ω/g)`), até 40°. Corrigido o bug que invertia o lado da prancha ao soltar o botão (`Player.boardRollTarget`).
+  - **Marca na neve:** persistente, cerca de 800 u de sulco, 1 draw call (`CarveTrail`). Fina no carve, larga na derrapagem.
+  - **Avalanche:** desce atrás do rider (`lib/avalancheChase.ts`, `AvalancheChase.tsx`), com aviso no HUD, estrondo e tremida. Se alcançar, −100 XP.
+  - **Visual:** pinheiros com neve em cima de cada camada; luz mais clara.
+  - **Removido:** a avalanche lateral antiga, que não era usada (`AvalancheHazard`, `lib/avalanche.ts`).
+- **Por que foi alterado:** para chegar à fluidez e ao visual do GIF de referência.
+- **Impacto no Sistema:** só cliente e assets, sem migração. A câmera baixa vê mais longe: até ~240k triângulos por quadro no desktop.
+
+## [2026-09-30] — Snowboard: mapa "Descida Longa" e física sem motor
+- **O que foi alterado:** mapa novo, gerado no Blender por `scripts/gen_descida_longa_blender.py` (arquivos `descida-longa.glb` e `Descida_Longa.blend` em `public/models/environment/glacier/`). São 3.400 u de descida, cerca de 3–4 min fazendo curvas, passando por cume, face aberta, bowl, floresta, trecho íngreme, lago congelado, park (kickers e box), canal, colinas, mata, chegada, vila e teleférico. A física da prancha agora usa velocidade 2D (`lib/rideDynamics.ts`): só a gravidade no terreno acelera; atrito e arrasto ∝ v² dão velocidade terminal; a prancha gira 360° e a curva nunca cria velocidade. A câmera desenha até 1.500 u (antes 3.000).
+- **Por que foi alterado:** a prancha acelerava sozinha e ficava travada a ±45° da linha de queda. O mapa antigo era curto (~1 min).
+- **Impacto no Sistema:** só cliente e assets. Draw calls caíram de ~515 para 65–122. O mapa antigo (`resort-map-root.glb`) continua no repositório; para voltar a ele, troque `RESORT_MAP_GLB_PATH`.
+
+## [2026-09-30] — Snowboard: periféricos de entrada x saída
+- **O que foi alterado:** a descida agora espalha periféricos. Os de entrada (teclado, mouse, webcam, microfone, scanner) dão +100 XP, com partículas verdes e popup subindo. Os de saída (monitor, impressora, caixa de som) tiram 50 XP, com faíscas vermelhas, fumaça, anel, tremida de câmera e popup que treme. A partida termina em t≈0.9 da descida. Há 3 riders low-poly novos (Byte, Pixel, Hacker), gerados por `scripts/gen_riders_blender.py`. Arquivos: `lib/peripherals.ts` (pool), `lib/peripheralMeshes.ts`, `components/PeripheralField.tsx`, `components/PickupPopups.tsx`, `ExploreHUD.tsx`, `LobbyScreen.tsx`, `useSnowboardState.ts`.
+- **Por que foi alterado:** para a descida ensinar a diferença entre periféricos de entrada e de saída.
+- **Impacto no Sistema:** só cliente, sem migração. `SANDBOX_OPEN` continua `true`, então a partida não grava ranking.
+
 ## [2026-09-30] — Revisão espaçada de IPD
 - **O que foi alterado:** 10 módulos novos na trilha IPD (6 a 15), 100 lições de revisão com 5 questões cada (500) e 1.707 alternativas. Quem já tinha concluído «Revisão rápida: termos e atalhos» recebeu a primeira lição nova liberada. SQL: `supabase/migrations/20260930140000_ipd_revisao_espacada.sql`.
 - **Por que foi alterado:** o pacote novo de IPD entra inteiro, mas o mesmo assunto fica separado por pelo menos 3 lições, como revisão, em vez de ficar empilhado.

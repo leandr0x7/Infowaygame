@@ -24,16 +24,17 @@ import {
 } from "../config/preload";
 import { ShadowQualityProvider, useShadowQuality } from "../useShadowQuality";
 import { useSnowboardState } from "../useSnowboardState";
+import { useMissionState } from "../useMissionState";
 import { useSnowboardPhysics } from "../useSnowboardPhysics";
 import {
   useSelectedBoard,
   useSelectedCharacter,
 } from "../useSnowboardLoadout";
 import {
+  CAM_FAR,
   DESCENT_ONLY,
   PLAYER_GROUND_OFFSET,
   RESORT_MAP_GLB,
-  RIDE_SPAWN_SCROLL,
   START_SCROLL,
 } from "../constants";
 import { CameraRig } from "./CameraRig";
@@ -45,6 +46,12 @@ import { RouteMarkers } from "./RouteMarkers";
 import { LiftRide } from "./LiftRide";
 import { ExploreNpcs } from "./ExploreNpcs";
 import { CarveTrail } from "./CarveTrail";
+import { ItemField } from "./ItemField";
+import { MissionDirector } from "./MissionDirector";
+import { PickupFx } from "./PickupFx";
+import { AvalancheChase } from "./AvalancheChase";
+import { QuizGates } from "./QuizGates";
+import { AtmosphereFX } from "./AtmosphereFX";
 import { SnowWake } from "./SnowWake";
 import { TreeReaction } from "./TreeReaction";
 import type { PhysicsRef } from "../useSnowboardPhysics";
@@ -84,6 +91,11 @@ function DebugProbe({ physicsRef }: { physicsRef: PhysicsRef }) {
     const w = window as unknown as {
       __INFO_ICE_DBG?: () => unknown;
       __INFO_ICE_WARP?: (scroll: number, x?: number) => unknown;
+      __INFO_ICE_MISSION?: () => unknown;
+    };
+    w.__INFO_ICE_MISSION = () => {
+      const m = useMissionState.getState();
+      return { faseIdx: m.faseIdx, fases: m.fases.map((f) => [f.tipo, Math.round(f.inicio), Math.round(f.fim)]), progresso: m.progresso, pergunta: m.pergunta, portoes: m.portoes };
     };
     w.__INFO_ICE_DBG = () => {
       let meshes = 0;
@@ -157,6 +169,7 @@ function DebugProbe({ physicsRef }: { physicsRef: PhysicsRef }) {
     return () => {
       delete w.__INFO_ICE_DBG;
       delete w.__INFO_ICE_WARP;
+      delete w.__INFO_ICE_MISSION;
     };
   }, [gl, camera, scene, physicsRef]);
 
@@ -171,6 +184,59 @@ function DebugProbe({ physicsRef }: { physicsRef: PhysicsRef }) {
 function WorldRender() {
   useFrame(({ gl, scene, camera }) => gl.render(scene, camera), 2);
   return null;
+}
+
+/** Sol atrás-esquerda da câmera: rider iluminado de frente pra câmera, sombras pra frente na pista. */
+const SUN_OFFSET = new THREE.Vector3(-140, 120, 75);
+/** Caixa de sombra: meia-largura e quanto à frente do rider ela fica. */
+const SHADOW_HALF = 60;
+const SHADOW_AHEAD = 30;
+
+/**
+ * Sol que acompanha o rider: sombra só numa caixa de 120 u à frente dele
+ * (sombra na pista inteira pesaria no celular).
+ */
+function SunLight({ physicsRef, hiRes }: { physicsRef: PhysicsRef; hiRes: boolean }) {
+  const light = useRef<THREE.DirectionalLight>(null);
+  const size = hiRes ? 2048 : 1024;
+  // Props shadow-camera-* do R3F não recalculam a projeção (fica no ±5 padrão)
+  useEffect(() => {
+    const l = light.current;
+    if (!l) return;
+    const cam = l.shadow.camera;
+    cam.left = -SHADOW_HALF;
+    cam.right = SHADOW_HALF;
+    cam.top = SHADOW_HALF;
+    cam.bottom = -SHADOW_HALF;
+    cam.near = 1;
+    cam.far = 420;
+    cam.updateProjectionMatrix();
+    l.shadow.mapSize.set(size, size);
+    l.shadow.map?.dispose();
+    l.shadow.map = null;
+  }, [size]);
+  useFrame(() => {
+    const l = light.current;
+    if (!l) return;
+    const p = physicsRef.current;
+    // Centro da sombra à frente do rider (onde a câmera olha)
+    const x = p.playerX + Math.sin(p.yaw) * SHADOW_AHEAD;
+    const z = -p.worldScroll - Math.cos(p.yaw) * SHADOW_AHEAD;
+    l.position.set(x + SUN_OFFSET.x, p.playerY + SUN_OFFSET.y, z + SUN_OFFSET.z);
+    l.target.position.set(x, p.playerY, z);
+    l.target.updateMatrixWorld();
+  });
+  return (
+    <directionalLight
+      ref={light}
+      intensity={2.1}
+      color="#fff1dc"
+      castShadow
+      // normalBias alto empurra a amostra pra fora da sombra (sumia tudo)
+      shadow-bias={-0.0006}
+      shadow-normalBias={0.04}
+    />
+  );
 }
 
 function GameScene({ shadows }: { shadows: boolean }) {
@@ -197,15 +263,11 @@ function GameScene({ shadows }: { shadows: boolean }) {
         </Suspense>
       </GltfErrorBoundary>
       <ExploreValleyFog physicsRef={snap} playing={inWorld} />
-      {/* Neve estoura fácil: ambiente baixo + sol rasante para revelar o relevo */}
-      <ambientLight intensity={0.12} color="#cfe0ff" />
-      <hemisphereLight args={["#a9c9ee", "#59677a", 0.28]} />
-      <directionalLight
-        position={[-260, 90, -RIDE_SPAWN_SCROLL + 40]}
-        intensity={1.35}
-        color="#fff1dc"
-        castShadow={shadows}
-      />
+      {/* Sol domina; preenchimento azulado fraco = sombra azul visível na neve (ref.).
+          Preenchimento alto satura o branco no ACES e a sombra some. */}
+      <ambientLight intensity={0.06} color="#dfe9ff" />
+      <hemisphereLight args={["#cfe0ff", "#7d8fa8", 0.32]} />
+      <SunLight physicsRef={snap} hiRes={shadows} />
       <CameraRig physicsRef={snap} playing={inWorld} />
       <GltfErrorBoundary label="Map">
         <ProceduralSlope physicsRef={snap} playing={inWorld} />
@@ -220,6 +282,12 @@ function GameScene({ shadows }: { shadows: boolean }) {
           <Player physicsRef={snap} playing={inWorld} />
         </Suspense>
       </GltfErrorBoundary>
+      <MissionDirector physicsRef={snap} playing={riding} />
+      <ItemField physicsRef={snap} playing={riding} />
+      <PickupFx />
+      <AvalancheChase physicsRef={snap} playing={riding} />
+      <QuizGates physicsRef={snap} playing={riding} />
+      <AtmosphereFX physicsRef={snap} playing={riding} />
       <CarveTrail physicsRef={snap} playing={riding} />
       <SnowWake physicsRef={snap} playing={riding} />
       <TreeReaction />
@@ -246,7 +314,7 @@ export function GameCanvas() {
   const onCreated = useCallback((state: RootState) => {
     const gl = state.gl;
     gl.setClearColor("#b9cce4", 1);
-    gl.toneMappingExposure = 0.78;
+    gl.toneMappingExposure = 0.92;
     const el = gl.domElement;
 
     if (lostHandler.current) {
@@ -284,10 +352,10 @@ export function GameCanvas() {
           position: [0, 28, -START_SCROLL + 18],
           fov: 42,
           near: 0.1,
-          far: 3000,
+          far: CAM_FAR,
         }}
         dpr={[1, 1]}
-        shadows={false}
+        shadows="soft"
         gl={{
           antialias: !DESCENT_ONLY,
           alpha: false,
@@ -296,8 +364,8 @@ export function GameCanvas() {
         }}
         onCreated={onCreated}
       >
-        <ShadowQualityProvider value={false}>
-          <GameScene shadows={false} />
+        <ShadowQualityProvider value>
+          <GameScene shadows={shadows} />
         </ShadowQualityProvider>
       </Canvas>
     </div>

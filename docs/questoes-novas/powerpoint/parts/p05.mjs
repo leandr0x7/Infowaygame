@@ -1,0 +1,45 @@
+import { T, mc, cl, vf, ms, or, rd } from "../h.mjs";
+
+T("Tabelas e gráficos no slide");
+mc("F", "Como inserir uma tabela de 3 colunas e 4 linhas em um slide?", ["Inserir, Tabela e escolher 3 colunas e 4 linhas", "Design, Tabela", "Transições, Tabela", "Revisão, Tabela"], "A tabela organiza informações em linhas e colunas.");
+mc("M", "Como se mover facilmente pelas células de uma tabela no PowerPoint?", ["Usando as setas de direção", "Apertando F5", "Apertando Ctrl + M", "Mudando o tema"], "As setas e a tecla Tab movem o cursor entre as células.");
+mc("M", "O que se faz depois de inserir a tabela?", ["Preencher com os dados do modelo", "Apagar a tabela", "Salvar como vídeo", "Mudar o tema"], "Dados podem ser nomes de produtos, quantidades e preços.");
+mc("M", "Para representar um gráfico de colunas no slide, em qual guia está o botão Gráfico?", ["Inserir", "Design", "Transições", "Revisão"], "O botão Gráfico abre os modelos disponíveis.");
+mc("M", "Depois de escolher o gráfico de colunas, onde os dados são preenchidos?", ["Em uma tabela semelhante a uma planilha, aberta pelo PowerPoint", "No painel de anotações", "Na barra de status", "No Mestre"], "Ao terminar de preencher, fecha-se a tabela e fica só o gráfico.");
+mc("M", "Depois de preencher os dados do gráfico, o que se faz com a janela de dados?", ["Fecha-se, para ficar apenas o gráfico no slide", "Mantém-se aberta durante a apresentação", "Salva-se como PDF", "Apaga-se o slide"], "O gráfico continua com os dados preenchidos.");
+mc("D", "No exercício do estoque, que valor inicial deve ser considerado para cada produto?", ["10", "0", "100", "5"], "A aula informa que o estoque inicialmente estava em 10 para cada produto.");
+mc("D", "Qual é a vantagem de mostrar dados em gráfico em vez de tabela, em um slide?", ["Facilita ver tendências e comparações rapidamente", "Deixa o arquivo menor sempre", "Elimina os números", "Muda o tema"], "Gráficos transformam números em formas visuais.");
+vf("F", "É possível inserir tabelas e gráficos em slides do PowerPoint.", true, "Verdadeiro. Ambos ficam na guia Inserir.");
+vf("M", "Depois de inserir o gráfico, não é possível editar os dados.", false, "Falso. Os dados do gráfico podem ser editados em uma estrutura parecida com uma planilha.");
+cl("F", "A tabela é formada por linhas e _____.", ["colunas", "formas", "slides", "temas"], "Linhas e colunas formam a tabela.");
+ms("M", "Quais destes objetos podem ser inseridos pela guia Inserir?", ["Tabela", "Gráfico", "SmartArt"], ["Tema", "Transição"], "Tema fica em Design e transição em Transições.");
+or("M", "Ordene os passos para inserir um gráfico de colunas:", ["Escolher o layout do slide", "Clicar em Inserir e em Gráfico", "Escolher Colunas", "Preencher os dados e fechar a tabela"], "O gráfico reflete os dados preenchidos.");
+rd("F", "Qual guia tem o botão Tabela? (uma palavra)", ["inserir"], "Tabelas ficam na guia Inserir.");
+
+T("SmartArt e organograma");
+mc("F", "O que é um SmartArt?", ["Um recurso para criar diagramas, como organogramas", "Um tipo de vírus", "Uma fonte de letra", "Um navegador"], "SmartArt cria representações gráficas de informações e relações.");
+mc("F", "Qual SmartArt é usado para fazer um organograma de hierarquia?", ["Hierarquia", "Lista", "Processo", "Ciclo"], "Em SmartArt, escolhe-se a categoria Hierarquia e o modelo organograma.");
+mc("M", "Qual é o caminho para criar um organograma?", ["Inserir, SmartArt, Hierarquia e modelo organograma", "Design, Organograma", "Transições, Organograma", "Revisão, Organograma"], "Depois preenchem-se nomes e cargos.");
+mc("M", "Ao digitar o nome de cada funcionário no organograma, o que se faz para escrever o cargo?", ["Aperta-se Enter e digita-se o cargo", "Aperta-se F5", "Aperta-se Ctrl + M", "Apaga-se o nome"], "Isso coloca o cargo na linha abaixo do nome.");
+mc("M", "Para que serve um organograma?", ["Mostrar a hierarquia de cargos de uma empresa", "Fazer cálculos", "Enviar e-mails", "Editar vídeos"], "É um diagrama que mostra quem se relaciona com quem.");
+mc("D", "Qual recurso é o mais adequado para representar graficamente a hierarquia de cargos de uma empresa?", ["SmartArt", "Transição", "Gráfico de pizza", "Áudio"], "SmartArt tem modelos prontos de organogramas.");
+vf("F", "O SmartArt permite criar organogramas.", true, "Verdadeiro. Por exemplo, na categoria Hierarquia.");
+vf("M", "O SmartArt só serve para inserir músicas.", false, "Falso. SmartArt cria diagramas e representações gráficas de informações.");
+cl("F", "O _____ é o recurso para criar diagramas e organogramas.", ["SmartArt", "Áudio", "Zoom", "Mestre"], "SmartArt tem vários modelos.");
+ms("M", "Quais são usos do SmartArt?", ["Organogramas", "Diagramas de processo", "Listas visuais"], ["Gravar áudio", "Fazer cálculos"], "SmartArt representa relações visualmente.");
+or("M", "Ordene os passos para criar um organograma:", ["Clicar em Inserir e em SmartArt", "Escolher Hierarquia", "Escolher o modelo organograma", "Preencher nomes e cargos"], "Enter ajuda a colocar o cargo abaixo do nome.");
+rd("F", "Qual recurso cria diagramas e organogramas? (uma palavra)", ["smartart"], "SmartArt cria diagramas e organogramas.");
+
+T("Formatar imagens no slide");
+mc("F", "Como inserir uma imagem no slide?", ["Inserir e Imagens", "Design e Imagens", "Transições e Imagens", "Revisão e Imagens"], "Para inserir outra imagem, repete-se o mesmo caminho.");
+mc("M", "Como ajustar a cor da imagem?", ["Formatar e Cor", "Inserir e Cor", "Design e Cor", "Revisão e Cor"], "A guia Formato de Imagem traz as opções de cor.");
+mc("M", "Como corrigir brilho e contraste de uma imagem?", ["Formatar e Correções", "Inserir e Correções", "Revisão e Correções", "Exibir e Correções"], "As correções mudam brilho e contraste.");
+mc("M", "Como cortar uma imagem na lateral para manter o padrão de retrato?", ["Formatar e Cortar", "Inserir e Cortar", "Design e Cortar", "Revisão e Cortar"], "O corte remove partes das bordas.");
+mc("M", "Como inserir um retângulo com o nome de cada funcionário abaixo da foto?", ["Inserir, Formas e Retângulo", "Design, Retângulo", "Revisão, Retângulo", "Exibir, Retângulo"], "Depois se digita o nome dentro da forma.");
+mc("D", "O que faz o recurso Remover Plano de Fundo de uma imagem?", ["Remove áreas do fundo da imagem", "Apaga o slide", "Muda o tema", "Converte em áudio"], "É usado para deixar só o objeto principal.");
+vf("F", "É possível cortar uma imagem no PowerPoint.", true, "Verdadeiro. A opção Cortar fica na guia Formatar.");
+vf("M", "As correções de brilho e contraste ficam na guia Transições.", false, "Falso. Ficam em Formatar, na opção Correções.");
+cl("F", "Para cortar uma imagem, usamos o botão _____.", ["Cortar", "Girar", "Copiar", "Excluir"], "Cortar remove partes das bordas.");
+ms("M", "O que dá para ajustar em uma imagem?", ["Cor", "Brilho e contraste", "Corte"], ["Teclado", "Sistema"], "Essas opções ficam na guia Formato.");
+or("M", "Ordene os passos para melhorar uma foto de perfil no slide:", ["Inserir a imagem", "Ajustar a cor", "Corrigir brilho e contraste", "Cortar a lateral para manter o padrão de retrato"], "Cor e correções vêm antes do corte.");
+rd("M", "Qual opção, em Formatar, remove as bordas de uma imagem? (uma palavra)", ["cortar"], "Cortar retira partes da imagem.");

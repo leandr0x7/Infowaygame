@@ -1,0 +1,45 @@
+import { T, mc, cl, vf, ms, or, rd } from "../h.mjs";
+
+T("Hiperlinks entre slides");
+mc("F", "Para onde um hiperlink pode levar no PowerPoint?", ["A um slide específico, a um documento, a um e-mail ou a um site", "Somente ao primeiro slide", "Somente a um site", "Somente ao último slide"], "Hiperlinks podem abrir outro slide, um arquivo, um endereço de e-mail ou uma página da web.");
+mc("F", "Por que usar links internos em uma apresentação com 30 slides?", ["Para ir direto ao slide desejado, sem passar por todos os anteriores", "Para diminuir o tamanho do arquivo", "Para mudar o tema", "Para apagar slides"], "A navegação fica mais rápida e profissional.");
+mc("M", "Sem links internos, como seria preciso chegar ao slide 25 durante a apresentação?", ["Parar a apresentação, abrir o modo normal, selecionar o slide e recomeçar", "Apertar Ctrl + M", "Mudar o tema", "Apagar os slides anteriores"], "A aula descreve isso como perda de tempo.");
+mc("M", "Qual é o caminho para criar um link que leve a outro slide?", ["Inserir, Link e Colocar neste Documento", "Design, Tema", "Transições, Som", "Revisão, Comentário"], "Em Colocar neste Documento, escolhe-se o slide de destino.");
+mc("M", "Quais elementos podem ser usados como hiperlink?", ["Texto, imagem, forma e outros objetos", "Somente imagens", "Somente textos", "Somente formas"], "Qualquer texto ou objeto pode receber um link.");
+mc("M", "Qual é o primeiro passo para ligar uma imagem a um slide?", ["Clicar na imagem", "Apagar a imagem", "Salvar o arquivo", "Mudar o tema"], "Depois se abre Inserir e Link.");
+mc("M", "Depois de criar os hiperlinks, o que a aula recomenda fazer?", ["Iniciar a apresentação com F5 e testar cada link", "Apagar os slides", "Mudar as cores", "Salvar sem testar"], "Testar garante que cada link leva ao slide correto.");
+mc("M", "Em qual slide devem ficar os links para cada comida em uma apresentação de cardápio?", ["No primeiro slide, com as imagens", "Em nenhum slide", "Somente no último", "Somente nas anotações"], "O slide inicial funciona como menu de navegação.");
+mc("D", "Em um cardápio com 8 comidas, quantos slides de detalhe são feitos, segundo a aula?", ["Um para cada comida", "Um único para todas", "Nenhum", "Apenas dois"], "Cada comida tem seu próprio slide com imagem ampliada, título e descrição.");
+mc("D", "Em qual layout a aula sugere fazer os slides de cada comida?", ["Imagem com Legenda", "Somente título", "Em branco", "Comparação"], "Esse layout facilita a imagem ampliada com título e descrição.");
+vf("F", "Hiperlinks em apresentações ajudam a ir direto a um slide.", true, "Verdadeiro. Economizam tempo e dão aparência mais profissional.");
+vf("M", "O hiperlink só pode ser aplicado a imagens.", false, "Falso. Textos, formas e outros objetos também podem receber links.");
+vf("M", "Um hiperlink pode abrir um endereço de e-mail.", true, "Verdadeiro. Também pode abrir arquivos e sites.");
+vf("D", "Não é necessário testar os hiperlinks depois de criados.", false, "Falso. É preciso testar cada link para garantir que ele leva ao slide certo.");
+cl("F", "Um _____ leva a outro slide, a um documento ou a um site ao ser clicado.", ["hiperlink", "tema", "layout", "gráfico"], "Hiperlink é um link clicável.");
+cl("M", "Para ligar ao slide de destino, escolhemos a opção Colocar neste _____.", ["Documento", "Slide único", "Tema", "Áudio"], "Colocar neste Documento lista os slides disponíveis.");
+ms("M", "Para onde um hiperlink pode apontar?", ["Outro slide", "Um site", "Um endereço de e-mail"], ["A cor do tema", "O volume do áudio"], "Esses são destinos possíveis.");
+or("M", "Ordene os passos para ligar uma imagem ao slide correspondente:", ["Clicar na imagem", "Clicar em Inserir e em Link", "Escolher Colocar neste Documento", "Selecionar o slide de destino e clicar em OK"], "Depois, teste o link com F5.");
+or("D", "Ordene os passos para criar o cardápio com links:", ["Inserir no primeiro slide as imagens das comidas", "Criar um slide para cada comida com título e descrição", "Criar os hiperlinks das imagens para os slides", "Testar com F5"], "Testar garante que todos os links funcionam.");
+rd("F", "Qual recurso leva a outro slide ao ser clicado? (uma palavra)", ["hiperlink", "link"], "O hiperlink leva ao destino definido.");
+
+T("Botões de ação e voltar ao início");
+mc("F", "O que é um botão de ação «Ir para a Página Inicial»?", ["Um botão com formato de casinha que leva ao primeiro slide", "Um vídeo", "Uma música", "Um tema"], "Ele é encontrado em Inserir, Formas.");
+mc("F", "Em qual guia e grupo encontramos o botão de ação de casinha?", ["Inserir, Formas", "Design, Temas", "Transições, Intervalo", "Animações, Avançado"], "Os botões de ação ficam no final da lista de formas.");
+mc("M", "Para que colocar um botão de casinha em cada slide?", ["Voltar ao primeiro slide, o menu, com um clique", "Mudar o tema", "Apagar o slide", "Salvar o arquivo"], "Com ele, a pessoa volta ao início sem percorrer os slides.");
+mc("M", "O botão «Ir para Página Inicial» é um tipo de...", ["Forma de botão de ação", "Transição", "Animação", "Tema"], "Fica na lista de Formas, na guia Inserir.");
+mc("D", "Em uma apresentação com menu inicial, qual combinação melhora a navegação?", ["Links do menu para cada slide e botão de casinha em cada slide para voltar", "Apenas transições", "Apenas temas", "Apenas áudio"], "Links de ida e de volta dão liberdade para navegar.");
+vf("F", "O botão «Ir para Página Inicial» tem o formato de uma casa.", true, "Verdadeiro. Fica em Inserir, Formas.");
+vf("M", "Botões de ação são inseridos pela guia Transições.", false, "Falso. Ficam em Inserir, Formas.");
+cl("F", "O botão de ação de _____ inicial tem formato de casinha.", ["página", "gráfico", "tabela", "tema"], "Ir para Página Inicial.");
+ms("M", "O que dá para ter em uma apresentação com navegação?", ["Links do menu para os slides", "Botão de casinha para voltar"], ["Vírus", "Planilhas"], "Links e botões de ação melhoram a navegação.");
+or("M", "Ordene os passos para inserir o botão de casinha:", ["Clicar em Inserir", "Clicar em Formas", "Escolher Ir para Página Inicial", "Desenhar o botão no slide"], "O botão pode ser copiado para os outros slides.");
+rd("M", "Qual formato tem o botão de ação que leva à página inicial? (uma palavra)", ["casinha", "casa"], "O botão de ação tem formato de casinha.");
+
+T("Salvar e compartilhar");
+mc("F", "Como salvar uma apresentação em formato de slides e também em PDF?", ["Apertar F12 e escolher o formato de slides e a opção PDF", "Apertar F5", "Apertar Ctrl + M", "Mudar o tema"], "O Salvar como permite escolher vários formatos.");
+mc("M", "Por que enviar um PDF de uma apresentação?", ["Para permitir a visualização sem depender do PowerPoint", "Para aumentar o tamanho", "Para editar as animações", "Para tocar música"], "O PDF é ideal para leitura.");
+mc("M", "O que pode acontecer com hiperlinks e animações ao salvar a apresentação em PDF?", ["Animações e transições não são reproduzidas", "Tudo é preservado como no PowerPoint", "O arquivo vira vídeo", "As imagens somem"], "O PDF é um documento estático; animações e transições não tocam.");
+mc("D", "Por que usar o formato de slides (.pptx) para continuar editando?", ["Porque mantém os elementos editáveis", "Porque deixa tudo travado", "Porque vira vídeo", "Porque só serve para impressão"], "O .pptx é o formato de trabalho.");
+vf("F", "F12 abre o Salvar como no PowerPoint.", true, "Verdadeiro. Nele se escolhe o formato, como PDF.");
+cl("F", "Para salvar também em formato PDF, abrimos o Salvar como com a tecla _____.", ["F12", "F5", "F2", "F1"], "F12 abre o Salvar como.");
+or("M", "Ordene os passos para salvar a apresentação em PDF:", ["Apertar F12", "Escolher o formato PDF", "Escolher a pasta", "Clicar em Salvar"], "O PDF é ótimo para leitura.");

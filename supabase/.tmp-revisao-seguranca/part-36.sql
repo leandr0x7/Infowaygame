@@ -1,0 +1,16 @@
+INSERT INTO alternativas (id, questao_id, texto, correta, ordem) VALUES
+  ('c3dbb0b0-279b-4be0-a79b-744e969ab186', '18d48904-0c42-4c40-8abc-0c720fb81671', $a405_1$Conhecê-los ajuda na proteção$a405_1$, false, 1),
+  ('dd7709ce-bfe2-4f11-b07f-1cf1e40cb50b', '18d48904-0c42-4c40-8abc-0c720fb81671', $a405_2$Todos precisam do usuário para agir$a405_2$, true, 2),
+  ('8a4c2e1d-0a2e-4527-a3dd-f9c8004e0297', '18d48904-0c42-4c40-8abc-0c720fb81671', $a405_3$Alguns se espalham rápido pela rede$a405_3$, false, 3),
+  ('5ed3db0f-cb76-4789-8056-48d0ae480d9b', '9fd8e39f-b915-485e-aaeb-f8b3f121fd82', $a406_0$Porque todos são iguais$a406_0$, false, 0),
+  ('ee374d12-831b-43c4-ab77-b4b0e178f6ed', '9fd8e39f-b915-485e-aaeb-f8b3f121fd82', $a406_1$Porque cada um age de forma diferente e exige cuidados específicos$a406_1$, true, 1),
+  ('39564732-2f67-4bd8-8a1f-310c52581f85', '9fd8e39f-b915-485e-aaeb-f8b3f121fd82', $a406_2$Porque o antivírus dispensa cuidados$a406_2$, false, 2),
+  ('72c37c5f-da41-4d7a-bfbc-370d75db8ca9', '9fd8e39f-b915-485e-aaeb-f8b3f121fd82', $a406_3$Porque assim o usuário pode ignorar a segurança$a406_3$, false, 3),
+  ('cb14b86c-98f7-4de2-9081-515ac0109d51', '7a3108f9-af95-495b-a8fd-5af6c9cae062', $a407_0$Anúncios em excesso e computador muito lento sem motivo$a407_0$, true, 0),
+  ('bfceb1f7-3cf8-4ae1-a4de-458de44c958e', '7a3108f9-af95-495b-a8fd-5af6c9cae062', $a407_1$Um computador rápido$a407_1$, false, 1),
+  ('b446b9e4-4907-4ccb-8219-42dee0e0fe31', '7a3108f9-af95-495b-a8fd-5af6c9cae062', $a407_2$Uma boa conexão$a407_2$, false, 2),
+  ('e2679ad8-9efb-4123-b8bb-f806000a4fe5', '7a3108f9-af95-495b-a8fd-5af6c9cae062', $a407_3$Um teclado limpo$a407_3$, false, 3),
+  ('64013c68-5aad-4643-b242-2b4ae0742874', 'd4d38ad6-eb00-418c-b333-3e506453dcd6', $a408_0$Abrir para ver o que é$a408_0$, false, 0),
+  ('a6a7df62-3d07-4691-b1f4-89a90ee821fc', 'd4d38ad6-eb00-418c-b333-3e506453dcd6', $a408_1$Encaminhar aos amigos$a408_1$, false, 1),
+  ('f0cfc8c8-5c8e-424b-aee2-5e6f2caa0293', 'd4d38ad6-eb00-418c-b333-3e506453dcd6', $a408_2$Executar como administrador$a408_2$, false, 2),
+  ('68ca6ae2-0bd6-4f8a-8de4-45cfc8bbadd2', 'd4d38ad6-eb00-418c-b333-3e506453dcd6', $a408_3$Não abrir e apagar ou verificar$a408_3$, true, 3);

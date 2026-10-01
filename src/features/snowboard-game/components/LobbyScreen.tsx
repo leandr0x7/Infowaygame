@@ -170,6 +170,7 @@ export function LobbyScreen({
   const status = useSnowboardState((s) => s.status);
   const score = useSnowboardState((s) => s.score);
   const itemsCollected = useSnowboardState((s) => s.itemsCollected);
+  const wrongPicks = useSnowboardState((s) => s.wrongPicks);
   const gatesPassed = useSnowboardState((s) => s.gatesPassed);
   const gatesMissed = useSnowboardState((s) => s.gatesMissed);
   const maxCombo = useSnowboardState((s) => s.maxCombo);
@@ -191,7 +192,7 @@ export function LobbyScreen({
     status === "GAME_OVER"
       ? "TOQUE PARA JOGAR DE NOVO"
       : SANDBOX_OPEN
-        ? "TOQUE PARA EXPLORAR"
+        ? "TOQUE PARA JOGAR"
         : gameMode === "race"
           ? "TOQUE PARA CORRER"
           : "TOQUE PARA JOGAR";
@@ -416,9 +417,9 @@ export function LobbyScreen({
       >
         {status === "GAME_OVER" && (
           <div className="mb-4 max-w-xs rounded-2xl border border-white/20 bg-white px-4 py-3 text-center shadow-xl">
-            <p className="text-sm font-black text-slate-900">Fim da corrida!</p>
+            <p className="text-sm font-black text-slate-900">Fim da descida!</p>
             <p className="mt-1 text-xs font-semibold text-slate-600">
-              {score} pts
+              {score} pts · {itemsCollected} acertos · {wrongPicks} erros · {gatesPassed} portões
               {gameMode === "race"
                 ? ` · ${formatRaceClock(raceClockSec(elapsedSec, racePenaltySec))}`
                 : maxCombo > 0
@@ -521,10 +522,9 @@ export function LobbyScreen({
               </p>
             </div>
             <div className="rounded-2xl border border-white/10 bg-white/5 p-3">
-              <p className="text-sm font-bold text-white">Gates & itens</p>
+              <p className="text-sm font-bold text-white">Periféricos</p>
               <p className="mt-1 text-xs text-slate-400">
-                Passe pelos gates da linha escolhida e colete pacotes de dados na
-                descida.
+                Cada fase pede uma categoria (entrada, saída, navegador, sistema…). Pegue só os itens certos e passe pelo portão com a resposta certa. Acertos seguidos multiplicam os pontos.
               </p>
               {status === "GAME_OVER" && (
                 <p className="mt-2 text-xs text-slate-300">

@@ -11,14 +11,15 @@ import { isNearLiftStation as isNearLiftStationLegacy } from "../lib/heightmap";
  * No resort Blender: lateral direita perto da cidadizinha / base.
  */
 export const LIFT_BOARD_SCROLL_MIN = RESORT_MAP_GLB
-  ? RUN_FINISH_SCROLL - 272
+  ? RUN_FINISH_SCROLL - 200
   : RUN_FINISH_SCROLL - 10;
 export const LIFT_BOARD_SCROLL_MAX = RESORT_MAP_GLB
   ? RIDE_END_SCROLL + 8
   : RUN_FINISH_SCROLL + 20;
-/** Corredor X da linha do lift (pylons ~x 10–22) */
-export const LIFT_BOARD_X_MIN = 5;
-export const LIFT_BOARD_X_MAX = 28;
+/** Linha do lift no jogo (Blender X=−45 → jogo +45). */
+export const LIFT_LINE_X = 45;
+export const LIFT_BOARD_X_MIN = LIFT_LINE_X - 14;
+export const LIFT_BOARD_X_MAX = LIFT_LINE_X + 14;
 
 export function canBoardResortLift(
   playerX: number,

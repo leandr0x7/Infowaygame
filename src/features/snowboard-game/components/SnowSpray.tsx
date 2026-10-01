@@ -31,6 +31,7 @@ import {
   remapClamp,
 } from "../lib/particles";
 import type { PhysicsRef } from "../useSnowboardPhysics";
+import { softDot } from "../lib/softDot";
 
 type SprayParticle = {
   x: number;
@@ -199,12 +200,15 @@ export function SnowSpray({ physicsRef }: { physicsRef: PhysicsRef }) {
     })) as SprayParticle[];
   }, []);
 
-  /** Clumps que pousam na borda do sulco (carve) */
+  /** Blocos de neve arrancados pela borda: voam, caem e ficam para trás */
   const clumps = useMemo(() => {
     return Array.from({ length: VFX_TRACK_EDGE_CLUMPS }, () => ({
       x: 0,
       y: -4,
       z: 0,
+      vx: 0,
+      vy: 0,
+      vz: 0,
       life: 0,
       maxLife: 1.2,
       size: 0.08,
@@ -213,6 +217,8 @@ export function SnowSpray({ physicsRef }: { physicsRef: PhysicsRef }) {
   }, []);
   const clumpRef = useRef<THREE.InstancedMesh>(null!);
   const clumpAcc = useRef(0);
+  /** Último ponto do rider: blocos ficam no mundo, não grudados nele */
+  const clumpAnchor = useRef<{ x: number; y: number; z: number } | null>(null);
 
   const spawnAcc = useRef(0);
   const landPulse = useRef(0);
@@ -252,7 +258,7 @@ export function SnowSpray({ physicsRef }: { physicsRef: PhysicsRef }) {
       1,
       Math.abs(p.steer) * 0.55 +
         Math.abs(p.lean) * 0.85 +
-        Math.abs(p.yaw) * 0.7 +
+        Math.abs(p.yawVel) * 0.25 +
         p.spray * 0.55
     );
 
@@ -447,8 +453,15 @@ export function SnowSpray({ physicsRef }: { physicsRef: PhysicsRef }) {
       if (carveHard) {
         clumpAcc.current += dt * (4 + turnAmt * 10 + p.slip * 6);
       }
-      let toSpawn = Math.min(2, Math.floor(clumpAcc.current));
+      let toSpawn = Math.min(3, Math.floor(clumpAcc.current));
       clumpAcc.current -= toSpawn;
+      // Grupo segue o rider: desconta o deslocamento dele (blocos ficam no mundo)
+      const anchor = clumpAnchor.current;
+      const dX = anchor ? p.playerX - anchor.x : 0;
+      const dY = anchor ? p.playerY - anchor.y : 0;
+      const dZ = anchor ? -p.worldScroll - anchor.z : 0;
+      clumpAnchor.current = { x: p.playerX, y: p.playerY, z: -p.worldScroll };
+      const teleported = Math.abs(dX) + Math.abs(dZ) > 8;
 
       const fx = Math.sin(p.yaw);
       const fz = -Math.cos(p.yaw);
@@ -463,20 +476,30 @@ export function SnowSpray({ physicsRef }: { physicsRef: PhysicsRef }) {
           const lat = 0.28 + turnAmt * 0.35 + Math.random() * 0.2;
           c.x = -fx * back + sx * lat;
           c.z = -fz * back + sz * lat;
-          c.y = 0.03 + Math.random() * 0.04;
-          c.size = 0.06 + Math.random() * 0.07 + turnAmt * 0.04;
-          c.maxLife = 0.9 + Math.random() * 0.7;
+          c.y = 0.05;
+          // Arremessado para fora da curva, para cima e um pouco para trás
+          const kick = 2.5 + turnAmt * 4 + p.slip * 3 + Math.random() * 2;
+          c.vx = sx * kick - fx * (1 + Math.random() * 2);
+          c.vz = sz * kick - fz * (1 + Math.random() * 2);
+          c.vy = 2 + Math.random() * 3 + p.brake * 2;
+          // Respingos: pedaços pequenos (o volume vem do pó)
+          c.size = 0.35 + Math.random() * 0.35 + turnAmt * 0.15;
+          c.maxLife = 0.7 + Math.random() * 0.5;
           c.life = c.maxLife;
           c.side = side;
           toSpawn -= 1;
         }
+        if (c.life > 0 && teleported) c.life = 0;
         if (c.life > 0) {
           c.life -= dt;
-          c.y = Math.max(0.015, c.y - dt * 0.04);
+          c.vy -= 14 * dt;
+          c.x += c.vx * dt - dX;
+          c.y = Math.max(-0.1, c.y + c.vy * dt - dY);
+          c.z += c.vz * dt - dZ;
           anyClump = true;
           const t = c.life / c.maxLife;
           dummy.position.set(c.x, c.y, c.z);
-          dummy.rotation.set(0.2 * c.side, c.life * 2, 0.15);
+          dummy.rotation.set(c.life * 6 * c.side, c.life * 4, c.life * 3);
           dummy.scale.setScalar(c.size * (0.7 + t * 0.4));
         } else {
           dummy.position.set(0, -8, 0);
@@ -502,7 +525,8 @@ export function SnowSpray({ physicsRef }: { physicsRef: PhysicsRef }) {
         </bufferGeometry>
         <pointsMaterial
           color="#f4fbff"
-          size={TRAIL_ORIGINAL_SIZE}
+          size={TRAIL_ORIGINAL_SIZE * 1.6}
+          map={softDot()}
           transparent
           opacity={TRAIL_ALPHA * POWDERBLOW_ALPHA}
           depthWrite={false}
@@ -515,7 +539,7 @@ export function SnowSpray({ physicsRef }: { physicsRef: PhysicsRef }) {
         visible={false}
         frustumCulled={false}
       >
-        <dodecahedronGeometry args={[0.09, 0]} />
+        <dodecahedronGeometry args={[0.16, 0]} />
         <meshStandardMaterial
           color="#d7eefc"
           roughness={0.35}
@@ -531,7 +555,8 @@ export function SnowSpray({ physicsRef }: { physicsRef: PhysicsRef }) {
         visible={false}
         frustumCulled={false}
       >
-        <dodecahedronGeometry args={[0.11, 0]} />
+        {/* Torrões de neve arrancados pela borda */}
+        <dodecahedronGeometry args={[0.3, 0]} />
         <meshStandardMaterial
           color="#eef6fc"
           roughness={0.92}

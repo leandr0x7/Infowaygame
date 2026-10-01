@@ -4,7 +4,7 @@
  */
 
 export const RESORT_MAP_GLB_PATH =
-  "/models/environment/glacier/resort-map-root.glb";
+  "/models/environment/glacier/descida-longa.glb";
 
 /** Nomes de mesh do deck (raycast / física). */
 export const RESORT_DECK_NAME_HINTS = [

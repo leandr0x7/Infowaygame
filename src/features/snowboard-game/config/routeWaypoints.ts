@@ -15,43 +15,37 @@ export type RouteWaypoint = {
 };
 
 /**
- * Marcos pós-caminhos laterais (glade / azul / bowl powder).
+ * Zonas do mapa "Descida Longa" (mesmos t do gen_descida_longa_blender.py).
+ * x = lado do marco no jogo (Blender X invertido).
  */
 export const ROUTE_WAYPOINTS: RouteWaypoint[] = [
-  { id: "summit", label: "Cume", t: 0.02, x: 8 },
-  { id: "blue", label: "Pista azul", t: 0.08, x: 20 },
-  { id: "glade", label: "Glade", t: 0.12, x: -20 },
-  { id: "bowl", label: "Bowl", t: 0.16, x: 12 },
-  { id: "alt-face", label: "Face aberta", t: 0.25, x: 14 },
-  { id: "ridge", label: "Crista", t: 0.26, x: -14 },
-  { id: "alt-face-2", label: "Face 2", t: 0.3, x: 18 },
-  { id: "cliff", label: "Penhasco", t: 0.35, x: -18 },
-  { id: "park", label: "Park", t: 0.39, x: 10 },
-  { id: "hub", label: "Bancada", t: 0.44, x: 9 },
-  { id: "forest", label: "Mata", t: 0.45, x: 16 },
-  { id: "steeps", label: "Íngreme", t: 0.5, x: -9 },
-  { id: "pow-bowl", label: "Bowl de pó", t: 0.55, x: 22 },
-  { id: "breather", label: "Respiro", t: 0.87, x: 6 },
-  { id: "base-lift", label: "Base / lift", t: 0.94, x: 10 },
-  { id: "town", label: "Cidadizinha", t: 0.96, x: -8 },
-  { id: "lake", label: "Lago", t: 0.94, x: 18 },
+  { id: "summit", label: "Cume", t: 0.01, x: 28 },
+  { id: "face", label: "Face aberta", t: 0.07, x: -28 },
+  { id: "bowl", label: "Bowl", t: 0.16, x: 60 },
+  { id: "glade", label: "Floresta", t: 0.25, x: 28 },
+  { id: "steeps", label: "Íngreme", t: 0.33, x: -28 },
+  { id: "lake", label: "Lago congelado", t: 0.41, x: 50 },
+  { id: "park", label: "Park", t: 0.46, x: -28 },
+  { id: "gully", label: "Canal", t: 0.59, x: 28 },
+  { id: "hills", label: "Colinas", t: 0.7, x: -28 },
+  { id: "forest", label: "Mata baixa", t: 0.8, x: 28 },
+  { id: "finish", label: "Chegada", t: 0.92, x: -28 },
+  { id: "base-lift", label: "Base / lift", t: 0.955, x: 45 },
+  { id: "town", label: "Vila", t: 0.97, x: -30 },
 ];
 
 /** Labels mostrados no SVG do lobby / HUD (subconjunto legível). */
 export const MAP_LABEL_IDS = [
   "summit",
-  "blue",
+  "bowl",
   "glade",
-  "alt-face",
-  "ridge",
-  "cliff",
-  "park",
-  "pow-bowl",
   "steeps",
-  "breather",
-  "base-lift",
-  "town",
   "lake",
+  "park",
+  "gully",
+  "forest",
+  "finish",
+  "town",
 ] as const;
 
 export function waypointScroll(wp: RouteWaypoint): number {

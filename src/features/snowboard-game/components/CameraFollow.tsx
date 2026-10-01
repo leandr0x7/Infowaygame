@@ -21,6 +21,7 @@ import {
   CAM_FOV_SPEED,
   CAM_FOV_SPRING_C,
   CAM_FOV_SPRING_K,
+  CAM_GROUND_CLEARANCE,
   CAM_INCLINATION_MAX,
   CAM_INCLINATION_MIN,
   CAM_INCLINATION_OFFSET,
@@ -39,6 +40,7 @@ import {
   CAM_YAW_SPRING_K,
   MAX_SPEED,
 } from "../constants";
+import { sampleGroundSurfaceY } from "../lib/terrainRaycast";
 import { useSnowboardState } from "../useSnowboardState";
 import type { PhysicsRef } from "../useSnowboardPhysics";
 
@@ -118,8 +120,11 @@ export function CameraFollow({ physicsRef, playing }: CameraFollowProps) {
     const zoom = cameraZoom;
 
     const speed01 = playing ? Math.min(1, p.speed / MAX_SPEED) : 0;
+    // Câmera atrás do rider em 360°: segue a prancha; andando de costas,
+    // fica atrás do movimento (não encara o rosto do rider).
     const targetHeading = playing
-      ? THREE.MathUtils.clamp(p.yaw, -Math.PI / 4, Math.PI / 4) +
+      ? p.yaw +
+        (p.speed < -1.5 ? Math.PI : 0) +
         (p.airborne
           ? THREE.MathUtils.clamp(p.spin * 0.18, -Math.PI / 4, Math.PI / 4)
           : 0)
@@ -204,6 +209,11 @@ export function CameraFollow({ physicsRef, playing }: CameraFollowProps) {
       y: riderY + height,
       z: riderZ - fz * back,
     };
+    // Encosta atrás do rider é mais alta: nunca deixar a câmera entrar na neve
+    if (playing) {
+      const ground = sampleGroundSurfaceY(eyeTarget.x, -eyeTarget.z);
+      eyeTarget.y = Math.max(eyeTarget.y, ground + CAM_GROUND_CLEARANCE);
+    }
 
     // Look: mistura frente da pista + jogador (cam.behind.player_t)
     const ahead = {
@@ -296,11 +306,17 @@ export function CameraFollow({ physicsRef, playing }: CameraFollowProps) {
     camera.up.set(0, 1, 0);
     camera.lookAt(look.current.x, look.current.y, look.current.z);
 
+    // Roll: acompanha a curva + inclinação lateral da encosta (travessia)
+    const sideSlope = playing && !p.airborne
+      ? Math.asin(
+          THREE.MathUtils.clamp(p.normalX * Math.cos(h) + p.normalZ * Math.sin(h), -1, 1)
+        )
+      : 0;
     const rollTarget = playing
       ? THREE.MathUtils.clamp(
-          p.lean * 0.1 + p.slip * p.steer * 0.04,
-          -0.18,
-          0.18
+          p.lean * 0.12 - sideSlope * 0.45 + p.slip * p.steer * 0.04,
+          -0.3,
+          0.3
         )
       : 0;
     roll.current += (rollTarget - roll.current) * Math.min(1, 10 * dt);
