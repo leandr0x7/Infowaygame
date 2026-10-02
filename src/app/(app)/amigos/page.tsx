@@ -501,6 +501,7 @@ export default function AmigosPage() {
               onCancelarConvite={matchmaking.cancelarConviteEnviado}
 
               desafiarDisabled={!matchmaking.conectado}
+              autoDesafiarId={searchParams.get("desafiar")}
 
               loading={loading}
 

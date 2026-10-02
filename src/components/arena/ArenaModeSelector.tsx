@@ -35,7 +35,7 @@ const MODOS: ModoConfig[] = [
   {
     key: "competicao",
     href: "/pratica/competicao",
-    label: "Competição",
+    label: "Ranqueada",
     subtitle: "Ranking da temporada",
     badge: "Arena",
     icon: Trophy,

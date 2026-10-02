@@ -208,7 +208,7 @@ export function descricaoPatente(patente: Patente): string {
   if (patente.familia === "elite") {
     return "Topo da progressão por PA. Desafiante exige Top 3 global além dos pontos.";
   }
-  return "Patente da Arena Competição. A cada 100 PA você sobe um nível (I → II → III) e depois a próxima família.";
+  return "Patente da Arena Ranqueada. A cada 100 PA você sobe um nível (I → II → III) e depois a próxima família.";
 }
 
 /** Patente mensal da Arena a partir de PA (pontos_temporada). */

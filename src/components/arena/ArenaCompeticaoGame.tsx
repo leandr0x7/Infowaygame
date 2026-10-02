@@ -194,7 +194,7 @@ export function ArenaCompeticaoGame() {
 
     if (error) {
       const raw = error.message ?? "";
-      let msg = "Não foi possível iniciar a competição. Tente novamente.";
+      let msg = "Não foi possível iniciar a ranqueada. Tente novamente.";
       if (raw.includes("Limite diário")) {
         msg = "Você já usou as rodadas disponíveis. Volte amanhã à 0h (Brasília).";
       } else if (raw.includes("Nenhuma temporada ativa")) {
@@ -389,7 +389,7 @@ export function ArenaCompeticaoGame() {
       setResultadoComp(data as ArenaCompetitiveResultData);
       refreshRanking();
     } else {
-      setSaveWarning("Não foi possível salvar o resultado da competição.");
+      setSaveWarning("Não foi possível salvar o resultado da ranqueada.");
       setResultadoComp({
         pontos_rodada: pontosRodada,
         acertos: acertosRef.current,
@@ -765,7 +765,7 @@ export function ArenaCompeticaoGame() {
 
       <div>
         <h1 className="flex items-center gap-2 text-xl font-bold">
-          <PatenteIcon patente={patenteAtual} size="md" /> Competição
+          <PatenteIcon patente={patenteAtual} size="md" /> Ranqueada
         </h1>
         <p className="text-sm text-muted mt-1">
           8 perguntas cronometradas valendo pontos no ranking da temporada.

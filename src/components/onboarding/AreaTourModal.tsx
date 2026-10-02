@@ -85,6 +85,7 @@ export function AreaTourModal({
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">{step.body}</p>
 
+            {area.steps.length > 1 && (
             <div className="mt-4 flex items-center justify-between gap-2">
               <div className="flex gap-1.5" aria-label="Progresso do guia">
                 {area.steps.map((_, i) => (
@@ -104,8 +105,9 @@ export function AreaTourModal({
                 {stepIndex + 1}/{area.steps.length}
               </span>
             </div>
+            )}
 
-            {!canSkip && (
+            {!canSkip && area.steps.length > 1 && (
               <p className="mt-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs leading-snug text-amber-100/90">
                 Recomendamos não pular o tutorial para não ficar perdido. O botão
                 Pular libera em{" "}
@@ -121,8 +123,9 @@ export function AreaTourModal({
                 size="lg"
                 onClick={handleAdvance}
               >
-                {isLast ? "Entendi — começar" : "Avançar"}
+                {isLast ? "Entendi" : "Avançar"}
               </Button>
+              {area.steps.length > 1 && (
               <Button
                 type="button"
                 variant="ghost"
@@ -135,6 +138,7 @@ export function AreaTourModal({
                   ? "Pular tutorial"
                   : `Pular em ${skipUnlockIn}s`}
               </Button>
+              )}
             </div>
           </motion.div>
         </>

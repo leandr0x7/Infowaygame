@@ -292,7 +292,7 @@ export function ArenaTreinoGame() {
         <p className="text-sm text-muted">
           Modo treino: prática livre,{" "}
           <span className="text-foreground font-semibold">sem XP</span> e sem pontos
-          de ranking. Ideal para aquecer antes da competição.
+          de ranking. Ideal para aquecer antes da ranqueada.
         </p>
       </Card>
 

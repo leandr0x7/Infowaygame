@@ -51,10 +51,12 @@ interface DesafiarPopoverProps {
     apostaPa?: number
   ) => void | Promise<void>;
   disabled?: boolean;
+  /** Abre direto na configuração (vindo do perfil: /amigos?desafiar=id). */
+  autoOpen?: boolean;
 }
 
-export function DesafiarPopover({ amigo, onDesafiar, disabled }: DesafiarPopoverProps) {
-  const [open, setOpen] = useState(false);
+export function DesafiarPopover({ amigo, onDesafiar, disabled, autoOpen }: DesafiarPopoverProps) {
+  const [open, setOpen] = useState(!!autoOpen);
   const [mounted, setMounted] = useState(false);
   const [passo, setPasso] = useState<PassoDesafio>("assunto");
   const [trilhaSel, setTrilhaSel] = useState<TrilhaDueloOption | null>(null);
@@ -430,6 +432,7 @@ interface AmigosGridProps {
   loading?: boolean;
   /** Desabilita Desafiar (ex.: lobby Realtime ainda conectando) */
   desafiarDisabled?: boolean;
+  autoDesafiarId?: string | null;
 }
 
 export function AmigosGrid({
@@ -440,6 +443,7 @@ export function AmigosGrid({
   onCancelarConvite,
   loading,
   desafiarDisabled,
+  autoDesafiarId,
 }: AmigosGridProps) {
   if (loading) {
     return <p className="text-sm text-muted text-center py-6">Carregando amigos...</p>;
@@ -518,6 +522,7 @@ export function AmigosGrid({
               amigo={amigo}
               onDesafiar={onDesafiar}
               disabled={bloquearDesafiar}
+              autoOpen={autoDesafiarId === amigo.id}
             />
           </div>
           {aguardando && (

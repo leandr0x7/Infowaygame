@@ -422,7 +422,7 @@ export default function QuizPage() {
     return (
       <div className="space-y-4 py-12 text-center">
         <p className="text-sm text-muted">
-          Este conteúdo de redes agora aparece só na Competição da Arena.
+          Este conteúdo de redes agora aparece só na Ranqueada da Arena.
         </p>
         <Link href="/aprender" className="text-sm font-semibold text-accent">
           Voltar ao Aprender

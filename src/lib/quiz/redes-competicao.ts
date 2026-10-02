@@ -1,4 +1,4 @@
-/** Módulo IPD «Redes» — só na Competição (última questão), fora do Aprender/Treino/Duelo. */
+/** Módulo IPD «Redes» — só na Ranqueada (última questão), fora do Aprender/Treino/Duelo. */
 export const IPD_REDES_MODULO_ID =
   "a2a2a2a2-0000-4000-8000-000000000104";
 

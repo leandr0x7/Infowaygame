@@ -34,7 +34,7 @@ export function PatentesRankingTable({
     <>
       <Card className={`overflow-hidden p-0 ${className}`}>
         <div className="border-b border-surface-border px-4 py-3">
-          <h3 className="font-bold text-sm">Tabela de patentes — Competição</h3>
+          <h3 className="font-bold text-sm">Tabela de patentes — Ranqueada</h3>
           <p className="text-xs text-muted mt-0.5">
             Toque numa patente para ver o ícone e a faixa de PA
           </p>

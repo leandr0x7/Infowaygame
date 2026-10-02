@@ -142,7 +142,7 @@ export function ArenaCompetitiveResult({
       {!abandoned && review.length > 0 && <ArenaRoundReview items={review} />}
 
       <Button variant="duolingo" size="lg" fullWidth onClick={onContinue}>
-        {abandoned ? "Voltar à competição" : "Jogar outra rodada"}
+        {abandoned ? "Voltar à ranqueada" : "Jogar outra rodada"}
       </Button>
     </div>
   );

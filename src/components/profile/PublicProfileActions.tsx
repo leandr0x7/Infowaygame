@@ -221,11 +221,11 @@ export function PublicProfileActions({
             Mandar mensagem
           </Link>
           <Link
-            href="/pratica"
+            href={`/amigos?desafiar=${profileId}`}
             className="flex items-center justify-center gap-2 rounded-xl border border-accent/30 bg-accent/10 py-2.5 text-sm font-semibold text-accent hover:bg-accent/15"
           >
             <Swords size={16} />
-            Desafiar na Arena
+            Desafiar para duelo
           </Link>
           <Button
             type="button"

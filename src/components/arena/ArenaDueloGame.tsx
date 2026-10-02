@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
@@ -991,6 +992,19 @@ export function ArenaDueloGame() {
       </div>
 
       {erro && <p className="text-sm text-red-400">{erro}</p>}
+
+      <Link
+        href="/pratica/dinamica"
+        className="flex items-center gap-3 rounded-2xl border border-amber-400/40 bg-amber-400/10 p-4 hover:bg-amber-400/15"
+      >
+        <span className="text-2xl" aria-hidden>🎓</span>
+        <span className="min-w-0">
+          <span className="block font-bold">Dinâmica da turma</span>
+          <span className="block text-xs text-muted">
+            Entre com o código do professor — ou crie uma, se você for professor.
+          </span>
+        </span>
+      </Link>
 
       <SalaCustomPanel
         loading={salaCustom.loading}

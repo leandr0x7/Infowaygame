@@ -35,7 +35,7 @@ export const ARENA_ENUNCIADO_CHARS_POR_LINHA = 48;
 /** PA na temporada para liberar enunciados grandes (e a Q8 de redes). */
 export const ARENA_ENUNCIADO_GRANDE_MIN_PA = 1000;
 
-/** Até este PA a Competição só sorteia fácil e médio. */
+/** Até este PA a Ranqueada só sorteia fácil e médio. */
 export const ARENA_COMPETICAO_AVANCADO_MIN_PA = 500;
 
 /** Conta linhas (\\n) e soft-wrap; “grande” = mais de 3 linhas. */
@@ -81,7 +81,7 @@ export function arenaTempoMaxSeg(
   return ARENA_TEMPO_MAX[dificuldade] ?? ARENA_TEMPO_PADRAO;
 }
 
-/** Pontos por acerto na Competição (fácil / média / difícil). */
+/** Pontos por acerto na Ranqueada (fácil / média / difícil). */
 export const ARENA_ACERTO: Record<Dificuldade, number> = {
   basico: 4,
   intermediario: 6,
@@ -116,7 +116,7 @@ export const ARENA_ERRO: Record<Dificuldade, number> = {
   avancado: -1,
 };
 
-/** Base de acerto só no duelo (amigos / sala) — maior que a Competição. */
+/** Base de acerto só no duelo (amigos / sala) — maior que a Ranqueada. */
 export const DUELO_ACERTO_BASE: Record<Dificuldade, number> = {
   basico: 8,
   intermediario: 12,
@@ -133,10 +133,10 @@ export const DUELO_ERRO: Record<Dificuldade, number> = {
 /** Bônus máximo por velocidade no duelo (espelha arena_calc_pontos_duelo). */
 export const DUELO_BONUS_TEMPO_MAX = 6;
 
-/** Bônus único ao gabaritar 8/8 na Competição. */
+/** Bônus único ao gabaritar 8/8 na Ranqueada. */
 export const ARENA_BONUS_GABARITO = 3;
 
-/** Espelha arena_calc_pontos no Postgres (preview local — Competição). */
+/** Espelha arena_calc_pontos no Postgres (preview local — Ranqueada). */
 export function calcArenaPontos(
   dificuldade: Dificuldade,
   correta: boolean,

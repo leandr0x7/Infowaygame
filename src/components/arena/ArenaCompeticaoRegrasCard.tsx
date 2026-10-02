@@ -52,7 +52,7 @@ const PERDE = [
     icon: Moon,
     titulo: "Ficar muito tempo parado",
     texto:
-      "Depois de 5 dias seguidos sem jogar a Competição, você perde pontos automaticamente a cada dia.",
+      "Depois de 5 dias seguidos sem jogar a Ranqueada, você perde pontos automaticamente a cada dia.",
     destaque: "−15 pts por dia de inatividade (nunca abaixo de 0 PA)",
   },
 ] as const;

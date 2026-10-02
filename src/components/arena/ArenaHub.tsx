@@ -27,7 +27,7 @@ export function ArenaHub() {
           <Swords className="text-accent" size={22} /> Arena
         </h1>
         <p className="text-sm text-muted mt-1">
-          Competição, treino livre ou duelo contra amigos.
+          Ranqueada, treino livre ou duelo contra amigos.
         </p>
       </div>
 

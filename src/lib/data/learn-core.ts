@@ -193,7 +193,7 @@ export async function fetchLearnPathData(
       .eq("profile_id", userId),
   ]);
 
-  // Redes (IPD M4) fica só na Competição — fora do caminho Aprender
+  // Redes (IPD M4) fica só na Ranqueada — fora do caminho Aprender
   const modulos = (modulosRaw ?? []).filter((m) => !isIpdRedesModulo(m.id));
 
   const progressMap = new Map(

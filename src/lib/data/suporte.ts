@@ -49,14 +49,14 @@ export const FAQ_ITENS: FaqItem[] = [
       "Estude pelo menos uma lição por dia em Aprender para manter o foguinho aceso. Se pular um dia, a sequência reinicia. O contador aparece no topo da área Aprender.",
   },
   {
-    pergunta: "Como funcionam os pontos da Competição?",
+    pergunta: "Como funcionam os pontos da Ranqueada?",
     resposta:
-      "Na Competição você joga rodadas de 8 perguntas cronometradas. Cada questão vale pontos conforme a dificuldade. Gabaritar 8/8 dá +3 de bônus. Sair no meio da rodada custa 25 pontos. Se ficar 5 dias ou mais sem competir, você perde 15 pontos por dia (mínimo 0 PA). Duelo sem aposta não mexe no ranking; com aposta, o vencedor recebe o PA do amigo.",
+      "Na Ranqueada você joga rodadas de 8 perguntas cronometradas. Cada questão vale pontos conforme a dificuldade. Gabaritar 8/8 dá +3 de bônus. Sair no meio da rodada custa 25 pontos. Se ficar 5 dias ou mais sem competir, você perde 15 pontos por dia (mínimo 0 PA). Duelo sem aposta não mexe no ranking; com aposta, o vencedor recebe o PA do amigo.",
   },
   {
     pergunta: "Posso apostar PA no duelo?",
     resposta:
-      "Sim, é opcional. No desafio, depois do assunto e do nível, escolha um valor ou «Sem aposta». O valor é o mesmo para os dois. Quem ganhar leva esses PA do amigo no ranking da temporada. Cada conta pode apostar até 100 PA no dia (soma das partidas aceitas). Não dá para apostar mais do que você ou o amigo tem. Empate ou cancelamento não transfere pontos. Clã, Competição e sala com código não usam aposta.",
+      "Sim, é opcional. No desafio, depois do assunto e do nível, escolha um valor ou «Sem aposta». O valor é o mesmo para os dois. Quem ganhar leva esses PA do amigo no ranking da temporada. Cada conta pode apostar até 100 PA no dia (soma das partidas aceitas). Não dá para apostar mais do que você ou o amigo tem. Empate ou cancelamento não transfere pontos. Clã, Ranqueada e sala com código não usam aposta.",
   },
   {
     pergunta: "Como adicionar um amigo?",
