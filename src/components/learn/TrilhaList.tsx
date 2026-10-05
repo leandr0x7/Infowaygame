@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Flame, Lock, Trophy } from "@/lib/icons/game";
 import { ChevronRight } from "lucide-react";
@@ -14,13 +15,32 @@ import { PedidoLiberacaoConcurso } from "@/components/learn/PedidoLiberacaoConcu
 interface TrilhaListProps {
   trilhas: TrilhaResumo[];
   onSelect: (slug: string) => void;
+  /** Veio do aviso (?foco=concurso): desce até a Informática Concurso e destaca. */
+  focoConcurso?: boolean;
 }
 
 function isAvancada(t: TrilhaResumo) {
   return t.slug === INFORMATICA_AVANCADA_SLUG;
 }
 
-export function TrilhaList({ trilhas, onSelect }: TrilhaListProps) {
+export function TrilhaList({ trilhas, onSelect, focoConcurso }: TrilhaListProps) {
+  const concursoRef = useRef<HTMLDivElement>(null);
+  const [destaque, setDestaque] = useState(false);
+
+  useEffect(() => {
+    if (!focoConcurso) return;
+    // Espera a lista entrar (animação) e desce suave até o cartão
+    const t1 = setTimeout(() => {
+      concursoRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      setDestaque(true);
+    }, 650);
+    const t2 = setTimeout(() => setDestaque(false), 4500);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
+  }, [focoConcurso]);
+  const anel = destaque ? "rounded-2xl ring-4 ring-amber-300/80 ring-offset-2 ring-offset-background animate-pulse" : "";
   const essenciais = trilhas.filter((t) => !t.locked && !isAvancada(t));
   const avancadaUnlocked = trilhas.find((t) => !t.locked && isAvancada(t));
   const avancadaLocked = trilhas.find((t) => t.locked && isAvancada(t));
@@ -81,7 +101,7 @@ export function TrilhaList({ trilhas, onSelect }: TrilhaListProps) {
         })}
 
         {avancadaUnlocked && (
-          <motion.div key={avancadaUnlocked.id} variants={bounceIn}>
+          <motion.div key={avancadaUnlocked.id} variants={bounceIn} ref={concursoRef} className={anel}>
             <motion.button
               type="button"
               {...scaleTap}
@@ -128,7 +148,7 @@ export function TrilhaList({ trilhas, onSelect }: TrilhaListProps) {
         )}
 
         {avancadaLocked && (
-          <motion.div key={avancadaLocked.id} variants={bounceIn}>
+          <motion.div key={avancadaLocked.id} variants={bounceIn} ref={concursoRef} className={anel}>
             <div
               className="trilha-avancada-locked relative flex w-full items-center gap-4 overflow-hidden rounded-2xl border-2 border-red-500/40 bg-gradient-to-br from-red-950/30 via-surface-elevated/80 to-surface-elevated/60 p-4 text-left"
               aria-disabled

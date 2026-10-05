@@ -26,11 +26,30 @@ export function AvatarImage({
   const remote = unoptimized ?? isRemoteAvatarUrl(resolved);
   const label = typeof alt === "string" ? alt : "";
   const proxySrc = avatarDisplaySrc(resolved);
-  const [current, setCurrent] = useState(resolved);
+  // Fandom/Wikimedia bloqueiam hotlink no navegador (devolvem uma imagem cinza
+  // genérica com 200, sem erro): esses vão sempre pelo nosso proxy.
+  const viaProxy = proxySrc !== resolved && /wikia\.nocookie\.net|wikia\.com|wikimedia\.org|wikipedia\.org/.test(resolved);
+  const primeira = viaProxy ? proxySrc : resolved;
+  const [current, setCurrent] = useState(primeira);
+  /** Original e espelho falharam: mostra a inicial em vez de um buraco. */
+  const [falhou, setFalhou] = useState(false);
 
   useEffect(() => {
-    setCurrent(resolved);
-  }, [resolved]);
+    setCurrent(primeira);
+    setFalhou(false);
+  }, [primeira]);
+
+  if (!resolved || falhou) {
+    const inicial = label.trim().charAt(0).toUpperCase() || "?";
+    return (
+      <span
+        aria-label={label || undefined}
+        className={`${fill ? "absolute inset-0" : ""} flex h-full w-full items-center justify-center bg-gradient-to-br from-accent/60 to-accent/25 font-bold text-white`}
+      >
+        {inicial}
+      </span>
+    );
+  }
 
   if (remote) {
     return (
@@ -41,8 +60,13 @@ export function AvatarImage({
         loading="lazy"
         decoding="async"
         className={fill ? `absolute inset-0 h-full w-full ${className}` : className}
+        referrerPolicy="no-referrer"
         onError={() => {
-          setCurrent((prev) => (prev === proxySrc ? prev : proxySrc));
+          // Fandom/Wikimedia: proxy → inicial (direto só traria a imagem cinza).
+          // Outros: original → proxy → inicial.
+          const proximo = viaProxy || current === proxySrc ? null : proxySrc;
+          if (proximo && proximo !== current) setCurrent(proximo);
+          else setFalhou(true);
         }}
       />
     );
@@ -56,6 +80,7 @@ export function AvatarImage({
       fill={fill}
       sizes={sizes ?? "40px"}
       className={className}
+      onError={() => setFalhou(true)}
     />
   );
 }

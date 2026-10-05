@@ -95,7 +95,7 @@ function TrilhasContent() {
           ultimoGapDias={streak?.ultimo_gap_dias ?? 0}
           ofensivaPerdidaDias={streak?.ofensiva_perdida_dias ?? 0}
         />
-        <TrilhaList trilhas={trilhas} onSelect={selectTrilha} />
+        <TrilhaList trilhas={trilhas} onSelect={selectTrilha} focoConcurso={searchParams.get("foco") === "concurso"} />
       </div>
     );
   }

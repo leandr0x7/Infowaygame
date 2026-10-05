@@ -4,7 +4,7 @@ import { avatarFetchReferer, parseAllowedAvatarUrl } from "@/lib/avatars";
 const BROWSER_UA =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36";
 
-function fetchAvatar(target: URL) {
+function fetchAvatar(target: URL, semCache = false) {
   return fetch(target, {
     headers: {
       Accept: "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
@@ -12,7 +12,8 @@ function fetchAvatar(target: URL) {
       Referer: avatarFetchReferer(target),
     },
     redirect: "follow",
-    cache: "force-cache",
+    // Sucesso fica em cache 1 dia; falha (429, queda do CDN) nunca é reaproveitada
+    ...(semCache ? { cache: "no-store" as const } : { next: { revalidate: 86400 } }),
   });
 }
 
@@ -30,7 +31,11 @@ export async function GET(request: Request) {
   }
 
   if (!upstream.ok) {
-    return new NextResponse("Not found", { status: 404 });
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    upstream = await fetchAvatar(target, true);
+  }
+  if (!upstream.ok) {
+    return new NextResponse("Not found", { status: 404, headers: { "Cache-Control": "no-store" } });
   }
 
   const type = upstream.headers.get("content-type") ?? "";
