@@ -9,6 +9,7 @@ import {
   INFORMATICA_AVANCADA_SLUG,
 } from "@/lib/quiz/fase1-slugs";
 import type { TrilhaResumo } from "@/lib/data/learn-core";
+import { PedidoLiberacaoConcurso } from "@/components/learn/PedidoLiberacaoConcurso";
 
 interface TrilhaListProps {
   trilhas: TrilhaResumo[];
@@ -152,6 +153,7 @@ export function TrilhaList({ trilhas, onSelect }: TrilhaListProps) {
                   (IPD, Windows, Segurança, Word, Excel, PowerPoint e Workspace)
                   para desbloquear.
                 </p>
+                <PedidoLiberacaoConcurso />
               </div>
             </div>
           </motion.div>

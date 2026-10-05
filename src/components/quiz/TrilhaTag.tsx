@@ -12,7 +12,7 @@ const TRILHA_TAG: Record<string, { nome: string; bg: string; fg: string }> = {
   excel: { nome: "Excel", bg: "#217346", fg: "#ffffff" },
   powerpoint: { nome: "PowerPoint", bg: "#d24726", fg: "#ffffff" },
   workspace: { nome: "Google Workspace", bg: "#ffffff", fg: "#1a73e8" },
-  informatica_avancada: { nome: "Informática Avançada", bg: "#7c3aed", fg: "#ffffff" },
+  informatica_avancada: { nome: "Informática Concurso", bg: "#7c3aed", fg: "#ffffff" },
   "informatica-basica": { nome: "Informática Básica", bg: "#475569", fg: "#ffffff" },
 };
 

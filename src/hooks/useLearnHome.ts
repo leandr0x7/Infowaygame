@@ -149,7 +149,7 @@ export function useLearnHome(trilhaSlug?: string) {
         if (!cancelled) {
           setPathLoading(false);
           setError(
-            "Conclua 100% das 7 trilhas essenciais para desbloquear Informática Avançada."
+            "Conclua 100% das 7 trilhas essenciais para desbloquear Informática Concurso."
           );
         }
         return;

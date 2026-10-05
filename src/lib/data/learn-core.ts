@@ -3,7 +3,7 @@ import {
   INFORMATICA_AVANCADA_SLUG,
   normalizeTrilhaSlug,
 } from "@/lib/quiz/fase1-slugs";
-import { fetchFase1Concluida } from "@/lib/data/fase1-unlock";
+import { fetchAvancadaLiberada } from "@/lib/data/fase1-unlock";
 import { isIpdRedesModulo } from "@/lib/quiz/redes-competicao";
 import {
   isInternalPlaceholderLesson,
@@ -61,9 +61,9 @@ export async function fetchTrilhaResumos(
   supabase: SupabaseClient,
   userId: string
 ): Promise<TrilhaResumo[]> {
-  const fase1Ok = await fetchFase1Concluida(supabase, userId);
+  const avancadaLiberada = await fetchAvancadaLiberada(supabase, userId);
 
-  if (fase1Ok) {
+  if (avancadaLiberada) {
     await supabase.rpc("garantir_progresso_avancada", {
       p_profile_id: userId,
     });
@@ -117,7 +117,7 @@ export async function fetchTrilhaResumos(
       percentual: Number(p?.percentual ?? 0),
       total_licoes: Number(p?.total_licoes ?? 0),
       licoes_concluidas: Number(p?.licoes_concluidas ?? 0),
-      locked: isAvancada && !fase1Ok,
+      locked: isAvancada && !avancadaLiberada,
     };
   });
 }
@@ -166,8 +166,8 @@ export async function fetchLearnPathData(
     trilha &&
     normalizeTrilhaSlug(trilha.slug) === INFORMATICA_AVANCADA_SLUG
   ) {
-    const fase1Ok = await fetchFase1Concluida(supabase, userId);
-    if (fase1Ok) {
+    const avancadaLiberada = await fetchAvancadaLiberada(supabase, userId);
+    if (avancadaLiberada) {
       await supabase.rpc("garantir_progresso_avancada", {
         p_profile_id: userId,
       });

@@ -4,6 +4,15 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-10-05] — Informática Concurso, pedidos de liberação, campeonato para alunos, código no celular
+- **O que foi alterado:**
+  - "Informática Avançada" passou a se chamar **Informática Concurso** (banco e telas).
+  - **Pedido de liberação:** no cartão bloqueado da trilha, o botão "Estou no fim do curso — pedir liberação" pede um motivo. O pedido aparece em `/painel/liberacoes` com o progresso nas 7 essenciais e os botões Aprovar e Recusar. Ao aprovar, a trilha abre (`avancada_liberada` = concluiu a Fase 1 ou teve o pedido aprovado) e o aluno recebe uma notificação. SQL em `20261005130000_concurso_pedidos_campeonato_alunos.sql`.
+  - **Campeonato:** qualquer aluno pode organizar (até 3 abertos por pessoa). O texto da tela fala em "organizador". Confronto com prazo vencido fecha quando qualquer pessoa abre a chave, sem depender da tela do organizador. O campeonato não começa com inscrito sem equipe.
+  - **Dinâmica e campeonato:** a página abre com a escolha "Entrar" ou "Criar", e o voltar leva ao Duelo.
+  - **Código no celular:** o campo não converte mais para maiúsculas a cada tecla (no Gboard isso duplicava letras e dava "inválido" na 1ª tentativa). Mostra em maiúsculas e normaliza no envio (`CodigoInput`). A sala aceita "ab12", que vira "SALA-AB12". Um código de campeonato digitado na dinâmica leva ao campeonato.
+  - **Confronto:** se uma resposta falha (rede ou clique duplo), a pergunta se sincroniza com o servidor e o aluno não fica preso.
+
 ## [2026-10-05] — Avatares Gossip Girl, Informática Avançada em provas reais, fases manuais no campeonato
 - **O que foi alterado:**
   - **Avatares:** nova biblioteca `packages/gossip-girl-avatars` (15 personagens, imagens da wiki do Fandom), no mesmo padrão das outras. Entra em "Séries / Filmes" no `AvatarPicker`.

@@ -46,6 +46,11 @@ const MODULES = [
     desc: "Buscar alunos e alterar pontos da temporada no ranking.",
   },
   {
+    href: "/painel/liberacoes",
+    title: "Liberação Informática Concurso",
+    desc: "Pedidos de alunos no fim do curso para abrir a trilha de concurso.",
+  },
+  {
     href: "/painel/notificacoes",
     title: "Push / avisos",
     desc: "Mandar atualização ou novidade para o sino e o toast dos usuários.",

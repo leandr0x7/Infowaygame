@@ -59,13 +59,13 @@ export const TRILHAS_DUELO_ESSENCIAIS: TrilhaDueloOption[] = [
 
 export const TRILHA_DUELO_AVANCADA: TrilhaDueloOption = {
   slug: INFORMATICA_AVANCADA_SLUG,
-  nome: "Informática Avançada",
+  nome: "Informática Concurso",
   icone: "🔥",
   requerFase1: true,
 };
 
 /** Trilhas disponíveis no duelo conforme desbloqueio Fase 1 */
-/** Todas as matérias do duelo — Informática Avançada liberada para todos. */
+/** Todas as matérias do duelo — Informática Concurso liberada para todos. */
 export function trilhasDueloDisponiveis(): TrilhaDueloOption[] {
   return [...TRILHAS_DUELO_ESSENCIAIS, TRILHA_DUELO_AVANCADA];
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { normalizarCodigo } from "@/components/arena/CodigoInput";
 import { useState } from "react";
 import { DoorOpen } from "@/lib/icons/game";
 import { ChevronDown } from "lucide-react";
@@ -213,7 +214,9 @@ export function SalaCustomPanel({
           className="space-y-3"
           onSubmit={(e) => {
             e.preventDefault();
-            void onEntrar(codigo, senhaEntrar);
+            // Aceita "sala-ab12", "AB12" ou com espaços; o servidor compara em maiúsculas
+            const cod = normalizarCodigo(codigo);
+            void onEntrar(/^[A-Z0-9]{4}$/.test(cod) ? `SALA-${cod}` : cod, senhaEntrar.trim());
           }}
         >
           <div>
@@ -221,9 +224,12 @@ export function SalaCustomPanel({
             <input
               type="text"
               value={codigo}
-              onChange={(e) => setCodigo(e.target.value.toUpperCase())}
+              onChange={(e) => setCodigo(e.target.value)}
               required
               autoComplete="off"
+              autoCapitalize="characters"
+              autoCorrect="off"
+              spellCheck={false}
               className="mt-1.5 w-full rounded-xl border border-surface-border bg-background px-3 py-2.5 text-sm font-mono tracking-wider uppercase"
               placeholder="SALA-XXXX"
             />

@@ -33,7 +33,7 @@ const MODOS: ModoConfig[] = [
     key: "trilhas",
     href: "/aprender/trilhas",
     label: "Trilhas essenciais",
-    subtitle: "7 trilhas + Informática Avançada · progresso sequencial",
+    subtitle: "7 trilhas + Informática Concurso · progresso sequencial",
     icon: GraduationCap,
     glowClass: "arena-mode-glow-green",
     gradient: "from-[#58cc02]/35 via-emerald-500/15 to-surface-elevated",

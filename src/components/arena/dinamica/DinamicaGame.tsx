@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import { CheckCircle2, Crown, Users, XCircle } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { useProfile } from "@/hooks/useProfile";
@@ -9,6 +10,7 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { AvatarImage } from "@/components/profile/AvatarImage";
 import { ArenaBackLink } from "@/components/arena/ArenaHub";
+import { CodigoInput, normalizarCodigo } from "@/components/arena/CodigoInput";
 import { QuizQuestionRenderer, type QuizAnswerPayload } from "@/components/quiz/QuizQuestionRenderer";
 import { buildArenaRpcParams, type ArenaAnswerInput } from "@/lib/quiz/arena-answer";
 import type { QuestaoCompetitiva } from "@/components/arena/arena-shared";
@@ -759,6 +761,19 @@ export function DinamicaGame() {
   const { profile } = useProfile();
   const params = useSearchParams();
   const [codigo, setCodigo] = useState(params.get("codigo") ?? "");
+  const [opcao, setOpcao] = useState<"entrar" | "criar" | null>(null);
+  const router = useRouter();
+  const supabase = useRef(createClient()).current;
+
+  /** Entra; se o código for de campeonato, leva para lá em vez de "não encontrado". */
+  const entrarCodigo = async () => {
+    const cod = normalizarCodigo(codigo);
+    if (cod.length < 6) return;
+    const ok = await h.entrar(cod);
+    if (ok) return;
+    const { data } = await supabase.rpc("obter_campeonato", { p_codigo: cod });
+    if (data) router.push(`/pratica/campeonato?codigo=${cod}`);
+  };
   const restante = useRestante(h.d, h.offsetRef.current);
   const professor = profile?.role === "teacher" || profile?.role === "admin";
 
@@ -774,7 +789,7 @@ export function DinamicaGame() {
 
   return (
     <div className="space-y-5">
-      <ArenaBackLink />
+      <ArenaBackLink href="/pratica/duelo" label="Voltar ao Duelo" />
       <div>
         <h1 className="text-xl font-bold">Dinâmica da turma</h1>
         <p className="mt-1 text-sm text-muted">
@@ -791,25 +806,56 @@ export function DinamicaGame() {
         )
       ) : (
         <>
-          <Card className="space-y-3">
-            <h2 className="font-bold">Entrar com código</h2>
-            <div className="flex gap-2">
-              <input
-                value={codigo}
-                onChange={(e) => setCodigo(e.target.value.toUpperCase())}
-                maxLength={6}
-                placeholder="Ex.: K7P2QX"
-                className="min-w-0 flex-1 rounded-xl border border-surface-border bg-surface-elevated px-3 py-2 font-mono text-lg tracking-widest"
-              />
-              <Button variant="duolingo" disabled={h.loading || codigo.trim().length < 6} onClick={() => void h.entrar(codigo)}>
-                Entrar
-              </Button>
+          {opcao === null && (
+            <div className="grid gap-3 sm:grid-cols-2">
+              <button
+                type="button"
+                onClick={() => setOpcao("entrar")}
+                className="rounded-2xl border-2 border-accent/50 bg-accent/10 p-5 text-left hover:bg-accent/15"
+              >
+                <span className="text-3xl">🔑</span>
+                <span className="mt-2 block text-lg font-black">Entrar</span>
+                <span className="block text-xs text-muted">Tenho o código que o professor passou.</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setOpcao("criar")}
+                className="rounded-2xl border-2 border-amber-400/50 bg-amber-400/10 p-5 text-left hover:bg-amber-400/15"
+              >
+                <span className="text-3xl">🎓</span>
+                <span className="mt-2 block text-lg font-black">Criar</span>
+                <span className="block text-xs text-muted">Montar uma dinâmica ao vivo para a turma.</span>
+              </button>
             </div>
-          </Card>
-          <a href="/pratica/campeonato" className="block rounded-2xl border border-violet-400/40 bg-violet-400/10 p-4 text-sm hover:bg-violet-400/15">
+          )}
+          {opcao !== null && (
+            <button type="button" onClick={() => setOpcao(null)} className="text-xs font-semibold text-accent">
+              ← Trocar opção
+            </button>
+          )}
+          {opcao === "entrar" && (
+            <Card className="space-y-3">
+              <h2 className="font-bold">Entrar com código</h2>
+              <div className="flex gap-2">
+                <CodigoInput value={codigo} onChange={setCodigo} onEnter={() => void entrarCodigo()} placeholder="Ex.: K7P2QX" />
+                <Button variant="duolingo" disabled={h.loading || normalizarCodigo(codigo).length < 6} onClick={() => void entrarCodigo()}>
+                  Entrar
+                </Button>
+              </div>
+            </Card>
+          )}
+          {opcao === "criar" &&
+            (professor ? (
+              <CriarForm loading={h.loading} onCriar={(t, n, total, titulo, tempo, tamTime) => void h.criar(t, n, total, titulo, tempo, tamTime)} />
+            ) : (
+              <Card className="space-y-2 text-sm">
+                <p className="font-bold">A dinâmica ao vivo é criada pelo professor.</p>
+                <p className="text-muted">Quer disputar com a galera? Crie um campeonato — qualquer aluno pode organizar.</p>
+              </Card>
+            ))}
+          <Link href="/pratica/campeonato" className="block rounded-2xl border border-violet-400/40 bg-violet-400/10 p-4 text-sm hover:bg-violet-400/15">
             🏆 <b>Campeonato da turma</b> — monte uma chave com grupos e mata-mata (solo, dupla, trio…).
-          </a>
-          {professor && <CriarForm loading={h.loading} onCriar={(t, n, total, titulo, tempo, tamTime) => void h.criar(t, n, total, titulo, tempo, tamTime)} />}
+          </Link>
         </>
       )}
     </div>

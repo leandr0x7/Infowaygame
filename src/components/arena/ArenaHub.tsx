@@ -56,8 +56,11 @@ export function ArenaBackLink({
   leaving,
   confirmLeave = false,
   confirmMessage = "Sair agora encerra a partida. Tem certeza?",
+  href = "/pratica",
 }: {
   label?: string;
+  /** Para onde o link volta (padrão: hub da Arena). */
+  href?: string;
   onLeave?: () => void | Promise<void>;
   leaving?: boolean;
   confirmLeave?: boolean;
@@ -104,7 +107,7 @@ export function ArenaBackLink({
   }
 
   return (
-    <Link href="/pratica" className={className}>
+    <Link href={href} className={className}>
       <ArrowLeft size={16} />
       {label}
     </Link>

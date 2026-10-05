@@ -81,7 +81,7 @@ const MATERIA_LABEL_CURTO: Record<string, string> = {
   excel: "Excel",
   powerpoint: "PowerPoint",
   workspace: "Workspace",
-  informatica_avancada: "Avançada",
+  informatica_avancada: "Concurso",
 };
 
 const RECENTES_LIMIT = 12;

@@ -4,10 +4,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Trophy, Users } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
-import { useProfile } from "@/hooks/useProfile";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { ArenaBackLink } from "@/components/arena/ArenaHub";
+import { CodigoInput, normalizarCodigo } from "@/components/arena/CodigoInput";
 import { ArenaTimer } from "@/components/arena/ArenaTimer";
 import { FeedbackCard } from "@/components/quiz/FeedbackCard";
 import { QuizQuestionRenderer, type QuizAnswerPayload } from "@/components/quiz/QuizQuestionRenderer";
@@ -200,6 +200,12 @@ function JogarConfronto({
     inicio.current = Date.now();
   }, [idx]);
 
+  // Resposta que falhou (rede, clique duplo, outra aba): o servidor manda onde parou
+  useEffect(() => {
+    if (!feedback && conf.respondidas > idx) setIdx(conf.respondidas);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- só quando o servidor avança
+  }, [conf.respondidas]);
+
   async function enviar(answer: ArenaAnswerInput, timeout = false) {
     if (!q || enviando || feedback) return;
     setEnviando(true);
@@ -272,7 +278,7 @@ function Situacao({ c }: { c: Campeonato }) {
       {principal && <Card className="text-center text-sm font-bold">{principal}</Card>}
       {faseFechada(c) && (
         <Card className="border-amber-400/40 bg-amber-400/10 text-center text-sm font-bold text-amber-200">
-          🏁 {faseFechada(c)!.titulo} {c.papel === "professor" ? "Confira a chave e inicie a próxima fase." : `Aguardando o professor iniciar ${faseFechada(c)!.proxima}…`}
+          🏁 {faseFechada(c)!.titulo} {c.papel === "professor" ? "Confira a chave e inicie a próxima fase." : `Aguardando o organizador iniciar ${faseFechada(c)!.proxima}…`}
         </Card>
       )}
       {c.status === "andamento" && pendentes > 0 && (
@@ -355,7 +361,7 @@ function FaseFinalizada({
           </Button>
         ) : (
           <p className="animate-pulse text-center text-sm font-semibold text-amber-200">
-            Aguardando o professor iniciar {f.proxima}…
+            Aguardando o organizador iniciar {f.proxima}…
           </p>
         )}
         <Button fullWidth variant="ghost" size="sm" onClick={onFechar}>
@@ -509,8 +515,6 @@ export function CampeonatoGame() {
   const params = useSearchParams();
   const router = useRouter();
   const codigo = params.get("codigo");
-  const { profile } = useProfile();
-  const professor = profile?.role === "teacher" || profile?.role === "admin";
   const { c, erro, loading, run, recarregar } = useCampeonato(codigo);
   const [campo, setCampo] = useState("");
   const [apelido, setApelido] = useState("");
@@ -522,7 +526,8 @@ export function CampeonatoGame() {
   const rodadaVista = useRef<number | null>(null);
   const painelAssistir = useRef<HTMLDivElement>(null);
 
-  const abrirCodigo = (cod: string) => router.replace(`/pratica/campeonato?codigo=${cod.trim().toUpperCase()}`);
+  const [opcao, setOpcao] = useState<"entrar" | "criar" | null>(null);
+  const abrirCodigo = (cod: string) => router.replace(`/pratica/campeonato?codigo=${normalizarCodigo(cod)}`);
 
   const responder = useCallback(
     async (ordem: number, p: ReturnType<typeof buildArenaRpcParams>) => {
@@ -559,7 +564,7 @@ export function CampeonatoGame() {
 
   return (
     <div className="space-y-5">
-      <ArenaBackLink />
+      <ArenaBackLink href="/pratica/duelo" label="Voltar ao Duelo" />
       <div>
         <h1 className="flex items-center gap-2 text-xl font-bold">
           <Trophy className="text-amber-400" size={22} /> {c?.titulo ?? "Campeonato da turma"}
@@ -574,22 +579,45 @@ export function CampeonatoGame() {
 
       {!codigo && (
         <>
-          <Card className="space-y-3">
-            <h2 className="font-bold">Entrar ou assistir com código</h2>
-            <div className="flex gap-2">
-              <input
-                value={campo}
-                onChange={(e) => setCampo(e.target.value.toUpperCase())}
-                maxLength={6}
-                placeholder="Ex.: CK7P2Q"
-                className="min-w-0 flex-1 rounded-xl border border-surface-border bg-surface-elevated px-3 py-2 font-mono text-lg tracking-widest"
-              />
-              <Button variant="duolingo" disabled={campo.trim().length < 6} onClick={() => abrirCodigo(campo)}>
-                Abrir
-              </Button>
+          {opcao === null && (
+            <div className="grid gap-3 sm:grid-cols-2">
+              <button
+                type="button"
+                onClick={() => setOpcao("entrar")}
+                className="rounded-2xl border-2 border-accent/50 bg-accent/10 p-5 text-left hover:bg-accent/15"
+              >
+                <span className="text-3xl">🔑</span>
+                <span className="mt-2 block text-lg font-black">Entrar ou assistir</span>
+                <span className="block text-xs text-muted">Tenho o código do campeonato.</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setOpcao("criar")}
+                className="rounded-2xl border-2 border-violet-400/50 bg-violet-400/10 p-5 text-left hover:bg-violet-400/15"
+              >
+                <span className="text-3xl">🏆</span>
+                <span className="mt-2 block text-lg font-black">Criar campeonato</span>
+                <span className="block text-xs text-muted">Organize uma disputa com seus colegas.</span>
+              </button>
             </div>
-          </Card>
-          {professor && (
+          )}
+          {opcao !== null && (
+            <button type="button" onClick={() => setOpcao(null)} className="text-xs font-semibold text-accent">
+              ← Trocar opção
+            </button>
+          )}
+          {opcao === "entrar" && (
+            <Card className="space-y-3">
+              <h2 className="font-bold">Entrar ou assistir com código</h2>
+              <div className="flex gap-2">
+                <CodigoInput value={campo} onChange={setCampo} onEnter={() => abrirCodigo(campo)} placeholder="Ex.: CK7P2Q" />
+                <Button variant="duolingo" disabled={normalizarCodigo(campo).length < 6} onClick={() => abrirCodigo(campo)}>
+                  Abrir
+                </Button>
+              </div>
+            </Card>
+          )}
+          {opcao === "criar" && (
             <CriarCampeonato
               loading={loading}
               onCriar={async (args) => {
@@ -622,7 +650,7 @@ export function CampeonatoGame() {
               )}
             </Card>
           )}
-          {c.status === "cancelado" && <Card className="text-center text-sm">Campeonato cancelado pelo professor.</Card>}
+          {c.status === "cancelado" && <Card className="text-center text-sm">Campeonato cancelado pelo organizador.</Card>}
 
           {c.papel === "professor" && <PainelProfessor c={c} run={run} />}
 
@@ -650,8 +678,8 @@ export function CampeonatoGame() {
               <p className="text-lg font-bold">Inscrito! 🎉</p>
               <p className="text-sm text-muted">
                 {c.minha_entrada
-                  ? `Você está na ${c.entradas.find((e) => e.id === c.minha_entrada)?.nome}. Aguardando o professor iniciar…`
-                  : "Aguardando o professor montar as equipes…"}
+                  ? `Você está na ${c.entradas.find((e) => e.id === c.minha_entrada)?.nome}. Aguardando o organizador iniciar…`
+                  : "Aguardando o organizador montar as equipes…"}
               </p>
               <p className="text-xs text-muted">{c.inscritos.map((i) => i.nome).join(" · ")}</p>
             </Card>
