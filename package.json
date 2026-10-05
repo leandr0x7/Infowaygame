@@ -35,6 +35,7 @@
     "fnaf-avatars": "file:packages/fnaf-avatars",
     "framer-motion": "^12.40.0",
     "harry-potter-avatars": "file:packages/harry-potter-avatars",
+    "gossip-girl-avatars": "file:packages/gossip-girl-avatars",
     "henry-danger-avatars": "file:packages/henry-danger-avatars",
     "html2canvas": "^1.4.1",
     "icarly-avatars": "file:packages/icarly-avatars",

@@ -5,19 +5,21 @@
 
 export const AVALANCHE = {
   /** Solta depois que o rider desce isso a partir da largada. */
-  releaseAfter: 60,
+  releaseAfter: 400,
   /** Distância inicial atrás do rider. */
-  startGap: 90,
+  startGap: 220,
   /** Velocidade da frente: base + ganho × progresso da descida (u/s). */
-  baseSpeed: 11,
-  speedGain: 5,
+  baseSpeed: 10,
+  speedGain: 6,
   /** Longe demais: acelera até voltar a esse gap (fica sempre na jogada). */
-  maxGap: 140,
+  maxGap: 280,
   catchUpSpeed: 24,
-  warnGap: 45,
-  /** Depois de engolir o rider, a frente recua isso (a partida continua). */
-  pushBack: 70,
-  xpPenalty: 100,
+  warnGap: 70,
+  /** Depois de engolir o rider, a frente recua isso (ele renasce no lugar). */
+  pushBack: 200,
+  xpPenalty: 80,
+  /** Segundos soterrado antes de renascer. */
+  buryTime: 3,
 } as const;
 
 export type AvalancheState = { active: boolean; front: number };

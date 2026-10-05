@@ -28,12 +28,12 @@ export function ExploreValleyFog({
     // Pico de névoa ~0.35–0.65 (crista longa + vale)
     const mid = 1 - Math.min(1, Math.abs(t - 0.5) / 0.28);
     const haze = playing ? mid * mid : 0;
-    fog.near = THREE.MathUtils.lerp(220, 80, haze);
-    fog.far = THREE.MathUtils.lerp(1250, 480, haze);
+    fog.near = THREE.MathUtils.lerp(260, 160, haze);
+    fog.far = THREE.MathUtils.lerp(1400, 900, haze);
     fog.color.setRGB(
-      THREE.MathUtils.lerp(0.76, 0.7, haze),
-      THREE.MathUtils.lerp(0.83, 0.78, haze),
-      THREE.MathUtils.lerp(0.91, 0.86, haze)
+      THREE.MathUtils.lerp(0.62, 0.6, haze),
+      THREE.MathUtils.lerp(0.74, 0.7, haze),
+      THREE.MathUtils.lerp(0.9, 0.86, haze)
     );
   });
 

@@ -37,8 +37,9 @@ export function PickupFx() {
       smokeNext: 0,
       sparkMat: new THREE.PointsMaterial({ size: 0.55, vertexColors: true, map: softDot(), transparent: true, depthWrite: false }),
       smokeMat: new THREE.PointsMaterial({
-        size: 0.9,
-        color: "#3f3f46",
+        size: 1.6,
+        map: softDot(),
+        color: "#64748b",
         transparent: true,
         opacity: 0.55,
         depthWrite: false,

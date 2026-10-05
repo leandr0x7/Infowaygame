@@ -19,8 +19,9 @@ export type MapGrindSeg = {
   x: number;
   scroll0: number;
   scroll1: number;
-  /** Topo da superfície de grind */
+  /** Topo da superfície de grind no começo (scroll0) e no fim (scroll1) */
   y: number;
+  y1: number;
 };
 
 export type MapKickerSeg = {
@@ -65,6 +66,8 @@ function isParkKicker(name: string): boolean {
 }
 
 function meshLabel(mesh: THREE.Mesh): string {
+  // Peças do park têm nome próprio (o pai no GLB é o mesmo para todas)
+  if (/Park(Box|Rail|Kicker)/i.test(mesh.name)) return mesh.name;
   return mesh.parent &&
     mesh.parent.name &&
     !/^Cube|^Cylinder|^Cone|^Icosphere/i.test(mesh.parent.name)
@@ -80,6 +83,7 @@ export function registerMapGrindFromObject3D(root: THREE.Object3D) {
   const seen = new Set<string>();
   const box = new THREE.Box3();
   const center = new THREE.Vector3();
+  const v = new THREE.Vector3();
 
   root.updateMatrixWorld(true);
   root.traverse((obj) => {
@@ -115,13 +119,26 @@ export function registerMapGrindFromObject3D(root: THREE.Object3D) {
     // Precisa comprimento mínimo ao longo da descida
     if (scroll1 - scroll0 < 1.2) return;
 
+    // Trilho acompanha a encosta: topo em cada ponta (não o máximo da caixa)
+    let y0 = -Infinity;
+    let y1 = -Infinity;
+    const pos = mesh.geometry.attributes.position;
+    if (pos) {
+      for (let i = 0; i < pos.count; i++) {
+        v.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld);
+        const sc = -v.z;
+        if (sc - scroll0 < 0.6) y0 = Math.max(y0, v.y);
+        if (scroll1 - sc < 0.6) y1 = Math.max(y1, v.y);
+      }
+    }
     segs.push({
       id,
       kind,
       x: center.x,
       scroll0,
       scroll1,
-      y: box.max.y,
+      y: Number.isFinite(y0) ? y0 : box.max.y,
+      y1: Number.isFinite(y1) ? y1 : box.max.y,
     });
   });
 }
@@ -136,7 +153,7 @@ export function sampleMapGrindRail(worldScroll: number): MapGrindSample | null {
     const t = (worldScroll - s.scroll0) / Math.max(0.4, span);
     if (!best || span > bestSpan) {
       bestSpan = span;
-      best = { x: s.x, y: s.y, t, kind: s.kind };
+      best = { x: s.x, y: s.y + (s.y1 - s.y) * Math.min(1, Math.max(0, t)), t, kind: s.kind };
     }
   }
   return best;

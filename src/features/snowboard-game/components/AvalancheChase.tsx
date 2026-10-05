@@ -9,6 +9,7 @@ import {
   stepAvalanche,
   type AvalancheState,
 } from "../lib/avalancheChase";
+import { emitSplash } from "../lib/fxBus";
 import { isTerrainReady, sampleGroundSurfaceY } from "../lib/terrainRaycast";
 import { useSnowboardState } from "../useSnowboardState";
 import type { PhysicsRef } from "../useSnowboardPhysics";
@@ -59,6 +60,9 @@ export function AvalancheChase({
   const state = useRef<AvalancheState>({ active: false, front: 0 });
   /** Já parou na chegada — só rearma depois do teleférico. */
   const spent = useRef(false);
+  /** Onda passando por cima do rider soterrado (só visual): t<0 = desligado */
+  const roll = useRef({ t: -1, front: 0 });
+  const wasBuried = useRef(false);
   const puffs = useRef<THREE.InstancedMesh>(null);
   const group = useRef<THREE.Group>(null);
   const colY = useMemo(() => new Float32Array(COLS), []);
@@ -103,7 +107,19 @@ export function AvalancheChase({
       group.current.visible = false;
       rumble.current?.set(0);
       setHazardBanner(null);
+      roll.current.t = -1;
+      wasBuried.current = false;
+      if (useSnowboardState.getState().soterrado) useSnowboardState.setState({ soterrado: false });
       return;
+    }
+
+    // Renasce: o rider sai da neve no mesmo lugar, a avalanche lá atrás
+    if (wasBuried.current && p.buried <= 0) {
+      wasBuried.current = false;
+      useSnowboardState.setState({ soterrado: false });
+      p.speed = 5;
+      p.shakeBoost = Math.max(p.shakeBoost, 0.4);
+      emitPickupPopup({ sx: 0.5, sy: 0.42, xp: 0, label: "Renasceu! Corre!" });
     }
     if (!s.active) {
       if (!spent.current && p.worldScroll > RIDE_SPAWN_SCROLL + AVALANCHE.releaseAfter && p.worldScroll < CHEGADA_SCROLL) {
@@ -120,17 +136,29 @@ export function AvalancheChase({
     const ev = stepAvalanche(s, p.worldScroll, runT, dt);
     const gap = p.worldScroll - s.front;
 
-    if (ev === "hit") {
-      useSnowboardState.setState((st) => ({ score: Math.max(0, st.score - AVALANCHE.xpPenalty) }));
-      p.speed *= 0.3;
-      p.shakeBoost = Math.max(p.shakeBoost, 1.2);
-      p.compression = Math.max(p.compression, 0.7);
-      emitPickupPopup({ sx: 0.5, sy: 0.42, xp: -AVALANCHE.xpPenalty, label: "Engolido pela avalanche!" });
+    if (ev === "hit" && p.buried <= 0) {
+      useSnowboardState.setState((st) => ({ score: Math.max(0, st.score - AVALANCHE.xpPenalty), soterrado: true }));
+      p.buried = AVALANCHE.buryTime;
+      wasBuried.current = true;
+      p.shakeBoost = Math.max(p.shakeBoost, 1.4);
+      emitSplash(1);
+      emitPickupPopup({ sx: 0.5, sy: 0.42, xp: -AVALANCHE.xpPenalty, label: "Soterrado!" });
+      roll.current = { t: 0, front: p.worldScroll - 4 };
     }
+    // A onda segue rolando por cima do rider por ~1,6 s (visual)
+    if (roll.current.t >= 0) {
+      roll.current.t += dt;
+      roll.current.front += 20 * dt;
+      if (roll.current.t > 1.6) roll.current.t = -1;
+    }
+    const front = roll.current.t >= 0 ? roll.current.front : s.front;
+    const visGap = p.worldScroll - front;
     if (gap < 60) p.shakeBoost = Math.max(p.shakeBoost, (1 - gap / 60) * 0.45);
-    rumble.current?.set(Math.max(0, 1 - gap / 130) * 0.4);
+    rumble.current?.set(roll.current.t >= 0 ? 0.5 : Math.max(0, 1 - gap / 130) * 0.4);
     setHazardBanner(
-      ev === "warn" || gap < AVALANCHE.warnGap
+      p.buried > 0
+        ? null
+        : ev === "warn" || gap < AVALANCHE.warnGap
         ? `AVALANCHE! ${Math.max(0, Math.round(gap / 5) * 5)} m`
         : null
     );
@@ -141,14 +169,14 @@ export function AvalancheChase({
     }
 
     // Visual só quando está no alcance da câmera
-    group.current.visible = gap < 260;
+    group.current.visible = visGap < 260;
     if (!group.current.visible) return;
 
     const x0 = p.playerX - ((COLS - 1) * SPACING) / 2;
     colTimer.current -= dt;
     if (colTimer.current <= 0 && isTerrainReady()) {
       colTimer.current = 0.12; // ~4 raycasts/frame em média
-      for (let c = 0; c < COLS; c++) colY[c] = sampleGroundSurfaceY(x0 + c * SPACING, s.front);
+      for (let c = 0; c < COLS; c++) colY[c] = sampleGroundSurfaceY(x0 + c * SPACING, front);
     }
 
     const t = performance.now() / 1000;
@@ -160,7 +188,7 @@ export function AvalancheChase({
         tmp.p.set(
           x0 + c * SPACING + Math.sin(t + ph!) * 1.2,
           colY[c]! + size * 0.55 + r * 2.2 + Math.abs(Math.sin(t * 2.2 + ph!)) * 1.2,
-          -(s.front - r * 5.5)
+          -(front - r * 5.5)
         );
         tmp.q.setFromEuler(tmp.e.set(t * 1.3 + ph!, t * 0.7 + ph!, 0));
         tmp.s.setScalar(size);
@@ -175,7 +203,7 @@ export function AvalancheChase({
       const i = dust.next;
       dust.next = (dust.next + 1) % DUST;
       const c = Math.floor(Math.random() * COLS);
-      pos.set([x0 + c * SPACING, colY[c]! + 2 + Math.random() * 6, -(s.front + 1)], i * 3);
+      pos.set([x0 + c * SPACING, colY[c]! + 2 + Math.random() * 6, -(front + 1)], i * 3);
       dust.vel.set([(Math.random() - 0.5) * 6, 2 + Math.random() * 4, -(14 + Math.random() * 10)], i * 3);
       dust.life[i] = 1.2;
     }

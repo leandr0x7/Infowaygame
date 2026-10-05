@@ -1,7 +1,7 @@
 /**
  * Monta lições de revisão (5 questões) e grava o SQL.
  * Mesmo conceito: no máximo 1 por lição e distância ≥ 3 lições.
- * Uso: node scripts/pack-revisao-trilha.mjs windows|seguranca|word|excel|powerpoint|workspace
+ * Uso: node scripts/pack-revisao-trilha.mjs windows|seguranca|word|excel|powerpoint|workspace|avancada
  */
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -112,6 +112,29 @@ const CONFIGS = {
       "Revisão: conta e segurança",
     ],
   },
+  // Questões de provas públicas (CESPE, FCC…): sem as marcadas como desatualizadas,
+  // com a origem no enunciado e a lição nomeada pelo tópico que mais aparece nela.
+  avancada: {
+    json: "docs/questoes-novas/informatica-avancada/informatica-avancada-provas-reais.json",
+    slug: "informatica_avancada",
+    trilha: "f844dada-ab29-42eb-877e-7597bf3b7510",
+    prev: "c3c3c3c3-0000-4000-8000-000000000105",
+    modOrdem0: 2,
+    modNumero0: 3,
+    out: "supabase/.tmp-avancada-provas",
+    migration: "supabase/migrations/20261005110000_informatica_avancada_provas.sql",
+    moduloTitulo: "Questões de provas reais",
+    tituloPorTopico: "Prova real",
+    prepare: (lista) =>
+      lista
+        .filter((q) => !q.desatualizada)
+        .map((q, i) => {
+          const p = q.prova ?? {};
+          const origem = [p.banca, [p.orgao, p.ano].filter(Boolean).join(" ")].filter(Boolean).join(" · ");
+          return { ...q, id: i + 1, enunciado: origem ? `(${origem}) ${q.enunciado}` : q.enunciado };
+        }),
+    titulos: ["Prova real"],
+  },
 };
 const cfg = CONFIGS[key];
 if (!cfg) {
@@ -119,7 +142,8 @@ if (!cfg) {
   process.exit(1);
 }
 
-const novas = JSON.parse(fs.readFileSync(path.join(root, cfg.json), "utf8"));
+let novas = JSON.parse(fs.readFileSync(path.join(root, cfg.json), "utf8"));
+if (cfg.prepare) novas = cfg.prepare(novas);
 
 const norm = (s) =>
   String(s ?? "")
@@ -165,6 +189,17 @@ for (const idxs of byTopic.values()) {
 novas.forEach((q, i) => {
   q.concept = `${q.topico}#${find(i)}`;
 });
+
+// Lições fecham em 5: sobra sai do maior grupo de questões parecidas
+while (novas.length % 5) {
+  const count = new Map();
+  for (const q of novas) count.set(q.concept, (count.get(q.concept) ?? 0) + 1);
+  const big = [...count.entries()].sort((a, b) => b[1] - a[1])[0][0];
+  const idx = novas.findLastIndex((q) => q.concept === big);
+  novas.splice(idx, 1);
+}
+for (const [t, idxs] of byTopic) byTopic.set(t, []);
+novas.forEach((q, i) => byTopic.get(q.topico).push(i));
 
 const buckets = [...byTopic.values()].map((idxs) =>
   idxs
@@ -341,13 +376,19 @@ const nMod = Math.ceil(lessons.length / perMod);
 const mods = Array.from({ length: nMod }, (_, i) => ({
   id: uuid(),
   ordem: cfg.modOrdem0 + i,
-  titulo: `${cfg.modNumero0 + i}. Revisão espaçada`,
+  titulo: `${cfg.modNumero0 + i}. ${cfg.moduloTitulo ?? "Revisão espaçada"}`,
 }));
 
 const lessonRows = lessons.map((qs, i) => {
   const mod = mods[Math.floor(i / perMod)];
-  const base = cfg.titulos[i % cfg.titulos.length];
-  const cont = i % perMod >= 5 ? " (continuação)" : "";
+  let base = cfg.titulos[i % cfg.titulos.length];
+  let cont = i % perMod >= 5 ? " (continuação)" : "";
+  if (cfg.tituloPorTopico) {
+    const freq = new Map();
+    for (const q of qs) freq.set(q.topico, (freq.get(q.topico) ?? 0) + 1);
+    base = `${cfg.tituloPorTopico}: ${[...freq.entries()].sort((a, b) => b[1] - a[1])[0][0]}`;
+    cont = "";
+  }
   return {
     id: uuid(),
     quiz: uuid(),

@@ -7,6 +7,7 @@ import { createClient } from "@/lib/supabase/client";
 import { useProfile } from "@/hooks/useProfile";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { AvatarImage } from "@/components/profile/AvatarImage";
 import { ArenaBackLink } from "@/components/arena/ArenaHub";
 import { QuizQuestionRenderer, type QuizAnswerPayload } from "@/components/quiz/QuizQuestionRenderer";
 import { buildArenaRpcParams, type ArenaAnswerInput } from "@/lib/quiz/arena-answer";
@@ -25,6 +26,8 @@ interface Participante {
   profile_id: string;
   nome: string;
   avatar_url: string | null;
+  apelido: string | null;
+  time: number | null;
   pontos: number;
   acertos: number;
 }
@@ -58,6 +61,10 @@ interface DinamicaPayload {
     | { profile_id: string; nome: string; correta: boolean; respondeu: boolean; tempo_ms: number; pontos: number }[]
     | null;
   participantes: Participante[];
+  modo: "individual" | "times";
+  tamanho_time: number | null;
+  meu_time: number | null;
+  times: { idx: number; pontos: number; acertos: number; membros: string[] }[];
   minha_resposta: { alternativa_id: string | null; pontos: number; correta: boolean | null } | null;
 }
 
@@ -136,8 +143,21 @@ function useDinamica() {
     erro,
     loading,
     offsetRef,
-    criar: (trilhas: string[], dificuldade: DueloNivelFiltro, total: number, titulo: string) =>
-      run("criar_dinamica", { p_trilhas: trilhas, p_dificuldade: dificuldade, p_total: total, p_titulo: titulo }, "Não foi possível criar."),
+    criar: (trilhas: string[], dificuldade: DueloNivelFiltro, total: number, titulo: string, tempo: number | null, tamTime: number) =>
+      run(
+        "criar_dinamica",
+        {
+          p_trilhas: trilhas,
+          p_dificuldade: dificuldade,
+          p_total: total,
+          p_titulo: titulo,
+          p_tempo_seg: tempo,
+          p_modo: tamTime > 1 ? "times" : "individual",
+          p_tamanho_time: tamTime > 1 ? tamTime : null,
+        },
+        "Não foi possível criar."
+      ),
+    apelido: (apelido: string) => d && run("apelido_dinamica", { p_id: d.id, p_apelido: apelido }, "Não foi possível trocar o nome."),
     entrar: (codigo: string) => run("entrar_dinamica", { p_codigo: codigo }, "Não foi possível entrar."),
     avancar: () => d && run("avancar_dinamica", { p_id: d.id }, "Não foi possível avançar."),
     encerrar: () => d && run("encerrar_dinamica", { p_id: d.id }, "Não foi possível encerrar."),
@@ -230,6 +250,111 @@ function VotosPorAlternativa({ d }: { d: DinamicaPayload }) {
   );
 }
 
+function Avatar({ p, size }: { p: Participante; size: number }) {
+  return (
+    <span
+      className="relative flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-accent/30 font-black text-white"
+      style={{ width: size, height: size, fontSize: size * 0.42 }}
+    >
+      {p.avatar_url ? <AvatarImage src={p.avatar_url} alt="" fill /> : p.nome.charAt(0).toUpperCase()}
+    </span>
+  );
+}
+
+/** Quem está na sala (visível para alunos e professor). */
+function ListaParticipantes({ d, meuId }: { d: DinamicaPayload; meuId?: string }) {
+  return (
+    <Card className="space-y-2">
+      <p className="flex items-center gap-1.5 text-sm font-bold">
+        <Users size={16} /> {d.participantes.length} na sala
+      </p>
+      {d.participantes.length === 0 && <p className="text-sm text-muted">Aguardando alunos entrarem com o código…</p>}
+      <div className="flex flex-wrap gap-1.5">
+        {d.participantes.map((p) => (
+          <span
+            key={p.profile_id}
+            className={`flex items-center gap-1.5 rounded-full py-1 pl-1 pr-3 text-xs font-semibold ${
+              p.profile_id === meuId ? "bg-accent/25 ring-1 ring-accent/50" : "bg-surface-elevated"
+            }`}
+          >
+            <Avatar p={p} size={22} />
+            {p.nome}
+          </span>
+        ))}
+      </div>
+    </Card>
+  );
+}
+
+/** Pódio dos 3 primeiros (2º · 1º · 3º). */
+function Podio({ d }: { d: DinamicaPayload }) {
+  const top = d.participantes.slice(0, 3);
+  if (top.length === 0) return null;
+  const ordem = [top[1], top[0], top[2]];
+  const alturas = ["h-20", "h-28", "h-14"];
+  const cores = ["bg-slate-300 text-slate-900", "bg-amber-400 text-amber-950", "bg-orange-700 text-orange-50"];
+  const lugar = [2, 1, 3];
+  return (
+    <div className="flex items-end justify-center gap-2 pt-4">
+      {ordem.map((p, i) =>
+        p ? (
+          <div key={p.profile_id} className="flex w-28 flex-col items-center gap-1">
+            {lugar[i] === 1 && <Crown size={22} className="text-amber-400" />}
+            <Avatar p={p} size={lugar[i] === 1 ? 64 : 48} />
+            <p className="w-full truncate text-center text-sm font-bold">{p.nome}</p>
+            <p className="text-xs font-semibold text-accent">{p.pontos} pts</p>
+            <div className={`flex w-full items-start justify-center rounded-t-xl pt-1 text-2xl font-black ${alturas[i]} ${cores[i]}`}>
+              {lugar[i]}º
+            </div>
+          </div>
+        ) : (
+          <div key={i} className="w-28" />
+        )
+      )}
+    </div>
+  );
+}
+
+const COR_TIME = ["#3b82f6", "#ef4444", "#22c55e", "#f59e0b", "#a855f7", "#06b6d4", "#ec4899", "#84cc16"];
+export const corTime = (idx: number) => COR_TIME[(idx - 1) % COR_TIME.length]!;
+
+function SeloTime({ idx }: { idx: number }) {
+  return (
+    <span className="inline-flex items-center rounded-full px-3 py-1 text-xs font-black text-white" style={{ backgroundColor: corTime(idx) }}>
+      Você está no Time {idx}
+    </span>
+  );
+}
+
+/** Placar dos times (pontos normalizados quando um time tem 1 a menos). */
+function RankingTimes({ d }: { d: DinamicaPayload }) {
+  if (d.modo !== "times" || d.times.length === 0) return null;
+  return (
+    <Card className="space-y-1.5">
+      <h3 className="flex items-center gap-1.5 text-sm font-bold">
+        <Users size={16} /> Placar dos times
+      </h3>
+      {d.times.map((t, i) => (
+        <div
+          key={t.idx}
+          className={`rounded-xl px-2.5 py-1.5 text-sm ${t.idx === d.meu_time ? "ring-2 ring-white/60" : ""}`}
+          style={{ backgroundColor: corTime(t.idx) + "33" }}
+        >
+          <div className="flex items-center gap-2">
+            <span className="w-6 font-black">{i + 1}º</span>
+            <span className="flex-1 font-bold" style={{ color: corTime(t.idx) }}>
+              Time {t.idx}
+            </span>
+            <span className="text-xs text-muted">{t.acertos} ✔</span>
+            <span className="font-black tabular-nums">{t.pontos}</span>
+          </div>
+          <p className="truncate pl-8 text-[11px] text-muted">{t.membros.join(" · ")}</p>
+        </div>
+      ))}
+    </Card>
+  );
+}
+
 function Ranking({ d, meuId, limite = 10 }: { d: DinamicaPayload; meuId?: string; limite?: number }) {
   const lista = d.participantes;
   const minhaPos = lista.findIndex((p) => p.profile_id === meuId);
@@ -266,6 +391,7 @@ function Cabecalho({ d, restante }: { d: DinamicaPayload; restante: number }) {
     <div className="flex items-center justify-between text-sm">
       <span className="font-semibold">
         Pergunta {d.pergunta_atual}/{d.total_questoes}
+        {d.modo === "times" && <span className="ml-2 text-xs text-muted">{d.tamanho_time} vs {d.tamanho_time}</span>}
       </span>
       {d.status === "pergunta" ? (
         <span className={`rounded-full px-3 py-1 font-black tabular-nums ${restante <= 5 ? "bg-rose-500 text-white" : "bg-accent/20 text-accent"}`}>
@@ -280,11 +406,13 @@ function Cabecalho({ d, restante }: { d: DinamicaPayload; restante: number }) {
 
 // ── Telas ─────────────────────────────────────────────────────────────────
 
-function CriarForm({ onCriar, loading }: { onCriar: (t: string[], n: DueloNivelFiltro, total: number, titulo: string) => void; loading: boolean }) {
+function CriarForm({ onCriar, loading }: { onCriar: (t: string[], n: DueloNivelFiltro, total: number, titulo: string, tempo: number | null, tamTime: number) => void; loading: boolean }) {
   const [titulo, setTitulo] = useState("");
   const [trilhas, setTrilhas] = useState<string[]>([]);
   const [nivel, setNivel] = useState<DueloNivelFiltro>("aleatorio");
   const [total, setTotal] = useState(10);
+  const [tempo, setTempo] = useState<number | null>(null);
+  const [tamTime, setTamTime] = useState(1);
   const toggle = (s: string) => setTrilhas((t) => (t.includes(s) ? t.filter((x) => x !== s) : [...t, s]));
 
   return (
@@ -298,7 +426,7 @@ function CriarForm({ onCriar, loading }: { onCriar: (t: string[], n: DueloNivelF
         className="w-full rounded-xl border border-surface-border bg-surface-elevated px-3 py-2 text-sm"
       />
       <div>
-        <p className="mb-1.5 text-xs font-bold uppercase text-muted">Matérias</p>
+        <p className="mb-1.5 text-xs font-bold uppercase text-muted">Matérias (escolha uma ou várias)</p>
         <div className="flex flex-wrap gap-1.5">
           {TRILHAS.map((t) => (
             <button
@@ -335,7 +463,49 @@ function CriarForm({ onCriar, loading }: { onCriar: (t: string[], n: DueloNivelF
         <span className="mb-1.5 block text-xs font-bold uppercase text-muted">Número de questões: {total}</span>
         <input type="range" min={1} max={40} value={total} onChange={(e) => setTotal(Number(e.target.value))} className="w-full" />
       </label>
-      <Button fullWidth variant="duolingo" size="lg" disabled={loading || trilhas.length === 0} onClick={() => onCriar(trilhas, nivel, total, titulo)}>
+      <div>
+        <p className="mb-1.5 text-xs font-bold uppercase text-muted">Formato da rodada</p>
+        <div className="mb-3 grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+          {[
+            [1, "Todos contra todos"],
+            [2, "2 vs 2"],
+            [3, "3 vs 3"],
+            [6, "6 vs 6"],
+          ].map(([n, label]) => (
+            <button
+              key={n}
+              type="button"
+              onClick={() => setTamTime(n as number)}
+              className={`rounded-xl border px-2 py-2 text-xs font-semibold ${
+                tamTime === n ? "border-accent bg-accent text-slate-950" : "border-surface-border bg-surface-elevated"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        {tamTime > 1 && (
+          <p className="-mt-2 mb-3 text-[11px] text-muted">
+            Os times de {tamTime} são sorteados quando você começar. Pontos do time = soma dos integrantes.
+          </p>
+        )}
+        <p className="mb-1.5 text-xs font-bold uppercase text-muted">Tempo para pensar (por pergunta)</p>
+        <div className="flex flex-wrap gap-1.5">
+          {[null, 10, 20, 30, 45, 60, 90, 120].map((t) => (
+            <button
+              key={t ?? "auto"}
+              type="button"
+              onClick={() => setTempo(t)}
+              className={`rounded-full border px-3 py-1.5 text-xs font-semibold ${
+                tempo === t ? "border-accent bg-accent text-slate-950" : "border-surface-border bg-surface-elevated"
+              }`}
+            >
+              {t === null ? "Automático" : t < 60 ? `${t}s` : t === 90 ? "1 min 30s" : `${t / 60} min`}
+            </button>
+          ))}
+        </div>
+      </div>
+      <Button fullWidth variant="duolingo" size="lg" disabled={loading || trilhas.length === 0} onClick={() => onCriar(trilhas, nivel, total, titulo, tempo, tamTime)}>
         {trilhas.length === 0 ? "Escolha ao menos uma matéria" : "Criar e gerar código"}
       </Button>
     </Card>
@@ -366,29 +536,25 @@ function ProfessorView({ h, restante }: { h: ReturnType<typeof useDinamica>; res
 
   return (
     <div className="space-y-4">
-      <Card className="text-center">
-        <p className="text-xs font-bold uppercase text-muted">{d.titulo ?? "Dinâmica"} · código para os alunos</p>
-        <p className="mt-1 font-mono text-4xl font-black tracking-[0.3em] text-accent">{d.codigo}</p>
-        <p className="mt-1 flex items-center justify-center gap-1 text-xs text-muted">
+      {d.status === "lobby" ? (
+        <>
+          <Card className="text-center">
+            <p className="text-xs font-bold uppercase text-muted">{d.titulo ?? "Dinâmica"} · código para os alunos</p>
+            <p className="mt-1 font-mono text-4xl font-black tracking-[0.3em] text-accent">{d.codigo}</p>
+          </Card>
+          <ListaParticipantes d={d} />
+        </>
+      ) : (
+        <p className="flex items-center justify-center gap-1 text-xs text-muted">
           <Users size={14} /> {d.participantes.length} na sala
           {d.status === "pergunta" && ` · ${d.respondidas} responderam`}
         </p>
-      </Card>
-
-      {d.status === "lobby" && (
-        <Card className="flex flex-wrap gap-1.5">
-          {d.participantes.length === 0 && <p className="text-sm text-muted">Aguardando alunos entrarem com o código…</p>}
-          {d.participantes.map((p) => (
-            <span key={p.profile_id} className="rounded-full bg-surface-elevated px-3 py-1 text-xs font-semibold">
-              {p.nome}
-            </span>
-          ))}
-        </Card>
       )}
 
       {d.questao && d.status !== "finalizada" && (
         <>
           <Cabecalho d={d} restante={restante} />
+        {d.meu_time != null && <SeloTime idx={d.meu_time} />}
           <Enunciado q={d.questao} />
           <VotosPorAlternativa d={d} />
           {d.respostas_alunos && d.respostas_alunos.length > 0 && (
@@ -410,6 +576,8 @@ function ProfessorView({ h, restante }: { h: ReturnType<typeof useDinamica>; res
         </>
       )}
 
+      {d.status === "finalizada" && <Podio d={d} />}
+      {d.status !== "lobby" && <RankingTimes d={d} />}
       {d.status !== "lobby" && <Ranking d={d} limite={d.status === "finalizada" ? 50 : 10} />}
 
       {d.status === "finalizada" || d.status === "cancelada" ? (
@@ -427,6 +595,28 @@ function ProfessorView({ h, restante }: { h: ReturnType<typeof useDinamica>; res
         </div>
       )}
     </div>
+  );
+}
+
+function ApelidoForm({ h, meuId }: { h: ReturnType<typeof useDinamica>; meuId?: string }) {
+  const atual = h.d?.participantes.find((p) => p.profile_id === meuId)?.nome ?? "";
+  const [nome, setNome] = useState(atual);
+  return (
+    <Card className="space-y-2">
+      <p className="text-sm font-bold">Seu nome na dinâmica</p>
+      <div className="flex gap-2">
+        <input
+          value={nome}
+          onChange={(e) => setNome(e.target.value)}
+          maxLength={24}
+          placeholder="Apelido"
+          className="min-w-0 flex-1 rounded-xl border border-surface-border bg-surface-elevated px-3 py-2 text-sm"
+        />
+        <Button variant="duolingo" disabled={h.loading || !nome.trim() || nome.trim() === atual} onClick={() => void h.apelido(nome)}>
+          Salvar
+        </Button>
+      </div>
+    </Card>
   );
 }
 
@@ -460,11 +650,14 @@ function AlunoView({ h, restante, meuId }: { h: ReturnType<typeof useDinamica>; 
 
   if (d.status === "lobby") {
     return (
-      <Card className="space-y-2 py-8 text-center">
-        <p className="text-lg font-bold">Você entrou! 🎉</p>
-        <p className="text-sm text-muted">Aguardando o professor começar…</p>
-        <p className="text-xs text-muted">{d.participantes.length} alunos na sala</p>
-      </Card>
+      <div className="space-y-4">
+        <Card className="space-y-1 py-6 text-center">
+          <p className="text-lg font-bold">Você entrou! 🎉</p>
+          <p className="text-sm text-muted">Aguardando o professor começar…</p>
+        </Card>
+        <ApelidoForm h={h} meuId={meuId} />
+        <ListaParticipantes d={d} meuId={meuId} />
+      </div>
     );
   }
 
@@ -480,6 +673,17 @@ function AlunoView({ h, restante, meuId }: { h: ReturnType<typeof useDinamica>; 
             </p>
           )}
         </Card>
+        {d.status === "finalizada" && d.modo === "times" && d.times[0] && (
+          <div className="rounded-2xl py-4 text-center" style={{ backgroundColor: corTime(d.times[0].idx) + "33" }}>
+            <p className="text-xs font-bold uppercase text-muted">Time campeão</p>
+            <p className="text-2xl font-black" style={{ color: corTime(d.times[0].idx) }}>
+              🏆 Time {d.times[0].idx} · {d.times[0].pontos} pts
+            </p>
+            <p className="text-xs text-muted">{d.times[0].membros.join(" · ")}</p>
+          </div>
+        )}
+        {d.status === "finalizada" && <Podio d={d} />}
+        <RankingTimes d={d} />
         <Ranking d={d} meuId={meuId} limite={50} />
         <Button fullWidth variant="duolingo" onClick={h.sair}>
           Sair
@@ -495,6 +699,7 @@ function AlunoView({ h, restante, meuId }: { h: ReturnType<typeof useDinamica>; 
     return (
       <div className="space-y-4">
         <Cabecalho d={d} restante={restante} />
+        {d.meu_time != null && <SeloTime idx={d.meu_time} />}
         <Card className={`py-4 text-center ${r?.correta ? "bg-emerald-500/15" : "bg-rose-500/15"}`}>
           <p className="text-xl font-black">{r?.correta ? "Você acertou! ✔" : r ? (r.alternativa_id ? "Não foi dessa vez ✖" : "Tempo esgotado") : "Você não respondeu"}</p>
           {r && <p className="text-sm font-bold text-accent">+{r.pontos} pts</p>}
@@ -502,6 +707,7 @@ function AlunoView({ h, restante, meuId }: { h: ReturnType<typeof useDinamica>; 
         <Enunciado q={q} />
         <VotosPorAlternativa d={d} />
         {q.explicacao && <Card className="text-sm text-muted">{q.explicacao}</Card>}
+        <RankingTimes d={d} />
         <Ranking d={d} meuId={meuId} />
         <p className="text-center text-xs text-muted">Aguardando o professor avançar…</p>
       </div>
@@ -513,6 +719,7 @@ function AlunoView({ h, restante, meuId }: { h: ReturnType<typeof useDinamica>; 
     return (
       <div className="space-y-4">
         <Cabecalho d={d} restante={restante} />
+        {d.meu_time != null && <SeloTime idx={d.meu_time} />}
         <Card className="space-y-1 py-8 text-center">
           <p className="text-lg font-bold">Resposta enviada!</p>
           <p className="text-sm text-muted">
@@ -599,7 +806,10 @@ export function DinamicaGame() {
               </Button>
             </div>
           </Card>
-          {professor && <CriarForm loading={h.loading} onCriar={(t, n, total, titulo) => void h.criar(t, n, total, titulo)} />}
+          <a href="/pratica/campeonato" className="block rounded-2xl border border-violet-400/40 bg-violet-400/10 p-4 text-sm hover:bg-violet-400/15">
+            🏆 <b>Campeonato da turma</b> — monte uma chave com grupos e mata-mata (solo, dupla, trio…).
+          </a>
+          {professor && <CriarForm loading={h.loading} onCriar={(t, n, total, titulo, tempo, tamTime) => void h.criar(t, n, total, titulo, tempo, tamTime)} />}
         </>
       )}
     </div>

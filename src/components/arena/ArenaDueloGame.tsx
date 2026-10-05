@@ -1005,6 +1005,18 @@ export function ArenaDueloGame() {
           </span>
         </span>
       </Link>
+      <Link
+        href="/pratica/campeonato"
+        className="flex items-center gap-3 rounded-2xl border border-violet-400/40 bg-violet-400/10 p-4 hover:bg-violet-400/15"
+      >
+        <span className="text-2xl" aria-hidden>🏆</span>
+        <span className="min-w-0">
+          <span className="block font-bold">Campeonato da turma</span>
+          <span className="block text-xs text-muted">
+            Chave com grupos, oitavas, quartas, semi e final — jogue ou assista pelo código.
+          </span>
+        </span>
+      </Link>
 
       <SalaCustomPanel
         loading={salaCustom.loading}

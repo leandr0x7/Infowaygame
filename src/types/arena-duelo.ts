@@ -65,8 +65,8 @@ export const TRILHA_DUELO_AVANCADA: TrilhaDueloOption = {
 };
 
 /** Trilhas disponíveis no duelo conforme desbloqueio Fase 1 */
-export function trilhasDueloDisponiveis(fase1Concluida: boolean): TrilhaDueloOption[] {
-  if (!fase1Concluida) return TRILHAS_DUELO_ESSENCIAIS;
+/** Todas as matérias do duelo — Informática Avançada liberada para todos. */
+export function trilhasDueloDisponiveis(): TrilhaDueloOption[] {
   return [...TRILHAS_DUELO_ESSENCIAIS, TRILHA_DUELO_AVANCADA];
 }
 

@@ -2,9 +2,10 @@
 
 import { useEffect, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { CHEGADA_SCROLL, RESORT_MAP_GLB, RIDE_SPAWN_SCROLL } from "../constants";
+import { CHEGADA_SCROLL, RESORT_MAP_GLB, START_SCROLL } from "../constants";
 import { sfx } from "../lib/fxBus";
-import { PONTOS, faseEm, planejarDescida } from "../lib/missions";
+import { getMapSpots } from "../lib/mapSpots";
+import { PONTOS, ZONAS_MAPA, distribuirItens, faseEm, planejarDescida } from "../lib/missions";
 import { isTerrainReady } from "../lib/terrainRaycast";
 import { useMissionState } from "../useMissionState";
 import { useSnowboardProgress } from "../useSnowboardProgress";
@@ -40,8 +41,17 @@ export function MissionDirector({
     lastScroll.current = p.worldScroll;
 
     if (!m.fases.length || subiu) {
-      const inicio = Math.max(p.worldScroll, RIDE_SPAWN_SCROLL) + 40;
-      m.iniciar(planejarDescida(Math.random, inicio, CHEGADA_SCROLL - 30));
+      const spots = getMapSpots();
+      if (RESORT_MAP_GLB && spots.length === 0) return; // GLB ainda registrando
+      const zonas = ZONAS_MAPA.map((z) => ({
+        ...z,
+        inicio: START_SCROLL + z.inicio,
+        fim: Math.min(START_SCROLL + z.fim, CHEGADA_SCROLL - 10),
+      }));
+      const fases = planejarDescida(Math.random, zonas);
+      const itens = distribuirItens(Math.random, fases, spots);
+      m.iniciar(fases);
+      useMissionState.getState().setSpotItens(itens);
       sfx.fase();
       return;
     }

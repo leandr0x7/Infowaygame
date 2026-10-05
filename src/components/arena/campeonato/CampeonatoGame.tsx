@@ -1,0 +1,715 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Trophy, Users } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
+import { useProfile } from "@/hooks/useProfile";
+import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
+import { ArenaBackLink } from "@/components/arena/ArenaHub";
+import { ArenaTimer } from "@/components/arena/ArenaTimer";
+import { FeedbackCard } from "@/components/quiz/FeedbackCard";
+import { QuizQuestionRenderer, type QuizAnswerPayload } from "@/components/quiz/QuizQuestionRenderer";
+import { buildArenaRpcParams, buildTimeoutRpcParams, type ArenaAnswerInput } from "@/lib/quiz/arena-answer";
+import { safeArenaTempoMax } from "@/lib/gamification/arena-scoring";
+import { FASE_LABEL, proximoPasso, type Plano } from "@/lib/campeonato/chave";
+import type { Questao } from "@/types/database";
+import { DUELO_NIVEIS, TRILHAS_DUELO_ESSENCIAIS, TRILHA_DUELO_AVANCADA, type DueloNivelFiltro } from "@/types/arena-duelo";
+import { AssistirConfronto } from "./AssistirConfronto";
+import { VersusIntro, type Luta, type Lutador } from "./VersusIntro";
+import { Chave } from "./Chave";
+import type { Campeonato, ConfrontoC } from "./tipos";
+
+const TRILHAS = [...TRILHAS_DUELO_ESSENCIAIS, TRILHA_DUELO_AVANCADA];
+const EQUIPE_LABEL: Record<number, string> = { 1: "Solo", 2: "Dupla", 3: "Trio", 4: "Quarteto", 6: "Sexteto" };
+
+function rpcErro(err: { message?: string } | null, fallback: string) {
+  return err?.message?.replace(/^.*?ERROR:\s*/i, "").trim() || fallback;
+}
+
+/** Estado do campeonato; todo mundo (professor, jogador, espectador) atualiza a cada 2,5 s. */
+function useCampeonato(codigo: string | null) {
+  const supabase = useRef(createClient()).current;
+  const [c, setC] = useState<Campeonato | null>(null);
+  const [erro, setErro] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const recarregar = useCallback(async () => {
+    if (!codigo) return;
+    const { data, error } = await supabase.rpc("obter_campeonato", { p_codigo: codigo });
+    if (error) setErro(rpcErro(error, "Não foi possível carregar."));
+    else if (data) setC(data as Campeonato);
+  }, [codigo, supabase]);
+
+  useEffect(() => {
+    if (!codigo) {
+      setC(null);
+      return;
+    }
+    void recarregar();
+    const t = setInterval(recarregar, 2500);
+    return () => clearInterval(t);
+  }, [codigo, recarregar]);
+
+  const run = useCallback(
+    async (fn: string, args: Record<string, unknown>, fallback: string) => {
+      setLoading(true);
+      setErro("");
+      const { data, error } = await supabase.rpc(fn, args);
+      setLoading(false);
+      if (error || !data) {
+        setErro(rpcErro(error, fallback));
+        return null;
+      }
+      if ((data as Campeonato).codigo) setC(data as Campeonato);
+      return data;
+    },
+    [supabase]
+  );
+
+  return { c, erro, loading, run, recarregar };
+}
+
+// ── Formulário do professor ───────────────────────────────────────────────
+
+function CriarCampeonato({ onCriar, loading }: { onCriar: (args: Record<string, unknown>) => void; loading: boolean }) {
+  const [titulo, setTitulo] = useState("");
+  const [trilhas, setTrilhas] = useState<string[]>([]);
+  const [nivel, setNivel] = useState<DueloNivelFiltro>("aleatorio");
+  const [tamanho, setTamanho] = useState(1);
+  const [formato, setFormato] = useState<"mata_mata" | "grupos">("mata_mata");
+  const [questoes, setQuestoes] = useState(5);
+  const [tempo, setTempo] = useState<number | null>(null);
+  const chip = (on: boolean) =>
+    `rounded-xl border px-3 py-1.5 text-xs font-semibold ${on ? "border-accent bg-accent text-slate-950" : "border-surface-border bg-surface-elevated"}`;
+
+  return (
+    <Card className="space-y-4">
+      <h2 className="flex items-center gap-2 font-bold">
+        <Trophy size={18} className="text-amber-400" /> Montar mini campeonato
+      </h2>
+      <input
+        value={titulo}
+        onChange={(e) => setTitulo(e.target.value)}
+        maxLength={60}
+        placeholder="Nome — ex.: Copa do Excel"
+        className="w-full rounded-xl border border-surface-border bg-surface-elevated px-3 py-2 text-sm"
+      />
+      <div>
+        <p className="mb-1.5 text-xs font-bold uppercase text-muted">Equipes</p>
+        <div className="flex flex-wrap gap-1.5">
+          {Object.entries(EQUIPE_LABEL).map(([n, label]) => (
+            <button key={n} type="button" className={chip(tamanho === Number(n))} onClick={() => setTamanho(Number(n))}>
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div>
+        <p className="mb-1.5 text-xs font-bold uppercase text-muted">Formato</p>
+        <div className="grid grid-cols-2 gap-1.5">
+          <button type="button" className={chip(formato === "mata_mata")} onClick={() => setFormato("mata_mata")}>
+            Mata-mata
+            <span className="block text-[10px] font-normal opacity-80">perdeu, saiu</span>
+          </button>
+          <button type="button" className={chip(formato === "grupos")} onClick={() => setFormato("grupos")}>
+            Grupos + mata-mata
+            <span className="block text-[10px] font-normal opacity-80">passam 2 por grupo (6+ equipes)</span>
+          </button>
+        </div>
+      </div>
+      <div>
+        <p className="mb-1.5 text-xs font-bold uppercase text-muted">Matérias (escolha uma ou várias)</p>
+        <div className="flex flex-wrap gap-1.5">
+          {TRILHAS.map((t) => (
+            <button
+              key={t.slug}
+              type="button"
+              className={chip(trilhas.includes(t.slug))}
+              onClick={() => setTrilhas((x) => (x.includes(t.slug) ? x.filter((s) => s !== t.slug) : [...x, t.slug]))}
+            >
+              {t.icone} {t.nome}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div>
+        <p className="mb-1.5 text-xs font-bold uppercase text-muted">Nível</p>
+        <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+          {DUELO_NIVEIS.map((n) => (
+            <button key={n.key} type="button" className={chip(nivel === n.key)} onClick={() => setNivel(n.key)}>
+              {n.label}
+            </button>
+          ))}
+        </div>
+      </div>
+      <label className="block">
+        <span className="mb-1.5 block text-xs font-bold uppercase text-muted">Perguntas por confronto: {questoes}</span>
+        <input type="range" min={3} max={15} value={questoes} onChange={(e) => setQuestoes(Number(e.target.value))} className="w-full" />
+      </label>
+      <div>
+        <p className="mb-1.5 text-xs font-bold uppercase text-muted">Tempo por pergunta</p>
+        <div className="flex flex-wrap gap-1.5">
+          {[null, 10, 15, 20, 30, 45, 60].map((t) => (
+            <button key={t ?? "auto"} type="button" className={chip(tempo === t)} onClick={() => setTempo(t)}>
+              {t === null ? "Automático" : `${t}s`}
+            </button>
+          ))}
+        </div>
+      </div>
+      <Button
+        fullWidth
+        variant="duolingo"
+        size="lg"
+        disabled={loading || trilhas.length === 0}
+        onClick={() =>
+          onCriar({
+            p_titulo: titulo,
+            p_trilhas: trilhas,
+            p_dificuldade: nivel,
+            p_tamanho: tamanho,
+            p_formato: formato,
+            p_questoes: questoes,
+            p_tempo_seg: tempo,
+          })
+        }
+      >
+        {trilhas.length === 0 ? "Escolha ao menos uma matéria" : "Criar e gerar código"}
+      </Button>
+    </Card>
+  );
+}
+
+// ── Jogo do confronto (aluno) ─────────────────────────────────────────────
+
+function JogarConfronto({
+  conf,
+  onResponder,
+}: {
+  conf: NonNullable<Campeonato["meu_confronto"]>;
+  onResponder: (ordem: number, p: ReturnType<typeof buildArenaRpcParams>) => Promise<{ correta: boolean; pontos: number; explicacao: string | null } | null>;
+}) {
+  const [idx, setIdx] = useState(conf.respondidas);
+  const [feedback, setFeedback] = useState<{ ok: boolean; texto: string | null } | null>(null);
+  const [enviando, setEnviando] = useState(false);
+  const inicio = useRef(Date.now());
+  const q = conf.questoes[idx];
+
+  useEffect(() => {
+    inicio.current = Date.now();
+  }, [idx]);
+
+  async function enviar(answer: ArenaAnswerInput, timeout = false) {
+    if (!q || enviando || feedback) return;
+    setEnviando(true);
+    const tempo = Date.now() - inicio.current;
+    const p = timeout ? buildTimeoutRpcParams(q, tempo) : buildArenaRpcParams(q, answer, tempo);
+    const r = await onResponder(q.ordem, p);
+    setEnviando(false);
+    if (!r) return;
+    setFeedback({ ok: !timeout && r.correta, texto: timeout ? "Tempo esgotado." : r.explicacao });
+    setTimeout(() => {
+      setFeedback(null);
+      setIdx((i) => i + 1);
+    }, 1400);
+  }
+
+  if (!q) return null;
+  return (
+    <div className="space-y-3">
+      <div className="flex items-center justify-between text-sm">
+        <span className="font-semibold">
+          Pergunta {idx + 1}/{conf.questoes.length}
+        </span>
+      </div>
+      <ArenaTimer
+        maxSeg={safeArenaTempoMax(q.tempo_max_seg)}
+        running={!feedback && !enviando}
+        onExpire={() => void enviar({}, true)}
+        resetKey={idx}
+      />
+      <QuizQuestionRenderer
+        questao={{ ...q, quiz_id: "", alternativas: q.alternativas.map((a) => ({ ...a, questao_id: q.id, correta: false })) } as unknown as Questao}
+        selectedId={null}
+        disabled={enviando || !!feedback}
+        showResult={!!feedback}
+        resultCorrect={feedback ? feedback.ok : undefined}
+        onSelectAlternativa={(id) => void enviar({ alternativaId: id })}
+        onStructuredAnswer={(p: QuizAnswerPayload) => {
+          if (p.kind === "lacuna") void enviar({ alternativaId: p.alternativaId, texto: p.texto });
+          else if (p.kind === "ordenacao") void enviar({ ordemIds: p.ordemIds });
+          else if (p.kind === "selecao") void enviar({ alternativaIds: p.alternativaIds });
+        }}
+      />
+      {feedback && <FeedbackCard isCorrect={feedback.ok} explicacao={feedback.texto} />}
+    </div>
+  );
+}
+
+// ── Mensagens de situação ─────────────────────────────────────────────────
+
+function Situacao({ c }: { c: Campeonato }) {
+  const nome = (id: string | null) => c.entradas.find((e) => e.id === id)?.nome ?? "—";
+  const daRodada = c.confrontos.filter((x) => x.rodada === c.rodada);
+  const pendentes = daRodada.filter((x) => x.status === "jogando").length;
+  const finalizados = daRodada.filter((x) => x.status === "finalizado" && x.b);
+  const meu = [...c.confrontos].reverse().find((x) => c.minha_entrada && (x.a === c.minha_entrada || x.b === c.minha_entrada));
+
+  let principal: string | null = null;
+  if (c.papel === "jogador" && meu) {
+    const fase = FASE_LABEL[meu.fase];
+    if (meu.status === "jogando") principal = `${fase}: aguardando o adversário terminar…`;
+    else if (!meu.b) principal = `${fase}: sua equipe folgou e passou direto!`;
+    else if (!meu.vencedor) principal = `${fase}: empate! +1 ponto no grupo.`;
+    else if (meu.vencedor === c.minha_entrada)
+      principal = meu.fase === "grupos" ? `${fase}: vitória! +3 pontos no grupo.` : `Vitória! ${nome(c.minha_entrada)} passou de fase!`;
+    else principal = meu.fase === "grupos" ? `${fase}: derrota — ainda dá para se classificar.` : `Fim da linha: ${nome(meu.vencedor)} passou. Acompanhe a chave!`;
+  }
+
+  return (
+    <div className="space-y-2">
+      {principal && <Card className="text-center text-sm font-bold">{principal}</Card>}
+      {faseFechada(c) && (
+        <Card className="border-amber-400/40 bg-amber-400/10 text-center text-sm font-bold text-amber-200">
+          🏁 {faseFechada(c)!.titulo} {c.papel === "professor" ? "Confira a chave e inicie a próxima fase." : `Aguardando o professor iniciar ${faseFechada(c)!.proxima}…`}
+        </Card>
+      )}
+      {c.status === "andamento" && pendentes > 0 && (
+        <p className="animate-pulse text-center text-xs font-semibold text-amber-300">
+          Aguardando {pendentes} confronto{pendentes > 1 ? "s" : ""} terminar para definir o próximo chaveamento…
+        </p>
+      )}
+      {finalizados.length > 0 && (
+        <Card className="space-y-1 p-3">
+          <p className="text-[11px] font-black uppercase text-muted">Rodada {c.rodada} · confrontos finalizados</p>
+          {finalizados.map((x) => (
+            <p key={x.id} className="text-xs">
+              {nome(x.a)} <b className="tabular-nums">{x.pontos_a}</b> × <b className="tabular-nums">{x.pontos_b}</b> {nome(x.b)} —{" "}
+              {x.vencedor ? <span className="font-bold text-emerald-300">{nome(x.vencedor)} {x.fase === "grupos" ? "venceu" : "passou"}</span> : "empate"}
+            </p>
+          ))}
+        </Card>
+      )}
+    </div>
+  );
+}
+
+/** Nome da próxima rodada a abrir ("Quartas de final", "rodada 2 da fase de grupos"…). */
+function nomeProximaFase(c: Campeonato) {
+  const passo = proximoPasso(c.formato, c.entradas.map((e) => e.id), c.confrontos);
+  if (passo.tipo !== "rodada") return "";
+  if (passo.fase !== "grupos") return FASE_LABEL[passo.fase];
+  const feitas = new Set(c.confrontos.filter((x) => x.fase === "grupos").map((x) => x.rodada)).size;
+  return `rodada ${feitas + 1} da fase de grupos`;
+}
+
+/** Rodada atual terminou e a próxima espera o professor. */
+function faseFechada(c: Campeonato) {
+  if (c.status !== "andamento" || c.rodada === 0) return null;
+  const daRodada = c.confrontos.filter((x) => x.rodada === c.rodada);
+  if (daRodada.some((x) => x.status === "jogando")) return null;
+  const passo = proximoPasso(c.formato, c.entradas.map((e) => e.id), c.confrontos);
+  if (passo.tipo !== "rodada") return null;
+  const fase = daRodada[0]?.fase ?? "grupos";
+  const titulo =
+    fase === "grupos"
+      ? `Rodada ${new Set(c.confrontos.filter((x) => x.fase === "grupos").map((x) => x.rodada)).size} da fase de grupos finalizada!`
+      : `${FASE_LABEL[fase]} finalizada!`;
+  const passaram = daRodada.filter((x) => x.vencedor && x.fase !== "grupos").map((x) => x.vencedor!);
+  return { titulo, proxima: nomeProximaFase(c), passaram };
+}
+
+/** Aviso grande quando a fase fecha: todos veem a chave antes da próxima. */
+function FaseFinalizada({
+  c,
+  onFechar,
+  onIniciar,
+}: {
+  c: Campeonato;
+  onFechar: () => void;
+  onIniciar?: () => void;
+}) {
+  const f = faseFechada(c);
+  if (!f) return null;
+  const nome = (id: string) => c.entradas.find((e) => e.id === id)?.nome ?? "—";
+  return (
+    <div className="fixed inset-0 z-[70] flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-4" onClick={onFechar}>
+      <div
+        className="max-h-[92dvh] w-full max-w-3xl space-y-3 overflow-y-auto rounded-t-3xl border border-amber-400/40 bg-slate-950 p-4 pb-8 shadow-2xl sm:rounded-3xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="text-center">
+          <p className="text-3xl">🏁</p>
+          <h2 className="text-xl font-black text-amber-300">{f.titulo}</h2>
+          {f.passaram.length > 0 && (
+            <p className="mt-1 text-sm">
+              Passaram: <b className="text-emerald-300">{f.passaram.map(nome).join(" · ")}</b>
+            </p>
+          )}
+        </div>
+        <Chave c={c} />
+        {onIniciar ? (
+          <Button fullWidth size="lg" variant="duolingo" onClick={onIniciar}>
+            ▶ Iniciar {f.proxima}
+          </Button>
+        ) : (
+          <p className="animate-pulse text-center text-sm font-semibold text-amber-200">
+            Aguardando o professor iniciar {f.proxima}…
+          </p>
+        )}
+        <Button fullWidth variant="ghost" size="sm" onClick={onFechar}>
+          Fechar
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+// ── Painel do professor ───────────────────────────────────────────────────
+
+function PainelProfessor({ c, run }: { c: Campeonato; run: ReturnType<typeof useCampeonato>["run"] }) {
+  const ocupado = useRef(false);
+  const abriu = useRef<number>(-1);
+  const entradas = c.entradas.map((e) => e.id);
+
+  const abrir = useCallback(
+    async (fase: string, planos: Plano[]) => {
+      return !!(await run("campeonato_nova_rodada", { p_id: c.id, p_fase: fase, p_confrontos: planos }, "Não foi possível abrir a rodada."));
+    },
+    [c.id, run]
+  );
+
+  // Motor da chave: fecha confronto vencido e declara o campeão.
+  // A próxima fase NÃO abre sozinha: todos veem a chave e o professor inicia.
+  useEffect(() => {
+    if (c.status !== "andamento" || ocupado.current) return;
+    const agora = Date.parse(c.agora);
+    const vencido = c.confrontos.find((x) => x.status === "jogando" && x.prazo && Date.parse(x.prazo) < agora);
+    const passo = proximoPasso(c.formato, entradas, c.confrontos);
+    const acao = vencido
+      ? () => run("campeonato_encerrar_confronto", { p_confronto: vencido.id }, "Erro ao encerrar.")
+      : passo.tipo === "campeao"
+          ? () => run("campeonato_finalizar", { p_id: c.id, p_campeao: passo.campeao }, "Erro ao finalizar.")
+          : null;
+    if (!acao) return;
+    ocupado.current = true;
+    void Promise.resolve(acao()).finally(() => {
+      ocupado.current = false;
+    });
+  }, [c, entradas, run, abrir]);
+
+  const iniciar = () => {
+    const passo = proximoPasso(c.formato, entradas, []);
+    if (passo.tipo === "rodada") {
+      abriu.current = 0;
+      void abrir(passo.fase, passo.confrontos);
+    }
+  };
+
+  if (c.status !== "inscricao") {
+    const ao_vivo = c.confrontos.filter((x) => x.status === "jogando");
+    const passo = proximoPasso(c.formato, entradas, c.confrontos);
+    return (
+      <div className="space-y-2">
+        {c.status === "andamento" && passo.tipo === "rodada" && (
+          <Button
+            fullWidth
+            size="lg"
+            variant="duolingo"
+            disabled={abriu.current === c.rodada}
+            onClick={() => {
+              abriu.current = c.rodada; // evita clique duplo
+              void abrir(passo.fase, passo.confrontos).then((ok) => {
+                if (!ok) abriu.current = -1;
+              });
+            }}
+          >
+            ▶ Iniciar {nomeProximaFase(c)}
+          </Button>
+        )}
+        {ao_vivo.length > 0 && (
+          <Card className="space-y-1.5 p-3">
+            <p className="text-xs font-bold">Confrontos ao vivo</p>
+            {ao_vivo.map((x: ConfrontoC) => {
+              const nome = (id: string | null) => c.entradas.find((e) => e.id === id)?.nome ?? "—";
+              return (
+                <div key={x.id} className="flex items-center gap-2 text-xs">
+                  <span className="min-w-0 flex-1 truncate">
+                    {nome(x.a)} ({x.feitas_a}) × ({x.feitas_b}) {nome(x.b)}
+                  </span>
+                  <Button size="sm" variant="ghost" onClick={() => void run("campeonato_encerrar_confronto", { p_confronto: x.id }, "Erro.")}>
+                    Encerrar
+                  </Button>
+                </div>
+              );
+            })}
+            <p className="text-[10px] text-muted">Quem não responder até o prazo conta zero; o confronto fecha sozinho.</p>
+          </Card>
+        )}
+        {c.status === "andamento" && (
+          <Button fullWidth variant="ghost" size="sm" onClick={() => void run("campeonato_cancelar", { p_id: c.id }, "Erro.")}>
+            Cancelar campeonato
+          </Button>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <Card className="space-y-3">
+      <p className="flex items-center gap-1.5 text-sm font-bold">
+        <Users size={16} /> {c.inscritos.length} inscritos
+      </p>
+      <div className="flex flex-wrap gap-1.5">
+        {c.inscritos.map((i) => (
+          <span key={i.profile_id} className="rounded-full bg-surface-elevated px-3 py-1 text-xs font-semibold">
+            {i.nome}
+          </span>
+        ))}
+      </div>
+      {c.entradas.length > 0 && (
+        <div className="grid gap-1.5 sm:grid-cols-2">
+          {c.entradas.map((e) => (
+            <div key={e.id} className="rounded-xl bg-surface-elevated px-3 py-2 text-xs">
+              <b>{e.nome}</b>
+              {c.tamanho_equipe > 1 && <span className="block text-muted">{e.membros.join(" · ")}</span>}
+            </div>
+          ))}
+        </div>
+      )}
+      <div className="grid grid-cols-2 gap-2">
+        <Button variant="secondary" onClick={() => void run("campeonato_montar_equipes", { p_id: c.id }, "Não foi possível sortear.")}>
+          {c.entradas.length ? "Sortear de novo" : c.tamanho_equipe > 1 ? "Sortear equipes" : "Fechar inscrições"}
+        </Button>
+        <Button variant="duolingo" disabled={c.entradas.length < 2} onClick={iniciar}>
+          Iniciar campeonato
+        </Button>
+      </div>
+      <Button fullWidth variant="ghost" size="sm" onClick={() => void run("campeonato_cancelar", { p_id: c.id }, "Erro.")}>
+        Cancelar
+      </Button>
+    </Card>
+  );
+}
+
+/** Lado do card de luta: nome da equipe + avatares dos integrantes. */
+function lutador(c: Campeonato, entrada: string | null): Lutador {
+  return {
+    nome: c.entradas.find((e) => e.id === entrada)?.nome ?? "—",
+    membros: c.inscritos.filter((i) => i.entrada_id === entrada).map((i) => ({ nome: i.nome, avatar_url: i.avatar_url })),
+  };
+}
+
+const luta = (c: Campeonato, x: ConfrontoC): Luta => ({ fase: x.fase, grupo: x.grupo, a: lutador(c, x.a), b: lutador(c, x.b) });
+
+// ── Página ────────────────────────────────────────────────────────────────
+
+export function CampeonatoGame() {
+  const params = useSearchParams();
+  const router = useRouter();
+  const codigo = params.get("codigo");
+  const { profile } = useProfile();
+  const professor = profile?.role === "teacher" || profile?.role === "admin";
+  const { c, erro, loading, run, recarregar } = useCampeonato(codigo);
+  const [campo, setCampo] = useState("");
+  const [apelido, setApelido] = useState("");
+  const [assistir, setAssistir] = useState<string | null>(null);
+  /** Abertura "VS": confronto do jogador (com contagem) ou rodada nova (quem assiste). */
+  const [introJogo, setIntroJogo] = useState<string | null>(null);
+  const [introRodada, setIntroRodada] = useState<number | null>(null);
+  const [avisoVisto, setAvisoVisto] = useState<number | null>(null);
+  const rodadaVista = useRef<number | null>(null);
+  const painelAssistir = useRef<HTMLDivElement>(null);
+
+  const abrirCodigo = (cod: string) => router.replace(`/pratica/campeonato?codigo=${cod.trim().toUpperCase()}`);
+
+  const responder = useCallback(
+    async (ordem: number, p: ReturnType<typeof buildArenaRpcParams>) => {
+      if (!c?.meu_confronto) return null;
+      const r = await run(
+        "responder_confronto",
+        { p_confronto: c.meu_confronto.id, p_ordem: ordem, ...p },
+        "Não foi possível enviar a resposta."
+      );
+      return r as { correta: boolean; pontos: number; explicacao: string | null } | null;
+    },
+    [c?.meu_confronto, run]
+  );
+
+  const jogando =
+    c?.papel === "jogador" && c.meu_confronto && c.meu_confronto.respondidas < c.meu_confronto.questoes.length;
+  const meuConf = jogando ? c.meu_confronto : null;
+  const confMeu = meuConf ? c?.confrontos.find((x) => x.id === meuConf.id) : undefined;
+  // Abertura do jogador só antes da 1ª resposta (recarregar no meio não repete)
+  const introDoJogo = !!meuConf && !!confMeu && meuConf.respondidas === 0 && introJogo !== meuConf.id;
+
+  // Rodada nova → abertura com todos os confrontos para quem assiste
+  useEffect(() => {
+    if (!c) return;
+    if (rodadaVista.current == null) {
+      rodadaVista.current = c.rodada; // abriu a página no meio: não repete
+      return;
+    }
+    if (c.rodada > rodadaVista.current) {
+      rodadaVista.current = c.rodada;
+      if (!jogando && c.confrontos.some((x) => x.rodada === c.rodada && x.b)) setIntroRodada(c.rodada);
+    }
+  }, [c, jogando]);
+
+  return (
+    <div className="space-y-5">
+      <ArenaBackLink />
+      <div>
+        <h1 className="flex items-center gap-2 text-xl font-bold">
+          <Trophy className="text-amber-400" size={22} /> {c?.titulo ?? "Campeonato da turma"}
+        </h1>
+        <p className="mt-1 text-sm text-muted">
+          {c
+            ? `${EQUIPE_LABEL[c.tamanho_equipe] ?? `${c.tamanho_equipe} por equipe`} · ${c.formato === "grupos" ? "Grupos + mata-mata" : "Mata-mata"} · ${c.questoes_por_confronto} perguntas por confronto`
+            : "Chave com fase de grupos, oitavas, quartas, semi e final. Quem não joga pode assistir com o código."}
+        </p>
+      </div>
+      {erro && <p className="text-sm text-red-400">{erro}</p>}
+
+      {!codigo && (
+        <>
+          <Card className="space-y-3">
+            <h2 className="font-bold">Entrar ou assistir com código</h2>
+            <div className="flex gap-2">
+              <input
+                value={campo}
+                onChange={(e) => setCampo(e.target.value.toUpperCase())}
+                maxLength={6}
+                placeholder="Ex.: CK7P2Q"
+                className="min-w-0 flex-1 rounded-xl border border-surface-border bg-surface-elevated px-3 py-2 font-mono text-lg tracking-widest"
+              />
+              <Button variant="duolingo" disabled={campo.trim().length < 6} onClick={() => abrirCodigo(campo)}>
+                Abrir
+              </Button>
+            </div>
+          </Card>
+          {professor && (
+            <CriarCampeonato
+              loading={loading}
+              onCriar={async (args) => {
+                const r = (await run("criar_campeonato", args, "Não foi possível criar.")) as Campeonato | null;
+                if (r) abrirCodigo(r.codigo);
+              }}
+            />
+          )}
+        </>
+      )}
+
+      {codigo && !c && !erro && <p className="text-sm text-muted">Carregando…</p>}
+
+      {c && (
+        <>
+          {(c.status === "inscricao" || c.papel === "professor") && c.status !== "finalizado" && (
+            <Card className="text-center">
+              <p className="text-xs font-bold uppercase text-muted">Código do campeonato</p>
+              <p className="font-mono text-3xl font-black tracking-[0.3em] text-accent">{c.codigo}</p>
+              <p className="text-[11px] text-muted">Alunos se inscrevem e qualquer um pode assistir com ele</p>
+            </Card>
+          )}
+
+          {c.status === "finalizado" && c.campeao && (
+            <Card className="space-y-1 bg-amber-400/15 py-5 text-center">
+              <p className="text-xs font-black uppercase tracking-widest text-amber-300">Campeão</p>
+              <p className="text-3xl font-black">🏆 {c.entradas.find((e) => e.id === c.campeao)?.nome}</p>
+              {c.tamanho_equipe > 1 && (
+                <p className="text-sm text-muted">{c.entradas.find((e) => e.id === c.campeao)?.membros.join(" · ")}</p>
+              )}
+            </Card>
+          )}
+          {c.status === "cancelado" && <Card className="text-center text-sm">Campeonato cancelado pelo professor.</Card>}
+
+          {c.papel === "professor" && <PainelProfessor c={c} run={run} />}
+
+          {c.papel === "espectador" && c.status === "inscricao" && (
+            <Card className="space-y-2">
+              <p className="text-sm font-bold">Inscrições abertas</p>
+              <div className="flex gap-2">
+                <input
+                  value={apelido}
+                  onChange={(e) => setApelido(e.target.value)}
+                  maxLength={24}
+                  placeholder="Seu nome/apelido (opcional)"
+                  className="min-w-0 flex-1 rounded-xl border border-surface-border bg-surface-elevated px-3 py-2 text-sm"
+                />
+                <Button variant="duolingo" disabled={loading} onClick={() => void run("inscrever_campeonato", { p_codigo: c.codigo, p_apelido: apelido }, "Não foi possível se inscrever.")}>
+                  Inscrever
+                </Button>
+              </div>
+              <p className="text-[11px] text-muted">Ou só fique aqui para assistir à chave.</p>
+            </Card>
+          )}
+
+          {c.papel === "jogador" && c.status === "inscricao" && (
+            <Card className="space-y-1 text-center">
+              <p className="text-lg font-bold">Inscrito! 🎉</p>
+              <p className="text-sm text-muted">
+                {c.minha_entrada
+                  ? `Você está na ${c.entradas.find((e) => e.id === c.minha_entrada)?.nome}. Aguardando o professor iniciar…`
+                  : "Aguardando o professor montar as equipes…"}
+              </p>
+              <p className="text-xs text-muted">{c.inscritos.map((i) => i.nome).join(" · ")}</p>
+            </Card>
+          )}
+
+          {!jogando && avisoVisto !== c.rodada && faseFechada(c) && (
+            <FaseFinalizada
+              c={c}
+              onFechar={() => setAvisoVisto(c.rodada)}
+              onIniciar={
+                c.papel === "professor"
+                  ? () => {
+                      setAvisoVisto(c.rodada);
+                      const passo = proximoPasso(c.formato, c.entradas.map((e) => e.id), c.confrontos);
+                      if (passo.tipo === "rodada")
+                        void run("campeonato_nova_rodada", { p_id: c.id, p_fase: passo.fase, p_confrontos: passo.confrontos }, "Não foi possível abrir a rodada.");
+                    }
+                  : undefined
+              }
+            />
+          )}
+          {introDoJogo && confMeu && (
+            <VersusIntro lutas={[luta(c, confMeu)]} contagem onFim={() => setIntroJogo(meuConf!.id)} />
+          )}
+          {!jogando && introRodada === c.rodada && (
+            <VersusIntro
+              lutas={c.confrontos.filter((x) => x.rodada === c.rodada && x.b).map((x) => luta(c, x))}
+              contagem={false}
+              onFim={() => setIntroRodada(null)}
+            />
+          )}
+          {introDoJogo ? null : jogando && c.meu_confronto ? (
+            <JogarConfronto
+              key={c.meu_confronto.id}
+              conf={c.meu_confronto}
+              onResponder={async (ordem, p) => {
+                const r = await responder(ordem, p);
+                void recarregar();
+                return r;
+              }}
+            />
+          ) : (
+            <>
+              {c.status !== "inscricao" && <Situacao c={c} />}
+              <div ref={painelAssistir}>
+                <AssistirConfronto c={c} selecionado={assistir} onSelecionar={setAssistir} />
+              </div>
+              <Chave
+                c={c}
+                onAbrir={(id) => {
+                  setAssistir(id);
+                  painelAssistir.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }}
+              />
+            </>
+          )}
+        </>
+      )}
+    </div>
+  );
+}

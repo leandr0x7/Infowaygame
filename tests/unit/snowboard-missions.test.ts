@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import { DISTRATORES, ITEM_BY_ID, ITENS } from "@/features/snowboard-game/lib/knowledge";
 import {
   aplicarCombo,
+  ZONAS_MAPA,
   criarPergunta,
+  distribuirItens,
   faseEm,
   opcaoEscolhida,
   planejarDescida,
@@ -16,13 +18,30 @@ function seeded(seed: number) {
 }
 
 describe("missões da descida", () => {
-  it("6 fases cobrindo a pista, alternando coleta e portões", () => {
-    const f = planejarDescida(seeded(3), 100, 3100);
-    expect(f.map((x) => x.tipo)).toEqual(["coleta", "portoes", "coleta", "portoes", "coleta", "portoes"]);
-    expect(f[0]!.inicio).toBe(100);
-    expect(f.at(-1)!.fim).toBeCloseTo(3100);
-    expect(faseEm(f, 101)).toBe(0);
-    expect(faseEm(f, 3099)).toBe(5);
+  it("fases seguem as zonas do mapa, alternando portões e coleta", () => {
+    const f = planejarDescida(seeded(3), ZONAS_MAPA);
+    expect(f.map((x) => x.tipo)).toEqual(["portoes", "coleta", "portoes", "coleta", "portoes", "coleta"]);
+    expect(f[0]!.inicio).toBe(ZONAS_MAPA[0]!.inicio);
+    expect(faseEm(f, ZONAS_MAPA[1]!.inicio + 1)).toBe(1);
+    expect(faseEm(f, 99999)).toBe(5);
+  });
+
+  it("itens só nos pontos das fases de coleta, maioria do alvo, meta alcançável", () => {
+    const f = planejarDescida(seeded(5), ZONAS_MAPA);
+    const spots = Array.from({ length: 60 }, (_, i) => ({ scroll: 150 + i * 50 }));
+    const itens = distribuirItens(seeded(9), f, spots);
+    for (const [i, idx] of Object.entries(itens)) {
+      const fase = f[faseEm(f, spots[Number(i)]!.scroll)]!;
+      expect(fase.tipo).toBe("coleta");
+      expect(ITENS[idx]).toBeDefined();
+    }
+    for (const fase of f) {
+      if (fase.tipo !== "coleta") continue;
+      const nos = spots.flatMap((sp, i) => (sp.scroll >= fase.inicio && sp.scroll < fase.fim ? [itens[i]!] : []));
+      const alvos = nos.filter((idx) => ITENS[idx]!.cat === fase.alvo).length;
+      expect(alvos).toBeGreaterThan(nos.length / 2 - 1);
+      expect(fase.meta).toBeLessThanOrEqual(alvos);
+    }
   });
 
   it("perguntas sempre têm exatamente 1 opção da categoria certa e sem repetir", () => {

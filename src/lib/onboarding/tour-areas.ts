@@ -122,7 +122,7 @@ export function resolveTourAreaId(
   if (path === "/pratica" && h === "ranking") return "ranking";
   if (path.startsWith("/pratica/competicao")) return "arena_competicao";
   if (path.startsWith("/pratica/treino")) return "arena_treino";
-  if (path.startsWith("/pratica/duelo") || path.startsWith("/pratica/dinamica")) return "arena_duelo";
+  if (path.startsWith("/pratica/duelo") || path.startsWith("/pratica/dinamica") || path.startsWith("/pratica/campeonato")) return "arena_duelo";
   if (path === "/pratica") return "arena";
 
   if (path.startsWith("/aprender/computador")) return "aprender_computador";

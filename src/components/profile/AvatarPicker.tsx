@@ -196,6 +196,13 @@ const SERIES_FRANCHISES: FranchiseDef[] = [
     checkClass: "bg-rose-500/30",
   },
   {
+    id: "gossip-girl",
+    label: "Gossip Girl",
+    accent: "fuchsia",
+    activeClass: "border-fuchsia-400 ring-2 ring-fuchsia-400/40 bg-fuchsia-500/10",
+    checkClass: "bg-fuchsia-500/30",
+  },
+  {
     id: "mentalist",
     label: "O Mentalista",
     accent: "red",
@@ -407,6 +414,8 @@ const FRANCHISE_LOADERS: Record<
     import("teen-wolf-avatars").then((m) => m.TEEN_WOLF_AVATARS),
   "vampire-diaries": () =>
     import("vampire-diaries-avatars").then((m) => m.VAMPIRE_DIARIES_AVATARS),
+  "gossip-girl": () =>
+    import("gossip-girl-avatars").then((m) => m.GOSSIP_GIRL_AVATARS),
   mentalist: () =>
     import("mentalist-avatars").then((m) => m.MENTALIST_AVATARS),
   "harry-potter": () =>

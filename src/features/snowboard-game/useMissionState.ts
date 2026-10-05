@@ -28,6 +28,15 @@ interface MissionState {
   pergunta: Pergunta | null;
   /** Cristais pagos na chegada (relatório do lobby) */
   cristaisGanhos: number;
+  /** Ponto do mapa → índice em ITENS (só fases de coleta) */
+  spotItens: Record<number, number>;
+  /** Pontos já coletados nesta descida */
+  pegos: Record<number, true>;
+  /** Item mais próximo à frente (bússola do HUD) */
+  rumo: { lado: number; dist: number; tipo: string } | null;
+  setSpotItens: (m: Record<number, number>) => void;
+  pegar: (spotId: number) => void;
+  setRumo: (r: MissionState["rumo"]) => void;
   setPergunta: (q: Pergunta | null) => void;
   iniciar: (fases: Fase[]) => void;
   entrarFase: (i: number) => void;
@@ -48,6 +57,17 @@ export const useMissionState = create<MissionState>((set, get) => ({
   portoes: { certos: 0, erros: 0 },
   pergunta: null,
   cristaisGanhos: 0,
+  spotItens: {},
+  pegos: {},
+  rumo: null,
+
+  setSpotItens: (m) => set({ spotItens: m, pegos: {} }),
+  pegar: (spotId) => set({ pegos: { ...get().pegos, [spotId]: true } }),
+  setRumo: (r) => {
+    const o = get().rumo;
+    if (o === r || (o && r && o.lado === r.lado && o.tipo === r.tipo && Math.abs(o.dist - r.dist) < 5)) return;
+    set({ rumo: r });
+  },
 
   setPergunta: (q) => {
     if (get().pergunta !== q) set({ pergunta: q });
@@ -66,6 +86,9 @@ export const useMissionState = create<MissionState>((set, get) => ({
       portoes: { certos: 0, erros: 0 },
       pergunta: null,
       cristaisGanhos: 0,
+      spotItens: {},
+      pegos: {},
+      rumo: null,
     }),
 
   entrarFase: (i) => {

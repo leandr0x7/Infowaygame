@@ -79,6 +79,8 @@ export function missaoTexto(f: Fase) {
     : "Portões: escolha o certo";
 }
 
+export const ITEM_INDEX = Object.fromEntries(ITENS.map((it, i) => [it.id, i])) as Record<string, number>;
+
 const pick = <T>(rand: () => number, arr: readonly T[]) =>
   arr[Math.floor(rand() * arr.length) % arr.length]!;
 
@@ -106,28 +108,70 @@ export function criarPergunta(rand: () => number, alvo: Categoria, scroll: numbe
   return { alvo, opcoes: shuffle(rand, opcoes).map((o) => o.id), correta: certo.id, scroll };
 }
 
-/** 6 fases: coleta, portões, coleta, portões, coleta, portões. */
-export function planejarDescida(rand: () => number, inicio: number, fim: number): Fase[] {
-  const total = 6;
-  const passo = (fim - inicio) / total;
-  const fases: Fase[] = [];
-  for (let i = 0; i < total; i++) {
-    const a = inicio + i * passo;
-    const b = a + passo;
-    const bloco = Math.floor(i / 2);
-    if (i % 2 === 0) {
-      fases.push({ tipo: "coleta", alvo: pick(rand, COLETA_POR_BLOCO[bloco]!), meta: 6, inicio: a, fim: b });
-    } else {
-      const nPerg = 4;
-      const perguntas: Pergunta[] = [];
-      for (let k = 0; k < nPerg; k++) {
-        const s = a + passo * ((k + 0.7) / (nPerg + 0.4));
-        perguntas.push(criarPergunta(rand, pick(rand, PORTAO_POR_BLOCO[bloco]!), s));
-      }
-      fases.push({ tipo: "portoes", inicio: a, fim: b, perguntas });
+export type Zona = { tipo: "coleta" | "portoes"; inicio: number; fim: number };
+
+/**
+ * Zonas do mapa "Descida Longa" (s do Blender = scroll − START_SCROLL).
+ * Coleta fica onde estão as estruturas radicais (estrada, bowl, trilha,
+ * mega saltos / park, caverna, halfpipe / penhasco, mata, trilhos);
+ * portões nos trechos de pista aberta entre elas.
+ */
+export const ZONAS_MAPA: Zona[] = [
+  { tipo: "portoes", inicio: 150, fim: 420 },
+  { tipo: "coleta", inicio: 420, fim: 1300 },
+  { tipo: "portoes", inicio: 1300, fim: 1540 },
+  { tipo: "coleta", inicio: 1540, fim: 2220 },
+  { tipo: "portoes", inicio: 2220, fim: 2500 },
+  { tipo: "coleta", inicio: 2500, fim: 3110 },
+];
+
+/** Fases da descida a partir das zonas (já em scroll). */
+export function planejarDescida(rand: () => number, zonas: Zona[]): Fase[] {
+  let nColeta = 0;
+  let nPortao = 0;
+  return zonas.map((z) => {
+    if (z.tipo === "coleta") {
+      const bloco = Math.min(COLETA_POR_BLOCO.length - 1, nColeta++);
+      return { tipo: "coleta", alvo: pick(rand, COLETA_POR_BLOCO[bloco]!), meta: 4, inicio: z.inicio, fim: z.fim };
     }
+    const bloco = Math.min(PORTAO_POR_BLOCO.length - 1, nPortao++);
+    const passo = z.fim - z.inicio;
+    const nPerg = 3;
+    const perguntas: Pergunta[] = [];
+    for (let k = 0; k < nPerg; k++) {
+      const sc = z.inicio + passo * ((k + 0.7) / (nPerg + 0.4));
+      perguntas.push(criarPergunta(rand, pick(rand, PORTAO_POR_BLOCO[bloco]!), sc));
+    }
+    return { tipo: "portoes", inicio: z.inicio, fim: z.fim, perguntas };
+  });
+}
+
+/**
+ * Coloca um item em cada ponto do mapa dentro das fases de coleta:
+ * ~55% do alvo, resto armadilhas. Ajusta a meta da fase para metade dos
+ * alvos (o aluno escolhe o caminho; não dá pra passar em todos).
+ * Retorna índice do ponto → índice em ITENS.
+ */
+export function distribuirItens(
+  rand: () => number,
+  fases: Fase[],
+  spots: readonly { scroll: number }[]
+): Record<number, number> {
+  const out: Record<number, number> = {};
+  for (const f of fases) {
+    if (f.tipo !== "coleta") continue;
+    const ids = spots.flatMap((sp, i) => (sp.scroll >= f.inicio && sp.scroll < f.fim ? [i] : []));
+    shuffle(rand, ids);
+    const nAlvo = Math.max(2, Math.round(ids.length * 0.55));
+    const alvos = shuffle(rand, [...itensDa(f.alvo)]);
+    ids.forEach((spotId, k) => {
+      const it =
+        k < nAlvo ? alvos[k % alvos.length]! : pick(rand, itensDa(pick(rand, DISTRATORES[f.alvo])));
+      out[spotId] = ITEM_INDEX[it.id]!;
+    });
+    f.meta = Math.max(2, Math.ceil(Math.min(nAlvo, ids.length) * 0.5));
   }
-  return fases;
+  return out;
 }
 
 export function faseEm(fases: Fase[], scroll: number) {
@@ -143,7 +187,6 @@ export function sortearItem(rand: () => number, f: FaseColeta): Item {
   return pick(rand, itensDa(pick(rand, DISTRATORES[f.alvo])));
 }
 
-export const ITEM_INDEX = Object.fromEntries(ITENS.map((it, i) => [it.id, i])) as Record<string, number>;
 
 /** Largura de cada abertura de portão e centros relativos (esq → dir). */
 export const PORTAO_LARGURA = 11;

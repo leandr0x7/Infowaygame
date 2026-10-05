@@ -5,6 +5,7 @@ import { QuestionCard } from "@/components/quiz/QuestionCard";
 import { CompleteLacunaCard } from "@/components/quiz/CompleteLacunaCard";
 import { OrdenacaoBlocosCard } from "@/components/quiz/OrdenacaoBlocosCard";
 import { RespostaDigitadaCard } from "@/components/quiz/RespostaDigitadaCard";
+import { TrilhaTag } from "@/components/quiz/TrilhaTag";
 import { MultiplaSelecaoCard } from "@/components/quiz/MultiplaSelecaoCard";
 
 export type QuizAnswerPayload =
@@ -23,7 +24,16 @@ interface QuizQuestionRendererProps {
   onStructuredAnswer: (payload: QuizAnswerPayload) => void;
 }
 
-export function QuizQuestionRenderer({
+export function QuizQuestionRenderer(props: QuizQuestionRendererProps) {
+  return (
+    <div className="flex flex-col gap-2">
+      <TrilhaTag questaoId={props.questao.id} trilhaSlug={props.questao.trilha_slug} />
+      <QuestaoPorTipo {...props} />
+    </div>
+  );
+}
+
+function QuestaoPorTipo({
   questao,
   selectedId,
   showResult,

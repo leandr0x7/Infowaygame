@@ -149,6 +149,8 @@ export interface PhysicsSnapshot {
   inHalfpipe: boolean;
   /** Pedido de shake (avalanche etc.) — CameraFollow consome */
   shakeBoost: number;
+  /** >0: soterrado pela avalanche (s restantes) — sem controle até renascer */
+  buried: number;
 }
 
 function groundContactY(x: number, worldZ: number, normalY: number): number {
@@ -188,6 +190,7 @@ function blankSnap(): PhysicsSnapshot {
     normalX: n.x,
     normalY: n.y,
     normalZ: -n.z,
+    buried: 0,
     slip: 0,
     brake: 0,
     spray: 0,
@@ -562,6 +565,24 @@ export function useSnowboardPhysics(enabled: boolean) {
     if (!enabled || status !== "PLAYING") return;
     const dt = Math.min(delta, 0.033);
     const p = snap.current;
+    // Soterrado: sem controle, afunda na neve; AvalancheChase faz renascer
+    if (p.buried > 0) {
+      p.buried = Math.max(0, p.buried - dt);
+      vel.current.x = 0;
+      vel.current.s = 0;
+      p.speed = 0;
+      lastSpeed.current = 0;
+      vy.current = 0;
+      p.airborne = false;
+      p.airHeight = 0;
+      p.grinding = false;
+      p.steer = 0;
+      p.yawVel = 0;
+      p.trickLabel = null;
+      const sink = groundContactY(p.playerX, p.worldScroll, 1) - 1.8;
+      p.playerY += (sink - p.playerY) * Math.min(1, 2.2 * dt);
+      return;
+    }
     const prevX = p.playerX;
     const prevScroll = p.worldScroll;
     if (!SANDBOX_OPEN) {

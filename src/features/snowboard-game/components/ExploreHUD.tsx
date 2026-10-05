@@ -20,6 +20,7 @@ export function ExploreHUD() {
   const returnToLobby = useSnowboardState((s) => s.returnToLobby);
   const beginLift = useSnowboardState((s) => s.beginLift);
   const hazard = useSnowboardState((s) => s.hazardBanner);
+  const soterrado = useSnowboardState((s) => s.soterrado);
   const playing = status === "PLAYING" || status === "LIFTING";
 
   if (!playing) return null;
@@ -33,6 +34,13 @@ export function ExploreHUD() {
       <PickupPopups />
       {status === "PLAYING" && <ScreenSplash />}
       {status === "PLAYING" && <MissionHUD />}
+      {soterrado && status === "PLAYING" && (
+        <div className="absolute inset-0 z-40 flex flex-col items-center justify-center bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.55),rgba(226,236,248,0.97)_70%)] animate-[soterrar_3s_ease-out_forwards] opacity-0">
+          <p className="text-4xl font-black tracking-wide text-slate-700 drop-shadow">SOTERRADO!</p>
+          <p className="mt-2 text-sm font-bold uppercase tracking-[0.25em] text-slate-500 animate-pulse">renascendo…</p>
+          <style>{"@keyframes soterrar{0%,30%{opacity:0;transform:translateY(-30%)}55%,100%{opacity:1;transform:none}}"}</style>
+        </div>
+      )}
       {hazard && status === "PLAYING" && (
         <p className="absolute left-1/2 top-[calc(max(0.75rem,env(safe-area-inset-top))+4.4rem)] -translate-x-1/2 animate-pulse rounded-full border border-rose-200/60 bg-rose-600/85 px-4 py-1 text-xs font-black tracking-wide text-white shadow-lg">
           ⚠ {hazard}

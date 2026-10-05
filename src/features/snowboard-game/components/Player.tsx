@@ -290,6 +290,8 @@ export function Player({
   const boardRoll = useRef(0);
   const qualityShadows = useCastShadows();
   const sway = useRef(0);
+  /** Cambalhota dentro da avalanche (soterrado) */
+  const tumble = useRef(0);
   const wasPlaying = useRef(false);
 
   const up = useRef(new THREE.Vector3(0, 1, 0));
@@ -479,6 +481,13 @@ export function Player({
     rootRef.current.position.y = p.playerY;
     rootRef.current.position.z = -p.worldScroll;
     rootRef.current.rotation.set(0, 0, 0);
+    if (p.buried > 0) {
+      // Rolando dentro da onda de neve, cada vez mais devagar até afundar
+      tumble.current += dt * 10 * Math.min(1, p.buried / 1.5);
+      rootRef.current.rotation.set(tumble.current, 0, Math.sin(tumble.current * 0.7) * 0.7);
+    } else {
+      tumble.current = 0;
+    }
 
     // —— Up do terreno (nunca de cabeça pra baixo) ——
     up.current.set(p.normalX, p.normalY, p.normalZ);

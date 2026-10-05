@@ -38,7 +38,9 @@ import {
   START_SCROLL,
 } from "../constants";
 import { CameraRig } from "./CameraRig";
-import { ExploreSky } from "./ExploreSky";
+import { RealSky } from "./RealSky";
+import { sampleGroundHit } from "../lib/terrainRaycast";
+import { getMapSpots } from "../lib/mapSpots";
 import { ExploreValleyFog } from "./ExploreValleyFog";
 import { Player } from "./Player";
 import { ProceduralSlope } from "./ProceduralSlope";
@@ -84,18 +86,34 @@ class GltfErrorBoundary extends Component<
  * render/câmera/física. Usada por `scripts/dbg-snowboard.mjs`.
  */
 function DebugProbe({ physicsRef }: { physicsRef: PhysicsRef }) {
-  const { gl, camera, scene } = useThree();
+  const { gl, camera, scene, get } = useThree();
   const box = useRef(new THREE.Box3());
 
   useEffect(() => {
     const w = window as unknown as {
       __INFO_ICE_DBG?: () => unknown;
-      __INFO_ICE_WARP?: (scroll: number, x?: number) => unknown;
+      __INFO_ICE_WARP?: (scroll: number, x?: number, speed?: number) => unknown;
+      __INFO_ICE_P?: () => unknown;
+      __INFO_ICE_STEP?: (frames: number, dt?: number, onFrame?: () => void) => void;
       __INFO_ICE_MISSION?: () => unknown;
+      __INFO_ICE_GROUND?: (x: number, scroll: number) => unknown;
+      __INFO_ICE_SPOTS?: () => unknown;
     };
+    w.__INFO_ICE_P = () => physicsRef.current;
+    // Avança quadros com dt fixo (painel oculto não roda rAF)
+    w.__INFO_ICE_STEP = (frames, dt = 1 / 60, onFrame) => {
+      const st = get();
+      for (let i = 0; i < frames; i++) {
+        st.clock.oldTime = performance.now() - dt * 1000;
+        st.advance(performance.now(), true);
+        onFrame?.();
+      }
+    };
+    w.__INFO_ICE_GROUND = (x: number, scroll: number) => sampleGroundHit(x, scroll);
+    w.__INFO_ICE_SPOTS = () => getMapSpots().map((s, i) => ({ i, ...s, item: useMissionState.getState().spotItens[i] }));
     w.__INFO_ICE_MISSION = () => {
       const m = useMissionState.getState();
-      return { faseIdx: m.faseIdx, fases: m.fases.map((f) => [f.tipo, Math.round(f.inicio), Math.round(f.fim)]), progresso: m.progresso, pergunta: m.pergunta, portoes: m.portoes };
+      return { faseIdx: m.faseIdx, fases: m.fases.map((f) => [f.tipo, Math.round(f.inicio), Math.round(f.fim)]), progresso: m.progresso, pergunta: m.pergunta, portoes: m.portoes, pegos: Object.keys(m.pegos).map(Number) };
     };
     w.__INFO_ICE_DBG = () => {
       let meshes = 0;
@@ -146,11 +164,12 @@ function DebugProbe({ physicsRef }: { physicsRef: PhysicsRef }) {
       };
     };
     /** Dev-only: teleporta o rider para um scroll (pass de escala / dbg). */
-    w.__INFO_ICE_WARP = (scroll: number, x = 0) => {
+    w.__INFO_ICE_WARP = (scroll: number, x = 0, speed = 4) => {
       const p = physicsRef.current;
       p.worldScroll = scroll;
       p.playerX = x;
-      p.speed = 4;
+      p.yaw = 0;
+      p.speed = speed;
       p.airborne = false;
       p.airHeight = 0;
       p.grinding = false;
@@ -170,8 +189,12 @@ function DebugProbe({ physicsRef }: { physicsRef: PhysicsRef }) {
       delete w.__INFO_ICE_DBG;
       delete w.__INFO_ICE_WARP;
       delete w.__INFO_ICE_MISSION;
+      delete w.__INFO_ICE_GROUND;
+      delete w.__INFO_ICE_P;
+      delete w.__INFO_ICE_STEP;
+      delete w.__INFO_ICE_SPOTS;
     };
-  }, [gl, camera, scene, physicsRef]);
+  }, [gl, camera, scene, physicsRef, get]);
 
   return null;
 }
@@ -257,16 +280,13 @@ function GameScene({ shadows }: { shadows: boolean }) {
   return (
     <>
       <color attach="background" args={["#b9cce4"]} />
-      <GltfErrorBoundary label="Sky">
-        <Suspense fallback={null}>
-          <ExploreSky />
-        </Suspense>
-      </GltfErrorBoundary>
+      <RealSky sunDir={SUN_OFFSET} />
       <ExploreValleyFog physicsRef={snap} playing={inWorld} />
       {/* Sol domina; preenchimento azulado fraco = sombra azul visível na neve (ref.).
           Preenchimento alto satura o branco no ACES e a sombra some. */}
       <ambientLight intensity={0.06} color="#dfe9ff" />
-      <hemisphereLight args={["#cfe0ff", "#7d8fa8", 0.32]} />
+      {/* Céu azulado em cima; embaixo a neve rebate luz clara (não cinza) */}
+      <hemisphereLight args={["#cfe0ff", "#b9c7d8", 0.36]} />
       <SunLight physicsRef={snap} hiRes={shadows} />
       <CameraRig physicsRef={snap} playing={inWorld} />
       <GltfErrorBoundary label="Map">

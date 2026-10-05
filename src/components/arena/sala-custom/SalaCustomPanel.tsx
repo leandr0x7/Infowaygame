@@ -5,7 +5,6 @@ import { DoorOpen } from "@/lib/icons/game";
 import { ChevronDown } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
-import { useFase1Unlock } from "@/hooks/useFase1Unlock";
 import {
   DUELO_NIVEIS,
   trilhasDueloDisponiveis,
@@ -43,10 +42,7 @@ export function SalaCustomPanel({
   const [senha, setSenha] = useState("");
   const [codigo, setCodigo] = useState("");
   const [senhaEntrar, setSenhaEntrar] = useState("");
-  const { unlocked: fase1Ok } = useFase1Unlock();
-  const trilhas = trilhasDueloDisponiveis(fase1Ok).filter(
-    (t) => t.slug !== "informatica_avancada"
-  );
+  const trilhas = trilhasDueloDisponiveis();
 
   if (!aberto) {
     return (

@@ -6,6 +6,14 @@ import { PERGUNTA_TEXTO, missaoTexto } from "../lib/missions";
 import { useMissionState } from "../useMissionState";
 import { useSnowboardState } from "../useSnowboardState";
 
+/** Que manobra o próximo item pede. */
+const RUMO_DICA: Record<string, string> = {
+  ar: "salte para pegar",
+  trilho: "faça grind no trilho",
+  pipe: "suba a parede do halfpipe",
+  chao: "fora da pista",
+};
+
 /**
  * Missão no topo da tela: fase atual, objetivo e progresso; banner a cada
  * fase nova; toast com a dica do que o aluno acabou de pegar.
@@ -18,6 +26,7 @@ export function MissionHUD() {
   const pergunta = useMissionState((s) => s.pergunta);
   const bannerSeq = useMissionState((s) => s.bannerSeq);
   const feedback = useMissionState((s) => s.feedback);
+  const rumo = useMissionState((s) => s.rumo);
   const scroll = useSnowboardState((s) => s.worldScroll);
   const banner = useRef<HTMLDivElement>(null);
   const toast = useRef<HTMLDivElement>(null);
@@ -79,6 +88,13 @@ export function MissionHUD() {
                 {concluida ? "✔" : `${Math.min(progresso, fase.meta)}/${fase.meta}`}
               </span>
             </div>
+            {rumo && (
+              <p className="mt-0.5 text-[10px] font-bold text-amber-200">
+                {rumo.lado < 0 ? "◀ " : rumo.lado > 0 ? "" : "▲ "}
+                item a {rumo.dist} m · {RUMO_DICA[rumo.tipo] ?? "explore"}
+                {rumo.lado > 0 ? " ▶" : ""}
+              </p>
+            )}
           </>
         ) : pergunta ? (
           <>

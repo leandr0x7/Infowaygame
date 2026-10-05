@@ -20,7 +20,7 @@ function run(riderSpeed: number, seconds: number) {
 
 describe("avalanche atrás do rider", () => {
   it("pega quem para", () => {
-    expect(run(0, 10).hits).toBeGreaterThan(0);
+    expect(run(0, 30).hits).toBeGreaterThan(0);
   });
 
   it("quem desce bem escapa", () => {

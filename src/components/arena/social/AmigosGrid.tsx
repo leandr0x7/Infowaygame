@@ -19,7 +19,6 @@ import {
   type DueloNivelFiltro,
   type TrilhaDueloOption,
 } from "@/types/arena-duelo";
-import { useFase1Unlock } from "@/hooks/useFase1Unlock";
 import type { AmigoComRanking, TrilhaDueloSlug } from "@/types/arena-duelo";
 import { profilePublicName } from "@/lib/profile/display-name";
 import { feedbackSpring } from "@/lib/motion/presets";
@@ -66,8 +65,7 @@ export function DesafiarPopover({ amigo, onDesafiar, disabled, autoOpen }: Desaf
   const [saldo, setSaldo] = useState<DueloApostaSaldo | null>(null);
   const [saldoErro, setSaldoErro] = useState("");
   const [saldoLoading, setSaldoLoading] = useState(false);
-  const { unlocked: fase1Ok } = useFase1Unlock();
-  const trilhas = trilhasDueloDisponiveis(fase1Ok);
+  const trilhas = trilhasDueloDisponiveis();
   const amigoNome = profilePublicName(amigo);
   const teto = saldo?.teto_partida ?? 0;
 

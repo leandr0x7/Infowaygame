@@ -1,16 +1,16 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import { CHEGADA_SCROLL, RESORT_MAP_GLB } from "../constants";
+import { RESORT_MAP_GLB } from "../constants";
 import { emitBurst, sfx } from "../lib/fxBus";
 import { ITENS, type HardwareMesh } from "../lib/knowledge";
 import { LABEL_ASPECT, labelTexture } from "../lib/labelTextures";
-import { ITEM_INDEX, PONTOS, faseEm, sortearItem } from "../lib/missions";
-import { POOL_SIZE, PICKUP_RADIUS, PeripheralPool } from "../lib/peripherals";
+import { alcancou, getMapSpots } from "../lib/mapSpots";
+import { PONTOS, faseEm } from "../lib/missions";
 import { buildPeripheralGeometry } from "../lib/peripheralMeshes";
-import { isTerrainReady, sampleGroundHit } from "../lib/terrainRaycast";
+import { isTerrainReady } from "../lib/terrainRaycast";
 import { useMissionState } from "../useMissionState";
 import { useSnowboardProgress } from "../useSnowboardProgress";
 import { useSnowboardState } from "../useSnowboardState";
@@ -18,31 +18,35 @@ import type { PhysicsRef } from "../useSnowboardPhysics";
 import { emitPickupPopup } from "./PickupPopups";
 
 /** Itens maiores que o rider: câmera alta deixa tudo pequeno. */
-const ITEM_SCALE = 1.8;
+const ITEM_SCALE = 1.6;
+/** Janela de desenho ao longo da descida. */
+const VIEW_BEHIND = 30;
+const VIEW_AHEAD = 280;
+/** Feixe de luz só de longe (de perto o item já se vê). */
+const BEAM_MIN_DIST = 22;
+const MAX_VISIBLE = 32;
 const MESHES = [...new Set(ITENS.flatMap((i) => (i.mesh ? [i.mesh] : [])))] as HardwareMesh[];
 const MESH_INDEX = Object.fromEntries(MESHES.map((m, i) => [m, i])) as Record<HardwareMesh, number>;
 
-function groundY(x: number, scroll: number) {
-  const hit = sampleGroundHit(x, scroll);
-  return hit.fromMesh || !RESORT_MAP_GLB ? hit.y : null;
-}
-
-/** Item a nascer neste scroll segundo a fase da missão (null = nada). */
-function pickFromMission(scroll: number) {
-  const { fases } = useMissionState.getState();
-  if (!fases.length) return null;
-  const f = fases[faseEm(fases, scroll)]!;
-  if (f.tipo !== "coleta") return null;
-  return ITEM_INDEX[sortearItem(Math.random, f).id]!;
+/** Coluna de luz com topo transparente (cor RGBA por vértice). */
+function beamGeometry() {
+  const g = new THREE.CylinderGeometry(0.25, 0.45, 70, 8, 1, true).translate(0, 35, 0);
+  const pos = g.attributes.position!;
+  const col = new Float32Array(pos.count * 4);
+  for (let i = 0; i < pos.count; i++) {
+    const a = pos.getY(i) > 1 ? 0 : 1;
+    col.set([0.25, 0.75, 1, a], i * 4);
+  }
+  g.setAttribute("color", new THREE.BufferAttribute(col, 4));
+  return g;
 }
 
 /**
- * Itens da missão na pista.
- * - Pool fixo (`PeripheralPool`) — nada alocado por frame.
+ * Itens da missão em pontos fixos do mapa (rampas, trilhos, halfpipe,
+ * caverna, trilha…). Nada nasce aleatório: o aluno explora e escolhe o
+ * caminho; cada ponto exige a manobra certa para ser alcançado.
  * - Hardware: 1 InstancedMesh por modelo, todos num material (vertex colors).
- * - Nome sobre cada item (o aluno aprende o nome) e software como placa:
- *   1 InstancedMesh de plano por item, textura de canvas cacheada.
- * - Rotação/hover por código; placas sempre de frente pra câmera.
+ * - Nome sobre cada item; software como placa. Feixe de luz de longe.
  */
 export function ItemField({
   physicsRef,
@@ -52,11 +56,15 @@ export function ItemField({
   playing: boolean;
 }) {
   const camera = useThree((s) => s.camera);
-  const pool = useMemo(() => new PeripheralPool(Math.random, groundY, pickFromMission), []);
-  const lastScroll = useRef<number | null>(null);
-  const hw = useRef<(THREE.InstancedMesh | null)[]>([]);
-  const labels = useRef<(THREE.InstancedMesh | null)[]>([]);
-  const posts = useRef<THREE.InstancedMesh>(null);
+  const refs = useMemo(
+    () => ({
+      hw: [] as (THREE.InstancedMesh | null)[],
+      labels: [] as (THREE.InstancedMesh | null)[],
+      posts: null as THREE.InstancedMesh | null,
+      beams: null as THREE.InstancedMesh | null,
+    }),
+    []
+  );
   const hwCounts = useMemo(() => new Int32Array(MESHES.length), []);
   const labelCounts = useMemo(() => new Int32Array(ITENS.length), []);
   const tmp = useMemo(
@@ -75,12 +83,26 @@ export function ItemField({
 
   const geos = useMemo(() => MESHES.map((m) => buildPeripheralGeometry(m)), []);
   const itemMat = useMemo(
-    () => new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.7 }),
+    () => new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.6, emissive: "#1e3a5f", emissiveIntensity: 0.35 }),
     []
   );
   const plane = useMemo(() => new THREE.PlaneGeometry(1, 1), []);
   const postGeo = useMemo(() => new THREE.CylinderGeometry(0.07, 0.07, 1, 5).translate(0, 0.5, 0), []);
   const postMat = useMemo(() => new THREE.MeshStandardMaterial({ color: "#475569", roughness: 0.8 }), []);
+  const beamGeo = useMemo(beamGeometry, []);
+  const beamMat = useMemo(
+    () =>
+      new THREE.MeshBasicMaterial({
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.5,
+        
+        depthWrite: false,
+        side: THREE.DoubleSide,
+        fog: false,
+      }),
+    []
+  );
   const labelMats = useMemo(
     () =>
       ITENS.map(
@@ -102,46 +124,20 @@ export function ItemField({
       plane.dispose();
       postGeo.dispose();
       postMat.dispose();
+      beamGeo.dispose();
+      beamMat.dispose();
       labelMats.forEach((m) => m.dispose());
     },
-    [geos, itemMat, plane, postGeo, postMat, labelMats]
+    [geos, itemMat, plane, postGeo, postMat, beamGeo, beamMat, labelMats]
   );
 
-  useFrame((state, delta) => {
-    const dt = Math.min(delta, 0.05);
+  useFrame((state) => {
     if (!playing || (RESORT_MAP_GLB && !isTerrainReady())) return;
-
     const p = physicsRef.current;
-    if (lastScroll.current == null || p.worldScroll < lastScroll.current - 40) {
-      pool.reset(p.worldScroll); // nova run / teleférico
-    }
-    lastScroll.current = p.worldScroll;
-
+    const spots = getMapSpots();
+    const mission = useMissionState.getState();
+    const { spotItens, pegos } = mission;
     const ima = useSnowboardProgress.getState().melhorias.ima;
-    const picks = pool.update(
-      dt,
-      p.playerX,
-      p.worldScroll,
-      p.airborne ? p.airHeight : 0,
-      CHEGADA_SCROLL - 10,
-      PICKUP_RADIUS + ima * 0.35
-    );
-    for (const pk of picks) {
-      const item = ITENS[pk.item]!;
-      const { fases, registrar } = useMissionState.getState();
-      const f = fases[faseEm(fases, pk.scroll)];
-      const ok = f?.tipo === "coleta" && item.cat === f.alvo;
-      const pts = useSnowboardState.getState().pontuar(ok ? PONTOS.certo : PONTOS.errado, ok);
-      registrar(item.id, ok);
-      emitBurst(pk.x, pk.y + 1, -pk.scroll, ok);
-      if (ok) sfx.certo();
-      else {
-        sfx.errado();
-        p.shakeBoost = Math.max(p.shakeBoost, 0.8);
-      }
-      tmp.v.set(pk.x, pk.y + 3, -pk.scroll).project(camera);
-      emitPickupPopup({ sx: (tmp.v.x + 1) / 2, sy: (1 - tmp.v.y) / 2, xp: pts, label: item.nome });
-    }
 
     // Placas e etiquetas viradas pra câmera (só yaw)
     camera.getWorldDirection(tmp.dir);
@@ -150,61 +146,99 @@ export function ItemField({
     hwCounts.fill(0);
     labelCounts.fill(0);
     let postCount = 0;
+    let beamCount = 0;
+    let visible = 0;
+    let rumoDist = Infinity;
+    let rumo: { lado: number; dist: number; tipo: string } | null = null;
     const t = state.clock.elapsedTime;
-    for (let i = 0; i < pool.slots.length; i++) {
-      const s = pool.slots[i]!;
-      if (!s.active) continue;
-      const it = ITENS[s.item]!;
-      const grow = Math.min(1, s.age / 0.3);
-      const pop = Math.max(0.001, grow * (1 + Math.sin(grow * Math.PI) * 0.25));
-      const bob = Math.sin(t * 3 + i) * 0.12;
-      const label = labels.current[s.item];
 
+    for (let i = 0; i < spots.length; i++) {
+      const sp = spots[i]!;
+      if (sp.scroll < p.worldScroll - VIEW_BEHIND) continue;
+      if (sp.scroll > p.worldScroll + VIEW_AHEAD) break;
+      const itemIdx = spotItens[i];
+      if (itemIdx == null || pegos[i]) continue;
+      const it = ITENS[itemIdx]!;
+
+      // Coleta
+      if (alcancou(sp, p.playerX, p.playerY, p.worldScroll, ima * 0.35)) {
+        mission.pegar(i);
+        const { fases, registrar } = useMissionState.getState();
+        const f = fases[faseEm(fases, sp.scroll)];
+        const ok = f?.tipo === "coleta" && it.cat === f.alvo;
+        // Ponto difícil vale mais: ar/pipe/trilho exigem manobra
+        const base = ok ? PONTOS.certo * (sp.kind === "chao" ? 1 : 1.5) : PONTOS.errado;
+        const pts = useSnowboardState.getState().pontuar(Math.round(base), ok);
+        registrar(it.id, ok);
+        emitBurst(sp.x, sp.y, -sp.scroll, ok, sp.kind !== "chao");
+        if (ok) sfx.certo();
+        else {
+          sfx.errado();
+          p.shakeBoost = Math.max(p.shakeBoost, 0.8);
+        }
+        tmp.v.set(sp.x, sp.y + 2, -sp.scroll).project(camera);
+        emitPickupPopup({ sx: (tmp.v.x + 1) / 2, sy: (1 - tmp.v.y) / 2, xp: pts, label: it.nome });
+        continue;
+      }
+
+      const dx = sp.x - p.playerX;
+      const ds = sp.scroll - p.worldScroll;
+      const dist = Math.hypot(dx, ds);
+      if (ds > -4 && dist < rumoDist) {
+        rumoDist = dist;
+        const rel = Math.atan2(dx, ds) - p.yaw;
+        const a = Math.atan2(Math.sin(rel), Math.cos(rel));
+        rumo = { lado: a > 0.3 ? 1 : a < -0.3 ? -1 : 0, dist: Math.round(dist), tipo: sp.kind };
+      }
+
+      if (visible++ >= MAX_VISIBLE) continue;
+      const bob = Math.sin(t * 2.6 + i) * 0.15;
+      const label = refs.labels[itemIdx];
       if (it.mesh) {
-        const mesh = hw.current[MESH_INDEX[it.mesh]];
+        const mesh = refs.hw[MESH_INDEX[it.mesh]];
         if (mesh) {
-          tmp.p.set(s.x, s.y + 0.35 + bob, -s.scroll);
+          tmp.p.set(sp.x, sp.y - 0.55 + bob, -sp.scroll);
           tmp.q.setFromEuler(tmp.e.set(0, t * 1.4 + i, 0));
-          tmp.s.setScalar(pop * ITEM_SCALE);
+          tmp.s.setScalar(ITEM_SCALE);
           mesh.setMatrixAt(hwCounts[MESH_INDEX[it.mesh]]!++, tmp.m.compose(tmp.p, tmp.q, tmp.s));
         }
         if (label) {
-          tmp.p.set(s.x, s.y + 3.6 + bob, -s.scroll);
-          tmp.s.set(LABEL_ASPECT.tag * 1.0 * pop, 1.0 * pop, 1);
-          label.setMatrixAt(labelCounts[s.item]!++, tmp.m.compose(tmp.p, tmp.face, tmp.s));
+          tmp.p.set(sp.x, sp.y + 1.9 + bob, -sp.scroll);
+          tmp.s.set(LABEL_ASPECT.tag, 1, 1);
+          label.setMatrixAt(labelCounts[itemIdx]!++, tmp.m.compose(tmp.p, tmp.face, tmp.s));
         }
       } else {
-        // Software: placa num poste
         if (label) {
-          tmp.p.set(s.x, s.y + 2.9 + bob * 0.5, -s.scroll);
-          tmp.s.set(LABEL_ASPECT.placa * 1.7 * pop, 1.7 * pop, 1);
-          label.setMatrixAt(labelCounts[s.item]!++, tmp.m.compose(tmp.p, tmp.face, tmp.s));
+          tmp.p.set(sp.x, sp.y + 0.5 + bob * 0.5, -sp.scroll);
+          tmp.s.set(LABEL_ASPECT.placa * 1.6, 1.6, 1);
+          label.setMatrixAt(labelCounts[itemIdx]!++, tmp.m.compose(tmp.p, tmp.face, tmp.s));
         }
-        if (posts.current) {
-          tmp.p.set(s.x, s.y - 0.2, -s.scroll);
+        if (sp.kind === "chao" && refs.posts) {
+          tmp.p.set(sp.x, sp.y - 1.2, -sp.scroll);
           tmp.q.identity();
-          tmp.s.set(pop, 2.4 * pop, pop);
-          posts.current.setMatrixAt(postCount++, tmp.m.compose(tmp.p, tmp.q, tmp.s));
+          tmp.s.set(1, 1.0, 1);
+          refs.posts.setMatrixAt(postCount++, tmp.m.compose(tmp.p, tmp.q, tmp.s));
         }
       }
+      if (dist > BEAM_MIN_DIST && refs.beams) {
+        tmp.p.set(sp.x, sp.y - 1, -sp.scroll);
+        tmp.q.identity();
+        tmp.s.setScalar(1 + Math.min(2, dist / 120));
+        refs.beams.setMatrixAt(beamCount++, tmp.m.compose(tmp.p, tmp.q, tmp.s));
+      }
     }
-    hw.current.forEach((m, k) => {
+    mission.setRumo(rumo);
+
+    const flush = (m: THREE.InstancedMesh | null, n: number) => {
       if (!m) return;
-      m.count = hwCounts[k]!;
-      m.visible = m.count > 0; // instanced vazio ainda vira draw call
+      m.count = n;
+      m.visible = n > 0; // instanced vazio ainda vira draw call
       m.instanceMatrix.needsUpdate = true;
-    });
-    labels.current.forEach((m, k) => {
-      if (!m) return;
-      m.count = labelCounts[k]!;
-      m.visible = m.count > 0;
-      m.instanceMatrix.needsUpdate = true;
-    });
-    if (posts.current) {
-      posts.current.count = postCount;
-      posts.current.visible = postCount > 0;
-      posts.current.instanceMatrix.needsUpdate = true;
-    }
+    };
+    refs.hw.forEach((m, k) => flush(m, hwCounts[k]!));
+    refs.labels.forEach((m, k) => flush(m, labelCounts[k]!));
+    flush(refs.posts, postCount);
+    flush(refs.beams, beamCount);
   });
 
   return (
@@ -213,9 +247,9 @@ export function ItemField({
         <instancedMesh
           key={MESHES[k]}
           ref={(m) => {
-            hw.current[k] = m;
+            refs.hw[k] = m;
           }}
-          args={[g, itemMat, POOL_SIZE]}
+          args={[g, itemMat, MAX_VISIBLE]}
           count={0}
           frustumCulled={false}
           castShadow
@@ -225,15 +259,32 @@ export function ItemField({
         <instancedMesh
           key={ITENS[k]!.id}
           ref={(m) => {
-            labels.current[k] = m;
+            refs.labels[k] = m;
           }}
-          args={[plane, mat, POOL_SIZE]}
+          args={[plane, mat, MAX_VISIBLE]}
           count={0}
           frustumCulled={false}
           renderOrder={4}
         />
       ))}
-      <instancedMesh ref={posts} args={[postGeo, postMat, POOL_SIZE]} count={0} frustumCulled={false} castShadow />
+      <instancedMesh
+        ref={(m) => {
+          refs.posts = m;
+        }}
+        args={[postGeo, postMat, MAX_VISIBLE]}
+        count={0}
+        frustumCulled={false}
+        castShadow
+      />
+      <instancedMesh
+        ref={(m) => {
+          refs.beams = m;
+        }}
+        args={[beamGeo, beamMat, MAX_VISIBLE]}
+        count={0}
+        frustumCulled={false}
+        renderOrder={3}
+      />
     </>
   );
 }

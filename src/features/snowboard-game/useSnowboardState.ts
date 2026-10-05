@@ -89,6 +89,8 @@ interface GameState {
   /** Aviso de perigo (avalanche) no HUD */
   hazardBanner: string | null;
   setHazardBanner: (msg: string | null) => void;
+  /** Soterrado pela avalanche (tela de neve + renascendo) */
+  soterrado: boolean;
   setGameMode: (mode: SnowboardGameMode) => void;
   setLineId: (line: SnowboardLineId) => void;
   startGame: () => void;
@@ -232,6 +234,7 @@ export const useSnowboardState = create<GameState>((set, get) => ({
   grinding: false,
   inHalfpipe: false,
   hazardBanner: null,
+  soterrado: false,
 
   setGameMode: (mode) =>
     set({ gameMode: SANDBOX_OPEN ? "freeride" : mode }),
@@ -274,6 +277,7 @@ export const useSnowboardState = create<GameState>((set, get) => ({
       grinding: false,
       inHalfpipe: false,
       hazardBanner: null,
+      soterrado: false,
     });
   },
 
@@ -321,6 +325,7 @@ export const useSnowboardState = create<GameState>((set, get) => ({
       grinding: false,
       inHalfpipe: false,
       hazardBanner: null,
+      soterrado: false,
     });
   },
 

@@ -59,7 +59,7 @@ Atualizado: 2026-09-07
 - Fonte editável: `public/models/environment/glacier/MapRoot_Resort.blend`
 - Raycast só no `BLOCK_MountainDeck`; props mantêm materiais do Blender
 - Waypoints em `config/routeWaypoints.ts` (orientação; sem pontuação)
-- Céu HDRI CC0 Poly Haven em `public/textures/sky/explore-sky.hdr`
+- Céu procedural (`components/RealSky.tsx`): gradiente + sol + nuvens; IBL gerado do próprio céu
 - Sem pontos / km/h / meta; HUD = Sair + próximo marco
 - Sem LobbyPreview3D no sandbox (1 Canvas só)
 - `GlacierDressing` permanece off (kit procedural ≠ composição Blender)

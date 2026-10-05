@@ -24,6 +24,7 @@ import {
   registerPropCollider,
   registerPropCollidersFromObject3D,
 } from "../lib/propColliders";
+import { setMapSpots, type MapSpot } from "../lib/mapSpots";
 import {
   registerMapGrindFromObject3D,
   clearMapGrindRails,
@@ -136,6 +137,20 @@ function registerExtraColliders(inner: THREE.Object3D) {
   });
 }
 
+/** Pontos de itens (`MAP_SPOTS`): [tipo, blenderX, blenderY, z]. */
+function registerSpots(inner: THREE.Object3D) {
+  const raw = inner.getObjectByName("MAP_SPOTS")?.userData?.spots;
+  if (typeof raw !== "string") return setMapSpots([]);
+  const list = JSON.parse(raw) as [MapSpot["kind"], number, number, number][];
+  const v = new THREE.Vector3();
+  setMapSpots(
+    list.map(([kind, bx, by, bz]) => {
+      inner.localToWorld(v.set(bx, bz, -by));
+      return { kind, x: v.x, y: v.y, scroll: -v.z };
+    })
+  );
+}
+
 function ResortMapInner() {
   const gltf = useGLTF(RESORT_MAP_GLB_PATH);
   const registered = useRef<THREE.Mesh[]>([]);
@@ -207,6 +222,18 @@ function ResortMapInner() {
         });
         mesh.castShadow = !far;
         mesh.geometry.computeBoundingSphere();
+        return;
+      }
+
+      // Cristais da caverna: sem luz (brilham no escuro do túnel)
+      if (/_Glow/.test(mesh.name)) {
+        mesh.material = new THREE.MeshBasicMaterial({
+          vertexColors: true,
+          color: new THREE.Color(1.8, 1.8, 1.8),
+          toneMapped: false,
+        });
+        mesh.castShadow = false;
+        mesh.receiveShadow = false;
         return;
       }
 
@@ -289,6 +316,7 @@ function ResortMapInner() {
     if (wrapRef.current) {
       registerPropCollidersFromObject3D(wrapRef.current);
       registerExtraColliders(inner);
+      registerSpots(inner);
       registerMapGrindFromObject3D(wrapRef.current);
     }
     return () => {
@@ -296,6 +324,7 @@ function ResortMapInner() {
       registered.current = [];
       clearPropColliders();
       clearMapGrindRails();
+      setMapSpots([]);
     };
   }, [inner]);
 

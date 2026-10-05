@@ -4,6 +4,38 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-10-05] — Avatares Gossip Girl, Informática Avançada em provas reais, fases manuais no campeonato
+- **O que foi alterado:**
+  - **Avatares:** nova biblioteca `packages/gossip-girl-avatars` (15 personagens, imagens da wiki do Fandom), no mesmo padrão das outras. Entra em "Séries / Filmes" no `AvatarPicker`.
+  - **Informática Avançada:** `scripts/pack-revisao-trilha.mjs avancada` gera `supabase/migrations/20261005110000_informatica_avancada_provas.sql`, com 475 questões de provas reais em 95 lições e 10 módulos ("Questões de provas reais"). A origem fica no enunciado, por exemplo "(CESPE · DPU 2016)", e cada lição leva o nome do tópico mais frequente nela. Ficaram fora as 53 marcadas como `desatualizada` e 2 que sobravam para fechar lições de 5. **Ainda não aplicada no banco**: a CLI está sem permissão (403).
+  - **Avançada liberada em duelo, sala personalizada, dinâmica e campeonato** (`20261005120000_avancada_em_duelos.sql`): as funções aceitam a trilha mesmo com `ativo = false`, e o duelo não exige mais a Fase 1 concluída. No app, `trilhasDueloDisponiveis()` sempre inclui a avançada.
+  - **Campeonato:** a próxima fase não abre mais sozinha. Quando uma rodada termina, todos veem o aviso "🏁 Oitavas de final finalizadas!" com quem passou e a chave completa. O professor clica em "▶ Iniciar Quartas de final" (ou na próxima rodada dos grupos) e os outros veem "Aguardando o professor iniciar…".
+
+## [2026-10-04] — Dinâmica em times e mini campeonato da turma
+- **O que foi alterado:**
+  - **Dinâmica ao vivo:** formato da rodada (todos contra todos, 2 vs 2, 3 vs 3 ou 6 vs 6). Os times são sorteados e equilibrados quando o professor começa, e quem entra depois vai para o time menor. Placar dos times (normalizado se um time tem 1 a menos), selo "Você está no Time N" e "Time campeão" no fim. SQL em `supabase/migrations/20261004100000_dinamica_times.sql`.
+  - **Campeonato** (`/pratica/campeonato`, `supabase/migrations/20261004110000_campeonato.sql`): equipes solo, dupla, trio, quarteto ou sexteto, mata-mata ou grupos + mata-mata, matérias, nível, perguntas por confronto e tempo. Inscrição por código, sorteio de equipes e chave automática: grupos (todos contra todos, vitória 3 e empate 1, passam 2) e depois 16avos, oitavas, quartas, semi e final, com folga para os cabeças de chave. Os dois lados respondem as mesmas perguntas. O servidor pontua e fecha o confronto quando todos respondem ou o prazo vence. O desempate no mata-mata vai por pontos, depois acertos, depois tempo.
+  - **Chave ao vivo** para professor, jogadores e espectadores. Mostra as tabelas dos grupos, as colunas do mata-mata com "A definir", confrontos ao vivo, os finalizados ("Equipe 3 passou") e "Aguardando N confrontos terminarem para definir o próximo chaveamento…".
+  - A lógica da chave está em `src/lib/campeonato/chave.ts`, com testes em `tests/unit/campeonato-chave.test.ts` e `campeonato-chave-view.test.tsx`.
+  - **Assistir ao vivo** (`campeonato_assistir`, `20261005100000_campeonato_assistir.sql`): abas para trocar entre os confrontos em andamento e cartões da chave clicáveis. Mostra placar, em que pergunta cada jogador está e ✔/✖ de cada resposta. A alternativa marcada e o gabarito só aparecem no fim do confronto.
+  - **Abertura "VS"** (`VersusIntro`): card de luta com avatares das equipes, corte diagonal azul × vermelho, clarão, VS com tremida e contagem 3·2·1·VALENDO! para quem vai jogar. Quem assiste vê todos os confrontos da rodada nova em sequência. Tem botão Pular e respeita a configuração de reduzir movimento.
+- **Impacto no Sistema:** as migrations já foram aplicadas no banco ao vivo. As rodadas são abertas pelo app do professor, então a tela dele precisa ficar aberta durante o campeonato.
+
+## [2026-10-02] — Info Ice: circuito radical, descida fluida, avalanche que soterra
+- **O que foi alterado:**
+  - **Fluidez:** a física não faz mais raycast nas faces do terreno. `lib/terrainRaycast.ts` monta um campo de alturas dos tiles do deck e amostra com Catmull-Rom bicúbico (altura e inclinação contínuas). O raycast fica só nas estruturas (rampas, halfpipe) sob o rider. O grão fino de ruído do mapa caiu de 0,55 para 0,18.
+  - **Mapa v2** (`scripts/gen_descida_longa_blender.py`): mega-saltos na face de 30°, halfpipe construído, caverna de gelo com cristais que brilham, penhasco com cornija, linha de trilhos longos, estradas reposicionadas e placas de cada área. O GLB exporta `MAP_SPOTS`, com 55 pontos de itens.
+  - **Itens por exploração:** `ItemField` usa os pontos fixos (`lib/mapSpots.ts`) no lugar do fluxo aleatório. O ponto exige a manobra: no ar (salto), no trilho (grind), na parede do halfpipe ou fora da pista. Feixe de luz de longe e bússola no HUD ("item a 30 m · salte para pegar"). As fases seguem as zonas do mapa (`ZONAS_MAPA`) e `distribuirItens` define a meta. `lib/peripherals.ts` foi removido.
+  - **Avalanche:** solta depois de 400 m e começa 220 m atrás. Quando alcança, o rider é soterrado (rola na onda, afunda, tela de neve) e renasce 3 s depois, com −80 pts.
+  - **Céu e luz:** `RealSky` procedural (gradiente, sol na direção da luz, nuvens) com IBL gerado do próprio céu. O HDRI de 5,4 MB foi removido. Névoa azulada e mais leve, e o hemisfério rebate a luz clara da neve.
+  - **Correções:** trilhos registravam só 1 de 6 (dedupe pelo nome do pai do GLB). A altura do grind agora acompanha a encosta. A fumaça de erro saía em quadrados.
+- **Por que foi alterado:** pedido de descida sem "degraus", itens que exigem manobra e exploração em vez de passar por cima, avalanche com morte e renascimento, e mapa mais radical.
+- **Impacto no Sistema:** o GLB `descida-longa.glb` foi regenerado. Sondas de dev novas: `__INFO_ICE_STEP`, `__INFO_ICE_P`, `__INFO_ICE_GROUND`, `__INFO_ICE_SPOTS`.
+
+## [2026-10-02] — Tag da matéria nas questões, dinâmica da turma, Ranqueada
+- **O que foi alterado:** toda questão mostra a tag da matéria nas cores do programa (`TrilhaTag`). Dinâmica do professor (quiz ao vivo com código, pódio, apelidos e tempo por pergunta), em `supabase/migrations/20261002100000_*` e `20261002110000_*`. "Competição" virou "Ranqueada". Tutoriais viraram um popup só. "Desafiar" no perfil abre direto a configuração do duelo. As alternativas não reembaralham mais a cada atualização. Corrigido o envio de avisos do painel (`20261002120000_*`).
+- **Impacto no Sistema:** as migrations já foram aplicadas no banco ao vivo.
+
 ## [2026-09-30] — Atalhos do Word em português
 - **O que foi alterado:** no banco, negrito deixou de aceitar Ctrl+B. Nas questões Q6, Q7, Q21, Q22, Q36, Q37 e Q113 a única resposta de negrito passou a ser Ctrl+N. A Q191 (verdadeiro/falso) passou a ser falsa. A Q110 continua com Ctrl+B como salvar; a explicação agora diz que F12 abre Salvar como. SQL em `supabase/migrations/20260930180000_word_atalhos_ptbr.sql`. Catálogo em `docs/catalogo-questoes/parts/word.txt` e `docs/TODAS_QUESTOES.txt`.
 - **Por que foi alterado:** no Word em português, negrito é Ctrl+N, itálico é Ctrl+I, sublinhado é Ctrl+S e Ctrl+B salva. Ctrl+T seleciona tudo e F12 abre Salvar como.

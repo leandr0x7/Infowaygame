@@ -13,7 +13,6 @@ import {
   type TrilhaDueloOption,
 } from "@/types/arena-duelo";
 import { textoResultadoAposta } from "@/lib/gamification/duelo-aposta";
-import { useFase1Unlock } from "@/hooks/useFase1Unlock";
 import type { DueloResultData, TrilhaDueloSlug } from "@/types/arena-duelo";
 import {
   ArenaRoundReview,
@@ -47,8 +46,7 @@ export function ArenaDueloResult({
 }: ArenaDueloResultProps) {
   const [passo, setPasso] = useState<"idle" | "assunto" | "nivel">("idle");
   const [trilhaSel, setTrilhaSel] = useState<TrilhaDueloOption | null>(null);
-  const { unlocked: fase1Ok } = useFase1Unlock();
-  const trilhas = trilhasDueloDisponiveis(fase1Ok);
+  const trilhas = trilhasDueloDisponiveis();
   const podeRevanche = Boolean(onRevanche && result.oponente_id);
   const aposta = textoResultadoAposta({
     apostaPa: result.aposta_pa ?? 0,

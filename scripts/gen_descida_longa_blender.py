@@ -80,12 +80,34 @@ def win(t, a, b, fade=0.02):
     return u * u * (3 - 2 * u)
 
 
+def smooth01(u):
+    u = min(1.0, max(0.0, u))
+    return u * u * (3 - 2 * u)
+
+
+# Penhasco com cornija na mata íngreme (Blender +X = esquerda da tela)
+CLIFF_S = 2830.0
+CLIFF_X = (30.0, 70.0)
+
+
+def cliff(x, s):
+    if s < CLIFF_S - 12 or s > CLIFF_S + 70:
+        return 0.0
+    wx = smooth01((x - CLIFF_X[0] + 6) / 6) * smooth01((CLIFF_X[1] + 6 - x) / 6)
+    if wx <= 0:
+        return 0.0
+    lip = 0.9 * math.exp(-((s - CLIFF_S + 2.5) / 2.2) ** 2)
+    drop = 6.0 * smooth01((s - CLIFF_S) / 3.0) * (1 - smooth01((s - CLIFF_S - 12) / 55))
+    return wx * (lip - drop)
+
+
 def raw_height(x, s):
     t = s / RUN_LEN
     h = base_h(s)
     calm = 1.0 - max(win(t, 0, 0.03), win(t, 0.935, 1.0))
     h += noise.noise(Vector((x / 55, s / 55, 0.3))) * 3.2 * calm
-    h += noise.noise(Vector((x / 14, s / 14, 5.1))) * 0.55 * calm
+    # Grão fino baixo: em velocidade cada calombo de 14u vira um "degrau"
+    h += noise.noise(Vector((x / 14, s / 14, 5.1))) * 0.18 * calm
     # Ondulações (rollers) diagonais
     roll = win(t, 0.13, 0.21) + win(t, 0.67, 0.75)
     h += math.sin((s + 0.35 * x) / 26 * 2 * math.pi) * 1.5 * roll
@@ -93,8 +115,9 @@ def raw_height(x, s):
     h -= 13 * math.exp(-((x + 85) / 32) ** 2) * win(t, 0.12, 0.22, 0.03)
     # Crista na face íngreme
     h += 9 * math.exp(-((x - 62) / 13) ** 2) * win(t, 0.30, 0.38)
-    # Canal (halfpipe natural)
-    h -= 8 * math.exp(-(x / 20) ** 2) * win(t, 0.55, 0.65, 0.025)
+    # Canal raso onde o halfpipe é construído
+    h -= 4 * math.exp(-(x / 22) ** 2) * win(t, 0.55, 0.65, 0.025)
+    h += cliff(x, s)
     # Paredes do vale: mantém o rider na montanha sem parede invisível
     d = abs(x)
     if d > 110:
@@ -103,14 +126,13 @@ def raw_height(x, s):
 
 
 # Lombadas transversais: com velocidade o rider decola sozinho (física de voo)
-LOMBADAS = [220, 290, 360, 2960, 3030]
+LOMBADAS = [220, 290, 360, 2470, 2510]
 
 # Estradas de neve (caminho de snowcat): pernas em zigue-zague cruzando a encosta.
 # Rota alternativa mais plana; a borda de baixo vira um mini-salto.
 ESTRADAS = [
     [(100, 455), (-100, 560), (100, 665)],
-    [(100, 1020), (-100, 1100), (100, 1180), (-100, 1260)],
-    [(-100, 1900), (100, 1990), (-100, 2080)],
+    [(100, 2560), (-100, 2640), (100, 2720)],
 ]
 ROAD_W = 9.0
 ROAD_BLEND = 6.0
@@ -346,8 +368,28 @@ def trilha_x(s):
 TRILHA_T = (0.22, 0.30)
 
 
+# Estruturas do circuito radical (Blender x, s)
+MEGA_S = [1085.0, 1160.0, 1235.0]
+PIPE_S = (1890.0, 2190.0)
+CAVE_X, CAVE_S = 50.0, (1570.0, 1690.0)
+RAILS = [(-5.0, 2925.0, 22.0), (5.0, 2965.0, 22.0), (0.0, 3012.0, 26.0)]
+
+
+def zona_livre(x, s):
+    """Sem árvores/pedras: caverna, penhasco, halfpipe e linha de trilhos."""
+    if CAVE_S[0] - 30 < s < CAVE_S[1] + 20 and abs(x - CAVE_X) < 14:
+        return True
+    if CLIFF_S - 50 < s < CLIFF_S + 70 and CLIFF_X[0] - 8 < x < CLIFF_X[1] + 8:
+        return True
+    if PIPE_S[0] - 20 < s < PIPE_S[1] + 20 and abs(x) < 26:
+        return True
+    return 2900 < s < 3080 and abs(x) < 16
+
+
 def tree_density(x, t):
     s = t * RUN_LEN
+    if zona_livre(x, s):
+        return 0.0
     if road_at(x, s)[0] > 0.15:
         return 0.0  # estrada limpa
     if TRILHA_T[0] < t < TRILHA_T[1] and 40 < x < 100:
@@ -383,7 +425,7 @@ for _ in range(260):
     x = side * random.uniform(CORRIDOR + 6, 175)
     if win(t, 0.30, 0.38) and random.random() < 0.5:
         x = random.uniform(40, 85)  # crista
-    if road_at(x, s)[0] > 0.05:
+    if road_at(x, s)[0] > 0.05 or zona_livre(x, s):
         continue
     rock(x, s, random.uniform(1.0, 3.2))
 
@@ -473,6 +515,16 @@ base_s = RUN_LEN * 0.958
 box(tile_for(base_s), LIFT_X, -base_s, height(LIFT_X, base_s) - 0.4, 12, 9, 5, hexc("#475569"), roof=hexc("#0f172a"))
 colliders.append(["Lodge", LIFT_X, -base_s, 6, 8])
 
+# ---- pontos de itens (a missão escolhe o que aparece em cada um)
+# [tipo, blenderX, blenderY, z absoluto]. ar = precisa pular; trilho = grind;
+# pipe = subir a parede; chao = chegar lá (caverna, trilha, estrada).
+SPOTS = []
+
+
+def spot(kind, x, s, above):
+    SPOTS.append([kind, round(x, 2), round(-s, 2), round(height(x, s) + above, 2)])
+
+
 # ---- rampas FÍSICAS: entram no raycast (nome *MountainDeck*), o rider sobe
 # nelas de verdade e decola no lábio pela física de voo (sem "boost" falso).
 KICK_COUNT = [0]
@@ -523,17 +575,203 @@ def rail_box(i, x, s):
 PARK_S = RUN_LEN * 0.455
 for x, ds in [(0, 0), (-9, 70), (9, 140), (0, 210), (-6, 280)]:
     kicker(x, PARK_S + ds, L=9.0, lip=2.2)
+    spot("ar", x, PARK_S + ds + 9 + 6, 3.4)
 for i, (x, ds) in enumerate([(7, 35), (-7, 105), (0, 245)]):
     rail_box(i + 1, x, PARK_S + ds)
+    spot("trilho", x, PARK_S + ds + 6, 0.7 + 1.3)
 
 # Linha de saltos pela descida inteira (fora do park, da vila e das estradas)
 for k, sj in enumerate(range(400, int(RUN_LEN * 0.9), 165)):
-    if PARK_S - 40 < sj < PARK_S + 330:
+    if PARK_S - 40 < sj < PARK_S + 330 or 1040 < sj < 1290:
+        continue
+    if PIPE_S[0] - 30 < sj < PIPE_S[1] + 10 or 2880 < sj < 3080:
         continue
     xj = (0, -13, 13, -6, 7)[k % 5]
     if road_at(xj, sj)[0] > 0 or road_at(xj, sj + 9)[0] > 0:
         continue
     kicker(xj, sj)
+    spot("ar", xj, sj + 8 + 3.5, 2.3)  # ápice do voo a ~15 u/s
+
+# ---- MEGA SALTOS: rampas grandes na face de 30° (lábio na horizontal → voo longo)
+for k, ms in enumerate(MEGA_S):
+    kicker(0.0, ms, L=12.0, W=9.0, lip=3.4)
+    # Dois itens no mesmo voo: no meio (alto) e de lado (escolha antes do lábio)
+    spot("ar", 0.0, ms + 12 + 9, 4.6)
+    spot("ar", (-3.5, 3.5, -3.5)[k], ms + 12 + 5, 3.9)
+
+
+# ---- HALFPIPE construído (paredes de neve sobre o canal), em blocos p/ raycast
+PIPE_R = 7.0
+PIPE_FLAT = 6.0
+PIPE_TOP_D = 12.6
+PIPE_DECK_D = 15.5
+PIPE_OUT_D = 19.5
+PIPE_H = PIPE_R - math.sqrt(PIPE_R ** 2 - (PIPE_TOP_D - PIPE_FLAT) ** 2)
+
+
+def pipe_profile(d):
+    if d <= PIPE_FLAT:
+        return 0.0
+    if d <= PIPE_TOP_D:
+        u = d - PIPE_FLAT
+        return PIPE_R - math.sqrt(max(0.0, PIPE_R ** 2 - u * u))
+    if d <= PIPE_DECK_D:
+        return PIPE_H
+    return PIPE_H * max(0.0, 1 - (d - PIPE_DECK_D) / (PIPE_OUT_D - PIPE_DECK_D))
+
+
+def _pipe_xs():
+    half = []
+    d = 0.0
+    while d < PIPE_FLAT:
+        half.append(d)
+        d += 2.0
+    d = PIPE_FLAT
+    while d < PIPE_TOP_D:
+        half.append(d)
+        d += 0.4
+    for d in (PIPE_TOP_D, PIPE_TOP_D + 1.0, PIPE_DECK_D, PIPE_DECK_D + 2.0, PIPE_OUT_D):
+        half.append(d)
+    half = sorted(set(round(v, 3) for v in half))
+    return [-v for v in reversed(half) if v > 0] + half
+
+
+PIPE_XS = _pipe_xs()
+COPING = hexc("#2563eb")
+
+
+def pipe_ramp(s):
+    a, b = PIPE_S
+    return smooth01((s - a) / 18) * smooth01((b - s) / 18)
+
+
+def halfpipe():
+    chunk = 30.0
+    s = PIPE_S[0]
+    n = 0
+    while s < PIPE_S[1] - 1e-3:
+        s_end = min(PIPE_S[1], s + chunk)
+        rows = []
+        ss = s
+        while ss <= s_end + 1e-3:
+            r = pipe_ramp(ss)
+            rows.append([(x, -ss, height(x, ss) + pipe_profile(abs(x)) * r + 0.05) for x in PIPE_XS])
+            ss += 2.0
+        g = Geo()
+        for a, b in zip(rows, rows[1:]):
+            for j in range(len(PIPE_XS) - 1):
+                g.face([a[j], a[j + 1], b[j + 1], b[j]], SNOW)
+        n += 1
+        g.build(f"BLOCK_MountainDeck_Pipe_{n:02d}", SNOW_MAT)
+        # Coping azul na borda das paredes (leitura)
+        for side in (-1, 1):
+            x = side * PIPE_TOP_D
+            for k in range(len(rows) - 1):
+                s0 = s + 2.0 * k
+                s1 = s0 + 2.0
+                r0, r1 = pipe_ramp(s0), pipe_ramp(s1)
+                if r0 < 0.6:
+                    continue
+                z0 = height(x, s0) + PIPE_H * r0 + 0.08
+                z1 = height(x, s1) + PIPE_H * r1 + 0.08
+                tile_for(s0).face([(x - 0.25, -s0, z0), (x + 0.25, -s0, z0), (x + 0.25, -s1, z1), (x - 0.25, -s1, z1)], COPING)
+        s = s_end
+
+
+halfpipe()
+for k, ps in enumerate(range(int(PIPE_S[0]) + 40, int(PIPE_S[1]) - 20, 45)):
+    side = 1 if k % 2 else -1
+    # Alto na parede (≈3 m): só chega quem sobe com velocidade
+    spot("pipe", side * 11.6, ps, pipe_profile(11.6) * pipe_ramp(ps) + 0.05 + 0.9)
+
+
+# ---- CAVERNA DE GELO (túnel visual + cristais que brilham; sem colisão no teto)
+ICE_A = hexc("#cfeaf8")
+ICE_B = hexc("#a9d8f0")
+ICE_IN = hexc("#7fc3e6")
+
+
+def caverna():
+    g = Geo()
+    glow = Geo()
+    n = 9
+    r_in, r_out = 6.5, 8.0
+    s = CAVE_S[0]
+    k = 0
+    while s < CAVE_S[1]:
+        s1 = s + 4.0
+        z0, z1 = height(CAVE_X, s) - 0.4, height(CAVE_X, s1) - 0.4
+
+        def arc(r, ss, z):
+            return [(CAVE_X + math.cos(math.pi * i / (n - 1)) * r, -ss, z + math.sin(math.pi * i / (n - 1)) * r) for i in range(n)]
+
+        a_in, b_in = arc(r_in, s, z0), arc(r_in, s1, z1)
+        a_out, b_out = arc(r_out, s, z0), arc(r_out, s1, z1)
+        for i in range(n - 1):
+            col = ICE_A if (i + k) % 2 else ICE_B
+            g.face([a_out[i], a_out[i + 1], b_out[i + 1], b_out[i]], col)
+            g.face([b_in[i], b_in[i + 1], a_in[i + 1], a_in[i]], ICE_IN)
+        if k == 0 or s1 >= CAVE_S[1]:
+            ends = (a_in, a_out) if k == 0 else (b_in, b_out)
+            for i in range(n - 1):
+                g.face([ends[0][i], ends[1][i], ends[1][i + 1], ends[0][i + 1]], ICE_A)
+        # Cristais nas paredes internas
+        if k % 2 == 0:
+            for side, cor in ((-1, hexc("#22d3ee")), (1, hexc("#a78bfa"))):
+                cx = CAVE_X + side * (r_in - 0.6)
+                cz = height(cx, s) + random.uniform(0.6, 3.2)
+                cone(glow, cx, -s - 2, cz, cz + random.uniform(0.9, 1.8), 0.35, 5, cor)
+        for side in (-1, 1):
+            colliders.append(["Rock", CAVE_X + side * 7.3, -s, 1.0, 6])
+        s = s1
+        k += 1
+    g.build("IceCave", PROPS_MAT)
+    glow.build("IceCave_Glow", PROPS_MAT)
+
+
+caverna()
+for cs in (CAVE_S[0] + 22, CAVE_S[0] + 60, CAVE_S[1] - 18):
+    spot("chao", CAVE_X, cs, 0.9)
+
+
+# ---- TRILHOS longos na reta final (grind = item)
+def rail_long(i, x, s, L):
+    g = Geo()
+    s1 = s + L
+    z0, z1 = height(x, s) + 0.95, height(x, s1) + 0.95
+    w = 0.09
+    for dx0, dx1 in ((-w, w),):
+        g.face([(x + dx0, -s, z0), (x + dx1, -s, z0), (x + dx1, -s1, z1), (x + dx0, -s1, z1)], hexc("#e2e8f0"))
+        for dx in (dx0, dx1):
+            g.face([(x + dx, -s, z0), (x + dx, -s1, z1), (x + dx, -s1, z1 - 0.12), (x + dx, -s, z0 - 0.12)], hexc("#94a3b8"))
+    g.build(f"RE_ParkRail_{i}", PROPS_MAT)
+    for k in range(int(L // 6) + 1):
+        ps = s + min(L, k * 6)
+        z = height(x, ps)
+        prism(tile_for(ps), x, -ps, z, z + 0.9, 0.08, 4, hexc("#475569"))
+
+
+for i, (rx, rs, rl) in enumerate(RAILS):
+    rail_long(i + 1, rx, rs, rl)
+    spot("trilho", rx, rs + rl * 0.55, 0.95 + 1.2)
+
+
+# ---- pontos de chão e ar espalhados pelos caminhos
+for (x0, s0), (x1, s1) in zip(ESTRADAS[0], ESTRADAS[0][1:]):
+    spot("chao", x0 * 0.92 + x1 * 0.08, s0 + (s1 - s0) * 0.08, 0.9)
+    spot("chao", (x0 + x1) / 2, (s0 + s1) / 2, 0.9)
+for (x0, s0), (x1, s1) in zip(ESTRADAS[1], ESTRADAS[1][1:]):
+    spot("chao", (x0 + x1) / 2, (s0 + s1) / 2, 0.9)
+    spot("chao", x1 * 0.92 + x0 * 0.08, s1 - (s1 - s0) * 0.08, 0.9)
+for ts in (790, 850, 910, 970):  # trilha da floresta
+    spot("chao", trilha_x(ts), ts, 0.9)
+for bs in (520, 680):  # fundo do bowl
+    spot("chao", -85.0, bs, 0.9)
+spot("ar", 50.0, CLIFF_S + 9, 2.2)  # no vazio do penhasco
+spot("chao", 50.0, CLIFF_S + 30, 0.9)
+for fx, fs in ((-38.0, 2700.0), (34.0, 2760.0), (-30.0, 2860.0)):  # entre as árvores
+    spot("chao", fx, fs, 0.9)
+
 
 # ---- estradas: marcas de esteira do snowcat + balizas nas bordas
 TREAD = hexc("#cdd8e6")
@@ -639,8 +877,12 @@ def placa(x, s, msg, cor, seta=0):
 
 
 placa(-28, 440, "ESTRADA", hexc("#2563eb"), seta=1)
-placa(28, 1000, "ESTRADA", hexc("#2563eb"), seta=1)
-placa(-28, 1880, "ESTRADA", hexc("#2563eb"), seta=-1)
+placa(28, 2545, "ESTRADA", hexc("#2563eb"), seta=1)
+placa(-26, MEGA_S[0] - 30, "MEGA SALTOS", hexc("#dc2626"))
+placa(26, CAVE_S[0] - 40, "CAVERNA", hexc("#0e7490"), seta=1)
+placa(-28, PIPE_S[0] - 25, "HALFPIPE", hexc("#7c3aed"))
+placa(24, CLIFF_S - 45, "PENHASCO", hexc("#b91c1c"), seta=1)
+placa(-22, 2890, "TRILHOS", hexc("#ca8a04"))
 placa(36, RUN_LEN * TRILHA_T[0] - 15, "TRILHA", hexc("#15803d"), seta=1)
 placa(-26, PARK_S - 25, "PARK", hexc("#7c3aed"))
 placa(-30, RUN_LEN * 0.94, "VILA", hexc("#b45309"))
@@ -679,6 +921,9 @@ for ti, g in enumerate(tiles):
 # ---- colisores como extras (o runtime converte para x/scroll)
 cols = bpy.data.objects.new("MAP_COLLIDERS", None)
 bpy.context.collection.objects.link(cols)
+spots_ob = bpy.data.objects.new("MAP_SPOTS", None)
+bpy.context.collection.objects.link(spots_ob)
+spots_ob["spots"] = json.dumps(SPOTS, separators=(",", ":"))
 cols["colliders"] = json.dumps(
     [[k, round(x, 2), round(y, 2), r, h] for k, x, y, r, h in colliders],
     separators=(",", ":"),
@@ -703,5 +948,5 @@ except TypeError:
     bpy.ops.export_scene.gltf(**export)
 
 faces = sum(len(o.data.polygons) for o in bpy.data.objects if o.type == "MESH")
-print(f"[map] top={TOP:.0f} tiles={n_tiles} colliders={len(colliders)} faces={faces}")
+print(f"[map] top={TOP:.0f} tiles={n_tiles} colliders={len(colliders)} spots={len(SPOTS)} faces={faces}")
 print("[map] wrote", GLB)
