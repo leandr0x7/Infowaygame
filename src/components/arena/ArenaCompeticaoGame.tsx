@@ -7,7 +7,6 @@ import { Play } from "@/lib/icons/game";
 import { createClient } from "@/lib/supabase/client";
 import { calcArenaPontos, safeArenaTempoMax } from "@/lib/gamification/arena-scoring";
 import { useArenaRanking } from "@/hooks/useArenaRanking";
-import { useProfile } from "@/hooks/useProfile";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { QuizQuestionRenderer } from "@/components/quiz/QuizQuestionRenderer";
@@ -33,17 +32,14 @@ import type { FaseArena, QuestaoCompetitiva } from "@/components/arena/arena-sha
 import {
   arenaCotaHoje,
   arenaRodadasEsgotadas,
-  formatArenaRodadasContador,
-} from "@/lib/gamification/arena-rodadas";
+  formatArenaRodadasContador, RANQUEADA_SEM_LIMITE } from "@/lib/gamification/arena-rodadas";
 
 export function ArenaCompeticaoGame() {
   const supabase = createClient();
   const router = useRouter();
   const { data: ranking, loading: rankingLoading, refresh: refreshRanking } =
     useArenaRanking();
-  const { profile } = useProfile();
-  const semLimiteRodadas =
-    profile?.role === "teacher" || profile?.role === "admin";
+  const semLimiteRodadas = RANQUEADA_SEM_LIMITE;
   const rodadasHoje = ranking?.partidas_hoje ?? 0;
   const rodadasCota = arenaCotaHoje(ranking);
   const rodadasEsgotadas = arenaRodadasEsgotadas(
@@ -632,7 +628,7 @@ export function ArenaCompeticaoGame() {
             onLeave={sairDaRodada}
             leaving={saindo}
             confirmLeave
-            confirmMessage="Cancelar a rodada agora? Você perderá 25 PA e esta tentativa conta no limite diário."
+            confirmMessage="Cancelar a rodada agora? Você perderá 25 PA."
           />
           <ArenaDueloCountdown variant="competicao" onComplete={handleCountdownComplete} />
         </div>
@@ -660,7 +656,7 @@ export function ArenaCompeticaoGame() {
               onLeave={sairDaRodada}
               leaving={saindo}
               confirmLeave
-              confirmMessage="Sair da rodada agora? Você perderá 25 PA e esta tentativa conta no limite diário."
+              confirmMessage="Sair da rodada agora? Você perderá 25 PA."
             />
             {erro && <p className="text-sm text-red-400 text-center">{erro}</p>}
           <div className="flex items-center justify-between gap-2">

@@ -1,5 +1,8 @@
 export const ARENA_RODADAS_POR_DIA = 3;
 
+/** Desde 06/10/2026 a Ranqueada não tem limite diário para ninguém. */
+export const RANQUEADA_SEM_LIMITE = true;
+
 export function arenaCotaHoje(
   ranking: { partidas_cota_hoje?: number } | null | undefined
 ): number {

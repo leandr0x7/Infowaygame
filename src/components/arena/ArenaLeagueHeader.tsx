@@ -3,13 +3,11 @@
 import { Card } from "@/components/ui/Card";
 import { PatenteBadge } from "@/components/gamification/PatenteBadge";
 import { getPatente, proximaPatente, DESAFIANTE_MIN_PA } from "@/lib/gamification/patentes";
-import { useProfile } from "@/hooks/useProfile";
 import type { ArenaRankingState } from "@/hooks/useArenaRanking";
 import {
   arenaCotaHoje,
   arenaRodadasEsgotadas,
-  formatArenaRodadasContador,
-} from "@/lib/gamification/arena-rodadas";
+  formatArenaRodadasContador, RANQUEADA_SEM_LIMITE } from "@/lib/gamification/arena-rodadas";
 
 interface ArenaLeagueHeaderProps {
   ranking: ArenaRankingState | null;
@@ -17,9 +15,7 @@ interface ArenaLeagueHeaderProps {
 }
 
 export function ArenaLeagueHeader({ ranking, loading }: ArenaLeagueHeaderProps) {
-  const { profile } = useProfile();
-  const semLimite =
-    profile?.role === "teacher" || profile?.role === "admin";
+  const semLimite = RANQUEADA_SEM_LIMITE;
 
   if (loading) {
     return (

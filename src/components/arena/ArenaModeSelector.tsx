@@ -1,5 +1,6 @@
 "use client";
 
+import { RANQUEADA_SEM_LIMITE } from "@/lib/gamification/arena-rodadas";
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -8,7 +9,6 @@ import { Dumbbell, Swords, Trophy, type AppIcon } from "@/lib/icons/game";
 import { PatenteIcon } from "@/components/gamification/PatenteIcon";
 import { getPatente } from "@/lib/gamification/patentes";
 import { springBounce } from "@/lib/motion/presets";
-import { useProfile } from "@/hooks/useProfile";
 
 export type ModoArena = "competicao" | "treino" | "duelo";
 
@@ -96,9 +96,7 @@ export function ArenaModeSelector({
   isTop3Global = false,
 }: ArenaModeSelectorProps) {
   const pathname = usePathname();
-  const { profile } = useProfile();
-  const semLimite =
-    profile?.role === "teacher" || profile?.role === "admin";
+  const semLimite = RANQUEADA_SEM_LIMITE;
   const onHub = pathname === "/pratica";
   const patente = getPatente(pontosTemporada, isTop3Global);
 
