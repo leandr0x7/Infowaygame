@@ -1,14 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { CheckCircle2, Crown, Users, XCircle } from "lucide-react";
+import { motion } from "framer-motion";
+import { CheckCircle2, Crown, Users } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { useProfile } from "@/hooks/useProfile";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { AvatarImage } from "@/components/profile/AvatarImage";
+import Link from "next/link";
 import { ArenaBackLink } from "@/components/arena/ArenaHub";
 import { CodigoInput, normalizarCodigo } from "@/components/arena/CodigoInput";
 import { QuizQuestionRenderer, type QuizAnswerPayload } from "@/components/quiz/QuizQuestionRenderer";
@@ -19,6 +20,8 @@ import {
   DUELO_NIVEIS,
   TRILHAS_DUELO_ESSENCIAIS,
   TRILHA_DUELO_AVANCADA,
+  AVISO_CONCURSO_SEM_BASICO,
+  concursoSemBasico,
   type DueloNivelFiltro,
 } from "@/types/arena-duelo";
 
@@ -32,6 +35,7 @@ interface Participante {
   time: number | null;
   pontos: number;
   acertos: number;
+  espectador?: boolean;
 }
 
 interface DinamicaPayload {
@@ -47,6 +51,9 @@ interface DinamicaPayload {
   agora: string;
   respondidas: number;
   sou_professor: boolean;
+  sou_espectador?: boolean;
+  /** Calculado no cliente: quantos entraram só para assistir. */
+  espectadores?: number;
   questao:
     | (Omit<QuestaoCompetitiva, "alternativas"> & {
         alternativas: { id: string; texto: string; ordem: number; correta: boolean | null }[];
@@ -87,7 +94,9 @@ function useDinamica() {
 
   const aplicar = useCallback((p: DinamicaPayload) => {
     offsetRef.current = Date.parse(p.agora) - Date.now();
-    setD(p);
+    // Quem só assiste não entra em ranking, times nem na contagem de respostas
+    const jogadores = p.participantes.filter((x) => !x.espectador);
+    setD({ ...p, participantes: jogadores, espectadores: p.participantes.length - jogadores.length });
   }, []);
 
   const rpc = useCallback(
@@ -159,6 +168,7 @@ function useDinamica() {
         },
         "Não foi possível criar."
       ),
+    espectar: (espectador: boolean) => d && run("espectar_dinamica", { p_id: d.id, p_espectador: espectador }, "Não foi possível mudar."),
     apelido: (apelido: string) => d && run("apelido_dinamica", { p_id: d.id, p_apelido: apelido }, "Não foi possível trocar o nome."),
     entrar: (codigo: string) => run("entrar_dinamica", { p_codigo: codigo }, "Não foi possível entrar."),
     avancar: () => d && run("avancar_dinamica", { p_id: d.id }, "Não foi possível avançar."),
@@ -204,10 +214,47 @@ function Enunciado({ q }: { q: NonNullable<DinamicaPayload["questao"]> }) {
   );
 }
 
-/** Barras de votos por alternativa (correta em verde quando revelada). */
+const TIPOS_ESCOLHA = ["multipla_escolha", "verdadeiro_falso", "complete_lacuna"];
+
+/** Questão de escolher alternativa: dá para mostrar votos por alternativa. */
+function ehEscolha(q: NonNullable<DinamicaPayload["questao"]>) {
+  return TIPOS_ESCOLHA.includes(q.tipo as string) && q.alternativas.length > 0;
+}
+
+/** Alternativas sem números: a tela do professor fica visível, então nada de pista durante a pergunta. */
+function AlternativasSemVotos({ q }: { q: NonNullable<DinamicaPayload["questao"]> }) {
+  if (!ehEscolha(q)) return null;
+  return (
+    <div className="space-y-2">
+      {q.alternativas.map((a, i) => (
+        <div key={a.id} className="flex items-center gap-2 rounded-xl border border-surface-border bg-surface-elevated/60 px-3 py-2 text-sm">
+          <span className="font-black text-muted">{LETRAS[i]}</span>
+          <span className="min-w-0 flex-1">{a.texto}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Só aparece no resultado: votos por alternativa (escolha) ou acertos/erros (demais tipos). Nunca nomes. */
 function VotosPorAlternativa({ d }: { d: DinamicaPayload }) {
   const q = d.questao;
-  if (!q || !d.stats) return null;
+  if (!q || !d.stats || d.status === "pergunta") return null;
+  if (!ehEscolha(q)) {
+    return (
+      <div className="grid grid-cols-3 gap-2 text-center text-xs">
+        <div className="rounded-lg bg-emerald-500/15 py-2">
+          <p className="text-2xl font-black text-emerald-400">{d.stats.acertos}</p>acertaram
+        </div>
+        <div className="rounded-lg bg-rose-500/15 py-2">
+          <p className="text-2xl font-black text-rose-400">{d.stats.erros}</p>erraram
+        </div>
+        <div className="rounded-lg bg-surface-elevated py-2">
+          <p className="text-2xl font-black">{d.stats.sem_resposta}</p>sem resposta
+        </div>
+      </div>
+    );
+  }
   const total = Math.max(1, d.stats.respostas);
   return (
     <div className="space-y-2">
@@ -218,37 +265,65 @@ function VotosPorAlternativa({ d }: { d: DinamicaPayload }) {
         return (
           <div
             key={a.id}
-            className={`relative overflow-hidden rounded-xl border px-3 py-2 ${
-              certa ? "border-emerald-400/60" : "border-surface-border"
-            }`}
+            className={`relative overflow-hidden rounded-xl border px-3 py-2 ${certa ? "border-emerald-400/60" : "border-surface-border"}`}
           >
-            <div
+            <motion.div
               className={`absolute inset-y-0 left-0 ${certa ? "bg-emerald-500/25" : "bg-accent/15"}`}
-              style={{ width: `${pct}%`, transition: "width .4s" }}
+              initial={{ width: 0 }}
+              animate={{ width: `${pct}%` }}
+              transition={{ duration: 0.7, ease: "easeOut" }}
             />
             <div className="relative flex items-center gap-2 text-sm">
               <span className="font-black text-muted">{LETRAS[i]}</span>
               <span className="min-w-0 flex-1">{a.texto}</span>
               {certa && <CheckCircle2 size={16} className="shrink-0 text-emerald-400" />}
-              <span className="shrink-0 font-bold tabular-nums">
-                {n} · {pct}%
-              </span>
+              <span className="shrink-0 text-base font-black tabular-nums">{n}</span>
             </div>
           </div>
         );
       })}
-      <div className="grid grid-cols-3 gap-2 text-center text-xs">
-        <div className="rounded-lg bg-emerald-500/15 py-1.5">
-          <p className="text-lg font-black text-emerald-400">{d.stats.acertos}</p>acertaram
-        </div>
-        <div className="rounded-lg bg-rose-500/15 py-1.5">
-          <p className="text-lg font-black text-rose-400">{d.stats.erros}</p>erraram
-        </div>
-        <div className="rounded-lg bg-surface-elevated py-1.5">
-          <p className="text-lg font-black">{d.stats.sem_resposta}</p>sem resposta
-        </div>
-      </div>
     </div>
+  );
+}
+
+/** Texto da resposta certa (só existe depois que o resultado é revelado). */
+function textoCorreta(q: NonNullable<DinamicaPayload["questao"]>): string | null {
+  if ((q.tipo as string) === "ordenacao_blocos") {
+    return [...q.alternativas].sort((x, y) => x.ordem - y.ordem).map((a) => a.texto).join(" → ");
+  }
+  const certas = q.alternativas.filter((a) => a.correta === true);
+  return certas.length ? certas.map((a) => a.texto).join(" · ") : null;
+}
+
+/** Animação do resultado do jogador: acertou/errou e qual era a resposta certa. */
+function ResultadoAnimado({ ok, semResposta, pontos, q }: { ok: boolean; semResposta: boolean; pontos?: number; q: NonNullable<DinamicaPayload["questao"]> }) {
+  const certa = textoCorreta(q);
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.7 }}
+      animate={ok ? { opacity: 1, scale: 1 } : { opacity: 1, scale: 1, x: [0, -10, 10, -8, 8, 0] }}
+      transition={{ type: "spring", stiffness: 260, damping: 14 }}
+      className={`space-y-2 rounded-2xl border-2 px-4 py-6 text-center ${
+        ok ? "border-emerald-400/60 bg-emerald-500/15 shadow-[0_0_30px_rgba(52,211,153,0.35)]" : "border-rose-400/60 bg-rose-500/15"
+      }`}
+    >
+      <motion.p
+        className="text-6xl"
+        initial={{ scale: 0, rotate: -40 }}
+        animate={{ scale: 1, rotate: 0 }}
+        transition={{ type: "spring", stiffness: 300, damping: 10, delay: 0.15 }}
+      >
+        {ok ? "🎉" : semResposta ? "⏰" : "😅"}
+      </motion.p>
+      <p className="text-2xl font-black">{ok ? "Você acertou!" : semResposta ? "Tempo esgotado" : "Não foi dessa vez"}</p>
+      {pontos !== undefined && ok && <p className="text-sm font-bold text-emerald-300">+{pontos} pts</p>}
+      {certa && (
+        <div className="mx-auto max-w-sm rounded-xl bg-black/25 px-3 py-2 text-sm">
+          <p className="text-[10px] font-black uppercase tracking-wider text-muted">Resposta correta</p>
+          <p className="font-bold text-emerald-300">{certa}</p>
+        </div>
+      )}
+    </motion.div>
   );
 }
 
@@ -269,6 +344,7 @@ function ListaParticipantes({ d, meuId }: { d: DinamicaPayload; meuId?: string }
     <Card className="space-y-2">
       <p className="flex items-center gap-1.5 text-sm font-bold">
         <Users size={16} /> {d.participantes.length} na sala
+        {!!d.espectadores && <span className="font-normal text-muted">· 👀 {d.espectadores} assistindo</span>}
       </p>
       {d.participantes.length === 0 && <p className="text-sm text-muted">Aguardando alunos entrarem com o código…</p>}
       <div className="flex flex-wrap gap-1.5">
@@ -415,7 +491,13 @@ function CriarForm({ onCriar, loading }: { onCriar: (t: string[], n: DueloNivelF
   const [total, setTotal] = useState(10);
   const [tempo, setTempo] = useState<number | null>(null);
   const [tamTime, setTamTime] = useState(1);
-  const toggle = (s: string) => setTrilhas((t) => (t.includes(s) ? t.filter((x) => x !== s) : [...t, s]));
+  const [avisoBasico, setAvisoBasico] = useState(false);
+  const semBasico = concursoSemBasico(trilhas);
+  const toggle = (s: string) => {
+    setTrilhas((t) => (t.includes(s) ? t.filter((x) => x !== s) : [...t, s]));
+    if (s === TRILHA_DUELO_AVANCADA.slug && nivel === "basico") setNivel("aleatorio");
+    setAvisoBasico(false);
+  };
 
   return (
     <Card className="space-y-4">
@@ -451,15 +533,20 @@ function CriarForm({ onCriar, loading }: { onCriar: (t: string[], n: DueloNivelF
             <button
               key={n.key}
               type="button"
-              onClick={() => setNivel(n.key)}
+              onClick={() => {
+                if (n.key === "basico" && semBasico) return setAvisoBasico(true);
+                setAvisoBasico(false);
+                setNivel(n.key);
+              }}
               className={`rounded-xl border px-2 py-2 text-xs font-semibold ${
                 nivel === n.key ? "border-accent bg-accent text-slate-950" : "border-surface-border bg-surface-elevated"
-              }`}
+              } ${n.key === "basico" && semBasico ? "opacity-40" : ""}`}
             >
               {n.label}
             </button>
           ))}
         </div>
+        {avisoBasico && semBasico && <p className="mt-1.5 text-[11px] text-amber-300">{AVISO_CONCURSO_SEM_BASICO}</p>}
       </div>
       <label className="block">
         <span className="mb-1.5 block text-xs font-bold uppercase text-muted">Número de questões: {total}</span>
@@ -558,20 +645,7 @@ function ProfessorView({ h, restante }: { h: ReturnType<typeof useDinamica>; res
           <Cabecalho d={d} restante={restante} />
         {d.meu_time != null && <SeloTime idx={d.meu_time} />}
           <Enunciado q={d.questao} />
-          <VotosPorAlternativa d={d} />
-          {d.respostas_alunos && d.respostas_alunos.length > 0 && (
-            <Card className="space-y-1">
-              <h3 className="text-sm font-bold">Respostas dos alunos</h3>
-              {d.respostas_alunos.map((r) => (
-                <div key={r.profile_id} className="flex items-center gap-2 text-sm">
-                  {r.correta ? <CheckCircle2 size={15} className="text-emerald-400" /> : <XCircle size={15} className="text-rose-400" />}
-                  <span className="min-w-0 flex-1 truncate">{r.nome}</span>
-                  <span className="text-xs text-muted">{r.respondeu ? `${(r.tempo_ms / 1000).toFixed(1)}s` : "tempo esgotado"}</span>
-                  <span className="w-10 text-right font-bold tabular-nums">+{r.pontos}</span>
-                </div>
-              ))}
-            </Card>
-          )}
+          {d.status === "pergunta" ? <AlternativasSemVotos q={d.questao} /> : <VotosPorAlternativa d={d} />}
           {d.status === "resultado" && d.questao.explicacao && (
             <Card className="text-sm text-muted">{d.questao.explicacao}</Card>
           )}
@@ -644,20 +718,42 @@ function AlunoView({ h, restante, meuId }: { h: ReturnType<typeof useDinamica>; 
   );
 
   useEffect(() => {
-    if (d.status === "pergunta" && restante === 0 && !d.minha_resposta && timeoutRef.current !== d.pergunta_atual) {
+    if (!d.sou_espectador && d.status === "pergunta" && restante === 0 && !d.minha_resposta && timeoutRef.current !== d.pergunta_atual) {
       timeoutRef.current = d.pergunta_atual;
       void enviar({}, true);
     }
-  }, [d.status, d.pergunta_atual, d.minha_resposta, restante, enviar]);
+  }, [d.status, d.pergunta_atual, d.minha_resposta, d.sou_espectador, restante, enviar]);
 
   if (d.status === "lobby") {
     return (
       <div className="space-y-4">
         <Card className="space-y-1 py-6 text-center">
           <p className="text-lg font-bold">Você entrou! 🎉</p>
-          <p className="text-sm text-muted">Aguardando o professor começar…</p>
+          <p className="text-sm text-muted">Aguardando quem criou a dinâmica começar…</p>
         </Card>
         <ApelidoForm h={h} meuId={meuId} />
+        <Card className="space-y-2">
+          <p className="text-sm font-bold">Como você vai participar?</p>
+          <div className="grid grid-cols-2 gap-2">
+            {[
+              [false, "🎮 Jogar", "Responde e entra no ranking"],
+              [true, "👀 Só assistir", "Acompanha sem responder"],
+            ].map(([esp, label, desc]) => (
+              <button
+                key={String(esp)}
+                type="button"
+                disabled={h.loading}
+                onClick={() => void h.espectar(esp as boolean)}
+                className={`rounded-xl border px-3 py-2.5 text-left ${
+                  !!d.sou_espectador === esp ? "border-accent bg-accent/15 text-accent" : "border-surface-border bg-surface-elevated text-muted"
+                }`}
+              >
+                <span className="block text-sm font-bold">{label}</span>
+                <span className="block text-[11px] font-normal opacity-80">{desc}</span>
+              </button>
+            ))}
+          </div>
+        </Card>
         <ListaParticipantes d={d} meuId={meuId} />
       </div>
     );
@@ -702,10 +798,11 @@ function AlunoView({ h, restante, meuId }: { h: ReturnType<typeof useDinamica>; 
       <div className="space-y-4">
         <Cabecalho d={d} restante={restante} />
         {d.meu_time != null && <SeloTime idx={d.meu_time} />}
-        <Card className={`py-4 text-center ${r?.correta ? "bg-emerald-500/15" : "bg-rose-500/15"}`}>
-          <p className="text-xl font-black">{r?.correta ? "Você acertou! ✔" : r ? (r.alternativa_id ? "Não foi dessa vez ✖" : "Tempo esgotado") : "Você não respondeu"}</p>
-          {r && <p className="text-sm font-bold text-accent">+{r.pontos} pts</p>}
-        </Card>
+        {d.sou_espectador ? (
+          <Card className="py-3 text-center text-sm font-bold text-muted">👀 Você está assistindo</Card>
+        ) : (
+          <ResultadoAnimado ok={!!r?.correta} semResposta={!r || (!r.alternativa_id && !r.correta)} pontos={r?.pontos} q={q} />
+        )}
         <Enunciado q={q} />
         <VotosPorAlternativa d={d} />
         {q.explicacao && <Card className="text-sm text-muted">{q.explicacao}</Card>}
@@ -717,6 +814,20 @@ function AlunoView({ h, restante, meuId }: { h: ReturnType<typeof useDinamica>; 
   }
 
   // Pergunta aberta
+  if (d.sou_espectador) {
+    return (
+      <div className="space-y-4">
+        <Cabecalho d={d} restante={restante} />
+        <Enunciado q={q} />
+        <Card className="space-y-1 py-4 text-center">
+          <p className="text-sm font-bold">👀 Você está assistindo</p>
+          <p className="text-xs text-muted">
+            {d.respondidas}/{d.participantes.length} responderam
+          </p>
+        </Card>
+      </div>
+    );
+  }
   if (d.minha_resposta) {
     return (
       <div className="space-y-4">
@@ -762,6 +873,8 @@ export function DinamicaGame() {
   const params = useSearchParams();
   const [codigo, setCodigo] = useState(params.get("codigo") ?? "");
   const [opcao, setOpcao] = useState<"entrar" | "criar" | null>(null);
+  /** null = tela inicial com só Dinâmica e Campeonato */
+  const [modo, setModo] = useState<"dinamica" | null>(params.get("codigo") ? "dinamica" : null);
   const router = useRouter();
   const supabase = useRef(createClient()).current;
 
@@ -775,7 +888,6 @@ export function DinamicaGame() {
     if (data) router.push(`/pratica/campeonato?codigo=${cod}`);
   };
   const restante = useRestante(h.d, h.offsetRef.current);
-  const professor = profile?.role === "teacher" || profile?.role === "admin";
 
   const autoRef = useRef(false);
   const { entrar } = h;
@@ -790,12 +902,7 @@ export function DinamicaGame() {
   return (
     <div className="space-y-5">
       <ArenaBackLink href="/pratica/duelo" label="Voltar ao Duelo" />
-      <div>
-        <h1 className="text-xl font-bold">Dinâmica da turma</h1>
-        <p className="mt-1 text-sm text-muted">
-          Quiz ao vivo: todos respondem a mesma pergunta, veem o resultado juntos e o professor avança.
-        </p>
-      </div>
+      <h1 className="text-xl font-bold">{modo === null && !h.d ? "Dinâmica da turma" : "Dinâmica"}</h1>
       {h.erro && <p className="text-sm text-red-400">{h.erro}</p>}
 
       {h.d ? (
@@ -804,6 +911,26 @@ export function DinamicaGame() {
         ) : (
           <AlunoView h={h} restante={restante} meuId={profile?.id} />
         )
+      ) : modo === null ? (
+        <div className="grid gap-3 sm:grid-cols-2">
+          <button
+            type="button"
+            onClick={() => setModo("dinamica")}
+            className="rounded-2xl border-2 border-amber-400/50 bg-amber-400/10 p-6 text-left hover:bg-amber-400/15"
+          >
+            <span className="text-4xl">🎓</span>
+            <span className="mt-2 block text-xl font-black">Dinâmica</span>
+            <span className="block text-xs text-muted">Quiz ao vivo para a turma.</span>
+          </button>
+          <Link
+            href="/pratica/campeonato"
+            className="rounded-2xl border-2 border-violet-400/50 bg-violet-400/10 p-6 text-left hover:bg-violet-400/15"
+          >
+            <span className="text-4xl">🏆</span>
+            <span className="mt-2 block text-xl font-black">Campeonato</span>
+            <span className="block text-xs text-muted">Chave com confrontos e final.</span>
+          </Link>
+        </div>
       ) : (
         <>
           {opcao === null && (
@@ -815,7 +942,7 @@ export function DinamicaGame() {
               >
                 <span className="text-3xl">🔑</span>
                 <span className="mt-2 block text-lg font-black">Entrar</span>
-                <span className="block text-xs text-muted">Tenho o código que o professor passou.</span>
+                <span className="block text-xs text-muted">Tenho o código da dinâmica.</span>
               </button>
               <button
                 type="button"
@@ -824,15 +951,18 @@ export function DinamicaGame() {
               >
                 <span className="text-3xl">🎓</span>
                 <span className="mt-2 block text-lg font-black">Criar</span>
-                <span className="block text-xs text-muted">Montar uma dinâmica ao vivo para a turma.</span>
+                <span className="block text-xs text-muted">Montar uma dinâmica ao vivo para a galera.</span>
               </button>
             </div>
           )}
-          {opcao !== null && (
-            <button type="button" onClick={() => setOpcao(null)} className="text-xs font-semibold text-accent">
-              ← Trocar opção
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={() => (opcao !== null ? setOpcao(null) : setModo(null))}
+            className="text-xs font-semibold text-accent"
+          >
+            ← {opcao !== null ? "Trocar opção" : "Voltar"}
+          </button>
+
           {opcao === "entrar" && (
             <Card className="space-y-3">
               <h2 className="font-bold">Entrar com código</h2>
@@ -844,18 +974,9 @@ export function DinamicaGame() {
               </div>
             </Card>
           )}
-          {opcao === "criar" &&
-            (professor ? (
-              <CriarForm loading={h.loading} onCriar={(t, n, total, titulo, tempo, tamTime) => void h.criar(t, n, total, titulo, tempo, tamTime)} />
-            ) : (
-              <Card className="space-y-2 text-sm">
-                <p className="font-bold">A dinâmica ao vivo é criada pelo professor.</p>
-                <p className="text-muted">Quer disputar com a galera? Crie um campeonato — qualquer aluno pode organizar.</p>
-              </Card>
-            ))}
-          <Link href="/pratica/campeonato" className="block rounded-2xl border border-violet-400/40 bg-violet-400/10 p-4 text-sm hover:bg-violet-400/15">
-            🏆 <b>Campeonato da turma</b> — monte uma chave com grupos e mata-mata (solo, dupla, trio…).
-          </Link>
+          {opcao === "criar" && (
+            <CriarForm loading={h.loading} onCriar={(t, n, total, titulo, tempo, tamTime) => void h.criar(t, n, total, titulo, tempo, tamTime)} />
+          )}
         </>
       )}
     </div>

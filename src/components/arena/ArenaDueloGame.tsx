@@ -1001,19 +1001,7 @@ export function ArenaDueloGame() {
         <span className="min-w-0">
           <span className="block font-bold">Dinâmica da turma</span>
           <span className="block text-xs text-muted">
-            Entre com o código do professor — ou crie uma, se você for professor.
-          </span>
-        </span>
-      </Link>
-      <Link
-        href="/pratica/campeonato"
-        className="flex items-center gap-3 rounded-2xl border border-violet-400/40 bg-violet-400/10 p-4 hover:bg-violet-400/15"
-      >
-        <span className="text-2xl" aria-hidden>🏆</span>
-        <span className="min-w-0">
-          <span className="block font-bold">Campeonato da turma</span>
-          <span className="block text-xs text-muted">
-            Chave com grupos, oitavas, quartas, semi e final — jogue ou assista pelo código.
+            Quiz ao vivo e campeonatos com chave — entre com um código ou crie o seu.
           </span>
         </span>
       </Link>
@@ -1021,12 +1009,14 @@ export function ArenaDueloGame() {
       <SalaCustomPanel
         loading={salaCustom.loading}
         erro={salaCustom.erro}
-        onCriar={async (formato, trilha, senha, dificuldade) => {
+        onCriar={async (formato, trilhas, senha, dificuldade, total, tempoSeg) => {
           const payload = await salaCustom.criar(
             formato,
-            trilha,
+            trilhas,
             senha,
-            dificuldade
+            dificuldade,
+            total,
+            tempoSeg
           );
           if (payload) setFase("sala_lobby");
         }}

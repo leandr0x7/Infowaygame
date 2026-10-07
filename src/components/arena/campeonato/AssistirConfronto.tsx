@@ -140,6 +140,9 @@ export function AssistirConfronto({
                         <span className="text-muted">
                           {feitas >= total ? "terminou" : `pergunta ${feitas + 1}/${total}`}
                         </span>
+                        <span className="w-14 text-right font-black tabular-nums text-amber-300">
+                          {j.respostas.reduce((t, r) => t + r.pontos, 0)} pts
+                        </span>
                       </div>
                       <div className="mt-1 flex gap-1">
                         {Array.from({ length: total }, (_, k) => {
@@ -148,7 +151,7 @@ export function AssistirConfronto({
                             <span
                               key={k}
                               title={r ? `+${r.pontos}` : undefined}
-                              className={`flex h-5 w-5 items-center justify-center rounded-md text-[10px] font-black ${
+                              className={`flex h-5 min-w-5 items-center justify-center rounded-md px-1 text-[10px] font-black tabular-nums ${
                                 !r
                                   ? k === feitas && !fim
                                     ? "animate-pulse bg-amber-400/40"
@@ -158,7 +161,7 @@ export function AssistirConfronto({
                                     : "bg-rose-500 text-white"
                               }`}
                             >
-                              {r ? (r.correta ? "✔" : "✖") : k + 1}
+                              {r ? r.pontos : k + 1}
                             </span>
                           );
                         })}

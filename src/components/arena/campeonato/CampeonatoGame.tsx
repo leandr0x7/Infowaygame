@@ -15,7 +15,14 @@ import { buildArenaRpcParams, buildTimeoutRpcParams, type ArenaAnswerInput } fro
 import { safeArenaTempoMax } from "@/lib/gamification/arena-scoring";
 import { FASE_LABEL, proximoPasso, type Plano } from "@/lib/campeonato/chave";
 import type { Questao } from "@/types/database";
-import { DUELO_NIVEIS, TRILHAS_DUELO_ESSENCIAIS, TRILHA_DUELO_AVANCADA, type DueloNivelFiltro } from "@/types/arena-duelo";
+import {
+  AVISO_CONCURSO_SEM_BASICO,
+  concursoSemBasico,
+  DUELO_NIVEIS,
+  TRILHAS_DUELO_ESSENCIAIS,
+  TRILHA_DUELO_AVANCADA,
+  type DueloNivelFiltro,
+} from "@/types/arena-duelo";
 import { AssistirConfronto } from "./AssistirConfronto";
 import { VersusIntro, type Luta, type Lutador } from "./VersusIntro";
 import { Chave } from "./Chave";
@@ -78,9 +85,11 @@ function CriarCampeonato({ onCriar, loading }: { onCriar: (args: Record<string, 
   const [trilhas, setTrilhas] = useState<string[]>([]);
   const [nivel, setNivel] = useState<DueloNivelFiltro>("aleatorio");
   const [tamanho, setTamanho] = useState(1);
-  const [formato, setFormato] = useState<"mata_mata" | "grupos">("mata_mata");
+  const [formato, setFormato] = useState<"mata_mata" | "grupos">("grupos");
   const [questoes, setQuestoes] = useState(5);
   const [tempo, setTempo] = useState<number | null>(null);
+  const [avisoBasico, setAvisoBasico] = useState(false);
+  const semBasico = concursoSemBasico(trilhas);
   const chip = (on: boolean) =>
     `rounded-xl border px-3 py-1.5 text-xs font-semibold ${on ? "border-accent bg-accent text-slate-950" : "border-surface-border bg-surface-elevated"}`;
 
@@ -127,7 +136,11 @@ function CriarCampeonato({ onCriar, loading }: { onCriar: (args: Record<string, 
               key={t.slug}
               type="button"
               className={chip(trilhas.includes(t.slug))}
-              onClick={() => setTrilhas((x) => (x.includes(t.slug) ? x.filter((s) => s !== t.slug) : [...x, t.slug]))}
+              onClick={() => {
+                setTrilhas((x) => (x.includes(t.slug) ? x.filter((s) => s !== t.slug) : [...x, t.slug]));
+                if (t.slug === TRILHA_DUELO_AVANCADA.slug && nivel === "basico") setNivel("aleatorio");
+                setAvisoBasico(false);
+              }}
             >
               {t.icone} {t.nome}
             </button>
@@ -138,11 +151,21 @@ function CriarCampeonato({ onCriar, loading }: { onCriar: (args: Record<string, 
         <p className="mb-1.5 text-xs font-bold uppercase text-muted">Nível</p>
         <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
           {DUELO_NIVEIS.map((n) => (
-            <button key={n.key} type="button" className={chip(nivel === n.key)} onClick={() => setNivel(n.key)}>
+            <button
+              key={n.key}
+              type="button"
+              className={`${chip(nivel === n.key)} ${n.key === "basico" && semBasico ? "opacity-40" : ""}`}
+              onClick={() => {
+                if (n.key === "basico" && semBasico) return setAvisoBasico(true);
+                setAvisoBasico(false);
+                setNivel(n.key);
+              }}
+            >
               {n.label}
             </button>
           ))}
         </div>
+        {avisoBasico && semBasico && <p className="mt-1.5 text-[11px] text-amber-300">{AVISO_CONCURSO_SEM_BASICO}</p>}
       </div>
       <label className="block">
         <span className="mb-1.5 block text-xs font-bold uppercase text-muted">Perguntas por confronto: {questoes}</span>
@@ -257,45 +280,33 @@ function JogarConfronto({
 
 function Situacao({ c }: { c: Campeonato }) {
   const nome = (id: string | null) => c.entradas.find((e) => e.id === id)?.nome ?? "—";
-  const daRodada = c.confrontos.filter((x) => x.rodada === c.rodada);
-  const pendentes = daRodada.filter((x) => x.status === "jogando").length;
-  const finalizados = daRodada.filter((x) => x.status === "finalizado" && x.b);
+  const pendentes = c.confrontos.filter((x) => x.rodada === c.rodada && x.status === "jogando").length;
   const meu = [...c.confrontos].reverse().find((x) => c.minha_entrada && (x.a === c.minha_entrada || x.b === c.minha_entrada));
 
   let principal: string | null = null;
   if (c.papel === "jogador" && meu) {
-    const fase = FASE_LABEL[meu.fase];
-    if (meu.status === "jogando") principal = `${fase}: aguardando o adversário terminar…`;
-    else if (!meu.b) principal = `${fase}: sua equipe folgou e passou direto!`;
-    else if (!meu.vencedor) principal = `${fase}: empate! +1 ponto no grupo.`;
-    else if (meu.vencedor === c.minha_entrada)
-      principal = meu.fase === "grupos" ? `${fase}: vitória! +3 pontos no grupo.` : `Vitória! ${nome(c.minha_entrada)} passou de fase!`;
-    else principal = meu.fase === "grupos" ? `${fase}: derrota — ainda dá para se classificar.` : `Fim da linha: ${nome(meu.vencedor)} passou. Acompanhe a chave!`;
+    if (meu.status === "jogando") principal = "⏳ Aguardando o adversário terminar…";
+    else if (!meu.b) principal = "✨ Folga: sua equipe passou direto!";
+    else if (!meu.vencedor) principal = "🤝 Empate! +1 ponto";
+    else if (meu.vencedor === c.minha_entrada) principal = meu.fase === "grupos" ? "✅ Vitória! +3 pontos" : "✅ Vitória! Você avançou!";
+    else principal = meu.fase === "grupos" ? "❌ Derrota — ainda dá para classificar" : `❌ Eliminado — ${nome(meu.vencedor)} passou`;
   }
+  const fechada = faseFechada(c);
 
   return (
     <div className="space-y-2">
       {principal && <Card className="text-center text-sm font-bold">{principal}</Card>}
-      {faseFechada(c) && (
+      {fechada ? (
         <Card className="border-amber-400/40 bg-amber-400/10 text-center text-sm font-bold text-amber-200">
-          🏁 {faseFechada(c)!.titulo} {c.papel === "professor" ? "Confira a chave e inicie a próxima fase." : `Aguardando o organizador iniciar ${faseFechada(c)!.proxima}…`}
+          🏁 {fechada.titulo}
         </Card>
-      )}
-      {c.status === "andamento" && pendentes > 0 && (
-        <p className="animate-pulse text-center text-xs font-semibold text-amber-300">
-          Aguardando {pendentes} confronto{pendentes > 1 ? "s" : ""} terminar para definir o próximo chaveamento…
-        </p>
-      )}
-      {finalizados.length > 0 && (
-        <Card className="space-y-1 p-3">
-          <p className="text-[11px] font-black uppercase text-muted">Rodada {c.rodada} · confrontos finalizados</p>
-          {finalizados.map((x) => (
-            <p key={x.id} className="text-xs">
-              {nome(x.a)} <b className="tabular-nums">{x.pontos_a}</b> × <b className="tabular-nums">{x.pontos_b}</b> {nome(x.b)} —{" "}
-              {x.vencedor ? <span className="font-bold text-emerald-300">{nome(x.vencedor)} {x.fase === "grupos" ? "venceu" : "passou"}</span> : "empate"}
-            </p>
-          ))}
-        </Card>
+      ) : (
+        c.status === "andamento" &&
+        pendentes > 0 && (
+          <p className="animate-pulse text-center text-xs font-semibold text-amber-300">
+            ⏳ {pendentes} confronto{pendentes > 1 ? "s" : ""} em andamento
+          </p>
+        )
       )}
     </div>
   );
@@ -518,6 +529,7 @@ export function CampeonatoGame() {
   const { c, erro, loading, run, recarregar } = useCampeonato(codigo);
   const [campo, setCampo] = useState("");
   const [apelido, setApelido] = useState("");
+  const [escolha, setEscolha] = useState<"jogar" | "assistir" | null>(null);
   const [assistir, setAssistir] = useState<string | null>(null);
   /** Abertura "VS": confronto do jogador (com contagem) ou rodada nova (quem assiste). */
   const [introJogo, setIntroJogo] = useState<string | null>(null);
@@ -564,7 +576,7 @@ export function CampeonatoGame() {
 
   return (
     <div className="space-y-5">
-      <ArenaBackLink href="/pratica/duelo" label="Voltar ao Duelo" />
+      <ArenaBackLink href="/pratica/dinamica" label="Voltar" />
       <div>
         <h1 className="flex items-center gap-2 text-xl font-bold">
           <Trophy className="text-amber-400" size={22} /> {c?.titulo ?? "Campeonato da turma"}
@@ -656,7 +668,29 @@ export function CampeonatoGame() {
 
           {c.papel === "espectador" && c.status === "inscricao" && (
             <Card className="space-y-2">
-              <p className="text-sm font-bold">Inscrições abertas</p>
+              <p className="text-sm font-bold">Inscrições abertas — como você vai participar?</p>
+              <div className="grid grid-cols-2 gap-2">
+                {(
+                  [
+                    ["jogar", "🎮 Jogar", "Me inscrever e competir"],
+                    ["assistir", "👀 Só assistir", "Acompanhar a chave"],
+                  ] as const
+                ).map(([k, label, desc]) => (
+                  <button
+                    key={k}
+                    type="button"
+                    onClick={() => setEscolha(k)}
+                    className={`rounded-xl border px-3 py-2.5 text-left ${
+                      escolha === k ? "border-accent bg-accent/15 text-accent" : "border-surface-border bg-surface-elevated text-muted"
+                    }`}
+                  >
+                    <span className="block text-sm font-bold">{label}</span>
+                    <span className="block text-[11px] font-normal opacity-80">{desc}</span>
+                  </button>
+                ))}
+              </div>
+              {escolha === "assistir" && <p className="text-[11px] text-muted">Tudo certo: você acompanha a chave e os confrontos ao vivo.</p>}
+              {escolha === "jogar" && (
               <div className="flex gap-2">
                 <input
                   value={apelido}
@@ -669,7 +703,7 @@ export function CampeonatoGame() {
                   Inscrever
                 </Button>
               </div>
-              <p className="text-[11px] text-muted">Ou só fique aqui para assistir à chave.</p>
+              )}
             </Card>
           )}
 

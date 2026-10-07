@@ -87,17 +87,22 @@ export function useSalaCustom() {
   const criar = useCallback(
     async (
       formato: SalaCustomFormato,
-      trilhaSlug: string,
+      trilhas: string[],
       senha: string,
-      dificuldade: DueloNivelFiltro = "aleatorio"
+      dificuldade: DueloNivelFiltro = "aleatorio",
+      total = 8,
+      tempoSeg: number | null = null
     ) => {
       setLoading(true);
       setErro("");
       const { data, error } = await supabase.rpc("criar_sala_custom", {
         p_formato: formato,
-        p_trilha_slug: trilhaSlug,
+        p_trilha_slug: trilhas[0],
+        p_trilhas: trilhas,
         p_senha: senha,
         p_dificuldade: dificuldade === "aleatorio" ? null : dificuldade,
+        p_total: total,
+        p_tempo_seg: tempoSeg,
       });
       setLoading(false);
       if (error || !data) {

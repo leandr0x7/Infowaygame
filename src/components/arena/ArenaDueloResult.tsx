@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { feedbackSpring } from "@/lib/motion/presets";
 import {
+  AVISO_CONCURSO_SEM_BASICO,
+  concursoSemBasico,
   DUELO_NIVEIS,
   trilhasDueloDisponiveis,
   type DueloNivelFiltro,
@@ -45,6 +47,7 @@ export function ArenaDueloResult({
   conviteRecusadoNome,
 }: ArenaDueloResultProps) {
   const [passo, setPasso] = useState<"idle" | "assunto" | "nivel">("idle");
+  const [avisoBasico, setAvisoBasico] = useState(false);
   const [trilhaSel, setTrilhaSel] = useState<TrilhaDueloOption | null>(null);
   const trilhas = trilhasDueloDisponiveis();
   const podeRevanche = Boolean(onRevanche && result.oponente_id);
@@ -200,16 +203,21 @@ export function ArenaDueloResult({
                       type="button"
                       onClick={() => {
                         if (!trilhaSel) return;
+                        if (n.key === "basico" && concursoSemBasico(trilhaSel.slug)) return setAvisoBasico(true);
+                        setAvisoBasico(false);
                         onRevanche?.(trilhaSel.slug, trilhaSel.nome, n.key);
                         setPasso("idle");
                         setTrilhaSel(null);
                       }}
-                      className="flex flex-col items-start rounded-lg px-3 py-2.5 text-left hover:bg-accent/10"
+                      className={`flex flex-col items-start rounded-lg px-3 py-2.5 text-left hover:bg-accent/10 ${
+                        n.key === "basico" && concursoSemBasico(trilhaSel?.slug) ? "opacity-40" : ""
+                      }`}
                     >
                       <span className="text-sm font-medium">{n.label}</span>
                       <span className="text-xs text-muted">{n.desc}</span>
                     </button>
                   ))}
+                  {avisoBasico && <p className="px-3 text-xs text-amber-300">{AVISO_CONCURSO_SEM_BASICO}</p>}
                 </div>
               )}
               <Button

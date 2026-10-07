@@ -150,3 +150,13 @@ export interface DueloResultData {
   /** +N se ganhou a aposta, −N se perdeu, 0 se empate/amistoso. */
   aposta_delta?: number;
 }
+
+/** Informática Concurso só tem questões intermediárias/avançadas. */
+export const AVISO_CONCURSO_SEM_BASICO =
+  "Informática Concurso não tem questões básicas. Escolha Intermediário, Avançado ou Aleatório.";
+
+export function concursoSemBasico(trilhas: readonly string[] | string | null | undefined): boolean {
+  return typeof trilhas === "string"
+    ? trilhas === INFORMATICA_AVANCADA_SLUG
+    : !!trilhas?.includes(INFORMATICA_AVANCADA_SLUG);
+}

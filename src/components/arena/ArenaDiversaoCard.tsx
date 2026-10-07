@@ -8,6 +8,29 @@ import { springBounce } from "@/lib/motion/presets";
 
 const PREVIEW_GAMES = ARCADE_GAMES.filter((g) => g.thumbUrl).slice(0, 4);
 
+const TODOS_COM_IMAGEM = ARCADE_GAMES.filter((g) => g.thumbUrl);
+
+/** Todos os jogos espalhados e girados por trás do card, com opacidade baixa. */
+function FundoJogos() {
+  // repete a lista para cobrir o retângulo mesmo com poucos jogos
+  const lista = [...TODOS_COM_IMAGEM, ...TODOS_COM_IMAGEM, ...TODOS_COM_IMAGEM].slice(0, 40);
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+      <div className="absolute -inset-4 flex flex-wrap content-around justify-around gap-x-2 gap-y-1 opacity-[0.2]">
+        {lista.map((g, i) => (
+          <div
+            key={i}
+            className="relative h-11 w-11 overflow-hidden rounded-lg"
+            style={{ transform: `rotate(${((i * 37) % 31) - 15}deg) translateY(${((i * 13) % 9) - 4}px)` }}
+          >
+            <Image src={g.thumbUrl!} alt="" fill unoptimized className="object-cover" sizes="44px" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function DiversaoGameIcons() {
   return (
     <div
@@ -48,6 +71,7 @@ export function ArenaDiversaoCard() {
         className="arena-mode-glow-duel relative block w-full scale-[1.01] overflow-hidden rounded-2xl border-2 border-violet-400/70 bg-gradient-to-br from-violet-500/35 via-fuchsia-600/15 to-surface-elevated p-4 text-left shadow-[0_8px_28px_-8px_rgba(167,139,250,0.55)] transition-all duration-300 hover:border-violet-300/80"
         aria-label="Área Diversão — abrir jogos"
       >
+        <FundoJogos />
         <div
           className="pointer-events-none absolute inset-0 opacity-30"
           aria-hidden

@@ -770,13 +770,15 @@ export function AvatarPicker({
 
       {erro && <p className="text-xs text-red-400 text-center">{erro}</p>}
 
+      {/* Flutuante e acima do menu inferior: não some em iPhones pequenos */}
+      <div className="h-14" aria-hidden />
       <Button
-        fullWidth
         variant="duolingo"
         onClick={salvar}
         disabled={!selected || saving}
+        className="fixed right-4 bottom-[calc(var(--bottom-nav-height)+env(safe-area-inset-bottom,0px)+0.75rem)] z-[90] !w-auto px-5 shadow-lg shadow-black/40"
       >
-        {saving ? "Salvando..." : "Salvar avatar"}
+        {saving ? "Salvando..." : "Salvar"}
       </Button>
     </>
   );

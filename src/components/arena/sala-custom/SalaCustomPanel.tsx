@@ -7,10 +7,11 @@ import { ChevronDown } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import {
+  AVISO_CONCURSO_SEM_BASICO,
+  concursoSemBasico,
   DUELO_NIVEIS,
   trilhasDueloDisponiveis,
   type DueloNivelFiltro,
-  type TrilhaDueloSlug,
 } from "@/types/arena-duelo";
 import {
   SALA_CUSTOM_FORMATOS,
@@ -22,9 +23,11 @@ interface SalaCustomPanelProps {
   erro?: string;
   onCriar: (
     formato: SalaCustomFormato,
-    trilha: TrilhaDueloSlug,
+    trilhas: string[],
     senha: string,
-    dificuldade: DueloNivelFiltro
+    dificuldade: DueloNivelFiltro,
+    total: number,
+    tempoSeg: number | null
   ) => void | Promise<unknown>;
   onEntrar: (codigo: string, senha: string) => void | Promise<unknown>;
 }
@@ -36,14 +39,26 @@ export function SalaCustomPanel({
   onEntrar,
 }: SalaCustomPanelProps) {
   const [aberto, setAberto] = useState(false);
-  const [tab, setTab] = useState<"criar" | "entrar">("criar");
+  const [tab, setTab] = useState<"criar" | "entrar">("entrar");
   const [formato, setFormato] = useState<SalaCustomFormato>("1x1");
-  const [trilha, setTrilha] = useState<TrilhaDueloSlug>("ipd");
+  const [trilhaSel, setTrilhaSel] = useState<string[]>(["ipd"]);
+  const [total, setTotal] = useState(8);
+  const [tempo, setTempo] = useState<number | null>(null);
+  const [avisoBasico, setAvisoBasico] = useState(false);
   const [dificuldade, setDificuldade] = useState<DueloNivelFiltro>("aleatorio");
   const [senha, setSenha] = useState("");
   const [codigo, setCodigo] = useState("");
   const [senhaEntrar, setSenhaEntrar] = useState("");
   const trilhas = trilhasDueloDisponiveis();
+  const semBasico = concursoSemBasico(trilhaSel);
+  const toggleTrilha = (slug: string) => {
+    setTrilhaSel((t) => {
+      const novo = t.includes(slug) ? t.filter((x) => x !== slug) : [...t, slug];
+      return novo.length ? novo : t; // sempre ao menos um assunto
+    });
+    if (slug === "informatica_avancada" && dificuldade === "basico") setDificuldade("aleatorio");
+    setAvisoBasico(false);
+  };
 
   if (!aberto) {
     return (
@@ -91,7 +106,7 @@ export function SalaCustomPanel({
           className={`flex-1 rounded-xl py-2 text-sm font-semibold transition-colors ${
             tab === "criar"
               ? "bg-accent text-white"
-              : "bg-surface-elevated text-muted hover:text-foreground"
+              : "animate-pulse bg-accent/20 text-accent ring-2 ring-accent/60 hover:bg-accent/30"
           }`}
         >
           Criar sala
@@ -114,7 +129,7 @@ export function SalaCustomPanel({
           className="space-y-3"
           onSubmit={(e) => {
             e.preventDefault();
-            void onCriar(formato, trilha, senha, dificuldade);
+            void onCriar(formato, trilhaSel, senha, dificuldade, total, tempo);
           }}
         >
           <div>
@@ -147,18 +162,23 @@ export function SalaCustomPanel({
           </div>
 
           <div>
-            <label className="text-xs font-medium text-muted">Assunto</label>
-            <select
-              value={trilha}
-              onChange={(e) => setTrilha(e.target.value as TrilhaDueloSlug)}
-              className="mt-1.5 w-full rounded-xl border border-surface-border bg-background px-3 py-2.5 text-sm"
-            >
+            <label className="text-xs font-medium text-muted">Assuntos (um ou mais)</label>
+            <div className="mt-1.5 flex flex-wrap gap-1.5">
               {trilhas.map((t) => (
-                <option key={t.slug} value={t.slug}>
+                <button
+                  key={t.slug}
+                  type="button"
+                  onClick={() => toggleTrilha(t.slug)}
+                  className={`rounded-full border px-3 py-1.5 text-xs font-semibold ${
+                    trilhaSel.includes(t.slug)
+                      ? "border-accent bg-accent text-slate-950"
+                      : "border-surface-border bg-background text-muted"
+                  }`}
+                >
                   {t.icone} {t.nome}
-                </option>
+                </button>
               ))}
-            </select>
+            </div>
           </div>
 
           <div>
@@ -168,17 +188,54 @@ export function SalaCustomPanel({
                 <button
                   key={n.key}
                   type="button"
-                  onClick={() => setDificuldade(n.key)}
+                  onClick={() => {
+                    if (n.key === "basico" && semBasico) return setAvisoBasico(true);
+                    setAvisoBasico(false);
+                    setDificuldade(n.key);
+                  }}
                   className={`rounded-xl border py-2.5 px-2 text-left transition-colors ${
                     dificuldade === n.key
                       ? "border-accent bg-accent/15 text-accent"
                       : "border-surface-border bg-background text-muted"
-                  }`}
+                  } ${n.key === "basico" && semBasico ? "opacity-40" : ""}`}
                 >
                   <span className="block text-sm font-bold">{n.label}</span>
                   <span className="block text-[10px] font-normal opacity-80 leading-snug">
                     {n.desc}
                   </span>
+                </button>
+              ))}
+            </div>
+            {avisoBasico && semBasico && <p className="mt-1.5 text-[11px] text-amber-300">{AVISO_CONCURSO_SEM_BASICO}</p>}
+          </div>
+
+          <label className="block">
+            <span className="text-xs font-medium text-muted">Número de perguntas: {total}</span>
+            <input
+              type="range"
+              min={5}
+              max={20}
+              value={total}
+              onChange={(e) => setTotal(Number(e.target.value))}
+              className="mt-1.5 w-full"
+            />
+          </label>
+
+          <div>
+            <label className="text-xs font-medium text-muted">Tempo por pergunta</label>
+            <div className="mt-1.5 flex flex-wrap gap-1.5">
+              {[null, 15, 20, 30, 45, 60].map((t) => (
+                <button
+                  key={t ?? "auto"}
+                  type="button"
+                  onClick={() => setTempo(t)}
+                  className={`rounded-full border px-3 py-1.5 text-xs font-semibold ${
+                    tempo === t
+                      ? "border-accent bg-accent text-slate-950"
+                      : "border-surface-border bg-background text-muted"
+                  }`}
+                >
+                  {t === null ? "Automático" : `${t}s`}
                 </button>
               ))}
             </div>

@@ -14,6 +14,8 @@ import { PatenteIcon } from "@/components/gamification/PatenteIcon";
 import { AVATAR_FACE_CLASS } from "@/lib/avatars";
 import { AvatarImage } from "@/components/profile/AvatarImage";
 import {
+  AVISO_CONCURSO_SEM_BASICO,
+  concursoSemBasico,
   DUELO_NIVEIS,
   trilhasDueloDisponiveis,
   type DueloNivelFiltro,
@@ -60,6 +62,7 @@ export function DesafiarPopover({ amigo, onDesafiar, disabled, autoOpen }: Desaf
   const [passo, setPasso] = useState<PassoDesafio>("assunto");
   const [trilhaSel, setTrilhaSel] = useState<TrilhaDueloOption | null>(null);
   const [nivelSel, setNivelSel] = useState<DueloNivelFiltro | null>(null);
+  const [avisoBasico, setAvisoBasico] = useState(false);
   const [aposta, setAposta] = useState(0);
   const [apostaLivre, setApostaLivre] = useState("");
   const [saldo, setSaldo] = useState<DueloApostaSaldo | null>(null);
@@ -248,15 +251,20 @@ export function DesafiarPopover({ amigo, onDesafiar, disabled, autoOpen }: Desaf
                               key={n.key}
                               type="button"
                               onClick={() => {
+                                if (n.key === "basico" && concursoSemBasico(trilhaSel?.slug)) return setAvisoBasico(true);
+                                setAvisoBasico(false);
                                 setNivelSel(n.key);
                                 setPasso("aposta");
                               }}
-                              className="flex min-h-12 flex-col items-start justify-center gap-0.5 rounded-xl px-3 py-3 text-left hover:bg-accent/10 active:bg-accent/15"
+                              className={`flex min-h-12 flex-col items-start justify-center gap-0.5 rounded-xl px-3 py-3 text-left hover:bg-accent/10 active:bg-accent/15 ${
+                                n.key === "basico" && concursoSemBasico(trilhaSel?.slug) ? "opacity-40" : ""
+                              }`}
                             >
                               <span className="text-sm font-semibold">{n.label}</span>
                               <span className="text-xs text-muted">{n.desc}</span>
                             </button>
                           ))}
+                          {avisoBasico && <p className="px-3 text-xs text-amber-300">{AVISO_CONCURSO_SEM_BASICO}</p>}
                         </div>
                       </div>
                     ) : (

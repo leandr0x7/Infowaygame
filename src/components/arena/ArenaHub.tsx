@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { ArrowLeft, Swords } from "@/lib/icons/game";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
@@ -37,6 +38,15 @@ export function ArenaHub() {
         pontosTemporada={pontos}
         isTop3Global={isTop3}
       />
+
+      <button
+        type="button"
+        onClick={() => document.getElementById("ranking")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+        className="mx-auto flex flex-col items-center text-xs font-semibold text-muted hover:text-accent"
+      >
+        Ver ranking
+        <ChevronDown size={22} className="animate-bounce text-accent" />
+      </button>
 
       <ArenaInfoIceCard />
 
