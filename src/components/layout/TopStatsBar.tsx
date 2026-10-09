@@ -15,6 +15,7 @@ import { getPatente } from "@/lib/gamification/patentes";
 import { PatenteIcon } from "@/components/gamification/PatenteIcon";
 import { PatenteTrigger } from "@/components/gamification/PatenteTrigger";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
+import { ChatGeralButton } from "@/components/chat/ChatGeralButton";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { ProfessorPanelLink } from "@/components/layout/ProfessorPanelLink";
 import { MoedaInfoBadge } from "@/components/gamification/MoedaInfoBadge";
@@ -176,7 +177,8 @@ export function TopStatsBar({
           />
         </div>
 
-        <div className="flex items-center justify-center px-0.5">
+        <div className="flex items-center justify-center gap-0.5 px-0.5">
+          <ChatGeralButton />
           <PatenteTrigger
             patente={patente}
             pontosAtuais={pontosArena}

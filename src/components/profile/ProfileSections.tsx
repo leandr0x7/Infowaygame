@@ -547,13 +547,13 @@ export function StatsGrid({
       variants={staggerContainer}
       initial="hidden"
       animate="visible"
-      className="grid grid-cols-3 gap-2 mb-6"
+      className="mb-6 grid grid-cols-3 gap-2"
     >
-      <motion.div variants={bounceIn}>
-        <Card className="flex flex-col items-center py-3 text-center">
+      <motion.div variants={bounceIn} className="min-w-0">
+        <Card className="flex h-full flex-col items-center py-3 text-center">
           <Flame
             size={20}
-            className={`mb-1 ${
+            className={`mb-1 shrink-0 ${
               flames.showBlue
                 ? "text-sky-400"
                 : flames.showOrange
@@ -569,7 +569,7 @@ export function StatsGrid({
             }
           />
           <span
-            className={`text-lg font-bold ${
+            className={`text-lg font-bold tabular-nums ${
               flames.showBlue
                 ? "text-sky-400"
                 : flames.showOrange
@@ -582,24 +582,31 @@ export function StatsGrid({
           <span className="text-[10px] text-muted uppercase">Ofensiva</span>
         </Card>
       </motion.div>
-      <motion.div variants={bounceIn}>
-        <NivelXpButton xp={xpTotal} className="w-full border-0 bg-transparent p-0 text-inherit">
-          <Card className="flex w-full flex-col items-center py-3 text-center hover:border-accent/40 transition-colors">
-            <Zap size={20} className="text-yellow-400 mb-1" />
-            <span className="text-lg font-bold tabular-nums">{nivelConta(xpTotal)}</span>
+      <motion.div variants={bounceIn} className="min-w-0">
+        <NivelXpButton
+          xp={xpTotal}
+          className="w-full border-0 bg-transparent p-0 text-inherit"
+        >
+          <Card className="flex h-full w-full flex-col items-center py-3 text-center transition-colors hover:border-accent/40">
+            <Zap size={20} className="mb-1 shrink-0 text-yellow-400" />
+            <span className="text-lg font-bold tabular-nums">
+              {nivelConta(xpTotal)}
+            </span>
             <span className="text-[10px] text-muted uppercase">Nível</span>
           </Card>
         </NivelXpButton>
       </motion.div>
-      <motion.div variants={bounceIn}>
+      <motion.div variants={bounceIn} className="min-w-0">
         <PatenteTrigger
           patente={patente}
           pontosAtuais={pontosArena}
-          className="w-full"
+          className="flex h-full w-full"
         >
-          <Card className="flex flex-col items-center py-3 text-center hover:border-accent/40 transition-colors">
+          <Card className="flex h-full w-full flex-col items-center py-3 text-center transition-colors hover:border-accent/40">
             <PatenteIcon patente={patente} size="md" className="mb-1" />
-            <span className={`text-sm font-bold leading-tight ${patente.textClass}`}>
+            <span
+              className={`text-sm font-bold leading-tight ${patente.textClass}`}
+            >
               {patente.nome}
             </span>
             <span className="text-[10px] text-muted uppercase">Patente</span>

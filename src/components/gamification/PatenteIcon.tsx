@@ -61,12 +61,16 @@ const IMAGE_BY_FAMILIA: Partial<Record<PatenteFamilia | "desafiante" | "lendario
 const SIZE_PX = { sm: 16, md: 20, lg: 26, xl: 48 } as const;
 const IMAGE_SIZE_PX = { sm: 22, md: 28, lg: 36, xl: 96 } as const;
 
-/** Artes com mais margem interna — escala extra para alinhar visualmente. */
+/**
+ * Zoom da arte dentro da caixa fixa (object-contain + scale).
+ * Famílias com PNG bem “vazado” (mestre/elite/platina) precisam de zoom
+ * maior; a caixa NÃO cresce — senão sobra um vão enorme até o rótulo.
+ */
 const IMAGE_SCALE_BY_FAMILIA: Partial<Record<PatenteFamilia | "desafiante" | "lendario", number>> = {
-  lendario: 1.3,
-  platina: 1.18,
-  mestre: 1.22,
-  elite: 1.22,
+  lendario: 1.12,
+  platina: 1.55,
+  mestre: 1.6,
+  elite: 1.6,
 };
 
 function patenteImageSrc(slug: PatenteSlug): string | undefined {
@@ -94,21 +98,24 @@ export function PatenteIcon({
   const imageSrc = patenteImageSrc(patente.slug);
 
   if (imageSrc) {
-    const base = IMAGE_SIZE_PX[size];
+    const px = IMAGE_SIZE_PX[size];
     const scale = IMAGE_SCALE_BY_FAMILIA[familia] ?? 1;
-    const px = Math.round(base * scale);
     return (
       <span
         className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden ${className}`}
-        style={{ width: px, height: px, maxWidth: px, maxHeight: px }}
+        style={{ width: px, height: px }}
       >
         <Image
           src={imageSrc}
           alt={patente.nome}
           width={px}
           height={px}
-          className={`pointer-events-none object-contain`}
-          style={{ width: px, height: px, maxWidth: px, maxHeight: px }}
+          className="pointer-events-none object-contain"
+          style={{
+            width: px,
+            height: px,
+            transform: scale !== 1 ? `scale(${scale})` : undefined,
+          }}
           loading="lazy"
           unoptimized
         />

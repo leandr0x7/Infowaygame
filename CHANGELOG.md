@@ -4,6 +4,11 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-10-09] — Perfil: ícone de patente e card de nível
+- **O que foi alterado:** `PatenteIcon` mantém a caixa do tamanho pedido e dá zoom na arte (em vez de crescer o wrapper). Ajuste forte em mestre/elite/platina, que tinham muita margem transparente. No `StatsGrid` do perfil, os três cards (Ofensiva / Nível / Patente) passam a ocupar a coluna inteira; `NivelXpButton` usa `flex w-full` nesse modo.
+- **Por que foi alterado:** o brasão de Mestre parecia espremido e sobrava um vão enorme até o rótulo; o card de Nível não preenchia a coluna da grade.
+- **Impacto no Sistema:** só UI do cliente. Vale para header e grade do perfil e para qualquer lugar que use `PatenteIcon`.
+
 ## [2026-10-05] — Informática Concurso, pedidos de liberação, campeonato para alunos, código no celular
 - **O que foi alterado:**
   - "Informática Avançada" passou a se chamar **Informática Concurso** (banco e telas).

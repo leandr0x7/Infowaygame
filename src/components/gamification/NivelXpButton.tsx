@@ -39,11 +39,12 @@ export function NivelXpButton({ xp, children, className = "" }: NivelXpButtonPro
     <span
       ref={rootRef}
       // shrink-0: na barra do topo (linha flex min-w-0) o wrapper encolhia e espremia a pílula
-      className={`relative inline-flex max-w-full ${full ? "w-full" : "shrink-0"}`}
+      // flex + w-full: no grid do perfil o card precisa ocupar a coluna inteira
+      className={`relative max-w-full ${full ? "flex w-full" : "inline-flex shrink-0"}`}
     >
       <button
         type="button"
-        className={`cursor-pointer ${className}`}
+        className={`cursor-pointer ${full ? "flex min-w-0" : ""} ${className}`}
         aria-label={`Nível ${prog.nivel}`}
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
