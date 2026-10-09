@@ -396,9 +396,11 @@ function PainelChat({
                       ) : (
                         <span className="truncate font-semibold">{m.nome}</span>
                       )}
-                      {(m.role === "teacher" || m.role === "admin") && (
+                      {m.role === "admin" ? (
+                        <span className="rounded bg-sky-400/20 px-1 font-bold text-sky-300">ADM</span>
+                      ) : m.role === "teacher" ? (
                         <span className="rounded bg-amber-400/20 px-1 font-bold text-amber-300">Prof</span>
-                      )}
+                      ) : null}
                       <span>{hora(m.created_at)}</span>
                       {m.editado_em ? <span className="italic">editado</span> : null}
                     </p>
