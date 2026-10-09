@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { Flag, MessageCircle, Send, Trash2, X } from "lucide-react";
+import { Check, Flag, MessageCircle, Pencil, Send, Trash2, X } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { useAuthUser } from "@/hooks/useAuthUser";
 import { AvatarImage } from "@/components/profile/AvatarImage";
@@ -16,12 +17,14 @@ import {
   useChatComposerBottom,
   useChatKeyboardLift,
 } from "@/hooks/useKeyboardOpen";
+import { useHistoryBackLayer } from "@/contexts/HistoryBackContext";
 
 type Mensagem = {
   id: string;
   profile_id: string;
   texto: string;
   created_at: string;
+  editado_em?: string | null;
   nome: string;
   username: string;
   avatar_url: string | null;
@@ -94,6 +97,13 @@ export function ChatGeralButton() {
     void carregar().then(() => marcarLido());
   }
 
+  function fechar() {
+    setAberto(false);
+    void marcarLido();
+  }
+
+  useHistoryBackLayer(aberto, fechar);
+
   return (
     <>
       <button
@@ -126,10 +136,7 @@ export function ChatGeralButton() {
             userId={userId}
             msgs={msgs}
             carregou={carregou}
-            onFechar={() => {
-              setAberto(false);
-              void marcarLido();
-            }}
+            onFechar={fechar}
             onAtualizar={carregar}
           />,
           document.body
@@ -156,9 +163,13 @@ function PainelChat({
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState("");
   const [meuRole, setMeuRole] = useState<string | null>(null);
+  const [editandoId, setEditandoId] = useState<string | null>(null);
+  const [editTexto, setEditTexto] = useState("");
+  const [salvandoEdit, setSalvandoEdit] = useState(false);
   const fimRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const composerRef = useRef<HTMLFormElement>(null);
+  const editInputRef = useRef<HTMLInputElement>(null);
   const [inputFocused, setInputFocused] = useState(false);
   const [keyboardRaised, setKeyboardRaised] = useState(false);
   const [touchUi, setTouchUi] = useState(false);
@@ -259,12 +270,51 @@ function PainelChat({
 
   async function apagar(id: string) {
     await supabase.rpc("apagar_chat_geral", { p_id: id });
+    if (editandoId === id) {
+      setEditandoId(null);
+      setEditTexto("");
+    }
     await onAtualizar();
   }
 
   async function denunciar(id: string) {
     await supabase.rpc("denunciar_chat_geral", { p_id: id });
     setErro("Denúncia enviada. Obrigado!");
+  }
+
+  function comecarEditar(m: Mensagem) {
+    setErro("");
+    setEditandoId(m.id);
+    setEditTexto(m.texto);
+    requestAnimationFrame(() => editInputRef.current?.focus());
+  }
+
+  function cancelarEditar() {
+    setEditandoId(null);
+    setEditTexto("");
+  }
+
+  async function salvarEdicao() {
+    if (!editandoId || salvandoEdit) return;
+    const t = editTexto.trim();
+    if (!t) {
+      setErro("Escreva uma mensagem.");
+      return;
+    }
+    setSalvandoEdit(true);
+    setErro("");
+    const { error } = await supabase.rpc("editar_chat_geral", {
+      p_id: editandoId,
+      p_texto: t,
+    });
+    setSalvandoEdit(false);
+    if (error) {
+      setErro(erroRpc(error, "Não foi possível editar."));
+      return;
+    }
+    setEditandoId(null);
+    setEditTexto("");
+    await onAtualizar();
   }
 
   const moderador = meuRole === "teacher" || meuRole === "admin";
@@ -289,7 +339,7 @@ function PainelChat({
           <MessageCircle size={20} className="text-accent" />
           <div className="min-w-0 flex-1">
             <h2 className="font-bold leading-tight">Chat geral</h2>
-            <p className="text-[11px] text-muted">As mensagens somem depois de 24 horas</p>
+            <p className="text-[11px] text-muted">Respeito acima de tudo</p>
           </div>
           <button type="button" onClick={onFechar} aria-label="Fechar chat" className="rounded-full p-2 text-muted hover:bg-surface-elevated">
             <X size={18} />
@@ -304,44 +354,127 @@ function PainelChat({
           ) : (
             msgs.map((m) => {
               const minha = m.profile_id === userId;
+              const editando = editandoId === m.id;
+              const perfilHref = m.username
+                ? `/perfil/${encodeURIComponent(m.username)}`
+                : null;
               return (
                 <div key={m.id} className={`group flex items-end gap-2 ${minha ? "flex-row-reverse" : ""}`}>
-                  <span className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full bg-accent/30">
-                    {m.avatar_url ? (
-                      <AvatarImage src={m.avatar_url} alt={m.nome} fill />
-                    ) : (
-                      <span className="flex h-full w-full items-center justify-center text-xs font-bold">{m.nome.charAt(0).toUpperCase()}</span>
-                    )}
-                  </span>
+                  {perfilHref ? (
+                    <Link
+                      href={perfilHref}
+                      onClick={onFechar}
+                      title={`Ver perfil de ${m.nome}`}
+                      aria-label={`Ver perfil de ${m.nome}`}
+                      className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full bg-accent/30 ring-offset-background transition hover:ring-2 hover:ring-accent/60"
+                    >
+                      {m.avatar_url ? (
+                        <AvatarImage src={m.avatar_url} alt={m.nome} fill />
+                      ) : (
+                        <span className="flex h-full w-full items-center justify-center text-xs font-bold">{m.nome.charAt(0).toUpperCase()}</span>
+                      )}
+                    </Link>
+                  ) : (
+                    <span className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full bg-accent/30">
+                      {m.avatar_url ? (
+                        <AvatarImage src={m.avatar_url} alt={m.nome} fill />
+                      ) : (
+                        <span className="flex h-full w-full items-center justify-center text-xs font-bold">{m.nome.charAt(0).toUpperCase()}</span>
+                      )}
+                    </span>
+                  )}
                   <div className={`max-w-[78%] ${minha ? "items-end" : ""}`}>
                     <p className={`mb-0.5 flex items-center gap-1 text-[10px] text-muted ${minha ? "justify-end" : ""}`}>
-                      <span className="truncate font-semibold">{m.nome}</span>
+                      {perfilHref ? (
+                        <Link
+                          href={perfilHref}
+                          onClick={onFechar}
+                          className="truncate font-semibold hover:underline hover:text-foreground"
+                        >
+                          {m.nome}
+                        </Link>
+                      ) : (
+                        <span className="truncate font-semibold">{m.nome}</span>
+                      )}
                       {(m.role === "teacher" || m.role === "admin") && (
                         <span className="rounded bg-amber-400/20 px-1 font-bold text-amber-300">Prof</span>
                       )}
                       <span>{hora(m.created_at)}</span>
+                      {m.editado_em ? <span className="italic">editado</span> : null}
                     </p>
-                    <div className={`flex items-center gap-1 ${minha ? "flex-row-reverse" : ""}`}>
-                      <p
-                        className={`whitespace-pre-wrap break-words rounded-2xl px-3 py-2 text-sm ${
-                          minha ? "rounded-br-sm bg-accent text-slate-950" : "rounded-bl-sm bg-surface-elevated"
-                        }`}
-                      >
-                        {m.texto}
-                      </p>
-                      <span className="flex shrink-0 gap-0.5 opacity-60 sm:opacity-0 sm:group-hover:opacity-100">
-                        {!minha && (
-                          <button type="button" onClick={() => void denunciar(m.id)} title="Denunciar" aria-label="Denunciar mensagem" className="rounded p-1 hover:bg-surface-elevated">
-                            <Flag size={13} />
+                    {editando ? (
+                      <div className="flex w-full min-w-[12rem] flex-col gap-1.5">
+                        <input
+                          ref={editInputRef}
+                          value={editTexto}
+                          onChange={(e) => setEditTexto(e.target.value.slice(0, MAX))}
+                          maxLength={MAX}
+                          autoComplete="off"
+                          className="w-full rounded-2xl border border-surface-border bg-surface-elevated px-3 py-2 text-sm"
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter") {
+                              e.preventDefault();
+                              void salvarEdicao();
+                            }
+                            if (e.key === "Escape") cancelarEditar();
+                          }}
+                        />
+                        <div className={`flex items-center gap-1 ${minha ? "justify-end" : ""}`}>
+                          <button
+                            type="button"
+                            onClick={() => void salvarEdicao()}
+                            disabled={salvandoEdit || !editTexto.trim()}
+                            aria-label="Salvar edição"
+                            className="flex h-8 items-center gap-1 rounded-full bg-accent px-2.5 text-xs font-bold text-slate-950 disabled:opacity-40"
+                          >
+                            <Check size={14} />
+                            Salvar
                           </button>
-                        )}
-                        {(minha || moderador) && (
-                          <button type="button" onClick={() => void apagar(m.id)} title="Apagar" aria-label="Apagar mensagem" className="rounded p-1 hover:bg-surface-elevated">
-                            <Trash2 size={13} />
+                          <button
+                            type="button"
+                            onClick={cancelarEditar}
+                            disabled={salvandoEdit}
+                            aria-label="Cancelar edição"
+                            className="flex h-8 items-center gap-1 rounded-full px-2.5 text-xs font-medium text-muted hover:bg-surface-elevated"
+                          >
+                            Cancelar
                           </button>
-                        )}
-                      </span>
-                    </div>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className={`flex items-center gap-1 ${minha ? "flex-row-reverse" : ""}`}>
+                        <p
+                          className={`whitespace-pre-wrap break-words rounded-2xl px-3 py-2 text-sm ${
+                            minha ? "rounded-br-sm bg-accent text-slate-950" : "rounded-bl-sm bg-surface-elevated"
+                          }`}
+                        >
+                          {m.texto}
+                        </p>
+                        <span className="flex shrink-0 gap-0.5 opacity-60 sm:opacity-0 sm:group-hover:opacity-100">
+                          {minha && (
+                            <button
+                              type="button"
+                              onClick={() => comecarEditar(m)}
+                              title="Editar"
+                              aria-label="Editar mensagem"
+                              className="rounded p-1 hover:bg-surface-elevated"
+                            >
+                              <Pencil size={13} />
+                            </button>
+                          )}
+                          {!minha && (
+                            <button type="button" onClick={() => void denunciar(m.id)} title="Denunciar" aria-label="Denunciar mensagem" className="rounded p-1 hover:bg-surface-elevated">
+                              <Flag size={13} />
+                            </button>
+                          )}
+                          {(minha || moderador) && (
+                            <button type="button" onClick={() => void apagar(m.id)} title="Apagar" aria-label="Apagar mensagem" className="rounded p-1 hover:bg-surface-elevated">
+                              <Trash2 size={13} />
+                            </button>
+                          )}
+                        </span>
+                      </div>
+                    )}
                   </div>
                 </div>
               );
@@ -415,7 +548,7 @@ function PainelChat({
             </button>
           </form>
           <p className="text-center text-[10px] text-muted">
-            Respeito acima de tudo: ofensas são bloqueadas (****) e links não são permitidos · {texto.length}/{MAX}
+            Links não são permitidos · {texto.length}/{MAX}
           </p>
         </footer>
       </div>

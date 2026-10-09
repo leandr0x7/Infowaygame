@@ -20,6 +20,8 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
+import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
+import { signOutAndGoLogin } from "@/lib/auth/sign-out-client";
 
 const SIDEBAR_COLLAPSED_KEY = "infoplay-panel-sidebar-collapsed";
 
@@ -93,6 +95,8 @@ export function PanelSidebarLayout({
   const [open, setOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const [lastPathname, setLastPathname] = useState(pathname);
+  const [logoutOpen, setLogoutOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
 
   useEffect(() => {
     if (localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === "true") {
@@ -186,12 +190,13 @@ export function PanelSidebarLayout({
             </Link>
           );
         })}
-        <a
-          href={signOutHref}
-          className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted hover:bg-surface-border/60 hover:text-foreground transition-colors"
+        <button
+          type="button"
+          onClick={() => setLogoutOpen(true)}
+          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-muted transition-colors hover:bg-surface-border/60 hover:text-foreground"
         >
           Sair
-        </a>
+        </button>
       </div>
     </>
   );
@@ -267,6 +272,26 @@ export function PanelSidebarLayout({
         )}
         <div className="mx-auto max-w-5xl px-4 py-6">{children}</div>
       </main>
+
+      <ConfirmDialog
+        open={logoutOpen}
+        title="Sair do painel?"
+        message="Tem certeza que deseja sair? Você precisará fazer login novamente."
+        confirmLabel="Sair"
+        cancelLabel="Continuar"
+        loading={loggingOut}
+        onCancel={() => {
+          if (!loggingOut) setLogoutOpen(false);
+        }}
+        onConfirm={() => {
+          setLoggingOut(true);
+          if (signOutHref && signOutHref !== "/auth/signout") {
+            window.location.href = signOutHref;
+            return;
+          }
+          void signOutAndGoLogin();
+        }}
+      />
     </div>
   );
 }

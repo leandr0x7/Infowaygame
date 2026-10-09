@@ -8,6 +8,7 @@ import { createClient } from "@/lib/supabase/client";
 import { isDiaStreakAtRisk, diasStreakAtivos } from "@/lib/gamification/streak";
 import { ArenaFocusProvider, useArenaFocus } from "@/contexts/ArenaFocusContext";
 import { ArenaMatchmakingProvider } from "@/contexts/ArenaMatchmakingContext";
+import { HistoryBackProvider } from "@/contexts/HistoryBackContext";
 import { TopStatsBar } from "./TopStatsBar";
 import { BottomNav } from "./BottomNav";
 import { StreakAlertToast } from "@/components/notifications/StreakAlertToast";
@@ -253,9 +254,11 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
 export function AppShell(props: AppShellProps) {
   return (
     <ArenaFocusProvider>
-      <ArenaMatchmakingProvider>
-        <AppShellInner {...props} />
-      </ArenaMatchmakingProvider>
+      <HistoryBackProvider>
+        <ArenaMatchmakingProvider>
+          <AppShellInner {...props} />
+        </ArenaMatchmakingProvider>
+      </HistoryBackProvider>
     </ArenaFocusProvider>
   );
 }

@@ -4,6 +4,21 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-10-09] — Botão voltar do celular: fecha popup e confirma sair
+- **O que foi alterado:** `HistoryBackProvider` + `useHistoryBackLayer`. O chat geral registra uma camada no histórico: o voltar fecha o painel (como o X). Sem camadas e sem tela anterior na aba, pede confirmação antes de sair do app. Ligado no `AppShell`.
+- **Por que foi alterado:** o voltar do celular atravessava o chat e ia saindo de tudo, às vezes até da sessão visualmente.
+- **Impacto no Sistema:** só cliente. Outros modais podem usar `useHistoryBackLayer(open, onClose)`.
+
+## [2026-10-09] — Chat geral: editar mensagem enviada
+- **O que foi alterado:** RPC `editar_chat_geral` + coluna `editado_em`. Na UI, o autor vê o lápis, edita no lugar e salva; aparece o rótulo «editado». Migration `20261009160000_chat_geral_editar.sql`.
+- **Por que foi alterado:** pedido para corrigir o que foi enviado no chat geral.
+- **Impacto no Sistema:** já no banco. Só o autor edita; vale o mesmo filtro de ofensas/links e o limite de 300 caracteres. Mensagens com mais de 24 h não entram na lista e não editam.
+
+## [2026-10-09] — Chat geral sem aviso de 24h; confirmar Sair no painel
+- **O que foi alterado:** removido o subtítulo «As mensagens somem depois de 24 horas» do chat geral. No `PanelSidebarLayout`, o botão Sair abre `ConfirmDialog` antes de encerrar a sessão.
+- **Por que foi alterado:** o aviso de 24h não deve aparecer; no painel admin um clique acidental em Sair expulsava a sessão.
+- **Impacto no Sistema:** só cliente (chat geral e painéis que usam a sidebar compartilhada).
+
 ## [2026-10-09] — Duelo: cota de aposta sobe para 600 PA/dia
 - **O que foi alterado:** `duelo_aposta_limite_dia()` e `DUELO_APOSTA_LIMITE_DIA` passam de 100 para 600. Textos em FAQ, card da Arena, testes e `INFO_ARCH.md`. Migration `20261009140000_duelo_aposta_limite_600.sql`.
 - **Por que foi alterado:** pedido para permitir apostar até 600 PA no dia.

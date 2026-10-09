@@ -177,8 +177,10 @@ export function TopStatsBar({
           />
         </div>
 
-        <div className="flex items-center justify-center gap-0.5 px-0.5">
-          <ChatGeralButton />
+        <div className="flex items-center justify-center gap-1.5 px-0.5 sm:gap-2">
+          <span className="inline-flex -translate-x-1.5 sm:-translate-x-2">
+            <ChatGeralButton />
+          </span>
           <PatenteTrigger
             patente={patente}
             pontosAtuais={pontosArena}
