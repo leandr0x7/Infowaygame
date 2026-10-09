@@ -56,7 +56,7 @@ export const FAQ_ITENS: FaqItem[] = [
   {
     pergunta: "Posso apostar PA no duelo?",
     resposta:
-      "Sim, é opcional. No desafio, depois do assunto e do nível, escolha um valor ou «Sem aposta». O valor é o mesmo para os dois. Quem ganhar leva esses PA do amigo no ranking da temporada. Cada conta pode apostar até 100 PA no dia (soma das partidas aceitas). Não dá para apostar mais do que você ou o amigo tem. Empate ou cancelamento não transfere pontos. Clã, Ranqueada e sala com código não usam aposta.",
+      "Sim, é opcional. No desafio, depois do assunto e do nível, escolha um valor ou «Sem aposta». O valor é o mesmo para os dois. Quem ganhar leva esses PA do amigo no ranking da temporada. Cada conta pode apostar até 600 PA no dia (soma das partidas aceitas). Não dá para apostar mais do que você ou o amigo tem. Empate ou cancelamento não transfere pontos. Clã, Ranqueada e sala com código não usam aposta.",
   },
   {
     pergunta: "Como adicionar um amigo?",

@@ -20,16 +20,16 @@ describe("aposta de PA no duelo", () => {
     ).toBe(40);
   });
 
-  it("não passa de 100 no dia", () => {
-    expect(DUELO_APOSTA_LIMITE_DIA).toBe(100);
+  it("não passa de 600 no dia", () => {
+    expect(DUELO_APOSTA_LIMITE_DIA).toBe(600);
     expect(
       tetoApostaPartida({
-        restanteDesafiante: 100,
-        restanteOponente: 100,
-        paDesafiante: 500,
-        paOponente: 500,
+        restanteDesafiante: 600,
+        restanteOponente: 600,
+        paDesafiante: 900,
+        paOponente: 900,
       })
-    ).toBe(100);
+    ).toBe(600);
   });
 
   it("aposta 0 se o valor for inválido", () => {

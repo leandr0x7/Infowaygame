@@ -167,7 +167,7 @@ export function ArenaCompeticaoRegrasCard() {
 
               <p className="text-center text-[11px] text-muted">
                 Duelo sem aposta é só diversão. Se vocês apostarem PA, o vencedor
-                leva os pontos do amigo (até 100 PA por conta no dia).
+                leva os pontos do amigo (até 600 PA por conta no dia).
               </p>
             </div>
           </motion.div>

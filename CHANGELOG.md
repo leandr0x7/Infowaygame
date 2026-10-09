@@ -4,6 +4,16 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-10-09] — Duelo: cota de aposta sobe para 600 PA/dia
+- **O que foi alterado:** `duelo_aposta_limite_dia()` e `DUELO_APOSTA_LIMITE_DIA` passam de 100 para 600. Textos em FAQ, card da Arena, testes e `INFO_ARCH.md`. Migration `20261009140000_duelo_aposta_limite_600.sql`.
+- **Por que foi alterado:** pedido para permitir apostar até 600 PA no dia.
+- **Impacto no Sistema:** já aplicado no banco. A cota usada hoje continua; só o teto sobe. Convites e salas já abertos não mudam.
+
+## [2026-10-09] — Chat geral: barra sobe com o teclado
+- **O que foi alterado:** `ChatGeralButton` / `PainelChat` passou a usar os mesmos hooks do chat com amigos (`useChatKeyboardLift`, `useChatComposerBottom`, baseline/estimate). O rodapé com o campo e o botão Enviar fica `position: fixed` e sobe com o teclado; ao fechar, desce.
+- **Por que foi alterado:** no celular o teclado cobria a barra de digitação do chat geral.
+- **Impacto no Sistema:** só cliente. Reaproveita `.chat-composer-dock` e `chat-keyboard-open`.
+
 ## [2026-10-09] — Perfil: ícone de patente e card de nível
 - **O que foi alterado:** `PatenteIcon` mantém a caixa do tamanho pedido e dá zoom na arte (em vez de crescer o wrapper). Ajuste forte em mestre/elite/platina, que tinham muita margem transparente. No `StatsGrid` do perfil, os três cards (Ofensiva / Nível / Patente) passam a ocupar a coluna inteira; `NivelXpButton` usa `flex w-full` nesse modo.
 - **Por que foi alterado:** o brasão de Mestre parecia espremido e sobrava um vão enorme até o rótulo; o card de Nível não preenchia a coluna da grade.

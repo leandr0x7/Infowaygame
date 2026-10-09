@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Flag, MessageCircle, Send, Trash2, X } from "lucide-react";
@@ -8,6 +8,14 @@ import { createClient } from "@/lib/supabase/client";
 import { useAuthUser } from "@/hooks/useAuthUser";
 import { AvatarImage } from "@/components/profile/AvatarImage";
 import { scheduleIdle } from "@/lib/idle";
+import {
+  armChatKeyboardEstimate,
+  captureChatKeyboardBaseline,
+  disarmChatKeyboardEstimate,
+  ensureVirtualKeyboardOverlays,
+  useChatComposerBottom,
+  useChatKeyboardLift,
+} from "@/hooks/useKeyboardOpen";
 
 type Mensagem = {
   id: string;
@@ -149,6 +157,14 @@ function PainelChat({
   const [erro, setErro] = useState("");
   const [meuRole, setMeuRole] = useState<string | null>(null);
   const fimRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const composerRef = useRef<HTMLFormElement>(null);
+  const [inputFocused, setInputFocused] = useState(false);
+  const [keyboardRaised, setKeyboardRaised] = useState(false);
+  const [touchUi, setTouchUi] = useState(false);
+  const keyboardLift = useChatKeyboardLift(keyboardRaised);
+  const docked = keyboardRaised && (touchUi || keyboardLift > 24 || inputFocused);
+  const composerBottom = useChatComposerBottom(docked);
 
   useEffect(() => {
     if (!userId) return;
@@ -162,7 +178,69 @@ function PainelChat({
 
   useEffect(() => {
     fimRef.current?.scrollIntoView({ block: "end" });
-  }, [msgs.length, carregou]);
+  }, [msgs.length, carregou, docked]);
+
+  useEffect(() => {
+    ensureVirtualKeyboardOverlays();
+  }, []);
+
+  useEffect(() => {
+    if (!keyboardRaised) return;
+
+    const vk = (
+      navigator as Navigator & {
+        virtualKeyboard?: {
+          boundingRect?: DOMRect;
+          addEventListener: (type: string, fn: () => void) => void;
+          removeEventListener: (type: string, fn: () => void) => void;
+        };
+      }
+    ).virtualKeyboard;
+
+    let sawOpen = false;
+
+    function onGeometry() {
+      const h = vk?.boundingRect?.height ?? 0;
+      if (h > 80) {
+        sawOpen = true;
+        return;
+      }
+      if (sawOpen && h < 40) {
+        disarmChatKeyboardEstimate();
+        setKeyboardRaised(false);
+        setInputFocused(false);
+        inputRef.current?.blur();
+      }
+    }
+
+    vk?.addEventListener("geometrychange", onGeometry);
+    return () => vk?.removeEventListener("geometrychange", onGeometry);
+  }, [keyboardRaised]);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(pointer: coarse)");
+    const narrow = window.matchMedia("(max-width: 48rem)");
+    const sync = () => setTouchUi(mq.matches || narrow.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    narrow.addEventListener("change", sync);
+    return () => {
+      mq.removeEventListener("change", sync);
+      narrow.removeEventListener("change", sync);
+    };
+  }, []);
+
+  useEffect(() => {
+    document.body.classList.toggle("chat-keyboard-open", docked);
+    return () => document.body.classList.remove("chat-keyboard-open");
+  }, [docked]);
+
+  useEffect(() => {
+    return () => {
+      disarmChatKeyboardEstimate();
+      document.body.classList.remove("chat-keyboard-open");
+    };
+  }, []);
 
   async function enviar() {
     const t = texto.trim();
@@ -190,6 +268,16 @@ function PainelChat({
   }
 
   const moderador = meuRole === "teacher" || meuRole === "admin";
+
+  const composerStyle: CSSProperties | undefined = docked
+    ? {
+        bottom: composerBottom,
+        left: 0,
+        right: 0,
+        zIndex: 100,
+        transform: "translateZ(0)",
+      }
+    : undefined;
 
   return (
     <div className="fixed inset-0 z-[95] flex items-end justify-center bg-black/60 backdrop-blur-sm sm:items-center sm:p-4" onClick={onFechar}>
@@ -262,9 +350,18 @@ function PainelChat({
           <div ref={fimRef} />
         </div>
 
-        <footer className="space-y-1.5 border-t border-surface-border px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2">
+        {docked ? <div className="h-[6.5rem] shrink-0" aria-hidden /> : null}
+        <footer
+          className={
+            docked
+              ? "chat-composer-dock mx-auto w-full max-w-md space-y-1.5 border-t border-surface-border bg-background px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-8px_24px_rgba(0,0,0,0.45)]"
+              : "space-y-1.5 border-t border-surface-border px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2"
+          }
+          style={composerStyle}
+        >
           {erro && <p className="text-xs text-amber-300">{erro}</p>}
           <form
+            ref={composerRef}
             className="flex items-center gap-2"
             onSubmit={(e) => {
               e.preventDefault();
@@ -272,12 +369,41 @@ function PainelChat({
             }}
           >
             <input
+              ref={inputRef}
               value={texto}
               onChange={(e) => setTexto(e.target.value.slice(0, MAX))}
+              onPointerDown={() => {
+                captureChatKeyboardBaseline();
+                armChatKeyboardEstimate();
+              }}
+              onFocus={() => {
+                captureChatKeyboardBaseline();
+                armChatKeyboardEstimate();
+                setInputFocused(true);
+                setKeyboardRaised(true);
+                requestAnimationFrame(() => fimRef.current?.scrollIntoView({ block: "end" }));
+              }}
+              onBlur={() => {
+                window.setTimeout(() => {
+                  const active = document.activeElement;
+                  if (active === inputRef.current) return;
+                  if (composerRef.current?.contains(active)) return;
+                  disarmChatKeyboardEstimate();
+                  setInputFocused(false);
+                  setKeyboardRaised(false);
+                }, 80);
+              }}
+              onKeyDown={() => {
+                if (!keyboardRaised) {
+                  armChatKeyboardEstimate();
+                  setKeyboardRaised(true);
+                }
+              }}
               placeholder="Escreva uma mensagem…"
               maxLength={MAX}
+              enterKeyHint="send"
               autoComplete="off"
-              className="min-w-0 flex-1 rounded-full border border-surface-border bg-surface-elevated px-4 py-2.5 text-sm"
+              className="min-w-0 flex-1 rounded-full border border-surface-border bg-surface-elevated px-4 py-2.5 text-base"
             />
             <button
               type="submit"

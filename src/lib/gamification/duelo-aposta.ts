@@ -1,5 +1,5 @@
 /** Teto diário de PA que uma conta pode comprometer em apostas de duelo. */
-export const DUELO_APOSTA_LIMITE_DIA = 100;
+export const DUELO_APOSTA_LIMITE_DIA = 600;
 
 export type DueloApostaSaldo = {
   limite: number;
