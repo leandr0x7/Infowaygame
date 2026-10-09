@@ -9,6 +9,7 @@ import { createClient } from "@/lib/supabase/client";
 import { useAuthUser } from "@/hooks/useAuthUser";
 import { AvatarImage } from "@/components/profile/AvatarImage";
 import { scheduleIdle } from "@/lib/idle";
+import { MedalhaIcone } from "@/components/loja/LojaPreview";
 import {
   armChatKeyboardEstimate,
   captureChatKeyboardBaseline,
@@ -30,6 +31,8 @@ type Mensagem = {
   username: string;
   avatar_url: string | null;
   role: string | null;
+  efeito_nome?: string | null;
+  medalha?: Record<string, unknown> | null;
 };
 
 const MAX = 300;
@@ -403,13 +406,14 @@ function PainelChat({
                         <Link
                           href={perfilHref}
                           onClick={onFechar}
-                          className="truncate font-semibold hover:underline hover:text-foreground"
+                          className={`truncate font-semibold hover:underline hover:text-foreground ${m.efeito_nome ?? ""}`}
                         >
                           {m.nome}
                         </Link>
                       ) : (
-                        <span className="truncate font-semibold">{m.nome}</span>
+                        <span className={`truncate font-semibold ${m.efeito_nome ?? ""}`}>{m.nome}</span>
                       )}
+                      {m.medalha && <MedalhaIcone payload={m.medalha} tamanho={14} />}
                       {m.role === "admin" || m.role === "teacher" ? (
                         <VerifiedRoleBadge role={m.role} size={14} />
                       ) : null}

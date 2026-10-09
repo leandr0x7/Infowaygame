@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Card } from "@/components/ui/Card";
 import { AVATAR_FACE_CLASS } from "@/lib/avatars";
 import { AvatarImage } from "@/components/profile/AvatarImage";
+import { BannerFundo, useBannersPerfis } from "@/components/profile/banners/BannerFundo";
 import { profilePublicName } from "@/lib/profile/display-name";
 import type { ArenaRankingState } from "@/hooks/useArenaRanking";
 
@@ -16,6 +17,7 @@ export function ArenaLeaderboardPreview({
   ranking,
   loading,
 }: ArenaLeaderboardPreviewProps) {
+  const banners = useBannersPerfis((ranking?.leaderboard ?? []).slice(0, 5).map((e) => e.profile_id));
   return (
     <Link href="/pratica#ranking">
       <Card className="p-3 hover:border-accent/40 transition-colors">
@@ -38,9 +40,10 @@ export function ArenaLeaderboardPreview({
               return (
                 <li
                   key={e.profile_id}
-                  className={`flex items-center gap-2 text-sm ${e.eu ? "text-accent" : ""}`}
+                  className={`relative flex items-center gap-2 overflow-hidden rounded-lg text-sm ${banners[e.profile_id] ? "px-1.5 py-1 text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.8)]" : ""} ${e.eu ? "text-accent" : ""}`}
                 >
-                  <span className="w-6 text-center font-bold text-muted text-xs">
+                  <BannerFundo estilo={banners[e.profile_id]} />
+                  <span className="relative w-6 text-center font-bold text-muted text-xs">
                     #{e.posicao}
                   </span>
                   {e.avatar_url ? (
@@ -53,14 +56,14 @@ export function ArenaLeaderboardPreview({
                       />
                     </div>
                   ) : (
-                    <div className="h-6 w-6 shrink-0 rounded-full bg-accent/30 flex items-center justify-center text-[10px] font-bold">
+                    <div className="relative h-6 w-6 shrink-0 rounded-full bg-accent/30 flex items-center justify-center text-[10px] font-bold">
                       {initial}
                     </div>
                   )}
-                  <span className="flex-1 truncate font-medium">
+                  <span className="relative flex-1 truncate font-medium">
                     {profilePublicName(e)}
                   </span>
-                  <span className="font-bold tabular-nums">{e.pontos_temporada} pts</span>
+                  <span className="relative font-bold tabular-nums">{e.pontos_temporada} pts</span>
                 </li>
               );
             })}

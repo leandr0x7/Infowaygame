@@ -5,7 +5,7 @@ import Link from "next/link";
 import { RotateCcw } from "@/lib/icons/game";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
-import { AmigoBuscaInput } from "./AmigoBuscaInput";
+import { CodigoSalaInput } from "./CodigoSalaInput";
 import { AmigosGrid } from "./AmigosGrid";
 import { useAmigos } from "@/hooks/useAmigos";
 import { labelDueloDificuldade } from "@/types/arena-duelo";
@@ -16,15 +16,16 @@ type MatchmakingApi = ReturnType<typeof useArenaMatchmaking>;
 
 interface ArenaSocialAreaProps {
   matchmaking: MatchmakingApi;
+  /** Entrar em sala personalizada quando o ID digitado for de uma (pede a senha). */
+  onEntrarSala?: (codigo: string, senha: string) => void | Promise<unknown>;
 }
 
-export function ArenaSocialArea({ matchmaking }: ArenaSocialAreaProps) {
+export function ArenaSocialArea({ matchmaking, onEntrarSala }: ArenaSocialAreaProps) {
   const {
     amigos,
     pendentes,
     loading,
     erro,
-    solicitarAmizade,
     responderPedido,
     clearErro,
   } = useAmigos();
@@ -89,18 +90,7 @@ export function ArenaSocialArea({ matchmaking }: ArenaSocialAreaProps) {
             Atualizar
           </Button>
         </div>
-        <AmigoBuscaInput
-          onSolicitar={async (codigo) => {
-            clearErro();
-            const res = await solicitarAmizade(codigo);
-            return {
-              success: res.success,
-              display_name: res.display_name,
-              error: res.error,
-            };
-          }}
-          loading={loading}
-        />
+        <CodigoSalaInput onEntrarSala={onEntrarSala} />
         {erro && <p className="text-xs text-red-400">{erro}</p>}
       </Card>
 
@@ -138,7 +128,12 @@ export function ArenaSocialArea({ matchmaking }: ArenaSocialAreaProps) {
 
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-sm font-bold">Seus amigos</h3>
+          <div className="flex items-baseline gap-2">
+            <h3 className="text-sm font-bold">Seus amigos</h3>
+            <Link href="/amigos" className="text-xs font-semibold text-accent">
+              + Adicionar
+            </Link>
+          </div>
           <div className="flex items-center gap-2">
             {!matchmaking.conectado && (
               <span className="text-[10px] text-muted">Conectando...</span>

@@ -1,5 +1,8 @@
 "use client";
 
+import { PerfilBanner } from "@/components/profile/banners/PerfilBanner";
+import { MedalhaIcone } from "@/components/loja/LojaPreview";
+import { MolduraAvatar, formaDaMoldura } from "@/components/loja/MolduraForma";
 import { useState } from "react";
 import { AVATAR_FACE_CLASS } from "@/lib/avatars";
 import { AvatarImage } from "@/components/profile/AvatarImage";
@@ -71,7 +74,15 @@ interface ProfileHeaderProps {
   tagTexto?: string | null;
   tagTone?: string | null;
   molduraCssClass?: string | null;
+  /** Banner, efeito do nome e medalha equipados (loja). */
+  cosmeticos?: PerfilCosmeticos | null;
 }
+
+export type PerfilCosmeticos = {
+  bannerEstilo?: string | null;
+  efeitoNome?: string | null;
+  medalha?: Record<string, unknown> | null;
+};
 
 function tagToneClass(tone?: string | null) {
   switch (tone) {
@@ -83,6 +94,14 @@ function tagToneClass(tone?: string | null) {
       return "bg-rose-400/20 text-rose-300 border-rose-400/40";
     case "orange":
       return "bg-orange-400/20 text-orange-300 border-orange-400/40";
+    case "violet":
+      return "bg-violet-400/20 text-violet-300 border-violet-400/40";
+    case "sky":
+      return "bg-sky-400/20 text-sky-300 border-sky-400/40";
+    case "red":
+      return "bg-red-500/20 text-red-300 border-red-500/40";
+    case "white":
+      return "bg-white/15 text-white border-white/50";
     default:
       return "bg-accent/15 text-accent border-accent/40";
   }
@@ -102,6 +121,7 @@ function ProfileAvatar({
   const name = profileDisplayName(profile);
   const initial = name.charAt(0).toUpperCase();
   const frame = molduraCssClass?.trim() || "border-2 border-accent/40";
+  const formaMoldura = formaDaMoldura(molduraCssClass);
   const badgeSize = Math.max(22, Math.round(size * 0.26));
 
   const teacherBadge = showVerifiedBadge ? (
@@ -115,6 +135,23 @@ function ProfileAvatar({
       <VerifiedRoleBadge role={profile.role} size={badgeSize} labelSide="top" />
     </span>
   ) : null;
+
+  if (formaMoldura) {
+    return (
+      <MolduraAvatar cssClass={molduraCssClass} size={size} innerClassName="bg-surface-elevated" extra={teacherBadge}>
+        {profile.avatar_url ? (
+          <AvatarImage src={profile.avatar_url} alt={name} fill className={AVATAR_FACE_CLASS} />
+        ) : (
+          <div
+            className="flex h-full w-full items-center justify-center bg-gradient-to-br from-accent to-accent/50 font-bold"
+            style={{ fontSize: size * 0.35 }}
+          >
+            {initial}
+          </div>
+        )}
+      </MolduraAvatar>
+    );
+  }
 
   if (profile.avatar_url) {
     return (
@@ -304,6 +341,7 @@ export function ProfileHeader({
   tagTexto = null,
   tagTone = null,
   molduraCssClass = null,
+  cosmeticos = null,
 }: ProfileHeaderProps) {
   const showPresence = !isOwn && online !== null;
   const showVerified = hasVerifiedRoleBadge(profile.role);
@@ -314,8 +352,14 @@ export function ProfileHeader({
     <motion.div
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      className="flex flex-col items-center gap-3 py-4"
+      className="relative flex flex-col items-center gap-3 py-4"
     >
+      {cosmeticos?.bannerEstilo && (
+        <div className="absolute inset-x-0 top-0 h-36 overflow-hidden rounded-2xl">
+          <PerfilBanner estilo={cosmeticos.bannerEstilo} />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background" />
+        </div>
+      )}
       {patente && pontosArena != null && (
         <div className="flex w-full flex-col items-center gap-1.5 pt-1">
           <PatenteTrigger
@@ -351,7 +395,10 @@ export function ProfileHeader({
         )}
       </motion.div>
       <div className="text-center">
-        <h1 className="text-xl font-bold">{profileDisplayName(profile)}</h1>
+        <h1 className="flex items-center justify-center gap-2 text-xl font-bold">
+          <span className={cosmeticos?.efeitoNome ?? ""}>{profileDisplayName(profile)}</span>
+          {cosmeticos?.medalha && <MedalhaIcone payload={cosmeticos.medalha} tamanho={26} />}
+        </h1>
         <p className="text-muted text-sm">@{profile.username}</p>
         {tagTexto && (
           <span

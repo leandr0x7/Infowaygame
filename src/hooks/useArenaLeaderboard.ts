@@ -13,6 +13,11 @@ export interface ArenaLeaderboardEntry {
   posicao: number;
   /** Posição no ranking global (a patente depende dela, mesmo em listas filtradas). */
   posicao_global?: number | null;
+  /** Efeito de nome e medalha equipados (loja). */
+  efeito_nome?: string | null;
+  medalha?: Record<string, unknown> | null;
+  /** Estilo do banner equipado (aparece como fundo da linha). */
+  banner?: string | null;
   profile_id: string;
   username: string;
   display_name: string;

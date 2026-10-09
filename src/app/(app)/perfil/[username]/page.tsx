@@ -1,5 +1,6 @@
 "use client";
 
+import type { PerfilCosmeticos } from "@/components/profile/ProfileSections";
 import { setLendarioAtivo } from "@/lib/gamification/patentes";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -36,6 +37,7 @@ export default function PerfilPublicoPage() {
   const [badgesTotal, setBadgesTotal] = useState(0);
   const [tagTexto, setTagTexto] = useState<string | null>(null);
   const [tagTone, setTagTone] = useState<string | null>(null);
+  const [cosmeticos, setCosmeticos] = useState<PerfilCosmeticos | null>(null);
   const [molduraCss, setMolduraCss] = useState<string | null>(null);
   const [turma, setTurma] = useState<Turma | null>(null);
   const [pontosArena, setPontosArena] = useState(0);
@@ -87,9 +89,13 @@ export default function PerfilPublicoPage() {
       setLastSeenAt(typed.last_seen_at ?? null);
       setOnline(isOnlineLastSeen(typed.last_seen_at));
 
-      const ids = [typed.tag_equipada_id, typed.moldura_equipada_id].filter(
-        Boolean
-      ) as string[];
+      const ids = [
+        typed.tag_equipada_id,
+        typed.moldura_equipada_id,
+        typed.banner_equipado_id,
+        typed.efeito_nome_equipado_id,
+        typed.medalha_equipada_id,
+      ].filter(Boolean) as string[];
       if (ids.length > 0) {
         const { data: cos } = await supabase
           .from("loja_itens")
@@ -103,10 +109,16 @@ export default function PerfilPublicoPage() {
         setTagTexto((tag?.payload?.texto as string) ?? null);
         setTagTone((tag?.payload?.tone as string) ?? null);
         setMolduraCss((moldura?.payload?.cssClass as string) ?? null);
+        setCosmeticos({
+          bannerEstilo: (rows.find((r) => r.tipo === "banner")?.payload?.estilo as string) ?? null,
+          efeitoNome: (rows.find((r) => r.tipo === "efeito_nome")?.payload?.classe as string) ?? null,
+          medalha: rows.find((r) => r.tipo === "medalha")?.payload ?? null,
+        });
       } else {
         setTagTexto(null);
         setTagTone(null);
         setMolduraCss(null);
+        setCosmeticos(null);
       }
 
       const [{ data: s }, { data: trilhasRpc }, { data: tempAtiva }, badgesList] =
@@ -238,6 +250,7 @@ export default function PerfilPublicoPage() {
         tagTexto={tagTexto}
         tagTone={tagTone}
         molduraCssClass={molduraCss}
+        cosmeticos={cosmeticos}
       />
       <ProfileBioBlock bio={profile.bio} />
       {profile.codigo_aluno && (

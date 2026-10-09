@@ -1,5 +1,6 @@
 "use client";
 
+import { BoostsAtivos } from "@/components/arena/BoostsAtivos";
 import { Card } from "@/components/ui/Card";
 import { PatenteBadge } from "@/components/gamification/PatenteBadge";
 import { getPatente, proximaPatente, DESAFIANTE_MIN_PA } from "@/lib/gamification/patentes";
@@ -59,6 +60,9 @@ export function ArenaLeagueHeader({ ranking, loading }: ArenaLeagueHeaderProps) 
             isTop3Global={posGlobal}
             size="md"
           />
+          <div className="mt-2 empty:hidden">
+            <BoostsAtivos />
+          </div>
           {ranking.posicao != null && (
             <p className="text-sm text-muted mt-2">
               Posição global{" "}

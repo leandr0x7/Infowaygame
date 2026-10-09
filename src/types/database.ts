@@ -41,6 +41,9 @@ export interface Profile {
   moedas?: number;
   tag_equipada_id?: string | null;
   moldura_equipada_id?: string | null;
+  banner_equipado_id?: string | null;
+  efeito_nome_equipado_id?: string | null;
+  medalha_equipada_id?: string | null;
   codigo_aluno?: string | null;
   tokens_troca_nome?: number;
   liga_arena_id?: string | null;
@@ -79,7 +82,44 @@ export interface BadgeUsuario {
   badge?: Badge;
 }
 
-export type LojaItemTipo = "consumivel" | "tag" | "moldura";
+export type LojaItemTipo =
+  | "consumivel"
+  | "tag"
+  | "moldura"
+  | "medalha"
+  | "efeito_nome"
+  | "banner"
+  | "boost"
+  | "bau";
+
+export type LojaRaridade = "comum" | "raro" | "epico" | "lendario";
+
+/** Requisito (mérito) para comprar: todos os campos informados precisam ser cumpridos. */
+export interface LojaRequisito {
+  nivel?: number;
+  ofensiva?: number;
+  arena_pa?: number;
+  /** slug da trilha que precisa estar 100% concluída */
+  trilha?: string;
+  trilhas_concluidas?: number;
+  lendario?: boolean;
+  top1_arena?: boolean;
+  campeao?: number;
+  duelos_vencidos?: number;
+}
+
+/** Conquistas do aluno usadas para liberar itens da loja. */
+export interface LojaProgresso {
+  nivel: number;
+  ofensiva: number;
+  arena_pa: number;
+  trilhas?: string[];
+  trilhas_concluidas?: number;
+  lendario?: boolean;
+  top1_arena?: boolean;
+  campeao?: number;
+  duelos_vencidos?: number;
+}
 
 export interface LojaItem {
   id: string;
@@ -95,6 +135,8 @@ export interface LojaItem {
     efeito?: string;
   } & Record<string, unknown>;
   ordem?: number;
+  raridade?: LojaRaridade;
+  requisito?: LojaRequisito | null;
 }
 
 export interface LojaCompra {
@@ -109,6 +151,12 @@ export interface LojaPayload {
   moedas: number;
   tag_equipada_id: string | null;
   moldura_equipada_id: string | null;
+  banner_equipado_id?: string | null;
+  efeito_nome_equipado_id?: string | null;
+  medalha_equipada_id?: string | null;
+  inventario?: { item_id: string; quantidade: number }[];
+  boosts?: { mult_fator: number; mult_partidas: number; escudo_ate: string | null };
+  progresso?: LojaProgresso;
   ofensiva_perdida_dias: number;
   itens: LojaItem[];
   compras: LojaCompra[];

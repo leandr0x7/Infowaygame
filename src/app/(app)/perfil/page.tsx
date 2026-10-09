@@ -1,5 +1,6 @@
 "use client";
 
+import type { PerfilCosmeticos } from "@/components/profile/ProfileSections";
 import { setLendarioAtivo } from "@/lib/gamification/patentes";
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
@@ -43,6 +44,7 @@ export default function PerfilPage() {
   const [coletando, setColetando] = useState(false);
   const [tagTexto, setTagTexto] = useState<string | null>(null);
   const [tagTone, setTagTone] = useState<string | null>(null);
+  const [cosmeticos, setCosmeticos] = useState<PerfilCosmeticos | null>(null);
   const [molduraCss, setMolduraCss] = useState<string | null>(null);
   const [turmaData, setTurmaData] = useState<Turma | null>(null);
   const [pontosArena, setPontosArena] = useState(0);
@@ -79,13 +81,18 @@ export default function PerfilPage() {
 
   const refreshCosmetics = useCallback(
     async (p: Profile, supabase: ReturnType<typeof createClient>) => {
-      const ids = [p.tag_equipada_id, p.moldura_equipada_id].filter(
-        Boolean
-      ) as string[];
+      const ids = [
+        p.tag_equipada_id,
+        p.moldura_equipada_id,
+        p.banner_equipado_id,
+        p.efeito_nome_equipado_id,
+        p.medalha_equipada_id,
+      ].filter(Boolean) as string[];
       if (ids.length === 0) {
         setTagTexto(null);
         setTagTone(null);
         setMolduraCss(null);
+        setCosmeticos(null);
         return;
       }
       const { data } = await supabase
@@ -98,6 +105,11 @@ export default function PerfilPage() {
       setTagTexto((tag?.payload?.texto as string) ?? null);
       setTagTone((tag?.payload?.tone as string) ?? null);
       setMolduraCss((moldura?.payload?.cssClass as string) ?? null);
+      setCosmeticos({
+        bannerEstilo: (rows.find((r) => r.tipo === "banner")?.payload?.estilo as string) ?? null,
+        efeitoNome: (rows.find((r) => r.tipo === "efeito_nome")?.payload?.classe as string) ?? null,
+        medalha: rows.find((r) => r.tipo === "medalha")?.payload ?? null,
+      });
     },
     []
   );
@@ -432,6 +444,7 @@ export default function PerfilPage() {
         tagTexto={tagTexto}
         tagTone={tagTone}
         molduraCssClass={molduraCss}
+        cosmeticos={cosmeticos}
       />
       <ProfileBioBlock bio={profile.bio} />
       <EditProfileSheet

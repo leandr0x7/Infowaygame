@@ -109,7 +109,7 @@ function desenhar(ctx: CanvasRenderingContext2D, w: number, h: number, ativas: D
   ctx.globalCompositeOperation = "source-over";
 }
 
-function Raios() {
+export function Raios() {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {

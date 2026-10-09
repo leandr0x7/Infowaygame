@@ -5,6 +5,8 @@ import Link from "next/link";
 import { Crown, Medal } from "lucide-react";
 import { getPatente } from "@/lib/gamification/patentes";
 import { LendarioFundo } from "@/components/ranking/LendarioFundo";
+import { BannerFundo } from "@/components/profile/banners/BannerFundo";
+import { MedalhaIcone } from "@/components/loja/LojaPreview";
 import { AVATAR_FACE_CLASS } from "@/lib/avatars";
 import { AvatarImage } from "@/components/profile/AvatarImage";
 import { profilePublicName } from "@/lib/profile/display-name";
@@ -86,7 +88,8 @@ function ArenaRankRow({ entry, isCurrentUser, isMeuAluno, podium }: ArenaRankRow
       <EntryAvatar entry={entry} />
       <div className="flex-1 min-w-0">
         <p className="flex items-center gap-1 font-semibold min-w-0">
-          <span className="truncate">{profilePublicName(entry)}</span>
+          <span className={`truncate ${entry.efeito_nome ?? ""}`}>{profilePublicName(entry)}</span>
+          {entry.medalha && <MedalhaIcone payload={entry.medalha} tamanho={18} />}
           {hasVerifiedRoleBadge(entry.role) ? (
             <VerifiedRoleBadge role={entry.role} size={16} />
           ) : null}
@@ -109,18 +112,27 @@ function ArenaRankRow({ entry, isCurrentUser, isMeuAluno, podium }: ArenaRankRow
         </PatenteTrigger>
       </div>
       <span
-        className={`text-sm font-bold shrink-0 tabular-nums ${lendario ? "text-sky-200" : "text-accent"}`}
+        className={`text-sm font-bold shrink-0 tabular-nums ${
+          lendario ? "text-sky-200" : entry.banner ? "rounded-full bg-black/60 px-2 py-0.5 text-white" : "text-accent"
+        }`}
       >
         {entry.pontos_temporada} PA
       </span>
     </>
   );
 
-  // Lendário: retângulo preto com raios e o dragão; o conteúdo fica por cima do fundo animado
+  const comBanner = !lendario && !!entry.banner;
+
+  // Lendário: retângulo preto com raios; quem tem banner equipado: o banner vira o fundo da linha
   const rowContent = lendario ? (
     <>
       <LendarioFundo />
       <div className="relative z-10 flex w-full items-center gap-3 text-white">{conteudo}</div>
+    </>
+  ) : comBanner ? (
+    <>
+      <BannerFundo estilo={entry.banner} />
+      <div className="relative z-10 flex w-full items-center gap-3 text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.8)]">{conteudo}</div>
     </>
   ) : (
     conteudo
@@ -129,6 +141,8 @@ function ArenaRankRow({ entry, isCurrentUser, isMeuAluno, podium }: ArenaRankRow
   const rowClass = `flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${
     lendario
       ? `rank-lendario overflow-hidden ${isCurrentUser ? "ring-2 ring-accent/60" : ""}`
+      : comBanner
+      ? `relative min-h-[4.25rem] overflow-hidden ${isCurrentUser ? "ring-2 ring-accent/70" : podium ? podiumStyles[podium].split(" ").filter((c) => c.startsWith("ring")).join(" ") : "ring-1 ring-white/10"}`
       : isCurrentUser
       ? "bg-accent/15 border border-accent/30"
       : isMeuAluno

@@ -61,7 +61,12 @@ export const FAQ_ITENS: FaqItem[] = [
   {
     pergunta: "Como adicionar um amigo?",
     resposta:
-      "No seu perfil, copie o ID (formato INFO-0001) e compartilhe. Na Arena, aba Duelo, use «Adicionar amigo» e digite o ID do colega. Ele receberá uma notificação para aceitar.",
+      "No seu perfil, copie o ID (formato INFO-0001) e compartilhe. Na página Amigos (ou em «+ Adicionar», ao lado de «Seus amigos» no Duelo), digite o ID do colega. Ele receberá uma notificação para aceitar.",
+  },
+  {
+    pergunta: "Como entrar numa dinâmica ou num campeonato?",
+    resposta:
+      "Na Arena, aba Duelo, digite o ID que o professor passou em «Entrar com o ID da sala». O jogo descobre sozinho se é dinâmica, campeonato ou sala personalizada e leva você para lá.",
   },
   {
     pergunta: "Global ou Minha turma no ranking?",

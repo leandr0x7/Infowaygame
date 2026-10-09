@@ -14,6 +14,7 @@ import { BottomNav } from "./BottomNav";
 import { StreakAlertToast } from "@/components/notifications/StreakAlertToast";
 import { AreaTourHost } from "@/components/onboarding/AreaTourHost";
 import { InstallAppPrompt } from "@/components/pwa/InstallAppPrompt";
+import { OfensivaPerdidaModal } from "@/components/notifications/OfensivaPerdidaModal";
 import { usePresenceHeartbeat } from "@/hooks/usePresenceHeartbeat";
 import { fetchMeusPontosArena } from "@/lib/data/meus-pontos-arena";
 import { scheduleIdle } from "@/lib/idle";
@@ -246,6 +247,7 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
         posicaoArena={posicaoArena}
       />
       <InstallAppPrompt blocked={hideChrome} />
+      <OfensivaPerdidaModal bloqueado={hideChrome} />
       {!isGameRoute && !isWordEditor && <AreaTourHost />}
     </>
   );

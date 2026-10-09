@@ -1026,7 +1026,13 @@ export function ArenaDueloGame() {
         }}
       />
 
-      <ArenaSocialArea matchmaking={matchmaking} />
+      <ArenaSocialArea
+        matchmaking={matchmaking}
+        onEntrarSala={async (codigo, senha) => {
+          const payload = await salaCustom.entrar(codigo, senha);
+          if (payload) setFase("sala_lobby");
+        }}
+      />
 
       {loading && (
         <p className="text-center text-muted">

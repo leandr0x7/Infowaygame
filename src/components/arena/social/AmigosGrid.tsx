@@ -13,6 +13,7 @@ import { getPatente } from "@/lib/gamification/patentes";
 import { PatenteIcon } from "@/components/gamification/PatenteIcon";
 import { AVATAR_FACE_CLASS } from "@/lib/avatars";
 import { AvatarImage } from "@/components/profile/AvatarImage";
+import { BannerFundo, useBannersPerfis } from "@/components/profile/banners/BannerFundo";
 import {
   AVISO_CONCURSO_SEM_BASICO,
   concursoSemBasico,
@@ -451,6 +452,7 @@ export function AmigosGrid({
   desafiarDisabled,
   autoDesafiarId,
 }: AmigosGridProps) {
+  const banners = useBannersPerfis(amigos.map((a) => a.id));
   if (loading) {
     return <p className="text-sm text-muted text-center py-6">Carregando amigos...</p>;
   }
@@ -478,8 +480,10 @@ export function AmigosGrid({
         return (
         <Card
           key={amigo.id}
-          className={`flex flex-col gap-3 border ${patente.borderClass} ${patente.cardClass}`}
+          className={`relative overflow-hidden border ${patente.borderClass} ${patente.cardClass}`}
         >
+          <BannerFundo estilo={banners[amigo.id]} />
+          <div className={`relative z-10 flex flex-col gap-3 ${banners[amigo.id] ? "text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.8)]" : ""}`}>
           <Link
             href={`/perfil/${amigo.username}`}
             onClick={() => saveMainScroll("amigos")}
@@ -549,6 +553,7 @@ export function AmigosGrid({
               )}
             </div>
           )}
+          </div>
         </Card>
         );
       })}

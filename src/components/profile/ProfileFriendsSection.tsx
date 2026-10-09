@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { UserPlus, UserCheck, Clock, MessageCircle } from "@/lib/icons/game";
 import { AvatarImage } from "@/components/profile/AvatarImage";
+import { BannerFundo, useBannersPerfis } from "@/components/profile/banners/BannerFundo";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { buildAmigosChatUrl } from "@/lib/social/chat-url";
 import { createClient } from "@/lib/supabase/client";
@@ -152,6 +153,7 @@ export function ProfileFriendsSection({
   const [loading, setLoading] = useState(true);
   const [expanded, setExpanded] = useState(false);
   const [actionId, setActionId] = useState<string | null>(null);
+  const banners = useBannersPerfis(friends.map((f) => f.id));
 
   const loadFriends = useCallback(async (opts?: { silent?: boolean }) => {
     if (!opts?.silent) setLoading(true);
@@ -297,12 +299,15 @@ export function ProfileFriendsSection({
         {listFriends.map((friend) => (
           <li
             key={friend.id}
-            className="flex items-center justify-between gap-2"
+            className={`relative flex items-center justify-between gap-2 overflow-hidden rounded-xl ${
+              banners[friend.id] ? "px-2 py-1.5 text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.8)]" : ""
+            }`}
           >
+            <BannerFundo estilo={banners[friend.id]} />
             <Link
               href={`/perfil/${encodeURIComponent(friend.username)}`}
               onClick={() => saveMainScroll("perfil")}
-              className="flex items-center gap-2 min-w-0 hover:opacity-80"
+              className="relative flex items-center gap-2 min-w-0 hover:opacity-80"
             >
               <FriendAvatar friend={friend} size="sm" showStatus />
               <span className="text-sm font-medium truncate">
@@ -310,7 +315,7 @@ export function ProfileFriendsSection({
               </span>
               <OnlineStatusDot online={friend.online} />
             </Link>
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="relative flex items-center gap-2 shrink-0">
               <FriendActionButton
                 friend={friend}
                 onAction={handleFriendAction}
