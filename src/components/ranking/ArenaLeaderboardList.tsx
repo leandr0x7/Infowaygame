@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Crown, Medal } from "lucide-react";
-import { getPatente, DESAFIANTE_MIN_PA } from "@/lib/gamification/patentes";
+import { getPatente } from "@/lib/gamification/patentes";
+import { LendarioFundo } from "@/components/ranking/LendarioFundo";
 import { AVATAR_FACE_CLASS } from "@/lib/avatars";
 import { AvatarImage } from "@/components/profile/AvatarImage";
 import { profilePublicName } from "@/lib/profile/display-name";
@@ -55,16 +56,14 @@ function EntryAvatar({ entry }: { entry: ArenaLeaderboardEntry }) {
 }
 
 function ArenaRankRow({ entry, isCurrentUser, isMeuAluno, podium }: ArenaRankRowProps) {
-  const patente = getPatente(
-    entry.pontos_temporada,
-    entry.posicao <= 3 && entry.pontos_temporada >= DESAFIANTE_MIN_PA
-  );
+  const patente = getPatente(entry.pontos_temporada, entry.posicao_global ?? entry.posicao);
+  const lendario = patente.slug === "lendario";
 
   const profileHref = entry.username
     ? `/perfil/${encodeURIComponent(entry.username)}`
     : null;
 
-  const rowContent = (
+  const conteudo = (
     <>
       <span
         className={`w-8 text-center font-bold text-sm flex items-center justify-center ${
@@ -109,14 +108,28 @@ function ArenaRankRow({ entry, isCurrentUser, isMeuAluno, podium }: ArenaRankRow
           </span>
         </PatenteTrigger>
       </div>
-      <span className="text-sm font-bold text-accent shrink-0 tabular-nums">
+      <span
+        className={`text-sm font-bold shrink-0 tabular-nums ${lendario ? "text-sky-200" : "text-accent"}`}
+      >
         {entry.pontos_temporada} PA
       </span>
     </>
   );
 
+  // Lendário: retângulo preto com raios e o dragão; o conteúdo fica por cima do fundo animado
+  const rowContent = lendario ? (
+    <>
+      <LendarioFundo />
+      <div className="relative z-10 flex w-full items-center gap-3 text-white">{conteudo}</div>
+    </>
+  ) : (
+    conteudo
+  );
+
   const rowClass = `flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${
-    isCurrentUser
+    lendario
+      ? `rank-lendario overflow-hidden ${isCurrentUser ? "ring-2 ring-accent/60" : ""}`
+      : isCurrentUser
       ? "bg-accent/15 border border-accent/30"
       : isMeuAluno
         ? "bg-yellow-400/10 border border-yellow-400/40 shadow-[0_0_12px_rgba(250,204,21,0.15)]"

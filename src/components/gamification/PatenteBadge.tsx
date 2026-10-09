@@ -7,7 +7,7 @@ import { PatenteTrigger } from "@/components/gamification/PatenteTrigger";
 
 interface PatenteBadgeProps {
   pontos: number;
-  isTop3Global?: boolean;
+  isTop3Global?: number | boolean | null;
   size?: "sm" | "md" | "lg";
   showPoints?: boolean;
   className?: string;
@@ -57,7 +57,7 @@ export function PatenteCard({
   className = "",
 }: {
   pontos: number;
-  isTop3Global?: boolean;
+  isTop3Global?: number | boolean | null;
   children?: ReactNode;
   className?: string;
 }) {

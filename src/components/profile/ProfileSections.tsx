@@ -67,7 +67,7 @@ interface ProfileHeaderProps {
   lastSeenAt?: string | null;
   /** PA da temporada ativa — exibe ícone estático de patente (public/patentes). */
   pontosArena?: number;
-  isTop3Global?: boolean;
+  isTop3Global?: number | boolean | null;
   tagTexto?: string | null;
   tagTone?: string | null;
   molduraCssClass?: string | null;
@@ -521,7 +521,7 @@ interface StatsGridProps {
   streak: Streak | null;
   xpTotal: number;
   pontosArena?: number;
-  isTop3Global?: boolean;
+  isTop3Global?: number | boolean | null;
 }
 
 export function StatsGrid({

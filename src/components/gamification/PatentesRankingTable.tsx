@@ -96,7 +96,12 @@ export function PatentesRankingTable({
                       </span>
                       {patente.slug === "desafiante" && (
                         <p className="text-[10px] text-muted mt-0.5">
-                          Exclusiva do top 3 global
+                          3 vagas no topo do ranking global
+                        </p>
+                      )}
+                      {patente.slug === "lendario" && (
+                        <p className="text-[10px] text-muted mt-0.5">
+                          Uma única vaga: o 1º global com 10.000+ PA
                         </p>
                       )}
                     </td>

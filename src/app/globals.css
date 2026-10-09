@@ -455,3 +455,80 @@ body.keyboard-open .app-main-with-nav {
 .trilha-avancada-icon-glow {
   animation: trilha-avancada-icon-pulse 2s ease-in-out infinite;
 }
+
+/* ── Patente Lendário: preto, brilho branco-azulado, raios e dragão elétrico ───────────── */
+@keyframes lendario-glow {
+  0%, 100% {
+    box-shadow: 0 0 12px rgba(186, 230, 253, 0.35), 0 0 2px rgba(255, 255, 255, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(125, 211, 252, 0.7), 0 0 6px rgba(255, 255, 255, 0.95);
+  }
+}
+
+.patente-lendario {
+  animation: lendario-glow 2.4s ease-in-out infinite;
+}
+
+.rank-lendario {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(120% 160% at 88% 50%, #0e1a30 0%, #04060c 52%, #000 100%);
+  border: 1px solid rgba(186, 230, 253, 0.5);
+  animation: lendario-glow 2.4s ease-in-out infinite;
+}
+
+@keyframes lendario-dragao {
+  from { stroke-dashoffset: 90; }
+  to { stroke-dashoffset: -550; }
+}
+
+.lendario-dragao {
+  stroke-dasharray: 90 550;
+  animation: lendario-dragao 4.8s linear infinite;
+}
+
+.lendario-dragao-cauda {
+  stroke-dasharray: 150 490;
+  opacity: 0.6;
+  animation-delay: -0.35s;
+}
+
+@keyframes lendario-bolt {
+  0%, 84%, 100% { opacity: 0; }
+  86% { opacity: 1; }
+  88% { opacity: 0.15; }
+  90% { opacity: 1; }
+  94% { opacity: 0; }
+}
+
+.lendario-bolt {
+  opacity: 0;
+  animation: lendario-bolt 5s linear infinite;
+}
+.lendario-bolt-2 { animation-delay: 1.7s; animation-duration: 6s; }
+.lendario-bolt-3 { animation-delay: 3.1s; animation-duration: 4.4s; }
+
+@keyframes lendario-flash {
+  0%, 85%, 100% { opacity: 0; }
+  86% { opacity: 1; }
+  90% { opacity: 0.2; }
+  91% { opacity: 0.9; }
+  95% { opacity: 0; }
+}
+
+.lendario-flash {
+  opacity: 0;
+  animation: lendario-flash 5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .patente-lendario,
+  .rank-lendario,
+  .lendario-dragao,
+  .lendario-bolt,
+  .lendario-flash {
+    animation: none;
+  }
+  .lendario-dragao { stroke-dasharray: none; opacity: 0.5; }
+}

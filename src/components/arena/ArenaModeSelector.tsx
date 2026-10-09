@@ -87,7 +87,7 @@ interface ArenaModeSelectorProps {
   /** Rota ativa (ex.: na hub, nenhuma) */
   activeModo?: ModoArena | null;
   pontosTemporada?: number;
-  isTop3Global?: boolean;
+  isTop3Global?: number | boolean | null;
 }
 
 export function ArenaModeSelector({

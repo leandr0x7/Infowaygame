@@ -30,7 +30,7 @@ export interface ArenaCompetitiveResultData {
 
 interface ArenaCompetitiveResultProps {
   result: ArenaCompetitiveResultData;
-  isTop3Global?: boolean;
+  isTop3Global?: number | boolean | null;
   review?: ArenaReviewItem[];
   onContinue: () => void;
 }
@@ -54,7 +54,7 @@ export function ArenaCompetitiveResult({
   useEffect(() => {
     if (abandoned) return;
     playComplete(percent === 100);
-    if (isTop3Global || percent === 100) {
+    if (patente.slug === "desafiante" || patente.slug === "lendario" || percent === 100) {
       playStreak();
     }
   }, [playComplete, playStreak, percent, isTop3Global, abandoned]);

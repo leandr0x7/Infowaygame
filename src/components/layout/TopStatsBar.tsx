@@ -124,8 +124,7 @@ export function TopStatsBar({
   const [logoutOpen, setLogoutOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const lojaBloqueada = useAreaBloqueada("loja");
-  const isTop3 = posicaoArena !== null && posicaoArena <= 3;
-  const patente = getPatente(pontosArena, isTop3);
+  const patente = getPatente(pontosArena, posicaoArena);
 
   useEffect(() => scheduleIdle(() => setNotifsOn(true), 1800), []);
 

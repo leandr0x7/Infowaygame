@@ -179,7 +179,7 @@ export function ArenaRankingSection({
           : "Amigos";
   const patenteAtual = getPatente(
     arenaMeta?.pontos_temporada ?? 0,
-    (arenaMeta?.posicao ?? 99) <= 3
+    arenaMeta?.posicao ?? null
   );
 
   const alunosDoProfessor = useMemo(() => {

@@ -1,5 +1,6 @@
 "use client";
 
+import { setLendarioAtivo } from "@/lib/gamification/patentes";
 import { Suspense, useCallback, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
@@ -111,9 +112,11 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
           supabase.rpc("sincronizar_ofensiva"),
           supabase.rpc("sincronizar_notificacoes_conquistas"),
         ]);
-        const { data: pos } = await supabase.rpc("obter_posicao_ranking_arena", {
-          p_profile_id: user.id,
-        });
+        const [{ data: pos }, { data: lend }] = await Promise.all([
+          supabase.rpc("obter_posicao_ranking_arena", { p_profile_id: user.id }),
+          supabase.rpc("arena_lendario_ativo"),
+        ]);
+        setLendarioAtivo(lend === true);
         if (typeof pos === "number") setPosicaoArena(pos);
 
         const { data: streakFresh } = await supabase

@@ -11,6 +11,8 @@ import {
 
 export interface ArenaLeaderboardEntry {
   posicao: number;
+  /** Posição no ranking global (a patente depende dela, mesmo em listas filtradas). */
+  posicao_global?: number | null;
   profile_id: string;
   username: string;
   display_name: string;

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useAuthUser } from "@/hooks/useAuthUser";
+import { setLendarioAtivo } from "@/lib/gamification/patentes";
 
 export interface ArenaLeaderboardEntry {
   posicao: number;
@@ -26,6 +27,8 @@ export interface ArenaRankingState {
   };
   liga?: { slug: string; nome: string; ordem: number };
   posicao?: number;
+  /** Existe um Lendário na temporada (o Desafiante passa a ser do 2º ao 4º). */
+  lendario_ativo?: boolean;
   pontos_temporada?: number;
   partidas_hoje?: number;
   partidas_cota_hoje?: number;
@@ -65,6 +68,7 @@ export function useArenaRanking() {
     if (requestId !== requestIdRef.current) return;
     if (!error && raw && typeof raw === "object") {
       const next = raw as ArenaRankingState;
+      setLendarioAtivo(next.lendario_ativo);
       rankingMemo = { userId, data: next, at: Date.now() };
       setData(next);
     } else {

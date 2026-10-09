@@ -11,12 +11,13 @@ export type PatenteNivel = "i" | "ii" | "iii";
 
 export type PatenteSlug =
   | `${PatenteFamilia}_${PatenteNivel}`
-  | "desafiante";
+  | "desafiante"
+  | "lendario";
 
 export interface Patente {
   slug: PatenteSlug;
   nome: string;
-  familia: PatenteFamilia | "desafiante";
+  familia: PatenteFamilia | "desafiante" | "lendario";
   nivel: PatenteNivel | null;
   minPontos: number;
   emoji: string;
@@ -169,24 +170,58 @@ export const DESAFIANTE: Patente = {
   glowRgb: "239, 68, 68",
 };
 
-export const PATENTES: Patente[] = [...NIVEL_PATENTES, DESAFIANTE];
+/** Lendário: 1º do ranking global (aluno ou professor) com 10.000+ PA. Uma única vaga. */
+export const LENDARIO_MIN_PA = 10000;
 
-/** Patentes em ordem crescente (Bronze I → Desafiante), para tabelas. */
-export const PATENTES_ORDENADAS: Patente[] = [...NIVEL_PATENTES, DESAFIANTE];
+export const LENDARIO: Patente = {
+  slug: "lendario",
+  nome: "Lendário",
+  familia: "lendario",
+  nivel: null,
+  minPontos: LENDARIO_MIN_PA,
+  emoji: "🐉",
+  textClass: "text-white",
+  borderClass: "border-white/40",
+  cardClass: "bg-gradient-to-br from-black via-zinc-950 to-slate-900",
+  badgeClass: "",
+  iconClass: "text-white",
+  glowRgb: "186, 230, 253",
+};
+
+export const PATENTES: Patente[] = [...NIVEL_PATENTES, DESAFIANTE, LENDARIO];
+
+/** Patentes em ordem crescente (Bronze I → Lendário), para tabelas. */
+export const PATENTES_ORDENADAS: Patente[] = [...NIVEL_PATENTES, DESAFIANTE, LENDARIO];
+
+/**
+ * Existe um Lendário na temporada? Enquanto houver, ele sai da disputa do Desafiante,
+ * que continua com 3 vagas (2º ao 4º). Preenchido pelos dados de ranking carregados.
+ */
+let lendarioAtivo = false;
+export function setLendarioAtivo(ativo: boolean | null | undefined) {
+  lendarioAtivo = !!ativo;
+}
+export function isLendarioAtivo() {
+  return lendarioAtivo;
+}
 
 const ELITE_III = NIVEL_PATENTES[NIVEL_PATENTES.length - 1]!;
 
 /** Família visual para ícones PNG (ex.: platina_ii → platina). */
-export function patenteFamiliaIcon(slug: PatenteSlug): PatenteFamilia | "desafiante" {
+export function patenteFamiliaIcon(slug: PatenteSlug): PatenteFamilia | "desafiante" | "lendario" {
   if (slug === "desafiante") return "desafiante";
+  if (slug === "lendario") return "lendario";
   const [familia] = slug.split("_") as [PatenteFamilia, PatenteNivel];
   return familia;
 }
 
 /** Faixa de PA exibida na tabela de patentes. */
 export function faixaPontosPatente(patente: Patente): string {
+  if (patente.slug === "lendario") {
+    return "10.000+ PA · 1º global";
+  }
   if (patente.slug === "desafiante") {
-    return "2.100+ PA · Top 3 global";
+    return "2.100+ PA · 3 vagas no topo";
   }
   const idx = NIVEL_PATENTES.findIndex((p) => p.slug === patente.slug);
   if (idx < 0) return `${patente.minPontos} PA`;
@@ -196,24 +231,40 @@ export function faixaPontosPatente(patente: Patente): string {
 
 /** Teto da faixa (null = sem teto / Desafiante). */
 export function maxPontosPatente(patente: Patente): number | null {
-  if (patente.slug === "desafiante") return null;
+  if (patente.slug === "desafiante" || patente.slug === "lendario") return null;
   return patente.minPontos + 99;
 }
 
 /** Texto curto para o popup de detalhes. */
 export function descricaoPatente(patente: Patente): string {
+  if (patente.slug === "lendario") {
+    return "A patente mais rara da Arena: só uma pessoa por vez. Exige o 1º lugar do ranking global (aluno ou professor) com pelo menos 10.000 PA. Quem a conquista abre uma vaga entre os Desafiantes.";
+  }
   if (patente.slug === "desafiante") {
-    return "Exclusiva de quem está no Top 3 do ranking global e tem pelo menos 2.100 PA na temporada ativa.";
+    return "Exclusiva de quem está entre os 3 primeiros do ranking global (do 2º ao 4º quando existe um Lendário) e tem pelo menos 2.100 PA na temporada ativa.";
   }
   if (patente.familia === "elite") {
-    return "Topo da progressão por PA. Desafiante exige Top 3 global além dos pontos.";
+    return "Topo da progressão por PA. Desafiante exige posição no topo do ranking global além dos pontos.";
   }
   return "Patente da Arena Ranqueada. A cada 100 PA você sobe um nível (I → II → III) e depois a próxima família.";
 }
 
-/** Patente mensal da Arena a partir de PA (pontos_temporada). */
-export function getPatente(pontos: number, isTop3Global = false): Patente {
-  if (pontos >= DESAFIANTE_MIN_PA && isTop3Global) return DESAFIANTE;
+/**
+ * Patente mensal da Arena a partir de PA (pontos_temporada).
+ * `rank`: posição GLOBAL no ranking (número) — habilita Lendário e Desafiante com a regra de vagas.
+ * Também aceita o booleano antigo (true = já é do topo → Desafiante).
+ */
+export function getPatente(
+  pontos: number,
+  rank: number | boolean | null | undefined = false
+): Patente {
+  if (typeof rank === "number") {
+    if (pontos >= LENDARIO_MIN_PA && rank === 1) return LENDARIO;
+    const vagas = lendarioAtivo ? 4 : 3;
+    if (pontos >= DESAFIANTE_MIN_PA && rank >= 1 && rank <= vagas) return DESAFIANTE;
+  } else if (rank === true && pontos >= DESAFIANTE_MIN_PA) {
+    return DESAFIANTE;
+  }
   if (pontos >= 2000) return ELITE_III;
 
   const idx = Math.min(20, Math.max(0, Math.floor(pontos / 100)));
@@ -221,7 +272,8 @@ export function getPatente(pontos: number, isTop3Global = false): Patente {
 }
 
 export function proximaPatente(atual: Patente): Patente | null {
-  if (atual.slug === "desafiante") return null;
+  if (atual.slug === "lendario") return null;
+  if (atual.slug === "desafiante") return LENDARIO;
 
   const idx = NIVEL_PATENTES.findIndex((p) => p.slug === atual.slug);
   if (idx < 0) return null;

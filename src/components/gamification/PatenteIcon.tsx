@@ -15,7 +15,7 @@ import {
 import type { Patente, PatenteFamilia, PatenteSlug } from "@/lib/gamification/patentes";
 import { patenteFamiliaIcon } from "@/lib/gamification/patentes";
 
-const ICON_BY_FAMILIA: Record<PatenteFamilia | "desafiante", LucideIcon> = {
+const ICON_BY_FAMILIA: Record<PatenteFamilia | "desafiante" | "lendario", LucideIcon> = {
   bronze: Medal,
   prata: Award,
   ouro: Star,
@@ -24,6 +24,7 @@ const ICON_BY_FAMILIA: Record<PatenteFamilia | "desafiante", LucideIcon> = {
   mestre: Flame,
   elite: Sparkles,
   desafiante: Crown,
+  lendario: Crown,
 };
 
 /** Arte por nível (prioridade sobre família). */
@@ -52,15 +53,17 @@ const IMAGE_BY_SLUG: Partial<Record<PatenteSlug, string>> = {
 };
 
 /** Ícones customizados por família em `public/patentes/`. */
-const IMAGE_BY_FAMILIA: Partial<Record<PatenteFamilia | "desafiante", string>> = {
+const IMAGE_BY_FAMILIA: Partial<Record<PatenteFamilia | "desafiante" | "lendario", string>> = {
   desafiante: "/patentes/desafiante.png",
+  lendario: "/patentes/lendario.png",
 };
 
 const SIZE_PX = { sm: 16, md: 20, lg: 26, xl: 48 } as const;
 const IMAGE_SIZE_PX = { sm: 22, md: 28, lg: 36, xl: 96 } as const;
 
 /** Artes com mais margem interna — escala extra para alinhar visualmente. */
-const IMAGE_SCALE_BY_FAMILIA: Partial<Record<PatenteFamilia | "desafiante", number>> = {
+const IMAGE_SCALE_BY_FAMILIA: Partial<Record<PatenteFamilia | "desafiante" | "lendario", number>> = {
+  lendario: 1.3,
   platina: 1.18,
   mestre: 1.22,
   elite: 1.22,
@@ -104,7 +107,7 @@ export function PatenteIcon({
           alt={patente.nome}
           width={px}
           height={px}
-          className="pointer-events-none object-contain"
+          className={`pointer-events-none object-contain`}
           style={{ width: px, height: px, maxWidth: px, maxHeight: px }}
           loading="lazy"
           unoptimized

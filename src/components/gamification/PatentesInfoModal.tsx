@@ -10,7 +10,7 @@ import { PatentesRankingTable } from "@/components/gamification/PatentesRankingT
 
 interface PatentesInfoModalProps {
   pontosAtuais?: number;
-  isTop3Global?: boolean;
+  isTop3Global?: number | boolean | null;
 }
 
 export function PatentesInfoModal({

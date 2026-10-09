@@ -66,8 +66,7 @@ export function ArenaCompeticaoGame() {
   const accessTokenRef = useRef<string | null>(null);
 
   const pontosTemporada = ranking?.pontos_temporada ?? 0;
-  const isTop3Global =
-    ranking?.posicao != null && ranking.posicao <= 3;
+  const isTop3Global = ranking?.posicao ?? null;
   const patenteAtual = getPatente(pontosTemporada, isTop3Global);
 
   const [fase, setFase] = useState<FaseArena>("menu");
@@ -611,7 +610,7 @@ export function ArenaCompeticaoGame() {
         )}
         <ArenaCompetitiveResult
           result={resultadoComp}
-          isTop3Global={(ranking?.posicao ?? 99) <= 3}
+          isTop3Global={ranking?.posicao ?? null}
           review={historicoRodada}
           onContinue={voltarMenu}
         />

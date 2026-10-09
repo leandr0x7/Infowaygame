@@ -39,6 +39,7 @@ export default async function PainelDevLayout({
         { href: "/painel/questoes", label: "Perguntas", icon: "book" },
         { href: "/painel/codigos", label: "Códigos", icon: "key" },
         { href: "/painel/ranking", label: "Ranking Arena", icon: "users" },
+        { href: "/painel/liberacoes", label: "Liberações Concurso", icon: "shield" },
         { href: "/painel/notificacoes", label: "Push / avisos", icon: "bell" },
         { href: "/gestor", label: "Gestor", icon: "shield" },
         { href: "/professor", label: "Professor", icon: "graduation" },

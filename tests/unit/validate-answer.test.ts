@@ -75,3 +75,29 @@ describe("validação das variantes pedagógicas", () => {
     ).toEqual({ alternativa_ids: ["b", "c"] });
   });
 });
+
+describe("variações de teclado de celular", () => {
+  const digitada = {
+    tipo: "resposta_digitada" as const,
+    alternativas: [{ id: "p", questao_id: "q3", texto: "placa-mãe", correta: true, ordem: 1 }],
+  };
+
+  it("aceita espaço invisível, travessão, acento decomposto e ponto final", () => {
+    for (const texto of ["placa-mãe", "Placa–Mãe", "placa mae", " placa-mãe. ", "placa\u00a0-mãe", "placa-ma\u0303e", "placa-m\u200bãe"]) {
+      expect(validateQuestaoResposta(digitada, { texto }), texto).toBe(true);
+    }
+    expect(validateQuestaoResposta(digitada, { texto: "placa mãe errada" })).toBe(false);
+  });
+
+  it("lacuna com palavra escolhida vale pelo id (F5 não vira Shift + F5)", () => {
+    const lacuna = {
+      tipo: "complete_lacuna" as const,
+      alternativas: [
+        { id: "f5", questao_id: "q4", texto: "F5", correta: false, ordem: 1 },
+        { id: "sf5", questao_id: "q4", texto: "Shift + F5", correta: true, ordem: 2 },
+      ],
+    };
+    expect(validateQuestaoResposta(lacuna, { texto: "F5", alternativaId: "f5" })).toBe(false);
+    expect(validateQuestaoResposta(lacuna, { texto: "Shift + F5", alternativaId: "sf5" })).toBe(true);
+  });
+});

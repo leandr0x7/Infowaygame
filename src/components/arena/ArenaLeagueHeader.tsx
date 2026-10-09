@@ -40,8 +40,9 @@ export function ArenaLeagueHeader({ ranking, loading }: ArenaLeagueHeaderProps) 
   const cotaHoje = arenaCotaHoje(ranking);
   const contadorRodadas = formatArenaRodadasContador(usadasHoje, cotaHoje);
   const rodadasEsgotadas = arenaRodadasEsgotadas(usadasHoje, cotaHoje, semLimite);
-  const isTop3 = (ranking.posicao ?? 99) <= 3;
-  const patente = getPatente(pontos, isTop3);
+  const posGlobal = ranking.posicao ?? null;
+  const patente = getPatente(pontos, posGlobal);
+  const isTop3 = patente.slug === "desafiante" || patente.slug === "lendario";
   const proxima = proximaPatente(patente);
   const falta = proxima ? Math.max(0, proxima.minPontos - pontos) : 0;
   const precisaTop3Desafiante =
@@ -55,7 +56,7 @@ export function ArenaLeagueHeader({ ranking, loading }: ArenaLeagueHeaderProps) 
         <div>
           <PatenteBadge
             pontos={pontos}
-            isTop3Global={isTop3}
+            isTop3Global={posGlobal}
             size="md"
           />
           {ranking.posicao != null && (
@@ -67,8 +68,15 @@ export function ArenaLeagueHeader({ ranking, loading }: ArenaLeagueHeaderProps) 
           {precisaTop3Desafiante ? (
             <p className="text-xs text-muted mt-1">
               Entre no{" "}
-              <span className="font-semibold text-accent">Top 3 global</span>{" "}
+              <span className="font-semibold text-accent">topo do ranking (3 vagas)</span>{" "}
               para Patente Desafiante
+            </p>
+          ) : proxima?.slug === "lendario" ? (
+            <p className="text-xs text-muted mt-1">
+              Seja o{" "}
+              <span className="font-semibold text-accent">1º do ranking com 10.000 PA</span>{" "}
+              para virar Lendário
+              {falta > 0 ? " — faltam " + falta.toLocaleString("pt-BR") + " PA" : ""}
             </p>
           ) : (
             proxima &&

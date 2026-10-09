@@ -14,12 +14,23 @@ export interface RespostaAlunoInput {
   alternativaIds?: string[];
 }
 
+/**
+ * Igual a normalizar_texto_resposta (banco): celulares diferentes mandam espaço invisível,
+ * travessão no lugar de hífen, aspas curvas, acento decomposto ou ponto final.
+ */
 function normalizeTexto(value: string): string {
-  return value
-    .trim()
-    .toLowerCase()
+  const base = value
     .normalize("NFD")
-    .replace(/\p{M}/gu, "");
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[     　]/g, " ")
+    .replace(/[‐-—−]/g, "-")
+    .replace(/[‘’]/g, "'")
+    .replace(/[“”]/g, '"')
+    .replace(/[​-‍⁠﻿]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  return base.replace(/[.,;:!?]+$/, "") || base;
 }
 
 /** Ctrl+N, Control N, ctrl n e Control+N viram a mesma chave. */
@@ -75,6 +86,12 @@ export function validateQuestaoResposta(
         "";
       const norm = normalizeTexto(texto);
       if (!norm) return false;
+
+      // Lacuna com palavra escolhida da lista: vale pelo id (não pelo texto)
+      if (questao.tipo === "complete_lacuna" && resposta.alternativaId) {
+        const escolhida = alts.find((a) => a.id === resposta.alternativaId);
+        if (escolhida && normalizeTexto(escolhida.texto) === norm) return escolhida.correta ?? false;
+      }
 
       const gabarito = questao.configuracao_variante?.gabarito;
       if (typeof gabarito === "string" && textosDigitadosEquivalentes(texto, gabarito)) {

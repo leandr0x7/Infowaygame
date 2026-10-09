@@ -33,7 +33,7 @@ export const BottomNav = memo(function BottomNav({
   const atividadesConcluidas = useAtividadesBadge();
   const { playTap } = useSounds();
 
-  const patenteArena = getPatente(pontosArena, (posicaoArena ?? 99) <= 3);
+  const patenteArena = getPatente(pontosArena, posicaoArena);
   const patenteStyle = {
     "--arena-patente-rgb": patenteArena.glowRgb,
   } as CSSProperties;

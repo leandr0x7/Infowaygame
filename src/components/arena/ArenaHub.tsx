@@ -19,7 +19,6 @@ export function ArenaHub() {
 
   const pontos = ranking?.pontos_temporada ?? 0;
   const posicao = ranking?.posicao ?? null;
-  const isTop3 = posicao !== null && posicao <= 3;
 
   return (
     <div className="space-y-6">
@@ -36,7 +35,7 @@ export function ArenaHub() {
 
       <ArenaModeSelector
         pontosTemporada={pontos}
-        isTop3Global={isTop3}
+        isTop3Global={posicao}
       />
 
       <button

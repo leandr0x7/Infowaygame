@@ -1,5 +1,6 @@
 "use client";
 
+import { setLendarioAtivo } from "@/lib/gamification/patentes";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -140,10 +141,11 @@ export default function PerfilPublicoPage() {
         pa = ar?.pontos_temporada ?? 0;
 
         if (!opts?.silent) {
-          const { data: posicaoRpc } = await supabase.rpc(
-            "obter_posicao_ranking_arena",
-            { p_profile_id: typed.id }
-          );
+          const [{ data: posicaoRpc }, { data: lend }] = await Promise.all([
+            supabase.rpc("obter_posicao_ranking_arena", { p_profile_id: typed.id }),
+            supabase.rpc("arena_lendario_ativo"),
+          ]);
+          setLendarioAtivo(lend === true);
           if (typeof posicaoRpc === "number") posicao = posicaoRpc;
         }
       }
@@ -232,7 +234,7 @@ export default function PerfilPublicoPage() {
         online={online}
         lastSeenAt={lastSeenAt}
         pontosArena={pontosArena}
-        isTop3Global={(posicaoArena ?? 99) <= 3}
+        isTop3Global={posicaoArena}
         tagTexto={tagTexto}
         tagTone={tagTone}
         molduraCssClass={molduraCss}
@@ -252,7 +254,7 @@ export default function PerfilPublicoPage() {
         streak={streak}
         xpTotal={profile.xp_total}
         pontosArena={pontosArena}
-        isTop3Global={(posicaoArena ?? 99) <= 3}
+        isTop3Global={posicaoArena}
       />
       <CertList trilhas={trilhas} />
       <BadgesList badges={badges} totalCount={badgesTotal} />
