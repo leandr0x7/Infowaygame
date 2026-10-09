@@ -18,6 +18,7 @@ import {
   useChatKeyboardLift,
 } from "@/hooks/useKeyboardOpen";
 import { useHistoryBackLayer } from "@/contexts/HistoryBackContext";
+import { VerifiedRoleBadge } from "@/components/profile/TeacherVerifiedBadge";
 
 type Mensagem = {
   id: string;
@@ -53,7 +54,7 @@ export function ChatGeralButton() {
   abertoRef.current = aberto;
 
   const carregar = useCallback(async () => {
-    const { data } = await supabase.rpc("listar_chat_geral", { p_limite: 60 });
+    const { data } = await supabase.rpc("listar_chat_geral", { p_limite: 500 });
     if (Array.isArray(data)) setMsgs(data as Mensagem[]);
     setCarregou(true);
   }, [supabase]);
@@ -166,7 +167,9 @@ function PainelChat({
   const [editandoId, setEditandoId] = useState<string | null>(null);
   const [editTexto, setEditTexto] = useState("");
   const [salvandoEdit, setSalvandoEdit] = useState(false);
+  const listaRef = useRef<HTMLDivElement>(null);
   const fimRef = useRef<HTMLDivElement>(null);
+  const stickToBottomRef = useRef(true);
   const inputRef = useRef<HTMLInputElement>(null);
   const composerRef = useRef<HTMLFormElement>(null);
   const editInputRef = useRef<HTMLInputElement>(null);
@@ -188,6 +191,7 @@ function PainelChat({
   }, [userId, supabase]);
 
   useEffect(() => {
+    if (!stickToBottomRef.current) return;
     fimRef.current?.scrollIntoView({ block: "end" });
   }, [msgs.length, carregou, docked]);
 
@@ -265,6 +269,7 @@ function PainelChat({
       return;
     }
     setTexto("");
+    stickToBottomRef.current = true;
     await onAtualizar();
   }
 
@@ -346,7 +351,16 @@ function PainelChat({
           </button>
         </header>
 
-        <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-3 py-3">
+        <div
+          ref={listaRef}
+          className="min-h-0 flex-1 space-y-3 overflow-y-auto px-3 py-3"
+          onScroll={() => {
+            const el = listaRef.current;
+            if (!el) return;
+            stickToBottomRef.current =
+              el.scrollHeight - el.scrollTop - el.clientHeight < 96;
+          }}
+        >
           {!carregou ? (
             <p className="py-8 text-center text-sm text-muted">Carregando…</p>
           ) : msgs.length === 0 ? (
@@ -396,10 +410,8 @@ function PainelChat({
                       ) : (
                         <span className="truncate font-semibold">{m.nome}</span>
                       )}
-                      {m.role === "admin" ? (
-                        <span className="rounded bg-sky-400/20 px-1 font-bold text-sky-300">ADM</span>
-                      ) : m.role === "teacher" ? (
-                        <span className="rounded bg-amber-400/20 px-1 font-bold text-amber-300">Prof</span>
+                      {m.role === "admin" || m.role === "teacher" ? (
+                        <VerifiedRoleBadge role={m.role} size={14} />
                       ) : null}
                       <span>{hora(m.created_at)}</span>
                       {m.editado_em ? <span className="italic">editado</span> : null}

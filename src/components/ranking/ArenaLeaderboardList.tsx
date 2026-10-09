@@ -11,8 +11,8 @@ import { profilePublicName } from "@/lib/profile/display-name";
 import { PatenteIcon } from "@/components/gamification/PatenteIcon";
 import { PatenteTrigger } from "@/components/gamification/PatenteTrigger";
 import {
-  isTeacherAccount,
-  TeacherVerifiedBadge,
+  hasVerifiedRoleBadge,
+  VerifiedRoleBadge,
 } from "@/components/profile/TeacherVerifiedBadge";
 import type { ArenaLeaderboardEntry } from "@/hooks/useArenaLeaderboard";
 import { RANKING_PAGE_SIZE } from "@/lib/ranking/page-size";
@@ -87,8 +87,8 @@ function ArenaRankRow({ entry, isCurrentUser, isMeuAluno, podium }: ArenaRankRow
       <div className="flex-1 min-w-0">
         <p className="flex items-center gap-1 font-semibold min-w-0">
           <span className="truncate">{profilePublicName(entry)}</span>
-          {isTeacherAccount(entry.role) ? (
-            <TeacherVerifiedBadge size={16} />
+          {hasVerifiedRoleBadge(entry.role) ? (
+            <VerifiedRoleBadge role={entry.role} size={16} />
           ) : null}
           {isCurrentUser && (
             <span className="text-xs text-accent shrink-0">(você)</span>

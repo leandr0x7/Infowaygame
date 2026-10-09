@@ -26,8 +26,8 @@ import { profilePublicName } from "@/lib/profile/display-name";
 import { feedbackSpring } from "@/lib/motion/presets";
 import { OnlineStatusDot } from "@/components/social/OnlineStatusDot";
 import {
-  isTeacherAccount,
-  TeacherVerifiedBadge,
+  hasVerifiedRoleBadge,
+  VerifiedRoleBadge,
 } from "@/components/profile/TeacherVerifiedBadge";
 import { createClient } from "@/lib/supabase/client";
 import {
@@ -502,8 +502,8 @@ export function AmigosGrid({
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5 min-w-0">
                 <p className="font-semibold truncate">{amigoNome}</p>
-                {isTeacherAccount(amigo.role) ? (
-                  <TeacherVerifiedBadge size={16} />
+                {hasVerifiedRoleBadge(amigo.role) ? (
+                  <VerifiedRoleBadge role={amigo.role} size={16} />
                 ) : null}
                 <OnlineStatusDot online={amigo.online} />
               </div>

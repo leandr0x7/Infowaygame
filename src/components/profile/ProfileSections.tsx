@@ -34,8 +34,8 @@ import { profileDisplayName } from "@/lib/profile/display-name";
 import { OnlineStatusDot } from "@/components/social/OnlineStatusDot";
 import { onlineStatusLabel } from "@/lib/presence/online";
 import {
-  isTeacherAccount,
-  TeacherVerifiedBadge,
+  hasVerifiedRoleBadge,
+  VerifiedRoleBadge,
 } from "@/components/profile/TeacherVerifiedBadge";
 import { createClient } from "@/lib/supabase/client";
 
@@ -92,19 +92,19 @@ function ProfileAvatar({
   profile,
   size = 96,
   molduraCssClass,
-  showTeacherBadge = false,
+  showVerifiedBadge = false,
 }: {
   profile: Profile;
   size?: number;
   molduraCssClass?: string | null;
-  showTeacherBadge?: boolean;
+  showVerifiedBadge?: boolean;
 }) {
   const name = profileDisplayName(profile);
   const initial = name.charAt(0).toUpperCase();
   const frame = molduraCssClass?.trim() || "border-2 border-accent/40";
   const badgeSize = Math.max(22, Math.round(size * 0.26));
 
-  const teacherBadge = showTeacherBadge ? (
+  const teacherBadge = showVerifiedBadge ? (
     <span
       className="absolute z-10"
       style={{
@@ -112,7 +112,7 @@ function ProfileAvatar({
         bottom: -2,
       }}
     >
-      <TeacherVerifiedBadge size={badgeSize} labelSide="top" />
+      <VerifiedRoleBadge role={profile.role} size={badgeSize} labelSide="top" />
     </span>
   ) : null;
 
@@ -306,7 +306,7 @@ export function ProfileHeader({
   molduraCssClass = null,
 }: ProfileHeaderProps) {
   const showPresence = !isOwn && online !== null;
-  const isTeacher = isTeacherAccount(profile.role);
+  const showVerified = hasVerifiedRoleBadge(profile.role);
   const patente =
     pontosArena != null ? getPatente(pontosArena, isTop3Global) : null;
 
@@ -342,7 +342,7 @@ export function ProfileHeader({
         <ProfileAvatar
           profile={profile}
           molduraCssClass={molduraCssClass}
-          showTeacherBadge={isTeacher}
+          showVerifiedBadge={showVerified}
         />
         {showPresence && (
           <span className="absolute bottom-0 right-0 rounded-full ring-2 ring-background">

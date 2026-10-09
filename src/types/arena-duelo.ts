@@ -122,7 +122,7 @@ export interface AmigoComRanking {
   avatar_url: string | null;
   username: string;
   codigo_aluno: string | null;
-  /** student | teacher | admin — selo só para teacher */
+  /** student | teacher | admin — selo para teacher/admin */
   role?: string | null;
   liga_nome: string;
   liga_slug: string;

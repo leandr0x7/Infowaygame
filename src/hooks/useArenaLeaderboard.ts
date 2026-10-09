@@ -20,7 +20,7 @@ export interface ArenaLeaderboardEntry {
   pontos_temporada: number;
   patente_slug: string | null;
   eu: boolean;
-  /** student | teacher | admin — selo verificado só para teacher */
+  /** student | teacher | admin — selo verificado para teacher/admin */
   role?: string | null;
   turma_id?: string | null;
   dia_semana?: string | null;

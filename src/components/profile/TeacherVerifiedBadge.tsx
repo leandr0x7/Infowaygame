@@ -7,30 +7,61 @@ import type { UserRole } from "@/types/database";
 /** Asset do selo — contas com role teacher (cadastro como professor). */
 export const TEACHER_VERIFIED_ICON = "/badges/verificado-professor.png";
 
+/** Asset do selo — contas admin (ex.: username 67). */
+export const ADMIN_VERIFIED_ICON = "/badges/verificado-admin.png";
+
 /** Conta criada como professor (escolheu o próprio nome no cadastro). */
 export function isTeacherAccount(role?: UserRole | string | null): boolean {
   return role === "teacher";
 }
 
-interface TeacherVerifiedBadgeProps {
+/** Conta admin — selo A verificado. */
+export function isAdminAccount(role?: UserRole | string | null): boolean {
+  return role === "admin";
+}
+
+export function hasVerifiedRoleBadge(role?: UserRole | string | null): boolean {
+  return isTeacherAccount(role) || isAdminAccount(role);
+}
+
+type VerifiedKind = "teacher" | "admin";
+
+const VERIFIED: Record<
+  VerifiedKind,
+  { icon: string; label: string; ring: string; tip: string }
+> = {
+  teacher: {
+    icon: TEACHER_VERIFIED_ICON,
+    label: "Professor",
+    ring: "focus-visible:ring-amber-400/60",
+    tip: "border-amber-500/35 text-amber-200",
+  },
+  admin: {
+    icon: ADMIN_VERIFIED_ICON,
+    label: "Administrador",
+    ring: "focus-visible:ring-sky-400/60",
+    tip: "border-sky-500/35 text-sky-200",
+  },
+};
+
+interface RoleVerifiedBadgeProps {
+  kind: VerifiedKind;
   size?: number;
   className?: string;
-  /** Posição do rótulo "Professor" ao clicar. */
+  /** Posição do rótulo ao clicar. */
   labelSide?: "right" | "left" | "top" | "bottom";
 }
 
-/**
- * Miniatura do verificado de professor.
- * Clique (sem navegar) exibe a palavra "Professor".
- */
-export function TeacherVerifiedBadge({
+function RoleVerifiedBadge({
+  kind,
   size = 18,
   className = "",
   labelSide = "right",
-}: TeacherVerifiedBadgeProps) {
+}: RoleVerifiedBadgeProps) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLSpanElement>(null);
   const labelId = useId();
+  const meta = VERIFIED[kind];
 
   useEffect(() => {
     if (!open) return;
@@ -61,12 +92,12 @@ export function TeacherVerifiedBadge({
     <span ref={rootRef} className={`relative inline-flex shrink-0 ${className}`}>
       <button
         type="button"
-        className="inline-flex items-center justify-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60"
+        className={`inline-flex items-center justify-center rounded-sm focus-visible:outline-none focus-visible:ring-2 ${meta.ring}`}
         style={{ width: size, height: size }}
-        aria-label="Professor"
+        aria-label={meta.label}
         aria-expanded={open}
         aria-controls={open ? labelId : undefined}
-        title="Professor"
+        title={meta.label}
         onClick={(e) => {
           e.preventDefault();
           e.stopPropagation();
@@ -75,7 +106,7 @@ export function TeacherVerifiedBadge({
         onPointerDown={(e) => e.stopPropagation()}
       >
         <Image
-          src={TEACHER_VERIFIED_ICON}
+          src={meta.icon}
           alt=""
           width={size}
           height={size}
@@ -87,11 +118,53 @@ export function TeacherVerifiedBadge({
         <span
           id={labelId}
           role="tooltip"
-          className={`absolute z-30 whitespace-nowrap rounded-md border border-amber-500/35 bg-surface-elevated px-2 py-0.5 text-[11px] font-bold text-amber-200 shadow-lg ${labelPos}`}
+          className={`absolute z-30 whitespace-nowrap rounded-md border bg-surface-elevated px-2 py-0.5 text-[11px] font-bold shadow-lg ${meta.tip} ${labelPos}`}
         >
-          Professor
+          {meta.label}
         </span>
       ) : null}
     </span>
   );
+}
+
+interface TeacherVerifiedBadgeProps {
+  size?: number;
+  className?: string;
+  labelSide?: "right" | "left" | "top" | "bottom";
+}
+
+/**
+ * Miniatura do verificado de professor.
+ * Clique (sem navegar) exibe a palavra "Professor".
+ */
+export function TeacherVerifiedBadge(props: TeacherVerifiedBadgeProps) {
+  return <RoleVerifiedBadge kind="teacher" {...props} />;
+}
+
+/**
+ * Miniatura do verificado de administrador (ícone A).
+ * Clique exibe "Administrador".
+ */
+export function AdminVerifiedBadge(props: TeacherVerifiedBadgeProps) {
+  return <RoleVerifiedBadge kind="admin" {...props} />;
+}
+
+/** Selo certo para teacher ou admin; null para aluno. */
+export function VerifiedRoleBadge({
+  role,
+  size = 18,
+  className = "",
+  labelSide = "right",
+}: TeacherVerifiedBadgeProps & { role?: UserRole | string | null }) {
+  if (isAdminAccount(role)) {
+    return (
+      <AdminVerifiedBadge size={size} className={className} labelSide={labelSide} />
+    );
+  }
+  if (isTeacherAccount(role)) {
+    return (
+      <TeacherVerifiedBadge size={size} className={className} labelSide={labelSide} />
+    );
+  }
+  return null;
 }

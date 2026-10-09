@@ -4,6 +4,16 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-10-09] — Selo verificado ADM (ícone A) na conta admin
+- **O que foi alterado:** asset `public/badges/verificado-admin.png`; `AdminVerifiedBadge` / `VerifiedRoleBadge` no mesmo fluxo do selo de professor (perfil, ranking, amigos, chat geral). Contas `role = admin` (ex.: username `67`) mostram o A azul; toque abre o rótulo «Administrador».
+- **Por que foi alterado:** pedido para o ADM 67 ter verificado igual aos professores, com o ícone enviado.
+- **Impacto no Sistema:** só cliente + asset estático. Precisa deploy/refresh.
+
+## [2026-10-09] — Chat geral: rolar todas as mensagens das 24h
+- **O que foi alterado:** RPC `listar_chat_geral` passa a devolver até **500** msgs (antes teto 100; a UI pedia só 60). `ChatGeralButton` pede 500 e só auto-rola para o fim se o usuário já estiver perto do final da lista. Migration `20261009170000_chat_geral_listar_24h.sql`.
+- **Por que foi alterado:** com o chat movimentado, mensagens de ~30 min sumiam ao rolar porque ficavam fora do lote das 60 mais recentes; o scroll também puxava de volta ao fim a cada atualização.
+- **Impacto no Sistema:** migration já aplicada no banco. Precisa deploy/refresh do cliente. Ainda vale a janela de 24 h; o teto de 500 é só proteção.
+
 ## [2026-10-09] — Botão voltar do celular: fecha popup e confirma sair
 - **O que foi alterado:** `HistoryBackProvider` + `useHistoryBackLayer`. O chat geral registra uma camada no histórico: o voltar fecha o painel (como o X). Sem camadas e sem tela anterior na aba, pede confirmação antes de sair do app. Ligado no `AppShell`.
 - **Por que foi alterado:** o voltar do celular atravessava o chat e ia saindo de tudo, às vezes até da sessão visualmente.
