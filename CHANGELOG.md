@@ -4,6 +4,11 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-10-10] — Ranking Arena: cast role::text (lista voltou)
+- **O que foi alterado:** `listar_ranking_arena` / `obter_ranking_arena` passam `p.role::text` para `arena_patente_slug`. Migration `20261010011000_fix_arena_patente_slug_role_cast.sql`.
+- **Por que foi alterado:** o enum `user_role` não casava com o parâmetro `text` — a RPC falhava e o ranking sumia.
+- **Impacto no Sistema:** já no banco. Deploy só documenta a migration no repo.
+
 ## [2026-10-10] — Desafiante: 3 vagas entre alunos (4º aluno volta a valer)
 - **O que foi alterado:** `arena_patente_slug` + `listar_ranking_arena` / `obter_ranking_arena` passam a calcular Desafiante pela **posição entre alunos** (com Lendário aluno: 2º–4º; senão 1º–3º). Professores não ocupam mais essas vagas. UI usa `patente_slug` do ranking. Migration `20261010010000_desafiante_vagas_alunos.sql`.
 - **Por que foi alterado:** o 4º do ranking de alunos (Ester) ficava Elite III porque um professor pegava a 4ª vaga global.

@@ -152,7 +152,7 @@ BEGIN
         coalesce(gl.gpos, 9999),
         v_lend,
         al.apos,
-        p.role,
+        p.role::text,
         v_lend_aluno
       ) AS patente_slug,
       (p.id = v_uid) AS eu
@@ -308,7 +308,7 @@ BEGIN
         )::int,
         v_lend,
         al.apos,
-        p.role,
+        p.role::text,
         v_lend_aluno
       ) AS patente_slug,
       (p.id = v_uid) AS eu
