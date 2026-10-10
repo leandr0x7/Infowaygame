@@ -16,8 +16,11 @@ import {
   hasVerifiedRoleBadge,
   VerifiedRoleBadge,
 } from "@/components/profile/TeacherVerifiedBadge";
+import { EmblemaMarcoBadge } from "@/components/profile/EmblemaMarcoBadge";
 import { OnlineStatusDot } from "@/components/social/OnlineStatusDot";
 import type { ArenaLeaderboardEntry } from "@/hooks/useArenaLeaderboard";
+import { useEmblemasMarcoAtivos } from "@/hooks/useEmblemasMarcoAtivos";
+import type { EmblemaMarcoAtivoNome } from "@/lib/data/emblemas-marco";
 import { RANKING_PAGE_SIZE } from "@/lib/ranking/page-size";
 import { patchRankingUi, readRankingUi } from "@/lib/ranking/ranking-ui";
 import { saveMainScroll } from "@/lib/page-session";
@@ -27,6 +30,7 @@ interface ArenaRankRowProps {
   isCurrentUser?: boolean;
   isMeuAluno?: boolean;
   podium?: "gold" | "silver" | "bronze" | null;
+  emblemaMarco?: EmblemaMarcoAtivoNome | null;
 }
 
 const podiumStyles = {
@@ -73,7 +77,13 @@ function EntryAvatar({ entry }: { entry: ArenaLeaderboardEntry }) {
   );
 }
 
-function ArenaRankRow({ entry, isCurrentUser, isMeuAluno, podium }: ArenaRankRowProps) {
+function ArenaRankRow({
+  entry,
+  isCurrentUser,
+  isMeuAluno,
+  podium,
+  emblemaMarco,
+}: ArenaRankRowProps) {
   const patente = entry.patente_slug
     ? patenteFromSlug(
         entry.patente_slug,
@@ -117,6 +127,9 @@ function ArenaRankRow({ entry, isCurrentUser, isMeuAluno, podium }: ArenaRankRow
           {entry.medalha && <MedalhaIcone payload={entry.medalha} tamanho={18} />}
           {hasVerifiedRoleBadge(entry.role) ? (
             <VerifiedRoleBadge role={entry.role} size={16} />
+          ) : null}
+          {emblemaMarco ? (
+            <EmblemaMarcoBadge emblema={emblemaMarco} size={16} />
           ) : null}
           {isCurrentUser && (
             <span className="text-xs text-accent shrink-0">(você)</span>
@@ -214,6 +227,7 @@ export function ArenaLeaderboardList({
   meuAlunoIds,
   listKey = "default",
 }: ArenaLeaderboardListProps) {
+  const { byProfile: emblemasAtivos } = useEmblemasMarcoAtivos();
   const [shown, setShown] = useState(
     () => readRankingUi().shown[listKey] ?? RANKING_PAGE_SIZE
   );
@@ -243,6 +257,7 @@ export function ArenaLeaderboardList({
           isCurrentUser={entry.profile_id === currentUserId}
           isMeuAluno={meuAlunoIds?.has(entry.profile_id)}
           podium={podiumForPosition(entry.posicao)}
+          emblemaMarco={emblemasAtivos[entry.profile_id] ?? null}
         />
       ))}
       {hidden > 0 && (

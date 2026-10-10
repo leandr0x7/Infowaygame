@@ -106,7 +106,7 @@ export function RespostaDigitadaCard({
         </div>
 
         {!showResult && (
-          <Button
+          <Button className="quiz-confirmar-flutuante"
             fullWidth
             variant="duolingo"
             disabled={!texto.trim() || disabled}

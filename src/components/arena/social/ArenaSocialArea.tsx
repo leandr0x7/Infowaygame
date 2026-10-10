@@ -5,7 +5,6 @@ import Link from "next/link";
 import { RotateCcw } from "@/lib/icons/game";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
-import { CodigoSalaInput } from "./CodigoSalaInput";
 import { AmigosGrid } from "./AmigosGrid";
 import { useAmigos } from "@/hooks/useAmigos";
 import { labelDueloDificuldade } from "@/types/arena-duelo";
@@ -16,11 +15,9 @@ type MatchmakingApi = ReturnType<typeof useArenaMatchmaking>;
 
 interface ArenaSocialAreaProps {
   matchmaking: MatchmakingApi;
-  /** Entrar em sala personalizada quando o ID digitado for de uma (pede a senha). */
-  onEntrarSala?: (codigo: string, senha: string) => void | Promise<unknown>;
 }
 
-export function ArenaSocialArea({ matchmaking, onEntrarSala }: ArenaSocialAreaProps) {
+export function ArenaSocialArea({ matchmaking }: ArenaSocialAreaProps) {
   const {
     amigos,
     pendentes,
@@ -90,7 +87,6 @@ export function ArenaSocialArea({ matchmaking, onEntrarSala }: ArenaSocialAreaPr
             Atualizar
           </Button>
         </div>
-        <CodigoSalaInput onEntrarSala={onEntrarSala} />
         {erro && <p className="text-xs text-red-400">{erro}</p>}
       </Card>
 

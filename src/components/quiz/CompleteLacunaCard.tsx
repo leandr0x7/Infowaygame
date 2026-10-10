@@ -184,7 +184,7 @@ export function CompleteLacunaCard({
         </div>
 
         {!showResult && (
-          <Button
+          <Button className="quiz-confirmar-flutuante"
             fullWidth
             variant="duolingo"
             disabled={!respostaTexto.trim() || disabled}

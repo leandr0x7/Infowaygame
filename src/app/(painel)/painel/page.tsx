@@ -56,6 +56,11 @@ const MODULES = [
     desc: "Mandar atualização ou novidade para o sino e o toast dos usuários.",
   },
   {
+    href: "/painel/emblemas",
+    title: "Emblemas de marco",
+    desc: "Conceder ou remover tags exclusivas (1º a 1k / 10k / 20k PA) e ver titulares.",
+  },
+  {
     href: "/professor",
     title: "Painel Professor",
     desc: "Abrir a área de professor (atalho).",

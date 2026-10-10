@@ -67,6 +67,13 @@ Os alunos podem escolher por qual assunto querem navegar dentro destas 7 trilhas
 - **Lista `/notificacoes`:** importantes na lista principal. PA/moedas/ranking (`conquista_moedas`, `subiu_ranking`) e o resto ficam em **Pontos e avisos**, empilhados, com **Ver mais**. Abrir a página chama `marcar_todas_notificacoes_lidas` (o sino zera: quem entrou já viu o que estava lá).
 - **Aviso do sistema (`tipo = sistema`):** Super Painel `/painel/notificacoes` envia atualização/novidade (`painel_enviar_aviso`). Destino: `todos` | `alunos` | `professores`. Grava histórico em `painel_avisos` e um row em `notificacoes` por conta. Entra no sino vermelho, na lista principal e no toast do topo. Link opcional só caminho interno (`/aprender`). Teto 8 envios/hora. Só `is_painel_dev`. Não mistura com Arena nem `atividades`.
 
+### Emblemas de marco (tags 1k / 10k / 20k PA)
+- **Catálogo:** `emblemas_marco` (`primeiro_1k`, `primeiro_10k`, `primeiro_20k`) com `pa_marco` e `icone_path` em `/badges/emblema-*.png`.
+- **Titular único:** `emblemas_marco_usuario` — índice único por `emblema_id` (só um dono). Índice parcial único `ativo_nome` por perfil (só uma tag ao lado do nome).
+- **Auto:** trigger em `arena_ranking` ao subir `pontos_temporada` chama `tentar_conceder_emblemas_marco_auto` se ninguém tiver o emblema ainda (inclui 20k).
+- **Painel:** `/painel/emblemas` — `painel_conceder_emblema_marco` / `painel_remover_emblema_marco` (só `is_painel_dev`). Concede + notificação `conquista`.
+- **Perfil:** seção Medalhas/tags (após amigos, antes de ofensiva/nível/patente); editar visível + tag no nome. Galeria pública só `visivel_perfil`.
+
 ### PWA — aviso para instalar no celular
 
 - **Nome do app:** `InfoPlay` (`public/manifest.json` `name`/`short_name`, `applicationName` e `appleWebApp.title`). Não usar Infoway Duolingo.

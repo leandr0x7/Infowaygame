@@ -731,3 +731,15 @@ body.keyboard-open .app-main-with-nav {
     animation: none !important;
   }
 }
+
+/* Botão Confirmar/Enviar das questões de selecionar, ordenar e digitar: gruda no rodapé da tela
+   quando a questão é longa e ele ficaria escondido lá embaixo (não cobre nada quando já está visível). */
+.quiz-confirmar-flutuante {
+  position: sticky;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+  z-index: 20;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+.app-main-with-nav .quiz-confirmar-flutuante {
+  bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px) + 10px);
+}

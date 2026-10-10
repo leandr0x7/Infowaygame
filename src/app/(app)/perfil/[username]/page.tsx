@@ -18,12 +18,17 @@ import {
 } from "@/components/profile/ProfileSections";
 import { PublicProfileActions } from "@/components/profile/PublicProfileActions";
 import { ProfileFriendsSection } from "@/components/profile/ProfileFriendsSection";
+import { ProfileEmblemasMarcoSection } from "@/components/profile/ProfileEmblemasMarcoSection";
 import { Card } from "@/components/ui/Card";
 import type { Profile, Streak, ProgressoTrilha, Turma } from "@/types/database";
 import { buildTurmaDisplayInfo } from "@/lib/data/turma";
 import { isOnlineLastSeen } from "@/lib/presence/online";
 import { PRESENCE_HEARTBEAT_MS } from "@/hooks/usePresenceHeartbeat";
 import { fetchBadgesForProfile } from "@/lib/data/badges";
+import {
+  listarEmblemasMarcoPerfil,
+  type EmblemaMarco,
+} from "@/lib/data/emblemas-marco";
 
 export default function PerfilPublicoPage() {
   const params = useParams();
@@ -44,6 +49,9 @@ export default function PerfilPublicoPage() {
   const [posicaoArena, setPosicaoArena] = useState<number | null>(null);
   const [online, setOnline] = useState<boolean | null>(null);
   const [lastSeenAt, setLastSeenAt] = useState<string | null>(null);
+  const [emblemaMarcoAtivo, setEmblemaMarcoAtivo] = useState<EmblemaMarco | null>(
+    null
+  );
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
 
@@ -121,23 +129,31 @@ export default function PerfilPublicoPage() {
         setCosmeticos(null);
       }
 
-      const [{ data: s }, { data: trilhasRpc }, { data: tempAtiva }, badgesList] =
-        await Promise.all([
-          supabase
-            .from("streaks")
-            .select("*")
-            .eq("profile_id", typed.id)
-            .maybeSingle(),
-          supabase.rpc("get_progresso_trilhas_aluno", {
-            p_profile_id: typed.id,
-          }),
-          supabase
-            .from("arena_temporadas")
-            .select("id")
-            .eq("ativa", true)
-            .maybeSingle(),
-          fetchBadgesForProfile(supabase, typed.id),
-        ]);
+      const [
+        { data: s },
+        { data: trilhasRpc },
+        { data: tempAtiva },
+        badgesList,
+        emblemasMarco,
+      ] = await Promise.all([
+        supabase
+          .from("streaks")
+          .select("*")
+          .eq("profile_id", typed.id)
+          .maybeSingle(),
+        supabase.rpc("get_progresso_trilhas_aluno", {
+          p_profile_id: typed.id,
+        }),
+        supabase
+          .from("arena_temporadas")
+          .select("id")
+          .eq("ativa", true)
+          .maybeSingle(),
+        fetchBadgesForProfile(supabase, typed.id),
+        listarEmblemasMarcoPerfil(supabase, typed.id).catch(
+          () => [] as EmblemaMarco[]
+        ),
+      ]);
 
       if (cancelled) return;
 
@@ -188,6 +204,9 @@ export default function PerfilPublicoPage() {
       if (posicao != null || !opts?.silent) {
         setPosicaoArena(posicao);
       }
+      setEmblemaMarcoAtivo(
+        emblemasMarco.find((e) => e.ativo_nome) ?? null
+      );
       setLoading(false);
     }
 
@@ -251,6 +270,7 @@ export default function PerfilPublicoPage() {
         tagTone={tagTone}
         molduraCssClass={molduraCss}
         cosmeticos={cosmeticos}
+        emblemaMarco={emblemaMarcoAtivo}
       />
       <ProfileBioBlock bio={profile.bio} />
       {profile.codigo_aluno && (
@@ -263,6 +283,7 @@ export default function PerfilPublicoPage() {
         codigoAluno={profile.codigo_aluno}
       />
       <ProfileFriendsSection profileId={profile.id} />
+      <ProfileEmblemasMarcoSection profileId={profile.id} />
       <StatsGrid
         streak={streak}
         xpTotal={profile.xp_total}

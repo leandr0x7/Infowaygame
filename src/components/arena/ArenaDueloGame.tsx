@@ -24,6 +24,8 @@ import { ArenaBackLink } from "@/components/arena/ArenaHub";
 import { ArenaFocusShell } from "@/components/arena/ArenaFocusShell";
 import { useArenaFocusSession } from "@/contexts/ArenaFocusContext";
 import { SalaCustomPanel } from "@/components/arena/sala-custom/SalaCustomPanel";
+import { CodigoSalaInput, VoltarCampeonato } from "@/components/arena/social/CodigoSalaInput";
+import { Card } from "@/components/ui/Card";
 import { SalaCustomLobby } from "@/components/arena/sala-custom/SalaCustomLobby";
 import { SalaCustomGame } from "@/components/arena/sala-custom/SalaCustomGame";
 import { useSalaCustom } from "@/hooks/useSalaCustom";
@@ -991,6 +993,17 @@ export function ArenaDueloGame() {
         </p>
       </div>
 
+      <VoltarCampeonato />
+
+      <Card>
+        <CodigoSalaInput
+          onEntrarSala={async (codigo, senha) => {
+            const payload = await salaCustom.entrar(codigo, senha);
+            if (payload) setFase("sala_lobby");
+          }}
+        />
+      </Card>
+
       {erro && <p className="text-sm text-red-400">{erro}</p>}
 
       <Link
@@ -1026,13 +1039,7 @@ export function ArenaDueloGame() {
         }}
       />
 
-      <ArenaSocialArea
-        matchmaking={matchmaking}
-        onEntrarSala={async (codigo, senha) => {
-          const payload = await salaCustom.entrar(codigo, senha);
-          if (payload) setFase("sala_lobby");
-        }}
-      />
+      <ArenaSocialArea matchmaking={matchmaking} />
 
       {loading && (
         <p className="text-center text-muted">

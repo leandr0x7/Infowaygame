@@ -27,8 +27,14 @@ export type Campeonato = {
   agora: string;
   papel: "professor" | "jogador" | "espectador";
   minha_entrada: string | null;
+  /** false enquanto todos ainda veem quem vai contra quem (perguntas bloqueadas). */
+  rodada_liberada?: boolean;
+  rodada_aberta_em?: string | null;
+  /** jogadores da rodada que já viram os confrontos / total */
+  prontos?: number;
+  jogadores_rodada?: number;
   meu_confronto: { id: string; respondidas: number; questoes: QuestaoCompetitiva[] } | null;
-  inscritos: { profile_id: string; entrada_id: string | null; avatar_url: string | null; nome: string }[];
+  inscritos: { profile_id: string; entrada_id: string | null; avatar_url: string | null; nome: string; online?: boolean }[];
   entradas: { id: string; nome: string; seed: number; membros: string[] }[];
   confrontos: ConfrontoC[];
 };

@@ -22,6 +22,7 @@ import {
 } from "@/components/profile/ProfileSections";
 import { EditProfileSheet } from "@/components/profile/EditProfileSheet";
 import { ProfileFriendsSection } from "@/components/profile/ProfileFriendsSection";
+import { ProfileEmblemasMarcoSection } from "@/components/profile/ProfileEmblemasMarcoSection";
 import type { Profile, Streak, ProgressoTrilha, Turma } from "@/types/database";
 import { buildTurmaDisplayInfo } from "@/lib/data/turma";
 import {
@@ -29,6 +30,10 @@ import {
   coletarMoedasConquista,
   coletarTodasMoedasConquistas,
 } from "@/lib/data/badges";
+import {
+  listarEmblemasMarcoPerfil,
+  type EmblemaMarco,
+} from "@/lib/data/emblemas-marco";
 import type { LojaItem } from "@/types/database";
 import { useMainScrollMemory } from "@/lib/page-session";
 
@@ -48,6 +53,9 @@ export default function PerfilPage() {
   const [molduraCss, setMolduraCss] = useState<string | null>(null);
   const [turmaData, setTurmaData] = useState<Turma | null>(null);
   const [pontosArena, setPontosArena] = useState(0);
+  const [emblemaMarcoAtivo, setEmblemaMarcoAtivo] = useState<EmblemaMarco | null>(
+    null
+  );
   const [posicaoArena, setPosicaoArena] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -194,6 +202,7 @@ export default function PerfilPage() {
         { data: trilhasRpc },
         { data: tempAtiva },
         badgesList,
+        emblemasMarco,
       ] = await Promise.all([
         supabase
           .from("streaks")
@@ -209,6 +218,7 @@ export default function PerfilPage() {
           .eq("ativa", true)
           .maybeSingle(),
         fetchBadgesForProfile(supabase, user.id),
+        listarEmblemasMarcoPerfil(supabase, user.id).catch(() => [] as EmblemaMarco[]),
       ]);
 
       let pa = 0;
@@ -255,6 +265,9 @@ export default function PerfilPage() {
       setTurmaData(turma);
       setPontosArena(pa);
       setPosicaoArena(posicao);
+      setEmblemaMarcoAtivo(
+        emblemasMarco.find((e) => e.ativo_nome) ?? null
+      );
       if (p) await refreshCosmetics(p as Profile, supabase);
       setLoading(false);
     }
@@ -445,6 +458,7 @@ export default function PerfilPage() {
         tagTone={tagTone}
         molduraCssClass={molduraCss}
         cosmeticos={cosmeticos}
+        emblemaMarco={emblemaMarcoAtivo}
       />
       <ProfileBioBlock bio={profile.bio} />
       <EditProfileSheet
@@ -461,6 +475,11 @@ export default function PerfilPage() {
       )}
 
       <ProfileFriendsSection profileId={profile.id} isOwn />
+      <ProfileEmblemasMarcoSection
+        profileId={profile.id}
+        isOwn
+        onAtivoChange={setEmblemaMarcoAtivo}
+      />
       <StatsGrid
         streak={streak}
         xpTotal={profile.xp_total ?? 0}

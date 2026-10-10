@@ -40,6 +40,7 @@ import {
   hasVerifiedRoleBadge,
   VerifiedRoleBadge,
 } from "@/components/profile/TeacherVerifiedBadge";
+import { EmblemaMarcoBadge } from "@/components/profile/EmblemaMarcoBadge";
 import { createClient } from "@/lib/supabase/client";
 
 const BADGE_ICONS: Record<string, AppIcon> = {
@@ -76,6 +77,8 @@ interface ProfileHeaderProps {
   molduraCssClass?: string | null;
   /** Banner, efeito do nome e medalha equipados (loja). */
   cosmeticos?: PerfilCosmeticos | null;
+  /** Emblema de marco ativo ao lado do nome (1k / 10k / 20k). */
+  emblemaMarco?: { nome: string; icone_path: string; slug?: string } | null;
 }
 
 export type PerfilCosmeticos = {
@@ -342,6 +345,7 @@ export function ProfileHeader({
   tagTone = null,
   molduraCssClass = null,
   cosmeticos = null,
+  emblemaMarco = null,
 }: ProfileHeaderProps) {
   const showPresence = !isOwn && online !== null;
   const showVerified = hasVerifiedRoleBadge(profile.role);
@@ -398,6 +402,9 @@ export function ProfileHeader({
         <h1 className="flex items-center justify-center gap-2 text-xl font-bold">
           <span className={cosmeticos?.efeitoNome ?? ""}>{profileDisplayName(profile)}</span>
           {cosmeticos?.medalha && <MedalhaIcone payload={cosmeticos.medalha} tamanho={26} />}
+          {emblemaMarco ? (
+            <EmblemaMarcoBadge emblema={emblemaMarco} size={26} labelSide="bottom" />
+          ) : null}
         </h1>
         <p className="text-muted text-sm">@{profile.username}</p>
         {tagTexto && (

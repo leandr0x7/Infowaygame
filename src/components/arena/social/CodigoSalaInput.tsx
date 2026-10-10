@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { DoorOpen } from "@/lib/icons/game";
 import { Button } from "@/components/ui/Button";
@@ -89,5 +90,35 @@ export function CodigoSalaInput({ onEntrarSala }: { onEntrarSala?: (codigo: stri
         <p className="text-[11px] text-muted">Serve para dinâmica, campeonato e sala personalizada — o jogo descobre sozinho.</p>
       )}
     </form>
+  );
+}
+
+/** Quem saiu do campeonato no meio (fechou o app, caiu a internet) volta direto para o mesmo confronto. */
+export function VoltarCampeonato() {
+  const [ativo, setAtivo] = useState<{ codigo: string; titulo: string | null; status: string } | null>(null);
+
+  useEffect(() => {
+    void createClient()
+      .rpc("meu_campeonato_ativo")
+      .then(({ data }) => setAtivo((data as typeof ativo) ?? null));
+  }, []);
+
+  if (!ativo) return null;
+  return (
+    <Link
+      href={`/pratica/campeonato?codigo=${encodeURIComponent(ativo.codigo)}`}
+      className="flex items-center gap-3 rounded-2xl border-2 border-violet-400/60 bg-violet-500/15 p-4 hover:bg-violet-500/20"
+    >
+      <span className="text-3xl" aria-hidden>
+        🏆
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block font-black">Você está no campeonato {ativo.titulo ?? ativo.codigo}</span>
+        <span className="block text-xs text-muted">
+          {ativo.status === "andamento" ? "Toque para voltar ao seu confronto." : "Toque para voltar à sala de espera."}
+        </span>
+      </span>
+      <span className="shrink-0 rounded-xl bg-violet-500 px-3 py-2 text-sm font-black text-white">Voltar</span>
+    </Link>
   );
 }

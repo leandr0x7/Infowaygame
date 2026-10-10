@@ -151,7 +151,7 @@ export function MultiplaSelecaoCard({
         </div>
 
         {!showResult && (
-          <Button
+          <Button className="quiz-confirmar-flutuante"
             type="button"
             fullWidth
             disabled={disabled || selectedIds.length === 0}

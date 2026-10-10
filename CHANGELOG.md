@@ -4,6 +4,16 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-10-10] — Campeonato: limpar inscrição abandonada (limite de 3)
+- **O que foi alterado:** `campeonato_limpar_inscricao_abandonada` cancela inscrição vazia ou parada há +6h; `criar_campeonato` limpa antes do limite; RPC `listar_meus_campeonatos_abertos` + UI na tela Criar (abrir/encerrar). Conta leandroz7: 3 fantasmas (CZW66W, C7372G, CVA5WV) cancelados.
+- **Por que foi alterado:** criar novo falhava com «já tem 3 abertos» embora não houvesse campeonato ativo na tela — só inscrição abandonada no banco.
+- **Impacto no Sistema:** migration já no banco. Deploy/refresh do cliente para a lista na UI.
+
+## [2026-10-10] — Emblemas de marco (1k / 10k / 20k PA)
+- **O que foi alterado:** tabelas `emblemas_marco` + `emblemas_marco_usuario` (um titular por emblema; um `ativo_nome` por perfil); seed dos 3 emblemas com assets em `public/badges/emblema-{1k,10k,20k}.png`; RPCs de aluno (`listar_meus_emblemas_marco`, `definir_emblema_marco_nome`, `definir_emblema_marco_visivel`), painel (`painel_listar/buscar/conceder/remover`) e `listar_emblemas_marco_ativos_nome`; trigger em `arena_ranking.pontos_temporada` para auto-concessão ao cruzar limiar (incl. 20k) se ainda livre; notificação `conquista` ao receber; UI perfil (seção Medalhas/tags + editar + tag no nome), ranking/chat, painel `/painel/emblemas`. Concedido `primeiro_1k` ao usuário leandroz7 para teste.
+- **Por que foi alterado:** tags exclusivas de marco na Arena, no estilo verificado, com escolha de qual fica ao lado do nome e galeria no perfil.
+- **Impacto no Sistema:** migrations já no banco remoto. Deploy/refresh do cliente. Painel Dev → Emblemas marco para conceder/remover. Auto-concede só se ninguém tiver o emblema ainda.
+
 ## [2026-10-10] — Selo ADM (A) no mesmo tamanho visual do P de professor
 - **O que foi alterado:** `TeacherVerifiedBadge` / `AdminVerifiedBadge` aplica `scale: 1.28` no ícone A (mais margem no PNG) para alinhar ao P dourado.
 - **Por que foi alterado:** o A azul parecia menor que o verificado de professor no ranking/perfil/chat.

@@ -20,6 +20,8 @@ import {
 } from "@/hooks/useKeyboardOpen";
 import { useHistoryBackLayer } from "@/contexts/HistoryBackContext";
 import { VerifiedRoleBadge } from "@/components/profile/TeacherVerifiedBadge";
+import { EmblemaMarcoBadge } from "@/components/profile/EmblemaMarcoBadge";
+import { useEmblemasMarcoAtivos } from "@/hooks/useEmblemasMarcoAtivos";
 
 type Mensagem = {
   id: string;
@@ -162,6 +164,7 @@ function PainelChat({
   onFechar: () => void;
   onAtualizar: () => Promise<void>;
 }) {
+  const { byProfile: emblemasAtivos } = useEmblemasMarcoAtivos();
   const supabase = useRef(createClient()).current;
   const [texto, setTexto] = useState("");
   const [enviando, setEnviando] = useState(false);
@@ -416,6 +419,12 @@ function PainelChat({
                       {m.medalha && <MedalhaIcone payload={m.medalha} tamanho={14} />}
                       {m.role === "admin" || m.role === "teacher" ? (
                         <VerifiedRoleBadge role={m.role} size={14} />
+                      ) : null}
+                      {emblemasAtivos[m.profile_id] ? (
+                        <EmblemaMarcoBadge
+                          emblema={emblemasAtivos[m.profile_id]}
+                          size={14}
+                        />
                       ) : null}
                       <span>{hora(m.created_at)}</span>
                       {m.editado_em ? <span className="italic">editado</span> : null}

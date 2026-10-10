@@ -165,7 +165,7 @@ export function OrdenacaoBlocosCard({
         </div>
 
         {!showResult && (
-          <Button
+          <Button className="quiz-confirmar-flutuante"
             fullWidth
             variant="duolingo"
             disabled={ordenados.length !== pool.length || disabled}
