@@ -4,6 +4,11 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-10-09] — Aviso Chat geral: apagar antigo e reenviar formatado
+- **O que foi alterado:** removidas as 256 notificações do aviso antigo do Chat geral; criado aviso novo (`b3f31111-…`) com texto em seções e quebras de linha. Em `/notificacoes`, `whitespace-pre-wrap` para a mensagem não colar tudo numa linha.
+- **Por que foi alterado:** a versão exibida ficou sem quebra, tudo junto; pedido para apagar de todos e mandar de novo.
+- **Impacto no Sistema:** banco já atualizado. Deploy do cliente necessário para as quebras aparecerem na tela.
+
 ## [2026-10-09] — Selo verificado ADM (ícone A) na conta admin
 - **O que foi alterado:** asset `public/badges/verificado-admin.png`; `AdminVerifiedBadge` / `VerifiedRoleBadge` no mesmo fluxo do selo de professor (perfil, ranking, amigos, chat geral). Contas `role = admin` (ex.: username `67`) mostram o A azul; toque abre o rótulo «Administrador».
 - **Por que foi alterado:** pedido para o ADM 67 ter verificado igual aos professores, com o ícone enviado.

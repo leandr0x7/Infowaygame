@@ -142,7 +142,9 @@ function NotifRow({
           <NotificacaoTypeIcon tipo={n.tipo} size={28} />
           <div className="flex-1 min-w-0">
             <p className="font-semibold leading-snug">{n.titulo}</p>
-            <p className="text-sm text-muted">{n.mensagem}</p>
+            <p className="whitespace-pre-wrap break-words text-sm text-muted">
+              {n.mensagem}
+            </p>
             <p className="text-[11px] text-muted mt-1">
               {tempoRelativo(n.created_at)}
             </p>
