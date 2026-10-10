@@ -28,19 +28,22 @@ type VerifiedKind = "teacher" | "admin";
 
 const VERIFIED: Record<
   VerifiedKind,
-  { icon: string; label: string; ring: string; tip: string }
+  { icon: string; label: string; ring: string; tip: string; /** Zoom no glyph (A tem mais margem que o P). */ scale: number }
 > = {
   teacher: {
     icon: TEACHER_VERIFIED_ICON,
     label: "Professor",
     ring: "focus-visible:ring-amber-400/60",
     tip: "border-amber-500/35 text-amber-200",
+    scale: 1,
   },
   admin: {
     icon: ADMIN_VERIFIED_ICON,
     label: "Administrador",
     ring: "focus-visible:ring-sky-400/60",
     tip: "border-sky-500/35 text-sky-200",
+    // PNG do A tem margem preta maior; ~1.28 alinha o glyph ao P dourado.
+    scale: 1.28,
   },
 };
 
@@ -111,6 +114,11 @@ function RoleVerifiedBadge({
           width={size}
           height={size}
           className="h-full w-full object-contain drop-shadow-[0_1px_2px_rgba(0,0,0,0.55)]"
+          style={
+            meta.scale !== 1
+              ? { transform: `scale(${meta.scale})`, transformOrigin: "center" }
+              : undefined
+          }
           unoptimized
         />
       </button>

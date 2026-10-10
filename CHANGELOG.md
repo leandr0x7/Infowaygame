@@ -4,6 +4,11 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-10-10] — Selo ADM (A) no mesmo tamanho visual do P de professor
+- **O que foi alterado:** `TeacherVerifiedBadge` / `AdminVerifiedBadge` aplica `scale: 1.28` no ícone A (mais margem no PNG) para alinhar ao P dourado.
+- **Por que foi alterado:** o A azul parecia menor que o verificado de professor no ranking/perfil/chat.
+- **Impacto no Sistema:** só cliente. Deploy/refresh.
+
 ## [2026-10-10] — Ranking Arena: status online no avatar
 - **O que foi alterado:** `listar_ranking_arena` passa a devolver `online` (`last_seen_at` < 3 min). `ArenaLeaderboardList` mostra o ponto verde no avatar. Migration `20261010120000_ranking_arena_online.sql`.
 - **Por que foi alterado:** pedido para ver quem está online no ranking, mesmo sem ser amigo.
