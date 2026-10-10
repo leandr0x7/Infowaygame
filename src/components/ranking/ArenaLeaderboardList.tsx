@@ -16,6 +16,7 @@ import {
   hasVerifiedRoleBadge,
   VerifiedRoleBadge,
 } from "@/components/profile/TeacherVerifiedBadge";
+import { OnlineStatusDot } from "@/components/social/OnlineStatusDot";
 import type { ArenaLeaderboardEntry } from "@/hooks/useArenaLeaderboard";
 import { RANKING_PAGE_SIZE } from "@/lib/ranking/page-size";
 import { patchRankingUi, readRankingUi } from "@/lib/ranking/ranking-ui";
@@ -36,23 +37,38 @@ const podiumStyles = {
 
 function EntryAvatar({ entry }: { entry: ArenaLeaderboardEntry }) {
   const initial = (entry.username || "A").charAt(0).toUpperCase();
+  const online = Boolean(entry.online);
 
   if (entry.avatar_url) {
     return (
-      <div className="relative h-10 w-10 shrink-0 rounded-full overflow-hidden border border-surface-border bg-surface-elevated">
-        <AvatarImage
-          src={entry.avatar_url}
-          alt=""
-          fill
-          className={AVATAR_FACE_CLASS}
-        />
+      <div className="relative h-10 w-10 shrink-0">
+        <div className="relative h-10 w-10 overflow-hidden rounded-full border border-surface-border bg-surface-elevated">
+          <AvatarImage
+            src={entry.avatar_url}
+            alt=""
+            fill
+            className={AVATAR_FACE_CLASS}
+          />
+        </div>
+        {online ? (
+          <span className="absolute bottom-0 right-0 rounded-full ring-2 ring-background">
+            <OnlineStatusDot online size="sm" />
+          </span>
+        ) : null}
       </div>
     );
   }
 
   return (
-    <div className="h-10 w-10 shrink-0 rounded-full bg-accent/30 flex items-center justify-center text-sm font-bold">
-      {initial}
+    <div className="relative h-10 w-10 shrink-0">
+      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-accent/30 text-sm font-bold">
+        {initial}
+      </div>
+      {online ? (
+        <span className="absolute bottom-0 right-0 rounded-full ring-2 ring-background">
+          <OnlineStatusDot online size="sm" />
+        </span>
+      ) : null}
     </div>
   );
 }

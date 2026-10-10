@@ -4,6 +4,11 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-10-10] — Ranking Arena: status online no avatar
+- **O que foi alterado:** `listar_ranking_arena` passa a devolver `online` (`last_seen_at` < 3 min). `ArenaLeaderboardList` mostra o ponto verde no avatar. Migration `20261010120000_ranking_arena_online.sql`.
+- **Por que foi alterado:** pedido para ver quem está online no ranking, mesmo sem ser amigo.
+- **Impacto no Sistema:** migration já no banco. Precisa deploy/refresh do cliente. Usa o mesmo heartbeat `touch_last_seen` dos amigos.
+
 ## [2026-10-10] — Ranking Arena: cast role::text (lista voltou)
 - **O que foi alterado:** `listar_ranking_arena` / `obter_ranking_arena` passam `p.role::text` para `arena_patente_slug`. Migration `20261010011000_fix_arena_patente_slug_role_cast.sql`.
 - **Por que foi alterado:** o enum `user_role` não casava com o parâmetro `text` — a RPC falhava e o ranking sumia.

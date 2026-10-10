@@ -15,6 +15,8 @@ export interface ArenaLeaderboardEntry {
   posicao_global?: number | null;
   /** Posição entre alunos (Desafiante). */
   posicao_aluno?: number | null;
+  /** Online agora (last_seen < 3 min) — não exige amizade. */
+  online?: boolean | null;
   /** Efeito de nome e medalha equipados (loja). */
   efeito_nome?: string | null;
   medalha?: Record<string, unknown> | null;
