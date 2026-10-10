@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useAuthUser } from "@/hooks/useAuthUser";
-import { setLendarioAtivo } from "@/lib/gamification/patentes";
+import { setLendarioAtivo, setLendarioEhAluno } from "@/lib/gamification/patentes";
 
 export interface ArenaLeaderboardEntry {
   posicao: number;
@@ -27,8 +27,12 @@ export interface ArenaRankingState {
   };
   liga?: { slug: string; nome: string; ordem: number };
   posicao?: number;
-  /** Existe um Lendário na temporada (o Desafiante passa a ser do 2º ao 4º). */
+  /** Existe um Lendário na temporada. */
   lendario_ativo?: boolean;
+  /** O Lendário atual é aluno (Desafiante = 2º–4º aluno). */
+  lendario_eh_aluno?: boolean;
+  /** Posição entre alunos (para patente Desafiante). */
+  posicao_aluno?: number | null;
   pontos_temporada?: number;
   partidas_hoje?: number;
   partidas_cota_hoje?: number;
@@ -69,6 +73,7 @@ export function useArenaRanking() {
     if (!error && raw && typeof raw === "object") {
       const next = raw as ArenaRankingState;
       setLendarioAtivo(next.lendario_ativo);
+      setLendarioEhAluno(next.lendario_eh_aluno);
       rankingMemo = { userId, data: next, at: Date.now() };
       setData(next);
     } else {

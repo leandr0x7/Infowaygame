@@ -4,6 +4,11 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-10-10] — Desafiante: 3 vagas entre alunos (4º aluno volta a valer)
+- **O que foi alterado:** `arena_patente_slug` + `listar_ranking_arena` / `obter_ranking_arena` passam a calcular Desafiante pela **posição entre alunos** (com Lendário aluno: 2º–4º; senão 1º–3º). Professores não ocupam mais essas vagas. UI usa `patente_slug` do ranking. Migration `20261010010000_desafiante_vagas_alunos.sql`.
+- **Por que foi alterado:** o 4º do ranking de alunos (Ester) ficava Elite III porque um professor pegava a 4ª vaga global.
+- **Impacto no Sistema:** já no banco. Deploy do cliente para o ranking refletir o slug. Lendário segue 1º global com 10.000+ PA.
+
 ## [2026-10-09] — Aviso Chat geral: apagar antigo e reenviar formatado
 - **O que foi alterado:** removidas as 256 notificações do aviso antigo do Chat geral; criado aviso novo (`b3f31111-…`) com texto em seções e quebras de linha. Em `/notificacoes`, `whitespace-pre-wrap` para a mensagem não colar tudo numa linha.
 - **Por que foi alterado:** a versão exibida ficou sem quebra, tudo junto; pedido para apagar de todos e mandar de novo.

@@ -194,15 +194,22 @@ export const PATENTES: Patente[] = [...NIVEL_PATENTES, DESAFIANTE, LENDARIO];
 export const PATENTES_ORDENADAS: Patente[] = [...NIVEL_PATENTES, DESAFIANTE, LENDARIO];
 
 /**
- * Existe um Lendário na temporada? Enquanto houver, ele sai da disputa do Desafiante,
- * que continua com 3 vagas (2º ao 4º). Preenchido pelos dados de ranking carregados.
+ * Existe um Lendário na temporada? As 3 vagas de Desafiante são entre alunos:
+ * 1º–3º aluno, ou 2º–4º quando o Lendário também é aluno.
  */
 let lendarioAtivo = false;
+let lendarioEhAluno = false;
 export function setLendarioAtivo(ativo: boolean | null | undefined) {
   lendarioAtivo = !!ativo;
 }
+export function setLendarioEhAluno(ativo: boolean | null | undefined) {
+  lendarioEhAluno = !!ativo;
+}
 export function isLendarioAtivo() {
   return lendarioAtivo;
+}
+export function isLendarioEhAluno() {
+  return lendarioEhAluno;
 }
 
 const ELITE_III = NIVEL_PATENTES[NIVEL_PATENTES.length - 1]!;
@@ -221,7 +228,7 @@ export function faixaPontosPatente(patente: Patente): string {
     return "10.000+ PA · 1º global";
   }
   if (patente.slug === "desafiante") {
-    return "2.100+ PA · 3 vagas no topo";
+    return "2.100+ PA · 3 vagas entre alunos";
   }
   const idx = NIVEL_PATENTES.findIndex((p) => p.slug === patente.slug);
   if (idx < 0) return `${patente.minPontos} PA`;
@@ -241,7 +248,7 @@ export function descricaoPatente(patente: Patente): string {
     return "A patente mais rara da Arena: só uma pessoa por vez. Exige o 1º lugar do ranking global (aluno ou professor) com pelo menos 10.000 PA. Quem a conquista abre uma vaga entre os Desafiantes.";
   }
   if (patente.slug === "desafiante") {
-    return "Exclusiva de quem está entre os 3 primeiros do ranking global (do 2º ao 4º quando existe um Lendário) e tem pelo menos 2.100 PA na temporada ativa.";
+    return "Exclusiva dos alunos no topo do ranking (1º ao 3º entre alunos; do 2º ao 4º aluno quando o Lendário também é aluno) com pelo menos 2.100 PA na temporada ativa. Professores não ocupam essas vagas.";
   }
   if (patente.familia === "elite") {
     return "Topo da progressão por PA. Desafiante exige posição no topo do ranking global além dos pontos.";
@@ -249,26 +256,49 @@ export function descricaoPatente(patente: Patente): string {
   return "Patente da Arena Ranqueada. A cada 100 PA você sobe um nível (I → II → III) e depois a próxima família.";
 }
 
+export type GetPatenteOpts = {
+  /** Posição entre alunos (Desafiante). Se omitida, usa `rank` como fallback. */
+  posicaoAluno?: number | null;
+  /** student | teacher | admin — professores não entram nas vagas de Desafiante. */
+  role?: string | null;
+};
+
 /**
  * Patente mensal da Arena a partir de PA (pontos_temporada).
- * `rank`: posição GLOBAL no ranking (número) — habilita Lendário e Desafiante com a regra de vagas.
+ * `rank`: posição GLOBAL — habilita Lendário (1º + 10k PA).
+ * Desafiante usa posição entre alunos (opts.posicaoAluno).
  * Também aceita o booleano antigo (true = já é do topo → Desafiante).
  */
 export function getPatente(
   pontos: number,
-  rank: number | boolean | null | undefined = false
+  rank: number | boolean | null | undefined = false,
+  opts?: GetPatenteOpts
 ): Patente {
+  const role = opts?.role ?? "student";
   if (typeof rank === "number") {
     if (pontos >= LENDARIO_MIN_PA && rank === 1) return LENDARIO;
-    const vagas = lendarioAtivo ? 4 : 3;
-    if (pontos >= DESAFIANTE_MIN_PA && rank >= 1 && rank <= vagas) return DESAFIANTE;
-  } else if (rank === true && pontos >= DESAFIANTE_MIN_PA) {
+    if (role === "student" && pontos >= DESAFIANTE_MIN_PA) {
+      const alunoRank = opts?.posicaoAluno ?? rank;
+      const min = lendarioAtivo && lendarioEhAluno ? 2 : 1;
+      const max = lendarioAtivo && lendarioEhAluno ? 4 : 3;
+      if (alunoRank >= min && alunoRank <= max) return DESAFIANTE;
+    }
+  } else if (rank === true && pontos >= DESAFIANTE_MIN_PA && role === "student") {
     return DESAFIANTE;
   }
   if (pontos >= 2000) return ELITE_III;
 
   const idx = Math.min(20, Math.max(0, Math.floor(pontos / 100)));
   return NIVEL_PATENTES[idx] ?? NIVEL_PATENTES[0]!;
+}
+
+/** Resolve patente a partir do slug vindo do ranking (fonte da verdade). */
+export function patenteFromSlug(slug: string | null | undefined, pontos: number, rank?: number | boolean | null): Patente {
+  if (slug) {
+    const found = PATENTES.find((p) => p.slug === slug);
+    if (found) return found;
+  }
+  return getPatente(pontos, rank);
 }
 
 export function proximaPatente(atual: Patente): Patente | null {

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Crown, Medal } from "lucide-react";
-import { getPatente } from "@/lib/gamification/patentes";
+import { getPatente, patenteFromSlug } from "@/lib/gamification/patentes";
 import { LendarioFundo } from "@/components/ranking/LendarioFundo";
 import { BannerFundo } from "@/components/profile/banners/BannerFundo";
 import { MedalhaIcone } from "@/components/loja/LojaPreview";
@@ -58,7 +58,16 @@ function EntryAvatar({ entry }: { entry: ArenaLeaderboardEntry }) {
 }
 
 function ArenaRankRow({ entry, isCurrentUser, isMeuAluno, podium }: ArenaRankRowProps) {
-  const patente = getPatente(entry.pontos_temporada, entry.posicao_global ?? entry.posicao);
+  const patente = entry.patente_slug
+    ? patenteFromSlug(
+        entry.patente_slug,
+        entry.pontos_temporada,
+        entry.posicao_global ?? entry.posicao
+      )
+    : getPatente(entry.pontos_temporada, entry.posicao_global ?? entry.posicao, {
+        posicaoAluno: entry.posicao_aluno,
+        role: entry.role,
+      });
   const lendario = patente.slug === "lendario";
 
   const profileHref = entry.username
