@@ -4,6 +4,16 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-10-12] — Aprender: rótulos sem borda; transferência de emblemas 1k/10k
+- **O que foi alterado:** em `AprenderModeSelector`, «7 trilhas + Concurso» e «Simulador» ficam texto puro (sem pill/borda). Emblema 1k removido de leandroz7 e concedido a estersamely; 10k concedido a andressalauanne. `conceder_emblema_marco` inclui **Data do marco** (DD/MM/YYYY) na notificação.
+- **Por que foi alterado:** pedido de UI limpa nos nomes do hub Aprender e redistribuição das tags de marco com mensagem datada.
+- **Impacto no Sistema:** banco já atualizado (transferência + função). Deploy/refresh do cliente para o Aprender.
+
+## [2026-10-12] — Medalhas só conquistadas + clique no rótulo; online clicável
+- **O que foi alterado:** galeria de medalhas sem retângulo, só ícone tamanho do verificado (18px), clique mostra o nome («Primeiro jogador a chegar a X pontos»); só exibe conquistadas; bolinha online redonda e clicável («Online»). Nomes atualizados em `emblemas_marco`.
+- **Por que foi alterado:** pedido de UI limpa no perfil e feedback ao tocar no online.
+- **Impacto no Sistema:** nomes já no banco; deploy/refresh do cliente.
+
 ## [2026-10-12] — Perfil: Medalhas/tags mais visível + online no ranking (canto esq. superior)
 - **O que foi alterado:** `ProfileEmblemasMarcoSection` em Card (após amigos), fallback por tabela se a RPC falhar; bolinha online do ranking em `-left/-top` no avatar.
 - **Por que foi alterado:** a área de medalhas não aparecia claramente no perfil; online estava no canto inferior direito.
