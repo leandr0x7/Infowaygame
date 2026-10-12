@@ -4,6 +4,11 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-10-12] — Tag de marco no ranking: tooltip completo (portal)
+- **O que foi alterado:** `EmblemaMarcoBadge` renderiza a descrição via `createPortal` no `body` (posição fixed), sem cortar no `overflow-hidden` da linha do ranking.
+- **Por que foi alterado:** ao clicar na tag no ranking da Arena o texto ficava quebrado/cortado pelo retângulo da linha.
+- **Impacto no Sistema:** só cliente. Deploy/refresh.
+
 ## [2026-10-12] — Deploy: UI Aprender/Arena/perfil + emblemas comprimidos
 - **O que foi alterado:** arte/visual de trilhas (`TrilhaVisual`, `AprenderArte`), ajustes em TrilhaList/PathView/ModuleSectionHeader, dinâmica/campeonato, ranking (`PodioIcone`), medalhas no perfil, PNGs dos emblemas menores, tipografia/CSS.
 - **Por que foi alterado:** publicar alterações locais pendentes no `main`.

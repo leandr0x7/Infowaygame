@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 
 export type EmblemaMarcoBadgeInfo = {
@@ -33,6 +34,42 @@ interface EmblemaMarcoBadgeProps {
   labelSide?: "right" | "left" | "top" | "bottom";
 }
 
+type TipPos = { top: number; left: number; transform: string };
+
+/** Posiciona o balão fora de overflow dos cards (portal no body). */
+function posicaoTooltip(
+  btn: DOMRect,
+  side: "right" | "left" | "top" | "bottom"
+): TipPos {
+  const gap = 8;
+  switch (side) {
+    case "left":
+      return {
+        top: btn.top + btn.height / 2,
+        left: btn.left - gap,
+        transform: "translate(-100%, -50%)",
+      };
+    case "top":
+      return {
+        top: btn.top - gap,
+        left: btn.left + btn.width / 2,
+        transform: "translate(-50%, -100%)",
+      };
+    case "bottom":
+      return {
+        top: btn.bottom + gap,
+        left: btn.left + btn.width / 2,
+        transform: "translate(-50%, 0)",
+      };
+    default:
+      return {
+        top: btn.top + btn.height / 2,
+        left: btn.right + gap,
+        transform: "translate(0, -50%)",
+      };
+  }
+}
+
 /** Tag de marco ao lado do nome (estilo verificado). Clique mostra nome + data. */
 export function EmblemaMarcoBadge({
   emblema,
@@ -41,13 +78,41 @@ export function EmblemaMarcoBadge({
   labelSide = "right",
 }: EmblemaMarcoBadgeProps) {
   const [open, setOpen] = useState(false);
+  const [tip, setTip] = useState<TipPos | null>(null);
+  const [mounted, setMounted] = useState(false);
   const rootRef = useRef<HTMLSpanElement>(null);
+  const tipRef = useRef<HTMLSpanElement>(null);
   const labelId = useId();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!open || !rootRef.current) {
+      setTip(null);
+      return;
+    }
+    function update() {
+      const btn = rootRef.current?.querySelector("button");
+      if (!btn) return;
+      setTip(posicaoTooltip(btn.getBoundingClientRect(), labelSide));
+    }
+    update();
+    window.addEventListener("scroll", update, true);
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update, true);
+      window.removeEventListener("resize", update);
+    };
+  }, [open, labelSide]);
 
   useEffect(() => {
     if (!open) return;
     function onDocPointer(e: PointerEvent) {
-      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
+      const t = e.target as Node;
+      if (rootRef.current?.contains(t) || tipRef.current?.contains(t)) return;
+      setOpen(false);
     }
     function onKey(e: KeyboardEvent) {
       if (e.key === "Escape") setOpen(false);
@@ -67,14 +132,35 @@ export function EmblemaMarcoBadge({
     ? `${emblema.nome}. Marco em ${dataMarco}`
     : emblema.nome;
 
-  const labelPos =
-    labelSide === "left"
-      ? "right-full top-1/2 mr-1.5 -translate-y-1/2"
-      : labelSide === "top"
-        ? "bottom-full left-1/2 mb-1.5 -translate-x-1/2"
-        : labelSide === "bottom"
-          ? "top-full left-1/2 mt-1.5 -translate-x-1/2"
-          : "left-full top-1/2 ml-1.5 -translate-y-1/2";
+  const tooltip =
+    open && mounted && tip
+      ? createPortal(
+          <span
+            ref={tipRef}
+            id={labelId}
+            role="tooltip"
+            className="pointer-events-auto fixed z-[100] w-max max-w-[min(18rem,calc(100vw-1.5rem))] whitespace-normal rounded-md border border-cyan-500/35 bg-surface-elevated px-2.5 py-1.5 text-[11px] font-bold text-cyan-200 shadow-xl"
+            style={{
+              top: tip.top,
+              left: tip.left,
+              transform: tip.transform,
+            }}
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+            }}
+            onPointerDown={(e) => e.stopPropagation()}
+          >
+            <span className="block leading-snug">{emblema.nome}</span>
+            {dataMarco ? (
+              <span className="mt-0.5 block text-[10px] font-semibold text-cyan-200/75">
+                Marco em {dataMarco}
+              </span>
+            ) : null}
+          </span>,
+          document.body
+        )
+      : null;
 
   return (
     <span ref={rootRef} className={`relative inline-flex shrink-0 ${className}`}>
@@ -101,20 +187,7 @@ export function EmblemaMarcoBadge({
           unoptimized
         />
       </button>
-      {open ? (
-        <span
-          id={labelId}
-          role="tooltip"
-          className={`absolute z-30 max-w-[14rem] whitespace-normal rounded-md border border-cyan-500/35 bg-surface-elevated px-2 py-1.5 text-[11px] font-bold text-cyan-200 shadow-lg ${labelPos}`}
-        >
-          <span className="block leading-snug">{emblema.nome}</span>
-          {dataMarco ? (
-            <span className="mt-0.5 block text-[10px] font-semibold text-cyan-200/75">
-              Marco em {dataMarco}
-            </span>
-          ) : null}
-        </span>
-      ) : null}
+      {tooltip}
     </span>
   );
 }
