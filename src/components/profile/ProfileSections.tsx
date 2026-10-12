@@ -403,7 +403,7 @@ export function ProfileHeader({
           <span className={cosmeticos?.efeitoNome ?? ""}>{profileDisplayName(profile)}</span>
           {cosmeticos?.medalha && <MedalhaIcone payload={cosmeticos.medalha} tamanho={26} />}
           {emblemaMarco ? (
-            <EmblemaMarcoBadge emblema={emblemaMarco} size={26} labelSide="bottom" />
+            <EmblemaMarcoBadge emblema={emblemaMarco} size={18} labelSide="bottom" />
           ) : null}
         </h1>
         <p className="text-muted text-sm">@{profile.username}</p>

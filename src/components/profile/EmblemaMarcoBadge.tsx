@@ -63,7 +63,6 @@ export function EmblemaMarcoBadge({
         aria-label={emblema.nome}
         aria-expanded={open}
         aria-controls={open ? labelId : undefined}
-        title={emblema.nome}
         onClick={(e) => {
           e.preventDefault();
           e.stopPropagation();

@@ -49,16 +49,16 @@ CREATE POLICY emblemas_marco_usuario_select ON public.emblemas_marco_usuario
 INSERT INTO public.emblemas_marco (slug, nome, descricao, pa_marco, icone_path, ordem) VALUES
   (
     'primeiro_1k',
-    'Primeiro a 1.000 PA',
-    'Primeiro jogador a alcançar 1.000 pontos de Arena na temporada.',
+    'Primeiro jogador a chegar a 1.000 pontos',
+    'Primeiro jogador a chegar a 1.000 pontos de Arena na temporada.',
     1000,
     '/badges/emblema-1k.png',
     1
   ),
   (
     'primeiro_10k',
-    'Primeiro a 10.000 PA',
-    'Primeiro jogador a alcançar 10.000 pontos de Arena na temporada.',
+    'Primeiro jogador a chegar a 10.000 pontos',
+    'Primeiro jogador a chegar a 10.000 pontos de Arena na temporada.',
     10000,
     '/badges/emblema-10k.png',
     2

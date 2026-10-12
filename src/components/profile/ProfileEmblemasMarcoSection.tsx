@@ -1,10 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Lock, Pencil } from "@/lib/icons/game";
+import { Pencil } from "@/lib/icons/game";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
+import { EmblemaMarcoBadge } from "@/components/profile/EmblemaMarcoBadge";
 import {
   definirEmblemaMarcoNome,
   definirEmblemaMarcoVisivel,
@@ -12,14 +12,13 @@ import {
   type EmblemaMarco,
 } from "@/lib/data/emblemas-marco";
 
+/** Mesmo tamanho do selo verificado de professor. */
+const MEDALHA_SIZE = 18;
+
 interface ProfileEmblemasMarcoSectionProps {
   profileId: string;
   isOwn?: boolean;
   onAtivoChange?: (emblema: EmblemaMarco | null) => void;
-}
-
-function paLabel(n: number) {
-  return n.toLocaleString("pt-BR");
 }
 
 function conquistado(e: EmblemaMarco) {
@@ -45,12 +44,14 @@ export function ProfileEmblemasMarcoSection({
     try {
       const supabase = createClient();
       const list = await listarEmblemasMarcoPerfil(supabase, profileId, {
-        isOwn,
+        isOwn: false, // só conquistadas — sem slots bloqueados
       });
-      setItems(list);
-      onAtivoRef.current?.(
-        list.find((e) => e.ativo_nome && conquistado(e)) ?? null
-      );
+      const owned = list.filter(conquistado);
+      const shown = isOwn
+        ? owned
+        : owned.filter((e) => e.visivel_perfil !== false);
+      setItems(shown);
+      onAtivoRef.current?.(owned.find((e) => e.ativo_nome) ?? null);
     } catch (e) {
       setErro(e instanceof Error ? e.message : "Erro ao carregar medalhas");
       setItems([]);
@@ -64,22 +65,26 @@ export function ProfileEmblemasMarcoSection({
     void carregar();
   }, [carregar]);
 
-  const visiveis = isOwn
-    ? items
-    : items.filter((e) => conquistado(e) && e.visivel_perfil !== false);
-
-  const conquistados = items.filter(conquistado);
-
   if (loading) {
     return (
-      <Card className="mb-6 space-y-2 p-4">
-        <h2 className="text-sm font-bold">Medalhas / tags</h2>
+      <section id="emblemas-marco" className="mb-6">
+        <div className="mb-2 flex items-center justify-between gap-2">
+          <h2 className="text-sm font-bold">Medalhas / tags</h2>
+        </div>
         <p className="text-xs text-muted">Carregando…</p>
-      </Card>
+      </section>
     );
   }
 
-  if (!isOwn && visiveis.length === 0) return null;
+  // Sem conquista: área vazia (só título no próprio perfil)
+  if (items.length === 0) {
+    if (!isOwn) return null;
+    return (
+      <section id="emblemas-marco" className="mb-6">
+        <h2 className="mb-2 text-sm font-bold">Medalhas / tags</h2>
+      </section>
+    );
+  }
 
   async function setNome(emblemaId: string | null) {
     setBusyId(emblemaId ?? "clear");
@@ -110,10 +115,10 @@ export function ProfileEmblemasMarcoSection({
   }
 
   return (
-    <Card id="emblemas-marco" className="mb-6 space-y-3 p-4">
-      <div className="flex items-center justify-between gap-2">
+    <section id="emblemas-marco" className="mb-6">
+      <div className="mb-2 flex items-center justify-between gap-2">
         <h2 className="text-sm font-bold">Medalhas / tags</h2>
-        {isOwn && conquistados.length > 0 ? (
+        {isOwn ? (
           <button
             type="button"
             onClick={() => setEditing((v) => !v)}
@@ -125,80 +130,33 @@ export function ProfileEmblemasMarcoSection({
         ) : null}
       </div>
 
-      {erro ? <p className="text-xs text-red-400">{erro}</p> : null}
+      {erro ? <p className="mb-2 text-xs text-red-400">{erro}</p> : null}
 
-      {visiveis.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-surface-border px-3 py-4 text-center text-xs text-muted">
-          Ainda sem medalhas de marco. Quem chegar primeiro a 1.000, 10.000 ou
-          20.000 PA ganha uma tag exclusiva.
-        </p>
-      ) : (
-        <ul className="grid grid-cols-3 gap-2">
-          {visiveis.map((e) => {
-            const tem = conquistado(e);
-            return (
-              <li
-                key={e.id}
-                className={`flex flex-col items-center gap-1.5 rounded-xl border px-2 py-3 text-center ${
-                  e.ativo_nome
-                    ? "border-cyan-500/40 bg-cyan-500/10"
-                    : tem
-                      ? "border-surface-border bg-surface-elevated"
-                      : "border-dashed border-surface-border bg-surface/40 opacity-70"
-                }`}
-              >
-                <div className="relative">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={e.icone_path}
-                    alt=""
-                    width={48}
-                    height={48}
-                    className={`h-12 w-12 object-contain ${tem ? "" : "grayscale"}`}
-                  />
-                  {!tem ? (
-                    <span className="absolute -bottom-1 -right-1 rounded-full bg-surface-elevated p-0.5 text-muted">
-                      <Lock size={12} />
-                    </span>
-                  ) : null}
-                </div>
-                <p className="text-[11px] font-bold leading-tight">{e.nome}</p>
-                <p className="text-[10px] text-muted">{paLabel(e.pa_marco)} PA</p>
-                {e.ativo_nome ? (
-                  <span className="text-[10px] font-semibold text-cyan-300">
-                    No nome
-                  </span>
-                ) : !tem ? (
-                  <span className="text-[10px] text-muted">Bloqueada</span>
-                ) : null}
-              </li>
-            );
-          })}
-        </ul>
-      )}
+      <ul className="flex flex-wrap items-center gap-3">
+        {items.map((e) => (
+          <li key={e.id} className="inline-flex items-center">
+            <EmblemaMarcoBadge
+              emblema={e}
+              size={MEDALHA_SIZE}
+              labelSide="bottom"
+            />
+          </li>
+        ))}
+      </ul>
 
-      {isOwn && editing && conquistados.length > 0 ? (
-        <div className="space-y-2 rounded-xl border border-surface-border bg-surface p-3">
+      {isOwn && editing ? (
+        <div className="mt-3 space-y-2 rounded-xl border border-surface-border bg-surface-elevated/50 p-3">
           <p className="text-xs text-muted">
-            Só uma tag ao lado do nome. As outras podem ficar visíveis na galeria
-            do perfil.
+            Só uma tag ao lado do nome. Toque na medalha para ver o nome.
           </p>
-          {conquistados.map((e) => (
+          {items.map((e) => (
             <div
               key={e.id}
-              className="flex items-center gap-2 rounded-lg border border-surface-border bg-surface-elevated px-2 py-2"
+              className="flex items-center gap-2 rounded-lg px-1 py-1.5"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={e.icone_path}
-                alt=""
-                width={32}
-                height={32}
-                className="h-8 w-8 shrink-0 object-contain"
-              />
+              <EmblemaMarcoBadge emblema={e} size={MEDALHA_SIZE} />
               <div className="min-w-0 flex-1">
                 <p className="truncate text-xs font-bold">{e.nome}</p>
-                <p className="text-[10px] text-muted">{e.descricao}</p>
               </div>
               <div className="flex shrink-0 flex-col gap-1">
                 <Button
@@ -226,6 +184,6 @@ export function ProfileEmblemasMarcoSection({
           ))}
         </div>
       ) : null}
-    </Card>
+    </section>
   );
 }
