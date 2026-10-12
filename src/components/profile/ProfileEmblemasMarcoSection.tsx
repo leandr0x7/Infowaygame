@@ -1,10 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import Image from "next/image";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Pencil } from "@/lib/icons/game";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
 import {
   definirEmblemaMarcoNome,
   definirEmblemaMarcoVisivel,
@@ -32,21 +32,73 @@ export function ProfileEmblemasMarcoSection({
   const [editing, setEditing] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [erro, setErro] = useState("");
+  const onAtivoRef = useRef(onAtivoChange);
+  onAtivoRef.current = onAtivoChange;
 
   const carregar = useCallback(async () => {
     setLoading(true);
     setErro("");
     try {
       const supabase = createClient();
-      const list = await listarEmblemasMarcoPerfil(supabase, profileId);
+      let list: EmblemaMarco[] = [];
+      try {
+        list = await listarEmblemasMarcoPerfil(supabase, profileId);
+      } catch {
+        // Fallback: leitura direta se a RPC falhar / schema cache atrasado
+        const { data, error } = await supabase
+          .from("emblemas_marco_usuario")
+          .select(
+            "concedido_em, visivel_perfil, ativo_nome, automatico, emblemas_marco(id, slug, nome, descricao, pa_marco, icone_path, ordem)"
+          )
+          .eq("profile_id", profileId);
+        if (error) throw error;
+        list = (data ?? []).flatMap((row) => {
+          const e = row.emblemas_marco as
+            | {
+                id: string;
+                slug: string;
+                nome: string;
+                descricao: string;
+                pa_marco: number;
+                icone_path: string;
+                ordem: number;
+              }
+            | {
+                id: string;
+                slug: string;
+                nome: string;
+                descricao: string;
+                pa_marco: number;
+                icone_path: string;
+                ordem: number;
+              }[]
+            | null;
+          const emb = Array.isArray(e) ? e[0] : e;
+          if (!emb) return [];
+          return [
+            {
+              ...emb,
+              concedido_em: row.concedido_em as string,
+              visivel_perfil: row.visivel_perfil as boolean,
+              ativo_nome: row.ativo_nome as boolean,
+              automatico: row.automatico as boolean,
+            },
+          ];
+        });
+        if (!isOwn) {
+          list = list.filter((x) => x.visivel_perfil !== false);
+        }
+      }
       setItems(list);
-      onAtivoChange?.(list.find((e) => e.ativo_nome) ?? null);
+      onAtivoRef.current?.(list.find((e) => e.ativo_nome) ?? null);
     } catch (e) {
       setErro(e instanceof Error ? e.message : "Erro ao carregar medalhas");
+      setItems([]);
+      onAtivoRef.current?.(null);
     } finally {
       setLoading(false);
     }
-  }, [profileId, onAtivoChange]);
+  }, [profileId, isOwn]);
 
   useEffect(() => {
     void carregar();
@@ -58,9 +110,10 @@ export function ProfileEmblemasMarcoSection({
 
   if (loading) {
     return (
-      <section id="emblemas-marco" className="mb-6">
-        <p className="text-xs text-muted">Carregando medalhas…</p>
-      </section>
+      <Card className="mb-6 space-y-2 p-4">
+        <h2 className="text-sm font-bold">Medalhas / tags</h2>
+        <p className="text-xs text-muted">Carregando…</p>
+      </Card>
     );
   }
 
@@ -95,9 +148,9 @@ export function ProfileEmblemasMarcoSection({
   }
 
   return (
-    <section id="emblemas-marco" className="mb-6">
-      <div className="mb-2 flex items-center justify-between gap-2">
-        <h2 className="text-sm font-bold text-foreground">Medalhas / tags</h2>
+    <Card id="emblemas-marco" className="mb-6 space-y-3 p-4">
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="text-sm font-bold">Medalhas / tags</h2>
         {isOwn && items.length > 0 ? (
           <button
             type="button"
@@ -110,7 +163,7 @@ export function ProfileEmblemasMarcoSection({
         ) : null}
       </div>
 
-      {erro ? <p className="mb-2 text-xs text-red-400">{erro}</p> : null}
+      {erro ? <p className="text-xs text-red-400">{erro}</p> : null}
 
       {visiveis.length === 0 ? (
         <p className="rounded-xl border border-dashed border-surface-border px-3 py-4 text-center text-xs text-muted">
@@ -128,13 +181,13 @@ export function ProfileEmblemasMarcoSection({
                   : "border-surface-border bg-surface-elevated"
               }`}
             >
-              <Image
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
                 src={e.icone_path}
                 alt=""
                 width={48}
                 height={48}
                 className="h-12 w-12 object-contain"
-                unoptimized
               />
               <p className="text-[11px] font-bold leading-tight">{e.nome}</p>
               <p className="text-[10px] text-muted">{paLabel(e.pa_marco)} PA</p>
@@ -149,7 +202,7 @@ export function ProfileEmblemasMarcoSection({
       )}
 
       {isOwn && editing && items.length > 0 ? (
-        <div className="mt-3 space-y-2 rounded-xl border border-surface-border bg-surface p-3">
+        <div className="space-y-2 rounded-xl border border-surface-border bg-surface p-3">
           <p className="text-xs text-muted">
             Só uma tag ao lado do nome. As outras podem ficar visíveis na galeria
             do perfil.
@@ -159,13 +212,13 @@ export function ProfileEmblemasMarcoSection({
               key={e.id}
               className="flex items-center gap-2 rounded-lg border border-surface-border bg-surface-elevated px-2 py-2"
             >
-              <Image
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
                 src={e.icone_path}
                 alt=""
                 width={32}
                 height={32}
                 className="h-8 w-8 shrink-0 object-contain"
-                unoptimized
               />
               <div className="min-w-0 flex-1">
                 <p className="truncate text-xs font-bold">{e.nome}</p>
@@ -197,6 +250,6 @@ export function ProfileEmblemasMarcoSection({
           ))}
         </div>
       ) : null}
-    </section>
+    </Card>
   );
 }

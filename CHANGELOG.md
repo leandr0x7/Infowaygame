@@ -4,6 +4,11 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-10-12] — Perfil: Medalhas/tags mais visível + online no ranking (canto esq. superior)
+- **O que foi alterado:** `ProfileEmblemasMarcoSection` em Card (após amigos), fallback por tabela se a RPC falhar; bolinha online do ranking em `-left/-top` no avatar.
+- **Por que foi alterado:** a área de medalhas não aparecia claramente no perfil; online estava no canto inferior direito.
+- **Impacto no Sistema:** só cliente. Deploy/refresh (PWA: fechar e reabrir).
+
 ## [2026-10-10] — Campeonato: limpar inscrição abandonada (limite de 3)
 - **O que foi alterado:** `campeonato_limpar_inscricao_abandonada` cancela inscrição vazia ou parada há +6h; `criar_campeonato` limpa antes do limite; RPC `listar_meus_campeonatos_abertos` + UI na tela Criar (abrir/encerrar). Conta leandroz7: 3 fantasmas (CZW66W, C7372G, CVA5WV) cancelados.
 - **Por que foi alterado:** criar novo falhava com «já tem 3 abertos» embora não houvesse campeonato ativo na tela — só inscrição abandonada no banco.

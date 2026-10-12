@@ -55,7 +55,7 @@ function EntryAvatar({ entry }: { entry: ArenaLeaderboardEntry }) {
           />
         </div>
         {online ? (
-          <span className="absolute bottom-0 right-0 rounded-full ring-2 ring-background">
+          <span className="absolute -left-0.5 -top-0.5 rounded-full ring-2 ring-background">
             <OnlineStatusDot online size="sm" />
           </span>
         ) : null}
@@ -69,7 +69,7 @@ function EntryAvatar({ entry }: { entry: ArenaLeaderboardEntry }) {
         {initial}
       </div>
       {online ? (
-        <span className="absolute bottom-0 right-0 rounded-full ring-2 ring-background">
+        <span className="absolute -left-0.5 -top-0.5 rounded-full ring-2 ring-background">
           <OnlineStatusDot online size="sm" />
         </span>
       ) : null}
