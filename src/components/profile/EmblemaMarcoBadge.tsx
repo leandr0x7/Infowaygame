@@ -34,40 +34,72 @@ interface EmblemaMarcoBadgeProps {
   labelSide?: "right" | "left" | "top" | "bottom";
 }
 
-type TipPos = { top: number; left: number; transform: string };
+type TipPos = { top: number; left: number };
 
-/** Posiciona o balão fora de overflow dos cards (portal no body). */
-function posicaoTooltip(
+const PAD = 10;
+const GAP = 8;
+
+/** Escolhe lado com espaço e prende o balão dentro da viewport. */
+function encaixarNaTela(
   btn: DOMRect,
-  side: "right" | "left" | "top" | "bottom"
+  tipW: number,
+  tipH: number,
+  prefer: "right" | "left" | "top" | "bottom"
 ): TipPos {
-  const gap = 8;
-  switch (side) {
-    case "left":
-      return {
-        top: btn.top + btn.height / 2,
-        left: btn.left - gap,
-        transform: "translate(-100%, -50%)",
-      };
-    case "top":
-      return {
-        top: btn.top - gap,
-        left: btn.left + btn.width / 2,
-        transform: "translate(-50%, -100%)",
-      };
-    case "bottom":
-      return {
-        top: btn.bottom + gap,
-        left: btn.left + btn.width / 2,
-        transform: "translate(-50%, 0)",
-      };
-    default:
-      return {
-        top: btn.top + btn.height / 2,
-        left: btn.right + gap,
-        transform: "translate(0, -50%)",
-      };
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const maxW = Math.min(tipW, vw - PAD * 2);
+  const maxH = Math.min(tipH, vh - PAD * 2);
+
+  const room = {
+    right: vw - btn.right - GAP - PAD,
+    left: btn.left - GAP - PAD,
+    bottom: vh - btn.bottom - GAP - PAD,
+    top: btn.top - GAP - PAD,
+  };
+
+  const order: Array<"right" | "left" | "top" | "bottom"> = [
+    prefer,
+    prefer === "right" ? "left" : prefer === "left" ? "right" : prefer,
+    "bottom",
+    "top",
+    "left",
+    "right",
+  ];
+  // unique preserve order
+  const sides = [...new Set(order)];
+
+  let side = prefer;
+  for (const s of sides) {
+    const need = s === "left" || s === "right" ? maxW : maxH;
+    if (room[s] >= Math.min(need, 80)) {
+      side = s;
+      break;
+    }
   }
+
+  let top = 0;
+  let left = 0;
+
+  if (side === "right") {
+    left = btn.right + GAP;
+    top = btn.top + btn.height / 2 - maxH / 2;
+  } else if (side === "left") {
+    left = btn.left - GAP - maxW;
+    top = btn.top + btn.height / 2 - maxH / 2;
+  } else if (side === "bottom") {
+    top = btn.bottom + GAP;
+    // No perfil (nome centralizado) puxa um pouco à esquerda do centro do ícone
+    left = btn.left + btn.width / 2 - maxW * 0.65;
+  } else {
+    top = btn.top - GAP - maxH;
+    left = btn.left + btn.width / 2 - maxW * 0.65;
+  }
+
+  left = Math.min(Math.max(PAD, left), vw - maxW - PAD);
+  top = Math.min(Math.max(PAD, top), vh - maxH - PAD);
+
+  return { top, left };
 }
 
 /** Tag de marco ao lado do nome (estilo verificado). Clique mostra nome + data. */
@@ -93,19 +125,29 @@ export function EmblemaMarcoBadge({
       setTip(null);
       return;
     }
+
     function update() {
-      const btn = rootRef.current?.querySelector("button");
-      if (!btn) return;
-      setTip(posicaoTooltip(btn.getBoundingClientRect(), labelSide));
+      const btnEl = rootRef.current?.querySelector("button");
+      if (!btnEl) return;
+      const btn = btnEl.getBoundingClientRect();
+      const tipEl = tipRef.current;
+      // Se ainda não mediu o balão, usa estimativa e reposiciona no próximo frame
+      const tipW = tipEl?.offsetWidth || Math.min(288, window.innerWidth - PAD * 2);
+      const tipH = tipEl?.offsetHeight || 56;
+      setTip(encaixarNaTela(btn, tipW, tipH, labelSide));
     }
+
     update();
+    // 2º passe após o portal pintar com largura real
+    const raf = requestAnimationFrame(update);
     window.addEventListener("scroll", update, true);
     window.addEventListener("resize", update);
     return () => {
+      cancelAnimationFrame(raf);
       window.removeEventListener("scroll", update, true);
       window.removeEventListener("resize", update);
     };
-  }, [open, labelSide]);
+  }, [open, labelSide, emblema?.nome]);
 
   useEffect(() => {
     if (!open) return;
@@ -133,17 +175,17 @@ export function EmblemaMarcoBadge({
     : emblema.nome;
 
   const tooltip =
-    open && mounted && tip
+    open && mounted
       ? createPortal(
           <span
             ref={tipRef}
             id={labelId}
             role="tooltip"
-            className="pointer-events-auto fixed z-[100] w-max max-w-[min(18rem,calc(100vw-1.5rem))] whitespace-normal rounded-md border border-cyan-500/35 bg-surface-elevated px-2.5 py-1.5 text-[11px] font-bold text-cyan-200 shadow-xl"
+            className="pointer-events-auto fixed z-[100] box-border w-max max-w-[min(18rem,calc(100vw-1.25rem))] whitespace-normal break-words rounded-md border border-cyan-500/35 bg-surface-elevated px-2.5 py-1.5 text-[11px] font-bold text-cyan-200 shadow-xl"
             style={{
-              top: tip.top,
-              left: tip.left,
-              transform: tip.transform,
+              top: tip?.top ?? -9999,
+              left: tip?.left ?? -9999,
+              visibility: tip ? "visible" : "hidden",
             }}
             onClick={(e) => {
               e.preventDefault();

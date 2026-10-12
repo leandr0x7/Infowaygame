@@ -120,7 +120,7 @@ function ArenaRankRow({
             <VerifiedRoleBadge role={entry.role} size={16} />
           ) : null}
           {emblemaMarco ? (
-            <EmblemaMarcoBadge emblema={emblemaMarco} size={16} />
+            <EmblemaMarcoBadge emblema={emblemaMarco} size={16} labelSide="left" />
           ) : null}
           {isCurrentUser && (
             <span className="text-xs text-accent shrink-0">(você)</span>
