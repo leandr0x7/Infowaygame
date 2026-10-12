@@ -10,7 +10,7 @@ import type { ReactNode } from "react";
 const INF = "indefinite";
 
 /** Grade de hexágonos em perspectiva (chão da arena). */
-function ChaoHex({ cor, opacidade = 0.35 }: { cor: string; opacidade?: number }) {
+export function ChaoHex({ cor, opacidade = 0.35 }: { cor: string; opacidade?: number }) {
   return (
     <svg className="absolute inset-x-0 bottom-0 h-1/2 w-full" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden>
       <defs>
@@ -32,7 +32,7 @@ function ChaoHex({ cor, opacidade = 0.35 }: { cor: string; opacidade?: number })
 }
 
 /** Raios de luz girando atrás do destaque. */
-function Raios({ cor, x = "70%", y = "45%", tamanho = 340 }: { cor: string; x?: string; y?: string; tamanho?: number }) {
+export function Raios({ cor, x = "70%", y = "45%", tamanho = 340 }: { cor: string; x?: string; y?: string; tamanho?: number }) {
   return (
     <div
       className="arena-raios pointer-events-none absolute"
@@ -52,7 +52,7 @@ function Raios({ cor, x = "70%", y = "45%", tamanho = 340 }: { cor: string; x?: 
   );
 }
 
-function Brilhos({ pontos, cor = "#fff" }: { pontos: [number, number, number][]; cor?: string }) {
+export function Brilhos({ pontos, cor = "#fff" }: { pontos: [number, number, number][]; cor?: string }) {
   return (
     <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden>
       {pontos.map(([x, y, s], i) => (

@@ -1,8 +1,9 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { ArrowLeft } from "@/lib/icons/game";
-import { Button } from "@/components/ui/Button";
 import { LearningPath } from "@/components/learn/LearningPath";
+import { TrilhaIcone, temaTrilha } from "@/components/learn/TrilhaVisual";
 import type { LearnPathData } from "@/lib/data/learn-core";
 
 interface TrilhaPathViewProps {
@@ -12,38 +13,67 @@ interface TrilhaPathViewProps {
 
 export function TrilhaPathView({ data, onExit }: TrilhaPathViewProps) {
   const { trilha, modulos, progressPercent } = data;
+  const tema = temaTrilha(trilha.slug);
+  const licoes = modulos.flatMap((m) => m.licoes).filter((l) => !l.comingSoon);
+  const feitas = licoes.filter((l) => l.status === "completed").length;
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center gap-2">
-        <Button variant="ghost" size="sm" onClick={onExit} className="shrink-0 -ml-2">
-          <ArrowLeft size={18} />
-          Trilhas
-        </Button>
-      </div>
+    // --trilha-rgb pinta os cabeçalhos de módulo com a cor da trilha
+    <div className="space-y-4" style={{ "--trilha-rgb": tema.rgb } as CSSProperties}>
+      <button
+        type="button"
+        onClick={onExit}
+        className="inline-flex items-center gap-1.5 py-1 text-sm text-muted transition-colors hover:text-accent"
+      >
+        <ArrowLeft size={16} /> Trilhas
+      </button>
 
-      <div className="flex items-center gap-3 px-1">
-        <span className="text-3xl leading-none">{trilha.ilustracao ?? "📘"}</span>
-        <div className="flex-1 min-w-0">
-          <h1 className="text-lg font-bold leading-tight">{trilha.nome}</h1>
-          {trilha.descricao && (
-            <p className="text-xs text-muted line-clamp-2 mt-0.5">{trilha.descricao}</p>
-          )}
-          <div className="mt-2 flex items-center gap-2">
-            <div className="h-2 flex-1 overflow-hidden rounded-full bg-surface-border">
-              <div
-                className="h-full rounded-full bg-accent transition-all duration-500"
-                style={{ width: `${progressPercent}%` }}
-              />
-            </div>
-            <span className="text-xs font-bold text-accent tabular-nums">
-              {progressPercent}%
-            </span>
+      <div
+        className="relative overflow-hidden rounded-3xl border-2 p-4"
+        style={{
+          borderColor: `rgba(${tema.rgb},0.6)`,
+          background: `radial-gradient(120% 140% at 85% 20%, rgba(${tema.rgb},0.45) 0%, rgba(${tema.rgb},0.12) 45%, var(--surface-elevated) 85%)`,
+          boxShadow: `0 12px 30px -14px rgba(${tema.rgb},0.8)`,
+        }}
+      >
+        <div
+          className="arena-raios pointer-events-none absolute -right-20 -top-24 h-72 w-72"
+          aria-hidden
+          style={{
+            background: `repeating-conic-gradient(from 0deg, rgba(${tema.rgb},0.18) 0deg 7deg, transparent 7deg 22deg)`,
+            maskImage: "radial-gradient(circle, #000 0%, transparent 65%)",
+            WebkitMaskImage: "radial-gradient(circle, #000 0%, transparent 65%)",
+          }}
+        />
+        <div className="relative flex items-center gap-4">
+          <span className="arena-flutua">
+            <TrilhaIcone slug={trilha.slug} size={76} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted">Trilha</p>
+            <h1 className="font-game texto-jogo text-2xl leading-tight">{trilha.nome}</h1>
+            {trilha.descricao && <p className="mt-0.5 line-clamp-2 text-xs text-muted">{trilha.descricao}</p>}
           </div>
         </div>
+        <div className="relative mt-3 flex items-center gap-2">
+          <div className="relative h-3.5 flex-1 overflow-hidden rounded-full bg-black/35 ring-1 ring-white/10">
+            <div
+              className="h-full rounded-full transition-all duration-700"
+              style={{
+                width: `${Math.max(progressPercent, 2)}%`,
+                background: `linear-gradient(90deg, ${tema.de}, ${tema.ate})`,
+                boxShadow: `0 0 10px rgba(${tema.rgb},0.8)`,
+              }}
+            />
+          </div>
+          <span className="font-game text-base tabular-nums">{progressPercent}%</span>
+        </div>
+        <p className="relative mt-1 text-[11px] font-semibold text-muted tabular-nums">
+          {feitas}/{licoes.length} lições concluídas
+        </p>
       </div>
 
-      <div className="bg-dot-grid rounded-2xl px-2 py-4 -mx-1">
+      <div className="bg-dot-grid -mx-1 rounded-2xl px-2 py-4">
         <LearningPath modulos={modulos} />
       </div>
     </div>

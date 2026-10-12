@@ -1,6 +1,7 @@
 "use client";
 
 import { BoostsAtivos } from "@/components/arena/BoostsAtivos";
+import { Gamepad2 } from "@/lib/icons/game";
 import { ArteArenaTopo } from "@/components/arena/ArenaArte";
 import { PatenteIcon } from "@/components/gamification/PatenteIcon";
 import { PatenteTrigger } from "@/components/gamification/PatenteTrigger";
@@ -140,8 +141,9 @@ export function ArenaLeagueHeader({ ranking, loading }: ArenaLeagueHeaderProps) 
 
         <div className="flex flex-wrap items-center gap-1.5 empty:hidden">
           {rodadas && (
-            <span className="rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-bold text-white/85 ring-1 ring-white/10">
-              🎮 {rodadas}
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-bold text-white/85 ring-1 ring-white/10">
+              <Gamepad2 size={13} />
+              {rodadas}
             </span>
           )}
           <BoostsAtivos />

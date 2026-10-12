@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Crown, Medal } from "lucide-react";
+import { PodioIcone } from "@/components/ranking/PodioIcone";
 import { getPatente, patenteFromSlug } from "@/lib/gamification/patentes";
 import { LendarioFundo } from "@/components/ranking/LendarioFundo";
 import { BannerFundo } from "@/components/profile/banners/BannerFundo";
@@ -103,19 +103,10 @@ function ArenaRankRow({
   const conteudo = (
     <>
       <span
-        className={`w-8 text-center font-bold text-sm flex items-center justify-center ${
-          podium === "gold" ? "text-yellow-400" : "text-muted"
-        }`}
+        className="flex w-10 shrink-0 items-center justify-center text-center text-sm font-bold text-muted"
       >
-        {podium === "gold" ? (
-          <Crown size={18} className="text-yellow-400" />
-        ) : podium ? (
-          <Medal
-            size={16}
-            className={
-              podium === "silver" ? "text-gray-300" : "text-amber-600"
-            }
-          />
+        {podium ? (
+          <PodioIcone lugar={podium === "gold" ? 1 : podium === "silver" ? 2 : 3} />
         ) : (
           entry.posicao
         )}

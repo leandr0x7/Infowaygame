@@ -181,6 +181,19 @@ export function TopStatsBar({
           <span className="inline-flex -translate-x-1.5 sm:-translate-x-2">
             <ChatGeralButton />
           </span>
+          <Link
+            href="/loja"
+            className={`relative inline-flex size-9 shrink-0 items-center justify-center rounded-full border transition-colors ${
+              lojaBloqueada
+                ? "border-surface-border bg-surface-elevated text-muted/70"
+                : "border-yellow-400/40 bg-yellow-400/10 text-yellow-300 hover:bg-yellow-400/20 hover:text-yellow-200"
+            }`}
+            title={lojaBloqueada ? "Loja temporariamente indisponível" : "Loja"}
+            aria-label={lojaBloqueada ? "Loja temporariamente indisponível" : "Abrir loja"}
+          >
+            <Store size={18} strokeWidth={2.25} />
+            {lojaBloqueada && <Lock size={10} className="absolute bottom-1 right-1 text-muted" aria-hidden />}
+          </Link>
           <PatenteTrigger
             patente={patente}
             pontosAtuais={pontosArena}
@@ -192,30 +205,6 @@ export function TopStatsBar({
 
         {/* Desktop actions */}
         <div className="hidden items-center justify-end gap-2 sm:flex">
-          <Link
-            href="/loja"
-            className={
-              lojaBloqueada
-                ? "relative inline-flex items-center gap-1 rounded-full px-2 py-1.5 text-muted/70 opacity-70 transition-colors hover:bg-surface-elevated"
-                : "inline-flex items-center gap-1 rounded-full px-2 py-1.5 text-yellow-300 transition-colors hover:bg-yellow-400/10 hover:text-yellow-200"
-            }
-            title={lojaBloqueada ? "Loja temporariamente indisponível" : "Loja"}
-            aria-label={
-              lojaBloqueada ? "Loja temporariamente indisponível" : "Abrir loja"
-            }
-          >
-            <span className="relative inline-flex">
-              <Store size={18} strokeWidth={2.25} />
-              {lojaBloqueada && (
-                <Lock
-                  size={10}
-                  className="absolute -bottom-0.5 -right-0.5 text-muted"
-                  aria-hidden
-                />
-              )}
-            </span>
-            <span className="text-xs font-bold">Loja</span>
-          </Link>
           <ProfessorPanelLink />
           <button
             type="button"

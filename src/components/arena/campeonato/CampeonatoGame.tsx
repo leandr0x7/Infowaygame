@@ -750,7 +750,7 @@ export function CampeonatoGame() {
   const introDoJogo = !aguardandoLiberar && !!meuConf && !!confMeu && meuConf.respondidas === 0 && introJogo !== meuConf.id;
 
   return (
-    <div className="space-y-5">
+    <div className={c ? "space-y-5" : "space-y-5 lg:mx-auto lg:max-w-xl"}>
       <ArenaBackLink href="/pratica/dinamica" label="Voltar" />
       <div>
         <h1 className="flex items-center gap-2 text-xl font-bold">
@@ -820,7 +820,8 @@ export function CampeonatoGame() {
       {codigo && !c && !erro && <p className="text-sm text-muted">Carregando…</p>}
 
       {c && (
-        <>
+        <div className="space-y-5 lg:grid lg:grid-cols-[minmax(0,27rem)_minmax(0,1fr)] lg:items-start lg:gap-6 lg:space-y-0">
+        <div className="min-w-0 space-y-5">
           {(c.status === "inscricao" || c.papel === "professor") && c.status !== "finalizado" && (
             <Card className="text-center">
               <p className="text-xs font-bold uppercase text-muted">Código do campeonato</p>
@@ -946,16 +947,20 @@ export function CampeonatoGame() {
               <div ref={painelAssistir}>
                 <AssistirConfronto c={c} selecionado={assistir} onSelecionar={setAssistir} />
               </div>
-              <Chave
-                c={c}
-                onAbrir={(id) => {
-                  setAssistir(id);
-                  painelAssistir.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-                }}
-              />
             </>
           )}
-        </>
+        </div>
+        {/* Chave: no celular aparece embaixo (some enquanto joga); no computador fica sempre ao lado */}
+        <div className={`min-w-0 lg:sticky lg:top-4 ${aguardandoLiberar || introDoJogo || jogando ? "hidden lg:block" : ""}`}>
+          <Chave
+            c={c}
+            onAbrir={(id) => {
+              setAssistir(id);
+              painelAssistir.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }}
+          />
+        </div>
+        </div>
       )}
     </div>
   );

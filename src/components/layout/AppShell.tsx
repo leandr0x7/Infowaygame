@@ -196,6 +196,8 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
   const isWordEditor =
     pathname.startsWith("/aprender/computador/word-online/") &&
     pathname !== "/aprender/computador/word-online";
+  // Campeonato e dinâmica usam a tela larga no computador (chave e placar lado a lado)
+  const telaLarga = pathname.startsWith("/pratica/campeonato") || pathname.startsWith("/pratica/dinamica");
   const hideChrome = arenaFocusActive || isGameRoute || isWordEditor;
   const isImmersive = isGameRoute || isWordEditor;
 
@@ -235,7 +237,7 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
             className={
               isImmersive
                 ? "h-full w-full"
-                : `mx-auto w-full max-w-lg px-4 ${
+                : `mx-auto w-full ${telaLarga ? "max-w-lg lg:max-w-6xl" : "max-w-lg"} px-4 ${
                     hideChrome ? "pb-4" : "app-main-with-nav"
                   }`
             }

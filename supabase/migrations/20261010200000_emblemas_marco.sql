@@ -65,8 +65,8 @@ INSERT INTO public.emblemas_marco (slug, nome, descricao, pa_marco, icone_path, 
   ),
   (
     'primeiro_20k',
-    'Primeiro a 20.000 PA',
-    'Primeiro jogador a alcançar 20.000 pontos de Arena na temporada.',
+    'Primeiro jogador a chegar a 20.000 pontos',
+    'Primeiro jogador a chegar a 20.000 pontos de Arena na temporada.',
     20000,
     '/badges/emblema-20k.png',
     3
@@ -118,9 +118,10 @@ BEGIN
   );
 
   v_msg := format(
-    E'Parabéns! Você recebeu a tag «%s» — primeiro jogador a alcançar %s pontos de Arena.\n\nVocê pode ativar ou desativar essa conquista no seu perfil (abaixo dos amigos) quando quiser.\n\nContinue assim: a Arena é de quem não para! 🚀',
+    E'Parabéns! Você recebeu a tag «%s» — primeiro jogador a chegar a %s pontos de Arena.\n\nData do marco: %s.\n\nVocê pode ativar ou desativar essa conquista no seu perfil (abaixo dos amigos) quando quiser.\n\nContinue assim: a Arena é de quem não para! 🚀',
     v_emb.nome,
-    trim(to_char(v_emb.pa_marco, '999G999'))
+    trim(to_char(v_emb.pa_marco, '999G999')),
+    to_char(now() AT TIME ZONE 'America/Sao_Paulo', 'DD/MM/YYYY')
   );
 
   PERFORM public.criar_notificacao(
@@ -132,7 +133,9 @@ BEGIN
     jsonb_build_object(
       'emblema_slug', v_emb.slug,
       'href', '/perfil',
-      'pa_marco', v_emb.pa_marco
+      'hash', 'emblemas-marco',
+      'pa_marco', v_emb.pa_marco,
+      'data_marco', to_char(now() AT TIME ZONE 'America/Sao_Paulo', 'DD/MM/YYYY')
     )
   );
 

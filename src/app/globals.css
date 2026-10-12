@@ -808,3 +808,15 @@ body.keyboard-open .app-main-with-nav {
 @media (prefers-reduced-motion: reduce) {
   .arena-raios, .arena-flutua, .arena-holofote { animation: none; }
 }
+
+/* Ícone de pódio do ranking: coroa/estrela flutuando sobre o degrau */
+@keyframes podio-flutua {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.5px); }
+}
+.podio-flutua {
+  animation: podio-flutua 2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .podio-flutua { animation: none; }
+}

@@ -12,8 +12,27 @@ import {
   type EmblemaMarco,
 } from "@/lib/data/emblemas-marco";
 
-/** Mesmo tamanho do selo verificado de professor. */
-const MEDALHA_SIZE = 18;
+/** Medalha dentro de uma moldura dourada com fita (igual para todo estilo de medalha). */
+export function MedalhaMoldura({ emblema, tamanho = 64 }: { emblema: EmblemaMarco; tamanho?: number }) {
+  const icone = Math.round(tamanho * 0.62);
+  return (
+    <span className="relative inline-flex shrink-0 flex-col items-center" style={{ width: tamanho }}>
+      {/* fitas */}
+      <svg className="absolute left-1/2 -translate-x-1/2" style={{ top: tamanho * 0.78, width: tamanho * 0.7 }} viewBox="0 0 70 40" aria-hidden>
+        <path d="M14 0 L32 0 L24 38 L16 30 L8 36Z" fill="#b91c1c" />
+        <path d="M38 0 L56 0 L62 36 L54 30 L46 38Z" fill="#1d4ed8" />
+      </svg>
+      <span
+        className="relative flex items-center justify-center rounded-full p-[3px] shadow-[0_4px_14px_rgba(0,0,0,0.5),0_0_14px_rgba(251,191,36,0.35)]"
+        style={{ width: tamanho, height: tamanho, background: "conic-gradient(from 30deg, #fff7c2, #f59e0b, #fde68a, #b45309, #fff7c2)" }}
+      >
+        <span className="flex h-full w-full items-center justify-center rounded-full bg-[radial-gradient(circle_at_32%_25%,#4c3a7a,#120f24_75%)] ring-1 ring-black/40">
+          <EmblemaMarcoBadge emblema={emblema} size={icone} labelSide="bottom" />
+        </span>
+      </span>
+    </span>
+  );
+}
 
 interface ProfileEmblemasMarcoSectionProps {
   profileId: string;
@@ -132,14 +151,11 @@ export function ProfileEmblemasMarcoSection({
 
       {erro ? <p className="mb-2 text-xs text-red-400">{erro}</p> : null}
 
-      <ul className="flex flex-wrap items-center gap-3">
+      <ul className="flex flex-wrap items-start gap-4">
         {items.map((e) => (
-          <li key={e.id} className="inline-flex items-center">
-            <EmblemaMarcoBadge
-              emblema={e}
-              size={MEDALHA_SIZE}
-              labelSide="bottom"
-            />
+          <li key={e.id} className="flex w-20 flex-col items-center gap-1.5 text-center">
+            <MedalhaMoldura emblema={e} />
+            <span className="mt-3 line-clamp-2 text-[10px] font-bold leading-tight text-muted">{e.nome}</span>
           </li>
         ))}
       </ul>
@@ -154,7 +170,7 @@ export function ProfileEmblemasMarcoSection({
               key={e.id}
               className="flex items-center gap-2 rounded-lg px-1 py-1.5"
             >
-              <EmblemaMarcoBadge emblema={e} size={MEDALHA_SIZE} />
+              <MedalhaMoldura emblema={e} tamanho={40} />
               <div className="min-w-0 flex-1">
                 <p className="truncate text-xs font-bold">{e.nome}</p>
               </div>

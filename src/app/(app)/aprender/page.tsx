@@ -44,12 +44,10 @@ function AprenderHubContent() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <div>
-        <h1 className="text-xl font-bold">Aprender</h1>
-        <p className="text-sm text-muted mt-1">
-          Trilhas sequenciais ou prática no Computador Online
-        </p>
+        <h1 className="font-game texto-jogo text-3xl uppercase italic leading-none">Aprender</h1>
+        <p className="mt-1 text-sm text-muted">Trilhas de lições ou prática no Computador Online</p>
       </div>
 
       <AprenderStreakCard
@@ -60,12 +58,7 @@ function AprenderHubContent() {
         ofensivaPerdidaDias={streak?.ofensiva_perdida_dias ?? 0}
       />
 
-      <div className="space-y-2">
-        <p className="text-[11px] font-semibold uppercase tracking-wide text-muted px-0.5">
-          Modos
-        </p>
-        <AprenderModeSelector />
-      </div>
+      <AprenderModeSelector />
     </div>
   );
 }

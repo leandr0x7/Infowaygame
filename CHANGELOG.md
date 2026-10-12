@@ -4,6 +4,11 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-10-12] — Deploy: UI Aprender/Arena/perfil + emblemas comprimidos
+- **O que foi alterado:** arte/visual de trilhas (`TrilhaVisual`, `AprenderArte`), ajustes em TrilhaList/PathView/ModuleSectionHeader, dinâmica/campeonato, ranking (`PodioIcone`), medalhas no perfil, PNGs dos emblemas menores, tipografia/CSS.
+- **Por que foi alterado:** publicar alterações locais pendentes no `main`.
+- **Impacto no Sistema:** só cliente + assets. Deploy via push.
+
 ## [2026-10-12] — Data histórica do marco (via partidas da Arena)
 - **O que foi alterado:** coluna `marco_em` + `estimar_data_marco_pa` (soma acumulada de `arena_partidas`). Backfill: Ester 1k → 27/09/2026; Andressa 10k → 09/10/2026. UI/notificação usam `marco_em`.
 - **Por que foi alterado:** a data da concessão (hoje) não era o dia em que cruzaram os PA; dava para estimar pelo histórico de partidas.

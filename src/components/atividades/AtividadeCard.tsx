@@ -9,9 +9,11 @@ import { labelLiberacaoAtividade } from "@/lib/gamification/atividade-progresso"
 
 type AtividadeCardProps = {
   atividade: AtividadeComStatus;
+  /** É a próxima que o aluno deve fazer (ganha destaque). */
+  proxima?: boolean;
 };
 
-export function AtividadeCard({ atividade }: AtividadeCardProps) {
+export function AtividadeCard({ atividade, proxima = false }: AtividadeCardProps) {
   const disponivel = atividade.disponivel ?? false;
   const concluida = atividade.concluida;
   const questaoCount = atividade.total_questoes ?? atividade.questoes?.length ?? 0;
@@ -29,11 +31,16 @@ export function AtividadeCard({ atividade }: AtividadeCardProps) {
   const inner = (
     <Card
       className={`flex items-center gap-3 p-3 transition-colors ${
-        disponivel ? "hover:border-accent/40" : "opacity-60"
+        proxima ? "border-2 border-accent/70 bg-accent/10 shadow-[0_8px_22px_-10px_rgba(88,204,2,0.7)]" : disponivel ? "hover:border-accent/40" : "opacity-60"
       }`}
     >
       {statusIcon}
       <div className="min-w-0 flex-1">
+        {proxima && (
+          <span className="mb-1 inline-flex rounded-full bg-accent px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-[#0f1a08]">
+            Próxima
+          </span>
+        )}
         <p className="font-semibold text-sm leading-snug">{atividade.titulo}</p>
         <p className="text-xs text-muted mt-0.5">
           {questaoCount} {questaoCount === 1 ? "questão" : "questões"} abertas

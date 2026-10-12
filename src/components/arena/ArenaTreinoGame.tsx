@@ -3,7 +3,7 @@
 import { useCallback, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Flame, Gauge, Swords, Trophy } from "@/lib/icons/game";
+import { BookOpen, CheckCircle2, Flame, Gauge, Swords, Target, Trophy } from "@/lib/icons/game";
 import { createClient } from "@/lib/supabase/client";
 import { useFase1Unlock } from "@/hooks/useFase1Unlock";
 import { Button } from "@/components/ui/Button";
@@ -301,8 +301,15 @@ export function ArenaTreinoGame() {
       </div>
 
       <div className="flex flex-wrap gap-1.5">
-        {[`🎯 ${TOTAL_QUESTOES_TREINO} perguntas`, "🛡️ Errar não tira pontos", "📖 Mostra a resposta certa"].map((t) => (
-          <span key={t} className="rounded-full bg-surface-elevated px-3 py-1 text-[11px] font-bold text-muted ring-1 ring-surface-border">
+        {(
+          [
+            [Target, `${TOTAL_QUESTOES_TREINO} perguntas`],
+            [CheckCircle2, "Errar não tira pontos"],
+            [BookOpen, "Mostra a resposta certa"],
+          ] as const
+        ).map(([Icone, t]) => (
+          <span key={t} className="inline-flex items-center gap-1.5 rounded-full bg-surface-elevated px-3 py-1 text-[11px] font-bold text-muted ring-1 ring-surface-border">
+            <Icone size={14} className="text-lime-400" />
             {t}
           </span>
         ))}

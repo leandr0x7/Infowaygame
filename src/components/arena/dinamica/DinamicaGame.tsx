@@ -1,5 +1,7 @@
 "use client";
 
+import type { ReactNode } from "react";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
@@ -601,6 +603,16 @@ function CriarForm({ onCriar, loading }: { onCriar: (t: string[], n: DueloNivelF
   );
 }
 
+/** No computador: conteúdo principal à esquerda e placar/participantes à direita. No celular, um embaixo do outro. */
+function DuasColunas({ principal, lateral }: { principal: ReactNode; lateral: ReactNode }) {
+  return (
+    <div className="space-y-4 lg:grid lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:items-start lg:gap-6 lg:space-y-0">
+      <div className="min-w-0 space-y-4">{principal}</div>
+      <div className="min-w-0 space-y-4 lg:sticky lg:top-4">{lateral}</div>
+    </div>
+  );
+}
+
 function ProfessorView({ h, restante }: { h: ReturnType<typeof useDinamica>; restante: number }) {
   const d = h.d!;
   const revelouRef = useRef(0);
@@ -624,15 +636,24 @@ function ProfessorView({ h, restante }: { h: ReturnType<typeof useDinamica>; res
           : "Próxima pergunta";
 
   return (
-    <div className="space-y-4">
-      {d.status === "lobby" ? (
-        <>
-          <Card className="text-center">
-            <p className="text-xs font-bold uppercase text-muted">{d.titulo ?? "Dinâmica"} · código para os alunos</p>
-            <p className="mt-1 font-mono text-4xl font-black tracking-[0.3em] text-accent">{d.codigo}</p>
-          </Card>
+    <DuasColunas
+      lateral={
+        d.status === "lobby" ? (
           <ListaParticipantes d={d} />
-        </>
+        ) : (
+          <>
+            <RankingTimes d={d} />
+            <Ranking d={d} limite={d.status === "finalizada" ? 50 : 10} />
+          </>
+        )
+      }
+      principal={
+    <>
+      {d.status === "lobby" ? (
+        <Card className="text-center lg:py-8">
+          <p className="text-xs font-bold uppercase text-muted">{d.titulo ?? "Dinâmica"} · código para os alunos</p>
+          <p className="mt-1 font-mono text-4xl font-black tracking-[0.3em] text-accent lg:text-7xl">{d.codigo}</p>
+        </Card>
       ) : (
         <p className="flex items-center justify-center gap-1 text-xs text-muted">
           <Users size={14} /> {d.participantes.length} na sala
@@ -653,8 +674,6 @@ function ProfessorView({ h, restante }: { h: ReturnType<typeof useDinamica>; res
       )}
 
       {d.status === "finalizada" && <Podio d={d} />}
-      {d.status !== "lobby" && <RankingTimes d={d} />}
-      {d.status !== "lobby" && <Ranking d={d} limite={d.status === "finalizada" ? 50 : 10} />}
 
       {d.status === "finalizada" || d.status === "cancelada" ? (
         <Button fullWidth variant="duolingo" size="lg" onClick={h.sair}>
@@ -670,7 +689,9 @@ function ProfessorView({ h, restante }: { h: ReturnType<typeof useDinamica>; res
           </Button>
         </div>
       )}
-    </div>
+    </>
+      }
+    />
   );
 }
 
@@ -726,7 +747,10 @@ function AlunoView({ h, restante, meuId }: { h: ReturnType<typeof useDinamica>; 
 
   if (d.status === "lobby") {
     return (
-      <div className="space-y-4">
+      <DuasColunas
+        lateral={<ListaParticipantes d={d} meuId={meuId} />}
+        principal={
+      <>
         <Card className="space-y-1 py-6 text-center">
           <p className="text-lg font-bold">Você entrou! 🎉</p>
           <p className="text-sm text-muted">Aguardando quem criou a dinâmica começar…</p>
@@ -754,15 +778,24 @@ function AlunoView({ h, restante, meuId }: { h: ReturnType<typeof useDinamica>; 
             ))}
           </div>
         </Card>
-        <ListaParticipantes d={d} meuId={meuId} />
-      </div>
+      </>
+        }
+      />
     );
   }
 
   if (d.status === "finalizada" || d.status === "cancelada") {
     const pos = d.participantes.findIndex((p) => p.profile_id === meuId);
     return (
-      <div className="space-y-4">
+      <DuasColunas
+        lateral={
+          <>
+            <RankingTimes d={d} />
+            <Ranking d={d} meuId={meuId} limite={50} />
+          </>
+        }
+        principal={
+      <>
         <Card className="py-6 text-center">
           <p className="text-sm text-muted">{d.status === "cancelada" ? "Dinâmica cancelada" : "Fim da dinâmica!"}</p>
           {pos >= 0 && (
@@ -781,12 +814,12 @@ function AlunoView({ h, restante, meuId }: { h: ReturnType<typeof useDinamica>; 
           </div>
         )}
         {d.status === "finalizada" && <Podio d={d} />}
-        <RankingTimes d={d} />
-        <Ranking d={d} meuId={meuId} limite={50} />
         <Button fullWidth variant="duolingo" onClick={h.sair}>
           Sair
         </Button>
-      </div>
+      </>
+        }
+      />
     );
   }
 
@@ -795,7 +828,15 @@ function AlunoView({ h, restante, meuId }: { h: ReturnType<typeof useDinamica>; 
   if (d.status === "resultado") {
     const r = d.minha_resposta;
     return (
-      <div className="space-y-4">
+      <DuasColunas
+        lateral={
+          <>
+            <RankingTimes d={d} />
+            <Ranking d={d} meuId={meuId} />
+          </>
+        }
+        principal={
+      <>
         <Cabecalho d={d} restante={restante} />
         {d.meu_time != null && <SeloTime idx={d.meu_time} />}
         {d.sou_espectador ? (
@@ -806,10 +847,10 @@ function AlunoView({ h, restante, meuId }: { h: ReturnType<typeof useDinamica>; 
         <Enunciado q={q} />
         <VotosPorAlternativa d={d} />
         {q.explicacao && <Card className="text-sm text-muted">{q.explicacao}</Card>}
-        <RankingTimes d={d} />
-        <Ranking d={d} meuId={meuId} />
         <p className="text-center text-xs text-muted">Aguardando o professor avançar…</p>
-      </div>
+      </>
+        }
+      />
     );
   }
 
@@ -844,7 +885,7 @@ function AlunoView({ h, restante, meuId }: { h: ReturnType<typeof useDinamica>; 
   }
 
   return (
-    <div className="space-y-4">
+    <div className="mx-auto max-w-3xl space-y-4">
       <Cabecalho d={d} restante={restante} />
       <QuizQuestionRenderer
         questao={
@@ -900,7 +941,7 @@ export function DinamicaGame() {
   }, [params, entrar]);
 
   return (
-    <div className="space-y-5">
+    <div className={h.d ? "space-y-5" : "space-y-5 lg:mx-auto lg:max-w-xl"}>
       <ArenaBackLink href="/pratica/duelo" label="Voltar ao Duelo" />
       <h1 className="text-xl font-bold">{modo === null && !h.d ? "Dinâmica da turma" : "Dinâmica"}</h1>
       {h.erro && <p className="text-sm text-red-400">{h.erro}</p>}

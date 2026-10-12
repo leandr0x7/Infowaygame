@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Flame, Lock, Trophy } from "@/lib/icons/game";
-import { ChevronRight } from "lucide-react";
+import { Check, Flame, Lock, Play, Trophy } from "@/lib/icons/game";
+import { TrilhaIcone, temaTrilha } from "@/components/learn/TrilhaVisual";
 import { staggerContainer, bounceIn, scaleTap } from "@/lib/motion/presets";
 import {
   FASE1_TRILHA_SLUGS,
@@ -47,11 +47,14 @@ export function TrilhaList({ trilhas, onSelect, focoConcurso }: TrilhaListProps)
 
   return (
     <div className="space-y-4">
-      <div>
-        <h1 className="text-xl font-bold">Trilhas essenciais</h1>
-        <p className="text-sm text-muted mt-1">
-          Escolha uma trilha para ver o caminho de lições
-        </p>
+      <div className="flex items-end justify-between gap-3">
+        <div>
+          <h1 className="font-game texto-jogo text-3xl uppercase italic leading-none">Trilhas</h1>
+          <p className="mt-1 text-sm text-muted">Escolha uma trilha e siga o caminho de lições</p>
+        </div>
+        <span className="shrink-0 rounded-full bg-surface-elevated px-3 py-1 text-xs font-bold text-muted ring-1 ring-surface-border">
+          <b className="text-foreground">{essenciais.filter((t) => t.percentual >= 100).length}</b>/{essenciais.length} completas
+        </span>
       </div>
 
       <motion.div
@@ -62,39 +65,59 @@ export function TrilhaList({ trilhas, onSelect, focoConcurso }: TrilhaListProps)
       >
         {essenciais.map((t) => {
           const done = t.percentual >= 100;
+          const tema = temaTrilha(t.slug);
           return (
             <motion.div key={t.id} variants={bounceIn}>
               <motion.button
                 type="button"
                 {...scaleTap}
                 onClick={() => onSelect(t.slug)}
-                className="flex w-full items-center gap-4 rounded-2xl border border-surface-border bg-surface-elevated p-4 text-left transition-colors hover:border-accent/50 hover:bg-accent/5"
+                className="group relative flex w-full items-center gap-4 overflow-hidden rounded-3xl border-2 border-b-[6px] p-4 text-left transition-transform hover:-translate-y-0.5"
+                style={{
+                  borderColor: `rgba(${tema.rgb},0.45)`,
+                  borderBottomColor: `rgba(${tema.rgb},0.8)`,
+                  background: `linear-gradient(135deg, rgba(${tema.rgb},0.24) 0%, rgba(${tema.rgb},0.06) 55%, var(--surface-elevated) 100%)`,
+                }}
               >
-                <span className="text-4xl leading-none shrink-0">
-                  {t.ilustracao ?? "📘"}
-                </span>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2">
-                    <p className="font-bold leading-tight">{t.nome}</p>
-                    {done && (
-                      <span className="text-xs font-bold text-green-400 shrink-0">
-                        ✓ Completa
-                      </span>
-                    )}
-                  </div>
-                  <div className="mt-2 h-2 overflow-hidden rounded-full bg-surface-border">
-                    <motion.div
-                      className={`h-full rounded-full ${done ? "bg-green-500" : "bg-accent"}`}
-                      initial={{ width: 0 }}
-                      animate={{ width: `${t.percentual}%` }}
-                      transition={{ duration: 0.6 }}
-                    />
-                  </div>
-                  <p className="mt-1.5 text-xs text-muted tabular-nums">
-                    {t.percentual}%
+                <span
+                  className="pointer-events-none absolute -right-8 -top-10 h-32 w-32 rounded-full blur-2xl"
+                  style={{ background: `rgba(${tema.rgb},0.25)` }}
+                  aria-hidden
+                />
+                <TrilhaIcone slug={t.slug} size={60} />
+                <div className="relative min-w-0 flex-1">
+                  <p className="font-game text-xl leading-tight">{t.nome}</p>
+                  <p className="mt-0.5 text-[11px] font-semibold text-muted tabular-nums">
+                    {t.licoes_concluidas}/{t.total_licoes} lições
                   </p>
+                  <div className="mt-2 flex items-center gap-2">
+                    <div className="relative h-3 flex-1 overflow-hidden rounded-full bg-black/30 ring-1 ring-white/10">
+                      <motion.div
+                        className="h-full rounded-full"
+                        style={{
+                          background: done ? "linear-gradient(90deg,#4ade80,#16a34a)" : `linear-gradient(90deg, ${tema.de}, ${tema.ate})`,
+                          boxShadow: `0 0 8px rgba(${done ? "74,222,128" : tema.rgb},0.7)`,
+                        }}
+                        initial={{ width: 0 }}
+                        animate={{ width: `${Math.max(t.percentual, 2)}%` }}
+                        transition={{ duration: 0.7 }}
+                      />
+                    </div>
+                    <span className="font-game w-10 text-right text-sm tabular-nums">{t.percentual}%</span>
+                  </div>
                 </div>
-                <ChevronRight size={20} className="text-muted shrink-0" />
+                {done ? (
+                  <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green-500 text-white shadow-[0_0_12px_rgba(74,222,128,0.7)]">
+                    <Check size={20} />
+                  </span>
+                ) : (
+                  <span
+                    className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-b-[3px] text-white transition-transform group-active:translate-y-0.5"
+                    style={{ background: `linear-gradient(180deg, ${tema.de}, ${tema.ate})`, borderBottomColor: tema.ate }}
+                  >
+                    <Play size={16} fill="currentColor" />
+                  </span>
+                )}
               </motion.button>
             </motion.div>
           );
@@ -109,12 +132,12 @@ export function TrilhaList({ trilhas, onSelect, focoConcurso }: TrilhaListProps)
               className="trilha-avancada-unlocked relative flex w-full items-center gap-4 overflow-hidden rounded-2xl border-2 border-red-500/70 bg-gradient-to-br from-red-950/50 via-surface-elevated to-orange-950/40 p-4 text-left"
             >
               <div className="trilha-avancada-shimmer pointer-events-none absolute inset-0 opacity-30" />
-              <span className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-red-500/20 text-3xl leading-none trilha-avancada-icon-glow">
-                {avancadaUnlocked.ilustracao ?? "🔥"}
+              <span className="relative shrink-0 trilha-avancada-icon-glow">
+                <TrilhaIcone slug={avancadaUnlocked.slug} size={60} />
               </span>
               <div className="relative flex-1 min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <p className="font-bold leading-tight text-red-100">
+                  <p className="font-game text-xl leading-tight text-red-100">
                     {avancadaUnlocked.nome}
                   </p>
                   <span className="inline-flex items-center gap-1 rounded-full bg-red-500/25 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-red-300 ring-1 ring-red-400/40">
@@ -153,8 +176,8 @@ export function TrilhaList({ trilhas, onSelect, focoConcurso }: TrilhaListProps)
               className="trilha-avancada-locked relative flex w-full items-center gap-4 overflow-hidden rounded-2xl border-2 border-red-500/40 bg-gradient-to-br from-red-950/30 via-surface-elevated/80 to-surface-elevated/60 p-4 text-left"
               aria-disabled
             >
-              <span className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-red-500/10 text-3xl leading-none grayscale-[30%]">
-                {avancadaLocked.ilustracao ?? "🔥"}
+              <span className="relative shrink-0">
+                <TrilhaIcone slug={avancadaLocked.slug} size={60} apagado />
               </span>
               <div className="relative flex-1 min-w-0">
                 <div className="flex items-center gap-2">
