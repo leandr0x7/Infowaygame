@@ -7,8 +7,10 @@ export type EmblemaMarcoBadgeInfo = {
   nome: string;
   icone_path: string;
   slug?: string;
-  /** ISO ou timestamp de quando o marco foi alcançado / concedido. */
+  /** Quando a tag foi concedida (painel/auto). */
   concedido_em?: string | null;
+  /** Quando o jogador cruzou o limiar de PA (preferir na UI). */
+  marco_em?: string | null;
 };
 
 /** Formata data do marco em pt-BR (fuso São Paulo). */
@@ -60,7 +62,7 @@ export function EmblemaMarcoBadge({
 
   if (!emblema?.icone_path) return null;
 
-  const dataMarco = formatarDataMarco(emblema.concedido_em);
+  const dataMarco = formatarDataMarco(emblema.marco_em ?? emblema.concedido_em);
   const aria = dataMarco
     ? `${emblema.nome}. Marco em ${dataMarco}`
     : emblema.nome;

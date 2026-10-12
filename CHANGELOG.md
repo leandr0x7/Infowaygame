@@ -4,6 +4,16 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-10-12] — Data histórica do marco (via partidas da Arena)
+- **O que foi alterado:** coluna `marco_em` + `estimar_data_marco_pa` (soma acumulada de `arena_partidas`). Backfill: Ester 1k → 27/09/2026; Andressa 10k → 09/10/2026. UI/notificação usam `marco_em`.
+- **Por que foi alterado:** a data da concessão (hoje) não era o dia em que cruzaram os PA; dava para estimar pelo histórico de partidas.
+- **Impacto no Sistema:** já no banco. Estimativa pelas partidas da temporada (duelo/painel fora da soma podem deslocar um pouco). Deploy/refresh.
+
+## [2026-10-12] — Tag de marco: data na descrição ao clicar no perfil
+- **O que foi alterado:** `EmblemaMarcoBadge` mostra «Marco em DD/MM/YYYY» sob o nome ao clicar; `listar_emblemas_marco_ativos_nome` passa `concedido_em` (ranking/chat).
+- **Por que foi alterado:** quem olha o perfil deve ver quando o marco foi alcançado.
+- **Impacto no Sistema:** RPC já no banco. Deploy/refresh do cliente.
+
 ## [2026-10-12] — Aprender: rótulos sem borda; transferência de emblemas 1k/10k
 - **O que foi alterado:** em `AprenderModeSelector`, «7 trilhas + Concurso» e «Simulador» ficam texto puro (sem pill/borda). Emblema 1k removido de leandroz7 e concedido a estersamely; 10k concedido a andressalauanne. `conceder_emblema_marco` inclui **Data do marco** (DD/MM/YYYY) na notificação.
 - **Por que foi alterado:** pedido de UI limpa nos nomes do hub Aprender e redistribuição das tags de marco com mensagem datada.

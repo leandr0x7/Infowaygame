@@ -9,6 +9,8 @@ export type EmblemaMarco = {
   icone_path: string;
   ordem: number;
   concedido_em?: string | null;
+  /** Data em que cruzou o limiar de PA (estimada pelas partidas / auto). */
+  marco_em?: string | null;
   visivel_perfil?: boolean;
   ativo_nome?: boolean;
   automatico?: boolean;
@@ -23,6 +25,7 @@ export type EmblemaMarcoAtivoNome = {
   icone_path: string;
   pa_marco: number;
   concedido_em?: string | null;
+  marco_em?: string | null;
 };
 
 export type PainelEmblemaMarco = {
@@ -86,7 +89,7 @@ export async function listarEmblemasMarcoPerfil(
     const { data: rows, error: tableError } = await supabase
       .from("emblemas_marco_usuario")
       .select(
-        "concedido_em, visivel_perfil, ativo_nome, automatico, emblemas_marco(id, slug, nome, descricao, pa_marco, icone_path, ordem)"
+        "concedido_em, marco_em, visivel_perfil, ativo_nome, automatico, emblemas_marco(id, slug, nome, descricao, pa_marco, icone_path, ordem)"
       )
       .eq("profile_id", profileId);
     if (tableError) throw tableError;
@@ -108,6 +111,7 @@ export async function listarEmblemasMarcoPerfil(
         {
           ...emb,
           concedido_em: row.concedido_em as string,
+          marco_em: (row.marco_em as string | null) ?? (row.concedido_em as string),
           visivel_perfil: Boolean(row.visivel_perfil),
           ativo_nome: Boolean(row.ativo_nome),
           automatico: Boolean(row.automatico),

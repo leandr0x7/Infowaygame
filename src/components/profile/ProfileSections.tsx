@@ -83,6 +83,7 @@ interface ProfileHeaderProps {
     icone_path: string;
     slug?: string;
     concedido_em?: string | null;
+    marco_em?: string | null;
   } | null;
 }
 
