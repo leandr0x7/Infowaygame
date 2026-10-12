@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Pencil } from "@/lib/icons/game";
+import { Lock, Pencil } from "@/lib/icons/game";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -22,6 +22,10 @@ function paLabel(n: number) {
   return n.toLocaleString("pt-BR");
 }
 
+function conquistado(e: EmblemaMarco) {
+  return e.conquistado !== false;
+}
+
 export function ProfileEmblemasMarcoSection({
   profileId,
   isOwn = false,
@@ -40,57 +44,13 @@ export function ProfileEmblemasMarcoSection({
     setErro("");
     try {
       const supabase = createClient();
-      let list: EmblemaMarco[] = [];
-      try {
-        list = await listarEmblemasMarcoPerfil(supabase, profileId);
-      } catch {
-        // Fallback: leitura direta se a RPC falhar / schema cache atrasado
-        const { data, error } = await supabase
-          .from("emblemas_marco_usuario")
-          .select(
-            "concedido_em, visivel_perfil, ativo_nome, automatico, emblemas_marco(id, slug, nome, descricao, pa_marco, icone_path, ordem)"
-          )
-          .eq("profile_id", profileId);
-        if (error) throw error;
-        list = (data ?? []).flatMap((row) => {
-          const e = row.emblemas_marco as
-            | {
-                id: string;
-                slug: string;
-                nome: string;
-                descricao: string;
-                pa_marco: number;
-                icone_path: string;
-                ordem: number;
-              }
-            | {
-                id: string;
-                slug: string;
-                nome: string;
-                descricao: string;
-                pa_marco: number;
-                icone_path: string;
-                ordem: number;
-              }[]
-            | null;
-          const emb = Array.isArray(e) ? e[0] : e;
-          if (!emb) return [];
-          return [
-            {
-              ...emb,
-              concedido_em: row.concedido_em as string,
-              visivel_perfil: row.visivel_perfil as boolean,
-              ativo_nome: row.ativo_nome as boolean,
-              automatico: row.automatico as boolean,
-            },
-          ];
-        });
-        if (!isOwn) {
-          list = list.filter((x) => x.visivel_perfil !== false);
-        }
-      }
+      const list = await listarEmblemasMarcoPerfil(supabase, profileId, {
+        isOwn,
+      });
       setItems(list);
-      onAtivoRef.current?.(list.find((e) => e.ativo_nome) ?? null);
+      onAtivoRef.current?.(
+        list.find((e) => e.ativo_nome && conquistado(e)) ?? null
+      );
     } catch (e) {
       setErro(e instanceof Error ? e.message : "Erro ao carregar medalhas");
       setItems([]);
@@ -106,7 +66,9 @@ export function ProfileEmblemasMarcoSection({
 
   const visiveis = isOwn
     ? items
-    : items.filter((e) => e.visivel_perfil !== false);
+    : items.filter((e) => conquistado(e) && e.visivel_perfil !== false);
+
+  const conquistados = items.filter(conquistado);
 
   if (loading) {
     return (
@@ -151,7 +113,7 @@ export function ProfileEmblemasMarcoSection({
     <Card id="emblemas-marco" className="mb-6 space-y-3 p-4">
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-sm font-bold">Medalhas / tags</h2>
-        {isOwn && items.length > 0 ? (
+        {isOwn && conquistados.length > 0 ? (
           <button
             type="button"
             onClick={() => setEditing((v) => !v)}
@@ -172,42 +134,56 @@ export function ProfileEmblemasMarcoSection({
         </p>
       ) : (
         <ul className="grid grid-cols-3 gap-2">
-          {visiveis.map((e) => (
-            <li
-              key={e.id}
-              className={`flex flex-col items-center gap-1.5 rounded-xl border px-2 py-3 text-center ${
-                e.ativo_nome
-                  ? "border-cyan-500/40 bg-cyan-500/10"
-                  : "border-surface-border bg-surface-elevated"
-              }`}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={e.icone_path}
-                alt=""
-                width={48}
-                height={48}
-                className="h-12 w-12 object-contain"
-              />
-              <p className="text-[11px] font-bold leading-tight">{e.nome}</p>
-              <p className="text-[10px] text-muted">{paLabel(e.pa_marco)} PA</p>
-              {e.ativo_nome ? (
-                <span className="text-[10px] font-semibold text-cyan-300">
-                  No nome
-                </span>
-              ) : null}
-            </li>
-          ))}
+          {visiveis.map((e) => {
+            const tem = conquistado(e);
+            return (
+              <li
+                key={e.id}
+                className={`flex flex-col items-center gap-1.5 rounded-xl border px-2 py-3 text-center ${
+                  e.ativo_nome
+                    ? "border-cyan-500/40 bg-cyan-500/10"
+                    : tem
+                      ? "border-surface-border bg-surface-elevated"
+                      : "border-dashed border-surface-border bg-surface/40 opacity-70"
+                }`}
+              >
+                <div className="relative">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={e.icone_path}
+                    alt=""
+                    width={48}
+                    height={48}
+                    className={`h-12 w-12 object-contain ${tem ? "" : "grayscale"}`}
+                  />
+                  {!tem ? (
+                    <span className="absolute -bottom-1 -right-1 rounded-full bg-surface-elevated p-0.5 text-muted">
+                      <Lock size={12} />
+                    </span>
+                  ) : null}
+                </div>
+                <p className="text-[11px] font-bold leading-tight">{e.nome}</p>
+                <p className="text-[10px] text-muted">{paLabel(e.pa_marco)} PA</p>
+                {e.ativo_nome ? (
+                  <span className="text-[10px] font-semibold text-cyan-300">
+                    No nome
+                  </span>
+                ) : !tem ? (
+                  <span className="text-[10px] text-muted">Bloqueada</span>
+                ) : null}
+              </li>
+            );
+          })}
         </ul>
       )}
 
-      {isOwn && editing && items.length > 0 ? (
+      {isOwn && editing && conquistados.length > 0 ? (
         <div className="space-y-2 rounded-xl border border-surface-border bg-surface p-3">
           <p className="text-xs text-muted">
             Só uma tag ao lado do nome. As outras podem ficar visíveis na galeria
             do perfil.
           </p>
-          {items.map((e) => (
+          {conquistados.map((e) => (
             <div
               key={e.id}
               className="flex items-center gap-2 rounded-lg border border-surface-border bg-surface-elevated px-2 py-2"
