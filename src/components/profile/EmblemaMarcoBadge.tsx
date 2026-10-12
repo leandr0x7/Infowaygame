@@ -7,7 +7,22 @@ export type EmblemaMarcoBadgeInfo = {
   nome: string;
   icone_path: string;
   slug?: string;
+  /** ISO ou timestamp de quando o marco foi alcançado / concedido. */
+  concedido_em?: string | null;
 };
+
+/** Formata data do marco em pt-BR (fuso São Paulo). */
+export function formatarDataMarco(iso?: string | null): string | null {
+  if (!iso) return null;
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return null;
+  return d.toLocaleDateString("pt-BR", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    timeZone: "America/Sao_Paulo",
+  });
+}
 
 interface EmblemaMarcoBadgeProps {
   emblema: EmblemaMarcoBadgeInfo | null | undefined;
@@ -16,7 +31,7 @@ interface EmblemaMarcoBadgeProps {
   labelSide?: "right" | "left" | "top" | "bottom";
 }
 
-/** Tag de marco ao lado do nome (estilo verificado). */
+/** Tag de marco ao lado do nome (estilo verificado). Clique mostra nome + data. */
 export function EmblemaMarcoBadge({
   emblema,
   size = 18,
@@ -45,6 +60,11 @@ export function EmblemaMarcoBadge({
 
   if (!emblema?.icone_path) return null;
 
+  const dataMarco = formatarDataMarco(emblema.concedido_em);
+  const aria = dataMarco
+    ? `${emblema.nome}. Marco em ${dataMarco}`
+    : emblema.nome;
+
   const labelPos =
     labelSide === "left"
       ? "right-full top-1/2 mr-1.5 -translate-y-1/2"
@@ -60,7 +80,7 @@ export function EmblemaMarcoBadge({
         type="button"
         className="inline-flex items-center justify-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/50"
         style={{ width: size, height: size }}
-        aria-label={emblema.nome}
+        aria-label={aria}
         aria-expanded={open}
         aria-controls={open ? labelId : undefined}
         onClick={(e) => {
@@ -83,9 +103,14 @@ export function EmblemaMarcoBadge({
         <span
           id={labelId}
           role="tooltip"
-          className={`absolute z-30 max-w-[12rem] whitespace-normal rounded-md border border-cyan-500/35 bg-surface-elevated px-2 py-0.5 text-[11px] font-bold text-cyan-200 shadow-lg ${labelPos}`}
+          className={`absolute z-30 max-w-[14rem] whitespace-normal rounded-md border border-cyan-500/35 bg-surface-elevated px-2 py-1.5 text-[11px] font-bold text-cyan-200 shadow-lg ${labelPos}`}
         >
-          {emblema.nome}
+          <span className="block leading-snug">{emblema.nome}</span>
+          {dataMarco ? (
+            <span className="mt-0.5 block text-[10px] font-semibold text-cyan-200/75">
+              Marco em {dataMarco}
+            </span>
+          ) : null}
         </span>
       ) : null}
     </span>

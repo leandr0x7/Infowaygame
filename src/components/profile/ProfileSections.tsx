@@ -78,7 +78,12 @@ interface ProfileHeaderProps {
   /** Banner, efeito do nome e medalha equipados (loja). */
   cosmeticos?: PerfilCosmeticos | null;
   /** Emblema de marco ativo ao lado do nome (1k / 10k / 20k). */
-  emblemaMarco?: { nome: string; icone_path: string; slug?: string } | null;
+  emblemaMarco?: {
+    nome: string;
+    icone_path: string;
+    slug?: string;
+    concedido_em?: string | null;
+  } | null;
 }
 
 export type PerfilCosmeticos = {

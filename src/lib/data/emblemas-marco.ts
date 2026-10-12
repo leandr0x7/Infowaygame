@@ -22,6 +22,7 @@ export type EmblemaMarcoAtivoNome = {
   nome: string;
   icone_path: string;
   pa_marco: number;
+  concedido_em?: string | null;
 };
 
 export type PainelEmblemaMarco = {
