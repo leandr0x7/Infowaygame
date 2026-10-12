@@ -3,16 +3,16 @@
 import { useCallback, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Dumbbell, Flame, Gauge, Swords, Trophy } from "@/lib/icons/game";
+import { Flame, Gauge, Swords, Trophy } from "@/lib/icons/game";
 import { createClient } from "@/lib/supabase/client";
 import { useFase1Unlock } from "@/hooks/useFase1Unlock";
-import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { QuizQuestionRenderer } from "@/components/quiz/QuizQuestionRenderer";
 import type { QuizAnswerPayload } from "@/components/quiz/QuizQuestionRenderer";
 import { FeedbackCard } from "@/components/quiz/FeedbackCard";
 import { ArenaTreinoResult } from "@/components/arena/ArenaTreinoResult";
 import { ArenaBackLink } from "@/components/arena/ArenaHub";
+import { ArteTreino, ModoHero } from "@/components/arena/ArenaArte";
 import type { ArenaReviewItem } from "@/components/arena/ArenaRoundReview";
 import type { ArenaQuestao, Dificuldade, Questao } from "@/types/database";
 import { TOTAL_QUESTOES_TREINO, type FaseArena } from "@/components/arena/arena-shared";
@@ -22,12 +22,13 @@ const NIVEIS: {
   label: string;
   desc: string;
   icon: typeof Gauge;
-  cor: string;
+  tile: string;
+  estrelas: number;
 }[] = [
-  { key: "basico", label: "Básico", desc: "Perguntas curtas", icon: Gauge, cor: "text-green-400" },
-  { key: "intermediario", label: "Intermediário", desc: "Esquenta", icon: Flame, cor: "text-yellow-400" },
-  { key: "avancado", label: "Avançado", desc: "Desafio", icon: Swords, cor: "text-red-400" },
-  { key: "misto", label: "Misto", desc: "Tudo junto", icon: Trophy, cor: "text-accent" },
+  { key: "basico", label: "Básico", desc: "Perguntas curtas", icon: Gauge, tile: "border-lime-300/70 border-b-lime-700 bg-gradient-to-br from-lime-500 to-green-700", estrelas: 1 },
+  { key: "intermediario", label: "Intermediário", desc: "Esquenta o cérebro", icon: Flame, tile: "border-amber-300/70 border-b-amber-700 bg-gradient-to-br from-amber-400 to-orange-600", estrelas: 2 },
+  { key: "avancado", label: "Avançado", desc: "Para quem quer desafio", icon: Swords, tile: "border-rose-300/70 border-b-rose-800 bg-gradient-to-br from-rose-500 to-red-700", estrelas: 3 },
+  { key: "misto", label: "Misto", desc: "Um pouco de tudo", icon: Trophy, tile: "border-violet-300/70 border-b-violet-800 bg-gradient-to-br from-violet-500 to-indigo-700", estrelas: 0 },
 ];
 
 function textoCorretaTreino(q: ArenaQuestao): string | null {
@@ -257,48 +258,57 @@ export function ArenaTreinoGame() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <ArenaBackLink />
 
-      <div>
-        <h1 className="flex items-center gap-2 text-xl font-bold">
-          <Dumbbell className="text-[#58cc02]" size={22} /> Treino
-        </h1>
-        <p className="text-sm text-muted mt-1">
-          Prática livre sem pontos de ranking — ideal para aquecer.
-        </p>
-      </div>
+      <ModoHero
+        arte={<ArteTreino direita />}
+        titulo="Treino"
+        subtitulo="Prática livre · não vale PA nem XP. Aqueça antes da Ranqueada."
+        borda="border-lime-400/60"
+        sombra="shadow-[0_10px_26px_-10px_rgba(132,204,22,0.7)]"
+      />
 
       {erro && <p className="text-sm text-red-400">{erro}</p>}
 
-      <div className="grid grid-cols-2 gap-3">
-        {NIVEIS.map((n) => {
-          const Icon = n.icon;
-          return (
-            <Card
-              key={n.key}
-              onClick={loading ? undefined : () => iniciarTreino(n.key)}
-              className="flex flex-col items-start gap-1"
-            >
-              <Icon className={n.cor} size={24} />
-              <span className="font-bold">{n.label}</span>
-              <span className="text-xs text-muted">{n.desc}</span>
-            </Card>
-          );
-        })}
+      <div>
+        <p className="font-game mb-2 text-lg uppercase italic text-foreground/90">Escolha o nível</p>
+        <div className="grid grid-cols-2 gap-3">
+          {NIVEIS.map((n) => {
+            const Icon = n.icon;
+            return (
+              <motion.button
+                key={n.key}
+                type="button"
+                whileTap={{ scale: 0.95 }}
+                disabled={loading}
+                onClick={() => iniciarTreino(n.key)}
+                className={`relative overflow-hidden rounded-2xl border-2 border-b-[6px] p-3 text-left text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60 ${n.tile}`}
+              >
+                <span className="pointer-events-none absolute -right-4 -top-4 h-20 w-20 rounded-full bg-white/15 blur-xl" aria-hidden />
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-black/30 ring-2 ring-white/25">
+                  <Icon size={24} className="text-white" />
+                </span>
+                <span className="font-game texto-jogo mt-2 block text-xl uppercase italic leading-none">{n.label}</span>
+                <span className="mt-0.5 block text-[11px] font-semibold text-white/80">{n.desc}</span>
+                <span className="mt-1.5 block text-sm tracking-widest" aria-label={`${n.estrelas} de 3`}>
+                  {n.estrelas > 0 ? "★".repeat(n.estrelas) + "☆".repeat(3 - n.estrelas) : "🎲"}
+                </span>
+              </motion.button>
+            );
+          })}
+        </div>
       </div>
 
-      <Card className="bg-gradient-to-br from-accent/15 to-surface-elevated border-accent/30">
-        <p className="text-sm text-muted">
-          Modo treino: prática livre,{" "}
-          <span className="text-foreground font-semibold">sem XP</span> e sem pontos
-          de ranking. Ideal para aquecer antes da ranqueada.
-        </p>
-      </Card>
+      <div className="flex flex-wrap gap-1.5">
+        {[`🎯 ${TOTAL_QUESTOES_TREINO} perguntas`, "🛡️ Errar não tira pontos", "📖 Mostra a resposta certa"].map((t) => (
+          <span key={t} className="rounded-full bg-surface-elevated px-3 py-1 text-[11px] font-bold text-muted ring-1 ring-surface-border">
+            {t}
+          </span>
+        ))}
+      </div>
 
-      {loading && (
-        <p className="text-center text-muted">Preparando rodada...</p>
-      )}
+      {loading && <p className="animate-pulse text-center font-game text-lg uppercase italic text-lime-300">Preparando rodada…</p>}
     </div>
   );
 }

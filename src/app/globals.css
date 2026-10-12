@@ -743,3 +743,68 @@ body.keyboard-open .app-main-with-nav {
 .app-main-with-nav .quiz-confirmar-flutuante {
   bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px) + 10px);
 }
+
+/* ═══ Arena: visual de jogo (topo e modos) ═══════════════════════════════════ */
+.font-game {
+  font-family: var(--font-game), "Arial Black", system-ui, sans-serif;
+  letter-spacing: 0.01em;
+}
+.texto-jogo {
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45), 0 0 18px rgba(0, 0, 0, 0.35);
+}
+@keyframes arena-raios-gira {
+  to { transform: rotate(360deg); }
+}
+.arena-raios {
+  animation: arena-raios-gira 26s linear infinite;
+}
+@keyframes arena-flutua {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.arena-flutua {
+  animation: arena-flutua 3.2s ease-in-out infinite;
+}
+@keyframes arena-holofote {
+  0%, 100% { transform: rotate(-16deg); }
+  50% { transform: rotate(16deg); }
+}
+.arena-holofote {
+  animation: arena-holofote 6s ease-in-out infinite;
+}
+/* Botão "JOGAR" com cara de botão de jogo (3D) */
+.botao-jogar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 0.9rem;
+  padding: 0.45rem 0.95rem;
+  font-family: var(--font-game), "Arial Black", system-ui, sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #1a1203;
+  background: linear-gradient(180deg, #fde68a 0%, #f59e0b 100%);
+  border-bottom: 4px solid #b45309;
+  box-shadow: 0 6px 16px -4px rgba(245, 158, 11, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  transition: transform 0.12s ease, border-bottom-width 0.12s ease;
+}
+.group:active .botao-jogar {
+  transform: translateY(3px);
+  border-bottom-width: 1px;
+}
+.botao-jogar--verde {
+  color: #0b1a03;
+  background: linear-gradient(180deg, #bef264 0%, #58cc02 100%);
+  border-bottom-color: #3f8f0f;
+  box-shadow: 0 6px 16px -4px rgba(88, 204, 2, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.botao-jogar--rosa {
+  color: #fff;
+  background: linear-gradient(180deg, #f0abfc 0%, #c026d3 100%);
+  border-bottom-color: #86198f;
+  box-shadow: 0 6px 16px -4px rgba(192, 38, 211, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+@media (prefers-reduced-motion: reduce) {
+  .arena-raios, .arena-flutua, .arena-holofote { animation: none; }
+}

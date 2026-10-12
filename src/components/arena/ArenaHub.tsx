@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
-import { ArrowLeft, Swords } from "@/lib/icons/game";
+import { ArrowLeft } from "@/lib/icons/game";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { ArenaModeSelector } from "@/components/arena/ArenaModeSelector";
 import { ArenaInfoIceCard } from "@/components/arena/ArenaInfoIceCard";
@@ -21,16 +21,7 @@ export function ArenaHub() {
   const posicao = ranking?.posicao ?? null;
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="flex items-center gap-2 text-xl font-bold">
-          <Swords className="text-accent" size={22} /> Arena
-        </h1>
-        <p className="text-sm text-muted mt-1">
-          Ranqueada, treino livre ou duelo contra amigos.
-        </p>
-      </div>
-
+    <div className="space-y-4">
       <ArenaLeagueHeader ranking={ranking} loading={rankingLoading} />
 
       <ArenaModeSelector

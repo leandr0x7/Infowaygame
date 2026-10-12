@@ -147,7 +147,7 @@ function MeusCampeonatosAbertos({
                 void supabase
                   .rpc("campeonato_cancelar", { p_id: x.id })
                   .then(() => carregar())
-                  .finally(() => setBusy(null));
+                  .then(() => setBusy(null), () => setBusy(null));
               }}
             >
               Encerrar

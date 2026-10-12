@@ -65,18 +65,18 @@ export function SalaCustomPanel({
       <button
         type="button"
         onClick={() => setAberto(true)}
-        className="flex w-full items-center justify-between gap-3 rounded-2xl border border-surface-border bg-surface-elevated px-4 py-3.5 text-left transition-colors hover:border-accent/40"
+        className="flex w-full items-center justify-between gap-3 rounded-2xl border-2 border-sky-300/50 border-b-[6px] border-b-sky-800 bg-gradient-to-br from-sky-500 to-indigo-700 px-4 py-3.5 text-left text-white shadow-[0_10px_26px_-10px_rgba(56,189,248,0.6)] transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
       >
         <span className="flex items-center gap-2.5 min-w-0">
-          <DoorOpen size={20} className="shrink-0 text-accent" />
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-black/25 ring-2 ring-white/30"><DoorOpen size={22} className="text-white" /></span>
           <span>
-            <span className="block font-bold text-sm">Sala personalizada</span>
-            <span className="block text-xs text-muted">
+            <span className="font-game texto-jogo block text-xl uppercase italic leading-none">Sala personalizada</span>
+            <span className="mt-1 block text-xs font-semibold text-white/85">
               Times ou todos contra todos — ID e senha
             </span>
           </span>
         </span>
-        <ChevronDown size={18} className="shrink-0 text-muted" />
+        <ChevronDown size={20} className="shrink-0 text-white/80" />
       </button>
     );
   }

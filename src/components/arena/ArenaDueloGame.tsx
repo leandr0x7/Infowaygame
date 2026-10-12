@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Swords } from "@/lib/icons/game";
 import { createClient } from "@/lib/supabase/client";
 import { calcDueloPontos, arenaTempoMaxSeg, safeArenaTempoMax } from "@/lib/gamification/arena-scoring";
 import { useArenaMatchmakingContext } from "@/contexts/ArenaMatchmakingContext";
@@ -25,7 +24,7 @@ import { ArenaFocusShell } from "@/components/arena/ArenaFocusShell";
 import { useArenaFocusSession } from "@/contexts/ArenaFocusContext";
 import { SalaCustomPanel } from "@/components/arena/sala-custom/SalaCustomPanel";
 import { CodigoSalaInput, VoltarCampeonato } from "@/components/arena/social/CodigoSalaInput";
-import { Card } from "@/components/ui/Card";
+import { ArteDuelo, ModoHero } from "@/components/arena/ArenaArte";
 import { SalaCustomLobby } from "@/components/arena/sala-custom/SalaCustomLobby";
 import { SalaCustomGame } from "@/components/arena/sala-custom/SalaCustomGame";
 import { useSalaCustom } from "@/hooks/useSalaCustom";
@@ -981,42 +980,43 @@ export function ArenaDueloGame() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <ArenaBackLink />
 
-      <div>
-        <h1 className="flex items-center gap-2 text-xl font-bold">
-          <Swords className="text-fuchsia-400" size={22} /> Duelo
-        </h1>
-        <p className="text-sm text-muted mt-1">
-          Desafie amigos em tempo real — convites expiram em 30 segundos.
-        </p>
-      </div>
+      <ModoHero
+        arte={<ArteDuelo direita />}
+        titulo="Duelo"
+        subtitulo="Desafie amigos em tempo real · entre em dinâmicas, campeonatos e salas"
+        borda="border-fuchsia-400/60"
+        sombra="shadow-[0_10px_26px_-10px_rgba(217,70,239,0.7)]"
+      />
 
       <VoltarCampeonato />
 
-      <Card>
+      <div className="rounded-2xl border-2 border-fuchsia-400/40 bg-gradient-to-br from-fuchsia-500/15 via-violet-600/10 to-surface-elevated p-4">
         <CodigoSalaInput
           onEntrarSala={async (codigo, senha) => {
             const payload = await salaCustom.entrar(codigo, senha);
             if (payload) setFase("sala_lobby");
           }}
         />
-      </Card>
+      </div>
 
       {erro && <p className="text-sm text-red-400">{erro}</p>}
 
       <Link
         href="/pratica/dinamica"
-        className="flex items-center gap-3 rounded-2xl border border-amber-400/40 bg-amber-400/10 p-4 hover:bg-amber-400/15"
+        className="group relative flex items-center gap-3 overflow-hidden rounded-2xl border-2 border-amber-300/60 border-b-[6px] border-b-amber-700 bg-gradient-to-br from-amber-400 via-orange-500 to-rose-600 p-4 text-white shadow-[0_10px_26px_-10px_rgba(245,158,11,0.7)] transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
       >
-        <span className="text-2xl" aria-hidden>🎓</span>
-        <span className="min-w-0">
-          <span className="block font-bold">Dinâmica da turma</span>
-          <span className="block text-xs text-muted">
-            Quiz ao vivo e campeonatos com chave — entre com um código ou crie o seu.
-          </span>
+        <span className="pointer-events-none absolute -right-6 -top-8 h-28 w-28 rounded-full bg-white/20 blur-2xl" aria-hidden />
+        <span className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-black/25 text-3xl ring-2 ring-white/30" aria-hidden>
+          🏆
         </span>
+        <span className="relative min-w-0 flex-1">
+          <span className="font-game texto-jogo block text-2xl uppercase italic leading-none">Dinâmica da turma</span>
+          <span className="mt-1 block text-xs font-semibold text-white/85">Quiz ao vivo e campeonatos com chave</span>
+        </span>
+        <span className="botao-jogar relative shrink-0 !px-3 !py-1.5 !text-sm">▶</span>
       </Link>
 
       <SalaCustomPanel

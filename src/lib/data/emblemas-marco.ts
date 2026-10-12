@@ -90,7 +90,7 @@ export async function listarEmblemasMarcoPerfil(
       .eq("profile_id", profileId);
     if (tableError) throw tableError;
     owned = (rows ?? []).flatMap((row) => {
-      const emb = row.emblemas_marco as
+      const emb = row.emblemas_marco as unknown as
         | {
             id: string;
             slug: string;

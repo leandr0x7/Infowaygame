@@ -1,11 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Lilita_One } from "next/font/google";
 import { SoundsProvider } from "@/contexts/SoundsContext";
 import { AuthRecoveryRedirect } from "@/components/auth/AuthRecoveryRedirect";
 import "./globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+/** Fonte de título de jogo (Arena, modos). */
+const fonteJogo = Lilita_One({
+  variable: "--font-game",
+  weight: "400",
   subsets: ["latin"],
 });
 
@@ -56,7 +63,7 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${fonteJogo.variable} h-full antialiased`}
     >
       <body
         className="flex min-h-svh flex-col bg-background text-foreground"

@@ -15,8 +15,8 @@ import { FeedbackCard } from "@/components/quiz/FeedbackCard";
 import { buildArenaRpcParams, buildTimeoutRpcParams } from "@/lib/quiz/arena-answer";
 import { ArenaTimer } from "@/components/arena/ArenaTimer";
 import { ArenaLeagueHeader } from "@/components/arena/ArenaLeagueHeader";
+import { ArteRanqueada, ModoHero } from "@/components/arena/ArenaArte";
 import { ArenaBackLink } from "@/components/arena/ArenaHub";
-import { PatenteIcon } from "@/components/gamification/PatenteIcon";
 import { getPatente } from "@/lib/gamification/patentes";
 import { ArenaFocusShell } from "@/components/arena/ArenaFocusShell";
 import { useArenaFocusSession } from "@/contexts/ArenaFocusContext";
@@ -758,15 +758,6 @@ export function ArenaCompeticaoGame() {
     <div className="space-y-6">
       <ArenaBackLink />
 
-      <div>
-        <h1 className="flex items-center gap-2 text-xl font-bold">
-          <PatenteIcon patente={patenteAtual} size="md" /> Ranqueada
-        </h1>
-        <p className="text-sm text-muted mt-1">
-          8 perguntas cronometradas valendo pontos no ranking da temporada.
-        </p>
-      </div>
-
       <ArenaLeagueHeader ranking={ranking} loading={rankingLoading} />
 
       {partidaPendente && (
@@ -815,50 +806,34 @@ export function ArenaCompeticaoGame() {
         </div>
       )}
 
-      <div className="rounded-2xl border-2 border-[#46a302]/40 bg-gradient-to-br from-[#58cc02]/15 via-accent/10 to-surface-elevated p-5 space-y-4 shadow-lg shadow-[#58cc02]/10">
-        <div className="flex flex-col items-center gap-2 text-center">
-          <div
-            className={`flex h-14 w-14 items-center justify-center rounded-full border-2 ${patenteAtual.borderClass} ${patenteAtual.cardClass}`}
-          >
-            <PatenteIcon patente={patenteAtual} size="lg" />
-          </div>
-          <h2 className="font-bold text-lg">Rodada competitiva</h2>
-          <p className="text-xs text-muted px-2">
-            8 questões cronometradas · vale para o ranking da temporada
-          </p>
-        </div>
-
-        <Button
+      <ModoHero
+        arte={<ArteRanqueada rgb={patenteAtual.glowRgb} />}
+        titulo="Ranqueada"
+        subtitulo="8 perguntas cronometradas · cada acerto vale PA no ranking da temporada"
+        borda="border-amber-300/70"
+        sombra="shadow-[0_10px_30px_-10px_rgba(251,191,36,0.7)]"
+      >
+        <button
           type="button"
-          variant="duolingo"
-          size="lg"
-          fullWidth
-          disabled={
-            loading ||
-            !!partidaPendente ||
-            encerrandoPendente ||
-            rodadasEsgotadas
-          }
+          disabled={loading || !!partidaPendente || encerrandoPendente || rodadasEsgotadas}
           onClick={iniciarCompeticao}
-          className="gap-2 text-base normal-case tracking-normal"
+          className="group w-fit disabled:opacity-60"
         >
-          <Play size={22} fill="currentColor" className="shrink-0" />
-          {loading
-            ? "Preparando rodada…"
-            : rodadasEsgotadas
-              ? "Limite de hoje atingido"
-              : "Iniciar rodada"}
-        </Button>
+          <span className="botao-jogar px-6 py-2.5 text-xl">
+            <Play size={20} fill="currentColor" className="shrink-0" />
+            {loading ? "Preparando…" : rodadasEsgotadas ? "Limite de hoje" : "Jogar"}
+          </span>
+        </button>
         {!loading && (
-          <p className="text-center text-xs font-medium text-[#58cc02]">
+          <p className="text-[11px] font-semibold text-amber-100/90">
             {semLimiteRodadas
-              ? "Pronto? O cronômetro começa depois da contagem"
+              ? "O cronômetro só começa depois da contagem 3·2·1"
               : rodadasEsgotadas
                 ? `${rodadasContador} rodadas. Voltam à 0h (horário de Brasília).`
                 : `${rodadasContador} · o cronômetro começa depois da contagem`}
           </p>
         )}
-      </div>
+      </ModoHero>
 
       <ArenaCompeticaoRegrasCard />
 
