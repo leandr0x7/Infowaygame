@@ -4,10 +4,11 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, Flag, MessageCircle, Pencil, Send, Trash2, X } from "lucide-react";
+import { Check, Flag, MessageCircle, Pencil, Send, Trash2, Users, X } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { useAuthUser } from "@/hooks/useAuthUser";
 import { AvatarImage } from "@/components/profile/AvatarImage";
+import { MeuChatPanel } from "@/components/chat/MeuChatPanel";
 import { scheduleIdle } from "@/lib/idle";
 import { MedalhaIcone } from "@/components/loja/LojaPreview";
 import {
@@ -19,9 +20,12 @@ import {
   useChatKeyboardLift,
 } from "@/hooks/useKeyboardOpen";
 import { useHistoryBackLayer } from "@/contexts/HistoryBackContext";
+import { useConversasAmigos } from "@/hooks/useConversasAmigos";
 import { VerifiedRoleBadge } from "@/components/profile/TeacherVerifiedBadge";
 import { EmblemaMarcoBadge } from "@/components/profile/EmblemaMarcoBadge";
 import { useEmblemasMarcoAtivos } from "@/hooks/useEmblemasMarcoAtivos";
+
+type AbaChat = "geral" | "meu";
 
 type Mensagem = {
   id: string;
@@ -165,7 +169,10 @@ function PainelChat({
   onAtualizar: () => Promise<void>;
 }) {
   const { byProfile: emblemasAtivos } = useEmblemasMarcoAtivos();
+  const { conversas } = useConversasAmigos();
+  const naoLidasAmigos = conversas.reduce((n, c) => n + (c.unread_count || 0), 0);
   const supabase = useRef(createClient()).current;
+  const [aba, setAba] = useState<AbaChat>("geral");
   const [texto, setTexto] = useState("");
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState("");
@@ -346,17 +353,58 @@ function PainelChat({
         className="flex h-[85dvh] w-full max-w-md flex-col overflow-hidden rounded-t-3xl border border-surface-border bg-background shadow-2xl sm:h-[min(640px,90dvh)] sm:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <header className="flex items-center gap-2 border-b border-surface-border px-4 py-3">
-          <MessageCircle size={20} className="text-accent" />
-          <div className="min-w-0 flex-1">
-            <h2 className="font-bold leading-tight">Chat geral</h2>
-            <p className="text-[11px] text-muted">Respeito acima de tudo</p>
+        <header className="shrink-0 border-b border-surface-border px-3 pb-2 pt-3">
+          <div className="mb-2 flex items-center gap-2 px-1">
+            <MessageCircle size={20} className="text-accent" />
+            <div className="min-w-0 flex-1">
+              <h2 className="font-bold leading-tight">
+                {aba === "geral" ? "Chat geral" : "Meu chat"}
+              </h2>
+              <p className="text-[11px] text-muted">
+                {aba === "geral" ? "Respeito acima de tudo" : "Conversas com amigos"}
+              </p>
+            </div>
+            <button type="button" onClick={onFechar} aria-label="Fechar chat" className="rounded-full p-2 text-muted hover:bg-surface-elevated">
+              <X size={18} />
+            </button>
           </div>
-          <button type="button" onClick={onFechar} aria-label="Fechar chat" className="rounded-full p-2 text-muted hover:bg-surface-elevated">
-            <X size={18} />
-          </button>
+          <div className="grid grid-cols-2 gap-1 rounded-xl bg-surface-elevated p-1">
+            <button
+              type="button"
+              onClick={() => setAba("geral")}
+              className={`flex items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-bold transition-colors ${
+                aba === "geral"
+                  ? "bg-background text-foreground shadow-sm"
+                  : "text-muted hover:text-foreground"
+              }`}
+            >
+              <MessageCircle size={14} />
+              Geral
+            </button>
+            <button
+              type="button"
+              onClick={() => setAba("meu")}
+              className={`relative flex items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-bold transition-colors ${
+                aba === "meu"
+                  ? "bg-background text-foreground shadow-sm"
+                  : "text-muted hover:text-foreground"
+              }`}
+            >
+              <Users size={14} />
+              Meu chat
+              {naoLidasAmigos > 0 && (
+                <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[9px] font-bold text-white">
+                  {naoLidasAmigos > 9 ? "9+" : naoLidasAmigos}
+                </span>
+              )}
+            </button>
+          </div>
         </header>
 
+        {aba === "meu" ? (
+          <MeuChatPanel userId={userId} onCloseSheet={onFechar} />
+        ) : (
+        <>
         <div
           ref={listaRef}
           className="min-h-0 flex-1 space-y-3 overflow-y-auto px-3 py-3"
@@ -578,6 +626,8 @@ function PainelChat({
             Links não são permitidos · {texto.length}/{MAX}
           </p>
         </footer>
+        </>
+        )}
       </div>
     </div>
   );

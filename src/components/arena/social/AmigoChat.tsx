@@ -38,6 +38,10 @@ interface AmigoChatProps {
   onAmigoChange?: (friendId: string | null) => void;
   onMessagesRead?: () => void;
   onComposingChange?: (composing: boolean) => void;
+  /** Preenche o painel do Chat geral (sem Card / altura fixa). */
+  embedded?: boolean;
+  /** Esconde seletor e título — a conversa já foi escolhida fora. */
+  hidePicker?: boolean;
 }
 
 function resolveAmigoId(
@@ -83,6 +87,8 @@ export function AmigoChat({
   onAmigoChange,
   onMessagesRead,
   onComposingChange,
+  embedded = false,
+  hidePicker = false,
 }: AmigoChatProps) {
   const supabase = useMemo(() => createClient(), []);
   const preSelected = Boolean(initialUsername?.trim() || initialChatUserId);
@@ -480,34 +486,41 @@ export function AmigoChat({
   }
 
   if (amigos.length === 0) {
-    return (
-      <Card className="py-6 text-center">
-        <p className="text-sm text-muted">
-          Adicione amigos para conversar pelo chat.
-        </p>
-      </Card>
+    const empty = (
+      <p className="text-sm text-muted">
+        Adicione amigos para conversar pelo chat.
+      </p>
+    );
+    return embedded ? (
+      <div className="flex flex-1 items-center justify-center px-4 py-6 text-center">{empty}</div>
+    ) : (
+      <Card className="py-6 text-center">{empty}</Card>
     );
   }
 
   if (preSelected && (initialUsername || initialChatUserId) && !amigo) {
-    return (
-      <Card className="py-6 text-center">
-        <p className="text-sm text-muted">
-          {initialUsername
-            ? `@${initialUsername} não está na sua lista de amigos ou ainda está carregando.`
-            : "Amigo não encontrado ou ainda está carregando."}
-        </p>
-      </Card>
+    const missing = (
+      <p className="text-sm text-muted">
+        {initialUsername
+          ? `@${initialUsername} não está na sua lista de amigos ou ainda está carregando.`
+          : "Amigo não encontrado ou ainda está carregando."}
+      </p>
+    );
+    return embedded ? (
+      <div className="flex flex-1 items-center justify-center px-4 py-6 text-center">{missing}</div>
+    ) : (
+      <Card className="py-6 text-center">{missing}</Card>
     );
   }
 
   const hideDropdown =
-    preSelected &&
-    Boolean(
-      (initialChatUserId && amigo?.id === initialChatUserId) ||
-        (initialUsername &&
-          amigo?.username.toLowerCase() === initialUsername.toLowerCase())
-    );
+    hidePicker ||
+    (preSelected &&
+      Boolean(
+        (initialChatUserId && amigo?.id === initialChatUserId) ||
+          (initialUsername &&
+            amigo?.username.toLowerCase() === initialUsername.toLowerCase())
+      ));
 
   const composerStyle: CSSProperties | undefined = docked
     ? {
@@ -519,9 +532,15 @@ export function AmigoChat({
       }
     : undefined;
 
+  const shellClass = embedded
+    ? "flex min-h-0 flex-1 flex-col"
+    : "flex min-h-0 flex-col p-0";
+  const Shell = embedded ? "div" : Card;
+
   return (
     <>
-      <Card className="flex min-h-0 flex-col p-0">
+      <Shell className={shellClass}>
+      {!hidePicker && (
       <div className="border-b border-surface-border p-3 space-y-2 shrink-0">
         <p className="text-sm font-bold">
           {hideDropdown && amigo
@@ -542,6 +561,7 @@ export function AmigoChat({
           </select>
         )}
       </div>
+      )}
 
       <div
         ref={scrollRef}
@@ -555,7 +575,11 @@ export function AmigoChat({
             inputRef.current?.blur();
           }
         }}
-        className="h-72 overflow-y-auto overflow-x-hidden p-3 bg-surface-elevated/30"
+        className={
+          embedded
+            ? "min-h-0 flex-1 overflow-y-auto overflow-x-hidden p-3 bg-surface-elevated/30"
+            : "h-72 overflow-y-auto overflow-x-hidden p-3 bg-surface-elevated/30"
+        }
       >
         {bootstrapping ? (
           <div className="flex h-full items-center justify-center">
@@ -700,7 +724,7 @@ export function AmigoChat({
           Enviar
         </Button>
       </form>
-      </Card>
+      </Shell>
       <ConfirmDialog
         open={Boolean(apagarId)}
         title="Apagar mensagem?"

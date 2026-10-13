@@ -4,6 +4,11 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-10-13] — Chat geral: aba Meu chat (conversas com amigos)
+- **O que foi alterado:** painel do Chat geral ganha abas **Geral** / **Meu chat**; em Meu chat lista conversas abertas, botão Nova, escolha de amigo e thread embutida (`MeuChatPanel` + `AmigoChat` embedded). Badge de não lidas na aba.
+- **Por que foi alterado:** atalho para o chat entre amigos sem sair do painel do header.
+- **Impacto no Sistema:** só cliente. Página `/amigos` (Mensagens) permanece.
+
 ## [2026-10-13] — Loja: sem cadeado na vitrine nem no ícone
 - **O que foi alterado:** removidos cadeado/aviso de bloqueio no ícone da loja (`TopStatsBar`), banner da página e cards/sheet por `compraTravada`; itens mostram preço normal. Compra continua desabilitada (“Compra em breve”) + gate no RPC para quem não está liberado.
 - **Por que foi alterado:** todos devem entrar e olhar a loja sem visual de cadeado; só a compra fica restrita.
