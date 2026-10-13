@@ -4,6 +4,31 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-10-13] — Loja: sem cadeado na vitrine nem no ícone
+- **O que foi alterado:** removidos cadeado/aviso de bloqueio no ícone da loja (`TopStatsBar`), banner da página e cards/sheet por `compraTravada`; itens mostram preço normal. Compra continua desabilitada (“Compra em breve”) + gate no RPC para quem não está liberado.
+- **Por que foi alterado:** todos devem entrar e olhar a loja sem visual de cadeado; só a compra fica restrita.
+- **Impacto no Sistema:** só cliente. Cadeado de mérito (requisito) dos itens permanece.
+
+## [2026-10-13] — Word: questão sem alternativas (travava Andressa)
+- **O que foi alterado:** restauradas as 4 alternativas da questão `bbb18891-…` («O que destacar nas experiências anteriores, segundo a aula?») e checagem de cobertura das MC/seleção da trilha Word (sem questões com 0 opções).
+- **Por que foi alterado:** a aluna andressalauanne ficava presa na lição — múltipla escolha sem opções e sem como avançar (alternativas da migration não estavam no banco).
+- **Impacto no Sistema:** só dados no Supabase. Ela pode atualizar/reabrir a trilha Word e responder normalmente.
+
+## [2026-10-13] — Header: sem ícone de ranking; layout cabe no celular
+- **O que foi alterado:** removida a patente/ranking do `TopStatsBar`; faixa vira `flex` (stats à esquerda, chat + loja + menu à direita), sem `translate` que empurrava o chat sobre a ofensiva; chips um pouco mais compactos no mobile.
+- **Por que foi alterado:** em telas estreitas o chat ficava em cima da ofensiva; o ícone de ranking ocupava espaço desnecessário (a Arena já mostra a patente no menu inferior).
+- **Impacto no Sistema:** só cliente. Patente permanece no BottomNav da Arena.
+
+## [2026-10-13] — Menu inferior: Atividades dentro do Aprender
+- **O que foi alterado:** removido o botão Atividades do `BottomNav`; Material digital e Atividades entram no hub `/aprender` (`AprenderModeSelector`). `/atividades` redireciona para Aprender; voltar das subpáginas aponta para `/aprender`. Badge de atividades passa para o ícone Aprender.
+- **Por que foi alterado:** simplificar o menu inferior e concentrar estudos no Aprender.
+- **Impacto no Sistema:** só cliente. Rotas `/atividades/material`, `/atividades/lista` e `/atividades/[id]` seguem iguais.
+
+## [2026-10-13] — Desafiante separado por ranking + banner Lendário da Andressa
+- **O que foi alterado:** `listar_ranking_arena` calcula Desafiante pela posição **global** no escopo `global` e pela posição entre **alunos** nos demais; cliente alinhado (`ArenaLeaderboardList`, textos de patente). Concedido e equipado `banner_raios` (Tempestade de Raios) para andressalauanne (mérito Lendário).
+- **Por que foi alterado:** no ranking global a patente Desafiante seguia o ranking de alunos (ex.: 4ª aluna fora do top 4 global); Andressa tinha o mérito Lendário sem o banner no perfil/Meus itens.
+- **Impacto no Sistema:** RPC já no banco. Refresh limpa cache do ranking. Banner já equipado na conta dela.
+
 ## [2026-10-13] — Loja: vitrine aberta para todos; compra só para selecionados
 - **O que foi alterado:** `/loja` deixa de mostrar tela cheia de bloqueio — todos veem a vitrine; itens ficam com cadeado/`compraTravada` e botão “Compras ainda não liberadas” quando `area_bloqueada_para('loja')`. Banner no topo da loja. Menu/TopStatsBar e card de ofensiva do Aprender sempre abrem `/loja` (texto “vitrine aberta · compras em breve”). RPC `comprar_item_loja` já rejeita compra se a área estiver bloqueada para o usuário.
 - **Por que foi alterado:** pedido para todos poderem olhar a loja, e só contas liberadas no painel (modo selecionados) poderem comprar.

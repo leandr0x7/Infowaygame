@@ -3,7 +3,7 @@
 import { memo, type CSSProperties } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ClipboardList, GraduationCap, Users, User } from "@/lib/icons/game";
+import { GraduationCap, Users, User } from "@/lib/icons/game";
 import { ClanNavItem } from "@/components/clan/ClanNavItem";
 import { PatenteIcon } from "@/components/gamification/PatenteIcon";
 import { useAtividadesBadge } from "@/hooks/useAtividadesBadge";
@@ -11,7 +11,6 @@ import { useSounds } from "@/contexts/SoundsContext";
 import { getPatente } from "@/lib/gamification/patentes";
 
 const navItems = [
-  { href: "/atividades", label: "Atividades", icon: ClipboardList },
   { href: "/aprender", label: "Aprender", icon: GraduationCap },
   { href: "/pratica", label: "Arena", icon: null },
   { href: "/amigos", label: "Amigos", icon: Users },
@@ -48,8 +47,10 @@ export const BottomNav = memo(function BottomNav({
       <div className="mx-auto flex h-[var(--bottom-nav-height)] max-w-lg items-center justify-around px-1">
         {navItems.map(({ href, label, icon: Icon }) => {
           const active =
-            pathname === href || pathname.startsWith(`${href}/`);
-          const showBadge = href === "/atividades" && atividadesConcluidas > 0;
+            pathname === href ||
+            pathname.startsWith(`${href}/`) ||
+            (href === "/aprender" && pathname.startsWith("/atividades"));
+          const showBadge = href === "/aprender" && atividadesConcluidas > 0;
           const isArena = href === "/pratica";
 
           return (

@@ -75,7 +75,7 @@ export default function AtividadesListaPage() {
 
   return (
     <div className="space-y-5">
-      <BackLink href="/atividades" label="Voltar" />
+      <BackLink href="/aprender" label="Voltar ao Aprender" />
       <div>
         <div className="mb-1 flex items-center gap-2">
           <ClipboardList size={24} className="text-accent" />

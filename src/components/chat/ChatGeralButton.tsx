@@ -47,7 +47,7 @@ function erroRpc(e: { message?: string } | null | undefined, padrao: string) {
   return e?.message?.replace(/^.*?ERROR:\s*/i, "").trim() || padrao;
 }
 
-/** Ícone de mensagem no cabeçalho (ao lado da patente). Abre o "Chat geral". */
+/** Ícone de mensagem no cabeçalho. Abre o "Chat geral". */
 export function ChatGeralButton() {
   const { userId } = useAuthUser();
   const supabase = useRef(createClient()).current;
@@ -117,9 +117,9 @@ export function ChatGeralButton() {
         onClick={abrir}
         aria-label={naoLidas > 0 ? `Chat geral, ${naoLidas} mensagens novas` : "Chat geral"}
         title="Chat geral"
-        className="relative inline-flex shrink-0 items-center justify-center rounded-full p-1.5 text-muted transition-colors hover:bg-surface-elevated hover:text-foreground"
+        className="relative inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-surface-border bg-surface-elevated text-muted transition-colors hover:text-foreground"
       >
-        <MessageCircle size={20} strokeWidth={2.2} className={naoLidas > 0 ? "text-accent" : ""} />
+        <MessageCircle size={18} strokeWidth={2.2} className={naoLidas > 0 ? "text-accent" : ""} />
         <AnimatePresence>
           {naoLidas > 0 && (
             <motion.span

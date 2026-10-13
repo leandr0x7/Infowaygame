@@ -437,6 +437,7 @@ export function ArenaRankingSection({
                       entries={grupo.entries}
                       currentUserId={userId}
                       meuAlunoIds={meuAlunoIds.size > 0 ? meuAlunoIds : undefined}
+                      rankingScope="turma"
                     />
                   </div>
                 ))}
@@ -447,6 +448,11 @@ export function ArenaRankingSection({
                 entries={listEntries}
                 currentUserId={userId}
                 meuAlunoIds={meuAlunoIds.size > 0 ? meuAlunoIds : undefined}
+                rankingScope={
+                  tab === "global" || tab === "alunos" || tab === "turma" || tab === "amigos"
+                    ? tab
+                    : "global"
+                }
               />
             )}
           </Card>

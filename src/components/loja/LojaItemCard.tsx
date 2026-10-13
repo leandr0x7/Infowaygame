@@ -53,9 +53,7 @@ export function LojaItemCard({ item, estado, onAbrir }: { item: LojaItem; estado
       <div className={`relative flex h-28 items-center justify-center ${banner ? "" : FUNDO_RARIDADE[item.raridade ?? "comum"]}`}>
         <div
           className={`flex items-center justify-center ${
-            estado.bloqueado || (estado.compraTravada && !estado.possui && estado.qtd <= 0)
-              ? "opacity-45 grayscale-[40%]"
-              : ""
+            estado.bloqueado ? "opacity-45 grayscale-[40%]" : ""
           }`}
         >
           <LojaPreview item={item} />
@@ -63,7 +61,7 @@ export function LojaItemCard({ item, estado, onAbrir }: { item: LojaItem; estado
         <span className={`absolute left-1.5 top-1.5 rounded-full bg-black/60 px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wide ${r.texto}`}>
           {r.rotulo}
         </span>
-        {(estado.bloqueado || (estado.compraTravada && !estado.possui && estado.qtd <= 0)) && !estado.possui && estado.qtd <= 0 && (
+        {estado.bloqueado && !estado.possui && estado.qtd <= 0 && (
           <span className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-black/70 text-amber-300">
             <GiPadlock size={13} />
           </span>
@@ -86,8 +84,6 @@ export function LojaItemCard({ item, estado, onAbrir }: { item: LojaItem; estado
             </span>
           ) : estado.bloqueado ? (
             <span className="text-[11px] font-bold text-amber-300">Mérito</span>
-          ) : estado.compraTravada ? (
-            <span className="text-[11px] font-bold text-amber-300">Em breve</span>
           ) : (
             <Preco valor={item.preco_moedas} className="text-[13px]" />
           )}
@@ -157,16 +153,6 @@ export function LojaItemSheet({
                 {!estado.possui && <Preco valor={item.preco_moedas} className="mt-3 text-lg" />}
               </div>
               <p className="text-sm text-muted">{item.descricao}</p>
-
-              {estado.compraTravada && !estado.possui && (
-                <div className="flex items-start gap-2 rounded-xl bg-amber-400/10 px-3 py-2.5 text-xs font-semibold text-amber-300">
-                  <GiPadlock size={16} className="mt-px shrink-0" />
-                  <span>
-                    Você pode olhar este item. As compras da loja ainda não estão
-                    liberadas para a sua conta.
-                  </span>
-                </div>
-              )}
 
               {estado.requisito && !estado.possui && (
                 <div className={`flex items-start gap-2 rounded-xl px-3 py-2.5 text-xs font-semibold ${estado.requisitoOk ? "bg-emerald-500/10 text-emerald-300" : "bg-amber-400/10 text-amber-300"}`}>

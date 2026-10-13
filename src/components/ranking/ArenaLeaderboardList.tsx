@@ -3,7 +3,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { PodioIcone } from "@/components/ranking/PodioIcone";
-import { getPatente, patenteFromSlug } from "@/lib/gamification/patentes";
+import {
+  getPatente,
+  isLendarioAtivo,
+  patenteFromSlug,
+} from "@/lib/gamification/patentes";
 import { LendarioFundo } from "@/components/ranking/LendarioFundo";
 import { BannerFundo } from "@/components/profile/banners/BannerFundo";
 import { MedalhaIcone } from "@/components/loja/LojaPreview";
@@ -31,6 +35,8 @@ interface ArenaRankRowProps {
   isMeuAluno?: boolean;
   podium?: "gold" | "silver" | "bronze" | null;
   emblemaMarco?: EmblemaMarcoAtivoNome | null;
+  /** global → Desafiante pela posição global; demais → posição entre alunos */
+  rankingScope?: "global" | "alunos" | "turma" | "amigos";
 }
 
 const podiumStyles = {
@@ -83,16 +89,20 @@ function ArenaRankRow({
   isMeuAluno,
   podium,
   emblemaMarco,
+  rankingScope = "global",
 }: ArenaRankRowProps) {
+  const posGlobal = entry.posicao_global ?? entry.posicao;
+  const posDesafiante =
+    rankingScope === "global"
+      ? posGlobal
+      : (entry.posicao_aluno ?? entry.posicao);
   const patente = entry.patente_slug
-    ? patenteFromSlug(
-        entry.patente_slug,
-        entry.pontos_temporada,
-        entry.posicao_global ?? entry.posicao
-      )
-    : getPatente(entry.pontos_temporada, entry.posicao_global ?? entry.posicao, {
-        posicaoAluno: entry.posicao_aluno,
+    ? patenteFromSlug(entry.patente_slug, entry.pontos_temporada, posGlobal)
+    : getPatente(entry.pontos_temporada, posGlobal, {
+        posicaoAluno: posDesafiante,
         role: entry.role,
+        desafianteAposLendario:
+          rankingScope === "global" ? isLendarioAtivo() : undefined,
       });
   const lendario = patente.slug === "lendario";
 
@@ -203,6 +213,7 @@ interface ArenaLeaderboardListProps {
   currentUserId?: string;
   meuAlunoIds?: Set<string>;
   listKey?: string;
+  rankingScope?: "global" | "alunos" | "turma" | "amigos";
 }
 
 function podiumForPosition(pos: number): "gold" | "silver" | "bronze" | null {
@@ -217,6 +228,7 @@ export function ArenaLeaderboardList({
   currentUserId,
   meuAlunoIds,
   listKey = "default",
+  rankingScope = "global",
 }: ArenaLeaderboardListProps) {
   const { byProfile: emblemasAtivos } = useEmblemasMarcoAtivos();
   const [shown, setShown] = useState(
@@ -249,6 +261,7 @@ export function ArenaLeaderboardList({
           isMeuAluno={meuAlunoIds?.has(entry.profile_id)}
           podium={podiumForPosition(entry.posicao)}
           emblemaMarco={emblemasAtivos[entry.profile_id] ?? null}
+          rankingScope={rankingScope}
         />
       ))}
       {hidden > 0 && (

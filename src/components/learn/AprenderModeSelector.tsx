@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { Lock, Swords } from "@/lib/icons/game";
+import { BookCover, ClipboardList, Lock, Swords } from "@/lib/icons/game";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { springBounce } from "@/lib/motion/presets";
 import { useAreaBloqueada } from "@/hooks/useAreasApp";
@@ -118,6 +118,39 @@ export function AprenderModeSelector() {
           )}
         </div>
       </CartaoAprender>
+
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.12, ...springBounce }}
+        className="grid gap-3 pt-1"
+      >
+        <Link
+          href="/atividades/material"
+          className="flex items-center gap-4 rounded-2xl border-2 border-surface-border bg-surface-elevated p-4 transition-colors hover:border-sky-400/40 active:scale-[0.99]"
+        >
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sky-500/15 ring-2 ring-sky-400/30">
+            <BookCover size={24} className="text-sky-400" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="text-base font-bold">Material digital</p>
+            <p className="mt-0.5 text-xs text-muted">Apostilas e links por assunto</p>
+          </div>
+        </Link>
+
+        <Link
+          href="/atividades/lista"
+          className="flex items-center gap-4 rounded-2xl border-2 border-surface-border bg-surface-elevated p-4 transition-colors hover:border-accent/40 active:scale-[0.99]"
+        >
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent/15 ring-2 ring-accent/30">
+            <ClipboardList size={24} className="text-accent" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="text-base font-bold">Atividades</p>
+            <p className="mt-0.5 text-xs text-muted">Exercícios da apostila por módulo e aula</p>
+          </div>
+        </Link>
+      </motion.div>
 
       {/* Atalho discreto para quem quer competir e não acha a Arena */}
       <Link

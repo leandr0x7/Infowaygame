@@ -27,7 +27,6 @@ const HistoryBackContext = createContext<HistoryBackContextValue | null>(null);
 
 const TAB_ROOTS = new Set([
   "/aprender",
-  "/atividades",
   "/pratica",
   "/amigos",
   "/perfil",

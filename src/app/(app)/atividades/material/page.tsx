@@ -8,7 +8,7 @@ import { Card } from "@/components/ui/Card";
 export default function MaterialDigitalPage() {
   return (
     <div className="space-y-5">
-      <BackLink href="/atividades" label="Voltar" />
+      <BackLink href="/aprender" label="Voltar ao Aprender" />
       <div>
         <div className="flex items-center gap-2 mb-1">
           <BookCover size={22} className="text-accent" />

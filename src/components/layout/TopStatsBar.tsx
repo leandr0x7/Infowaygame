@@ -4,23 +4,19 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { MoreHorizontal, Store, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Bell, Coins, Flame, Lock, LogOut, Volume2, VolumeX } from "@/lib/icons/game";
+import { Bell, Coins, Flame, LogOut, Volume2, VolumeX } from "@/lib/icons/game";
 import { useSounds } from "@/contexts/SoundsContext";
 import { signOutAndGoLogin } from "@/lib/auth/sign-out-client";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { nivelConta } from "@/lib/gamification/xp";
 import { NivelXpButton } from "@/components/gamification/NivelXpButton";
 import { streakFlameState } from "@/lib/gamification/streak";
-import { getPatente } from "@/lib/gamification/patentes";
-import { PatenteIcon } from "@/components/gamification/PatenteIcon";
-import { PatenteTrigger } from "@/components/gamification/PatenteTrigger";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 import { ChatGeralButton } from "@/components/chat/ChatGeralButton";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { ProfessorPanelLink } from "@/components/layout/ProfessorPanelLink";
 import { MoedaInfoBadge } from "@/components/gamification/MoedaInfoBadge";
 import { useNotifications } from "@/hooks/useNotifications";
-import { useAreaBloqueada } from "@/hooks/useAreasApp";
 import { feedbackSpring } from "@/lib/motion/presets";
 import { scheduleIdle } from "@/lib/idle";
 
@@ -31,8 +27,6 @@ interface TopStatsBarProps {
   role?: string | null;
   ultimoDiaAtivo?: string | null;
   ultimoGapDias?: number;
-  pontosArena?: number;
-  posicaoArena?: number | null;
 }
 
 function StreakChip({
@@ -58,7 +52,7 @@ function StreakChip({
 
   return (
     <div
-      className="flex shrink-0 items-center gap-1 rounded-full border border-surface-border bg-surface-elevated px-2 py-1"
+      className="flex shrink-0 items-center gap-0.5 rounded-full border border-surface-border bg-surface-elevated px-1.5 py-1 sm:gap-1 sm:px-2"
       title={flames.message}
     >
       {blueLit ? (
@@ -115,8 +109,6 @@ export function TopStatsBar({
   role = null,
   ultimoDiaAtivo = null,
   ultimoGapDias = 0,
-  pontosArena = 0,
-  posicaoArena = null,
 }: TopStatsBarProps) {
   const { enabled, toggle } = useSounds();
   const [notifsOn, setNotifsOn] = useState(false);
@@ -124,9 +116,6 @@ export function TopStatsBar({
   const [menuOpen, setMenuOpen] = useState(false);
   const [logoutOpen, setLogoutOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
-  const lojaBloqueada = useAreaBloqueada("loja");
-  const patente = getPatente(pontosArena, posicaoArena);
-
   useEffect(() => scheduleIdle(() => setNotifsOn(true), 1800), []);
 
   useEffect(() => {
@@ -140,12 +129,12 @@ export function TopStatsBar({
 
   return (
     <>
-      <div className="grid grid-cols-[1fr_auto_auto] items-center gap-1.5 px-3 py-2 sm:grid-cols-[1fr_auto_1fr] sm:gap-2 sm:px-4 sm:py-3">
-        {/* Stats — always visible, compact on mobile */}
-        <div className="flex min-w-0 items-center gap-1 sm:gap-1.5">
+      {/* Uma faixa: stats à esquerda, ações à direita — sem sobreposição em telas estreitas */}
+      <div className="flex items-center gap-1.5 px-2.5 py-2 sm:gap-2 sm:px-4 sm:py-3">
+        <div className="flex min-w-0 flex-1 items-center gap-1 overflow-hidden sm:gap-1.5">
           <NivelXpButton
             xp={xp}
-            className="inline-flex shrink-0 items-center gap-1 rounded-full border border-surface-border bg-surface-elevated px-2 py-1 sm:gap-1.5 sm:px-2.5 sm:py-1.5"
+            className="inline-flex shrink-0 items-center gap-0.5 rounded-full border border-surface-border bg-surface-elevated px-1.5 py-1 sm:gap-1.5 sm:px-2.5 sm:py-1.5"
           >
             <span className="text-[10px] font-black tracking-wide text-accent">
               NV
@@ -158,13 +147,13 @@ export function TopStatsBar({
           </NivelXpButton>
 
           <MoedaInfoBadge
-            className="shrink-0 rounded-full border border-yellow-400/35 bg-yellow-400/10 px-2 py-1 sm:px-2.5 sm:py-1.5"
+            className="min-w-0 shrink rounded-full border border-yellow-400/35 bg-yellow-400/10 px-1.5 py-1 sm:shrink-0 sm:px-2.5 sm:py-1.5"
             labelSide="bottom"
           >
-            <Coins size={16} className="shrink-0" />
+            <Coins size={15} className="shrink-0" />
             <AnimatedCounter
               value={moedas}
-              className="text-sm font-bold text-yellow-300 tabular-nums"
+              className="truncate text-sm font-bold text-yellow-300 tabular-nums"
               pulseOnChange
             />
           </MoedaInfoBadge>
@@ -177,59 +166,45 @@ export function TopStatsBar({
           />
         </div>
 
-        <div className="flex items-center justify-center gap-1.5 px-0.5 sm:gap-2">
-          <span className="inline-flex -translate-x-1.5 sm:-translate-x-2">
-            <ChatGeralButton />
-          </span>
+        <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
+          <ChatGeralButton />
           <Link
             href="/loja"
             className="relative inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-yellow-400/40 bg-yellow-400/10 text-yellow-300 transition-colors hover:bg-yellow-400/20 hover:text-yellow-200"
-            title={lojaBloqueada ? "Loja: vitrine aberta · compras em breve" : "Loja"}
-            aria-label={lojaBloqueada ? "Abrir loja (compras em breve)" : "Abrir loja"}
+            title="Loja"
+            aria-label="Abrir loja"
           >
             <Store size={18} strokeWidth={2.25} />
-            {lojaBloqueada && <Lock size={10} className="absolute bottom-1 right-1 text-amber-300" aria-hidden />}
           </Link>
-          <PatenteTrigger
-            patente={patente}
-            pontosAtuais={pontosArena}
-            className="inline-flex shrink-0 items-center justify-center rounded-full p-0.5 hover:bg-surface-elevated"
-          >
-            <PatenteIcon patente={patente} size="md" />
-          </PatenteTrigger>
-        </div>
 
-        {/* Desktop actions */}
-        <div className="hidden items-center justify-end gap-2 sm:flex">
-          <ProfessorPanelLink />
-          <button
-            type="button"
-            onClick={toggle}
-            aria-label={enabled ? "Desativar sons" : "Ativar sons"}
-            className="rounded-full p-2 text-muted transition-colors hover:bg-surface-elevated hover:text-foreground"
-          >
-            {enabled ? <Volume2 size={18} /> : <VolumeX size={18} />}
-          </button>
-          <NotificationBell />
-          <button
-            type="button"
-            onClick={() => setLogoutOpen(true)}
-            aria-label="Sair da conta"
-            title="Sair da conta"
-            className="rounded-full p-2 text-muted transition-colors hover:bg-surface-elevated hover:text-foreground"
-          >
-            <LogOut size={18} />
-          </button>
-        </div>
+          <div className="hidden items-center gap-1 sm:flex">
+            <ProfessorPanelLink />
+            <button
+              type="button"
+              onClick={toggle}
+              aria-label={enabled ? "Desativar sons" : "Ativar sons"}
+              className="rounded-full p-2 text-muted transition-colors hover:bg-surface-elevated hover:text-foreground"
+            >
+              {enabled ? <Volume2 size={18} /> : <VolumeX size={18} />}
+            </button>
+            <NotificationBell />
+            <button
+              type="button"
+              onClick={() => setLogoutOpen(true)}
+              aria-label="Sair da conta"
+              title="Sair da conta"
+              className="rounded-full p-2 text-muted transition-colors hover:bg-surface-elevated hover:text-foreground"
+            >
+              <LogOut size={18} />
+            </button>
+          </div>
 
-        {/* Mobile overflow */}
-        <div className="flex items-center justify-end sm:hidden">
           <button
             type="button"
             onClick={() => setMenuOpen(true)}
             aria-label="Mais opções"
             aria-expanded={menuOpen}
-            className="relative flex size-9 items-center justify-center rounded-full border border-surface-border bg-surface-elevated text-muted transition-colors hover:text-foreground"
+            className="relative flex size-9 items-center justify-center rounded-full border border-surface-border bg-surface-elevated text-muted transition-colors hover:text-foreground sm:hidden"
           >
             <MoreHorizontal size={18} strokeWidth={2.5} />
             {unread > 0 && (
@@ -302,21 +277,8 @@ export function TopStatsBar({
                 >
                   <span className="relative flex size-9 items-center justify-center rounded-full bg-yellow-400/15 text-yellow-300">
                     <Store size={18} />
-                    {lojaBloqueada && (
-                      <Lock
-                        size={10}
-                        className="absolute bottom-1 right-1 text-amber-300"
-                      />
-                    )}
                   </span>
-                  <span className="flex-1">
-                    Loja
-                    {lojaBloqueada && (
-                      <span className="mt-0.5 block text-[11px] font-normal text-muted">
-                        Vitrine aberta · compras em breve
-                      </span>
-                    )}
-                  </span>
+                  <span className="flex-1">Loja</span>
                 </Link>
 
                 <button

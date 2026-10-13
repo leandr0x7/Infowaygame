@@ -96,7 +96,7 @@ export function PatentesRankingTable({
                       </span>
                       {patente.slug === "desafiante" && (
                         <p className="text-[10px] text-muted mt-0.5">
-                          3 vagas no topo do ranking global
+                          3 vagas no topo (global e alunos, listas separadas)
                         </p>
                       )}
                       {patente.slug === "lendario" && (

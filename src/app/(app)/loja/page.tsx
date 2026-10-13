@@ -31,7 +31,7 @@ import {
   type PremioBau,
 } from "@/lib/data/loja";
 import type { LojaItem, LojaItemTipo, LojaPayload, LojaRaridade } from "@/types/database";
-import { Coins, Lock } from "@/lib/icons/game";
+import { Coins } from "@/lib/icons/game";
 import { readPageSession, useMainScrollMemory, writePageSession } from "@/lib/page-session";
 
 let lojaMemo: { at: number; data: LojaPayload } | null = null;
@@ -280,7 +280,7 @@ function LojaPageContent({ compraTravada }: { compraTravada: boolean }) {
         {ocupado
           ? "…"
           : e.compraTravada
-            ? "Compras ainda não liberadas"
+            ? "Compra em breve"
             : e.bloqueado
               ? "Bloqueado: conquiste primeiro"
               : semMoedas
@@ -353,15 +353,6 @@ function LojaPageContent({ compraTravada }: { compraTravada: boolean }) {
 
   return (
     <div className="space-y-4 pb-8">
-      {compraTravada && (
-        <div className="flex items-start gap-2 rounded-2xl border border-amber-400/35 bg-amber-400/10 px-3 py-2.5 text-xs font-semibold text-amber-100">
-          <Lock size={16} className="mt-0.5 shrink-0 text-amber-300" />
-          <p>
-            Você pode olhar todos os itens da loja. As compras ainda estão
-            liberadas só para algumas contas — em breve para todo mundo.
-          </p>
-        </div>
-      )}
       {/* Cabeçalho */}
       <div className="flex items-center justify-between gap-3 pt-1">
         <div>

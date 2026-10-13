@@ -194,8 +194,9 @@ export const PATENTES: Patente[] = [...NIVEL_PATENTES, DESAFIANTE, LENDARIO];
 export const PATENTES_ORDENADAS: Patente[] = [...NIVEL_PATENTES, DESAFIANTE, LENDARIO];
 
 /**
- * Existe um Lendário na temporada? As 3 vagas de Desafiante são entre alunos:
- * 1º–3º aluno, ou 2º–4º quando o Lendário também é aluno.
+ * Existe um Lendário na temporada?
+ * Desafiante no ranking de alunos: 1º–3º aluno, ou 2º–4º quando o Lendário também é aluno.
+ * No ranking global as vagas usam posição global (mesma faixa 1–3 / 2–4).
  */
 let lendarioAtivo = false;
 let lendarioEhAluno = false;
@@ -228,7 +229,7 @@ export function faixaPontosPatente(patente: Patente): string {
     return "10.000+ PA · 1º global";
   }
   if (patente.slug === "desafiante") {
-    return "2.100+ PA · 3 vagas entre alunos";
+    return "2.100+ PA · 3 vagas (global ou alunos)";
   }
   const idx = NIVEL_PATENTES.findIndex((p) => p.slug === patente.slug);
   if (idx < 0) return `${patente.minPontos} PA`;
@@ -248,25 +249,30 @@ export function descricaoPatente(patente: Patente): string {
     return "A patente mais rara da Arena: só uma pessoa por vez. Exige o 1º lugar do ranking global (aluno ou professor) com pelo menos 10.000 PA. Quem a conquista abre uma vaga entre os Desafiantes.";
   }
   if (patente.slug === "desafiante") {
-    return "Exclusiva dos alunos no topo do ranking (1º ao 3º entre alunos; do 2º ao 4º aluno quando o Lendário também é aluno) com pelo menos 2.100 PA na temporada ativa. Professores não ocupam essas vagas.";
+    return "Exclusiva dos alunos com pelo menos 2.100 PA. No ranking global: 1º–3º (ou 2º–4º se houver Lendário). No ranking de alunos: as mesmas faixas pela posição entre alunos. As duas listas são independentes. Professores não ocupam essas vagas.";
   }
   if (patente.familia === "elite") {
-    return "Topo da progressão por PA. Desafiante exige posição no topo do ranking global além dos pontos.";
+    return "Topo da progressão por PA. Desafiante exige posição no topo do ranking (global ou alunos) além dos pontos.";
   }
   return "Patente da Arena Ranqueada. A cada 100 PA você sobe um nível (I → II → III) e depois a próxima família.";
 }
 
 export type GetPatenteOpts = {
-  /** Posição entre alunos (Desafiante). Se omitida, usa `rank` como fallback. */
+  /** Posição usada para Desafiante (alunos ou global, conforme o ranking). Se omitida, usa `rank`. */
   posicaoAluno?: number | null;
   /** student | teacher | admin — professores não entram nas vagas de Desafiante. */
   role?: string | null;
+  /**
+   * true = faixa Desafiante com Lendário naquele ranking (2–4).
+   * Se omitido: no ranking global usa `lendarioAtivo`; nos alunos usa `lendarioEhAluno`.
+   */
+  desafianteAposLendario?: boolean | null;
 };
 
 /**
  * Patente mensal da Arena a partir de PA (pontos_temporada).
  * `rank`: posição GLOBAL — habilita Lendário (1º + 10k PA).
- * Desafiante usa posição entre alunos (opts.posicaoAluno).
+ * Desafiante usa `opts.posicaoAluno` (posição do ranking em contexto).
  * Também aceita o booleano antigo (true = já é do topo → Desafiante).
  */
 export function getPatente(
@@ -278,10 +284,12 @@ export function getPatente(
   if (typeof rank === "number") {
     if (pontos >= LENDARIO_MIN_PA && rank === 1) return LENDARIO;
     if (role === "student" && pontos >= DESAFIANTE_MIN_PA) {
-      const alunoRank = opts?.posicaoAluno ?? rank;
-      const min = lendarioAtivo && lendarioEhAluno ? 2 : 1;
-      const max = lendarioAtivo && lendarioEhAluno ? 4 : 3;
-      if (alunoRank >= min && alunoRank <= max) return DESAFIANTE;
+      const faixaRank = opts?.posicaoAluno ?? rank;
+      const aposLendario =
+        opts?.desafianteAposLendario ?? (lendarioAtivo && lendarioEhAluno);
+      const min = aposLendario ? 2 : 1;
+      const max = aposLendario ? 4 : 3;
+      if (faixaRank >= min && faixaRank <= max) return DESAFIANTE;
     }
   } else if (rank === true && pontos >= DESAFIANTE_MIN_PA && role === "student") {
     return DESAFIANTE;

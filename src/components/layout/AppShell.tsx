@@ -227,8 +227,6 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
               role={role}
               ultimoDiaAtivo={ultimoDiaAtivo}
               ultimoGapDias={ultimoGapDias}
-              pontosArena={pontosArena}
-              posicaoArena={posicaoArena}
             />
           </header>
         )}
