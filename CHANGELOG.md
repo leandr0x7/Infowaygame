@@ -4,6 +4,16 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-10-13] — Loja: vitrine aberta para todos; compra só para selecionados
+- **O que foi alterado:** `/loja` deixa de mostrar tela cheia de bloqueio — todos veem a vitrine; itens ficam com cadeado/`compraTravada` e botão “Compras ainda não liberadas” quando `area_bloqueada_para('loja')`. Banner no topo da loja. Menu/TopStatsBar e card de ofensiva do Aprender sempre abrem `/loja` (texto “vitrine aberta · compras em breve”). RPC `comprar_item_loja` já rejeita compra se a área estiver bloqueada para o usuário.
+- **Por que foi alterado:** pedido para todos poderem olhar a loja, e só contas liberadas no painel (modo selecionados) poderem comprar.
+- **Impacto no Sistema:** cliente + gate já no banco. Quem está em `areas_app_liberacoes` continua comprando; demais só navegam. Deploy/refresh.
+
+## [2026-10-12] — Tag de marco: tooltip cabe na viewport
+- **O que foi alterado:** `EmblemaMarcoBadge` mede o balão, escolhe lado com espaço e faz clamp nas bordas da tela; ranking/perfil preferem `labelSide="left"`.
+- **Por que foi alterado:** descrição ainda cortava à direita no ranking e no nome do perfil.
+- **Impacto no Sistema:** só cliente. Deploy/refresh.
+
 ## [2026-10-12] — Tag de marco no ranking: tooltip completo (portal)
 - **O que foi alterado:** `EmblemaMarcoBadge` renderiza a descrição via `createPortal` no `body` (posição fixed), sem cortar no `overflow-hidden` da linha do ranking.
 - **Por que foi alterado:** ao clicar na tag no ranking da Arena o texto ficava quebrado/cortado pelo retângulo da linha.

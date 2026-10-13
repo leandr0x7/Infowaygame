@@ -16,7 +16,6 @@ import {
 } from "react-icons/gi";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/Button";
-import { LojaLockedNotice } from "@/components/loja/LojaLockedNotice";
 import { BauRoleta } from "@/components/loja/BauRoleta";
 import { progressoRequisito, requisitoCumprido, rotuloRequisito } from "@/components/loja/LojaPreview";
 import { LojaItemCard, LojaItemSheet, Preco, type EstadoItem } from "@/components/loja/LojaItemCard";
@@ -32,7 +31,7 @@ import {
   type PremioBau,
 } from "@/lib/data/loja";
 import type { LojaItem, LojaItemTipo, LojaPayload, LojaRaridade } from "@/types/database";
-import { Coins } from "@/lib/icons/game";
+import { Coins, Lock } from "@/lib/icons/game";
 import { readPageSession, useMainScrollMemory, writePageSession } from "@/lib/page-session";
 
 let lojaMemo: { at: number; data: LojaPayload } | null = null;
@@ -72,18 +71,16 @@ const NOME_TIPO: Record<Equipavel, string> = {
 const PESO_RARIDADE: Record<LojaRaridade, number> = { lendario: 4, epico: 3, raro: 2, comum: 1 };
 
 export default function LojaPage() {
-  const lojaBloqueada = useAreaBloqueada("loja");
-  if (lojaBloqueada) {
-    return <LojaLockedNotice />;
-  }
-  return <LojaPageContent />;
+  // Todos podem abrir a vitrine; compra só se a área estiver liberada (painel).
+  const compraTravada = useAreaBloqueada("loja");
+  return <LojaPageContent compraTravada={compraTravada} />;
 }
 
 function msgErro(e: unknown, padrao: string) {
   return e && typeof e === "object" && "message" in e ? String((e as { message: string }).message) : padrao;
 }
 
-function LojaPageContent() {
+function LojaPageContent({ compraTravada }: { compraTravada: boolean }) {
   useMainScrollMemory("loja");
   const [tab, setTab] = useState<Tab>(() => {
     const saved = readPageSession<Tab>("loja-tab");
@@ -170,6 +167,7 @@ function LojaPageContent() {
       equipado: possui && equipadoId(item.tipo) === item.id,
       qtd: invMap.get(item.id) ?? 0,
       bloqueado: !!requisito && !requisitoOk && !possui,
+      compraTravada,
       requisito,
       requisitoOk,
       progresso: progressoRequisito(item.requisito, loja?.progresso),
@@ -190,6 +188,11 @@ function LojaPageContent() {
 
   const comprar = (item: LojaItem) =>
     executar(item.id, async () => {
+      if (compraTravada) {
+        throw new Error(
+          "As compras da loja ainda não estão liberadas para a sua conta."
+        );
+      }
       await comprarItemLoja(createClient(), item.id);
       await reload();
       window.dispatchEvent(new Event("profile-stats-changed"));
@@ -268,12 +271,25 @@ function LojaPageContent() {
     const ocupado = busyId === item.id;
     const semMoedas = moedas < item.preco_moedas;
     const botaoComprar = (rotulo = "Comprar") => (
-      <Button fullWidth variant="duolingo" disabled={ocupado || semMoedas || e.bloqueado} onClick={() => void comprar(item)}>
-        {ocupado ? "…" : e.bloqueado ? "Bloqueado: conquiste primeiro" : semMoedas ? `Faltam ${(item.preco_moedas - moedas).toLocaleString("pt-BR")} moedas` : (
-          <span className="inline-flex items-center gap-2">
-            {rotulo} · <Preco valor={item.preco_moedas} className="!text-white" />
-          </span>
-        )}
+      <Button
+        fullWidth
+        variant="duolingo"
+        disabled={ocupado || semMoedas || e.bloqueado || !!e.compraTravada}
+        onClick={() => void comprar(item)}
+      >
+        {ocupado
+          ? "…"
+          : e.compraTravada
+            ? "Compras ainda não liberadas"
+            : e.bloqueado
+              ? "Bloqueado: conquiste primeiro"
+              : semMoedas
+                ? `Faltam ${(item.preco_moedas - moedas).toLocaleString("pt-BR")} moedas`
+                : (
+                  <span className="inline-flex items-center gap-2">
+                    {rotulo} · <Preco valor={item.preco_moedas} className="!text-white" />
+                  </span>
+                )}
       </Button>
     );
 
@@ -337,6 +353,15 @@ function LojaPageContent() {
 
   return (
     <div className="space-y-4 pb-8">
+      {compraTravada && (
+        <div className="flex items-start gap-2 rounded-2xl border border-amber-400/35 bg-amber-400/10 px-3 py-2.5 text-xs font-semibold text-amber-100">
+          <Lock size={16} className="mt-0.5 shrink-0 text-amber-300" />
+          <p>
+            Você pode olhar todos os itens da loja. As compras ainda estão
+            liberadas só para algumas contas — em breve para todo mundo.
+          </p>
+        </div>
+      )}
       {/* Cabeçalho */}
       <div className="flex items-center justify-between gap-3 pt-1">
         <div>

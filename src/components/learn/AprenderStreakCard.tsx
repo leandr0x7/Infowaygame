@@ -91,23 +91,22 @@ export function AprenderStreakCard({
               <p className="mt-0.5 text-[11px] text-sky-400/90">
                 {podeRecuperar
                   ? lojaBloqueada
-                    ? "Recuperação na loja em breve"
+                    ? "Veja a loja — compra de recuperação em breve"
                     : `Você pode recuperar ${ofensivaPerdidaDias} dias na loja`
                   : "Jogue para reacender o foguinho laranja"}
               </p>
             )}
-            {podeRecuperar && !lojaBloqueada && (
+            {podeRecuperar && (
               <Link
                 href="/loja"
-                className="mt-1.5 inline-flex rounded-full bg-yellow-400/15 border border-yellow-400/40 px-2.5 py-1 text-[11px] font-bold text-yellow-300 pointer-events-auto"
+                className={`mt-1.5 inline-flex rounded-full border px-2.5 py-1 text-[11px] font-bold pointer-events-auto ${
+                  lojaBloqueada
+                    ? "bg-surface-border/40 border-surface-border text-muted"
+                    : "bg-yellow-400/15 border-yellow-400/40 text-yellow-300"
+                }`}
               >
-                Recuperar com moedas
+                {lojaBloqueada ? "Ver na loja" : "Recuperar com moedas"}
               </Link>
-            )}
-            {podeRecuperar && lojaBloqueada && (
-              <span className="mt-1.5 inline-flex rounded-full bg-surface-border/40 border border-surface-border px-2.5 py-1 text-[11px] font-bold text-muted pointer-events-none">
-                Loja indisponível
-              </span>
             )}
           </div>
         </div>

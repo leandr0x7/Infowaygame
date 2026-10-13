@@ -183,16 +183,12 @@ export function TopStatsBar({
           </span>
           <Link
             href="/loja"
-            className={`relative inline-flex size-9 shrink-0 items-center justify-center rounded-full border transition-colors ${
-              lojaBloqueada
-                ? "border-surface-border bg-surface-elevated text-muted/70"
-                : "border-yellow-400/40 bg-yellow-400/10 text-yellow-300 hover:bg-yellow-400/20 hover:text-yellow-200"
-            }`}
-            title={lojaBloqueada ? "Loja temporariamente indisponível" : "Loja"}
-            aria-label={lojaBloqueada ? "Loja temporariamente indisponível" : "Abrir loja"}
+            className="relative inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-yellow-400/40 bg-yellow-400/10 text-yellow-300 transition-colors hover:bg-yellow-400/20 hover:text-yellow-200"
+            title={lojaBloqueada ? "Loja: vitrine aberta · compras em breve" : "Loja"}
+            aria-label={lojaBloqueada ? "Abrir loja (compras em breve)" : "Abrir loja"}
           >
             <Store size={18} strokeWidth={2.25} />
-            {lojaBloqueada && <Lock size={10} className="absolute bottom-1 right-1 text-muted" aria-hidden />}
+            {lojaBloqueada && <Lock size={10} className="absolute bottom-1 right-1 text-amber-300" aria-hidden />}
           </Link>
           <PatenteTrigger
             patente={patente}
@@ -304,18 +300,12 @@ export function TopStatsBar({
                   onClick={() => setMenuOpen(false)}
                   className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-colors hover:bg-background"
                 >
-                  <span
-                    className={`relative flex size-9 items-center justify-center rounded-full ${
-                      lojaBloqueada
-                        ? "bg-surface-border text-muted"
-                        : "bg-yellow-400/15 text-yellow-300"
-                    }`}
-                  >
+                  <span className="relative flex size-9 items-center justify-center rounded-full bg-yellow-400/15 text-yellow-300">
                     <Store size={18} />
                     {lojaBloqueada && (
                       <Lock
                         size={10}
-                        className="absolute bottom-1 right-1 text-muted"
+                        className="absolute bottom-1 right-1 text-amber-300"
                       />
                     )}
                   </span>
@@ -323,7 +313,7 @@ export function TopStatsBar({
                     Loja
                     {lojaBloqueada && (
                       <span className="mt-0.5 block text-[11px] font-normal text-muted">
-                        Temporariamente indisponível
+                        Vitrine aberta · compras em breve
                       </span>
                     )}
                   </span>
