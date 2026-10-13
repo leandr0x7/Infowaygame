@@ -195,6 +195,7 @@ function sampleStructures(x: number, s: number, out: GroundHit, haveGround: bool
       out.nz = _normal.z;
     }
     out.fromMesh = true;
+    out.kick = /Kick/.test(st.mesh.name);
     found = true;
   }
   return found;
@@ -207,6 +208,8 @@ export type GroundHit = {
   ny: number;
   nz: number;
   fromMesh: boolean;
+  /** Em cima de uma rampa do mapa (`*_Kick*`) */
+  kick?: boolean;
 };
 
 /** Hit na neve em (x, worldScroll): campo suave + estruturas por cima. */
@@ -234,4 +237,12 @@ export function sampleGroundHit(x: number, worldZ: number): GroundHit {
   if (hit) return hit;
   const y = sampleHeightMesh(x, worldZ);
   return { y, nx: 0, ny: 1, nz: 0, fromMesh: false };
+}
+
+/** Dev: estruturas registradas (rampas/halfpipe) com caixa em espaço de jogo. */
+export function debugStructures() {
+  return structures.map((st) => {
+    const b = st.box ?? new THREE.Box3().setFromObject(st.mesh);
+    return { name: st.mesh.name, x: (b.min.x + b.max.x) / 2, s0: -b.max.z, s1: -b.min.z, h: b.max.y - b.min.y };
+  });
 }

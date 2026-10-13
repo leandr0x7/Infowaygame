@@ -97,6 +97,8 @@ const DEFAULT_CHAR_TRANSFORM: ModelTransform = {
 const RIDER_TRANSFORM: ModelTransform = { scale: 1, rotation: [0, Math.PI / 2, 0], position: [0, 0, 0] };
 
 export const CHARACTERS: CharacterAsset[] = [
+  // Personagem do usuário (FBX) com esqueleto de scripts/rig_personagem_blender.py
+  { id: "rider-explorador", name: "Explorador", skin: "Jaqueta de Montanha", description: "Capacete, óculos e mochila: pronto para qualquer descida.", path: "/models/characters/rider-explorador.glb", transform: RIDER_TRANSFORM, rig: "infoplay", cor: "#8a5a3c" },
   // Riders low-poly gerados por scripts/gen_riders_blender.py (de lado na prancha)
   { id: "rider-byte", name: "Byte", skin: "Robô de Entrada", description: "Robô que lê teclado, mouse e webcam de longe.", path: "/models/characters/rider-byte.glb", transform: RIDER_TRANSFORM, rig: "infoplay", cor: "#06b6d4" },
   { id: "rider-pixel", name: "Pixel", skin: "Capacete Neon", description: "Curvas rápidas, olho nos periféricos.", path: "/models/characters/rider-pixel.glb", transform: RIDER_TRANSFORM, rig: "infoplay", cor: "#f97316" },

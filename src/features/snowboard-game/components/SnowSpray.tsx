@@ -3,37 +3,14 @@
 import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-import { DESCENT_ONLY, MAX_SPEED, SNOW_SPRAY_MUL, VFX_SPRAY_ICE, VFX_SPRAY_POWDER, VFX_SPRAY_SPAWN_CAP, VFX_TRACK_EDGE_CLUMPS, type SnowType } from "../constants";
-import {
-  PARTICLE_WORLD_SCALE,
-  POWDERBLOW_ALPHA,
-  POWDERBLOW_SCALE_START,
-  POWDERBLOW_SCALE_STOP,
-  POWDERBLOW_SPEED,
-  TRAIL_ALPHA,
-  TRAIL_ALPHA_COLOR,
-  TRAIL_ANIMATION_SPEED,
-  TRAIL_BRAKE_MIN_VEL_RATE,
-  TRAIL_BRAKE_VEL_SCALE_A,
-  TRAIL_BRAKE_VEL_SCALE_B,
-  TRAIL_EMIT_DIST,
-  TRAIL_EMIT_SIZE,
-  TRAIL_EMIT_VEL,
-  TRAIL_ENABLED_BREAKING,
-  TRAIL_ENABLED_LANDED,
-  TRAIL_LAND_VEL_SCALE_A,
-  TRAIL_LAND_VEL_SCALE_B,
-  TRAIL_MAX_SIZE,
-  TRAIL_ORIGINAL_SIZE,
-  TRAIL_TURN_POWER,
-  TRAIL_TURBULENCE,
-  TRAIL_VEL_POWER,
-  remapClamp,
-} from "../lib/particles";
 import type { PhysicsRef } from "../useSnowboardPhysics";
 import { softDot } from "../lib/softDot";
 
-type SprayParticle = {
+/** Grãos de pó (pontos) e torrões (pedaços) — pools fixos, sem alocação por frame. */
+const GRAOS = 240;
+const TORROES = 40;
+
+type Particula = {
   x: number;
   y: number;
   z: number;
@@ -41,531 +18,250 @@ type SprayParticle = {
   vy: number;
   vz: number;
   life: number;
-  maxLife: number;
+  max: number;
+  /** Altura da neve onde nasceu: abaixo disso "pousa" e some */
+  chao: number;
   size: number;
 };
 
+const nova = (): Particula => ({ x: 0, y: -1e4, z: 0, vx: 0, vy: 0, vz: 0, life: 0, max: 1, chao: 0, size: 1 });
+
 /**
- * Spray de neve — nasce no contato board↔chão e sobe (Etapa 17).
- * Volume ∝ speed × carve × snowType.
+ * Neve que a prancha empurra — no MUNDO (fica para trás, não anda com o rider).
+ *
+ * A direção é a do deslize lateral da prancha: no carve a borda joga a neve
+ * para fora da curva; no freio (prancha atravessada) a neve vai para a frente,
+ * no sentido em que a prancha está varrendo. Quanto mais ela derrapa, mais
+ * forte e mais alto o leque. Pouso solta um anel de pó.
  */
-function spawnParticle(
-  out: SprayParticle,
-  p: {
-    yaw: number;
-    spray: number;
-    spraySide: number;
-    brake: number;
-    speed: number;
-    lean: number;
-    steer: number;
-    snowType: string;
-  },
-  ice: boolean,
-  speed01: number,
-  turnAmt: number,
-  emitPower: number,
-  landBoost: number
-) {
-  const fx = Math.sin(p.yaw);
-  const fz = -Math.cos(p.yaw);
-  const bx = -fx;
-  const bz = -fz;
-  const side = p.spraySide || 1;
-  const sx = Math.cos(p.yaw) * side;
-  const sz = Math.sin(p.yaw) * side;
-
-  const powdery =
-    p.snowType === "powder" || p.snowType === "off" || p.snowType === "slush";
-
-  // Origem no chão sob a board (contato), depois lateral/traseira
-  const back = TRAIL_EMIT_DIST * 0.55 + Math.random() * 0.14;
-  const underBoard = Math.random() < 0.55;
-  const lateral = underBoard
-    ? (Math.random() - 0.5) * 0.42
-    : (0.16 + Math.random() * 0.38) *
-      (1 + turnAmt * 1.25 + p.brake * 0.55 + p.spray * 0.3) *
-      side;
-
-  out.x = underBoard
-    ? bx * back * 0.35 + sx * Math.abs(lateral) * (Math.random() > 0.5 ? 1 : -1) * 0.5 +
-      (Math.random() - 0.5) * 0.08
-    : bx * back + sx * lateral + (Math.random() - 0.5) * 0.06;
-  // Quase no chão — “sai do piso”
-  out.y = 0.008 + Math.random() * 0.03;
-  out.z = underBoard
-    ? bz * back * 0.35 + sz * Math.abs(lateral) * 0.35 + (Math.random() - 0.5) * 0.08
-    : bz * back + sz * lateral + (Math.random() - 0.5) * 0.06;
-
-  const baseVel = TRAIL_EMIT_VEL * PARTICLE_WORLD_SCALE;
-  const powderVel = POWDERBLOW_SPEED * PARTICLE_WORLD_SCALE * (powdery ? 0.12 : 0.07);
-  const turnKick = 1 + turnAmt * TRAIL_TURN_POWER * 0.35;
-  const brakeKick = TRAIL_ENABLED_BREAKING
-    ? remapClamp(
-        p.brake,
-        0,
-        1,
-        TRAIL_BRAKE_VEL_SCALE_A,
-        TRAIL_BRAKE_VEL_SCALE_B
-      ) *
-      PARTICLE_WORLD_SCALE *
-      0.12 *
-      p.brake
-    : 0;
-  const speedKick = baseVel * (0.35 + emitPower) + powderVel * emitPower;
-  const throwMul = (ice ? 1.15 : powdery ? 1.2 : 1) * (1 + landBoost * 0.5);
-
-  const turb = TRAIL_TURBULENCE * PARTICLE_WORLD_SCALE * 0.02;
-  out.vx =
-    (bx * speedKick + sx * (speedKick * 0.55 + brakeKick) * turnKick) *
-      throwMul +
-    (Math.random() - 0.5) * turb;
-  // Lift do chão: carve/freio levantam mais
-  const groundKick =
-    (0.55 + Math.random() * 1.35) *
-    (0.55 + emitPower + turnAmt * 1.15 + p.brake * 0.85 + (powdery ? 0.35 : 0)) *
-    throwMul *
-    (underBoard ? 1.35 : 1);
-  out.vy = groundKick;
-  out.vz =
-    (bz * speedKick + sz * (speedKick * 0.55 + brakeKick) * turnKick) *
-      throwMul +
-    (Math.random() - 0.5) * turb;
-
-  const sizeBase = remapClamp(
-    speed01,
-    TRAIL_EMIT_SIZE.in0,
-    TRAIL_EMIT_SIZE.in1,
-    TRAIL_EMIT_SIZE.out0,
-    TRAIL_EMIT_SIZE.out1
-  );
-  out.size = Math.min(
-    TRAIL_MAX_SIZE * PARTICLE_WORLD_SCALE,
-    (TRAIL_ORIGINAL_SIZE * 0.45 + sizeBase) *
-      (POWDERBLOW_SCALE_START +
-        (POWDERBLOW_SCALE_STOP - POWDERBLOW_SCALE_START) * Math.random()) *
-      (ice ? 1.1 : powdery ? 1.35 : 1) *
-      (1 + turnAmt * 0.28)
-  );
-
-  out.maxLife =
-    (ice ? 0.5 : powdery ? 0.55 : 0.4) +
-    Math.random() * 0.28 +
-    p.brake * 0.12 +
-    turnAmt * 0.1;
-  out.life = out.maxLife;
-}
-
 export function SnowSpray({ physicsRef }: { physicsRef: PhysicsRef }) {
-  const powderRef = useRef<THREE.Points>(null!);
-  const iceRef = useRef<THREE.InstancedMesh>(null!);
+  const pontos = useRef<THREE.Points>(null!);
+  const pedacos = useRef<THREE.InstancedMesh>(null!);
   const dummy = useMemo(() => new THREE.Object3D(), []);
-  const sizesAttr = useMemo(() => {
-    const arr = new Float32Array(VFX_SPRAY_POWDER);
-    arr.fill(TRAIL_ORIGINAL_SIZE * PARTICLE_WORLD_SCALE);
-    return arr;
-  }, []);
-
-  const powder = useMemo(() => {
-    const list: SprayParticle[] = Array.from(
-      { length: VFX_SPRAY_POWDER },
-      () => ({
-        x: 0,
-        y: -4,
-        z: 0,
-        vx: 0,
-        vy: 0,
-        vz: 0,
-        life: 0,
-        maxLife: 0.4,
-        size: TRAIL_ORIGINAL_SIZE * PARTICLE_WORLD_SCALE,
-      })
-    );
-    const positions = new Float32Array(VFX_SPRAY_POWDER * 3);
-    for (let i = 0; i < VFX_SPRAY_POWDER; i++) positions[i * 3 + 1] = -4;
-    return { list, positions };
-  }, []);
-
-  const ice = useMemo(() => {
-    return Array.from({ length: VFX_SPRAY_ICE }, () => ({
-      x: 0,
-      y: -4,
-      z: 0,
-      vx: 0,
-      vy: 0,
-      vz: 0,
-      life: 0,
-      maxLife: 0.5,
-      size: TRAIL_ORIGINAL_SIZE * PARTICLE_WORLD_SCALE,
-    })) as SprayParticle[];
-  }, []);
-
-  /** Blocos de neve arrancados pela borda: voam, caem e ficam para trás */
-  const clumps = useMemo(() => {
-    return Array.from({ length: VFX_TRACK_EDGE_CLUMPS }, () => ({
-      x: 0,
-      y: -4,
-      z: 0,
-      vx: 0,
-      vy: 0,
-      vz: 0,
-      life: 0,
-      maxLife: 1.2,
-      size: 0.08,
-      side: 1 as -1 | 1,
-    }));
-  }, []);
-  const clumpRef = useRef<THREE.InstancedMesh>(null!);
-  const clumpAcc = useRef(0);
-  /** Último ponto do rider: blocos ficam no mundo, não grudados nele */
-  const clumpAnchor = useRef<{ x: number; y: number; z: number } | null>(null);
-
-  const spawnAcc = useRef(0);
-  const landPulse = useRef(0);
-  const wasAirborne = useRef(false);
+  const graos = useMemo(() => Array.from({ length: GRAOS }, nova), []);
+  const torroes = useMemo(() => Array.from({ length: TORROES }, nova), []);
+  const buf = useMemo(
+    () => ({ pos: new Float32Array(GRAOS * 3).fill(-1e4), cor: new Float32Array(GRAOS * 4) }),
+    []
+  );
+  const prev = useRef<{ x: number; z: number } | null>(null);
+  const acc = useRef(0);
+  const accT = useRef(0);
+  const iG = useRef(0);
+  const iT = useRef(0);
+  const noAr = useRef(0);
+  const accAr = useRef(0);
 
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05);
     const p = physicsRef.current;
-    const speed01 = Math.min(1, p.speed / MAX_SPEED);
-    const onSnow = true; // off-piste também joga pó (Etapa 20)
-    const moving =
-      !p.airborne && !p.grinding && onSnow && Math.abs(p.speed) > 0.4;
+    const z = -p.worldScroll;
 
-    if (TRAIL_ENABLED_LANDED && wasAirborne.current && p.justLanded) {
-      landPulse.current = Math.max(
-        landPulse.current,
-        remapClamp(
-          speed01,
-          0,
-          1,
-          TRAIL_LAND_VEL_SCALE_A,
-          TRAIL_LAND_VEL_SCALE_B
-        )
-      );
+    // Velocidade real no mundo (inclui o deslize de lado); teleporte zera
+    let vx = 0;
+    let vz = 0;
+    if (prev.current) {
+      const dx = p.playerX - prev.current.x;
+      const dz = z - prev.current.z;
+      if (Math.abs(dx) + Math.abs(dz) < 6 && dt > 0) {
+        vx = dx / dt;
+        vz = dz / dt;
+      }
     }
-    wasAirborne.current = p.airborne;
-    landPulse.current = Math.max(0, landPulse.current - dt * 2.2);
+    prev.current = { x: p.playerX, z };
+    const speed = Math.hypot(vx, vz);
 
-    const emitPower = remapClamp(
-      speed01,
-      TRAIL_VEL_POWER.in0,
-      TRAIL_VEL_POWER.in1,
-      TRAIL_VEL_POWER.out0,
-      TRAIL_VEL_POWER.out1
-    );
-    const turnAmt = Math.min(
-      1,
-      Math.abs(p.steer) * 0.55 +
-        Math.abs(p.lean) * 0.85 +
-        Math.abs(p.yawVel) * 0.25 +
-        p.spray * 0.55
-    );
+    // Nariz (f) e direita (r) da prancha no plano
+    const fx = Math.sin(p.yaw);
+    const fz = -Math.cos(p.yaw);
+    const rx = Math.cos(p.yaw);
+    const rz = Math.sin(p.yaw);
+    const vf = vx * fx + vz * fz;
+    const lx = vx - vf * fx;
+    const lz = vz - vf * fz;
+    const lat = Math.hypot(lx, lz);
+    // Para onde a prancha empurra a neve
+    let dX: number;
+    let dZ: number;
+    if (lat > 0.6) {
+      dX = lx / lat;
+      dZ = lz / lat;
+    } else {
+      // Carve limpo: borda joga para fora da curva (yawVel > 0 = curva à direita)
+      const fora = -(Math.sign(p.yawVel) || 1);
+      dX = rx * fora;
+      dZ = rz * fora;
+    }
+    const curva = Math.min(1, (Math.abs(p.yawVel) * speed) / 22);
+    const empurra = lat * 0.9 + curva * 7 + p.brake * speed * 0.55;
 
-    const turnEmit = 1 + turnAmt * Math.min(2.6, TRAIL_TURN_POWER * 0.34);
-    const brakeEmit =
-      TRAIL_ENABLED_BREAKING &&
-      p.brake > 0.15 &&
-      speed01 >= TRAIL_BRAKE_MIN_VEL_RATE
-        ? 1 + p.brake * 1.4
-        : 1;
-    const snowMul =
-      SNOW_SPRAY_MUL[(p.snowType as SnowType) || "packed"] ?? 1;
-    // Volume visual: powder/off joga mais pó; gelo menos partículas (mais chunks)
-    const typeVisual =
-      p.snowType === "powder" || p.snowType === "off"
-        ? 1.55
-        : p.snowType === "slush"
-          ? 1.25
-          : p.snowType === "ice" || p.snowType === "piste_fast"
-            ? 0.65
-            : 1;
-    const glideEmit = moving ? 1.2 : 1;
-    /** Carve forte → mais spray nas bermas do sulco */
-    const carveEdge =
-      moving && turnAmt > 0.22
-        ? 1 + (turnAmt - 0.22) * 2.8 + p.slip * 1.05
-        : 1;
-    // taxa ∝ speed × carve × snowType
-    const powderRate = moving
-      ? Math.min(
-          DESCENT_ONLY ? 64 : 120,
-          (22 + emitPower * 38 + landPulse.current * 24 + p.spray * 12) *
-            turnEmit *
-            brakeEmit *
-            glideEmit *
-            carveEdge *
-            snowMul *
-            typeVisual *
-            (0.55 + speed01 * 0.9)
-        )
-      : landPulse.current > 0.05
-        ? 32 * landPulse.current
-        : 0;
+    const naNeve = !p.airborne && !p.grinding && speed > 0.6;
+    const po = p.snowType === "powder" || p.snowType === "off" || p.snowType === "slush";
+    const gelo = p.snowType === "ice";
+    const tipo = po ? 1.7 : gelo ? 0.55 : 1;
 
-    spawnAcc.current += dt * powderRate;
-    const spawnCap = VFX_SPRAY_SPAWN_CAP;
-    const powderSpawn = Math.min(spawnCap, Math.floor(spawnAcc.current));
-    spawnAcc.current -= powderSpawn;
-
-    const iceOn =
-      moving &&
-      (p.brake > 0.12 ||
-        turnAmt > 0.18 ||
-        p.spray > 0.28 ||
-        p.snowType === "ice" ||
-        p.snowType === "piste_fast" ||
-        p.snowType === "packed");
-    const iceSpawn = iceOn
-      ? Math.min(
-          6,
-          1 +
-            Math.floor(
-              turnAmt * 2.1 +
-                p.brake * 1.5 +
-                speed01 +
-                p.spray * 0.8 +
-                p.slip * 1.2
-            )
-        )
-      : landPulse.current > 0.2
-        ? 1
-        : 0;
-
-    const step = (
-      part: SprayParticle,
-      iceChunk: boolean,
-      budget: { n: number }
-    ) => {
-      if (part.life <= 0) {
-        if ((moving || landPulse.current > 0.05) && budget.n > 0) {
-          spawnParticle(
-            part,
-            p,
-            iceChunk,
-            speed01,
-            turnAmt,
-            emitPower,
-            landPulse.current
-          );
-          budget.n -= 1;
-        }
-        return;
-      }
-      part.life -= dt;
-      // Turbulência residual
-      const tw =
-        Math.sin(part.life * TRAIL_ANIMATION_SPEED + part.x * 4) *
-        TRAIL_TURBULENCE *
-        PARTICLE_WORLD_SCALE *
-        0.0015;
-      part.vy -= (iceChunk ? 16 : 12.5) * dt;
-      part.vx *= Math.exp(-1.1 * dt);
-      part.vz *= Math.exp(-1.1 * dt);
-      part.x += (part.vx + tw) * dt;
-      part.y += part.vy * dt;
-      part.z += (part.vz - tw) * dt;
-      // Cresce até max_size (powderblow scale)
-      const grow =
-        POWDERBLOW_SCALE_START +
-        (POWDERBLOW_SCALE_STOP - POWDERBLOW_SCALE_START) *
-          (1 - part.life / part.maxLife);
-      part.size = Math.min(
-        TRAIL_MAX_SIZE * PARTICLE_WORLD_SCALE * 0.55,
-        part.size * (1 + grow * 0.015)
-      );
-      if (part.y < -0.05 || part.life <= 0) {
-        part.life = 0;
-        part.y = -4;
-      }
+    const solta = (g: Particula, ox: number, oz: number, ux: number, uz: number, forca: number, alto: number) => {
+      const along = (Math.random() - 0.5) * 1.3;
+      g.x = p.playerX + fx * along + ox + (Math.random() - 0.5) * 0.15;
+      g.z = z + fz * along + oz + (Math.random() - 0.5) * 0.15;
+      g.y = p.playerY + 0.04;
+      g.chao = p.playerY - 0.25;
+      const herda = 0.2 + Math.random() * 0.35;
+      const k = forca * (0.45 + Math.random() * 0.75);
+      g.vx = vx * herda + ux * k + (Math.random() - 0.5) * 1.4;
+      g.vz = vz * herda + uz * k + (Math.random() - 0.5) * 1.4;
+      g.vy = alto * (0.6 + Math.random() * 0.9);
+      g.max = g.life = (po ? 0.75 : 0.5) + Math.random() * 0.6;
+      g.size = 0.6 + Math.random() * 0.8;
     };
 
-    if (powderRef.current) {
-      const pos = powderRef.current.geometry.attributes
-        .position as THREE.BufferAttribute;
-      const sizeAttr = powderRef.current.geometry.attributes
-        .size as THREE.BufferAttribute | undefined;
-      const budget = { n: powderSpawn };
-      let anyPowder = false;
-      for (let i = 0; i < powder.list.length; i++) {
-        const part = powder.list[i]!;
-        step(part, false, budget);
-        pos.setXYZ(i, part.x, part.y, part.z);
-        sizesAttr[i] = part.life > 0 ? part.size : 0.001;
-        if (part.life > 0) anyPowder = true;
-      }
-      pos.needsUpdate = true;
-      if (sizeAttr) {
-        sizeAttr.needsUpdate = true;
-      }
-      const mat = powderRef.current.material as THREE.PointsMaterial;
-      const sizeNow = remapClamp(
-        speed01,
-        TRAIL_EMIT_SIZE.in0,
-        TRAIL_EMIT_SIZE.in1,
-        TRAIL_EMIT_SIZE.out0,
-        TRAIL_EMIT_SIZE.out1
-      );
-      mat.size =
-        (TRAIL_ORIGINAL_SIZE * 0.5 + sizeNow) *
-        (1 + turnAmt * 0.35) *
-        PARTICLE_WORLD_SCALE *
-        2.8;
-      mat.opacity =
-        TRAIL_ALPHA *
-        (POWDERBLOW_ALPHA + TRAIL_ALPHA_COLOR) *
-        (moving || anyPowder ? 0.85 + emitPower * 0.15 : 0.08);
-      powderRef.current.visible = moving || anyPowder || landPulse.current > 0;
+    // —— Pó contínuo: rastro leve reto, leque forte no carve/freio ——
+    if (naNeve) acc.current += dt * Math.min(220, (3 + speed * 0.35 + empurra * 9) * tipo);
+    while (acc.current >= 1) {
+      acc.current -= 1;
+      const g = graos[iG.current]!;
+      iG.current = (iG.current + 1) % GRAOS;
+      // Nasce na borda do lado que empurra
+      solta(g, dX * 0.24, dZ * 0.24, dX, dZ, empurra, 1 + empurra * 0.28);
     }
 
-    if (iceRef.current) {
-      const budget = { n: iceSpawn };
-      let any = false;
-      for (let i = 0; i < ice.length; i++) {
-        const part = ice[i]!;
-        step(part, true, budget);
-        if (part.life <= 0) {
-          dummy.position.set(0, -8, 0);
-          dummy.scale.setScalar(0.001);
-        } else {
-          any = true;
-          const t = part.life / part.maxLife;
-          dummy.position.set(part.x, part.y, part.z);
-          dummy.rotation.set(
-            part.life * TRAIL_ANIMATION_SPEED * 0.9,
-            part.life * 6,
-            part.vx
-          );
-          dummy.scale.setScalar(
-            part.size * (0.55 + (1 - t) * 0.35) * (1 + turnAmt * 0.2)
-          );
-        }
-        dummy.updateMatrix();
-        iceRef.current.setMatrixAt(i, dummy.matrix);
-      }
-      iceRef.current.instanceMatrix.needsUpdate = true;
-      iceRef.current.visible = any;
+    // —— Torrões: só quando a borda arranca neve de verdade ——
+    if (naNeve && empurra > 3) accT.current += dt * (empurra - 3) * 2.2 * (gelo ? 1.4 : 1);
+    while (accT.current >= 1) {
+      accT.current -= 1;
+      const t = torroes[iT.current]!;
+      iT.current = (iT.current + 1) % TORROES;
+      solta(t, dX * 0.3, dZ * 0.3, dX, dZ, empurra * 1.1, 1.6 + empurra * 0.3);
+      t.max = t.life = 0.8 + Math.random() * 0.5;
+      t.size = 0.5 + Math.random() * 0.7;
     }
 
-    // Clumps nas bermas — carve/slip alto
-    if (clumpRef.current) {
-      const carveHard = moving && (turnAmt > 0.32 || p.slip > 0.25 || p.brake > 0.35);
-      if (carveHard) {
-        clumpAcc.current += dt * (4 + turnAmt * 10 + p.slip * 6);
+    // —— Decolagem: o lábio solta uma nuvem de neve para trás e para baixo ——
+    if (p.justJumped && speed > 2) {
+      const n = Math.min(40, 14 + Math.round(speed));
+      for (let i = 0; i < n; i++) {
+        const g = graos[iG.current]!;
+        iG.current = (iG.current + 1) % GRAOS;
+        const lado = (Math.random() - 0.5) * 2;
+        solta(g, rx * lado * 0.5, rz * lado * 0.5, -vx / speed + rx * lado * 0.6, -vz / speed + rz * lado * 0.6, 2 + speed * 0.12, 1.1);
+        // Começa com a velocidade do rider (sai junto) e fica para trás
+        g.vx += vx * 0.45;
+        g.vz += vz * 0.45;
       }
-      let toSpawn = Math.min(3, Math.floor(clumpAcc.current));
-      clumpAcc.current -= toSpawn;
-      // Grupo segue o rider: desconta o deslocamento dele (blocos ficam no mundo)
-      const anchor = clumpAnchor.current;
-      const dX = anchor ? p.playerX - anchor.x : 0;
-      const dY = anchor ? p.playerY - anchor.y : 0;
-      const dZ = anchor ? -p.worldScroll - anchor.z : 0;
-      clumpAnchor.current = { x: p.playerX, y: p.playerY, z: -p.worldScroll };
-      const teleported = Math.abs(dX) + Math.abs(dZ) > 8;
+    }
 
-      const fx = Math.sin(p.yaw);
-      const fz = -Math.cos(p.yaw);
-      let anyClump = false;
-      for (let i = 0; i < clumps.length; i++) {
-        const c = clumps[i]!;
-        if (c.life <= 0 && toSpawn > 0 && carveHard) {
-          const side = (Math.random() > 0.5 ? 1 : -1) as -1 | 1;
-          const sx = Math.cos(p.yaw) * side;
-          const sz = Math.sin(p.yaw) * side;
-          const back = 0.15 + Math.random() * 0.35;
-          const lat = 0.28 + turnAmt * 0.35 + Math.random() * 0.2;
-          c.x = -fx * back + sx * lat;
-          c.z = -fz * back + sz * lat;
-          c.y = 0.05;
-          // Arremessado para fora da curva, para cima e um pouco para trás
-          const kick = 2.5 + turnAmt * 4 + p.slip * 3 + Math.random() * 2;
-          c.vx = sx * kick - fx * (1 + Math.random() * 2);
-          c.vz = sz * kick - fz * (1 + Math.random() * 2);
-          c.vy = 2 + Math.random() * 3 + p.brake * 2;
-          // Respingos: pedaços pequenos (o volume vem do pó)
-          c.size = 0.35 + Math.random() * 0.35 + turnAmt * 0.15;
-          c.maxLife = 0.7 + Math.random() * 0.5;
-          c.life = c.maxLife;
-          c.side = side;
-          toSpawn -= 1;
-        }
-        if (c.life > 0 && teleported) c.life = 0;
-        if (c.life > 0) {
-          c.life -= dt;
-          c.vy -= 14 * dt;
-          c.x += c.vx * dt - dX;
-          c.y = Math.max(-0.1, c.y + c.vy * dt - dY);
-          c.z += c.vz * dt - dZ;
-          anyClump = true;
-          const t = c.life / c.maxLife;
-          dummy.position.set(c.x, c.y, c.z);
-          dummy.rotation.set(c.life * 6 * c.side, c.life * 4, c.life * 3);
-          dummy.scale.setScalar(c.size * (0.7 + t * 0.4));
+    // —— No ar: a prancha vai soltando a neve grudada no começo do voo ——
+    noAr.current = p.airborne && !p.grinding ? noAr.current + dt : 0;
+    if (p.airborne && noAr.current < 0.7 && speed > 2) {
+      accAr.current += dt * 45 * (1 - noAr.current / 0.7);
+      while (accAr.current >= 1) {
+        accAr.current -= 1;
+        const g = graos[iG.current]!;
+        iG.current = (iG.current + 1) % GRAOS;
+        solta(g, 0, 0, -vx / speed, -vz / speed, 1, 0.3);
+        g.y = p.playerY + 0.05;
+        g.chao = p.playerY - p.airHeight - 0.1;
+        g.vx += vx * 0.6;
+        g.vz += vz * 0.6;
+      }
+    }
+
+    // —— Pouso: anel de pó para todos os lados ——
+    if (p.justLanded) {
+      const n = Math.min(60, 18 + Math.round(speed * 1.2));
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2 + Math.random() * 0.3;
+        const g = graos[iG.current]!;
+        iG.current = (iG.current + 1) % GRAOS;
+        solta(g, Math.cos(a) * 0.4, Math.sin(a) * 0.4, Math.cos(a), Math.sin(a), 3 + speed * 0.12, 1.4);
+      }
+    }
+
+    const passo = (g: Particula, grav: number, arrasto: number) => {
+      if (g.life <= 0) return false;
+      g.life -= dt;
+      g.vy -= grav * dt;
+      const k = Math.exp(-arrasto * dt);
+      g.vx *= k;
+      g.vz *= k;
+      g.x += g.vx * dt;
+      g.y += g.vy * dt;
+      g.z += g.vz * dt;
+      // Caiu na neve: assenta e some rápido
+      if (g.y < g.chao) {
+        g.y = g.chao;
+        g.vy = 0;
+        g.vx *= 0.5;
+        g.vz *= 0.5;
+        g.life = Math.min(g.life, 0.15);
+      }
+      return g.life > 0;
+    };
+
+    let algum = false;
+    for (let i = 0; i < GRAOS; i++) {
+      const g = graos[i]!;
+      const vivo = passo(g, 7.5, 2.4);
+      buf.pos[i * 3] = g.x;
+      buf.pos[i * 3 + 1] = vivo ? g.y : -1e4;
+      buf.pos[i * 3 + 2] = g.z;
+      const u = vivo ? g.life / g.max : 0;
+      // Entra rápido, some devagar
+      const a = Math.min(1, (1 - u) * 6) * u;
+      buf.cor[i * 4] = 0.96;
+      buf.cor[i * 4 + 1] = 0.98;
+      buf.cor[i * 4 + 2] = 1;
+      buf.cor[i * 4 + 3] = a * 0.85 * Math.min(1, g.size);
+      if (vivo) algum = true;
+    }
+    if (pontos.current) {
+      const geo = pontos.current.geometry;
+      geo.attributes.position!.needsUpdate = true;
+      geo.attributes.color!.needsUpdate = true;
+      pontos.current.visible = algum;
+    }
+
+    if (pedacos.current) {
+      let vis = false;
+      for (let i = 0; i < TORROES; i++) {
+        const t = torroes[i]!;
+        if (passo(t, 13, 0.9)) {
+          vis = true;
+          const u = t.life / t.max;
+          dummy.position.set(t.x, t.y, t.z);
+          dummy.rotation.set(t.life * 7, t.life * 5, t.life * 3);
+          dummy.scale.setScalar(t.size * (0.35 + u * 0.65));
         } else {
-          dummy.position.set(0, -8, 0);
+          dummy.position.set(0, -1e4, 0);
           dummy.scale.setScalar(0.001);
         }
         dummy.updateMatrix();
-        clumpRef.current.setMatrixAt(i, dummy.matrix);
+        pedacos.current.setMatrixAt(i, dummy.matrix);
       }
-      clumpRef.current.instanceMatrix.needsUpdate = true;
-      clumpRef.current.visible = anyClump;
+      pedacos.current.instanceMatrix.needsUpdate = true;
+      pedacos.current.visible = vis;
     }
   });
 
   return (
-    <group position={[0, 0.04, 0]}>
-      <points ref={powderRef} visible={false} frustumCulled={false}>
+    <group>
+      <points ref={pontos} visible={false} frustumCulled={false}>
         <bufferGeometry>
-          <bufferAttribute
-            attach="attributes-position"
-            args={[powder.positions, 3]}
-          />
-          <bufferAttribute attach="attributes-size" args={[sizesAttr, 1]} />
+          <bufferAttribute attach="attributes-position" args={[buf.pos, 3]} />
+          <bufferAttribute attach="attributes-color" args={[buf.cor, 4]} />
         </bufferGeometry>
         <pointsMaterial
-          color="#f4fbff"
-          size={TRAIL_ORIGINAL_SIZE * 1.6}
+          vertexColors
+          size={0.55}
           map={softDot()}
           transparent
-          opacity={TRAIL_ALPHA * POWDERBLOW_ALPHA}
           depthWrite={false}
           sizeAttenuation
         />
       </points>
-      <instancedMesh
-        ref={iceRef}
-        args={[undefined, undefined, VFX_SPRAY_ICE]}
-        visible={false}
-        frustumCulled={false}
-      >
-        <dodecahedronGeometry args={[0.16, 0]} />
-        <meshStandardMaterial
-          color="#d7eefc"
-          roughness={0.35}
-          metalness={0.08}
-          flatShading
-          transparent
-          opacity={0.9}
-        />
-      </instancedMesh>
-      <instancedMesh
-        ref={clumpRef}
-        args={[undefined, undefined, VFX_TRACK_EDGE_CLUMPS]}
-        visible={false}
-        frustumCulled={false}
-      >
-        {/* Torrões de neve arrancados pela borda */}
-        <dodecahedronGeometry args={[0.3, 0]} />
-        <meshStandardMaterial
-          color="#eef6fc"
-          roughness={0.92}
-          metalness={0.02}
-          flatShading
-          transparent
-          opacity={0.88}
-          depthWrite={false}
-        />
+      <instancedMesh ref={pedacos} args={[undefined, undefined, TORROES]} visible={false} frustumCulled={false}>
+        <dodecahedronGeometry args={[0.13, 0]} />
+        <meshStandardMaterial color="#eef6fc" roughness={0.9} flatShading />
       </instancedMesh>
     </group>
   );

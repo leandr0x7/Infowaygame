@@ -8,6 +8,7 @@ import { PickupPopups } from "./PickupPopups";
 import { RideHUD } from "./RideHUD";
 import { MissionHUD } from "./MissionHUD";
 import { ScreenSplash } from "./ScreenSplash";
+import { TrickToast } from "./TrickToast";
 
 /**
  * HUD mínimo do modo explorar — Sair + marco + mapa + teleférico.
@@ -32,6 +33,7 @@ export function ExploreHUD() {
   return (
     <div className="pointer-events-none absolute inset-0 z-20">
       <PickupPopups />
+      {status === "PLAYING" && <TrickToast />}
       {status === "PLAYING" && <ScreenSplash />}
       {status === "PLAYING" && <MissionHUD />}
       {soterrado && status === "PLAYING" && (

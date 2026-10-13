@@ -4,9 +4,6 @@ import { useCallback, useEffect, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import {
   AIR_ROT_DAMP,
-  BOTH_BUTTONS_JUMP_CHARGE,
-  BOTH_JUMP_WINDOW_MS,
-  FLIP_RATE,
   FLOW_GAIN_PER_SEC,
   FLOW_MAX,
   GRIND_MIN_SPEED,
@@ -19,19 +16,7 @@ import {
   PLAYER_GROUND_OFFSET,
   PLAYER_LEAN_MAX,
   PLAYER_SLOPE_TILT_MAX,
-  SHIMMY_ACCEL,
-  SHIMMY_ENERGY_DECAY,
-  SHIMMY_SEEK_LATERAL,
-  SHIMMY_ENERGY_MAX,
-  SHIMMY_ENERGY_STEP,
-  SHIMMY_WINDOW_MS,
   STOP_SPEED,
-  POP_CHARGE_MIN,
-  POP_CHARGE_RATE,
-  POP_CROUCH,
-  POP_FORWARD_FRAC,
-  POP_IMPULSE_MAX,
-  POP_IMPULSE_MIN,
   SKID_STEER_THRESH,
   SNOW_FLOW_MUL,
   SNOW_GRIP_MUL,
@@ -52,7 +37,6 @@ import {
   sampleBank,
   sampleGrindRail,
   sampleHalfpipeEnvelope,
-  sampleHeightFast,
   sampleNormal,
   sampleRampBoost,
   sampleSnowType,
@@ -71,14 +55,23 @@ import {
   AIR_SPIN_RATE,
   BRAKE_TURN_RATE,
   boardMisalign,
+  FLIP_SPEED,
+  flipMisalign,
+  flipTurns,
+  HOP_VY,
+  isFlick,
   kickVy,
   landingGrade,
+  nextTurn,
+  PUSH_BELOW_SPEED,
+  PUSH_SPEED,
   shouldTakeOff,
   spinDegrees,
+  spinToAlign,
   trickBonus,
+  trickName,
 } from "./lib/airDynamics";
-import { emitSplash, sfx } from "./lib/fxBus";
-import { emitPickupPopup } from "./components/PickupPopups";
+import { emitSplash, emitTrick, sfx } from "./lib/fxBus";
 import { useSnowboardProgress } from "./useSnowboardProgress";
 import {
   AIR_DRAG_K,
@@ -123,8 +116,8 @@ export interface PhysicsSnapshot {
   flip: number;
   /** Roll trick (cork) */
   cork: number;
-  /** 0…1 carga do ollie */
-  popCharge: number;
+  /** 0…1 segurando a prancha no ar (grab) */
+  grab: number;
   tuck: boolean;
   trickLabel: string | null;
   landingGrade: LandingGrade | null;
@@ -178,7 +171,7 @@ function blankSnap(): PhysicsSnapshot {
     spin: 0,
     flip: 0,
     cork: 0,
-    popCharge: 0,
+    grab: 0,
     tuck: false,
     trickLabel: null,
     landingGrade: null,
@@ -220,9 +213,7 @@ export function useSnowboardPhysics(enabled: boolean) {
   const vy = useRef(0);
   const cooldown = useRef(0);
   const spinVel = useRef(0);
-  const flipVel = useRef(0);
   const corkVel = useRef(0);
-  const popCharging = useRef(false);
   const airSpins = useRef(0);
   const airTime = useRef(0);
   const airTravel = useRef(0);
@@ -238,16 +229,22 @@ export function useSnowboardPhysics(enabled: boolean) {
   const prevGroundY = useRef<number | null>(null);
   /** Giro acumulado no ar (rad) para pontuar 180/360. */
   const airSpinTotal = useRef(0);
+  /** Mortal: para onde o corpo vai girar (múltiplo de 2π); p.flip persegue. */
+  const flipGoal = useRef(0);
+  /** Tempo segurando a prancha neste salto (s). */
+  const grabSec = useRef(0);
+  /** Nome da manobra já mostrado neste salto (só reemite se mudar). */
+  const liveTrick = useRef("");
+  /** Esq+Dir seguradas há quanto tempo (s) — passou de 0.12 s vira freio. */
+  const bothHeld = useRef(0);
+  /** Último apertar/soltar de cada lado (ms) — detecta a tremida. */
+  const toques = useRef({ left: { down: 0, up: 0 }, right: { down: 0, up: 0 } });
+  /** Em cima de uma rampa do mapa no último frame no chão. */
+  const onKick = useRef(false);
   /** Borda do freio forte (respingo na tela só na entrada do hockey stop). */
   const brakeHigh = useRef(false);
   const grindLenAcc = useRef(0);
   const elapsedAcc = useRef(0);
-  const lastShimmySide = useRef<"left" | "right" | null>(null);
-  const lastShimmyAt = useRef(0);
-  const bothJumpLatch = useRef(false);
-  const shimmyEnergy = useRef(0);
-  const leftPressAt = useRef(0);
-  const rightPressAt = useRef(0);
   const setPhysicsDisplay = useSnowboardState((s) => s.setPhysicsDisplay);
   const grantBonusRaw = useSnowboardState((s) => s.grantBonus);
   const grantBonus = useCallback(
@@ -259,12 +256,15 @@ export function useSnowboardPhysics(enabled: boolean) {
   );
   const status = useSnowboardState((s) => s.status);
 
+  /**
+   * Pulinho: só empurra para cima (mais a subida do chão, se houver).
+   * Não cria velocidade para a frente — o pulo antigo somava um "empurrão"
+   * horizontal do nada, o que não faz sentido físico.
+   */
   const doPop = useCallback(
-    (charge: number, label = "Ollie!") => {
+    (label = "Ollie!") => {
       const p = snap.current;
       if ((p.airborne && !p.grinding) || status !== "PLAYING") return;
-      const c = Math.max(POP_CHARGE_MIN, Math.min(1, charge));
-      const impulse = POP_IMPULSE_MIN + (POP_IMPULSE_MAX - POP_IMPULSE_MIN) * c;
       const grindBoost = p.grinding ? 1.15 : 1;
       if (p.grinding) {
         p.grinding = false;
@@ -276,20 +276,14 @@ export function useSnowboardPhysics(enabled: boolean) {
       p.justLanded = false;
       p.landingGrade = null;
       const saltoMul = 1 + useSnowboardProgress.getState().melhorias.salto * 0.08;
-      vy.current =
-        Math.max(0, groundVy.current) +
-        impulse * (0.85 + (Math.abs(p.speed) / MAX_SPEED) * 0.4) * grindBoost * saltoMul;
+      vy.current = Math.max(0, groundVy.current) + HOP_VY * grindBoost * saltoMul;
       airSpinTotal.current = 0;
-      // Cancela derrapagem: no ar o deslocamento segue só o nariz da prancha
+      p.flip = 0;
+      flipGoal.current = 0;
+      grabSec.current = 0;
+      liveTrick.current = "";
       lateralVel.current = 0;
-      // Empurrão horizontal na direção que a prancha aponta (yaw)
-      const noseDir = Math.abs(p.speed) > 0.2 ? Math.sign(p.speed) : 1;
-      const forwardBoost = impulse * POP_FORWARD_FRAC * grindBoost;
-      p.speed =
-        noseDir *
-        Math.max(Math.abs(p.speed) + forwardBoost * 0.35, forwardBoost);
       p.airHeight = 0.06;
-      p.popCharge = 0;
       p.compression = 0;
       airSpins.current = 0;
       airTime.current = 0;
@@ -297,82 +291,66 @@ export function useSnowboardPhysics(enabled: boolean) {
       if (!p.trickLabel || p.trickLabel === "Ollie!") p.trickLabel = label;
       trickTimer.current = 0.85;
       cooldown.current = MANEUVER_COOLDOWN;
-      grantBonus(Math.round(8 + c * 10), { buildCombo: false });
+      grantBonus(12, { buildCombo: false });
     },
     [grantBonus, status]
   );
 
-  /** Esq/Dir: sozinho vira; os dois juntos = pulo; alternar = rebolada (impulso). */
+  /**
+   * Tremida: arrastou rápido para um lado e para o outro → a prancha
+   * desgruda e dá um pulinho. Devagar, também empurra para sair do plano.
+   */
+  const tremida = useCallback(() => {
+    const p = snap.current;
+    if (p.airborne || cooldown.current > 0) return;
+    if (Math.abs(p.speed) < PUSH_BELOW_SPEED) {
+      const dir = Math.sign(p.speed) || 1;
+      p.speed = dir * Math.min(PUSH_BELOW_SPEED, Math.abs(p.speed) + PUSH_SPEED);
+    }
+    doPop("Ollie!");
+  }, [doPop]);
+
+  /**
+   * Esq/Dir: segurar um lado vira; os dois seguros = freio (no ar = grab);
+   * toque curto num lado e logo no outro = tremida (pulinho).
+   */
   const applySteer = useCallback(
     (side: "left" | "right", down: boolean) => {
       const k = keys.current;
+      const now = performance.now();
+      const t = toques.current;
+      const outro = side === "left" ? "right" : "left";
+      const o = t[outro];
+      const outroSegurando = outro === "left" ? k.left : k.right;
       if (down) {
-        const now = performance.now();
-        if (side === "left") {
-          k.left = true;
-          leftPressAt.current = now;
-        } else {
-          k.right = true;
-          rightPressAt.current = now;
+        if (side === "left") k.left = true;
+        else k.right = true;
+        t[side].down = now;
+        // Toque curto do outro lado já solto, e logo este = tremida
+        if (!outroSegurando && o.down > 0 && isFlick((o.up - o.down) / 1000, (now - o.up) / 1000)) {
+          o.down = 0; // não encadeia outra tremida com o mesmo toque
+          tremida();
         }
-
-        if (k.left && k.right) {
-          const syncGap = Math.abs(leftPressAt.current - rightPressAt.current);
-          if (syncGap <= BOTH_JUMP_WINDOW_MS && !bothJumpLatch.current) {
-            bothJumpLatch.current = true;
-            popCharging.current = false;
-            const charge = Math.max(
-              BOTH_BUTTONS_JUMP_CHARGE,
-              snap.current.popCharge || BOTH_BUTTONS_JUMP_CHARGE
-            );
-            doPop(charge, "Ollie!");
-            snap.current.popCharge = 0;
-            return;
-          }
-          // Sobreposição na rebolada: ainda conta impulso se alternou de lado
-          if (
-            lastShimmySide.current &&
-            lastShimmySide.current !== side &&
-            now - lastShimmyAt.current < SHIMMY_WINDOW_MS
-          ) {
-            shimmyEnergy.current = Math.min(
-              SHIMMY_ENERGY_MAX,
-              shimmyEnergy.current + SHIMMY_ENERGY_STEP
-            );
-            if (!snap.current.airborne && !snap.current.grinding) {
-              snap.current.trickLabel = "Rebolada!";
-              trickTimer.current = 0.4;
-            }
-          }
-          lastShimmySide.current = side;
-          lastShimmyAt.current = now;
-          return;
-        }
-
-        if (
-          lastShimmySide.current &&
-          lastShimmySide.current !== side &&
-          now - lastShimmyAt.current < SHIMMY_WINDOW_MS
-        ) {
-          shimmyEnergy.current = Math.min(
-            SHIMMY_ENERGY_MAX,
-            shimmyEnergy.current + SHIMMY_ENERGY_STEP
-          );
-          if (!snap.current.airborne && !snap.current.grinding) {
-            snap.current.trickLabel = "Rebolada!";
-            trickTimer.current = 0.4;
-          }
-        }
-        lastShimmySide.current = side;
-        lastShimmyAt.current = now;
         return;
       }
-
       if (side === "left") k.left = false;
       else k.right = false;
-      if (!k.left || !k.right) bothJumpLatch.current = false;
+      t[side].up = now;
+      // Dedos "rolados": soltou este (toque curto) logo depois de apertar o
+      // outro. Os dois apertados JUNTOS (< 60 ms) não contam — isso é freio.
+      const meu = t[side];
+      if (
+        outroSegurando &&
+        meu.down > 0 &&
+        o.down - meu.down > 60 &&
+        now - o.down < 250 &&
+        isFlick((now - meu.down) / 1000, -(now - o.down) / 1000)
+      ) {
+        meu.down = 0;
+        tremida();
+      }
     },
-    [doPop]
+    [tremida]
   );
 
   const triggerManeuver = useCallback(
@@ -380,15 +358,9 @@ export function useSnowboardPhysics(enabled: boolean) {
       if (!enabled || status !== "PLAYING") return;
       const p = snap.current;
 
-      if (id === "jump") {
-        if (p.airborne) return;
-        popCharging.current = true;
-        return;
-      }
-      if (id === "jump_tap") {
-        if (p.airborne) return;
-        popCharging.current = false;
-        doPop(0.55, "Ollie!");
+      // Espaço (teclado) = o mesmo pulinho da tremida
+      if (id === "jump" || id === "jump_tap") {
+        tremida();
         return;
       }
       if (id === "brake") {
@@ -407,36 +379,46 @@ export function useSnowboardPhysics(enabled: boolean) {
       if (id === "spin_left") {
         keys.current.spinL = true;
         if (!p.airborne && p.airHeight < 0.05 && cooldown.current <= 0) {
-          doPop(0.35, "Spin ←");
+          doPop("Spin ←");
         }
         return;
       }
       if (id === "spin_right") {
         keys.current.spinR = true;
         if (!p.airborne && p.airHeight < 0.05 && cooldown.current <= 0) {
-          doPop(0.35, "Spin →");
+          doPop("Spin →");
         }
         return;
       }
-      if (id === "flip_front") {
-        keys.current.up = true;
-        if (!p.airborne && cooldown.current <= 0) doPop(0.4, "Flip!");
+      // Arrastar no chão para baixo = freio; no ar = frontflip
+      if (id === "swipe_down" && !p.airborne) {
+        keys.current.brake = true;
         return;
       }
-      if (id === "flip_back") {
-        keys.current.down = true;
-        if (!p.airborne && cooldown.current <= 0) doPop(0.4, "Flip!");
+      // Cada comando enfileira uma volta inteira (dois seguidos = duplo)
+      if (id === "flip_front" || id === "flip_back" || id === "swipe_down") {
+        const dir = id === "flip_back" ? -1 : 1;
+        if (!p.airborne) {
+          if (cooldown.current > 0) return;
+          doPop(dir > 0 ? "Frontflip!" : "Backflip!");
+        }
+        const base =
+          dir > 0 ? Math.max(flipGoal.current, p.flip) : Math.min(flipGoal.current, p.flip);
+        flipGoal.current = nextTurn(base, dir);
         return;
       }
 
+      // Shift: no chão agacha (tuck); no ar segura a prancha (grab)
       if (id === "tuck") {
         keys.current.tuck = true;
         p.tuck = true;
-        p.trickLabel = "Tuck";
-        trickTimer.current = 0.4;
+        if (!p.airborne) {
+          p.trickLabel = "Tuck";
+          trickTimer.current = 0.4;
+        }
       }
     },
-    [enabled, status, doPop, applySteer]
+    [enabled, status, doPop, tremida, applySteer]
   );
 
   const releaseManeuver = useCallback(
@@ -450,20 +432,9 @@ export function useSnowboardPhysics(enabled: boolean) {
       if (id === "steer_right") applySteer("right", false);
       if (id === "spin_left") keys.current.spinL = false;
       if (id === "spin_right") keys.current.spinR = false;
-      if (id === "flip_front") keys.current.up = false;
-      if (id === "flip_back") keys.current.down = false;
-      if (id === "jump") {
-        if (popCharging.current && !snap.current.airborne) {
-          const charge = Math.max(snap.current.popCharge, POP_CHARGE_MIN);
-          popCharging.current = false;
-          doPop(charge);
-        } else {
-          popCharging.current = false;
-          snap.current.popCharge = 0;
-        }
-      }
+      if (id === "swipe_down") keys.current.brake = false;
     },
-    [doPop, applySteer]
+    [applySteer]
   );
 
   useEffect(() => {
@@ -532,9 +503,7 @@ export function useSnowboardPhysics(enabled: boolean) {
       vy.current = 0;
       cooldown.current = 0;
       spinVel.current = 0;
-      flipVel.current = 0;
       corkVel.current = 0;
-      popCharging.current = false;
       airSpins.current = 0;
       airTime.current = 0;
       airTravel.current = 0;
@@ -543,10 +512,11 @@ export function useSnowboardPhysics(enabled: boolean) {
       lateralVel.current = 0;
       vel.current = { x: 0, s: INITIAL_SPEED };
       lastSpeed.current = INITIAL_SPEED;
-      shimmyEnergy.current = 0;
-      bothJumpLatch.current = false;
-      lastShimmySide.current = null;
-      lastShimmyAt.current = 0;
+      bothHeld.current = 0;
+      toques.current = { left: { down: 0, up: 0 }, right: { down: 0, up: 0 } };
+      flipGoal.current = 0;
+      grabSec.current = 0;
+      liveTrick.current = "";
       keys.current.tuck = false;
       keys.current.brake = false;
       keys.current.left = false;
@@ -603,23 +573,17 @@ export function useSnowboardPhysics(enabled: boolean) {
       }
     }
 
-    // —— Pop charge (segurar) ——
-    if (popCharging.current && !p.airborne) {
-      p.popCharge = Math.min(1, p.popCharge + POP_CHARGE_RATE * dt);
-      p.compression = Math.max(p.compression, p.popCharge * POP_CROUCH);
-      if (p.popCharge >= 1) {
-        popCharging.current = false;
-        doPop(1, "Max Pop!");
-      }
-    } else if (!p.airborne && p.popCharge > 0 && !popCharging.current) {
-      p.popCharge = Math.max(0, p.popCharge - dt * 3);
-    }
+    // Esq+Dir seguradas = freio (como no vídeo de referência). Os 0.12 s
+    // evitam frear no instante em que os dedos se cruzam numa tremida.
+    const both = keys.current.left && keys.current.right;
+    bothHeld.current = both ? bothHeld.current + dt : 0;
 
     // —— Input suave ——
     let steerInput = 0;
     if (keys.current.left) steerInput -= 1;
     if (keys.current.right) steerInput += 1;
-    const pullBrake = keys.current.brake && !p.airborne && !p.grinding;
+    const pullBrake =
+      (keys.current.brake || bothHeld.current > 0.12) && !p.airborne && !p.grinding;
     // No ar: ← → (e Q/E) giram a prancha — 180°, 360°…
     if (p.airborne) {
       if (keys.current.spinL) steerInput = -1;
@@ -638,6 +602,11 @@ export function useSnowboardPhysics(enabled: boolean) {
     let targetYawVel = p.airborne
       ? p.steer * AIR_SPIN_RATE
       : p.steer * turnMax * (1 + mel.controle * 0.06);
+    // No ar sem girar: a prancha se acerta sozinha (de frente ou de costas) para o pouso
+    if (p.airborne && steerInput === 0 && airTime.current > 0.12 && vAbs > 1) {
+      const fix = spinToAlign(p.yaw, Math.atan2(v.x, v.s));
+      targetYawVel += Math.max(-AIR_SPIN_RATE * 0.5, Math.min(AIR_SPIN_RATE * 0.5, fix * 5));
+    }
     // Freio = hockey stop: a prancha atravessa o movimento (pro lado mais perto)
     if (pullBrake && vAbs > 2) {
       const head = Math.atan2(v.x, v.s);
@@ -651,24 +620,43 @@ export function useSnowboardPhysics(enabled: boolean) {
     p.yaw = wrapPi(p.yaw + p.yawVel * dt);
 
     // —— Rotação 3 eixos (ar) ——
+    // Grab: os dois lados (toque) ou Shift seguros no ar
+    const grabbing =
+      p.airborne &&
+      !p.grinding &&
+      ((keys.current.left && keys.current.right) || keys.current.tuck);
+    p.grab += ((grabbing ? 1 : 0) - p.grab) * Math.min(1, 12 * dt);
     if (p.airborne) {
-      if (keys.current.up) flipVel.current = FLIP_RATE;
-      else if (keys.current.down) flipVel.current = -FLIP_RATE;
+      if (grabbing) grabSec.current += dt;
+      // Mortal: segurar ↑/↓ continua girando; ao soltar completa a volta
+      if (keys.current.up) {
+        flipGoal.current = Math.max(flipGoal.current, nextTurn(p.flip, 1));
+      } else if (keys.current.down) {
+        flipGoal.current = Math.min(flipGoal.current, nextTurn(p.flip, -1));
+      }
+      const fd = flipGoal.current - p.flip;
+      p.flip += Math.max(-FLIP_SPEED * dt, Math.min(FLIP_SPEED * dt, fd));
 
       p.spin += spinVel.current * dt;
-      p.flip += flipVel.current * dt;
       p.cork += corkVel.current * dt;
       airSpins.current = Math.max(airSpins.current, Math.abs(p.spin) / (Math.PI * 2));
 
       spinVel.current *= Math.exp(-AIR_ROT_DAMP * dt);
-      flipVel.current *= Math.exp(-AIR_ROT_DAMP * dt);
       corkVel.current *= Math.exp(-(AIR_ROT_DAMP + 0.15) * dt);
 
       if (!keys.current.spinL && !keys.current.spinR && Math.abs(spinVel.current) < 0.08) {
         spinVel.current = 0;
       }
-      if (!keys.current.up && !keys.current.down && Math.abs(flipVel.current) < 0.08) {
-        flipVel.current = 0;
+
+      // Nome ao vivo (só voltas já completas)
+      const live = trickName(
+        Math.floor(Math.abs(airSpinTotal.current) / Math.PI) * 180,
+        Math.trunc(p.flip / (Math.PI * 2)) * Math.PI * 2,
+        grabSec.current
+      );
+      if (live !== liveTrick.current) {
+        liveTrick.current = live;
+        if (live) emitTrick({ name: live, points: 0, grade: "live" });
       }
     } else {
       // No solo: amortece tricks para zero
@@ -676,7 +664,6 @@ export function useSnowboardPhysics(enabled: boolean) {
       p.flip *= Math.exp(-5 * dt);
       p.cork *= Math.exp(-5 * dt);
       spinVel.current *= Math.exp(-8 * dt);
-      flipVel.current *= Math.exp(-8 * dt);
       corkVel.current *= Math.exp(-8 * dt);
     }
 
@@ -689,6 +676,8 @@ export function useSnowboardPhysics(enabled: boolean) {
       RESORT_MAP_GLB && !p.airborne && !p.grinding
         ? sampleGroundHit(p.playerX, p.worldScroll)
         : null;
+    if (meshHit) onKick.current = meshHit.kick === true;
+    else if (p.grinding) onKick.current = false;
     const nBlend = p.airborne ? 0.06 : p.grinding ? 0.25 : Math.min(1, 14 * dt);
     const flat = p.airborne || p.grinding;
     // Heightmap Z → Three.js Z (hmZ = −threeZ ⇒ flip nz)
@@ -782,23 +771,6 @@ export function useSnowboardPhysics(enabled: boolean) {
     if (brakingHard && !brakeHigh.current) emitSplash(0.35 + (speedAbs / MAX_SPEED) * 0.5);
     brakeHigh.current = brakingHard;
 
-    let shimmyPush = 0;
-    if (!p.airborne && !p.grinding && shimmyEnergy.current > 0.04) {
-      const e = shimmyEnergy.current;
-      const hL = sampleHeightFast(p.playerX - 2.8, p.worldScroll);
-      const hR = sampleHeightFast(p.playerX + 2.8, p.worldScroll);
-      const seek = hL < hR - 0.12 ? -1 : hR < hL - 0.12 ? 1 : 0;
-      lateralVel.current += seek * e * SHIMMY_SEEK_LATERAL * dt;
-      // Rebolada empurra no nariz — só ajuda devagar (sair do plano / subir)
-      shimmyPush = speedAbs < 12 ? e * SHIMMY_ACCEL * 1.2 : 0;
-    }
-    if (shimmyEnergy.current > 0) {
-      shimmyEnergy.current = Math.max(
-        0,
-        shimmyEnergy.current - SHIMMY_ENERGY_DECAY * dt
-      );
-    }
-
     if (!p.airborne && !p.grinding) {
       // Gravidade projetada no plano (normal em espaço Three; scroll = −z)
       const gx = SLOPE_GRAVITY * p.normalY * p.normalX;
@@ -814,7 +786,7 @@ export function useSnowboardPhysics(enabled: boolean) {
             (pullBrake ? BRAKE_DECEL : 0) +
             hockey * HOCKEY_DECEL,
           drag: AIR_DRAG_K * (p.tuck ? TUCK_DRAG_MUL : 1) * (1 - mel.velocidade * 0.06),
-          push: shimmyPush,
+          push: 0,
         },
         dt
       );
@@ -951,6 +923,10 @@ export function useSnowboardPhysics(enabled: boolean) {
           vy.current = Math.min(0, groundVy.current);
           airTime.current = 0;
           airSpinTotal.current = 0;
+          p.flip = 0;
+          flipGoal.current = 0;
+          grabSec.current = 0;
+          liveTrick.current = "";
         }
       }
     }
@@ -1035,6 +1011,10 @@ export function useSnowboardPhysics(enabled: boolean) {
       vy.current = vy0;
       airTime.current = 0;
       airSpinTotal.current = 0;
+      p.flip = 0;
+      flipGoal.current = 0;
+      grabSec.current = 0;
+      liveTrick.current = "";
       if (label) {
         p.trickLabel = label;
         trickTimer.current = 0.7;
@@ -1060,16 +1040,14 @@ export function useSnowboardPhysics(enabled: boolean) {
 
     const pitchTarget = p.airborne
       ? 0.05
-      : (p.tuck ? 0.14 : 0.02) - p.speed * 0.003 + p.popCharge * 0.2;
+      : (p.tuck ? 0.14 : 0.02) - p.speed * 0.003;
     p.pitch += (pitchTarget - p.pitch) * Math.min(1, 6 * dt);
     p.pitch = Math.max(
       -PLAYER_SLOPE_TILT_MAX,
       Math.min(PLAYER_SLOPE_TILT_MAX, p.pitch)
     );
 
-    if (!popCharging.current) {
-      p.compression = Math.max(0, p.compression - dt * 2.8);
-    }
+    p.compression = Math.max(0, p.compression - dt * 2.8);
     if (!p.airborne && p.brake > 0.4 && p.speed > 3) {
       p.compression = Math.max(p.compression, 0.1 + p.brake * 0.16);
     }
@@ -1081,13 +1059,20 @@ export function useSnowboardPhysics(enabled: boolean) {
         : Math.max(-30, Math.min(30, (groundY - prevGroundY.current) / dt));
     prevGroundY.current = groundY;
 
-    // Crista/lábio: o chão "foge" mais rápido que a gravidade → voa
+    // Crista/lábio: o chão "foge" mais rápido que a gravidade → voa.
+    // Saindo de uma rampa do mapa, o lábio joga para cima (a rampa em si quase
+    // não sobe em relação à encosta: sem isso o rider só "caía do degrau").
     if (
       !p.airborne &&
       !p.grinding &&
       shouldTakeOff(p.playerY, groundVy.current, groundY, dt, p.speed)
     ) {
-      launch(groundVy.current, null);
+      if (onKick.current && Math.abs(p.speed) > 8) {
+        launch(kickVy(p.speed, groundVy.current, 1 + mel.salto * 0.08), "Rampa!");
+        sfx.salto();
+      } else {
+        launch(groundVy.current, null);
+      }
     }
 
     if (p.airborne) {
@@ -1100,17 +1085,17 @@ export function useSnowboardPhysics(enabled: boolean) {
       if (p.playerY <= groundY) {
         const mis = boardMisalign(p.yaw, Math.atan2(v.x, v.s));
         const impact = Math.max(0, gVyNow - vy.current);
-        const grade = landingGrade(mis, impact);
+        // Mortal incompleto (de cabeça pra baixo/de lado) também derruba
+        const grade = landingGrade(mis, impact, flipMisalign(p.flip));
         const spinDeg = spinDegrees(airSpinTotal.current);
-        const bonus = trickBonus(airTime.current, spinDeg, grade);
+        const flips = grade === "slam" ? 0 : flipTurns(p.flip);
+        const name = trickName(spinDeg, p.flip, grabSec.current);
+        const bonus = trickBonus(airTime.current, spinDeg, grade, flips, grabSec.current);
         const label =
           grade === "slam"
             ? "Caiu!"
-            : spinDeg >= 180
-              ? `${spinDeg}!`
-              : airTime.current >= 0.6
-                ? `Salto ${airTime.current.toFixed(1)}s`
-                : null;
+            : name ||
+              (airTime.current >= 0.6 ? `Salto ${airTime.current.toFixed(1)}s` : null);
 
         p.landingGrade = grade === "clean" ? "clean" : grade === "shaky" ? "shaky" : "slam";
         p.justLanded = true;
@@ -1119,11 +1104,10 @@ export function useSnowboardPhysics(enabled: boolean) {
         p.playerY = groundY;
         vy.current = 0;
         groundVy.current = gVyNow;
-        flipVel.current = 0;
         corkVel.current = 0;
+        // Sobra do mortal volta a zero no chão (pouso limpo ≈ 0; queda = tombo)
         p.flip = wrapPi(p.flip);
         p.cork = wrapPi(p.cork);
-        if (Math.abs(p.flip) > Math.PI * 0.5) p.flip = wrapPi(p.flip - Math.PI);
         if (Math.abs(p.cork) > Math.PI * 0.5) p.cork = wrapPi(p.cork - Math.PI);
 
         // Joelho absorve o pouso; queda trava a prancha
@@ -1143,9 +1127,15 @@ export function useSnowboardPhysics(enabled: boolean) {
         if (impact > 7 || grade === "slam") emitSplash(impact / 18 + (grade === "slam" ? 0.5 : 0));
         if (bonus > 0) {
           useSnowboardState.setState((st) => ({ score: st.score + bonus }));
-          emitPickupPopup({ sx: 0.5, sy: 0.46, xp: bonus, label: label ?? "Salto" });
+        }
+        if (label && (bonus > 0 || grade === "slam")) {
+          emitTrick({ name: label, points: bonus, grade });
+          if (grade === "clean" && name) sfx.manobra();
         }
         airSpinTotal.current = 0;
+        flipGoal.current = 0;
+        grabSec.current = 0;
+        liveTrick.current = "";
         airTime.current = 0;
         airTravel.current = 0;
         keys.current.up = false;
@@ -1153,13 +1143,10 @@ export function useSnowboardPhysics(enabled: boolean) {
       }
     } else {
       groundVy.current += (gVyNow - groundVy.current) * Math.min(1, 20 * dt);
-      // Snap firme no solo (evita afundar na largada / após pouso)
-      const settle = groundY - p.compression * 0.12;
-      if (Math.abs(settle - p.playerY) > 0.45) {
-        p.playerY = settle;
-      } else {
-        p.playerY += (settle - p.playerY) * Math.min(1, 22 * dt);
-      }
+      // Colado na neve: o chão já é suave (bicúbico) e o agachamento já decai
+      // suave. Seguir com atraso deixava o rider ~0.2 acima na descida e o
+      // detector de crista lia isso como "chão fugindo" → pulinhos a cada 4 m.
+      p.playerY = groundY - p.compression * 0.12;
       p.airHeight = 0;
     }
 
@@ -1219,9 +1206,7 @@ export function useSnowboardPhysics(enabled: boolean) {
     vy.current = 0;
     cooldown.current = 0;
     spinVel.current = 0;
-    flipVel.current = 0;
     corkVel.current = 0;
-    popCharging.current = false;
     airSpins.current = 0;
     airTime.current = 0;
     airTravel.current = 0;
@@ -1230,6 +1215,9 @@ export function useSnowboardPhysics(enabled: boolean) {
     vel.current = { x: 0, s: INITIAL_SPEED };
     lastSpeed.current = INITIAL_SPEED;
     grindLenAcc.current = 0;
+    flipGoal.current = 0;
+    grabSec.current = 0;
+    liveTrick.current = "";
     keys.current.tuck = false;
     keys.current.brake = false;
   }, []);

@@ -26,8 +26,15 @@ import bmesh
 import bpy
 from mathutils import noise, Vector
 
+import sys
+
+sys.dont_write_bytecode = True  # sem __pycache__ em scripts/
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import infoice_kit as K  # noqa: E402  (assets: rocha, lago, chalé, gente, carro…)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT_DIR = os.path.join(ROOT, "public", "models", "environment", "glacier")
+# ICE_MAP_OUT: gera em outra pasta (comparar antes de sobrescrever o do jogo)
+OUT_DIR = os.environ.get("ICE_MAP_OUT") or os.path.join(ROOT, "public", "models", "environment", "glacier")
 GLB = os.path.join(OUT_DIR, "descida-longa.glb")
 BLEND = os.path.join(OUT_DIR, "Descida_Longa.blend")
 
@@ -46,7 +53,8 @@ SLOPE = [
     (0.00, 6), (0.025, 7), (0.04, 18), (0.11, 21), (0.13, 27), (0.21, 25),
     (0.23, 12), (0.29, 13), (0.31, 30), (0.37, 31), (0.39, 8), (0.43, 8),
     (0.45, 16), (0.53, 15), (0.55, 23), (0.65, 21), (0.67, 17), (0.75, 18),
-    (0.77, 26), (0.85, 24), (0.87, 12), (0.92, 10), (0.94, 3), (1.00, 2),
+    # Vila em ~5°: a prancha atravessa a vila deslizando devagar até a chegada
+    (0.77, 26), (0.85, 24), (0.87, 12), (0.92, 10), (0.94, 5.5), (1.00, 4.6),
 ]
 
 
@@ -161,8 +169,38 @@ def road_at(x, s):
     return best
 
 
+# Lago congelado no respiro (Blender X=−80 → jogo +80): bacia plana sob o gelo
+LAKE_X, LAKE_S, LAKE_R, LAKE_SEED = -80.0, RUN_LEN * 0.41, 24.0, 3.0
+LAKE_Z = raw_height(LAKE_X, LAKE_S)
+
+
+def lake_w(x, s):
+    """Peso 0..1 da bacia do lago (1 dentro da margem, some em 14 u)."""
+    dx, dy = x - LAKE_X, LAKE_S - s
+    d = math.hypot(dx, dy)
+    if d > LAKE_R * 1.45 + 16:
+        return 0.0
+    rim = K.lago_raio(math.atan2(dy, dx), LAKE_R, LAKE_SEED) + 1.0
+    return 1.0 if d < rim else 1 - smooth01((d - rim) / 14)
+
+
+# Cabana na floresta: clareira ao lado da trilha (Blender +X = esquerda da tela)
+CABANA_X, CABANA_S = 90.0, RUN_LEN * 0.262
+# Platôs (corta/aterra a encosta de ~12° sob a cabana e o laguinho)
+TERRACOS = [(CABANA_X, CABANA_S, 7.5), (CABANA_X + 4, CABANA_S + 16, 7.0)]
+TERRACO_Z = [raw_height(x, s) for x, s, _ in TERRACOS]
+
+
 def height(x, s):
     h = raw_height(x, s)
+    lw = lake_w(x, s)
+    if lw > 0:
+        h += (LAKE_Z - 0.12 - h) * lw
+    for (cx, cs, r), zt in zip(TERRACOS, TERRACO_Z):
+        d = math.hypot(x - cx, s - cs)
+        if d < r + 9:
+            w = 1.0 if d < r else 1 - smooth01((d - r) / 9)
+            h += (zt - h) * w
     for sr in LOMBADAS:
         h += 1.7 * math.exp(-((s - sr) / 5.5) ** 2) * (0.75 + 0.25 * noise.noise(Vector((x / 30, sr, 2.0))))
     w, lvl, _ = road_at(x, s)
@@ -348,15 +386,11 @@ def rock(x, s, r):
     g = tile_for(s)
     z = height(x, s) - r * 0.35
     y = -s
-    n = 7
     rot = random.random() * 6.28
-    mid = ring(x, y, z + r * 0.45, r, n, rot)
-    low = ring(x, y, z, r * 0.8, n, rot + 0.3)
-    top = (x + random.uniform(-0.3, 0.3) * r, y, z + r * random.uniform(0.9, 1.3))
-    for i in range(n):
-        j = (i + 1) % n
-        g.face([low[i], low[j], mid[j], mid[i]], ROCK_D)
-        g.face([mid[i], mid[j], top], ROCK if i % 3 else SNOW)
+    random.uniform(-0.3, 0.3)  # sorteio do gerador antigo: mantém a sequência do mapa
+    alto = r * random.uniform(0.9, 1.3)
+    K.rocha(g, x, y, z, r, alto, seed=x * 0.37 + s * 0.11, n=7, rings=3, yaw=rot,
+            ledges=False, snow_min=0.45)
     colliders.append(["Rock", x, y, round(r * 0.9, 2), round(r * 1.2, 1)])
 
 
@@ -375,8 +409,34 @@ CAVE_X, CAVE_S = 50.0, (1570.0, 1690.0)
 RAILS = [(-5.0, 2925.0, 22.0), (5.0, 2965.0, 22.0), (0.0, 3012.0, 26.0)]
 
 
+# Paredões de rocha nas encostas do vale: (x0, s0, x1, s1, altura, lado).
+# lado: −1 = frente à direita de quem vai de p0→p1 (ver infoice_kit.paredao).
+PAREDOES = [
+    (150, 170, 158, 250, 26, -1),
+    (-150, 820, -162, 905, 30, 1),
+    (152, 960, 160, 1040, 34, -1),
+    (LAKE_X - 46, LAKE_S - 45, LAKE_X - 52, LAKE_S + 40, 30, 1),
+    (-152, 1760, -158, 1850, 28, 1),
+    (148, 2280, 156, 2370, 32, -1),
+    (-150, 2980, -160, 3070, 24, 1),
+]
+
+
+def perto_paredao(x, s, folga=12.0):
+    for x0, s0, x1, s1, _, _ in PAREDOES:
+        dx, ds = x1 - x0, s1 - s0
+        u = max(0.0, min(1.0, ((x - x0) * dx + (s - s0) * ds) / (dx * dx + ds * ds)))
+        if math.hypot(x - (x0 + dx * u), s - (s0 + ds * u)) < folga:
+            return True
+    return False
+
+
 def zona_livre(x, s):
-    """Sem árvores/pedras: caverna, penhasco, halfpipe e linha de trilhos."""
+    """Sem árvores/pedras: caverna, penhasco, halfpipe, trilhos, lago e paredões."""
+    if lake_w(x, s) > 0.05 or perto_paredao(x, s):
+        return True
+    if math.hypot(x - CABANA_X, s - CABANA_S - 6) < 20:
+        return True  # clareira da cabana
     if CAVE_S[0] - 30 < s < CAVE_S[1] + 20 and abs(x - CAVE_X) < 14:
         return True
     if CLIFF_S - 50 < s < CLIFF_S + 70 and CLIFF_X[0] - 8 < x < CLIFF_X[1] + 8:
@@ -438,17 +498,72 @@ for i, s in enumerate(range(60, int(RUN_LEN * 0.93), 45)):
         z = height(x, s)
         prism(tile_for(s), x, -s, z, z + 2.3, 0.09, 4, POLE_A if side < 0 else POLE_B)
 
-# Lago congelado no respiro (visual)
-LAKE_X, LAKE_S = -80.0, RUN_LEN * 0.41
-g = tile_for(LAKE_S)
-rim = ring(LAKE_X, -LAKE_S, 0, 34, 16)
-zl = min(height(px, -py) for px, py, _ in rim) + 0.25
-g.face([(px, py, zl) for px, py, _ in rim], hexc("#bfe3f5"))
+# Lago congelado: gelo + ilhota + gente patinando + cabine e mesa na margem
+
+
+def hfun(x, y):
+    return height(x, -y)
+
+
+gl = tile_for(LAKE_S)
+K.lago(gl, LAKE_X, -LAKE_S, LAKE_Z, LAKE_R, seed=LAKE_SEED)
+colliders.append(["Rock", round(LAKE_X - LAKE_R * 0.18, 2), round(-LAKE_S + LAKE_R * 0.12, 2),
+                  round(LAKE_R * 0.2, 2), 4])
+for k in range(9):
+    a = K.KIT.uniform(0, 6.28)
+    d = K.KIT.uniform(0.3, 0.7) * LAKE_R
+    K.pessoa(gl, LAKE_X + math.cos(a) * d, -LAKE_S + math.sin(a) * d, LAKE_Z,
+             yaw=K.KIT.uniform(0, 6.28), pose=K.KIT.choice(("em_pe", "acenando", "em_pe")))
+cx_, cs_ = LAKE_X + 31, LAKE_S - 14
+K.cabine(gl, cx_, -cs_, height(cx_, cs_), yaw=math.pi / 2)
+colliders.append(["Ticket", cx_, -cs_, 2.0, 3.5])
+K.mesa_guarda_sol(gl, cx_ - 2, -(cs_ + 6), height(cx_ - 2, cs_ + 6))
+K.multidao(gl, cx_ - 4, -(cs_ + 3), hfun, 6, 5)
+
+# Paredões de rocha crespa nas encostas (colisor a cada ~9 u)
+for i, (x0, s0, x1, s1, alt, lado) in enumerate(PAREDOES):
+    K.paredao(tile_for((s0 + s1) / 2), x0, -s0, x1, -s1, hfun, alt, prof=8.0, seed=21 + i * 7, lado=lado)
+    n = max(1, int(math.hypot(x1 - x0, s1 - s0) / 9))
+    for k in range(n + 1):
+        u = k / n
+        colliders.append(["Cliff", round(x0 + (x1 - x0) * u, 2), round(-(s0 + (s1 - s0) * u), 2), 5.0, alt])
+
+# ---- Cabana na floresta: fogueira com gente sentada, lenha, trenó e laguinho
+gc = tile_for(CABANA_S)
+zc = TERRACO_Z[0]
+K.cabana(gc, CABANA_X, -CABANA_S, zc, yaw=-math.pi / 2)  # porta para a trilha
+colliders.append(["Cabin", CABANA_X, -CABANA_S, 4.5, 5])
+K.lenha(gc, CABANA_X + 1.5, -(CABANA_S + 4.6), zc)
+K.treno(gc, CABANA_X - 5.2, -(CABANA_S - 3.2), zc, yaw=0.4)
+fx, fs_ = CABANA_X - 8.5, CABANA_S + 1.5
+K.fogueira(gc, fx, -fs_, height(fx, fs_))
+colliders.append(["Rock", fx, -fs_, 1.1, 1.5])
+for k in range(3):
+    a = 0.6 + k * 2.1
+    bx, bs = fx + math.cos(a) * 2.6, fs_ + math.sin(a) * 2.6
+    K.banco_tora(gc, bx, -bs, height(bx, bs), yaw=-a + math.pi / 2)
+    for o in (-0.55, 0.55):
+        px = bx + math.cos(a + math.pi / 2) * o
+        ps_ = bs + math.sin(a + math.pi / 2) * o
+        # Sentados de frente para o fogo
+        K.pessoa(gc, px + math.cos(a) * 0.35, -(ps_ + math.sin(a) * 0.35), height(px, ps_),
+                 yaw=-a - math.pi / 2, pose="sentado")
+K.multidao(gc, fx - 1, -(fs_ - 5), hfun, 3, 2.5, poses=("em_pe", "acenando"))
+K.lago(gc, CABANA_X + 4, -(CABANA_S + 16), TERRACO_Z[1] + 0.05, 5.5, seed=7.0, ilha=False)
+for k in range(2):
+    K.pessoa(gc, CABANA_X + 3 + k * 2, -(CABANA_S + 15 + k), TERRACO_Z[1] + 0.05,
+             yaw=k * 2.0, pose="acenando" if k else "em_pe")
+K.poste(gc, CABANA_X - 13, -(CABANA_S - 6), height(CABANA_X - 13, CABANA_S - 6))
+
+# Rocha aparente sob o lábio do PENHASCO (o salto passa por cima)
+K.paredao(tile_for(CLIFF_S), CLIFF_X[0] + 2, -(CLIFF_S + 4), CLIFF_X[1] - 2, -(CLIFF_S + 4),
+          hfun, 7.5, prof=2.5, seed=31, lado=-1)
 
 # Largada: abrigo + arco
 SHELTER = hexc("#8b5a3c")
 ROOF_R = hexc("#c2410c")
-box(tile_for(12), 22, -12, height(22, 12) - 0.3, 7, 5, 3.2, SHELTER, roof=ROOF_R)
+K.chale(tile_for(12), 22, -12, height(22, 12) - 0.3, w=8, d=6, andares=1, yaw=math.pi / 2,
+        parede=SHELTER, varanda=False)
 colliders.append(["Shelter", 22, -12, 4.2, 5])
 
 
@@ -467,7 +582,7 @@ def arch(s, color_a, color_b):
 
 
 arch(26, hexc("#22c55e"), hexc("#f8fafc"))  # LARGADA
-FINISH_T = 0.92
+FINISH_T = 0.988  # depois da vila: dá para atravessar a vila antes de acabar
 arch(RUN_LEN * FINISH_T, hexc("#ef4444"), hexc("#f8fafc"))  # CHEGADA
 
 # Vila na base
@@ -480,13 +595,29 @@ for i in range(16):
     if abs(x + 45) < 14:
         x += 22 * side  # longe da linha do lift
     w, d, hgt = random.uniform(6, 10), random.uniform(5, 8), random.uniform(3.5, 5)
-    box(tile_for(s), x, -s, height(x, s) - 0.4, w, d, hgt,
-        random.choice(WALLS), roof=random.choice(ROOFS), yaw=random.uniform(-0.3, 0.3))
+    random.choice(WALLS), random.choice(ROOFS)  # sorteios antigos (sequência)
+    jit = random.uniform(-0.3, 0.3)
+    # Frente (porta) virada para a pista
+    K.chale(tile_for(s), x, -s, height(x, s) - 0.3, w=w + 1, d=d + 0.5,
+            andares=1 if hgt < 4.3 else 2, yaw=(-math.pi / 2 if x > 0 else math.pi / 2) + jit)
     colliders.append(["Chalet", x, -s, round(max(w, d) * 0.6, 2), hgt + 2])
+    if i % 3 == 0:
+        rx = x - (1 if x > 0 else -1) * (d / 2 + 2.5)
+        K.rack(tile_for(s), rx, -(s + w * 0.3), height(rx, s + w * 0.3), yaw=math.pi / 2)
 # Lodge
 LS = RUN_LEN * 0.965
-box(tile_for(LS), 60, -LS, height(60, LS) - 0.5, 22, 12, 7, hexc("#78350f"), roof=hexc("#7f1d1d"))
+# Lodge: chalé grande de 3 andares com terraço, guarda-sóis e gente
+K.chale(tile_for(LS), 60, -LS, height(60, LS) - 0.3, w=22, d=12, andares=3, yaw=-math.pi / 2,
+        parede=hexc("#e9dcc4"))
 colliders.append(["Lodge", 60, -LS, 11, 11])
+for k, (dx, ds) in enumerate(((-12, -8), (-14, 0), (-12, 8), (-18, -4), (-18, 5))):
+    K.mesa_guarda_sol(tile_for(LS), 60 + dx, -(LS + ds), height(60 + dx, LS + ds), yaw=k * 0.7)
+    colliders.append(["Bench", 60 + dx, -(LS + ds), 1.8, 3])
+K.multidao(tile_for(LS), 44, -LS, hfun, 38, 13)
+K.rack(tile_for(LS), 47, -(LS - 12), height(47, LS - 12), yaw=0.2)
+K.rack(tile_for(LS), 47, -(LS + 12), height(47, LS + 12), yaw=-0.2)
+# Gente esperando na largada
+K.multidao(tile_for(30), 12, -32, hfun, 12, 7, poses=("esqui", "prancha", "em_pe", "acenando"))
 
 # Teleférico (Blender X=−45 → jogo +45): base → cume
 LIFT_X = -45.0
@@ -512,7 +643,8 @@ for (sa, za), (sb, zb) in zip(tops, tops[1:]):
         z = za + (zb - za) * u - 3.2
         box(g, LIFT_X + (2.6 if u < 0.5 else -2.6), -s, z, 1.6, 1.6, 2, GONDOLA)
 base_s = RUN_LEN * 0.958
-box(tile_for(base_s), LIFT_X, -base_s, height(LIFT_X, base_s) - 0.4, 12, 9, 5, hexc("#475569"), roof=hexc("#0f172a"))
+K.chale(tile_for(base_s), LIFT_X, -base_s, height(LIFT_X, base_s) - 0.3, w=12, d=9, andares=2,
+        yaw=math.pi / 2, parede=hexc("#5b6b80"))
 colliders.append(["Lodge", LIFT_X, -base_s, 6, 8])
 
 # ---- pontos de itens (a missão escolhe o que aparece em cada um)
@@ -815,15 +947,7 @@ CAR_COLORS = [hexc(c) for c in ("#dc2626", "#2563eb", "#16a34a", "#f59e0b", "#f8
 
 
 def carro(x, s, cor, yaw=0.0):
-    g = tile_for(s)
-    z = height(x, s)
-    box(g, x, -s, z + 0.35, 4.2, 1.9, 0.75, cor, yaw=yaw)
-    box(g, x - 0.2 * math.cos(yaw), -s - 0.2 * math.sin(yaw), z + 1.1, 2.3, 1.7, 0.65, hexc("#cbd5e1"), yaw=yaw)
-    for dx in (-1.3, 1.3):
-        for dy in (-0.95, 0.95):
-            wx = x + dx * math.cos(yaw) - dy * math.sin(yaw)
-            wy = -s + dx * math.sin(yaw) + dy * math.cos(yaw)
-            prism(g, wx, wy, z, z + 0.7, 0.36, 6, hexc("#111827"))
+    K.carro(tile_for(s), x, -s, height(x, s), yaw=yaw, cor=cor)
     colliders.append(["Car", x, -s, 2.3, 2])
 
 
@@ -833,6 +957,15 @@ for k in range(9):
     if abs(xc - LIFT_X) < 10:
         xc += 12
     carro(xc, ROAD_S + side * 7.5, CAR_COLORS[k % len(CAR_COLORS)], yaw=0.0)
+# Estacionamento ao lado da vila: duas fileiras de peruas
+for fila, sp in enumerate((ROAD_S + 15, ROAD_S + 22)):
+    for k in range(14):
+        xp = 118 + k * 3.4
+        carro(xp, sp, K.CARS[(k * 3 + fila) % len(K.CARS)], yaw=math.pi / 2 if fila else -math.pi / 2)
+K.cerca(tile_for(ROAD_S), [(114, -(ROAD_S + 11)), (170, -(ROAD_S + 11))], hfun)
+for xk in range(-170, 175, 26):
+    if abs(xk - LIFT_X) > 6:
+        K.poste(tile_for(ROAD_S), xk, -(ROAD_S - 5.6), height(xk, ROAD_S - 5.6))
 # Limpa-neve laranja
 box(tile_for(ROAD_S), -110, -(ROAD_S - 7.5), height(-110, ROAD_S - 7.5) + 0.4, 5.5, 2.4, 2.2, hexc("#ea580c"))
 box(tile_for(ROAD_S), -113.6, -(ROAD_S - 7.5), height(-113.6, ROAD_S - 7.5) + 0.2, 0.4, 3.4, 1.2, hexc("#facc15"))
@@ -884,6 +1017,7 @@ placa(-28, PIPE_S[0] - 25, "HALFPIPE", hexc("#7c3aed"))
 placa(24, CLIFF_S - 45, "PENHASCO", hexc("#b91c1c"), seta=1)
 placa(-22, 2890, "TRILHOS", hexc("#ca8a04"))
 placa(36, RUN_LEN * TRILHA_T[0] - 15, "TRILHA", hexc("#15803d"), seta=1)
+placa(40, CABANA_S - 45, "CABANA", hexc("#8a5a3c"), seta=1)
 placa(-26, PARK_S - 25, "PARK", hexc("#7c3aed"))
 placa(-30, RUN_LEN * 0.94, "VILA", hexc("#b45309"))
 

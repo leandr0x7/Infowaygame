@@ -14,6 +14,7 @@ import type { RootState } from "@react-three/fiber";
 import * as THREE from "three";
 import {
   sampleGroundSurfaceY,
+  debugStructures,
   terrainMeshCount,
 } from "../lib/terrainRaycast";
 import { mapGrindRailCount } from "../lib/mapGrindRails";
@@ -46,7 +47,7 @@ import { Player } from "./Player";
 import { ProceduralSlope } from "./ProceduralSlope";
 import { RouteMarkers } from "./RouteMarkers";
 import { LiftRide } from "./LiftRide";
-import { ExploreNpcs } from "./ExploreNpcs";
+import { PistaRiders } from "./PistaRiders";
 import { CarveTrail } from "./CarveTrail";
 import { ItemField } from "./ItemField";
 import { MissionDirector } from "./MissionDirector";
@@ -100,6 +101,7 @@ function DebugProbe({ physicsRef }: { physicsRef: PhysicsRef }) {
       __INFO_ICE_SPOTS?: () => unknown;
     };
     w.__INFO_ICE_P = () => physicsRef.current;
+    (w as unknown as { __INFO_ICE_SCENE?: () => THREE.Scene }).__INFO_ICE_SCENE = () => scene;
     // Avança quadros com dt fixo (painel oculto não roda rAF)
     w.__INFO_ICE_STEP = (frames, dt = 1 / 60, onFrame) => {
       const st = get();
@@ -111,6 +113,7 @@ function DebugProbe({ physicsRef }: { physicsRef: PhysicsRef }) {
     };
     w.__INFO_ICE_GROUND = (x: number, scroll: number) => sampleGroundHit(x, scroll);
     w.__INFO_ICE_SPOTS = () => getMapSpots().map((s, i) => ({ i, ...s, item: useMissionState.getState().spotItens[i] }));
+    (w as unknown as { __INFO_ICE_KICKERS?: () => unknown }).__INFO_ICE_KICKERS = () => debugStructures();
     w.__INFO_ICE_MISSION = () => {
       const m = useMissionState.getState();
       return { faseIdx: m.faseIdx, fases: m.fases.map((f) => [f.tipo, Math.round(f.inicio), Math.round(f.fim)]), progresso: m.progresso, pergunta: m.pergunta, portoes: m.portoes, pegos: Object.keys(m.pegos).map(Number) };
@@ -295,7 +298,11 @@ function GameScene({ shadows }: { shadows: boolean }) {
       <RouteMarkers physicsRef={snap} playing={inWorld} />
       <LiftRide physicsRef={snap} />
       {RESORT_MAP_GLB ? (
-        <ExploreNpcs physicsRef={snap} playing={inWorld} />
+        <GltfErrorBoundary label="PistaRiders">
+          <Suspense fallback={null}>
+            <PistaRiders physicsRef={snap} playing={riding} />
+          </Suspense>
+        </GltfErrorBoundary>
       ) : null}
       <GltfErrorBoundary label="Player">
         <Suspense fallback={null}>

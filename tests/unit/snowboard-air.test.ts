@@ -2,11 +2,18 @@ import { describe, expect, it } from "vitest";
 import {
   AIR_G,
   boardMisalign,
+  flipMisalign,
+  flipTurns,
+  HOP_VY,
+  isFlick,
   kickVy,
   landingGrade,
+  nextTurn,
   shouldTakeOff,
   spinDegrees,
+  spinToAlign,
   trickBonus,
+  trickName,
 } from "@/features/snowboard-game/lib/airDynamics";
 
 describe("voo da prancha", () => {
@@ -43,5 +50,38 @@ describe("voo da prancha", () => {
     expect(trickBonus(1, 360, "clean")).toBeGreaterThan(trickBonus(1, 0, "clean"));
     expect(trickBonus(1.5, 720, "slam")).toBe(0);
     expect(trickBonus(0.3, 0, "clean")).toBe(0);
+  });
+
+  it("mortal: conta voltas, pouso torto cai, próxima volta e nome", () => {
+    const TAU = Math.PI * 2;
+    expect(flipTurns(-TAU * 1.05)).toBe(1);
+    expect(flipTurns(TAU * 0.3)).toBe(0);
+    expect(landingGrade(0, 5, flipMisalign(TAU * 0.98))).toBe("clean");
+    expect(landingGrade(0, 5, flipMisalign(TAU * 0.5))).toBe("slam");
+    expect(nextTurn(0, 1)).toBeCloseTo(TAU);
+    expect(nextTurn(TAU, 1)).toBeCloseTo(2 * TAU);
+    expect(nextTurn(TAU * 0.99, 1)).toBeCloseTo(TAU);
+    expect(nextTurn(0, -1)).toBeCloseTo(-TAU);
+    expect(trickName(360, -TAU, 0.5)).toBe("Backflip + 360 + Grab");
+    expect(trickName(0, 2 * TAU, 0)).toBe("Duplo Frontflip");
+    expect(trickName(0, 0, 0.1)).toBe("");
+    // Misturar manobras vale mais que a soma simples
+    expect(trickBonus(1, 360, "clean", 1, 0.5)).toBeGreaterThan(trickBonus(1, 360, "clean") + 60 + 15);
+  });
+
+  it("tremida: toque curto e logo o outro lado = pulinho; curva segurada não", () => {
+    expect(isFlick(0.15, 0.08)).toBe(true);
+    expect(isFlick(0.2, -0.05)).toBe(true); // sobrepôs os dedos
+    expect(isFlick(0.7, 0.04)).toBe(false); // curva normal do vídeo (L 0.66 s → R)
+    expect(isFlick(0.15, 0.6)).toBe(false); // demorou para trocar
+    // Pulinho só para cima: ~0.65 s no ar
+    expect((2 * HOP_VY) / AIR_G).toBeGreaterThan(0.5);
+    expect((2 * HOP_VY) / AIR_G).toBeLessThan(0.9);
+  });
+
+  it("giro que falta para pousar alinhado (frente ou costas)", () => {
+    expect(spinToAlign(0.2, 0)).toBeCloseTo(-0.2);
+    expect(spinToAlign(Math.PI - 0.1, 0)).toBeCloseTo(0.1);
+    expect(Math.abs(spinToAlign(1.3, 0))).toBeLessThanOrEqual(Math.PI / 2);
   });
 });

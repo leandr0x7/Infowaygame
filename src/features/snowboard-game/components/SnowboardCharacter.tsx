@@ -208,6 +208,8 @@ export type PoseDrive = {
   /** giro da prancha (rad/s) e tuck — pose dos riders infoplay */
   turn?: number;
   tuck?: boolean;
+  /** 0…1 segurando a prancha no ar */
+  grab?: number;
   lobbyAnim?: { kind: LobbyAnimKind; phase: number };
 };
 
@@ -477,6 +479,7 @@ export function SnowboardCharacter({
               compression: drive?.compression ?? 0,
               speed01: drive?.speed01 ?? 0,
               tuck: drive?.tuck ?? false,
+              grab: drive?.grab ?? 0,
               t: softT.current,
             });
       rig.apply(pose);

@@ -26,6 +26,9 @@ import {
 } from "./SnowboardCharacter";
 import { SnowSpray } from "./SnowSpray";
 
+/** Altura do pivô do mortal (meio do corpo de um rider de 1.45). */
+const FLIP_PIVOT_Y = 0.7;
+
 /** Intro loja (chars com clips): passos → para → vira → tchau → esqui no gelo */
 const INTRO_STEP_COUNT = 6;
 const INTRO_STEP_SEC = 0.32;
@@ -88,64 +91,6 @@ interface PlayerProps {
   playing?: boolean;
 }
 
-function JumpBurst({ physicsRef }: { physicsRef: PhysicsRef }) {
-  const points = useRef<Points>(null!);
-  const life = useRef(0);
-  const count = 36;
-  const positions = useRef(new Float32Array(count * 3));
-
-  useFrame((_, delta) => {
-    const p = physicsRef.current;
-    if (p.justJumped) {
-      life.current = 0.45;
-      for (let i = 0; i < count; i++) {
-        positions.current[i * 3] = (Math.random() - 0.5) * 0.6;
-        positions.current[i * 3 + 1] = Math.random() * 0.3;
-        positions.current[i * 3 + 2] = (Math.random() - 0.5) * 0.6;
-      }
-    }
-    if (life.current <= 0) {
-      if (points.current) points.current.visible = false;
-      return;
-    }
-    life.current -= delta;
-    if (!points.current) return;
-    points.current.visible = true;
-    const attr = points.current.geometry.attributes.position as THREE.BufferAttribute;
-    for (let i = 0; i < count; i++) {
-      positions.current[i * 3]! *= 1.02;
-      positions.current[i * 3 + 1]! += delta * 2.5;
-      positions.current[i * 3 + 2]! *= 1.02;
-      attr.setXYZ(
-        i,
-        positions.current[i * 3]!,
-        positions.current[i * 3 + 1]!,
-        positions.current[i * 3 + 2]!
-      );
-    }
-    attr.needsUpdate = true;
-  });
-
-  return (
-    <points ref={points} visible={false}>
-      <bufferGeometry>
-        <bufferAttribute
-          attach="attributes-position"
-          args={[positions.current, 3]}
-        />
-      </bufferGeometry>
-      <pointsMaterial
-        color="#ffffff"
-        size={0.18}
-        transparent
-        opacity={0.85}
-        depthWrite={false}
-        sizeAttenuation
-      />
-    </points>
-  );
-}
-
 function GrindSparks({ physicsRef }: { physicsRef: PhysicsRef }) {
   const points = useRef<Points>(null!);
   const count = 24;
@@ -188,37 +133,6 @@ function GrindSparks({ physicsRef }: { physicsRef: PhysicsRef }) {
         sizeAttenuation
       />
     </points>
-  );
-}
-
-function AirAura({ physicsRef }: { physicsRef: PhysicsRef }) {
-  const mesh = useRef<THREE.Mesh>(null!);
-
-  useFrame((_, delta) => {
-    if (!mesh.current) return;
-    const p = physicsRef.current;
-    const on = p.airborne && p.airHeight > 0.35;
-    mesh.current.visible = on;
-    if (!on) return;
-    const s = 1.05 + Math.min(0.35, p.airHeight * 0.08);
-    mesh.current.scale.setScalar(s);
-    mesh.current.rotation.y += delta * 1.4;
-    const mat = mesh.current.material as THREE.MeshStandardMaterial;
-    mat.opacity = 0.16 + Math.min(0.14, p.airHeight * 0.03);
-  });
-
-  return (
-    <mesh ref={mesh} visible={false} position={[0, 0.7, 0]}>
-      <sphereGeometry args={[1.05, 10, 8]} />
-      <meshStandardMaterial
-        color="#7dd3fc"
-        transparent
-        opacity={0.2}
-        roughness={0.35}
-        metalness={0.05}
-        depthWrite={false}
-      />
-    </mesh>
   );
 }
 
@@ -278,6 +192,8 @@ export function Player({
 }: PlayerProps) {
   const rootRef = useRef<Group>(null!);
   const alignRef = useRef<Group>(null!);
+  /** Pivô do mortal: gira prancha + rider em torno do meio do corpo. */
+  const flipRef = useRef<Group>(null!);
   const bodyRef = useRef<Group>(null!);
   const torsoRef = useRef<Group>(null!);
   const boardRef = useRef<Group>(null!);
@@ -474,6 +390,7 @@ export function Player({
       speed01: Math.min(1, Math.abs(p.speed) / MAX_SPEED),
       turn: p.yawVel,
       tuck: p.tuck,
+      grab: p.grab,
       lobbyAnim: { kind: "none", phase: 0 },
     };
 
@@ -539,6 +456,7 @@ export function Player({
         boardRef.current.rotation.set(0, 0, 0);
       }
       boardRoll.current = 0;
+      flipRef.current?.rotation.set(0, 0, 0);
       bodyRef.current.quaternion.identity();
       bodyRef.current.scale.set(1, 1, 1);
       bodyRef.current.position.set(0, 0, 0);
@@ -552,8 +470,10 @@ export function Player({
     wasPlaying.current = playing;
 
     alignRef.current.quaternion.slerp(targetQuat.current, alignLerp);
+    // Mortal: gira tudo no eixo lateral da prancha (+ = para a frente)
+    if (flipRef.current) flipRef.current.rotation.x = p.flip;
 
-    // —— Corpo: X pitch leve / Z lean leve (nunca flip) ——
+    // —— Corpo: X pitch leve / Z lean leve (o mortal fica no flipRef) ——
     sway.current += dt * (1.8 + Math.abs(p.speed) * 0.08);
     const idleSway = Math.sin(sway.current) * 0.02 * (p.airborne ? 0.2 : 1);
     const lean = THREE.MathUtils.clamp(p.lean, -PLAYER_LEAN_MAX, PLAYER_LEAN_MAX);
@@ -574,15 +494,9 @@ export function Player({
     const torsoYaw = p.airborne
       ? 0
       : THREE.MathUtils.clamp(-p.yawVel * 0.08, -0.2, 0.2);
-    const pitch = THREE.MathUtils.clamp(
-      p.airborne
-        ? THREE.MathUtils.clamp(p.flip, -0.85, 0.85) * 0.55
-        : THREE.MathUtils.clamp(p.pitch, -PLAYER_SLOPE_TILT_MAX, PLAYER_SLOPE_TILT_MAX) *
-            0.45 +
-          THREE.MathUtils.clamp(p.flip, -0.35, 0.35) * 0.15,
-      -PLAYER_SLOPE_TILT_MAX,
-      PLAYER_SLOPE_TILT_MAX
-    );
+    const pitch = p.airborne
+      ? 0
+      : THREE.MathUtils.clamp(p.pitch, -PLAYER_SLOPE_TILT_MAX, PLAYER_SLOPE_TILT_MAX) * 0.45;
 
     euler.current.set(pitch, torsoYaw, hipRoll, "YXZ");
     leanQuat.current.setFromEuler(euler.current);
@@ -606,16 +520,16 @@ export function Player({
 
     const crouch =
       (p.tuck && !p.airborne ? 0.1 : 0) +
-      p.compression * 0.7 +
-      (!p.airborne ? p.popCharge * 0.06 : 0);
+      p.compression * 0.7;
     const sy = 1 - crouch * 0.4;
     bodyRef.current.scale.y += (sy - bodyRef.current.scale.y) * Math.min(1, 10 * dt);
     bodyRef.current.position.y = -(1 - bodyRef.current.scale.y) * 0.35;
 
     if (boardRef.current) {
       boardRef.current.position.set(0, 0, 0);
+      // No ar o grab entorta a prancha (tweak); no chão o freio levanta o bico
       const tip = p.airborne
-        ? 0
+        ? p.grab * 0.3
         : THREE.MathUtils.clamp(-p.brake * 0.28, -0.35, 0.1);
       boardRef.current.rotation.x = THREE.MathUtils.lerp(
         boardRef.current.rotation.x,
@@ -632,21 +546,28 @@ export function Player({
     !preview && physicsRef ? physicsRef.current.playerY : preview ? 0 : 0.28;
 
   return (
+    <>
+    {/* Neve empurrada fica no mundo (fora do rider) */}
+    {!preview && playing && physicsRef && <SnowSpray physicsRef={physicsRef} />}
     <group ref={rootRef} position={[0, startY, 0]}>
       <group ref={alignRef}>
-        <group ref={boardRef}>
-          <group ref={boardVisualRef}>
-            <SnowboardBoard board={board} onDeckReady={setDeckY} />
-          </group>
-          <group ref={bodyRef}>
-            <group ref={torsoRef} position={[0, 0.42, 0]}>
-              <group position={[0, -0.42, 0]}>
-                <SnowboardCharacter
-                  key={`${character.id}-${board.id}`}
-                  character={character}
-                  poseRef={poseDriveRef}
-                  deckY={riderDeckY}
-                />
+        <group ref={flipRef} position={[0, FLIP_PIVOT_Y, 0]}>
+          <group position={[0, -FLIP_PIVOT_Y, 0]}>
+            <group ref={boardRef}>
+              <group ref={boardVisualRef} name="rider-board">
+                <SnowboardBoard board={board} onDeckReady={setDeckY} />
+              </group>
+              <group ref={bodyRef}>
+                <group ref={torsoRef} position={[0, 0.42, 0]}>
+                  <group position={[0, -0.42, 0]}>
+                    <SnowboardCharacter
+                      key={`${character.id}-${board.id}`}
+                      character={character}
+                      poseRef={poseDriveRef}
+                      deckY={riderDeckY}
+                    />
+                  </group>
+                </group>
               </group>
             </group>
           </group>
@@ -654,13 +575,11 @@ export function Player({
       </group>
       {!preview && playing && physicsRef && (
         <>
-          <SnowSpray physicsRef={physicsRef} />
-          <JumpBurst physicsRef={physicsRef} />
           <GrindSparks physicsRef={physicsRef} />
-          <AirAura physicsRef={physicsRef} />
           {qualityShadows ? null : <RiderBlobShadow />}
         </>
       )}
     </group>
+    </>
   );
 }

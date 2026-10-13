@@ -8,7 +8,9 @@ export type ManeuverId =
   | "spin_right"
   | "tuck"
   | "flip_front"
-  | "flip_back";
+  | "flip_back"
+  /** Toque: arrastar para baixo (chão = freio, ar = frontflip) */
+  | "swipe_down";
 
 export type LandingGrade = "clean" | "shaky" | "slam";
 

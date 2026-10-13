@@ -124,36 +124,7 @@ export const AIR_GRAVITY = 16;
 export const JUMP_IMPULSE = JUMP_STRENGTH;
 export const LANDING_COMPRESS = 0.22;
 
-/** Pop / ollie — ancorado no jump_strenght GMA */
-export const POP_CHARGE_RATE = 2.4;
-export const POP_CHARGE_MIN = 0.18;
-export const POP_IMPULSE_MIN = JUMP_STRENGTH;
-export const POP_IMPULSE_MAX = JUMP_STRENGTH * 1.55;
-export const POP_CROUCH = 0.42;
-/**
- * Fração do impulso vertical convertida em empurrão horizontal no nariz
- * (pulo segue o lado pra onde a prancha aponta).
- */
-export const POP_FORWARD_FRAC = 0.55;
-
-/**
- * Controles touch: Esq+Dir juntos = pulo; alternar (rebolada) = impulso pra frente.
- * Janela em ms entre taps opostos; aceleração aplicada no loop de física.
- */
-export const SHIMMY_WINDOW_MS = 520;
-export const SHIMMY_ENERGY_STEP = 0.55;
-export const SHIMMY_ENERGY_MAX = 1.6;
-/** Impulso da rebolada — principal forma de andar no plano / subir */
-export const SHIMMY_ACCEL = 14.5;
-export const SHIMMY_ENERGY_DECAY = 0.95;
-/** Rebolada puxa pro lado mais baixo (sair de buracos). */
-export const SHIMMY_SEEK_LATERAL = 9;
-export const SHIMMY_SEEK_YAW = 1.6;
-export const WALL_SKI_BOOST = 0;
-/** Esq e Dir pressionados dentro desta janela = pulo (não confunde com rebolada) */
-export const BOTH_JUMP_WINDOW_MS = 140;
-/** Fração do pop ao pular com os dois botões ao mesmo tempo */
-export const BOTH_BUTTONS_JUMP_CHARGE = 0.62;
+/** Pulinho e tremida: ver `lib/airDynamics.ts` (HOP_VY, isFlick). */
 
 /** Rotação aérea — player.spin / flip / roll (yaml) */
 export const SPIN_RATE = SPIN_ACCELERATION * 0.65;
@@ -216,8 +187,12 @@ export const RIDE_SPAWN_SCROLL = START_SCROLL + 14;
 
 export const RUN_PLAZA_END = RUN_FINISH_SCROLL + 24;
 
-/** Fim da partida: arco vermelho de chegada (t=0.92), antes da vila e do lift. */
-export const CHEGADA_SCROLL = START_SCROLL + 0.92 * (RUN_FINISH_SCROLL - START_SCROLL);
+/**
+ * Fim da partida: arco vermelho de chegada (t=0.988) DEPOIS da vila — dá para
+ * atravessar a vila (e pegar o teleférico na base) antes de a descida acabar.
+ * Tem que bater com FINISH_T em scripts/gen_descida_longa_blender.py.
+ */
+export const CHEGADA_SCROLL = START_SCROLL + 0.988 * (RUN_FINISH_SCROLL - START_SCROLL);
 
 /**
  * Fim navegável. A malha do resort termina em `RUN_FINISH_SCROLL`; passar disso
@@ -252,7 +227,15 @@ export const CAM_NEAR = 0.1; // evita clipping perto do rider
 export const CAM_FAR = 1500;
 /** Pitch permitido (graus) — camera.degree_range */
 export const CAM_DEGREE_MIN = 10;
-export const CAM_DEGREE_MAX = 32;
+export const CAM_DEGREE_MAX = 56;
+/**
+ * Câmera alta como no vídeo de referência: parado/devagar olha quase de cima
+ * (52°), rápido desce para 36° e mostra a pista à frente. Mais longe que a
+ * perseguição antiga (rider menor, montanha maior).
+ */
+export const CAM_PHI_SLOW_DEG = 52;
+export const CAM_PHI_FAST_DEG = 36;
+export const CAM_DIST_MUL = 1.3;
 /** Offset isométrico GMA ≈ [0, 20, 20] (phi 45°, dist √800) */
 /**
  * Pitch da câmera. 45° (GMA original) na descida do mapa Blender aponta só
@@ -310,7 +293,8 @@ export const CAM_YAW_SPRING_K = 12 * CAM_ROT_SPEED_MUL;
 export const CAM_YAW_SPRING_C = 8;
 /** Perseguição baixa atrás do rider (ref.: gif de referência). */
 export const CAM_FOLLOW_BACK = 8.2;
-export const CAM_FOLLOW_HEIGHT = 3.1;
+/** Um pouco mais alta: a prancha aparece de cima, não só de ponta. */
+export const CAM_FOLLOW_HEIGHT = 4.4;
 export const CAM_LOOK_AHEAD = 14;
 export const CAM_LOOK_Y = 1.1;
 /** Altura mínima da câmera sobre a neve (encosta atrás do rider). */

@@ -42,6 +42,8 @@ export type RideInput = {
   compression: number;
   speed01: number;
   tuck: boolean;
+  /** 0…1 segurando a prancha no ar */
+  grab?: number;
   /** tempo (s) para respiração/balanço */
   t: number;
 };
@@ -53,20 +55,22 @@ export function poseFromRide(d: RideInput): RiderPose {
   const breathe = Math.sin(d.t * 2.2) * 0.03;
   const carve = Math.abs(d.lean);
   if (d.airborne) {
-    // No ar: encolhe as pernas e a mão da frente "pega" a prancha
+    // No ar: encolhe as pernas e a mão da frente "pega" a prancha;
+    // no grab encolhe tudo, dobra o tronco e estica o braço até a borda
     const tuck = clamp(0.45 + d.airHeight * 0.18, 0.45, 0.9);
+    const g = clamp(d.grab ?? 0, 0, 1);
     return {
-      crouch: tuck,
-      spinePitch: 0.25,
+      crouch: tuck + (1 - tuck) * g,
+      spinePitch: 0.25 + 0.4 * g,
       spineSide: 0,
       twist: 0.55 + d.turn * 0.08,
       headTurn: 0.9,
-      headPitch: 0.15,
-      leadArmOut: 0.25,
-      leadArmFwd: d.airHeight > 0.8 ? 1.0 : 0.5,
+      headPitch: 0.15 + 0.15 * g,
+      leadArmOut: 0.25 - 0.2 * g,
+      leadArmFwd: (d.airHeight > 0.8 ? 1.0 : 0.5) * (1 - g) + 1.45 * g,
       rearArmOut: -0.9,
       rearArmFwd: 0.2,
-      elbow: 0.6,
+      elbow: 0.6 - 0.4 * g,
     };
   }
   const crouch = clamp(

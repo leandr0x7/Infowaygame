@@ -36,4 +36,12 @@ describe("pose do rider", () => {
     const ar = poseFromRide({ ...base, airborne: true, airHeight: 2 });
     expect(ar.crouch).toBeGreaterThan(poseFromRide(base).crouch);
   });
+
+  it("grab: encolhe mais e leva a mão da frente à prancha", () => {
+    const ar = poseFromRide({ ...base, airborne: true, airHeight: 1 });
+    const grab = poseFromRide({ ...base, airborne: true, airHeight: 1, grab: 1 });
+    expect(grab.crouch).toBeGreaterThan(ar.crouch);
+    expect(grab.crouch).toBeLessThanOrEqual(1);
+    expect(grab.leadArmFwd).toBeGreaterThan(ar.leadArmFwd);
+  });
 });

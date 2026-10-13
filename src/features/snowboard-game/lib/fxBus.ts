@@ -42,7 +42,25 @@ export const sfx = {
   errado: () => tone([180, 95], "sawtooth", 0.06),
   fase: () => tone([660, 880, 1100, 1320], "triangle", 0.07, 0.09),
   salto: () => tone([300, 520], "sine", 0.05, 0.05),
+  manobra: () => tone([523, 659, 784], "triangle", 0.05, 0.06),
 };
+
+/** Manobra: "live" enquanto está no ar; nota do pouso quando aterrissa. */
+export type TrickEvent = {
+  name: string;
+  points: number;
+  grade: "live" | "clean" | "shaky" | "slam";
+};
+
+let trickListener: ((t: TrickEvent) => void) | null = null;
+
+export function emitTrick(t: TrickEvent) {
+  trickListener?.(t);
+}
+
+export function onTrick(fn: ((t: TrickEvent) => void) | null) {
+  trickListener = fn;
+}
 
 let splashListener: ((strength: number) => void) | null = null;
 

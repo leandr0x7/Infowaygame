@@ -7,6 +7,9 @@ import {
   CAM_BEHIND_PLAYER_T,
   CAM_DEGREE_MAX,
   CAM_DEGREE_MIN,
+  CAM_DIST_MUL,
+  CAM_PHI_FAST_DEG,
+  CAM_PHI_SLOW_DEG,
   CAM_EYE_INTERP_T,
   CAM_FAR,
   CAM_FLYING_DIST_MUL,
@@ -84,6 +87,8 @@ export function CameraFollow({ physicsRef, playing }: CameraFollowProps) {
   const shake = useRef(0);
   const shakePhase = useRef(0);
 
+  /** Inclinação da câmera (graus) suavizada — muda com a velocidade. */
+  const phiSuave = useRef(CAM_PHI_SLOW_DEG);
   const heading = useRef(0);
   const headingVel = useRef(0);
   const wasPlaying = useRef(false);
@@ -196,10 +201,16 @@ export function CameraFollow({ physicsRef, playing }: CameraFollowProps) {
           inclination.current * 2.5) *
         offsetMul;
 
-    // Mantém pitch dentro de camera.degree_range
-    const dist = Math.hypot(back, height) || 1;
-    let phiDeg = (Math.atan2(height, back) * 180) / Math.PI;
-    phiDeg = THREE.MathUtils.clamp(phiDeg, CAM_DEGREE_MIN, CAM_DEGREE_MAX);
+    // Como no vídeo de referência: devagar/parado a câmera sobe e olha de
+    // cima; rápido ela desce para trás e mostra mais pista à frente.
+    const dist = (Math.hypot(back, height) || 1) * CAM_DIST_MUL;
+    const devagar = playing ? 1 - Math.min(1, Math.abs(p.speed) / (MAX_SPEED * 0.45)) : 1;
+    const phiAlvo =
+      THREE.MathUtils.lerp(CAM_PHI_FAST_DEG, CAM_PHI_SLOW_DEG, devagar) +
+      (playing && p.airborne ? -4 : 0);
+    if (!initialized.current) phiSuave.current = phiAlvo;
+    phiSuave.current += (phiAlvo - phiSuave.current) * Math.min(1, 1.6 * dt);
+    const phiDeg = THREE.MathUtils.clamp(phiSuave.current, CAM_DEGREE_MIN, CAM_DEGREE_MAX);
     const phi = (phiDeg * Math.PI) / 180;
     back = dist * Math.cos(phi);
     height = dist * Math.sin(phi);
@@ -221,10 +232,13 @@ export function CameraFollow({ physicsRef, playing }: CameraFollowProps) {
       y: riderY + CAM_LOOK_Y - (playing ? p.compression * 0.08 : 0),
       z: riderZ + fz * CAM_LOOK_AHEAD,
     };
+    // Devagar a câmera olha de cima: mira perto do rider (fica no meio da
+    // tela); rápido mira mais à frente para mostrar a pista.
+    const playerT = THREE.MathUtils.lerp(CAM_BEHIND_PLAYER_T, 0.88, devagar);
     const lookTarget = {
-      x: THREE.MathUtils.lerp(ahead.x, riderX, CAM_BEHIND_PLAYER_T),
-      y: THREE.MathUtils.lerp(ahead.y, riderY + 0.55, CAM_BEHIND_PLAYER_T),
-      z: THREE.MathUtils.lerp(ahead.z, riderZ, CAM_BEHIND_PLAYER_T),
+      x: THREE.MathUtils.lerp(ahead.x, riderX, playerT),
+      y: THREE.MathUtils.lerp(ahead.y, riderY + 0.55, playerT),
+      z: THREE.MathUtils.lerp(ahead.z, riderZ, playerT),
     };
 
     if (!initialized.current || (playing && !wasPlaying.current)) {

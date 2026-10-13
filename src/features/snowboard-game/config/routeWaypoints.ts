@@ -23,15 +23,16 @@ export const ROUTE_WAYPOINTS: RouteWaypoint[] = [
   { id: "face", label: "Face aberta", t: 0.07, x: -28 },
   { id: "bowl", label: "Bowl", t: 0.16, x: 60 },
   { id: "glade", label: "Floresta", t: 0.25, x: 28 },
+  { id: "cabana", label: "Cabana na floresta", t: 0.262, x: -70 },
   { id: "steeps", label: "Íngreme", t: 0.33, x: -28 },
   { id: "lake", label: "Lago congelado", t: 0.41, x: 50 },
   { id: "park", label: "Park", t: 0.46, x: -28 },
   { id: "gully", label: "Canal", t: 0.59, x: 28 },
   { id: "hills", label: "Colinas", t: 0.7, x: -28 },
   { id: "forest", label: "Mata baixa", t: 0.8, x: 28 },
-  { id: "finish", label: "Chegada", t: 0.92, x: -28 },
   { id: "base-lift", label: "Base / lift", t: 0.955, x: 45 },
   { id: "town", label: "Vila", t: 0.97, x: -30 },
+  { id: "finish", label: "Chegada", t: 0.988, x: 0 },
 ];
 
 /** Labels mostrados no SVG do lobby / HUD (subconjunto legível). */

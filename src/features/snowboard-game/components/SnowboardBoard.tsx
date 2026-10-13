@@ -85,7 +85,9 @@ export function SnowboardBoard({ board, onDeckReady }: SnowboardBoardProps) {
         if ("metalness" in mat) mat.metalness = 0.22;
       } else if (board.preservePbr && !Array.isArray(mat) && mat) {
         if ("roughness" in mat) mat.roughness = Math.min(0.55, mat.roughness ?? 0.45);
-        if ("metalness" in mat) mat.metalness = Math.max(0.08, mat.metalness ?? 0.1);
+        // GLB vem com metalness 1: metal puro sem reflexo ao redor fica preto
+        // (a prancha "sumia" virando um bloco escuro). Deck é madeira/plástico.
+        if ("metalness" in mat) mat.metalness = Math.min(0.15, mat.metalness ?? 0.1);
       }
       mesh.castShadow = false;
       mesh.receiveShadow = false;

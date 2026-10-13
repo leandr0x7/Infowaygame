@@ -52,7 +52,13 @@ export const useSnowboardLoadout = create<LoadoutState>()(
         set({ boardId: prev.id });
       },
     }),
-    { name: STORAGE_KEY }
+    {
+      name: STORAGE_KEY,
+      // v2: o Explorador vira o rider de todo mundo uma vez (dá para trocar de volta)
+      version: 2,
+      migrate: (state, version) =>
+        version < 2 ? { ...(state as LoadoutState), characterId: "rider-explorador" } : (state as LoadoutState),
+    }
   )
 );
 

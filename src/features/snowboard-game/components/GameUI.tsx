@@ -1,16 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  releaseManeuverFromUI,
-  triggerManeuverFromUI,
-} from "../maneuverBridge";
 import { useSnowboardState } from "../useSnowboardState";
 import { SANDBOX_OPEN } from "../constants";
 import { ExploreHUD } from "./ExploreHUD";
 import { LobbyScreen } from "./LobbyScreen";
-import { ManeuverPad } from "./ManeuverPad";
-import { RideGestures } from "./RideGestures";
+import { TouchZones } from "./TouchZones";
 import type { SnowboardLeaderboardEntry, SnowboardSubmitResult } from "@/types/database";
 
 interface GameUIProps {
@@ -31,7 +26,6 @@ export function GameUI({
   onLoadRanking,
 }: GameUIProps) {
   const status = useSnowboardState((s) => s.status);
-  const trickLabel = useSnowboardState((s) => s.trickLabel);
   const [rankingScope, setRankingScope] = useState<"global" | "turma">("global");
 
   useEffect(() => {
@@ -47,16 +41,7 @@ export function GameUI({
     <div className="pointer-events-none absolute inset-0 z-10">
       <ExploreHUD />
 
-      {status === "PLAYING" && (
-        <>
-          <RideGestures />
-          <ManeuverPad
-            trickLabel={trickLabel}
-            onTrigger={triggerManeuverFromUI}
-            onRelease={releaseManeuverFromUI}
-          />
-        </>
-      )}
+      {status === "PLAYING" && <TouchZones />}
 
       {showLobby && (
         <div className="pointer-events-auto absolute inset-0">
