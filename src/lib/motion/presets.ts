@@ -81,19 +81,6 @@ export const squashStretch = {
   whileTap: { scaleX: 1.1, scaleY: 0.88, transition: { duration: 0.1 } },
 };
 
-export const chestWiggle: Variants = {
-  wiggle: {
-    rotate: [-3, 3, -4, 4, -2, 2, 0],
-    y: [0, -3, 0, -2, 0],
-    transition: {
-      duration: 1.1,
-      repeat: Infinity,
-      repeatDelay: 1.1,
-      ease: "easeInOut",
-    },
-  },
-};
-
 export const slideInOut: Variants = {
   enter: (dir: number) => ({
     x: dir > 0 ? 80 : -80,

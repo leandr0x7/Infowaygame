@@ -30,23 +30,12 @@ function CartaoAprender({
   bloqueado?: boolean;
   children: ReactNode;
 }) {
-  const classe = `group relative block overflow-hidden rounded-3xl border-2 ${borda} ${
+  const classe = `group relative block overflow-hidden rounded-2xl border ${borda} ${
     bloqueado ? "cursor-not-allowed opacity-60 grayscale-[0.5]" : `${sombra} transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.98]`
   }`;
   const conteudo = (
     <>
       {arte}
-      {!bloqueado && (
-        <div
-          className="pointer-events-none absolute inset-0 opacity-30"
-          aria-hidden
-          style={{
-            background: "linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.16) 50%, transparent 60%)",
-            backgroundSize: "200% 100%",
-            animation: "arena-shimmer 3s ease-in-out infinite",
-          }}
-        />
-      )}
       {children}
     </>
   );
@@ -73,16 +62,16 @@ export function AprenderModeSelector() {
       <CartaoAprender
         href="/aprender/trilhas"
         arte={<ArteTrilhas />}
-        borda="border-lime-400/60"
-        sombra="shadow-[0_10px_28px_-10px_rgba(132,204,22,0.7)]"
+        borda="border-white/10 border-l-4 border-l-lime-500"
+        sombra="shadow-[0_8px_20px_-12px_rgba(0,0,0,0.8)]"
         delay={0}
       >
-        <div className="relative flex min-h-[10.5rem] flex-col justify-between bg-gradient-to-r from-black/70 via-black/35 to-transparent p-4">
-          <p className="text-[10px] font-black uppercase tracking-widest text-lime-200">
-            7 trilhas + Concurso
+        <div className="relative flex min-h-[10.5rem] flex-col justify-between bg-gradient-to-r from-[#0b1220] via-[#0b1220]/70 to-transparent p-4">
+          <p className="text-[10px] font-black uppercase tracking-widest text-lime-300/90">
+            Módulo principal · 7 trilhas + Concurso
           </p>
           <div>
-            <p className="font-game texto-jogo text-[2.1rem] uppercase italic leading-none text-white">Trilhas</p>
+            <p className="font-game texto-jogo text-[1.9rem] uppercase leading-none text-white">Trilhas</p>
             <p className="mt-1 max-w-[12rem] text-xs font-semibold text-white/80">Lições em sequência, do básico ao avançado</p>
           </div>
           <span className="botao-jogar botao-jogar--verde w-fit">▶ Estudar</span>
@@ -92,23 +81,23 @@ export function AprenderModeSelector() {
       <CartaoAprender
         href="/aprender/computador"
         arte={<ArteComputador />}
-        borda="border-sky-400/60"
-        sombra="shadow-[0_10px_28px_-10px_rgba(56,189,248,0.7)]"
+        borda="border-white/10 border-l-4 border-l-sky-500"
+        sombra="shadow-[0_8px_20px_-12px_rgba(0,0,0,0.8)]"
         delay={0.07}
         bloqueado={computadorBloqueado}
       >
-        <div className="relative flex min-h-[9rem] flex-col justify-between bg-gradient-to-r from-black/70 via-black/35 to-transparent p-4">
+        <div className="relative flex min-h-[9rem] flex-col justify-between bg-gradient-to-r from-[#0b1220] via-[#0b1220]/70 to-transparent p-4">
           {computadorBloqueado ? (
             <span className="inline-flex w-fit items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-[10px] font-black uppercase tracking-widest text-white/80">
               <Lock size={11} /> Em breve
             </span>
           ) : (
-            <p className="text-[10px] font-black uppercase tracking-widest text-sky-200">
-              Simulador
+            <p className="text-[10px] font-black uppercase tracking-widest text-sky-300/90">
+              Prática guiada · Simulador
             </p>
           )}
           <div>
-            <p className="font-game texto-jogo text-[1.9rem] uppercase italic leading-none text-white">Computador</p>
+            <p className="font-game texto-jogo text-[1.9rem] uppercase leading-none text-white">Computador</p>
             <p className="mt-1 max-w-[12rem] text-xs font-semibold text-white/80">Pratique no simulador e no Word Online</p>
           </div>
           {!computadorBloqueado && (
@@ -123,33 +112,31 @@ export function AprenderModeSelector() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.12, ...springBounce }}
-        className="grid gap-3 pt-1"
+        className="grid grid-cols-2 gap-3 pt-1"
       >
-        <Link
-          href="/atividades/material"
-          className="flex items-center gap-4 rounded-2xl border-2 border-surface-border bg-surface-elevated p-4 transition-colors hover:border-sky-400/40 active:scale-[0.99]"
-        >
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sky-500/15 ring-2 ring-sky-400/30">
-            <BookCover size={24} className="text-sky-400" />
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className="text-base font-bold">Material digital</p>
-            <p className="mt-0.5 text-xs text-muted">Apostilas e links por assunto</p>
-          </div>
-        </Link>
-
-        <Link
-          href="/atividades/lista"
-          className="flex items-center gap-4 rounded-2xl border-2 border-surface-border bg-surface-elevated p-4 transition-colors hover:border-accent/40 active:scale-[0.99]"
-        >
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent/15 ring-2 ring-accent/30">
-            <ClipboardList size={24} className="text-accent" />
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className="text-base font-bold">Atividades</p>
-            <p className="mt-0.5 text-xs text-muted">Exercícios da apostila por módulo e aula</p>
-          </div>
-        </Link>
+        {[
+          { href: "/atividades/material", Icone: BookCover, titulo: "Material digital", sub: "Apostilas e links por assunto", tag: "Consulta", cor: "#38bdf8" },
+          { href: "/atividades/lista", Icone: ClipboardList, titulo: "Atividades", sub: "Exercícios por módulo e aula", tag: "Exercícios", cor: "#a78bfa" },
+        ].map(({ href, Icone, titulo, sub, tag, cor }) => (
+          <Link
+            key={href}
+            href={href}
+            className="relative flex flex-col gap-3 overflow-hidden rounded-2xl border border-white/10 bg-[#0b1220] p-4 transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
+            style={{ borderTopColor: cor, borderTopWidth: 3 }}
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl ring-1 ring-white/10" style={{ background: `${cor}1f` }}>
+                <Icone size={20} style={{ color: cor }} />
+              </div>
+              <span className="text-[9px] font-black uppercase tracking-widest" style={{ color: cor }}>{tag}</span>
+            </div>
+            <div>
+              <p className="font-game text-base uppercase leading-tight text-white">{titulo}</p>
+              <p className="mt-1 text-[11px] leading-snug text-muted">{sub}</p>
+            </div>
+            <span className="text-xs font-bold text-white/70">Abrir →</span>
+          </Link>
+        ))}
       </motion.div>
 
       {/* Atalho discreto para quem quer competir e não acha a Arena */}
