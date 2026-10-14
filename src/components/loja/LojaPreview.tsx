@@ -27,6 +27,7 @@ export function rotuloRequisito(r?: LojaRequisito | null): string | null {
   const partes: string[] = [];
   if (r.lendario) partes.push("Ter chegado à patente Lendário");
   if (r.top1_arena) partes.push("Ter sido o 1º do ranking da Arena");
+  if (r.top1_atual) partes.push("Ser o 1º do ranking da Arena agora");
   if (r.trilha) partes.push(`Concluir a trilha de ${NOME_TRILHA[r.trilha] ?? r.trilha}`);
   if (r.trilhas_concluidas) partes.push(`Concluir ${r.trilhas_concluidas} trilhas`);
   if (r.campeao) partes.push(r.campeao > 1 ? `Vencer ${r.campeao} campeonatos` : "Vencer um campeonato");
@@ -60,6 +61,7 @@ export function requisitoCumprido(r: LojaRequisito | null | undefined, p?: LojaP
     (!r.trilhas_concluidas || (p.trilhas_concluidas ?? 0) >= r.trilhas_concluidas) &&
     (!r.lendario || !!p.lendario) &&
     (!r.top1_arena || !!p.top1_arena) &&
+    (!r.top1_atual || !!p.top1_atual) &&
     (!r.campeao || (p.campeao ?? 0) >= r.campeao) &&
     (!r.duelos_vencidos || (p.duelos_vencidos ?? 0) >= r.duelos_vencidos)
   );

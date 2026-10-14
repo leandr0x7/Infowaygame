@@ -3,10 +3,11 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence, MotionConfig, useAnimationControls } from "framer-motion";
 import { useSounds } from "@/contexts/SoundsContext";
-import { Zap, Trophy } from "@/lib/icons/game";
+import { Coins, Zap, Trophy } from "@/lib/icons/game";
 
 interface TreasureChestProps {
   xpGanho: number;
+  moedasGanhas?: number;
   acertos: number;
   total: number;
   /** Toca o som de gabarito ao abrir */
@@ -111,7 +112,7 @@ function Cadeado() {
   );
 }
 
-export function TreasureChest({ xpGanho, acertos, total, perfect = false, onOpenComplete }: TreasureChestProps) {
+export function TreasureChest({ xpGanho, moedasGanhas = 0, acertos, total, perfect = false, onOpenComplete }: TreasureChestProps) {
   const { playTap, playComplete } = useSounds();
   const [phase, setPhase] = useState<Phase>("queda");
   const [toques, setToques] = useState(0);
@@ -285,6 +286,9 @@ export function TreasureChest({ xpGanho, acertos, total, perfect = false, onOpen
             [
               { k: "xp", icone: <Zap size={16} />, txt: `+${xpGanho} XP`, cls: "border-amber-400/50 text-amber-300" },
               { k: "ac", icone: <Trophy size={16} />, txt: `${acertos}/${total}`, cls: "border-[#58cc02]/50 text-[#7ee03a]" },
+              ...(moedasGanhas > 0
+                ? [{ k: "mo", icone: <Coins size={16} />, txt: `+${moedasGanhas}`, cls: "border-yellow-400/50 text-yellow-300" }]
+                : []),
             ].map((r, i) => (
               <motion.div
                 key={r.k}

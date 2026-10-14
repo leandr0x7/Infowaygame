@@ -39,7 +39,7 @@ const LOJA_MEMO_TTL_MS = 30_000;
 
 type Tab = "meus" | "bau" | "boost" | "banner" | "moldura" | "medalha" | "efeito_nome" | "tag" | "consumivel";
 type Equipavel = "tag" | "moldura" | "medalha" | "efeito_nome" | "banner";
-type CategoriaBanner = "todos" | "feminino" | "masculino" | "paisagem";
+type CategoriaBanner = "todos" | "anime" | "filmes" | "animais" | "feminino" | "masculino" | "paisagem";
 
 const TABS: { id: Tab; label: string; Icone: IconType; dica: string }[] = [
   { id: "bau", label: "Baús", Icone: GiLockedChest, dica: "Toque num baú para ver o que pode vir." },
@@ -55,6 +55,9 @@ const TABS: { id: Tab; label: string; Icone: IconType; dica: string }[] = [
 
 const CATEGORIAS_BANNER: { id: CategoriaBanner; label: string }[] = [
   { id: "todos", label: "Todos" },
+  { id: "anime", label: "Animes" },
+  { id: "filmes", label: "Filmes" },
+  { id: "animais", label: "Animais" },
   { id: "feminino", label: "Femininos" },
   { id: "masculino", label: "Masculinos" },
   { id: "paisagem", label: "Paisagens" },
@@ -306,6 +309,9 @@ function LojaPageContent({ compraTravada }: { compraTravada: boolean }) {
       );
     }
     if (item.tipo === "boost") {
+      const grupo = typeof item.payload.grupo_semanal === "string" ? item.payload.grupo_semanal : null;
+      const limite = loja?.limite_semanal ?? 4;
+      const feitos = grupo ? (loja?.compras_semana?.[grupo] ?? 0) : 0;
       return (
         <>
           {e.qtd > 0 && (
@@ -313,7 +319,17 @@ function LojaPageContent({ compraTravada }: { compraTravada: boolean }) {
               {ocupado ? "…" : `Usar agora (${e.qtd})`}
             </Button>
           )}
-          {botaoComprar(e.qtd > 0 ? "Comprar mais um" : "Comprar")}
+          {grupo && feitos >= limite ? (
+            <p className="text-center text-xs font-semibold text-amber-300">Limite da semana atingido ({limite}/{limite}). Libera de novo na segunda-feira.</p>
+          ) : (
+            botaoComprar(e.qtd > 0 ? "Comprar mais um" : "Comprar")
+          )}
+          {grupo && (
+            <p className="text-center text-[11px] text-muted">
+              Compras desta semana: {feitos}/{limite}
+              {grupo !== "triplo" ? ` (vale para todos os ${grupo === "dobro" ? "Dobros de PA" : "Escudos"})` : ""}
+            </p>
+          )}
         </>
       );
     }
@@ -327,6 +343,13 @@ function LojaPageContent({ compraTravada }: { compraTravada: boolean }) {
           )}
           {e.qtd >= 5 ? <p className="text-center text-xs text-muted">Você já tem o máximo (5).</p> : botaoComprar(e.qtd > 0 ? "Guardar mais um" : "Comprar e guardar")}
         </>
+      );
+    }
+    if (e.possui && !e.equipado && item.requisito?.top1_atual && !e.requisitoOk) {
+      return (
+        <Button fullWidth variant="outline" disabled>
+          Só o 1º lugar atual da Arena pode usar
+        </Button>
       );
     }
     if (e.possui) {

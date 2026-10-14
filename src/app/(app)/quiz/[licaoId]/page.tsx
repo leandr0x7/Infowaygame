@@ -101,6 +101,7 @@ function QuizRunner({
         acertos={session.quizResult.acertos}
         total={session.quizResult.total}
         xpGanho={session.quizResult.xp_ganho}
+        moedasGanhas={session.quizResult.moedas_ganhas ?? 0}
         streak={session.quizResult.dias_consecutivos ?? streak}
         showFlame={Boolean(session.quizResult.ofensiva_contou)}
         revisao={Boolean(session.quizResult.revisao)}

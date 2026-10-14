@@ -24,7 +24,7 @@ export function BannerFundo({ estilo, escurecer = "forte" }: { estilo?: string |
   if (!estilo) return null;
   return (
     <div ref={ref} className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]" aria-hidden>
-      {visivel && <PerfilBanner estilo={estilo} />}
+      {visivel && <PerfilBanner estilo={estilo} espremer={0.7} />}
       <div
         className={`absolute inset-0 ${
           escurecer === "forte"

@@ -104,6 +104,8 @@ export interface LojaRequisito {
   trilhas_concluidas?: number;
   lendario?: boolean;
   top1_arena?: boolean;
+  /** só quem é o 1º do ranking da Arena agora */
+  top1_atual?: boolean;
   campeao?: number;
   duelos_vencidos?: number;
 }
@@ -117,6 +119,7 @@ export interface LojaProgresso {
   trilhas_concluidas?: number;
   lendario?: boolean;
   top1_arena?: boolean;
+  top1_atual?: boolean;
   campeao?: number;
   duelos_vencidos?: number;
 }
@@ -157,6 +160,9 @@ export interface LojaPayload {
   inventario?: { item_id: string; quantidade: number }[];
   boosts?: { mult_fator: number; mult_partidas: number; escudo_ate: string | null };
   progresso?: LojaProgresso;
+  /** impulsos comprados nesta semana por grupo (dobro, triplo, escudo) */
+  compras_semana?: Record<string, number>;
+  limite_semanal?: number;
   ofensiva_perdida_dias: number;
   itens: LojaItem[];
   compras: LojaCompra[];
@@ -391,6 +397,8 @@ export interface QuizResult {
   ofensiva_contou?: boolean;
   dias_consecutivos?: number;
   revisao?: boolean;
+  /** Moedas da lição (20 na 1ª conclusão). */
+  moedas_ganhas?: number;
 }
 
 export interface SnowboardLeaderboardEntry {

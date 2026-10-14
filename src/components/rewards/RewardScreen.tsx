@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Timer, Zap } from "@/lib/icons/game";
+import { Coins, Timer, Zap } from "@/lib/icons/game";
 import { Button } from "@/components/ui/Button";
 import { Confetti } from "./Confetti";
 import { TreasureChest } from "./TreasureChest";
@@ -19,6 +19,8 @@ interface RewardScreenProps {
   acertos: number;
   total: number;
   xpGanho: number;
+  /** Moedas ganhas na lição (20 na 1ª conclusão). */
+  moedasGanhas?: number;
   onContinue: () => void;
   continueLabel?: string;
   streak?: number;
@@ -173,6 +175,7 @@ export function RewardScreen({
   acertos,
   total,
   xpGanho,
+  moedasGanhas = 0,
   onContinue,
   continueLabel = "Continuar",
   streak,
@@ -198,6 +201,7 @@ export function RewardScreen({
         {showConfetti && <Confetti count={52} />}
         <TreasureChest
           xpGanho={xpGanho}
+          moedasGanhas={moedasGanhas}
           acertos={acertos}
           total={total}
           perfect={percent === 100 && !revisao}
@@ -249,7 +253,7 @@ export function RewardScreen({
         variants={{ hidden: {}, visible: { transition: { delayChildren: 1.4, staggerChildren: 0.14 } } }}
         initial="hidden"
         animate="visible"
-        className="flex w-full max-w-sm justify-center gap-3"
+        className="flex w-full max-w-sm flex-wrap justify-center gap-2 [&>*]:min-w-[4.6rem]"
       >
         <motion.div
           variants={bounceIn}
@@ -276,6 +280,16 @@ export function RewardScreen({
           <div className="text-xl font-black tabular-nums">{percent}%</div>
           <div className="text-[10px] uppercase text-muted">Acertos</div>
         </motion.div>
+        {moedasGanhas > 0 ? (
+          <motion.div
+            variants={bounceIn}
+            className="flex-1 rounded-2xl border border-white/10 border-t-[3px] border-t-yellow-400 bg-[#0b1220] py-4"
+          >
+            <Coins size={20} className="mx-auto mb-1" />
+            <div className="text-xl font-black tabular-nums text-yellow-300">+{moedasGanhas}</div>
+            <div className="text-[10px] uppercase text-muted">Moedas</div>
+          </motion.div>
+        ) : null}
         {tempo != null ? (
           <motion.div
             variants={bounceIn}

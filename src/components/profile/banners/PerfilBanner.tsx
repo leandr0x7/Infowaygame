@@ -3,6 +3,8 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Raios } from "@/components/ranking/LendarioFundo";
 import { BANNERS_PERSONAGENS } from "@/components/profile/banners/BannersPersonagens";
+import { BANNERS_EXTRAS } from "@/components/profile/banners/BannersExtras";
+import { FOCO_BANNER_Y } from "@/components/profile/banners/focosBanners";
 
 /** Número pseudo-aleatório estável (mesmo resultado a cada render). */
 const pr = (i: number) => {
@@ -12,7 +14,12 @@ const pr = (i: number) => {
 /** Arredonda para evitar diferença de casas decimais entre servidor e navegador (hidratação). */
 const n2 = (v: number) => Math.round(v * 100) / 100;
 
-type Props = { estilo: string; className?: string };
+type Props = {
+  estilo: string;
+  className?: string;
+  /** Banners de imagem: achata a arte na vertical (0–1) para caber mais dela em faixas largas (ranking). */
+  espremer?: number;
+};
 
 function Moldura({ className = "", children }: { className?: string; children: ReactNode }) {
   return <div className={`relative isolate h-full w-full overflow-hidden ${className}`}>{children}</div>;
@@ -326,16 +333,42 @@ const MAPA: Record<string, () => ReactNode> = {
   ondas: Ondas,
   nebulosa: Nebulosa,
   ...BANNERS_PERSONAGENS,
+  ...BANNERS_EXTRAS,
 };
 
 /** Banner do perfil (estático ou animado). Preenche o contêiner pai. */
-export function PerfilBanner({ estilo, className = "" }: Props) {
+export function PerfilBanner({ estilo, className = "", espremer }: Props) {
   // Banners de imagem: estilo "img:/banners/arquivo.webp"
   if (estilo.startsWith("img:/banners/")) {
+    const foco = FOCO_BANNER_Y[estilo.split("/").pop() ?? ""] ?? 40;
+    if (espremer && espremer < 1) {
+      // largura inteira da arte, achatada na vertical: mostra mais da imagem na faixa baixa
+      return (
+        <div className={`absolute inset-0 overflow-hidden ${className}`} aria-hidden>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={estilo.slice(4)}
+            alt=""
+            className="absolute left-0 w-full"
+            style={{ top: `${foco}%`, transform: `translateY(-${foco}%) scaleY(${espremer})`, transformOrigin: `50% ${foco}%` }}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      );
+    }
     return (
       <div className={`absolute inset-0 overflow-hidden ${className}`} aria-hidden>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={estilo.slice(4)} alt="" className="h-full w-full object-cover object-[center_40%]" loading="lazy" decoding="async" />
+        <img
+          src={estilo.slice(4)}
+          alt=""
+          className="h-full w-full object-cover"
+          // recorte centrado no que importa de cada arte (rosto/personagem), calculado por banner
+          style={{ objectPosition: `center ${foco}%` }}
+          loading="lazy"
+          decoding="async"
+        />
       </div>
     );
   }

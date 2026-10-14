@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { FORMAS_EXTRAS } from "@/components/loja/MolduraFormasExtras";
 
 /**
  * Molduras com forma (flor, sol, espinhos, árvore…). Ficam gravadas como cssClass "moldura-forma-<nome>".
@@ -495,6 +496,7 @@ const FORMAS: Record<string, () => Camadas> = {
   louros,
   coroa,
   asas,
+  ...FORMAS_EXTRAS,
 };
 
 function Camada({ children, frente }: { children: ReactNode; frente?: boolean }) {

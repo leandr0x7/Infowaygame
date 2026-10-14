@@ -24,7 +24,6 @@ import {
 import { nivelConta } from "@/lib/gamification/xp";
 import { NivelXpButton } from "@/components/gamification/NivelXpButton";
 import { getPatente } from "@/lib/gamification/patentes";
-import { PatenteBadge } from "@/components/gamification/PatenteBadge";
 import { PatenteIcon } from "@/components/gamification/PatenteIcon";
 import { PatenteTrigger } from "@/components/gamification/PatenteTrigger";
 import { EditProfileButton } from "@/components/profile/EditProfileSheet";
@@ -362,36 +361,28 @@ export function ProfileHeader({
     <motion.div
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      className="relative flex flex-col items-center gap-3 py-4"
+      className="relative flex flex-col items-center gap-3 pb-4"
     >
-      {cosmeticos?.bannerEstilo && (
-        <div className="absolute inset-x-0 top-0 h-36 overflow-hidden rounded-2xl">
-          <PerfilBanner estilo={cosmeticos.bannerEstilo} />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background" />
-        </div>
-      )}
-      {patente && pontosArena != null && (
-        <div className="flex w-full flex-col items-center gap-1.5 pt-1">
+      {/* Banner no topo; a patente fica pequena no canto inferior esquerdo e nada mais fica por cima dele */}
+      <div className="relative h-36 w-full overflow-hidden rounded-2xl bg-gradient-to-br from-surface-elevated to-background">
+        {cosmeticos?.bannerEstilo && <PerfilBanner estilo={cosmeticos.bannerEstilo} />}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background" />
+        {patente && pontosArena != null && (
           <PatenteTrigger
             patente={patente}
             pontosAtuais={pontosArena}
-            className="flex items-center justify-center"
+            className="absolute bottom-2 left-2 z-[2] flex items-center justify-center drop-shadow-[0_2px_4px_rgba(0,0,0,0.7)]"
           >
-            <PatenteIcon patente={patente} size="xl" />
+            <PatenteIcon patente={patente} size="sm" />
           </PatenteTrigger>
-          <PatenteBadge
-            pontos={pontosArena}
-            isTop3Global={isTop3Global}
-            size="sm"
-            showPoints
-          />
-        </div>
-      )}
+        )}
+      </div>
       <motion.div
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
         transition={{ type: "spring", stiffness: 300, damping: 18 }}
-        className="relative"
+        // A foto fica abaixo do banner; molduras com forma passam ~25% do avatar para fora, então afasta mais
+        className={`relative ${formaDaMoldura(molduraCssClass) ? "mb-7 mt-8" : "mt-2"}`}
       >
         <ProfileAvatar
           profile={profile}
