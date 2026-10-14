@@ -364,8 +364,12 @@ export function ProfileHeader({
       className="relative flex flex-col items-center gap-3 pb-4"
     >
       {/* Banner no topo; a patente fica pequena no canto inferior esquerdo e nada mais fica por cima dele */}
-      <div className="relative h-36 w-full overflow-hidden rounded-2xl bg-gradient-to-br from-surface-elevated to-background">
-        {cosmeticos?.bannerEstilo && <PerfilBanner estilo={cosmeticos.bannerEstilo} />}
+      <div
+        className={`relative w-full overflow-hidden rounded-2xl bg-gradient-to-br from-surface-elevated to-background ${
+          cosmeticos?.bannerEstilo?.startsWith("img:") ? "" : "h-36"
+        }`}
+      >
+        {cosmeticos?.bannerEstilo && <PerfilBanner estilo={cosmeticos.bannerEstilo} inteiro />}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background" />
         {patente && pontosArena != null && (
           <PatenteTrigger

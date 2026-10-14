@@ -19,6 +19,8 @@ type Props = {
   className?: string;
   /** Banners de imagem: achata a arte na vertical (0–1) para caber mais dela em faixas largas (ranking). */
   espremer?: number;
+  /** Banners de imagem: mostra a arte inteira, sem cortar nem esticar (a altura segue a proporção da imagem). */
+  inteiro?: boolean;
 };
 
 function Moldura({ className = "", children }: { className?: string; children: ReactNode }) {
@@ -337,9 +339,15 @@ const MAPA: Record<string, () => ReactNode> = {
 };
 
 /** Banner do perfil (estático ou animado). Preenche o contêiner pai. */
-export function PerfilBanner({ estilo, className = "", espremer }: Props) {
+export function PerfilBanner({ estilo, className = "", espremer, inteiro }: Props) {
   // Banners de imagem: estilo "img:/banners/arquivo.webp"
   if (estilo.startsWith("img:/banners/")) {
+    if (inteiro) {
+      return (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={estilo.slice(4)} alt="" className={`block h-auto w-full ${className}`} decoding="async" aria-hidden />
+      );
+    }
     const foco = FOCO_BANNER_Y[estilo.split("/").pop() ?? ""] ?? 40;
     if (espremer && espremer < 1) {
       // largura inteira da arte, achatada na vertical: mostra mais da imagem na faixa baixa
