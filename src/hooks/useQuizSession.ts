@@ -25,10 +25,8 @@ export function useQuizSession(
   const [answers, setAnswers] = useState<Record<string, string>>(
     resume?.answers ?? {}
   );
-  const [selectedId, setSelectedId] = useState<string | null>(() => {
-    const q = questoes[resume?.currentIndex ?? 0];
-    return q && resume?.answers?.[q.id] ? resume.answers[q.id] : null;
-  });
+  // Ao retomar, a questão atual nunca vem marcada: o índice já aponta para a primeira não respondida
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [lastCorrect, setLastCorrect] = useState<boolean | null>(null);
   const [showResult, setShowResult] = useState(false);
   const [finished, setFinished] = useState(false);

@@ -3,7 +3,8 @@
 import { useCallback, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { BookOpen, CheckCircle2, Flame, Gauge, Swords, Target, Trophy } from "@/lib/icons/game";
+import Link from "next/link";
+import { BookOpen, CheckCircle2, Flame, Gauge, GraduationCap, Swords, Target, Trophy } from "@/lib/icons/game";
 import { createClient } from "@/lib/supabase/client";
 import { useFase1Unlock } from "@/hooks/useFase1Unlock";
 import { Button } from "@/components/ui/Button";
@@ -298,6 +299,23 @@ export function ArenaTreinoGame() {
             );
           })}
         </div>
+
+        <Link
+          href="/pratica/treino/kids"
+          className="relative mt-3 block overflow-hidden rounded-2xl border-2 border-b-[6px] border-sky-300/70 border-b-sky-800 bg-gradient-to-br from-sky-400 to-indigo-600 p-3 text-white transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
+        >
+          <span className="pointer-events-none absolute -right-4 -top-4 h-20 w-20 rounded-full bg-white/15 blur-xl" aria-hidden />
+          <span className="flex items-center gap-3">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-black/30 ring-2 ring-white/25">
+              <GraduationCap size={24} className="text-white" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="font-game texto-jogo block text-xl uppercase italic leading-none">Kids</span>
+              <span className="mt-0.5 block text-[11px] font-semibold text-white/85">Perguntas fáceis de tecnologia · 7 a 12 anos</span>
+            </span>
+            <span className="rounded-full bg-[#58cc02] px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-[#0f1a08]">Novo</span>
+          </span>
+        </Link>
       </div>
 
       <div className="flex flex-wrap gap-1.5">

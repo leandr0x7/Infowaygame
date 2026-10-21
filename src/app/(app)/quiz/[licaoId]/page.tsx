@@ -360,6 +360,7 @@ export default function QuizPage() {
       ]);
 
       let resumeState: QuizResumeState | null = null;
+      let ordenadas = merged;
       if (user) {
         const { data: tentativa } = await supabase
           .from("tentativas_quiz")
@@ -387,11 +388,15 @@ export default function QuizPage() {
               r.alternativa_id ?? (r.correta ? "practice_ok" : "answered");
           }
 
-          const firstUnanswered = merged.findIndex((q) => !answersMap[q.id]);
+          // Já respondidas vão para o começo: se a lista mudou desde a tentativa (revisões novas entrando,
+          // por exemplo), nenhuma questão respondida reaparece à frente já marcada.
+          ordenadas = [
+            ...merged.filter((q) => answersMap[q.id]),
+            ...merged.filter((q) => !answersMap[q.id]),
+          ];
+          const respondidas = merged.length - ordenadas.filter((q) => !answersMap[q.id]).length;
           const resumeIndex =
-            firstUnanswered === -1
-              ? Math.max(0, merged.length - 1)
-              : firstUnanswered;
+            respondidas >= merged.length ? Math.max(0, merged.length - 1) : respondidas;
 
           resumeState = {
             tentativaId: tentativa.id,
@@ -402,7 +407,7 @@ export default function QuizPage() {
       }
 
       setResume(resumeState);
-      setQuestoes(merged);
+      setQuestoes(ordenadas);
       setLoading(false);
     }
     load();
