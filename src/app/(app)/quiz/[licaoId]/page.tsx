@@ -2,6 +2,8 @@
 
 import { useParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { useFocoProxima } from "@/hooks/useFocoProxima";
+import { BARRA_ACAO, BARRA_FEEDBACK, FOCO_BOTAO } from "@/lib/ui/barra-acao";
 import { AnimatePresence, motion } from "framer-motion";
 import { createClient } from "@/lib/supabase/client";
 import { useQuizSession, type QuizResumeState } from "@/hooks/useQuizSession";
@@ -51,6 +53,9 @@ function QuizRunner({
     resume,
     trilhaSlug
   );
+
+  const proximaRef = useRef<HTMLButtonElement>(null);
+  useFocoProxima(proximaRef, session.showResult);
 
   const progress =
     session.total > 0
@@ -197,6 +202,7 @@ function QuizRunner({
                 resultCorrect={
                   session.showResult ? (session.lastCorrect ?? undefined) : undefined
                 }
+                largo
               />
             </motion.div>
           )}
@@ -216,19 +222,23 @@ function QuizRunner({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="space-y-3 -mx-4"
+            className={`-mx-4 md:mx-0 ${BARRA_ACAO}`}
           >
-            <FeedbackCard
-              isCorrect={isCorrect}
-              explicacao={questao.explicacao}
-            />
-            <div className="px-4 space-y-2">
+            <div className={BARRA_FEEDBACK}>
+              <FeedbackCard
+                isCorrect={isCorrect}
+                explicacao={questao.explicacao}
+              />
+            </div>
+            <div className="px-4 space-y-2 md:px-0">
               {session.finishError ? (
                 <p className="text-center text-sm text-red-400">
                   {session.finishError}
                 </p>
               ) : null}
               <Button
+                ref={proximaRef}
+                className={FOCO_BOTAO}
                 variant="duolingo"
                 fullWidth
                 size="lg"

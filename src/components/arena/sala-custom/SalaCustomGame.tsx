@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useFocoProxima } from "@/hooks/useFocoProxima";
+import { BARRA_ACAO_FOCO, BARRA_FEEDBACK, FOCO_BOTAO } from "@/lib/ui/barra-acao";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { QuizQuestionRenderer } from "@/components/quiz/QuizQuestionRenderer";
@@ -65,6 +67,8 @@ export function SalaCustomGame({
   const [index, setIndex] = useState(0);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [showResult, setShowResult] = useState(false);
+  const proximaRef = useRef<HTMLButtonElement>(null);
+  useFocoProxima(proximaRef, showResult);
   const [pontosRodada, setPontosRodada] = useState(0);
   const [loading, setLoading] = useState(false);
   const [feedbackCorreta, setFeedbackCorreta] = useState(false);
@@ -322,6 +326,7 @@ export function SalaCustomGame({
           showResult={showResult}
           resultCorrect={showResult ? feedbackCorreta : undefined}
           disabled={loading}
+          largo
         />
         {!showResult && (
           <p className="text-center text-xs text-muted">
@@ -348,13 +353,17 @@ export function SalaCustomGame({
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="space-y-3"
+              className={BARRA_ACAO_FOCO}
             >
-              <FeedbackCard
-                isCorrect={feedbackCorreta}
-                explicacao={feedbackExplicacao}
-              />
+              <div className={BARRA_FEEDBACK}>
+                <FeedbackCard
+                  isCorrect={feedbackCorreta}
+                  explicacao={feedbackExplicacao}
+                />
+              </div>
               <Button
+                ref={proximaRef}
+                className={FOCO_BOTAO}
                 fullWidth
                 size="lg"
                 variant="duolingo"

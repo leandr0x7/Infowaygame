@@ -25,6 +25,9 @@ interface QuestionCardProps {
 
   disabled?: boolean;
 
+  /** Desktop/TV: texto maior, alternativas em colunas e atalhos 1-9 / A-I. O celular não muda. */
+  largo?: boolean;
+
 }
 
 
@@ -49,6 +52,8 @@ export function QuestionCard({
 
   disabled,
 
+  largo,
+
 }: QuestionCardProps) {
   const { playCorrect, playIncorrect, playTap } = useSounds();
   const resultPlayedRef = useRef(false);
@@ -57,6 +62,29 @@ export function QuestionCard({
     () => shuffleAlternativas(questao.alternativas ?? []),
     [questao.id, questao.alternativas]
   );
+
+  // Atalhos de teclado (só desktop/TV): 1-9 ou A-I escolhem a alternativa na ordem exibida
+  useEffect(() => {
+    if (!largo || showResult || disabled) return;
+    function onKey(e: KeyboardEvent) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const el = e.target as HTMLElement | null;
+      if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable)) return;
+      const k = e.key.toLowerCase();
+      const i = /^[1-9]$/.test(k) ? Number(k) - 1 : /^[a-i]$/.test(k) ? k.charCodeAt(0) - 97 : -1;
+      const alt = i >= 0 ? alternativas[i] : undefined;
+      if (alt) {
+        e.preventDefault();
+        playTap();
+        onSelect(alt.id);
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [largo, showResult, disabled, alternativas, onSelect, playTap]);
+
+  // Desktop/TV: alternativas curtas em 2 colunas; se alguma for longa, todas ficam uma embaixo da outra
+  const emColunas = alternativas.length >= 3 && alternativas.every((a) => a.texto.length <= 38);
 
   const selectedAlt = alternativas.find((a) => a.id === selectedId);
   const selectionIsCorrect =
@@ -119,7 +147,7 @@ export function QuestionCard({
 
           animate={{ opacity: 1, y: 0 }}
 
-          className="text-lg font-semibold leading-snug"
+          className={`text-lg font-semibold leading-snug ${largo ? "md:text-2xl lg:text-3xl" : ""}`}
 
         >
 
@@ -129,7 +157,11 @@ export function QuestionCard({
 
         <QuestaoImagem src={questao.imagem_url} legenda={questao.imagem_legenda} />
 
-        <div className="flex flex-col gap-2">
+        <div
+          className={`flex flex-col gap-2 ${
+            largo ? (emColunas ? "md:grid md:grid-cols-2 md:gap-3" : "md:gap-3") : ""
+          }`}
+        >
 
           {alternativas.map((alt: Alternativa, i: number) => {
             const isSelected = selectedId === alt.id;
@@ -193,11 +225,19 @@ export function QuestionCard({
 
                 }
 
-                className={`w-full text-left px-4 py-3 rounded-2xl border-2 font-medium translate-y-[4px] ${gumButtonBase} ${style}`}
+                className={`w-full text-left px-4 py-3 rounded-2xl border-2 font-medium translate-y-[4px] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/70 ${
+                  largo ? "md:flex md:items-center md:gap-3 md:py-4 md:text-lg lg:text-xl" : ""
+                } ${gumButtonBase} ${style}`}
 
               >
 
-                {alt.texto}
+                {largo && (
+                  <span className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-full bg-black/25 text-sm font-black md:flex">
+                    {String.fromCharCode(65 + i)}
+                  </span>
+                )}
+
+                {largo ? <span className="min-w-0 flex-1">{alt.texto}</span> : alt.texto}
 
               </motion.button>
 

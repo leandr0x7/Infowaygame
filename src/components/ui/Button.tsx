@@ -1,12 +1,14 @@
 "use client";
 
-import { type ButtonHTMLAttributes } from "react";
+import { type ButtonHTMLAttributes, type Ref } from "react";
 import { useSounds } from "@/contexts/SoundsContext";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "primary" | "secondary" | "ghost" | "outline" | "duolingo";
   size?: "sm" | "md" | "lg";
   fullWidth?: boolean;
+  /** React 19: ref chega como prop comum. */
+  ref?: Ref<HTMLButtonElement>;
 }
 
 const variants = {

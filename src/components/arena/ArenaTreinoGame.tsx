@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
+import { useFocoProxima } from "@/hooks/useFocoProxima";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
@@ -62,6 +63,8 @@ export function ArenaTreinoGame() {
   const [historicoRodada, setHistoricoRodada] = useState<ArenaReviewItem[]>([]);
 
   const [feedbackCorreta, setFeedbackCorreta] = useState(false);
+  const proximaRef = useRef<HTMLButtonElement>(null);
+  useFocoProxima(proximaRef, fase === "jogando" && showResult);
 
   const resetJogo = useCallback(() => {
     acertosRef.current = 0;
@@ -235,6 +238,7 @@ export function ArenaTreinoGame() {
                 onStructuredAnswer={responderEstruturadoTreino}
                 showResult={showResult}
                 resultCorrect={showResult ? feedbackCorreta : undefined}
+                largo
               />
             </motion.div>
           )}
@@ -245,10 +249,12 @@ export function ArenaTreinoGame() {
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="space-y-3"
+              className="space-y-3 md:sticky md:bottom-[calc(var(--bottom-nav-height)+env(safe-area-inset-bottom,0px)+0.5rem)] md:z-20 md:rounded-3xl md:bg-background/95 md:pb-2 md:backdrop-blur"
             >
-              <FeedbackCard isCorrect={feedbackCorreta} explicacao={qTreino.explicacao} />
-              <Button fullWidth size="lg" variant="duolingo" onClick={proximaTreino}>
+              <div className="md:max-h-[22svh] md:overflow-y-auto">
+                <FeedbackCard isCorrect={feedbackCorreta} explicacao={qTreino.explicacao} />
+              </div>
+              <Button ref={proximaRef} fullWidth size="lg" variant="duolingo" className="focus-visible:ring-4 focus-visible:ring-white/70" onClick={proximaTreino}>
                 {index === total - 1 ? "Ver resultado" : "Próxima"}
               </Button>
             </motion.div>
@@ -274,7 +280,7 @@ export function ArenaTreinoGame() {
 
       <div>
         <p className="font-game mb-2 text-lg uppercase italic text-foreground/90">Escolha o nível</p>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           {NIVEIS.map((n) => {
             const Icon = n.icon;
             return (
@@ -284,7 +290,7 @@ export function ArenaTreinoGame() {
                 whileTap={{ scale: 0.95 }}
                 disabled={loading}
                 onClick={() => iniciarTreino(n.key)}
-                className={`relative overflow-hidden rounded-2xl border-2 border-b-[6px] p-3 text-left text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60 ${n.tile}`}
+                className={`relative overflow-hidden rounded-2xl border-2 border-b-[6px] p-3 text-left text-white transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/80 disabled:opacity-60 md:p-4 ${n.tile}`}
               >
                 <span className="pointer-events-none absolute -right-4 -top-4 h-20 w-20 rounded-full bg-white/15 blur-xl" aria-hidden />
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-black/30 ring-2 ring-white/25">
@@ -302,7 +308,7 @@ export function ArenaTreinoGame() {
 
         <Link
           href="/pratica/treino/kids"
-          className="relative mt-3 block overflow-hidden rounded-2xl border-2 border-b-[6px] border-sky-300/70 border-b-sky-800 bg-gradient-to-br from-sky-400 to-indigo-600 p-3 text-white transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
+          className="relative mt-3 block overflow-hidden rounded-2xl border-2 border-b-[6px] border-sky-300/70 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/80 border-b-sky-800 bg-gradient-to-br from-sky-400 to-indigo-600 p-3 text-white transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
         >
           <span className="pointer-events-none absolute -right-4 -top-4 h-20 w-20 rounded-full bg-white/15 blur-xl" aria-hidden />
           <span className="flex items-center gap-3">

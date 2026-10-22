@@ -897,6 +897,7 @@ function AlunoView({ h, restante, meuId }: { h: ReturnType<typeof useDinamica>; 
         }
         selectedId={null}
         disabled={enviando}
+        largo
         onSelectAlternativa={(id) => void enviar({ alternativaId: id })}
         onStructuredAnswer={(p: QuizAnswerPayload) => {
           if (p.kind === "lacuna") void enviar({ alternativaId: p.alternativaId, texto: p.texto });

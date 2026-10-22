@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useFocoProxima } from "@/hooks/useFocoProxima";
 import { AnimatePresence, motion } from "framer-motion";
 import { createClient } from "@/lib/supabase/client";
 import { useSounds } from "@/contexts/SoundsContext";
@@ -64,6 +65,7 @@ export function KidsGame() {
   const [marcada, setMarcada] = useState<number | null>(null);
   const [acertos, setAcertos] = useState(0);
   const [melhores, setMelhores] = useState<Record<string, number>>({});
+  const proximaRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setMelhores(lerEstrelas());
@@ -120,6 +122,22 @@ export function KidsGame() {
     setFase("fim");
   }
 
+  useFocoProxima(proximaRef, fase === "jogando" && marcada !== null);
+
+  // Teclado (desktop/TV): 1-3 ou A-C escolhem a alternativa
+  useEffect(() => {
+    if (fase !== "jogando" || marcada !== null) return;
+    function onKey(e: KeyboardEvent) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const k = e.key.toLowerCase();
+      const i = /^[1-9]$/.test(k) ? Number(k) - 1 : /^[a-i]$/.test(k) ? k.charCodeAt(0) - 97 : -1;
+      if (i >= 0 && rodada[indice]?.alternativas[i]) responder(i);
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fase, marcada, indice, rodada]);
+
   const estrelasFim = useMemo(() => estrelasKids(acertos, rodada.length), [acertos, rodada.length]);
   const temaAtual = KIDS_TEMAS.find((t) => t.id === escolha);
 
@@ -142,13 +160,17 @@ export function KidsGame() {
         <AnimatePresence mode="wait">
           <motion.div key={q.id} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40 }} className="space-y-5">
             <div className="flex flex-col items-center text-center">
-              <motion.div initial={{ scale: 0.5, rotate: -10 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 300, damping: 14 }}>
+              <motion.div className="[@media(max-height:640px)]:md:hidden" initial={{ scale: 0.5, rotate: -10 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 300, damping: 14 }}>
                 <TrilhaIcone slug={iconeTema} size={76} />
               </motion.div>
-              <h2 className="mt-3 text-2xl font-black leading-snug">{q.enunciado}</h2>
+              <h2 className="mt-3 text-2xl font-black leading-snug md:text-3xl">{q.enunciado}</h2>
             </div>
 
-            <div className="space-y-3">
+            <div
+              className={`space-y-3 md:grid md:space-y-0 md:gap-3 ${
+                q.alternativas.every((a) => a.texto.length <= 26) ? (q.alternativas.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2") : "md:grid-cols-1"
+              }`}
+            >
               {q.alternativas.map((a, i) => {
                 const escolhida = marcada === i;
                 const mostrarCerta = respondeu && a.correta;
@@ -160,7 +182,7 @@ export function KidsGame() {
                     whileTap={respondeu ? undefined : { scale: 0.97 }}
                     onClick={() => responder(i)}
                     disabled={respondeu}
-                    className={`flex min-h-[4rem] w-full items-center gap-3 rounded-2xl border-2 border-b-[5px] px-4 py-3 text-left text-lg font-bold transition-colors ${
+                    className={`flex min-h-[4rem] w-full items-center gap-3 rounded-2xl border-2 border-b-[5px] px-4 py-3 text-left text-lg font-bold transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/70 md:text-xl md:[@media(min-height:700px)]:min-h-[6rem] ${
                       mostrarCerta
                         ? "border-emerald-400 bg-emerald-500/30"
                         : mostrarErro
@@ -183,15 +205,15 @@ export function KidsGame() {
 
         <AnimatePresence>
           {respondeu && (
-            <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} className="space-y-3">
-              <div className={`flex gap-3 rounded-2xl border-2 p-4 ${acertou ? "border-emerald-400/60 bg-emerald-500/15" : "border-amber-400/60 bg-amber-500/15"}`}>
+            <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} className="space-y-3 md:sticky md:bottom-[calc(var(--bottom-nav-height)+env(safe-area-inset-bottom,0px)+0.5rem)] md:z-20 md:rounded-3xl md:bg-background/95 md:pb-2 md:backdrop-blur">
+              <div className={`flex gap-3 rounded-2xl border-2 p-4 md:max-h-[22svh] md:overflow-y-auto ${acertou ? "border-emerald-400/60 bg-emerald-500/15" : "border-amber-400/60 bg-amber-500/15"}`}>
                 {acertou ? <Check size={34} className="mt-0.5 shrink-0 text-emerald-300" /> : <Shrug size={34} className="mt-0.5 shrink-0 text-amber-300" />}
                 <div>
                   <p className="text-xl font-black">{acertou ? "Muito bem!" : "Quase! Vamos aprender"}</p>
                   <p className="mt-1 text-base leading-snug text-foreground/90">{q.explicacao}</p>
                 </div>
               </div>
-              <button type="button" onClick={proxima} className="botao-jogar botao-jogar--verde w-full justify-center py-3 text-lg">
+              <button ref={proximaRef} type="button" onClick={proxima} className="botao-jogar botao-jogar--verde w-full justify-center py-3 text-lg focus-visible:ring-4 focus-visible:ring-white/70">
                 {indice === rodada.length - 1 ? "Ver meu resultado" : "Próxima ➜"}
               </button>
             </motion.div>
@@ -216,7 +238,7 @@ export function KidsGame() {
           {estrelasFim < 3 && <p className="text-sm text-muted">Jogue de novo para ganhar mais estrelas. Cada rodada traz perguntas diferentes!</p>}
         </motion.div>
 
-        <div className="space-y-2">
+        <div className="space-y-2 md:mx-auto md:max-w-md">
           <button type="button" onClick={() => iniciar(escolha)} className="botao-jogar botao-jogar--verde w-full justify-center py-3 text-lg">
             ▶ Jogar de novo{temaAtual ? ` · ${temaAtual.nome}` : ""}
           </button>
@@ -246,7 +268,7 @@ export function KidsGame() {
       {todas && (
         <div>
           <p className="font-game mb-2 text-lg uppercase italic text-foreground/90">Escolha o assunto</p>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
             {KIDS_TEMAS.map((t) => {
               const tema = temaTrilha(t.icone);
               return (
@@ -255,7 +277,7 @@ export function KidsGame() {
                   type="button"
                   whileTap={{ scale: 0.95 }}
                   onClick={() => iniciar(t.id)}
-                  className="relative overflow-hidden rounded-2xl border-2 border-white/25 border-b-[6px] p-3 text-left text-white transition-transform hover:-translate-y-0.5"
+                  className="relative overflow-hidden rounded-2xl border-2 border-white/25 border-b-[6px] p-3 text-left text-white transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/80 md:p-4"
                   style={{ background: `linear-gradient(135deg, ${tema.de}, ${tema.ate})`, borderBottomColor: tema.ate }}
                 >
                   <span className="pointer-events-none absolute -right-4 -top-4 h-20 w-20 rounded-full bg-white/15 blur-xl" aria-hidden />
@@ -272,7 +294,7 @@ export function KidsGame() {
               type="button"
               whileTap={{ scale: 0.95 }}
               onClick={() => iniciar("misto")}
-              className="relative overflow-hidden rounded-2xl border-2 border-violet-300/70 border-b-[6px] border-b-violet-800 bg-gradient-to-br from-violet-500 to-indigo-700 p-3 text-left text-white transition-transform hover:-translate-y-0.5"
+              className="relative overflow-hidden rounded-2xl border-2 border-violet-300/70 border-b-[6px] border-b-violet-800 bg-gradient-to-br from-violet-500 to-indigo-700 p-3 text-left text-white transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/80 md:p-4"
             >
               <span className="pointer-events-none absolute -right-4 -top-4 h-20 w-20 rounded-full bg-white/15 blur-xl" aria-hidden />
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-black/30 ring-2 ring-white/25">

@@ -198,6 +198,12 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
     pathname !== "/aprender/computador/word-online";
   // Campeonato e dinâmica usam a tela larga no computador (chave e placar lado a lado)
   const telaLarga = pathname.startsWith("/pratica/campeonato") || pathname.startsWith("/pratica/dinamica");
+  // Telas de perguntas (Treino, Kids, trilhas, Competição, Duelo): coluna mais larga em desktop e TV; no celular segue igual
+  const telaTreino =
+    pathname.startsWith("/pratica/treino") ||
+    pathname.startsWith("/pratica/competicao") ||
+    pathname.startsWith("/pratica/duelo") ||
+    pathname.startsWith("/quiz/");
   const hideChrome = arenaFocusActive || isGameRoute || isWordEditor;
   const isImmersive = isGameRoute || isWordEditor;
 
@@ -235,7 +241,7 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
             className={
               isImmersive
                 ? "h-full w-full"
-                : `mx-auto w-full ${telaLarga ? "max-w-lg lg:max-w-6xl" : "max-w-lg"} px-4 ${
+                : `mx-auto w-full ${telaLarga ? "max-w-lg lg:max-w-6xl" : telaTreino ? "max-w-lg md:max-w-3xl lg:max-w-5xl" : "max-w-lg"} px-4 ${
                     hideChrome ? "pb-4" : "app-main-with-nav"
                   }`
             }

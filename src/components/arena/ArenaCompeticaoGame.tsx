@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useFocoProxima } from "@/hooks/useFocoProxima";
+import { BARRA_ACAO_FOCO, BARRA_FEEDBACK, FOCO_BOTAO } from "@/lib/ui/barra-acao";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Play } from "@/lib/icons/game";
@@ -75,6 +77,8 @@ export function ArenaCompeticaoGame() {
   const [index, setIndex] = useState(0);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [showResult, setShowResult] = useState(false);
+  const proximaRef = useRef<HTMLButtonElement>(null);
+  useFocoProxima(proximaRef, showResult);
   const [pontosRodada, setPontosRodada] = useState(0);
   const [loading, setLoading] = useState(false);
   const [erro, setErro] = useState("");
@@ -705,6 +709,7 @@ export function ArenaCompeticaoGame() {
                 showResult={showResult}
                 resultCorrect={showResult ? feedbackCorreta : undefined}
                 disabled={loading}
+                largo
               />
             </motion.div>
           </AnimatePresence>
@@ -720,12 +725,14 @@ export function ArenaCompeticaoGame() {
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="space-y-3"
+                className={BARRA_ACAO_FOCO}
               >
-                <FeedbackCard
-                  isCorrect={feedbackCorreta}
-                  explicacao={feedbackExplicacao}
-                />
+                <div className={BARRA_FEEDBACK}>
+                  <FeedbackCard
+                    isCorrect={feedbackCorreta}
+                    explicacao={feedbackExplicacao}
+                  />
+                </div>
                 {ultimosPontos !== 0 && (
                   <p
                     className={`text-center font-bold ${
@@ -737,6 +744,8 @@ export function ArenaCompeticaoGame() {
                   </p>
                 )}
                 <Button
+                  ref={proximaRef}
+                  className={FOCO_BOTAO}
                   fullWidth
                   size="lg"
                   variant="duolingo"

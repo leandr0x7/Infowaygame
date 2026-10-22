@@ -32,7 +32,7 @@ export function ArenaTreinoResult({
   }, [playComplete, percent]);
 
   return (
-    <div className="flex flex-col items-center gap-6 py-8 text-center">
+    <div className="flex flex-col items-center gap-6 py-8 text-center md:mx-auto md:max-w-xl">
       <motion.div
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}

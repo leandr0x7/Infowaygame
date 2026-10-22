@@ -22,6 +22,8 @@ interface QuizQuestionRendererProps {
   disabled?: boolean;
   onSelectAlternativa: (alternativaId: string) => void;
   onStructuredAnswer: (payload: QuizAnswerPayload) => void;
+  /** Desktop/TV (Treino): layout largo da múltipla escolha. */
+  largo?: boolean;
 }
 
 export function QuizQuestionRenderer(props: QuizQuestionRendererProps) {
@@ -41,6 +43,7 @@ function QuestaoPorTipo({
   disabled,
   onSelectAlternativa,
   onStructuredAnswer,
+  largo,
 }: QuizQuestionRendererProps) {
   switch (questao.tipo) {
     case "complete_lacuna":
@@ -122,6 +125,7 @@ function QuestaoPorTipo({
           showResult={showResult}
           resultCorrect={resultCorrect}
           disabled={disabled}
+          largo={largo}
         />
       );
 
