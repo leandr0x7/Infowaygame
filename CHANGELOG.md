@@ -4,6 +4,11 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-10-26] — Temporada Ranqueada até 31/10 + aviso campeã Andressa
+- **O que foi alterado:** `arena_temporadas` (`2026-09-lancamento`) com `fim = 2026-10-31` (migration `20261026120000_*`). Datas da temporada e dias restantes no topo da Arena, cartão Ranqueada e texto do ranking. Aviso geral (`painel_avisos` + 265 notificações `sistema`) parabenizando Andressa (1º lugar) e confirmando que a premiação já foi entregue.
+- **Por que foi alterado:** temporada tinha fim aberto (2099); pedido para fechar em 31/10 e comunicar a campeã a todos.
+- **Impacto no Sistema:** dados já no Supabase. Deploy do app para as datas na UI. Após 31/10 ainda é preciso desativar a temporada / abrir a próxima (o flag `ativa` não cai sozinho).
+
 ## [2026-10-13] — Chat geral: aba Meu chat (conversas com amigos)
 - **O que foi alterado:** painel do Chat geral ganha abas **Geral** / **Meu chat**; em Meu chat lista conversas abertas, botão Nova, escolha de amigo e thread embutida (`MeuChatPanel` + `AmigoChat` embedded). Badge de não lidas na aba.
 - **Por que foi alterado:** atalho para o chat entre amigos sem sair do painel do header.

@@ -19,6 +19,13 @@ interface ArenaLeagueHeaderProps {
   loading?: boolean;
 }
 
+function formatDataCurta(iso: string) {
+  const d = iso.slice(0, 10);
+  const [y, m, day] = d.split("-").map(Number);
+  if (!y || !m || !day) return iso;
+  return `${String(day).padStart(2, "0")}/${String(m).padStart(2, "0")}`;
+}
+
 /** Topo da Arena: cartão do jogador com a patente em destaque, PA e barra até a próxima patente. */
 export function ArenaLeagueHeader({ ranking, loading }: ArenaLeagueHeaderProps) {
   const semLimite = RANQUEADA_SEM_LIMITE;
@@ -91,6 +98,23 @@ export function ArenaLeagueHeader({ ranking, loading }: ArenaLeagueHeaderProps) 
             </span>
           )}
         </div>
+
+        {ranking.temporada && (
+          <p className="text-[11px] font-semibold text-white/75">
+            Temporada {formatDataCurta(ranking.temporada.inicio)} – {formatDataCurta(ranking.temporada.fim)}
+            {ranking.temporada.dias_restantes != null && (
+              <span className="text-white/55">
+                {" "}
+                ·{" "}
+                {ranking.temporada.dias_restantes === 0
+                  ? "encerra hoje"
+                  : ranking.temporada.dias_restantes === 1
+                    ? "1 dia restante"
+                    : `${ranking.temporada.dias_restantes} dias restantes`}
+              </span>
+            )}
+          </p>
+        )}
 
         <div className="flex items-center gap-4">
           {/* Emblema da patente em um pedestal de luz */}

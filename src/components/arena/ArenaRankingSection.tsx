@@ -269,6 +269,24 @@ export function ArenaRankingSection({
         <p className="text-sm text-muted">
           Pontos de Arena (PA) — global, alunos, patentes, amigos
           {isProfessor ? " e seus alunos" : " e turma"}.
+          {arenaMeta?.temporada?.inicio && arenaMeta?.temporada?.fim && (
+            <>
+              {" "}
+              Temporada{" "}
+              {arenaMeta.temporada.inicio.slice(8, 10)}/
+              {arenaMeta.temporada.inicio.slice(5, 7)} –{" "}
+              {arenaMeta.temporada.fim.slice(8, 10)}/
+              {arenaMeta.temporada.fim.slice(5, 7)}
+              {arenaMeta.temporada.dias_restantes != null
+                ? arenaMeta.temporada.dias_restantes === 0
+                  ? " · encerra hoje"
+                  : ` · ${arenaMeta.temporada.dias_restantes} dia${
+                      arenaMeta.temporada.dias_restantes === 1 ? "" : "s"
+                    } restante${arenaMeta.temporada.dias_restantes === 1 ? "" : "s"}`
+                : ""}
+              .
+            </>
+          )}
         </p>
       </div>
 

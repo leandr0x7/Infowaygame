@@ -26,6 +26,8 @@ export function ArenaHub() {
       <ArenaModeSelector
         pontosTemporada={pontos}
         isTop3Global={posicao}
+        temporadaInicio={ranking?.temporada?.inicio}
+        temporadaFim={ranking?.temporada?.fim}
       />
 
       <button

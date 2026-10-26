@@ -16,6 +16,16 @@ interface ArenaModeSelectorProps {
   activeModo?: ModoArena | null;
   pontosTemporada?: number;
   isTop3Global?: number | boolean | null;
+  /** Início/fim da temporada ativa (ISO date). */
+  temporadaInicio?: string | null;
+  temporadaFim?: string | null;
+}
+
+function formatDataCurta(iso: string) {
+  const d = iso.slice(0, 10);
+  const [y, m, day] = d.split("-").map(Number);
+  if (!y || !m || !day) return iso;
+  return `${String(day).padStart(2, "0")}/${String(m).padStart(2, "0")}`;
 }
 
 /** Cartão de modo com arte de fundo, título de jogo e botão JOGAR. */
@@ -58,8 +68,17 @@ function CartaoModo({
   );
 }
 
-export function ArenaModeSelector({ pontosTemporada = 0, isTop3Global = false }: ArenaModeSelectorProps) {
+export function ArenaModeSelector({
+  pontosTemporada = 0,
+  isTop3Global = false,
+  temporadaInicio = null,
+  temporadaFim = null,
+}: ArenaModeSelectorProps) {
   const patente = getPatente(pontosTemporada, isTop3Global);
+  const periodo =
+    temporadaInicio && temporadaFim
+      ? `${formatDataCurta(temporadaInicio)} – ${formatDataCurta(temporadaFim)}`
+      : null;
 
   return (
     <div className="grid grid-cols-2 gap-3">
@@ -73,12 +92,19 @@ export function ArenaModeSelector({ pontosTemporada = 0, isTop3Global = false }:
       >
         <div className="relative flex min-h-[10.5rem] flex-col justify-between bg-gradient-to-r from-black/70 via-black/35 to-transparent p-4">
           <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[10px] font-black uppercase tracking-widest text-amber-200 ring-1 ring-amber-300/40">
-            <PatenteIcon patente={patente} size="sm" /> Temporada valendo
+            <PatenteIcon patente={patente} size="sm" />{" "}
+            {periodo ? `Temporada · ${periodo}` : "Temporada valendo"}
           </span>
           <div>
             <p className="font-game texto-jogo text-[2.1rem] uppercase italic leading-none text-white">Ranqueada</p>
-            <p className="mt-1 max-w-[13rem] text-xs font-semibold text-white/80">
-              {RANQUEADA_SEM_LIMITE ? "Suba de patente · rodadas sem limite" : "Suba de patente no ranking da temporada"}
+            <p className="mt-1 max-w-[16rem] text-xs font-semibold text-white/80">
+              {periodo
+                ? `Encerra em ${formatDataCurta(temporadaFim!)} · ${
+                    RANQUEADA_SEM_LIMITE ? "rodadas sem limite" : "suba de patente"
+                  }`
+                : RANQUEADA_SEM_LIMITE
+                  ? "Suba de patente · rodadas sem limite"
+                  : "Suba de patente no ranking da temporada"}
             </p>
           </div>
           <span className="botao-jogar w-fit">▶ Jogar</span>
