@@ -4,6 +4,16 @@ Este arquivo registra cronologicamente todas as alterações estruturais, corre�
 
 ---
 
+## [2026-10-27] — Workspace Andressa: trilha em 100%
+- **O que foi alterado:** as 10 lições restantes do módulo 14 (revisão espaçada) da trilha Google Workspace foram marcadas `completed` no `progresso_licao` da andressalauanne; `progresso_trilhas` passa a 100% (113/113).
+- **Por que foi alterado:** após o conteúdo base não havia continuidade de matéria nova — só revisão; pedido para fechar a trilha em 100%.
+- **Impacto no Sistema:** só dados da conta dela. Sem migration de schema.
+
+## [2026-10-26] — Aviso: Temporada do Hype em 01/11
+- **O que foi alterado:** aviso geral (`painel_avisos` + notificações `sistema`) anunciando a Temporada do Hype a partir de 01/11 (1 mês), chance de outro 1º lugar e prêmio para quem terminar em primeiro.
+- **Por que foi alterado:** preparar a base para a disputa após o fim da temporada atual em 31/10.
+- **Impacto no Sistema:** só push in-app. Temporada nova ainda não criada no banco — só o aviso.
+
 ## [2026-10-26] — Temporada Ranqueada até 31/10 + aviso campeã Andressa
 - **O que foi alterado:** `arena_temporadas` (`2026-09-lancamento`) com `fim = 2026-10-31` (migration `20261026120000_*`). Datas da temporada e dias restantes no topo da Arena, cartão Ranqueada e texto do ranking. Aviso geral (`painel_avisos` + 265 notificações `sistema`) parabenizando Andressa (1º lugar) e confirmando que a premiação já foi entregue.
 - **Por que foi alterado:** temporada tinha fim aberto (2099); pedido para fechar em 31/10 e comunicar a campeã a todos.
