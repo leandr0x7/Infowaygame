@@ -111,6 +111,15 @@ export const ARCADE_GAMES: ArcadeGame[] = [
     embed: true,
   },
   {
+    id: "bloxd-io",
+    nome: "Bloxd.io",
+    subtitle: "Mundo de blocos online",
+    url: "https://bloxd.io/",
+    accent: "#16a34a",
+    thumbUrl: "https://bloxd.io/apple-touch-icon.png?v=2",
+    embed: true,
+  },
+  {
     id: "monkey-mart",
     nome: "Monkey Mart",
     subtitle: "Gerencie sua lojinha",
