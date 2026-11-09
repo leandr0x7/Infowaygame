@@ -65,33 +65,61 @@ export async function POST(request: Request) {
   const authData = await authRes.json().catch(() => ({}));
 
   if (!authRes.ok) {
+    // Só credencial errada vira "e-mail ou senha incorretos"; limite e instabilidade do Supabase têm mensagem própria
+    if (authRes.status === 429) {
+      return NextResponse.json(
+        { error: "Muitas tentativas em pouco tempo. Aguarde alguns minutos e tente de novo." },
+        { status: 429 }
+      );
+    }
+    if (authRes.status >= 500) {
+      return NextResponse.json(
+        { error: "O serviço de login está instável agora. Tente de novo em instantes." },
+        { status: 502 }
+      );
+    }
     return NextResponse.json(
       { error: "E-mail ou senha incorretos" },
       { status: 401 }
     );
   }
 
-  const cookieStore = await cookies();
-  const supabase = createServerClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-    cookies: {
-      getAll() {
-        return cookieStore.getAll();
+  // Qualquer falha ao gravar a sessão volta como JSON com o motivo (antes virava "Erro inesperado" sem pista)
+  try {
+    const cookieStore = await cookies();
+    const supabase = createServerClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      cookies: {
+        getAll() {
+          return cookieStore.getAll();
+        },
+        setAll(cookiesToSet) {
+          cookiesToSet.forEach(({ name, value, options }) =>
+            cookieStore.set(name, value, options)
+          );
+        },
       },
-      setAll(cookiesToSet) {
-        cookiesToSet.forEach(({ name, value, options }) =>
-          cookieStore.set(name, value, options)
-        );
+    });
+
+    const { error: sessionError } = await supabase.auth.setSession({
+      access_token: authData.access_token,
+      refresh_token: authData.refresh_token,
+    });
+
+    if (sessionError) {
+      return NextResponse.json(
+        { error: "Não foi possível iniciar a sessão. Tente de novo.", detail: sessionError.message },
+        { status: 500 }
+      );
+    }
+  } catch (err) {
+    console.error("[auth/login] falha ao gravar a sessão", err);
+    return NextResponse.json(
+      {
+        error: "Não foi possível iniciar a sessão. Tente de novo.",
+        detail: err instanceof Error ? err.message : String(err),
       },
-    },
-  });
-
-  const { error: sessionError } = await supabase.auth.setSession({
-    access_token: authData.access_token,
-    refresh_token: authData.refresh_token,
-  });
-
-  if (sessionError) {
-    return NextResponse.json({ error: sessionError.message }, { status: 500 });
+      { status: 500 }
+    );
   }
 
   return NextResponse.json({ success: true });

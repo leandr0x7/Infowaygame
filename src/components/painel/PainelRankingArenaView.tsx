@@ -7,6 +7,7 @@ import { Card } from "@/components/ui/Card";
 import {
   painelListarRankingArena,
   painelSetPontosArena,
+  painelSetRankingOculto,
   type PainelRankingArenaItem,
   type PainelRankingArenaResult,
 } from "@/lib/data/painel";
@@ -73,6 +74,26 @@ export function PainelRankingArenaView() {
       await carregar();
     } catch (e) {
       setErro(e instanceof Error ? e.message : "Erro ao salvar pontos");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function alternarOculto(item: PainelRankingArenaItem) {
+    const ocultar = !item.ranking_oculto;
+    setSaving(true);
+    setErro("");
+    setMsg("");
+    try {
+      await painelSetRankingOculto(supabase, item.profile_id, ocultar);
+      setMsg(
+        ocultar
+          ? `@${item.username} oculto do ranking (continua acumulando PA)`
+          : `@${item.username} voltou a aparecer no ranking`
+      );
+      await carregar();
+    } catch (e) {
+      setErro(e instanceof Error ? e.message : "Erro ao alterar visibilidade");
     } finally {
       setSaving(false);
     }
@@ -165,6 +186,11 @@ export function PainelRankingArenaView() {
                               {item.role === "admin" ? "admin" : "professor"}
                             </span>
                           ) : null}
+                          {item.ranking_oculto ? (
+                            <span className="rounded-full bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-500">
+                              oculto no ranking
+                            </span>
+                          ) : null}
                         </div>
                         <div className="text-xs text-muted">
                           @{item.username}
@@ -213,13 +239,23 @@ export function PainelRankingArenaView() {
                             </Button>
                           </div>
                         ) : (
-                          <Button
-                            size="sm"
-                            variant="secondary"
-                            onClick={() => abrirEdicao(item)}
-                          >
-                            Alterar
-                          </Button>
+                          <div className="flex flex-wrap gap-1.5">
+                            <Button
+                              size="sm"
+                              variant="secondary"
+                              onClick={() => abrirEdicao(item)}
+                            >
+                              Alterar
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="secondary"
+                              disabled={saving}
+                              onClick={() => void alternarOculto(item)}
+                            >
+                              {item.ranking_oculto ? "Mostrar no ranking" : "Ocultar"}
+                            </Button>
+                          </div>
                         )}
                       </td>
                     </tr>

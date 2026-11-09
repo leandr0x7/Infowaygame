@@ -4,13 +4,14 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { MoreHorizontal, Store, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Bell, Coins, Flame, LogOut, Volume2, VolumeX } from "@/lib/icons/game";
+import { Bell, Coins, LogOut, Volume2, VolumeX } from "@/lib/icons/game";
 import { useSounds } from "@/contexts/SoundsContext";
 import { signOutAndGoLogin } from "@/lib/auth/sign-out-client";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { nivelConta } from "@/lib/gamification/xp";
 import { NivelXpButton } from "@/components/gamification/NivelXpButton";
 import { streakFlameState } from "@/lib/gamification/streak";
+import { ChamaOfensiva } from "@/components/rewards/ChamaOfensiva";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 import { ChatGeralButton } from "@/components/chat/ChatGeralButton";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
@@ -57,14 +58,7 @@ function StreakChip({
     >
       {blueLit ? (
         <>
-          <motion.div
-            animate={{
-              scale: [flames.blueScale, flames.blueScale * 1.15, flames.blueScale],
-            }}
-            transition={{ duration: 1, repeat: Infinity }}
-          >
-            <Flame size={14} className="text-sky-400" fill="#38bdf8" />
-          </motion.div>
+          <ChamaOfensiva tom="azul" size={Math.round(16 * flames.blueScale)} />
           <AnimatedCounter
             value={flames.diasSemEntrar}
             className="text-sm font-bold min-w-[0.75rem] text-sky-400"
@@ -72,26 +66,10 @@ function StreakChip({
         </>
       ) : (
         <>
-          <motion.div
-            animate={
-              orangeLit
-                ? {
-                    scale: [
-                      flames.orangeScale,
-                      flames.orangeScale * 1.1,
-                      flames.orangeScale,
-                    ],
-                  }
-                : { scale: flames.orangeScale * 0.85 }
-            }
-            transition={{ duration: 1.2, repeat: Infinity }}
-          >
-            <Flame
-              size={14}
-              className={orangeLit ? "text-orange-400" : "text-muted/50"}
-              fill={orangeLit ? "#f97316" : "none"}
-            />
-          </motion.div>
+          <ChamaOfensiva
+            tom={orangeLit ? "laranja" : "apagada"}
+            size={Math.round(16 * flames.orangeScale * (orangeLit ? 1 : 0.85))}
+          />
           <AnimatedCounter
             value={orangeLit ? streak : 0}
             className={`text-sm font-bold ${orangeLit ? "text-orange-400" : "text-muted/40"}`}

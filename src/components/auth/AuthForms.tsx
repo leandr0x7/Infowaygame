@@ -177,7 +177,7 @@ export function LoginForm({
       const data = await res.json().catch(() => ({}));
 
       if (!res.ok) {
-        setError(formatApiErrorMessage(data));
+        setError(formatApiErrorMessage(data, res.status));
         setLoading(false);
         return;
       }

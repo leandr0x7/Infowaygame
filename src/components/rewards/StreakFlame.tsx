@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Flame } from "@/lib/icons/game";
+import { ChamaOfensiva } from "./ChamaOfensiva";
 import { streakFlameState } from "@/lib/gamification/streak";
 
 interface StreakFlameProps {
@@ -12,34 +12,6 @@ interface StreakFlameProps {
   className?: string;
   showMessage?: boolean;
   showCounts?: boolean;
-}
-
-function FlameIcon({
-  color,
-  fill,
-  scale,
-  iconSize,
-  glow,
-}: {
-  color: string;
-  fill: string;
-  scale: number;
-  iconSize: number;
-  glow?: string;
-}) {
-  return (
-    <motion.div
-      animate={{ scale: [scale, scale * 1.08, scale] }}
-      transition={{ duration: 1.3, repeat: Infinity, ease: "easeInOut" }}
-    >
-      <Flame
-        size={iconSize}
-        className={color}
-        fill={fill}
-        style={glow ? { filter: glow } : undefined}
-      />
-    </motion.div>
-  );
 }
 
 export function StreakFlame({
@@ -81,16 +53,10 @@ export function StreakFlame({
                   transition={{ duration: 1.6, repeat: Infinity }}
                 />
               )}
-              <FlameIcon
-                color={showOrange ? "text-orange-400" : "text-muted/60"}
-                fill={showOrange ? "#f97316" : "none"}
-                scale={showOrange ? orangeScale : 0.5}
-                iconSize={Math.round(iconSize * (showOrange ? orangeScale : 0.5))}
-                glow={
-                  showOrange
-                    ? "drop-shadow(0 0 8px rgba(251, 146, 60, 0.85))"
-                    : undefined
-                }
+              <ChamaOfensiva
+                tom={showOrange ? "laranja" : "apagada"}
+                size={Math.round(iconSize * (showOrange ? orangeScale : 0.5))}
+                className="relative"
               />
             </div>
             {showCounts && showOrange && (
@@ -113,12 +79,10 @@ export function StreakFlame({
                 animate={{ scale: [1, 1.3, 1.1], opacity: [0.45, 0.75, 0.5] }}
                 transition={{ duration: 1.2, repeat: Infinity }}
               />
-              <FlameIcon
-                color="text-sky-400"
-                fill="#38bdf8"
-                scale={blueScale}
-                iconSize={Math.round(smallIcon * blueScale)}
-                glow="drop-shadow(0 0 6px rgba(56, 189, 248, 0.8))"
+              <ChamaOfensiva
+                tom="azul"
+                size={Math.round(smallIcon * blueScale)}
+                className="relative"
               />
             </div>
             {showCounts && (

@@ -40,6 +40,7 @@ import {
   VerifiedRoleBadge,
 } from "@/components/profile/TeacherVerifiedBadge";
 import { EmblemaMarcoBadge } from "@/components/profile/EmblemaMarcoBadge";
+import { ChamaOfensiva } from "@/components/rewards/ChamaOfensiva";
 import { createClient } from "@/lib/supabase/client";
 
 const BADGE_ICONS: Record<string, AppIcon> = {
@@ -606,22 +607,10 @@ export function StatsGrid({
     >
       <motion.div variants={bounceIn} className="min-w-0">
         <Card className="flex h-full flex-col items-center py-3 text-center">
-          <Flame
-            size={20}
-            className={`mb-1 shrink-0 ${
-              flames.showBlue
-                ? "text-sky-400"
-                : flames.showOrange
-                  ? "text-orange-400"
-                  : "text-muted"
-            }`}
-            fill={
-              flames.showBlue
-                ? "#38bdf8"
-                : flames.showOrange
-                  ? "#f97316"
-                  : "none"
-            }
+          <ChamaOfensiva
+            size={22}
+            className="mb-1 shrink-0"
+            tom={flames.showBlue ? "azul" : flames.showOrange ? "laranja" : "apagada"}
           />
           <span
             className={`text-lg font-bold tabular-nums ${

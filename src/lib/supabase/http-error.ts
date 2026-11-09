@@ -42,13 +42,18 @@ export function supabaseConnectionError(err: unknown): SupabaseConnectionError {
   };
 }
 
-export function formatApiErrorMessage(data: {
-  error?: unknown;
-  hint?: unknown;
-  title?: unknown;
-}): string {
+export function formatApiErrorMessage(
+  data: {
+    error?: unknown;
+    hint?: unknown;
+    title?: unknown;
+  },
+  status?: number
+): string {
   const base =
-    typeof data.error === "string" ? data.error : "Erro inesperado";
+    typeof data.error === "string"
+      ? data.error
+      : `Erro inesperado${status ? ` (código ${status})` : ""}`;
   const hint = typeof data.hint === "string" ? data.hint : "";
   return hint ? `${base} ${hint}` : base;
 }

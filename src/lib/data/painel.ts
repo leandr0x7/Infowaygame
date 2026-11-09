@@ -370,6 +370,8 @@ export type PainelRankingArenaItem = {
   partidas_jogadas: number;
   melhor_rodada_pontos: number;
   tem_ranking: boolean;
+  /** Não aparece nem ocupa posição no ranking (continua acumulando PA). */
+  ranking_oculto?: boolean;
   eu?: boolean;
 };
 
@@ -418,6 +420,18 @@ export async function painelSetPontosArena(
     pontos_antes: number;
     pontos_temporada: number;
   };
+}
+
+export async function painelSetRankingOculto(
+  supabase: SupabaseClient,
+  profileId: string,
+  oculto: boolean
+) {
+  const { error } = await supabase.rpc("painel_set_ranking_oculto", {
+    p_profile_id: profileId,
+    p_oculto: oculto,
+  });
+  if (error) throw error;
 }
 
 export async function resgatarCodigoPainel(
