@@ -194,12 +194,13 @@ export function AmigoChat({
       .or(
         `and(remetente_id.eq.${currentUserId},destinatario_id.eq.${amigoId}),and(remetente_id.eq.${amigoId},destinatario_id.eq.${currentUserId})`
       )
-      .order("created_at", { ascending: true })
-      .limit(100);
+      // as 200 MAIS RECENTES (ascending + limit cortava as novas em conversas longas)
+      .order("created_at", { ascending: false })
+      .limit(200);
 
     setMensagensByAmigo((prev) => ({
       ...prev,
-      [amigoId]: (data as Mensagem[]) ?? [],
+      [amigoId]: ((data as Mensagem[]) ?? []).reverse(),
     }));
     setBootstrappingId((current) => (current === amigoId ? null : current));
 

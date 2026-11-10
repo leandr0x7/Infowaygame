@@ -124,10 +124,7 @@ function ArenaRankRow({
           entry.posicao
         )}
       </span>
-      <div className="relative shrink-0">
-        <EntryAvatar entry={entry} />
-        {limitacoes?.length ? <LimitacoesBadge nome={profilePublicName(entry)} limitacoes={limitacoes} /> : null}
-      </div>
+      <EntryAvatar entry={entry} />
       <div className="flex-1 min-w-0">
         <p className="flex items-center gap-1 font-semibold min-w-0">
           <span className={`truncate ${entry.efeito_nome ?? ""}`}>{profilePublicName(entry)}</span>
@@ -156,13 +153,16 @@ function ArenaRankRow({
           </span>
         </PatenteTrigger>
       </div>
-      <span
-        className={`text-sm font-bold shrink-0 tabular-nums ${
-          lendario ? "text-sky-200" : entry.banner ? "rounded-full bg-black/60 px-2 py-0.5 text-white" : "text-accent"
-        }`}
-      >
-        {entry.pontos_temporada} PA
-      </span>
+      <div className="flex shrink-0 flex-col items-end gap-0.5">
+        {limitacoes?.length ? <LimitacoesBadge nome={profilePublicName(entry)} limitacoes={limitacoes} /> : null}
+        <span
+          className={`text-sm font-bold tabular-nums ${
+            lendario ? "text-sky-200" : entry.banner ? "rounded-full bg-black/60 px-2 py-0.5 text-white" : "text-accent"
+          }`}
+        >
+          {entry.pontos_temporada} PA
+        </span>
+      </div>
     </>
   );
 
