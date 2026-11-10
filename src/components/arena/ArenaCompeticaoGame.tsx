@@ -34,14 +34,14 @@ import type { FaseArena, QuestaoCompetitiva } from "@/components/arena/arena-sha
 import {
   arenaCotaHoje,
   arenaRodadasEsgotadas,
-  formatArenaRodadasContador, RANQUEADA_SEM_LIMITE } from "@/lib/gamification/arena-rodadas";
+  formatArenaRodadasContador, ranqueadaSemLimite } from "@/lib/gamification/arena-rodadas";
 
 export function ArenaCompeticaoGame() {
   const supabase = createClient();
   const router = useRouter();
   const { data: ranking, loading: rankingLoading, refresh: refreshRanking } =
     useArenaRanking();
-  const semLimiteRodadas = RANQUEADA_SEM_LIMITE;
+  const semLimiteRodadas = ranqueadaSemLimite(ranking);
   const rodadasHoje = ranking?.partidas_hoje ?? 0;
   const rodadasCota = arenaCotaHoje(ranking);
   const rodadasEsgotadas = arenaRodadasEsgotadas(
@@ -195,7 +195,7 @@ export function ArenaCompeticaoGame() {
       const raw = error.message ?? "";
       let msg = "Não foi possível iniciar a ranqueada. Tente novamente.";
       if (raw.includes("Limite diário")) {
-        msg = "Você já usou as rodadas disponíveis. Volte amanhã à 0h (Brasília).";
+        msg = `Na patente Desafiante o limite é de ${rodadasCota} rodadas por dia. Volte amanhã à 0h (Brasília).`;
       } else if (raw.includes("Nenhuma temporada ativa")) {
         msg = "Não há temporada ativa da Arena no momento.";
       } else if (raw.includes("partida em andamento")) {

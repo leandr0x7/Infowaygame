@@ -372,6 +372,11 @@ export type PainelRankingArenaItem = {
   tem_ranking: boolean;
   /** Não aparece nem ocupa posição no ranking (continua acumulando PA). */
   ranking_oculto?: boolean;
+  /** Ranqueada: "alto" = acertos valem metade. */
+  arena_dificuldade?: "normal" | "alto";
+  /** Alto só a partir deste PA (null = sempre). */
+  arena_dificuldade_alto_pa?: number | null;
+  dificuldade_alta_ativa?: boolean;
   eu?: boolean;
 };
 
@@ -430,6 +435,20 @@ export async function painelSetRankingOculto(
   const { error } = await supabase.rpc("painel_set_ranking_oculto", {
     p_profile_id: profileId,
     p_oculto: oculto,
+  });
+  if (error) throw error;
+}
+
+export async function painelSetArenaDificuldade(
+  supabase: SupabaseClient,
+  profileId: string,
+  nivel: "normal" | "alto",
+  aPartirPa: number | null
+) {
+  const { error } = await supabase.rpc("painel_set_arena_dificuldade", {
+    p_profile_id: profileId,
+    p_nivel: nivel,
+    p_a_partir_pa: aPartirPa,
   });
   if (error) throw error;
 }

@@ -11,6 +11,7 @@ import { ArenaLeagueHeader } from "@/components/arena/ArenaLeagueHeader";
 import { ArenaRankingSection } from "@/components/arena/ArenaRankingSection";
 import { useArenaRanking } from "@/hooks/useArenaRanking";
 import { useMainScrollMemory } from "@/lib/page-session";
+import { ranqueadaSemLimite } from "@/lib/gamification/arena-rodadas";
 
 export function ArenaHub() {
   useMainScrollMemory("pratica");
@@ -28,6 +29,7 @@ export function ArenaHub() {
         isTop3Global={posicao}
         temporadaInicio={ranking?.temporada?.inicio}
         temporadaFim={ranking?.temporada?.fim}
+        semLimite={ranqueadaSemLimite(ranking)}
       />
 
       <button

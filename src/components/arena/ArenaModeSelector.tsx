@@ -1,6 +1,6 @@
 "use client";
 
-import { RANQUEADA_SEM_LIMITE } from "@/lib/gamification/arena-rodadas";
+import { COTA_DESAFIANTE, RANQUEADA_SEM_LIMITE } from "@/lib/gamification/arena-rodadas";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -19,6 +19,8 @@ interface ArenaModeSelectorProps {
   /** Início/fim da temporada ativa (ISO date). */
   temporadaInicio?: string | null;
   temporadaFim?: string | null;
+  /** false para Desafiante (cota diária). */
+  semLimite?: boolean;
 }
 
 function formatDataCurta(iso: string) {
@@ -73,8 +75,10 @@ export function ArenaModeSelector({
   isTop3Global = false,
   temporadaInicio = null,
   temporadaFim = null,
+  semLimite = RANQUEADA_SEM_LIMITE,
 }: ArenaModeSelectorProps) {
   const patente = getPatente(pontosTemporada, isTop3Global);
+  const regraRodadas = semLimite ? "rodadas sem limite" : `${COTA_DESAFIANTE} rodadas por dia`;
   const periodo =
     temporadaInicio && temporadaFim
       ? `${formatDataCurta(temporadaInicio)} – ${formatDataCurta(temporadaFim)}`
@@ -99,12 +103,8 @@ export function ArenaModeSelector({
             <p className="font-game texto-jogo text-[2.1rem] uppercase italic leading-none text-white">Ranqueada</p>
             <p className="mt-1 max-w-[16rem] text-xs font-semibold text-white/80">
               {periodo
-                ? `Encerra em ${formatDataCurta(temporadaFim!)} · ${
-                    RANQUEADA_SEM_LIMITE ? "rodadas sem limite" : "suba de patente"
-                  }`
-                : RANQUEADA_SEM_LIMITE
-                  ? "Suba de patente · rodadas sem limite"
-                  : "Suba de patente no ranking da temporada"}
+                ? `Encerra em ${formatDataCurta(temporadaFim!)} · ${regraRodadas}`
+                : `Suba de patente · ${regraRodadas}`}
             </p>
           </div>
           <span className="botao-jogar w-fit">▶ Jogar</span>

@@ -8,6 +8,7 @@ import {
   painelListarRankingArena,
   painelSetPontosArena,
   painelSetRankingOculto,
+  painelSetArenaDificuldade,
   type PainelRankingArenaItem,
   type PainelRankingArenaResult,
 } from "@/lib/data/painel";
@@ -23,6 +24,9 @@ export function PainelRankingArenaView() {
   const [editId, setEditId] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
   const [saving, setSaving] = useState(false);
+  const [difId, setDifId] = useState<string | null>(null);
+  const [difNivel, setDifNivel] = useState<"normal" | "alto">("normal");
+  const [difPa, setDifPa] = useState("");
 
   useEffect(() => {
     const t = window.setTimeout(() => setBuscaDebounced(busca), 300);
@@ -99,6 +103,41 @@ export function PainelRankingArenaView() {
     }
   }
 
+  function abrirDificuldade(item: PainelRankingArenaItem) {
+    setDifId(item.profile_id);
+    setDifNivel(item.arena_dificuldade ?? "normal");
+    setDifPa(item.arena_dificuldade_alto_pa ? String(item.arena_dificuldade_alto_pa) : "");
+    setMsg("");
+    setErro("");
+  }
+
+  async function salvarDificuldade(item: PainelRankingArenaItem) {
+    const pa = difPa.trim() ? Number.parseInt(difPa, 10) : null;
+    if (pa != null && (!Number.isFinite(pa) || pa < 0)) {
+      setErro("PA inválido: deixe vazio ou use um número ≥ 0.");
+      return;
+    }
+    setSaving(true);
+    setErro("");
+    setMsg("");
+    try {
+      await painelSetArenaDificuldade(supabase, item.profile_id, difNivel, difNivel === "alto" ? pa : null);
+      setMsg(
+        difNivel === "normal"
+          ? `@${item.username}: dificuldade normal`
+          : pa
+            ? `@${item.username}: dificuldade alta a partir de ${pa.toLocaleString("pt-BR")} PA`
+            : `@${item.username}: dificuldade alta`
+      );
+      setDifId(null);
+      await carregar();
+    } catch (e) {
+      setErro(e instanceof Error ? e.message : "Erro ao salvar dificuldade");
+    } finally {
+      setSaving(false);
+    }
+  }
+
   const temporada = data?.temporada;
   const itens = data?.itens ?? [];
 
@@ -109,6 +148,8 @@ export function PainelRankingArenaView() {
         <p className="mt-1 text-sm text-muted">
           Altere os pontos da temporada ativa no ranking. Alunos e professores
           aparecem na lista. A posição é recalculada automaticamente.
+          Dificuldade alta: na Ranqueada os acertos valem metade (2/3/4 em vez de
+          4/6/8); clique na dificuldade para mudar.
         </p>
         {temporada ? (
           <p className="mt-2 text-xs text-muted">
@@ -150,13 +191,14 @@ export function PainelRankingArenaView() {
           <p className="text-sm text-muted">Nenhum perfil encontrado.</p>
         ) : (
           <div className="overflow-x-auto rounded-xl border border-surface-border">
-            <table className="w-full min-w-[640px] text-left text-sm">
+            <table className="w-full min-w-[820px] text-left text-sm">
               <thead className="bg-surface-elevated text-xs uppercase tracking-wide text-muted">
                 <tr>
                   <th className="px-3 py-2">#</th>
                   <th className="px-3 py-2">Perfil</th>
                   <th className="px-3 py-2">Turma</th>
                   <th className="px-3 py-2">Pontos</th>
+                  <th className="px-3 py-2">Dificuldade</th>
                   <th className="px-3 py-2">Ação</th>
                 </tr>
               </thead>
@@ -216,6 +258,62 @@ export function PainelRankingArenaView() {
                           <span className="font-semibold tabular-nums">
                             {item.pontos_temporada.toLocaleString("pt-BR")}
                           </span>
+                        )}
+                      </td>
+                      <td className="px-3 py-2 text-xs">
+                        {difId === item.profile_id ? (
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <select
+                              value={difNivel}
+                              onChange={(e) => setDifNivel(e.target.value as "normal" | "alto")}
+                              className="rounded-lg border border-accent/50 bg-surface-elevated px-2 py-1.5 text-xs"
+                            >
+                              <option value="normal">Normal</option>
+                              <option value="alto">Alto (acertos valem metade)</option>
+                            </select>
+                            {difNivel === "alto" && (
+                              <input
+                                type="number"
+                                min={0}
+                                inputMode="numeric"
+                                value={difPa}
+                                onChange={(e) => setDifPa(e.target.value)}
+                                placeholder="a partir de PA (opcional)"
+                                className="w-44 rounded-lg border border-surface-border bg-surface-elevated px-2 py-1.5 text-xs tabular-nums"
+                              />
+                            )}
+                            <Button size="sm" variant="duolingo" disabled={saving} onClick={() => void salvarDificuldade(item)}>
+                              Salvar
+                            </Button>
+                            <Button size="sm" variant="secondary" disabled={saving} onClick={() => setDifId(null)}>
+                              Cancelar
+                            </Button>
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => abrirDificuldade(item)}
+                            className="text-left hover:underline"
+                            title="Alterar dificuldade"
+                          >
+                            {item.arena_dificuldade === "alto" ? (
+                              <span
+                                className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${
+                                  item.dificuldade_alta_ativa
+                                    ? "bg-red-500/20 text-red-400"
+                                    : "bg-amber-500/20 text-amber-500"
+                                }`}
+                              >
+                                {item.arena_dificuldade_alto_pa
+                                  ? `Alto a partir de ${item.arena_dificuldade_alto_pa.toLocaleString("pt-BR")} PA${
+                                      item.dificuldade_alta_ativa ? "" : " · aguardando"
+                                    }`
+                                  : "Alto"}
+                              </span>
+                            ) : (
+                              <span className="text-muted">Normal</span>
+                            )}
+                          </button>
                         )}
                       </td>
                       <td className="px-3 py-2">

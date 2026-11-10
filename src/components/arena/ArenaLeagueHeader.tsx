@@ -11,7 +11,7 @@ import {
   arenaCotaHoje,
   arenaRodadasEsgotadas,
   formatArenaRodadasContador,
-  RANQUEADA_SEM_LIMITE,
+  ranqueadaSemLimite,
 } from "@/lib/gamification/arena-rodadas";
 
 interface ArenaLeagueHeaderProps {
@@ -28,7 +28,7 @@ function formatDataCurta(iso: string) {
 
 /** Topo da Arena: cartão do jogador com a patente em destaque, PA e barra até a próxima patente. */
 export function ArenaLeagueHeader({ ranking, loading }: ArenaLeagueHeaderProps) {
-  const semLimite = RANQUEADA_SEM_LIMITE;
+  const semLimite = ranqueadaSemLimite(ranking);
 
   if (loading) {
     return <div className="h-48 animate-pulse rounded-3xl bg-surface-elevated" aria-label="Carregando" />;
