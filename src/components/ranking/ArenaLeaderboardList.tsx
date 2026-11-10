@@ -153,8 +153,7 @@ function ArenaRankRow({
           </span>
         </PatenteTrigger>
       </div>
-      <div className="flex shrink-0 flex-col items-end gap-0.5">
-        {limitacoes?.length ? <LimitacoesBadge nome={profilePublicName(entry)} limitacoes={limitacoes} /> : null}
+      <div className="flex shrink-0 flex-col items-end">
         <span
           className={`text-sm font-bold tabular-nums ${
             lendario ? "text-sky-200" : entry.banner ? "rounded-full bg-black/60 px-2 py-0.5 text-white" : "text-accent"
@@ -183,7 +182,7 @@ function ArenaRankRow({
     conteudo
   );
 
-  const rowClass = `flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${
+  const rowClass = `relative flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${
     lendario
       ? `rank-lendario overflow-hidden ${isCurrentUser ? "ring-2 ring-accent/60" : ""}`
       : comBanner
@@ -199,6 +198,12 @@ function ArenaRankRow({
             : ""
   }`;
 
+  const selo = limitacoes?.length ? (
+    <span className="absolute right-1 top-1 z-20">
+      <LimitacoesBadge nome={profilePublicName(entry)} limitacoes={limitacoes} />
+    </span>
+  ) : null;
+
   if (profileHref) {
     return (
       <Link
@@ -207,11 +212,17 @@ function ArenaRankRow({
         onClick={() => saveMainScroll("pratica")}
       >
         {rowContent}
+        {selo}
       </Link>
     );
   }
 
-  return <div className={rowClass}>{rowContent}</div>;
+  return (
+    <div className={rowClass}>
+      {rowContent}
+      {selo}
+    </div>
+  );
 }
 
 interface ArenaLeaderboardListProps {

@@ -57,9 +57,9 @@ export function LimitacoesBadge({ nome, limitacoes }: { nome: string; limitacoes
         }}
         aria-label={`${nome} tem ${limitacoes.length} limitação(ões) — ver`}
         title="Jogador com limitações"
-        className="flex h-[18px] w-[18px] cursor-pointer items-center justify-center rounded-full bg-red-600 text-white shadow-[0_0_6px_rgba(220,38,38,0.7)]"
+        className="flex h-4 w-4 cursor-pointer items-center justify-center rounded-full bg-red-600 text-white shadow-[0_0_6px_rgba(220,38,38,0.7)]"
       >
-        <Ban size={11} strokeWidth={3} />
+        <Ban size={10} strokeWidth={3} />
       </span>
       {aberto &&
         createPortal(
