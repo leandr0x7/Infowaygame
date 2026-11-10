@@ -16,6 +16,7 @@ import {
   Settings,
   ShieldCheck,
   Bell,
+  Gift,
   Users2,
   X,
   type LucideIcon,
@@ -37,7 +38,8 @@ export type PanelNavIconKey =
   | "key"
   | "shield"
   | "settings"
-  | "bell";
+  | "bell"
+  | "gift";
 
 const PANEL_ICONS: Record<PanelNavIconKey, LucideIcon> = {
   dashboard: LayoutDashboard,
@@ -51,6 +53,7 @@ const PANEL_ICONS: Record<PanelNavIconKey, LucideIcon> = {
   shield: ShieldCheck,
   settings: Settings,
   bell: Bell,
+  gift: Gift,
 };
 
 export interface PanelNavItem {

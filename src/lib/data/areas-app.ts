@@ -5,7 +5,8 @@ export type AreaAppChave =
   | "computador_atividades"
   | "computador_online"
   | "snowboard"
-  | "clan";
+  | "clan"
+  | "impostor";
 
 export type PainelAreaModo = "todos" | "bloqueado" | "selecionados";
 
@@ -36,8 +37,9 @@ export const DEFAULT_AREA_BLOQUEADA: Record<AreaAppChave, boolean> = {
   loja: true,
   computador_atividades: true,
   computador_online: false,
-  snowboard: false,
+  snowboard: true,
   clan: false,
+  impostor: true, // escondido até a migração do Impostor criar a área no banco
 };
 
 const CHAVES: AreaAppChave[] = [
@@ -46,6 +48,7 @@ const CHAVES: AreaAppChave[] = [
   "computador_online",
   "snowboard",
   "clan",
+  "impostor",
 ];
 
 export function isAreaAppChave(value: string): value is AreaAppChave {

@@ -233,7 +233,7 @@ function LojaPageContent({ compraTravada }: { compraTravada: boolean }) {
       await reload();
       window.dispatchEvent(new Event("profile-stats-changed"));
       setSelId(null);
-      setToast(`Ofensiva recuperada: ${r.dias_restaurados} dias! Estude hoje para ela continuar.`);
+      setToast(`Ofensiva recuperada: ${r.dias_total ?? r.dias_restaurados} dias! Estude hoje para ela continuar.`);
     });
 
   const abrirBau = (item: LojaItem) =>

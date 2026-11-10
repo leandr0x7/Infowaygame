@@ -4,16 +4,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Lock, Snowflake } from "lucide-react";
-import { useProfile } from "@/hooks/useProfile";
-import { canAccessInfoIce } from "@/lib/games/info-ice-access";
+import { useAreasApp } from "@/hooks/useAreasApp";
 import { springBounce } from "@/lib/motion/presets";
 
 const BG_SRC = "/games/info-ice/bg.jpg";
 const THUMB_SRC = "/games/info-ice/character-v2.jpg";
 
 export function ArenaInfoIceCard() {
-  const { profile, loading } = useProfile();
-  const liberado = canAccessInfoIce(profile?.username);
+  const { map, loading } = useAreasApp();
+  // Área "snowboard" bloqueada no painel = card nem aparece.
+  const liberado = !map.snowboard;
+  if (loading || !liberado) return null;
 
   const inner = (
     <div

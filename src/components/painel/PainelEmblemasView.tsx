@@ -122,9 +122,9 @@ export function PainelEmblemasView() {
       <div>
         <h1 className="text-xl font-bold">Emblemas de marco</h1>
         <p className="mt-1 text-sm text-muted">
-          Tags exclusivas: primeiro a 1.000 / 10.000 / 20.000 PA. Só um titular
+          Tags exclusivas: primeiro a 1.000 / 10.000 / 20.000 / 30.000 PA. Só um titular
           por emblema. Ao cruzar o limiar sem dono, o sistema concede
-          automaticamente (20k incluso) e avisa no sino.
+          automaticamente (20k e 30k inclusos) e avisa no sino.
         </p>
       </div>
 

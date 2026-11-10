@@ -72,7 +72,7 @@ export function OfensivaPerdidaModal({ bloqueado }: { bloqueado?: boolean }) {
       const supabase = createClient();
       if (status.salvas <= 0 && status.item_id) await comprarItemLoja(supabase, status.item_id);
       const r = await usarSalvaOfensiva(supabase);
-      setRecuperados(r.dias_restaurados);
+      setRecuperados(r.dias_total ?? r.dias_restaurados);
       marcarAvisado();
       window.dispatchEvent(new Event("profile-stats-changed"));
     } catch (e) {

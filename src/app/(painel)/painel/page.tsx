@@ -58,7 +58,12 @@ const MODULES = [
   {
     href: "/painel/emblemas",
     title: "Emblemas de marco",
-    desc: "Conceder ou remover tags exclusivas (1º a 1k / 10k / 20k PA) e ver titulares.",
+    desc: "Conceder ou remover tags exclusivas (1º a 1k / 10k / 20k / 30k PA) e ver titulares.",
+  },
+  {
+    href: "/painel/presentes",
+    title: "Presentes",
+    desc: "Enviar itens da loja e moedas com uma mensagem na notificação dos jogadores.",
   },
   {
     href: "/professor",

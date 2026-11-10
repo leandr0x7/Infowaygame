@@ -57,7 +57,7 @@ export async function usarBoostLoja(supabase: SupabaseClient, itemId: string) {
 export async function usarSalvaOfensiva(supabase: SupabaseClient) {
   const { data, error } = await supabase.rpc("usar_salva_ofensiva");
   if (error) throw error;
-  return data as { ok: boolean; dias_restaurados: number; restantes: number };
+  return data as { ok: boolean; dias_restaurados: number; dias_total?: number; restantes: number };
 }
 
 export type StatusOfensivaPerdida = {

@@ -1,8 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useProfile } from "@/hooks/useProfile";
-import { canAccessInfoIce } from "@/lib/games/info-ice-access";
+import { useAreasApp } from "@/hooks/useAreasApp";
 
 function GameLoadingSkeleton() {
   return (
@@ -18,8 +17,8 @@ const SnowboardGame = dynamic(
 );
 
 export default function SnowboardPage() {
-  const { profile, loading } = useProfile();
-  const liberado = canAccessInfoIce(profile?.username);
+  const { map, loading } = useAreasApp();
+  const liberado = !map.snowboard;
 
   if (loading) {
     return <GameLoadingSkeleton />;

@@ -28,6 +28,7 @@ import type { EmblemaMarcoAtivoNome } from "@/lib/data/emblemas-marco";
 import { RANKING_PAGE_SIZE } from "@/lib/ranking/page-size";
 import { patchRankingUi, readRankingUi } from "@/lib/ranking/ranking-ui";
 import { saveMainScroll } from "@/lib/page-session";
+import { LimitacoesBadge, useLimitacoesRanking, type Limitacao } from "@/components/ranking/LimitacoesBadge";
 
 interface ArenaRankRowProps {
   entry: ArenaLeaderboardEntry;
@@ -35,6 +36,7 @@ interface ArenaRankRowProps {
   isMeuAluno?: boolean;
   podium?: "gold" | "silver" | "bronze" | null;
   emblemaMarco?: EmblemaMarcoAtivoNome | null;
+  limitacoes?: Limitacao[] | null;
   /** global → Desafiante pela posição global; demais → posição entre alunos */
   rankingScope?: "global" | "alunos" | "turma" | "amigos";
 }
@@ -89,6 +91,7 @@ function ArenaRankRow({
   isMeuAluno,
   podium,
   emblemaMarco,
+  limitacoes,
   rankingScope = "global",
 }: ArenaRankRowProps) {
   const posGlobal = entry.posicao_global ?? entry.posicao;
@@ -121,7 +124,10 @@ function ArenaRankRow({
           entry.posicao
         )}
       </span>
-      <EntryAvatar entry={entry} />
+      <div className="relative shrink-0">
+        <EntryAvatar entry={entry} />
+        {limitacoes?.length ? <LimitacoesBadge nome={profilePublicName(entry)} limitacoes={limitacoes} /> : null}
+      </div>
       <div className="flex-1 min-w-0">
         <p className="flex items-center gap-1 font-semibold min-w-0">
           <span className={`truncate ${entry.efeito_nome ?? ""}`}>{profilePublicName(entry)}</span>
@@ -231,6 +237,7 @@ export function ArenaLeaderboardList({
   rankingScope = "global",
 }: ArenaLeaderboardListProps) {
   const { byProfile: emblemasAtivos } = useEmblemasMarcoAtivos();
+  const limitacoes = useLimitacoesRanking();
   const [shown, setShown] = useState(
     () => readRankingUi().shown[listKey] ?? RANKING_PAGE_SIZE
   );
@@ -261,6 +268,7 @@ export function ArenaLeaderboardList({
           isMeuAluno={meuAlunoIds?.has(entry.profile_id)}
           podium={podiumForPosition(entry.posicao)}
           emblemaMarco={emblemasAtivos[entry.profile_id] ?? null}
+          limitacoes={limitacoes[entry.profile_id] ?? null}
           rankingScope={rankingScope}
         />
       ))}

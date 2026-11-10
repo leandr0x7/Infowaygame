@@ -1,6 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { Trophy } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
 import { Card } from "@/components/ui/Card";
 import {
   PATENTES_ORDENADAS,
@@ -22,6 +25,53 @@ interface PatentesRankingTableProps {
   className?: string;
 }
 
+type RecordePontos = {
+  username: string;
+  display_name: string;
+  pontos: number;
+  inicio: string;
+  fim: string;
+  ativa: boolean;
+};
+
+function dataBr(iso: string) {
+  const [y, m, d] = iso.slice(0, 10).split("-");
+  return `${d}/${m}/${y}`;
+}
+
+/** Maior pontuação de temporada já feita (todas as temporadas). */
+function RecordePontosCard() {
+  const [recorde, setRecorde] = useState<RecordePontos | null>(null);
+  useEffect(() => {
+    void createClient()
+      .rpc("arena_recorde_pontos")
+      .then(({ data }) => setRecorde((data as RecordePontos | null) ?? null));
+  }, []);
+  if (!recorde) return null;
+
+  return (
+    <div className="flex items-center gap-3 border-b border-surface-border bg-gradient-to-r from-amber-500/15 via-amber-400/5 to-transparent px-4 py-3">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-400/20 text-amber-300">
+        <Trophy size={20} />
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="text-[10px] font-bold uppercase tracking-wide text-amber-300">Recorde de pontos</p>
+        <Link href={`/perfil/${recorde.username}`} className="block truncate text-sm font-bold hover:underline">
+          {recorde.display_name}
+        </Link>
+        <p className="text-[11px] text-muted">
+          Temporada {dataBr(recorde.inicio)} – {dataBr(recorde.fim)}
+          {recorde.ativa ? " (atual)" : ""}
+        </p>
+      </div>
+      <p className="shrink-0 text-right text-lg font-black tabular-nums text-amber-200">
+        {recorde.pontos.toLocaleString("pt-BR")}
+        <span className="block text-[10px] font-semibold text-muted">PA</span>
+      </p>
+    </div>
+  );
+}
+
 export function PatentesRankingTable({
   patenteAtual,
   pontosAtuais,
@@ -39,6 +89,7 @@ export function PatentesRankingTable({
             Toque numa patente para ver o ícone e a faixa de PA
           </p>
         </div>
+        <RecordePontosCard />
         <div className="overflow-x-auto">
           <table className="w-full min-w-[280px] text-left text-sm">
             <thead className="bg-surface-elevated/80 text-[10px] uppercase tracking-wide text-muted">

@@ -6,7 +6,9 @@ import { useState } from "react";
 import { ArrowLeft } from "@/lib/icons/game";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { ArenaModeSelector } from "@/components/arena/ArenaModeSelector";
-import { ArenaInfoIceCard } from "@/components/arena/ArenaInfoIceCard";import { ArenaDiversaoCard } from "@/components/arena/ArenaDiversaoCard";
+import { ArenaInfoIceCard } from "@/components/arena/ArenaInfoIceCard";
+import { ArenaImpostorCard } from "@/components/impostor/ArenaImpostorCard";
+import { ArenaDiversaoCard } from "@/components/arena/ArenaDiversaoCard";
 import { ArenaLeagueHeader } from "@/components/arena/ArenaLeagueHeader";
 import { ArenaRankingSection } from "@/components/arena/ArenaRankingSection";
 import { useArenaRanking } from "@/hooks/useArenaRanking";
@@ -40,6 +42,8 @@ export function ArenaHub() {
         Ver ranking
         <ChevronDown size={22} className="animate-bounce text-accent" />
       </button>
+
+      <ArenaImpostorCard />
 
       <ArenaInfoIceCard />
 
