@@ -36,6 +36,7 @@ interface EmblemaMarcoBadgeProps {
 
 type TipPos = { top: number; left: number };
 
+const ESCALA_ASAS = 1.8;
 const PAD = 10;
 const GAP = 8;
 
@@ -204,8 +205,14 @@ export function EmblemaMarcoBadge({
         )
       : null;
 
+  const comAsas = emblema.icone_path.includes("30k");
+
   return (
-    <span ref={rootRef} className={`relative inline-flex shrink-0 ${className}`}>
+    <span
+      ref={rootRef}
+      className={`relative inline-flex shrink-0 ${className}`}
+      style={comAsas ? { marginInline: Math.round(((ESCALA_ASAS - 1) / 2) * size * 0.6) } : undefined}
+    >
       <button
         type="button"
         className="inline-flex items-center justify-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/50"
@@ -226,6 +233,8 @@ export function EmblemaMarcoBadge({
           width={size}
           height={size}
           className="h-full w-full object-contain drop-shadow-[0_1px_2px_rgba(0,0,0,0.55)]"
+          // 30k tem asas: amplia para o "30" ficar do tamanho dos números do 1k/10k/20k (asas vazam da caixa).
+          style={comAsas ? { transform: `scale(${ESCALA_ASAS})` } : undefined}
           unoptimized
         />
       </button>
