@@ -1,5 +1,6 @@
 "use client";
 
+import { useTrilhasArena } from "@/hooks/useTrilhasArena";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
@@ -18,7 +19,6 @@ import {
   AVISO_CONCURSO_SEM_BASICO,
   concursoSemBasico,
   DUELO_NIVEIS,
-  trilhasDueloDisponiveis,
   type DueloNivelFiltro,
   type TrilhaDueloOption,
 } from "@/types/arena-duelo";
@@ -69,7 +69,7 @@ export function DesafiarPopover({ amigo, onDesafiar, disabled, autoOpen }: Desaf
   const [saldo, setSaldo] = useState<DueloApostaSaldo | null>(null);
   const [saldoErro, setSaldoErro] = useState("");
   const [saldoLoading, setSaldoLoading] = useState(false);
-  const trilhas = trilhasDueloDisponiveis();
+  const { trilhas } = useTrilhasArena();
   const amigoNome = profilePublicName(amigo);
   const teto = saldo?.teto_partida ?? 0;
 

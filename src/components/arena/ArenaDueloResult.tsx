@@ -1,5 +1,6 @@
 "use client";
 
+import { useTrilhasArena } from "@/hooks/useTrilhasArena";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Swords, Trophy, Minus, RotateCcw } from "@/lib/icons/game";
@@ -10,7 +11,6 @@ import {
   AVISO_CONCURSO_SEM_BASICO,
   concursoSemBasico,
   DUELO_NIVEIS,
-  trilhasDueloDisponiveis,
   type DueloNivelFiltro,
   type TrilhaDueloOption,
 } from "@/types/arena-duelo";
@@ -49,7 +49,7 @@ export function ArenaDueloResult({
   const [passo, setPasso] = useState<"idle" | "assunto" | "nivel">("idle");
   const [avisoBasico, setAvisoBasico] = useState(false);
   const [trilhaSel, setTrilhaSel] = useState<TrilhaDueloOption | null>(null);
-  const trilhas = trilhasDueloDisponiveis();
+  const { trilhas } = useTrilhasArena();
   const podeRevanche = Boolean(onRevanche && result.oponente_id);
   const aposta = textoResultadoAposta({
     apostaPa: result.aposta_pa ?? 0,

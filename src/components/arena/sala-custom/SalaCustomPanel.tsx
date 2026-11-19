@@ -1,7 +1,8 @@
 "use client";
 
+import { useTrilhasArena } from "@/hooks/useTrilhasArena";
 import { normalizarCodigo } from "@/components/arena/CodigoInput";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { DoorOpen } from "@/lib/icons/game";
 import { ChevronDown } from "lucide-react";
 import { Card } from "@/components/ui/Card";
@@ -10,7 +11,6 @@ import {
   AVISO_CONCURSO_SEM_BASICO,
   concursoSemBasico,
   DUELO_NIVEIS,
-  trilhasDueloDisponiveis,
   type DueloNivelFiltro,
 } from "@/types/arena-duelo";
 import {
@@ -49,7 +49,11 @@ export function SalaCustomPanel({
   const [senha, setSenha] = useState("");
   const [codigo, setCodigo] = useState("");
   const [senhaEntrar, setSenhaEntrar] = useState("");
-  const trilhas = trilhasDueloDisponiveis();
+  const { trilhas } = useTrilhasArena();
+  // Curso sem "ipd" (ex.: Farmácia): começa pela primeira matéria do curso.
+  useEffect(() => {
+    if (trilhas.length && !trilhas.some((t) => trilhaSel.includes(t.slug))) setTrilhaSel([trilhas[0].slug]);
+  }, [trilhas, trilhaSel]);
   const semBasico = concursoSemBasico(trilhaSel);
   const toggleTrilha = (slug: string) => {
     setTrilhaSel((t) => {
