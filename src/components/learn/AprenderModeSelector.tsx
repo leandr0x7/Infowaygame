@@ -9,6 +9,8 @@ import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { springBounce } from "@/lib/motion/presets";
 import { useAreaBloqueada } from "@/hooks/useAreasApp";
 import { ArteComputador, ArteTrilhas } from "@/components/learn/AprenderArte";
+import { ArteCurso } from "@/components/cursos/ArteCurso";
+import { useCurso } from "@/hooks/useCurso";
 
 export type ModoAprender = "trilhas" | "computador";
 
@@ -56,29 +58,43 @@ function CartaoAprender({
 
 export function AprenderModeSelector() {
   const computadorBloqueado = useAreaBloqueada("computador_online");
+  const { curso } = useCurso();
+  const info = curso.areasInformatica;
 
   return (
     <div className="space-y-3">
       <CartaoAprender
         href="/aprender/trilhas"
-        arte={<ArteTrilhas />}
-        borda="border-white/10 border-l-4 border-l-lime-500"
+        arte={info ? <ArteTrilhas /> : <ArteCurso curso={curso} />}
+        borda={info ? "border-white/10 border-l-4 border-l-lime-500" : "border-white/10 border-l-4 border-l-accent"}
         sombra="shadow-[0_8px_20px_-12px_rgba(0,0,0,0.8)]"
         delay={0}
       >
-        <div className="relative flex min-h-[10.5rem] flex-col justify-between bg-gradient-to-r from-[#0b1220] via-[#0b1220]/70 to-transparent p-4">
-          <p className="text-[10px] font-black uppercase tracking-widest text-lime-300/90">
-            Módulo principal · 7 trilhas + Concurso
+        <div
+          className={`relative flex min-h-[10.5rem] flex-col justify-between p-4 ${
+            info ? "bg-gradient-to-r from-[#0b1220] via-[#0b1220]/70 to-transparent" : ""
+          }`}
+        >
+          <p
+            className={`text-[10px] font-black uppercase tracking-widest ${info ? "text-lime-300/90" : ""}`}
+            style={info ? undefined : { color: curso.destaque }}
+          >
+            {info ? "Módulo principal · 7 trilhas + Concurso" : `Curso de ${curso.nome}`}
           </p>
           <div>
             <p className="font-game texto-jogo text-[1.9rem] uppercase leading-none text-white">Trilhas</p>
-            <p className="mt-1 max-w-[12rem] text-xs font-semibold text-white/80">Lições em sequência, do básico ao avançado</p>
+            <p className="mt-1 max-w-[12rem] text-xs font-semibold text-white/80">{curso.lema}</p>
           </div>
-          <span className="botao-jogar botao-jogar--verde w-fit">▶ Estudar</span>
+          <span
+            className="botao-jogar botao-jogar--verde w-fit"
+            style={info ? undefined : { background: `linear-gradient(180deg, ${curso.destaque}, ${curso.cor})`, borderBottomColor: curso.corHover }}
+          >
+            ▶ Estudar
+          </span>
         </div>
       </CartaoAprender>
 
-      <CartaoAprender
+      {info && <CartaoAprender
         href="/aprender/computador"
         arte={<ArteComputador />}
         borda="border-white/10 border-l-4 border-l-sky-500"
@@ -106,7 +122,7 @@ export function AprenderModeSelector() {
             </span>
           )}
         </div>
-      </CartaoAprender>
+      </CartaoAprender>}
 
       <motion.div
         initial={{ opacity: 0, y: 12 }}

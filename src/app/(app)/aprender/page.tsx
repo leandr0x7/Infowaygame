@@ -8,12 +8,14 @@ import { AprenderStreakCard } from "@/components/learn/AprenderStreakCard";
 import { LearnSkeleton } from "@/components/learn/LearnSkeleton";
 import { diasStreakAtivos, estudouHoje } from "@/lib/gamification/streak";
 import type { Streak } from "@/types/database";
+import { useCurso } from "@/hooks/useCurso";
 
 function AprenderHubContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const trilhaLegacy = searchParams.get("trilha");
   const [streak, setStreak] = useState<Streak | null>(null);
+  const { curso } = useCurso();
 
   useEffect(() => {
     if (trilhaLegacy) {
@@ -48,7 +50,9 @@ function AprenderHubContent() {
       <div>
         <h1 className="font-game texto-jogo text-3xl uppercase italic leading-none">Aprender</h1>
         <p className="mt-1 text-sm text-muted">
-          Trilhas, computador, material digital e atividades
+          {curso.areasInformatica
+            ? "Trilhas, computador, material digital e atividades"
+            : `${curso.emoji} ${curso.nome} · trilhas, material digital e atividades`}
         </p>
       </div>
 

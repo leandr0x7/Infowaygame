@@ -10,6 +10,7 @@ import { AprenderStreakCard } from "@/components/learn/AprenderStreakCard";
 import { AprenderBackLink } from "@/components/learn/AprenderModeSelector";
 import { LearnSkeleton, LearnPathSkeleton } from "@/components/learn/LearnSkeleton";
 import { Card } from "@/components/ui/Card";
+import { CursoEmPreparacao } from "@/components/cursos/CursoEmPreparacao";
 import { diasStreakAtivos, estudouHoje } from "@/lib/gamification/streak";
 import type { Streak } from "@/types/database";
 
@@ -74,11 +75,12 @@ function TrilhasContent() {
     );
   }
 
-  if (!home) {
+  if (!home || home.trilhas.length === 0) {
     return (
-      <Card className="text-center py-8">
-        <p className="text-muted">Nenhuma trilha disponível ainda.</p>
-      </Card>
+      <div className="space-y-4">
+        <AprenderBackLink />
+        <CursoEmPreparacao />
+      </div>
     );
   }
 

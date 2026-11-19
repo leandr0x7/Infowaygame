@@ -14,10 +14,14 @@ import { ArenaRankingSection } from "@/components/arena/ArenaRankingSection";
 import { useArenaRanking } from "@/hooks/useArenaRanking";
 import { useMainScrollMemory } from "@/lib/page-session";
 import { ranqueadaSemLimite } from "@/lib/gamification/arena-rodadas";
+import { useCurso } from "@/hooks/useCurso";
+import { CursoEmPreparacao } from "@/components/cursos/CursoEmPreparacao";
 
 export function ArenaHub() {
   useMainScrollMemory("pratica");
   const { data: ranking, loading: rankingLoading } = useArenaRanking();
+  // ponytail: cursos novos ainda sem questões → modos de pergunta escondidos só na tela; filtrar o pool no banco quando o curso ganhar questões.
+  const { curso } = useCurso();
 
   const pontos = ranking?.pontos_temporada ?? 0;
   const posicao = ranking?.posicao ?? null;
@@ -26,13 +30,17 @@ export function ArenaHub() {
     <div className="space-y-4">
       <ArenaLeagueHeader ranking={ranking} loading={rankingLoading} />
 
-      <ArenaModeSelector
-        pontosTemporada={pontos}
-        isTop3Global={posicao}
-        temporadaInicio={ranking?.temporada?.inicio}
-        temporadaFim={ranking?.temporada?.fim}
-        semLimite={ranqueadaSemLimite(ranking)}
-      />
+      {curso.areasInformatica ? (
+        <ArenaModeSelector
+          pontosTemporada={pontos}
+          isTop3Global={posicao}
+          temporadaInicio={ranking?.temporada?.inicio}
+          temporadaFim={ranking?.temporada?.fim}
+          semLimite={ranqueadaSemLimite(ranking)}
+        />
+      ) : (
+        <CursoEmPreparacao area="As partidas da Arena" />
+      )}
 
       <button
         type="button"
@@ -45,7 +53,7 @@ export function ArenaHub() {
 
       <ArenaImpostorCard />
 
-      <ArenaInfoIceCard />
+      {curso.areasInformatica && <ArenaInfoIceCard />}
 
       <ArenaDiversaoCard />
 

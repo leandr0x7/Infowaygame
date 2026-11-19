@@ -14,6 +14,18 @@
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
+/* Cor de cada curso (data-curso vem do useCurso). Mesmos valores de src/lib/cursos.ts. */
+:root[data-curso="farmacia"] { --accent: #10b981; --accent-hover: #059669; }
+:root[data-curso="ingles"] { --accent: #3b82f6; --accent-hover: #2563eb; }
+:root[data-curso="manutencao"] { --accent: #f59e0b; --accent-hover: #d97706; }
+:root[data-curso="design"] { --accent: #ec4899; --accent-hover: #db2777; }
+:root[data-curso="administrativo"] { --accent: #0ea5e9; --accent-hover: #0284c7; }
+
+@keyframes curso-flutuar {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-8px) rotate(4deg); }
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

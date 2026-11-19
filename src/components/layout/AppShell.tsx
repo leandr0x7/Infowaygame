@@ -16,6 +16,7 @@ import { AreaTourHost } from "@/components/onboarding/AreaTourHost";
 import { InstallAppPrompt } from "@/components/pwa/InstallAppPrompt";
 import { OfensivaPerdidaModal } from "@/components/notifications/OfensivaPerdidaModal";
 import { usePresenceHeartbeat } from "@/hooks/usePresenceHeartbeat";
+import { useCurso } from "@/hooks/useCurso";
 import { fetchMeusPontosArena } from "@/lib/data/meus-pontos-arena";
 import { scheduleIdle } from "@/lib/idle";
 import { useKeepFocusedFieldVisible } from "@/hooks/useKeyboardOpen";
@@ -39,6 +40,7 @@ let statsInflight: Promise<void> | null = null;
 
 function AppShellInner({ children, showStats = true }: AppShellProps) {
   usePresenceHeartbeat();
+  useCurso(); // aplica a cor do curso no app
   useKeepFocusedFieldVisible();
   const pathname = usePathname();
   const { isActive: arenaFocusActive } = useArenaFocus();

@@ -78,6 +78,7 @@ export function StudentCadastroWizard({
     displayName: "",
     username: "",
     inviteCode: CODIGO_CADASTRO_ALUNO,
+    curso: "informatica",
     professor: "",
     dia: "",
     horario: "",
@@ -131,10 +132,31 @@ export function StudentCadastroWizard({
     };
   }, [form.displayName, supabase]);
 
+  // Cursos abertos no cadastro + professores de cada curso (banco). Sem a tabela ainda → só Informática.
+  const [cursos, setCursos] = useState<{ slug: string; nome: string; emoji: string }[]>([]);
+  const [profsPorCurso, setProfsPorCurso] = useState<Record<string, string[]>>({});
+  useEffect(() => {
+    void (async () => {
+      const [{ data: c }, { data: pc }] = await Promise.all([
+        supabase.from("cursos").select("slug, nome, emoji").eq("ativo", true).order("ordem"),
+        supabase.from("professores_curso").select("nome, curso_slug").eq("ativo", true),
+      ]);
+      setCursos((c as { slug: string; nome: string; emoji: string }[] | null) ?? []);
+      const mapa: Record<string, string[]> = {};
+      for (const r of (pc as { nome: string; curso_slug: string }[] | null) ?? []) {
+        (mapa[r.curso_slug] ??= []).push(r.nome);
+      }
+      setProfsPorCurso(mapa);
+    })();
+  }, [supabase]);
+  const cursoNome = cursos.find((c) => c.slug === form.curso)?.nome ?? "Informática";
+
   const professores = useMemo(
     () =>
-      [...PROFESSORES_CADASTRO].sort((a, b) => a.localeCompare(b, "pt-BR")),
-    []
+      [...(profsPorCurso[form.curso] ?? (form.curso === "informatica" ? PROFESSORES_CADASTRO : []))].sort((a, b) =>
+        a.localeCompare(b, "pt-BR")
+      ),
+    [profsPorCurso, form.curso]
   );
   const dias = useMemo(
     () => (form.professor ? [...DIAS_CADASTRO] : []),
@@ -360,8 +382,20 @@ export function StudentCadastroWizard({
       <form onSubmit={handleSubmit} className="space-y-4">
         {step === 2 && (
           <>
+            {cursos.length > 1 && (
+              <SelectField
+                label="Curso"
+                value={form.curso}
+                onChange={(curso) =>
+                  setForm((f) => ({ ...f, curso: curso || "informatica", professor: "", dia: "", horario: "" }))
+                }
+                placeholder="Selecione o curso"
+                options={cursos.map((c) => ({ value: c.slug, label: `${c.emoji} ${c.nome}` }))}
+                required
+              />
+            )}
             <p className="text-sm text-muted">
-              Turma de Informática — escolha professor, dia e horário.
+              Turma de {cursoNome} — escolha professor, dia e horário.
             </p>
             <SelectField
               label="Professor"

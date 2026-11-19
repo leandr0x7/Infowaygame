@@ -32,6 +32,7 @@ export default async function PainelDevLayout({
       items={[
         { href: "/painel", label: "Hub", icon: "dashboard", exact: true },
         { href: "/painel/engajamento", label: "Engajamento", icon: "layers" },
+        { href: "/painel/cursos", label: "Cursos", icon: "graduation" },
         { href: "/painel/turmas", label: "Turmas", icon: "users" },
         { href: "/painel/alunos", label: "Alunos e professores", icon: "users" },
         { href: "/painel/detalhado", label: "Detalhado", icon: "layers" },
