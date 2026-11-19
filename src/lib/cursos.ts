@@ -52,7 +52,7 @@ export const CURSOS: Record<CursoSlug, CursoConfig> = {
     lema: "Vocabulário, gramática e conversação",
     cor: "#3b82f6",
     corHover: "#2563eb",
-    destaque: "#fca5a5",
+    destaque: "#93c5fd",
     fundo: ["#0b1a3a", "#1e3a8a", "#0b1220"],
     simbolos: ["🇺🇸", "🇬🇧", "💬", "📖", "🎧"],
     areasInformatica: false,
