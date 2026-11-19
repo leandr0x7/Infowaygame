@@ -15,7 +15,7 @@ const variants = {
   primary:
     "bg-accent hover:bg-accent-hover text-white shadow-lg shadow-accent/25",
   duolingo:
-    "bg-[#58cc02] hover:bg-[#4cb802] text-white border-b-4 border-[#46a302] translate-y-[4px] active:border-b-0 active:translate-y-1 uppercase tracking-wide font-bold shadow-md",
+    "bg-[var(--jogo)] hover:brightness-110 text-white border-b-4 border-[var(--jogo-escuro)] translate-y-[4px] active:border-b-0 active:translate-y-1 uppercase tracking-wide font-bold shadow-md",
   secondary: "bg-surface-elevated hover:bg-surface-border text-foreground",
   ghost: "hover:bg-surface-elevated text-muted",
   outline:

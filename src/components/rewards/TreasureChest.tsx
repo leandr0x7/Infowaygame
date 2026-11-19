@@ -295,7 +295,7 @@ export function TreasureChest({ xpGanho, moedasGanhas = 0, acertos, total, perfe
                 initial={{ y: -110, scale: 0.3, opacity: 0 }}
                 animate={{ y: 0, scale: 1, opacity: 1 }}
                 transition={{ type: "spring", stiffness: 260, damping: 14, delay: 0.55 + i * 0.18 }}
-                className={`flex items-center gap-1.5 rounded-xl border-2 bg-[#0b1220] px-4 py-2 text-base font-black shadow-lg ${r.cls}`}
+                className={`flex items-center gap-1.5 rounded-xl border-2 bg-[var(--fundo-card)] px-4 py-2 text-base font-black shadow-lg ${r.cls}`}
               >
                 {r.icone}
                 {r.txt}

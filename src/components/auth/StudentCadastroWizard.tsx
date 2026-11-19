@@ -18,6 +18,8 @@ import {
   PROFESSORES_CADASTRO,
 } from "@/lib/data/signup-turma";
 import { formatSignupApiError } from "@/lib/supabase/http-error";
+import { CURSOS, cursoConfig } from "@/lib/cursos";
+import { useCursoEscolhido } from "@/lib/curso-escolhido";
 import { SignupErrorBanner } from "@/components/auth/SignupErrorBanner";
 import { toUserTurmaSelectionError } from "@/lib/auth/signup-user-errors";
 import {
@@ -132,24 +134,25 @@ export function StudentCadastroWizard({
     };
   }, [form.displayName, supabase]);
 
-  // Cursos abertos no cadastro + professores de cada curso (banco). Sem a tabela ainda → só Informática.
-  const [cursos, setCursos] = useState<{ slug: string; nome: string; emoji: string }[]>([]);
+  // Curso escolhido no topo da tela (ou aqui) + professores de cada curso (banco).
+  const [cursoEscolhido, escolherCurso] = useCursoEscolhido();
+  useEffect(() => {
+    setForm((f) => (f.curso === cursoEscolhido ? f : { ...f, curso: cursoEscolhido, professor: "", dia: "", horario: "" }));
+  }, [cursoEscolhido]);
   const [profsPorCurso, setProfsPorCurso] = useState<Record<string, string[]>>({});
+  const [profsCarregados, setProfsCarregados] = useState(false);
   useEffect(() => {
     void (async () => {
-      const [{ data: c }, { data: pc }] = await Promise.all([
-        supabase.from("cursos").select("slug, nome, emoji").eq("ativo", true).order("ordem"),
-        supabase.from("professores_curso").select("nome, curso_slug").eq("ativo", true),
-      ]);
-      setCursos((c as { slug: string; nome: string; emoji: string }[] | null) ?? []);
+      const { data: pc } = await supabase.from("professores_curso").select("nome, curso_slug").eq("ativo", true);
       const mapa: Record<string, string[]> = {};
       for (const r of (pc as { nome: string; curso_slug: string }[] | null) ?? []) {
         (mapa[r.curso_slug] ??= []).push(r.nome);
       }
       setProfsPorCurso(mapa);
+      setProfsCarregados(true);
     })();
   }, [supabase]);
-  const cursoNome = cursos.find((c) => c.slug === form.curso)?.nome ?? "Informática";
+  const cursoNome = cursoConfig(form.curso).nome;
 
   const professores = useMemo(
     () =>
@@ -382,21 +385,22 @@ export function StudentCadastroWizard({
       <form onSubmit={handleSubmit} className="space-y-4">
         {step === 2 && (
           <>
-            {cursos.length > 1 && (
-              <SelectField
-                label="Curso"
-                value={form.curso}
-                onChange={(curso) =>
-                  setForm((f) => ({ ...f, curso: curso || "informatica", professor: "", dia: "", horario: "" }))
-                }
-                placeholder="Selecione o curso"
-                options={cursos.map((c) => ({ value: c.slug, label: `${c.emoji} ${c.nome}` }))}
-                required
-              />
-            )}
+            <SelectField
+              label="Curso"
+              value={form.curso}
+              onChange={(curso) => escolherCurso(cursoConfig(curso).slug)}
+              placeholder="Selecione o curso"
+              options={Object.values(CURSOS).map((c) => ({ value: c.slug, label: `${c.emoji} ${c.nome}` }))}
+              required
+            />
             <p className="text-sm text-muted">
               Turma de {cursoNome} — escolha professor, dia e horário.
             </p>
+            {profsCarregados && professores.length === 0 && (
+              <p className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-sm text-amber-200">
+                As turmas de {cursoNome} ainda não foram abertas no InfoPlay. Fale com seu professor ou com a secretaria.
+              </p>
+            )}
             <SelectField
               label="Professor"
               value={form.professor}

@@ -67,7 +67,7 @@ export default function RootLayout({
     >
       <body
         className="flex min-h-svh flex-col bg-background text-foreground"
-        style={{ backgroundColor: "#12122b" }}
+        style={{ backgroundColor: "var(--background, #12122b)" }}
       >
         <SoundsProvider>
           <AuthRecoveryRedirect />

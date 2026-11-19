@@ -2,7 +2,7 @@ export const INFOPLAY_VISITOU_COOKIE = "infoplay_visitou";
 
 /** Botão Cadastre-se — verde, diferente do Entrar (accent). */
 export const CADASTRE_SE_BTN_CLASS =
-  "animate-cadastre-pulse inline-flex w-full items-center justify-center rounded-xl bg-[#58cc02] px-4 py-3 text-base font-black text-white shadow-lg shadow-[#58cc02]/30 hover:bg-[#46a302]";
+  "animate-cadastre-pulse inline-flex w-full items-center justify-center rounded-xl bg-[var(--jogo)] px-4 py-3 text-base font-black text-white shadow-lg shadow-[var(--jogo)]/30 hover:brightness-110";
 
 export function deveAbrirCadastroNaPrimeiraVisita(input: {
   hasAuth: boolean;

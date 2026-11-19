@@ -38,13 +38,13 @@ export function PainelCursosView() {
     void carregar();
   }, [carregar]);
 
-  async function salvar(c: CursoRow, ativo: boolean) {
+  async function salvar(c: CursoRow) {
     setSalvando(c.slug);
     setMsg("");
     const lista = (profs[c.slug] ?? "").split("\n").map((n) => n.trim()).filter(Boolean);
     const { error } = await createClient().rpc("painel_salvar_curso", {
       p_curso: c.slug,
-      p_ativo: ativo,
+      p_ativo: true,
       p_professores: lista,
     });
     setSalvando(null);
@@ -64,7 +64,7 @@ export function PainelCursosView() {
       <div>
         <h1 className="text-2xl font-black">Cursos</h1>
         <p className="text-sm text-muted">
-          Cada aluno tem um curso (vem da turma, que vem do professor). Curso aberto aparece no cadastro.
+          Todos os cursos aparecem no cadastro. O aluno só consegue se cadastrar num curso que já tem professor aqui (a turma herda o curso do professor).
         </p>
       </div>
       {msg && <p className="rounded-xl bg-surface-elevated p-3 text-sm">{msg}</p>}
@@ -79,10 +79,10 @@ export function PainelCursosView() {
               </p>
               <span
                 className={`rounded-full px-2.5 py-1 text-xs font-bold ${
-                  c.ativo ? "bg-emerald-500/15 text-emerald-400" : "bg-surface-elevated text-muted"
+                  profs[c.slug]?.trim() ? "bg-emerald-500/15 text-emerald-400" : "bg-surface-elevated text-muted"
                 }`}
               >
-                {c.ativo ? "Aberto no cadastro" : "Fechado"}
+                {profs[c.slug]?.trim() ? "Aceitando cadastro" : "Sem professor"}
               </span>
             </div>
             <label className="block space-y-1">
@@ -96,11 +96,8 @@ export function PainelCursosView() {
               />
             </label>
             <div className="flex flex-wrap gap-2">
-              <Button size="sm" disabled={salvando === c.slug} onClick={() => void salvar(c, c.ativo)}>
+              <Button size="sm" disabled={salvando === c.slug} onClick={() => void salvar(c)}>
                 Salvar professores
-              </Button>
-              <Button size="sm" variant="outline" disabled={salvando === c.slug} onClick={() => void salvar(c, !c.ativo)}>
-                {c.ativo ? "Fechar no cadastro" : "Abrir no cadastro"}
               </Button>
               <Button size="sm" variant="ghost" disabled={meuCurso === c.slug} onClick={() => void verComo(c.slug)}>
                 {meuCurso === c.slug ? "Você está vendo este" : "Ver o app como este curso"}

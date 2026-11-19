@@ -48,13 +48,13 @@ export const CURSOS: Record<CursoSlug, CursoConfig> = {
   ingles: {
     slug: "ingles",
     nome: "Inglês",
-    emoji: "🇺🇸",
+    emoji: "💬",
     lema: "Vocabulário, gramática e conversação",
     cor: "#3b82f6",
     corHover: "#2563eb",
     destaque: "#93c5fd",
     fundo: ["#0b1a3a", "#1e3a8a", "#0b1220"],
-    simbolos: ["🇺🇸", "🇬🇧", "💬", "📖", "🎧"],
+    simbolos: ["💬", "📖", "🎧", "✈️"],
     areasInformatica: false,
   },
   manutencao: {

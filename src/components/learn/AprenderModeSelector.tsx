@@ -72,7 +72,7 @@ export function AprenderModeSelector() {
       >
         <div
           className={`relative flex min-h-[10.5rem] flex-col justify-between p-4 ${
-            info ? "bg-gradient-to-r from-[#0b1220] via-[#0b1220]/70 to-transparent" : ""
+            info ? "bg-gradient-to-r from-[var(--fundo-card)] via-[var(--fundo-card)]/70 to-transparent" : ""
           }`}
         >
           <p
@@ -102,7 +102,7 @@ export function AprenderModeSelector() {
         delay={0.07}
         bloqueado={computadorBloqueado}
       >
-        <div className="relative flex min-h-[9rem] flex-col justify-between bg-gradient-to-r from-[#0b1220] via-[#0b1220]/70 to-transparent p-4">
+        <div className="relative flex min-h-[9rem] flex-col justify-between bg-gradient-to-r from-[var(--fundo-card)] via-[var(--fundo-card)]/70 to-transparent p-4">
           {computadorBloqueado ? (
             <span className="inline-flex w-fit items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-[10px] font-black uppercase tracking-widest text-white/80">
               <Lock size={11} /> Em breve
@@ -137,7 +137,7 @@ export function AprenderModeSelector() {
           <Link
             key={href}
             href={href}
-            className="relative flex flex-col gap-3 overflow-hidden rounded-2xl border border-white/10 bg-[#0b1220] p-4 transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
+            className="relative flex flex-col gap-3 overflow-hidden rounded-2xl border border-white/10 bg-[var(--fundo-card)] p-4 transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
             style={{ borderTopColor: cor, borderTopWidth: 3 }}
           >
             <div className="flex items-center justify-between">

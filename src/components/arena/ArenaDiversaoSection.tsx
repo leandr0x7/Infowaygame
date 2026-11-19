@@ -43,7 +43,7 @@ function ArcadeThumb({
     <div
       className={`flex h-full w-full items-center justify-center bg-gradient-to-br from-white/10 to-black/40 ${className}`}
       style={{
-        backgroundImage: `linear-gradient(135deg, ${game.accent}55 0%, ${game.accent}22 45%, #0b1220 100%)`,
+        backgroundImage: `linear-gradient(135deg, ${game.accent}55 0%, ${game.accent}22 45%, var(--fundo-card) 100%)`,
       }}
       aria-hidden
     >
@@ -114,7 +114,7 @@ function ArcadeEmbedPlayer({
       aria-modal
       aria-label={game.nome}
     >
-      <header className="flex shrink-0 items-center justify-between gap-3 border-b border-white/10 bg-[#0b1220] px-3 py-2 pt-[max(0.5rem,env(safe-area-inset-top))]">
+      <header className="flex shrink-0 items-center justify-between gap-3 border-b border-white/10 bg-[var(--fundo-card)] px-3 py-2 pt-[max(0.5rem,env(safe-area-inset-top))]">
         <div className="min-w-0">
           <p className="truncate text-sm font-black text-white">{game.nome}</p>
           <p className="truncate text-[11px] text-white/50">{game.subtitle}</p>

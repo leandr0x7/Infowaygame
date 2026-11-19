@@ -6,7 +6,7 @@ import { TrilhaIcone } from "@/components/learn/TrilhaVisual";
 function Painel({ cor }: { cor: string }) {
   return (
     <>
-      <div className="absolute inset-0 bg-[#0b1220]" />
+      <div className="absolute inset-0 bg-[var(--fundo-card)]" />
       <div
         className="absolute inset-0 opacity-[0.07]"
         style={{

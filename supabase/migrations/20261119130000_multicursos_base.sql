@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS public.cursos (
 INSERT INTO public.cursos (slug, nome, emoji, ordem, ativo) VALUES
   ('informatica',    'Informática',               '💻', 1, true),
   ('farmacia',       'Farmácia',                  '💊', 2, false),
-  ('ingles',         'Inglês',                    '🇺🇸', 3, false),
+  ('ingles',         'Inglês',                    '💬', 3, false),
   ('manutencao',     'Manutenção de Computadores','🛠️', 4, false),
   ('design',         'Design Gráfico',            '🎨', 5, false),
   ('administrativo', 'Técnicas Administrativas',  '📊', 6, false)

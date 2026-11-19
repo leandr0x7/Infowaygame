@@ -8,18 +8,51 @@
   --muted: #8888aa;
   --accent: #9d8df1;
   --accent-hover: #8b7ae8;
+  /* Botão principal de jogo (Estudar, Cadastre-se...) e fundo dos cards de jogo — mudam por curso. */
+  --jogo: #58cc02;
+  --jogo-claro: #bef264;
+  --jogo-escuro: #3f8f0f;
+  --jogo-texto: #0b1a03;
+  --fundo-card: #0b1220;
   --bottom-nav-height: 4.75rem;
   --top-stats-bar-height: 3.25rem;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* Cor de cada curso (data-curso vem do useCurso). Mesmos valores de src/lib/cursos.ts. */
-:root[data-curso="farmacia"] { --accent: #10b981; --accent-hover: #059669; }
-:root[data-curso="ingles"] { --accent: #3b82f6; --accent-hover: #2563eb; }
-:root[data-curso="manutencao"] { --accent: #f59e0b; --accent-hover: #d97706; }
-:root[data-curso="design"] { --accent: #ec4899; --accent-hover: #db2777; }
-:root[data-curso="administrativo"] { --accent: #0ea5e9; --accent-hover: #0284c7; }
+/* Paleta de cada curso (data-curso vem do useCurso). Acerto/erro continuam verde/vermelho em todos. */
+:root[data-curso="farmacia"] {
+  --background: #071c17; --surface-elevated: #0d2b24; --surface-border: #17443a; --muted: #86b3a6;
+  --accent: #10b981; --accent-hover: #059669;
+  --jogo: #10b981; --jogo-claro: #6ee7b7; --jogo-escuro: #047857; --jogo-texto: #022c22; --fundo-card: #04201a;
+}
+:root[data-curso="ingles"] {
+  --background: #0a1530; --surface-elevated: #12214a; --surface-border: #1f366d; --muted: #8fa3cc;
+  --accent: #3b82f6; --accent-hover: #2563eb;
+  --jogo: #3b82f6; --jogo-claro: #93c5fd; --jogo-escuro: #1d4ed8; --jogo-texto: #fff; --fundo-card: #0b1a3a;
+}
+:root[data-curso="manutencao"] {
+  --background: #1a1206; --surface-elevated: #2a1d0b; --surface-border: #44301a; --muted: #b39b78;
+  --accent: #f59e0b; --accent-hover: #d97706;
+  --jogo: #f59e0b; --jogo-claro: #fde68a; --jogo-escuro: #b45309; --jogo-texto: #1a1203; --fundo-card: #1c1204;
+}
+:root[data-curso="design"] {
+  --background: #1d0b1c; --surface-elevated: #2e1230; --surface-border: #4d1f4e; --muted: #c29ac0;
+  --accent: #ec4899; --accent-hover: #db2777;
+  --jogo: #ec4899; --jogo-claro: #f9a8d4; --jogo-escuro: #be185d; --jogo-texto: #fff; --fundo-card: #2a0a24;
+}
+:root[data-curso="administrativo"] {
+  --background: #06172a; --surface-elevated: #0c2440; --surface-border: #16395f; --muted: #8aa9c7;
+  --accent: #0ea5e9; --accent-hover: #0284c7;
+  --jogo: #0ea5e9; --jogo-claro: #7dd3fc; --jogo-escuro: #0369a1; --jogo-texto: #fff; --fundo-card: #04172a;
+}
+/* Nos cursos novos, todos os botões de jogo seguem a cor do curso. */
+:root[data-curso]:not([data-curso="informatica"]) .botao-jogar:not(.botao-jogar--rosa) {
+  color: var(--jogo-texto);
+  background: linear-gradient(180deg, var(--jogo-claro) 0%, var(--jogo) 100%);
+  border-bottom-color: var(--jogo-escuro);
+  box-shadow: 0 6px 16px -4px color-mix(in srgb, var(--jogo) 70%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
 
 @keyframes curso-flutuar {
   0%, 100% { transform: translateY(0) rotate(-4deg); }
@@ -806,10 +839,10 @@ body.keyboard-open .app-main-with-nav {
   border-bottom-width: 1px;
 }
 .botao-jogar--verde {
-  color: #0b1a03;
-  background: linear-gradient(180deg, #bef264 0%, #58cc02 100%);
-  border-bottom-color: #3f8f0f;
-  box-shadow: 0 6px 16px -4px rgba(88, 204, 2, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  color: var(--jogo-texto);
+  background: linear-gradient(180deg, var(--jogo-claro) 0%, var(--jogo) 100%);
+  border-bottom-color: var(--jogo-escuro);
+  box-shadow: 0 6px 16px -4px color-mix(in srgb, var(--jogo) 70%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.6);
 }
 .botao-jogar--rosa {
   color: #fff;
