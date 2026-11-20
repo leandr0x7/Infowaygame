@@ -180,10 +180,28 @@ export function CenaDesign() {
         )}
       </g>
       {/* respingos CMYK */}
+      {/* janela de programa vetorial (curva Bézier com alças) — desenho próprio, sem logotipo */}
+      <Flutua dur={3.6} dy={3} delay={0.6}>
+        <g transform="rotate(-6 238 34)">
+          <rect x="200" y="10" width="78" height="50" rx="4" fill="#1f1f24" stroke="#fff" strokeOpacity="0.3" />
+          <rect x="200" y="10" width="78" height="8" rx="4" fill="#2d2d34" />
+          <circle cx="205" cy="14" r="1.4" fill="#f87171" />
+          <circle cx="209.5" cy="14" r="1.4" fill="#facc15" />
+          <circle cx="214" cy="14" r="1.4" fill="#4ade80" />
+          <rect x="204" y="21" width="56" height="35" fill="#fafafa" opacity="0.92" />
+          <path d="M208 50C216 26 236 26 240 40S254 52 256 28" fill="none" stroke="#f97316" strokeWidth="2" />
+          <path d="M208 50l6-18M240 40l-8-10M256 28l-4 12" stroke="#3b82f6" strokeWidth="0.8" />
+          {[[208, 50], [240, 40], [256, 28]].map(([x, y], i) => (
+            <rect key={i} x={x - 2} y={y - 2} width="4" height="4" fill="#fff" stroke="#3b82f6" strokeWidth="0.9" />
+          ))}
+          {["#000", "#00aeef", "#ec008c", "#fff200", "#22c55e"].map((c, i) => (
+            <rect key={c} x="263" y={21 + i * 7} width="10" height="6" fill={c} />
+          ))}
+        </g>
+      </Flutua>
       <g opacity="0.85">
-        <circle cx="236" cy="38" r="12" fill="#e879f9" />
-        <circle cx="252" cy="28" r="3.5" fill="#e879f9" />
-        <circle cx="222" cy="52" r="2.5" fill="#e879f9" />
+        <circle cx="222" cy="140" r="8" fill="#e879f9" />
+        <circle cx="210" cy="132" r="2.5" fill="#e879f9" />
         <circle cx="330" cy="136" r="10" fill="#22d3ee" />
         <circle cx="346" cy="146" r="3" fill="#22d3ee" />
       </g>
