@@ -22,7 +22,7 @@
 }
 
 /* Paleta de cada curso (data-curso vem do useCurso). Acerto/erro continuam verde/vermelho em todos.
-   Fundo claro: farmacia, ingles, design, administrativo. Fundo escuro: informatica, manutencao. */
+   Fundo claro: farmacia, ingles, administrativo. Fundo escuro: informatica, manutencao, design (muro grafitado). */
 :root[data-curso="farmacia"] {
   --background: #f1faf6; --foreground: #0f2a22; --surface-elevated: #ffffff; --surface-border: #cde8dd; --muted: #557a6e;
   --accent: #059669; --accent-hover: #047857;
@@ -39,21 +39,31 @@
   --jogo: #f59e0b; --jogo-claro: #fde68a; --jogo-escuro: #b45309; --jogo-texto: #1a1203; --fundo-card: #1c1204; --curso-rgb: 245, 158, 11;
 }
 :root[data-curso="design"] {
-  --background: #fdf3f8; --foreground: #2e1029; --surface-elevated: #ffffff; --surface-border: #f0d0e3; --muted: #8a5b7d;
-  --accent: #db2777; --accent-hover: #be185d;
-  --jogo: #ec4899; --jogo-claro: #f9a8d4; --jogo-escuro: #be185d; --jogo-texto: #fff; --fundo-card: #ffffff; --curso-rgb: 236, 72, 153;
+  /* Muro de concreto com grafite: amarelo spray + respingos ciano/magenta (CMYK). */
+  --background: #17171a; --surface-elevated: #232328; --surface-border: #3a3a42; --muted: #a1a1aa;
+  --accent: #facc15; --accent-hover: #eab308;
+  --jogo: #facc15; --jogo-claro: #fef08a; --jogo-escuro: #a16207; --jogo-texto: #1a1503; --fundo-card: #121214; --curso-rgb: 250, 204, 21;
+}
+:root[data-curso="design"] .fundo-curso {
+  background-image: url("/cursos/design-grafite.svg");
+  background-size: 600px 600px;
+  background-attachment: fixed;
+}
+/* Cor principal clara (amarelo/âmbar): texto escuro nos selos e botões de cor de destaque. */
+:root:is([data-curso="design"], [data-curso="manutencao"]) [class*="bg-accent"].text-white {
+  color: var(--jogo-texto);
 }
 :root[data-curso="administrativo"] {
   --background: #f1f7fc; --foreground: #0b2236; --surface-elevated: #ffffff; --surface-border: #cfe1ef; --muted: #56728a;
   --accent: #0284c7; --accent-hover: #0369a1;
   --jogo: #0ea5e9; --jogo-claro: #7dd3fc; --jogo-escuro: #0369a1; --jogo-texto: #fff; --fundo-card: #ffffff; --curso-rgb: 14, 165, 233;
 }
-:root:is([data-curso="farmacia"], [data-curso="ingles"], [data-curso="design"], [data-curso="administrativo"]) {
+:root:is([data-curso="farmacia"], [data-curso="ingles"], [data-curso="administrativo"]) {
   color-scheme: light;
   --fundo-logo: var(--jogo-escuro); /* logo branca precisa de fundo colorido */
 }
 /* Fundo claro: tons claros (100–300), feitos para texto sobre fundo escuro, viram o tom 700 para dar leitura. */
-:root:is([data-curso="farmacia"], [data-curso="ingles"], [data-curso="design"], [data-curso="administrativo"]) {
+:root:is([data-curso="farmacia"], [data-curso="ingles"], [data-curso="administrativo"]) {
   --color-amber-100: #b45309; --color-amber-200: #b45309; --color-amber-300: #b45309;
   --color-yellow-100: #a16207; --color-yellow-200: #a16207; --color-yellow-300: #a16207;
   --color-orange-100: #c2410c; --color-orange-200: #c2410c; --color-orange-300: #c2410c;

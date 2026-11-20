@@ -18,7 +18,7 @@ export function CursoEmPreparacao({ area = "As trilhas" }: { area?: string }) {
         </span>
         <p className="font-game texto-jogo text-2xl uppercase leading-none text-white">Em preparação</p>
         <p className="max-w-[16rem] text-sm font-semibold text-white/80">
-          {area} do seu curso estão sendo montadas pelos professores. Volte em breve!
+          {area} do seu curso chegam em breve: os professores estão preparando tudo.
         </p>
       </div>
     </div>

@@ -164,42 +164,61 @@ export function CenaManutencao() {
   );
 }
 
-/** Design: círculos de cor se sobrepondo, curva bézier com nós e pincel. */
+/** Design: muro de tijolos, tag amarela sendo pintada (escorre tinta) e lata de spray soltando névoa. */
 export function CenaDesign() {
+  const tag = "M214 104c8-34 26-40 30-18s-12 34 4 30 18-44 32-36-8 40 8 38 20-40 34-30-6 30 10 30";
   return (
     <>
-      <g style={{ mixBlendMode: "screen" }} opacity="0.85">
-        <circle cx="300" cy="64" r="34" fill="#ec4899">
-          <animate attributeName="cx" values="300;306;300" dur="4s" repeatCount={INF} />
-        </circle>
-        <circle cx="336" cy="64" r="34" fill="#06b6d4">
-          <animate attributeName="cx" values="336;330;336" dur="4s" repeatCount={INF} />
-        </circle>
-        <circle cx="318" cy="96" r="34" fill="#facc15" />
+      {/* tijolos */}
+      <g stroke="#fff" strokeOpacity="0.07" strokeWidth="1.5">
+        {[20, 50, 80, 110, 140].map((y) => <line key={y} x1="194" x2="406" y1={y} y2={y} />)}
+        {[20, 50, 80, 110].map((y, i) =>
+          [0, 1, 2, 3, 4].map((k) => {
+            const x = 200 + k * 46 + (i % 2) * 23;
+            return <line key={`${y}-${k}`} x1={x} x2={x} y1={y} y2={y + 30} />;
+          })
+        )}
       </g>
-      {/* curva da caneta */}
-      <path d="M232 140C260 90 300 150 330 120S380 80 396 110" fill="none" stroke="#f0abfc" strokeWidth="3" strokeLinecap="round" strokeDasharray="220" strokeDashoffset="220">
-        <animate attributeName="stroke-dashoffset" values="220;0;0;220" keyTimes="0;0.4;0.8;1" dur="5s" repeatCount={INF} />
+      {/* respingos CMYK */}
+      <g opacity="0.85">
+        <circle cx="236" cy="38" r="12" fill="#e879f9" />
+        <circle cx="252" cy="28" r="3.5" fill="#e879f9" />
+        <circle cx="222" cy="52" r="2.5" fill="#e879f9" />
+        <circle cx="330" cy="136" r="10" fill="#22d3ee" />
+        <circle cx="346" cy="146" r="3" fill="#22d3ee" />
+      </g>
+      {/* tag: contorno preto + tinta amarela sendo pintada */}
+      <path d={tag} fill="none" stroke="#0b0b0d" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="420" strokeDashoffset="420">
+        <animate attributeName="stroke-dashoffset" values="420;0;0;420" keyTimes="0;0.45;0.85;1" dur="6s" repeatCount={INF} />
       </path>
-      <line x1="300" y1="150" x2="330" y2="120" stroke="#f9a8d4" strokeWidth="1" strokeDasharray="2 2" />
-      {[[232, 140], [330, 120], [396, 110]].map(([x, y], i) => (
-        <rect key={i} x={x - 4} y={y - 4} width="8" height="8" fill="#fff" stroke="#db2777" strokeWidth="1.5" />
+      <path d={tag} fill="none" stroke="#facc15" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="420" strokeDashoffset="420">
+        <animate attributeName="stroke-dashoffset" values="420;0;0;420" keyTimes="0;0.45;0.85;1" dur="6s" repeatCount={INF} />
+      </path>
+      {/* escorridos */}
+      {[[248, 112, 18], [286, 108, 26], [322, 110, 14]].map(([x, y, h], i) => (
+        <rect key={i} x={x} y={y} width="3" height="0" rx="1.5" fill="#facc15">
+          <animate attributeName="height" values={`0;0;${h};${h};0`} keyTimes="0;0.45;0.7;0.85;1" dur="6s" repeatCount={INF} />
+        </rect>
       ))}
-      {/* paleta */}
-      <Flutua dur={3.2} dy={5} delay={0.4}>
-        <path d="M236 30c22-14 52-6 54 12 1 10-10 10-12 18-2 9 8 14-4 18-24 8-50-6-50-26 0-8 4-16 12-22z" fill="#fdf4ff" />
-        {[["#ef4444", 248, 38], ["#3b82f6", 266, 34], ["#22c55e", 280, 46], ["#a855f7", 250, 58]].map(([c, x, y], i) => (
-          <circle key={i} cx={x as number} cy={y as number} r="5" fill={c as string} />
-        ))}
-      </Flutua>
-      {/* pincel */}
-      <Flutua dur={2.9} dy={4} delay={1}>
-        <g transform="rotate(35 380 40)">
-          <rect x="376" y="14" width="7" height="34" rx="3" fill="#a16207" />
-          <rect x="375" y="46" width="9" height="6" fill="#d4d4d8" />
-          <path d="M375 52h9l-4 14z" fill="#ec4899" />
+      {/* lata de spray */}
+      <Flutua dur={2.6} dy={3}>
+        <g transform="rotate(-24 378 70)">
+          <rect x="366" y="52" width="24" height="52" rx="5" fill="#e4e4e7" />
+          <rect x="366" y="64" width="24" height="22" fill="#facc15" />
+          <rect x="366" y="72" width="24" height="5" fill="#0b0b0d" opacity="0.8" />
+          <path d="M368 52c2-8 18-8 20 0z" fill="#a1a1aa" />
+          <rect x="374" y="38" width="8" height="8" rx="2" fill="#27272a" />
         </g>
       </Flutua>
+      {/* névoa saindo do bico */}
+      {[0, 1, 2, 3, 4].map((i) => (
+        <circle key={i} cx="356" cy="40" r="2.5" fill="#fef08a">
+          <animate attributeName="cx" values={`356;${330 - i * 6}`} dur="1.2s" begin={`${i * 0.24}s`} repeatCount={INF} />
+          <animate attributeName="cy" values={`40;${30 + i * 5}`} dur="1.2s" begin={`${i * 0.24}s`} repeatCount={INF} />
+          <animate attributeName="r" values="2;6" dur="1.2s" begin={`${i * 0.24}s`} repeatCount={INF} />
+          <animate attributeName="opacity" values="0.9;0" dur="1.2s" begin={`${i * 0.24}s`} repeatCount={INF} />
+        </circle>
+      ))}
     </>
   );
 }

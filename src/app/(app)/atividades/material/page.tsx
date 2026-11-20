@@ -4,8 +4,22 @@ import { MATERIAIS_DIGITAIS } from "@/lib/atividades/materiais-drive";
 import { BookCover } from "@/lib/icons/game";
 import { BackLink } from "@/components/ui/BackLink";
 import { Card } from "@/components/ui/Card";
+import { useCurso } from "@/hooks/useCurso";
+import { CursoEmPreparacao } from "@/components/cursos/CursoEmPreparacao";
 
 export default function MaterialDigitalPage() {
+  const { curso, loading } = useCurso();
+  if (loading) return null;
+  // Os materiais do Drive são de Informática; os outros cursos recebem os deles depois.
+  if (!curso.areasInformatica) {
+    return (
+      <div className="space-y-5">
+        <BackLink href="/aprender" label="Voltar ao Aprender" />
+        <CursoEmPreparacao area="Os materiais digitais" />
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-5">
       <BackLink href="/aprender" label="Voltar ao Aprender" />

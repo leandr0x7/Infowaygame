@@ -212,7 +212,7 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
   return (
     <>
       <div
-        className={`app-shell-viewport flex flex-col bg-background ${
+        className={`app-shell-viewport fundo-curso flex flex-col bg-background ${
           isImmersive ? "fixed inset-0 z-30 overflow-hidden" : ""
         }`}
       >
