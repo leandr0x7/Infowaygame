@@ -96,7 +96,7 @@ export function ArenaCompeticaoRegrasCard() {
           >
             <div className="space-y-4 border-t border-surface-border px-4 pb-4 pt-3">
               <section>
-                <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-[#58cc02]">
+                <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-[var(--jogo)]">
                   <TrendingUp size={16} />
                   Você ganha pontos quando…
                 </div>
@@ -106,11 +106,11 @@ export function ArenaCompeticaoRegrasCard() {
                     return (
                       <li
                         key={item.titulo}
-                        className="rounded-xl border border-[#58cc02]/20 bg-[#58cc02]/5 p-3"
+                        className="rounded-xl border border-[var(--jogo)]/20 bg-[var(--jogo)]/5 p-3"
                       >
                         <div className="flex items-start gap-2.5">
-                          <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#58cc02]/15">
-                            <Icon size={14} className="text-[#58cc02]" />
+                          <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--jogo)]/15">
+                            <Icon size={14} className="text-[var(--jogo)]" />
                           </div>
                           <div className="min-w-0">
                             <p className="text-sm font-medium text-foreground">
@@ -119,7 +119,7 @@ export function ArenaCompeticaoRegrasCard() {
                             <p className="mt-0.5 text-xs leading-relaxed text-muted">
                               {item.texto}
                             </p>
-                            <p className="mt-1.5 text-[11px] font-semibold text-[#58cc02]">
+                            <p className="mt-1.5 text-[11px] font-semibold text-[var(--jogo)]">
                               {item.destaque}
                             </p>
                           </div>

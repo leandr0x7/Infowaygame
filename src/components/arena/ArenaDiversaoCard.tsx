@@ -97,7 +97,7 @@ export function ArenaDiversaoCard() {
               <span className="text-lg font-bold tracking-tight text-foreground">
                 Área Diversão
               </span>
-              <span className="rounded-full bg-[#58cc02] px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-[#0f1a08]">
+              <span className="rounded-full bg-[var(--jogo)] px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-[var(--jogo-texto)]">
                 Abrir
               </span>
               <span className="rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-foreground">

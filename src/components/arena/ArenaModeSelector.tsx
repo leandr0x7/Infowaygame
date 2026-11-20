@@ -114,7 +114,7 @@ export function ArenaModeSelector({
       <CartaoModo
         href="/pratica/treino"
         arte={<ArteTreino />}
-        borda="border-lime-400/60"
+        borda="border-[var(--jogo)]/60"
         sombra="shadow-[0_10px_26px_-10px_rgba(132,204,22,0.7)]"
         delay={0.07}
       >

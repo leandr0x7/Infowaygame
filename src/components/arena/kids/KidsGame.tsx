@@ -258,12 +258,12 @@ export function KidsGame() {
         arte={<ArteTreino direita />}
         titulo="Kids"
         subtitulo="Perguntas fáceis de tecnologia para 7 a 12 anos. Errar não tem problema: a gente explica!"
-        borda="border-lime-400/60"
+        borda="border-[var(--jogo)]/60"
         sombra="shadow-[0_10px_26px_-10px_rgba(132,204,22,0.7)]"
       />
 
       {erro && <p className="text-sm text-red-400">{erro}</p>}
-      {!todas && !erro && <p className="animate-pulse text-center font-game text-lg uppercase italic text-lime-300">Preparando as perguntas…</p>}
+      {!todas && !erro && <p className="animate-pulse text-center font-game text-lg uppercase italic text-[var(--jogo-claro)]">Preparando as perguntas…</p>}
 
       {todas && (
         <div>
@@ -318,7 +318,7 @@ export function KidsGame() {
           ] as const
         ).map(([Icone, t]) => (
           <span key={t} className="inline-flex items-center gap-1.5 rounded-full bg-surface-elevated px-3 py-1 text-[11px] font-bold text-muted ring-1 ring-surface-border">
-            <Icone size={14} className="text-lime-400" />
+            <Icone size={14} className="text-[var(--jogo)]" />
             {t}
           </span>
         ))}

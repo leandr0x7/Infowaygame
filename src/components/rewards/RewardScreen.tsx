@@ -125,7 +125,7 @@ function ResultSeal({ percent, revisao }: { percent: number; revisao: boolean })
         <svg viewBox="0 0 260 44" className="h-11 w-[260px]" aria-hidden>
           <path d="M0 10 H22 V40 H0 L10 25 Z" fill={revisao ? "#334155" : "#3f6212"} />
           <path d="M260 10 H238 V40 H260 L250 25 Z" fill={revisao ? "#334155" : "#3f6212"} />
-          <rect x="16" y="2" width="228" height="34" rx="4" fill={revisao ? "#475569" : "#58cc02"} stroke={revisao ? "#334155" : "#3f6212"} strokeWidth="2" />
+          <rect x="16" y="2" width="228" height="34" rx="4" fill={revisao ? "#475569" : "var(--jogo)"} stroke={revisao ? "#334155" : "var(--jogo-escuro)"} strokeWidth="2" />
           <rect x="22" y="6" width="216" height="4" rx="2" fill="#fff" opacity="0.25" />
         </svg>
         <span className="absolute inset-x-0 top-[7px] text-center font-game text-lg uppercase leading-none tracking-wide text-white drop-shadow">
@@ -275,7 +275,7 @@ export function RewardScreen({
         </motion.div>
         <motion.div
           variants={bounceIn}
-          className="flex-1 rounded-2xl border border-white/10 border-t-[3px] border-t-[#58cc02] bg-[var(--fundo-card)] py-4"
+          className="flex-1 rounded-2xl border border-white/10 border-t-[3px] border-t-[var(--jogo)] bg-[var(--fundo-card)] py-4"
         >
           <div className="text-xl font-black tabular-nums">{percent}%</div>
           <div className="text-[10px] uppercase text-muted">Acertos</div>

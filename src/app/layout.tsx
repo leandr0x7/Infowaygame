@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Geist, Geist_Mono, Lilita_One } from "next/font/google";
 import { SoundsProvider } from "@/contexts/SoundsContext";
 import { AuthRecoveryRedirect } from "@/components/auth/AuthRecoveryRedirect";
@@ -64,11 +65,16 @@ export default function RootLayout({
     <html
       lang="pt-BR"
       className={`${geistSans.variable} ${geistMono.variable} ${fonteJogo.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <body
         className="flex min-h-svh flex-col bg-background text-foreground"
         style={{ backgroundColor: "var(--background, #12122b)" }}
       >
+        {/* Tema do curso antes da primeira pintura (sem piscar a cor da Informática). */}
+        <Script id="tema-curso" strategy="beforeInteractive">
+          {"try{var c=localStorage.getItem('infoplay-curso');if(c)document.documentElement.dataset.curso=c}catch(e){}"}
+        </Script>
         <SoundsProvider>
           <AuthRecoveryRedirect />
           {children}

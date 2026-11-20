@@ -70,7 +70,7 @@ export function ArenaDueloCountdown({
           exit={{ scale: 1.4, opacity: 0 }}
           transition={feedbackSpring}
           className={`font-black tabular-nums ${
-            label === "Go!" ? "text-4xl text-[#58cc02]" : "text-7xl text-accent"
+            label === "Go!" ? "text-4xl text-[var(--jogo)]" : "text-7xl text-accent"
           }`}
         >
           {label}

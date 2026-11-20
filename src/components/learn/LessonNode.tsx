@@ -57,8 +57,8 @@ function ProgressRing({
     >
       <defs>
         <linearGradient id="ring-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#9d8df1" />
-          <stop offset="50%" stopColor="#58cc02" />
+          <stop offset="0%" stopColor="var(--accent)" />
+          <stop offset="50%" stopColor="var(--jogo)" />
           <stop offset="100%" stopColor="#f1d18d" />
         </linearGradient>
         <linearGradient id="ring-gradient-boss" x1="0%" y1="0%" x2="100%" y2="100%">

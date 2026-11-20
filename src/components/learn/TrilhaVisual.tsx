@@ -16,7 +16,8 @@ const TEMAS: Record<string, TemaTrilha> = {
   informatica_avancada: { rgb: "239, 68, 68", de: "#f97316", ate: "#7f1d1d" },
   "aprendendo-pc": { rgb: "167, 139, 250", de: "#a78bfa", ate: "#5b21b6" },
 };
-const TEMA_PADRAO: TemaTrilha = { rgb: "88, 204, 2", de: "#84cc16", ate: "#15803d" };
+/** Trilhas sem cor própria (cursos novos) usam a cor do curso. */
+const TEMA_PADRAO: TemaTrilha = { rgb: "var(--curso-rgb)", de: "var(--jogo)", ate: "var(--jogo-escuro)" };
 
 export function temaTrilha(slug?: string | null): TemaTrilha {
   return (slug && TEMAS[slug]) || TEMA_PADRAO;

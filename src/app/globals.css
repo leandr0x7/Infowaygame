@@ -14,6 +14,7 @@
   --jogo-escuro: #3f8f0f;
   --jogo-texto: #0b1a03;
   --fundo-card: #0b1220;
+  --curso-rgb: 88, 204, 2; /* trilhas sem cor própria */
   --bottom-nav-height: 4.75rem;
   --top-stats-bar-height: 3.25rem;
   --safe-top: env(safe-area-inset-top, 0px);
@@ -24,27 +25,27 @@
 :root[data-curso="farmacia"] {
   --background: #071c17; --surface-elevated: #0d2b24; --surface-border: #17443a; --muted: #86b3a6;
   --accent: #10b981; --accent-hover: #059669;
-  --jogo: #10b981; --jogo-claro: #6ee7b7; --jogo-escuro: #047857; --jogo-texto: #022c22; --fundo-card: #04201a;
+  --jogo: #10b981; --jogo-claro: #6ee7b7; --jogo-escuro: #047857; --jogo-texto: #022c22; --fundo-card: #04201a; --curso-rgb: 16, 185, 129;
 }
 :root[data-curso="ingles"] {
   --background: #0a1530; --surface-elevated: #12214a; --surface-border: #1f366d; --muted: #8fa3cc;
   --accent: #3b82f6; --accent-hover: #2563eb;
-  --jogo: #3b82f6; --jogo-claro: #93c5fd; --jogo-escuro: #1d4ed8; --jogo-texto: #fff; --fundo-card: #0b1a3a;
+  --jogo: #3b82f6; --jogo-claro: #93c5fd; --jogo-escuro: #1d4ed8; --jogo-texto: #fff; --fundo-card: #0b1a3a; --curso-rgb: 59, 130, 246;
 }
 :root[data-curso="manutencao"] {
   --background: #1a1206; --surface-elevated: #2a1d0b; --surface-border: #44301a; --muted: #b39b78;
   --accent: #f59e0b; --accent-hover: #d97706;
-  --jogo: #f59e0b; --jogo-claro: #fde68a; --jogo-escuro: #b45309; --jogo-texto: #1a1203; --fundo-card: #1c1204;
+  --jogo: #f59e0b; --jogo-claro: #fde68a; --jogo-escuro: #b45309; --jogo-texto: #1a1203; --fundo-card: #1c1204; --curso-rgb: 245, 158, 11;
 }
 :root[data-curso="design"] {
   --background: #1d0b1c; --surface-elevated: #2e1230; --surface-border: #4d1f4e; --muted: #c29ac0;
   --accent: #ec4899; --accent-hover: #db2777;
-  --jogo: #ec4899; --jogo-claro: #f9a8d4; --jogo-escuro: #be185d; --jogo-texto: #fff; --fundo-card: #2a0a24;
+  --jogo: #ec4899; --jogo-claro: #f9a8d4; --jogo-escuro: #be185d; --jogo-texto: #fff; --fundo-card: #2a0a24; --curso-rgb: 236, 72, 153;
 }
 :root[data-curso="administrativo"] {
   --background: #06172a; --surface-elevated: #0c2440; --surface-border: #16395f; --muted: #8aa9c7;
   --accent: #0ea5e9; --accent-hover: #0284c7;
-  --jogo: #0ea5e9; --jogo-claro: #7dd3fc; --jogo-escuro: #0369a1; --jogo-texto: #fff; --fundo-card: #04172a;
+  --jogo: #0ea5e9; --jogo-claro: #7dd3fc; --jogo-escuro: #0369a1; --jogo-texto: #fff; --fundo-card: #04172a; --curso-rgb: 14, 165, 233;
 }
 /* Nos cursos novos, todos os botões de jogo seguem a cor do curso. */
 :root[data-curso]:not([data-curso="informatica"]) .botao-jogar:not(.botao-jogar--rosa) {

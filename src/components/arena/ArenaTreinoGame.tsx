@@ -272,7 +272,7 @@ export function ArenaTreinoGame() {
         arte={<ArteTreino direita />}
         titulo="Treino"
         subtitulo="Prática livre · não vale PA nem XP. Aqueça antes da Ranqueada."
-        borda="border-lime-400/60"
+        borda="border-[var(--jogo)]/60"
         sombra="shadow-[0_10px_26px_-10px_rgba(132,204,22,0.7)]"
       />
 
@@ -319,7 +319,7 @@ export function ArenaTreinoGame() {
               <span className="font-game texto-jogo block text-xl uppercase italic leading-none">Kids</span>
               <span className="mt-0.5 block text-[11px] font-semibold text-white/85">Perguntas fáceis de tecnologia · 7 a 12 anos</span>
             </span>
-            <span className="rounded-full bg-[#58cc02] px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-[#0f1a08]">Novo</span>
+            <span className="rounded-full bg-[var(--jogo)] px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-[var(--jogo-texto)]">Novo</span>
           </span>
         </Link>
       </div>
@@ -333,13 +333,13 @@ export function ArenaTreinoGame() {
           ] as const
         ).map(([Icone, t]) => (
           <span key={t} className="inline-flex items-center gap-1.5 rounded-full bg-surface-elevated px-3 py-1 text-[11px] font-bold text-muted ring-1 ring-surface-border">
-            <Icone size={14} className="text-lime-400" />
+            <Icone size={14} className="text-[var(--jogo)]" />
             {t}
           </span>
         ))}
       </div>
 
-      {loading && <p className="animate-pulse text-center font-game text-lg uppercase italic text-lime-300">Preparando rodada…</p>}
+      {loading && <p className="animate-pulse text-center font-game text-lg uppercase italic text-[var(--jogo-claro)]">Preparando rodada…</p>}
     </div>
   );
 }

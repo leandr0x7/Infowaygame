@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { CURSO_PADRAO, cursoConfig, type CursoSlug } from "@/lib/cursos";
+import { escolherCurso } from "@/lib/curso-escolhido";
 
 let cache: CursoSlug | null = null;
 let cacheUid: string | null = null;
@@ -18,6 +19,7 @@ async function carregar(): Promise<CursoSlug> {
     if (uid) {
       const { data } = await supabase.from("profiles").select("curso_slug").eq("id", uid).maybeSingle();
       slug = cursoConfig((data as { curso_slug?: string } | null)?.curso_slug).slug;
+      escolherCurso(slug); // guarda no aparelho: na próxima abertura o tema já vem certo
     }
     cache = slug;
     cacheUid = uid;

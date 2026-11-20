@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 const SPLASH_SESSION_KEY = "infoplay-entry-splash-seen";
-const APP_BG = "#12122b";
+const APP_BG = "var(--background, #12122b)";
 
 interface SplashScreenProps {
   onAnimationComplete: () => void;
