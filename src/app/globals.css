@@ -44,11 +44,26 @@
   --accent: #facc15; --accent-hover: #eab308;
   --jogo: #facc15; --jogo-claro: #fef08a; --jogo-escuro: #a16207; --jogo-texto: #1a1503; --fundo-card: #121214; --curso-rgb: 250, 204, 21;
 }
-:root:is(:not([data-curso]), [data-curso="informatica"]) .fundo-curso {
-  /* Placa de circuito + telas dos módulos (IPD, Windows, Segurança, Word, Excel, PowerPoint, Workspace, Concurso, PC). */
-  background-image: url("/cursos/informatica-tech.svg");
-  background-size: 800px 800px;
-  background-attachment: fixed;
+/* Foto de fundo do curso (gerada no Higgsfield): fica parada atrás do app, com véu escuro para o texto ler bem.
+   Usa ::before fixo (background-attachment: fixed não funciona no iPhone). */
+:root:is(:not([data-curso]), [data-curso="informatica"]) {
+  --fundo-foto: url("/cursos/fotos/informatica-circuito.webp");
+  --fundo-veu: linear-gradient(180deg, rgb(18 18 43 / 0.55), rgb(18 18 43 / 0.82));
+}
+:root[data-curso="manutencao"] {
+  --fundo-foto: url("/cursos/fotos/manutencao-gabinete.webp");
+  --fundo-veu: linear-gradient(180deg, rgb(26 18 6 / 0.5), rgb(26 18 6 / 0.82));
+}
+:root:is(:not([data-curso]), [data-curso="informatica"], [data-curso="manutencao"]) .fundo-curso {
+  background-color: transparent;
+}
+:root:is(:not([data-curso]), [data-curso="informatica"], [data-curso="manutencao"]) .fundo-curso::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--fundo-veu), var(--fundo-foto) center / cover no-repeat;
 }
 :root[data-curso="design"] .fundo-curso {
   background-image: url("/cursos/design-grafite.svg");
