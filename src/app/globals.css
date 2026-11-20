@@ -44,6 +44,12 @@
   --accent: #facc15; --accent-hover: #eab308;
   --jogo: #facc15; --jogo-claro: #fef08a; --jogo-escuro: #a16207; --jogo-texto: #1a1503; --fundo-card: #121214; --curso-rgb: 250, 204, 21;
 }
+:root:is(:not([data-curso]), [data-curso="informatica"]) .fundo-curso {
+  /* Placa de circuito + telas dos módulos (IPD, Windows, Segurança, Word, Excel, PowerPoint, Workspace, Concurso, PC). */
+  background-image: url("/cursos/informatica-tech.svg");
+  background-size: 800px 800px;
+  background-attachment: fixed;
+}
 :root[data-curso="design"] .fundo-curso {
   background-image: url("/cursos/design-grafite.svg");
   background-size: 600px 600px;

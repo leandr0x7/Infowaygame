@@ -1,0 +1,328 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" font-family="'Segoe UI', Arial, sans-serif">
+  <!-- Fundo tecnológico do curso de Informática: placa de circuito + uma tela de cada módulo.
+       Bloco repetível (nada encosta nas bordas). Desenho próprio: nome na barra, sem logotipos oficiais. -->
+  <defs>
+    <pattern id="grade" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="20" cy="20" r="1" fill="#9d8df1" fill-opacity="0.18"/>
+      <path d="M0 0.5H40M0.5 0V40" fill="none" stroke="#9d8df1" stroke-opacity="0.04"/>
+    </pattern>
+    <filter id="brilho" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter>
+    <filter id="halo" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="26"/></filter>
+    <linearGradient id="papelParede" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e3a8a"/><stop offset="1" stop-color="#60a5fa"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#grade)"/>
+
+  <!-- halos de luz -->
+  <g opacity="0.22">
+    <circle cx="250" cy="250" r="80" fill="#9d8df1" filter="url(#halo)"/>
+    <circle cx="560" cy="520" r="80" fill="#58cc02" filter="url(#halo)"/>
+  </g>
+
+  <!-- trilhas da placa de circuito -->
+  <g fill="none" stroke="#9d8df1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.3">
+    <path d="M200 100H240L262 122V200L290 228H330"/>
+    <path d="M200 130H226L246 150V262L270 286H300"/>
+    <path d="M485 90H530L560 60H600"/>
+    <path d="M485 130H540L560 150V250L580 270H600"/>
+    <path d="M115 160V220L135 240V310"/>
+    <path d="M400 160V200L420 220V310"/>
+    <path d="M685 160V230L665 250V320"/>
+    <path d="M200 380H250L270 400H315"/>
+    <path d="M485 370H530L548 352H600"/>
+    <path d="M115 430V500L95 520V580"/>
+    <path d="M400 430V480L380 500V580"/>
+    <path d="M685 440V490L705 510V580"/>
+    <path d="M200 650H245L265 670H315"/>
+    <path d="M485 660H600"/>
+    <path d="M40 260H70L90 280V300"/>
+    <path d="M760 240H740L720 260V300"/>
+    <path d="M300 760H360L380 740H440L460 760H500"/>
+    <path d="M300 24H500"/>
+  </g>
+  <!-- vias (furos) nas pontas das trilhas -->
+  <g fill="#12122b" stroke="#58cc02" stroke-width="1.8" opacity="0.45">
+    <circle cx="330" cy="228" r="4"/><circle cx="300" cy="286" r="4"/><circle cx="600" cy="60" r="4"/>
+    <circle cx="600" cy="270" r="4"/><circle cx="135" cy="310" r="4"/><circle cx="420" cy="310" r="4"/>
+    <circle cx="665" cy="320" r="4"/><circle cx="315" cy="400" r="4"/><circle cx="600" cy="352" r="4"/>
+    <circle cx="95" cy="580" r="4"/><circle cx="380" cy="580" r="4"/><circle cx="705" cy="580" r="4"/>
+    <circle cx="315" cy="670" r="4"/><circle cx="600" cy="660" r="4"/><circle cx="40" cy="260" r="4"/>
+    <circle cx="760" cy="240" r="4"/><circle cx="300" cy="760" r="4"/><circle cx="500" cy="760" r="4"/>
+    <circle cx="300" cy="24" r="4"/><circle cx="500" cy="24" r="4"/>
+  </g>
+  <!-- pulsos de dados (pontos acesos nas trilhas) -->
+  <g fill="#58cc02" opacity="0.6" filter="url(#brilho)">
+    <circle cx="262" cy="160" r="3"/><circle cx="560" cy="200" r="3"/><circle cx="135" cy="275" r="3"/>
+    <circle cx="420" cy="265" r="3"/><circle cx="105" cy="510" r="3"/><circle cx="530" cy="660" r="3"/>
+  </g>
+
+  <!-- bits soltos -->
+  <g font-family="Consolas, 'Courier New', monospace" font-size="10" fill="#9d8df1" opacity="0.28">
+    <text x="214" y="214">01001011</text>
+    <text x="500" y="226">11010010</text>
+    <text x="210" y="520">10110100</text>
+    <text x="506" y="470">00111010</text>
+    <text x="40" y="760">0110 1001</text>
+    <text x="640" y="770">1010 0110</text>
+    <text x="218" y="482" fill="#58cc02">&lt;/&gt;</text>
+    <text x="520" y="250" fill="#58cc02">{ }</text>
+  </g>
+  <!-- ícones soltos: wi-fi, engrenagem, nuvem -->
+  <g fill="none" stroke="#9d8df1" stroke-width="2.4" stroke-linecap="round" opacity="0.3">
+    <path d="M232 556a26 26 0 0 1 36 0M240 566a14 14 0 0 1 20 0"/><circle cx="250" cy="576" r="2.5" fill="#9d8df1"/>
+    <circle cx="540" cy="560" r="9"/><path d="M540 543v6M540 571v6M523 560h6M551 560h6M528 548l4 4M548 568l4 4M552 548l-4 4M532 568l-4 4"/>
+    <path d="M30 456a14 14 0 0 1 26-8a10 10 0 0 1 14 14h-36a8 8 0 0 1-4-6z"/>
+  </g>
+
+  <!-- ============ Telas dos módulos ============ -->
+  <g opacity="0.34" font-size="9">
+
+    <!-- 1. Introdução ao Processamento de Dados -->
+    <g transform="translate(30 40)">
+      <rect width="170" height="120" rx="8" fill="#0d1030" stroke="#38bdf8" stroke-opacity="0.7"/>
+      <path d="M8 0h154a8 8 0 0 1 8 8v8H0V8a8 8 0 0 1 8-8z" fill="#38bdf8" fill-opacity="0.28"/>
+      <circle cx="9" cy="8" r="2.2" fill="#f87171"/><circle cx="16" cy="8" r="2.2" fill="#facc15"/><circle cx="23" cy="8" r="2.2" fill="#4ade80"/>
+      <text x="31" y="11.5" fill="#e0f2fe">Processamento de Dados</text>
+      <g font-size="7" fill="#e0f2fe" text-anchor="middle">
+        <rect x="8" y="24" width="42" height="16" rx="3" fill="#0c4a6e" stroke="#38bdf8"/><text x="29" y="35">Entrada</text>
+        <rect x="64" y="24" width="42" height="16" rx="3" fill="#0c4a6e" stroke="#38bdf8"/><text x="85" y="35">Process.</text>
+        <rect x="120" y="24" width="42" height="16" rx="3" fill="#0c4a6e" stroke="#38bdf8"/><text x="141" y="35">Saída</text>
+      </g>
+      <path d="M50 32h12M106 32h12" stroke="#38bdf8" stroke-width="1.5"/><path d="M59 29l3 3-3 3M115 29l3 3-3 3" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+      <!-- CPU -->
+      <g stroke="#38bdf8" stroke-width="1.4">
+        <path d="M70 56v-5M78 56v-5M86 56v-5M94 56v-5M102 56v-5M70 100v5M78 100v5M86 100v5M94 100v5M102 100v5M64 62h-5M64 70h-5M64 78h-5M64 86h-5M64 94h-5M108 62h5M108 70h5M108 78h5M108 86h5M108 94h5"/>
+      </g>
+      <rect x="64" y="56" width="44" height="44" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="1.4"/>
+      <rect x="74" y="66" width="24" height="24" rx="2" fill="#0369a1"/>
+      <text x="86" y="81.5" font-size="8" font-weight="700" fill="#e0f2fe" text-anchor="middle">CPU</text>
+      <!-- memória RAM -->
+      <rect x="8" y="58" width="46" height="16" rx="2" fill="#14532d" stroke="#4ade80" stroke-width="1"/>
+      <g fill="#0f172a"><rect x="11" y="61" width="8" height="10"/><rect x="21" y="61" width="8" height="10"/><rect x="31" y="61" width="8" height="10"/><rect x="41" y="61" width="8" height="10"/></g>
+      <g fill="#facc15"><rect x="12" y="74" width="2" height="3"/><rect x="18" y="74" width="2" height="3"/><rect x="24" y="74" width="2" height="3"/><rect x="30" y="74" width="2" height="3"/><rect x="36" y="74" width="2" height="3"/><rect x="42" y="74" width="2" height="3"/><rect x="48" y="74" width="2" height="3"/></g>
+      <text x="8" y="92" font-size="6.5" fill="#7dd3fc">RAM 8 GB</text>
+      <text x="8" y="108" font-family="Consolas, monospace" font-size="8" fill="#38bdf8">1011 0010</text>
+      <!-- disco -->
+      <rect x="120" y="56" width="42" height="50" rx="4" fill="#1e293b" stroke="#64748b"/>
+      <circle cx="141" cy="77" r="15" fill="#334155" stroke="#94a3b8"/><circle cx="141" cy="77" r="3" fill="#94a3b8"/>
+      <path d="M154 96l-11-17" stroke="#e2e8f0" stroke-width="1.6"/>
+      <text x="141" y="103" font-size="6" fill="#94a3b8" text-anchor="middle">HD 1 TB</text>
+    </g>
+
+    <!-- 2. Windows 11: área de trabalho, menu iniciar e barra de tarefas centralizada -->
+    <g transform="translate(315 40)">
+      <rect width="170" height="120" rx="8" fill="#0d1030" stroke="#60a5fa" stroke-opacity="0.7"/>
+      <path d="M8 0h154a8 8 0 0 1 8 8v8H0V8a8 8 0 0 1 8-8z" fill="#60a5fa" fill-opacity="0.28"/>
+      <circle cx="9" cy="8" r="2.2" fill="#f87171"/><circle cx="16" cy="8" r="2.2" fill="#facc15"/><circle cx="23" cy="8" r="2.2" fill="#4ade80"/>
+      <text x="31" y="11.5" fill="#dbeafe">Windows 11</text>
+      <rect x="6" y="20" width="158" height="94" rx="3" fill="url(#papelParede)"/>
+      <g fill="#93c5fd" opacity="0.55">
+        <ellipse cx="128" cy="62" rx="30" ry="10" transform="rotate(-35 128 62)"/>
+        <ellipse cx="128" cy="62" rx="30" ry="10" transform="rotate(25 128 62)"/>
+        <ellipse cx="128" cy="62" rx="30" ry="10" transform="rotate(85 128 62)"/>
+      </g>
+      <!-- ícones da área de trabalho -->
+      <g fill="#fde047"><path d="M12 26h7l2 2h7v10H12z"/></g>
+      <rect x="12" y="44" width="16" height="12" rx="1" fill="#e2e8f0"/><path d="M14 47h12M14 50h9M14 53h11" stroke="#64748b" stroke-width="1"/>
+      <circle cx="20" cy="69" r="6" fill="#38bdf8"/><path d="M20 63v12M14 69h12" stroke="#e0f2fe" stroke-width="1"/>
+      <!-- menu iniciar -->
+      <rect x="50" y="30" width="70" height="60" rx="5" fill="#0f172a" fill-opacity="0.92" stroke="#60a5fa" stroke-opacity="0.5"/>
+      <rect x="56" y="35" width="58" height="8" rx="4" fill="#1e293b"/><circle cx="61" cy="39" r="2" fill="none" stroke="#94a3b8"/>
+      <g fill="#60a5fa"><rect x="58" y="49" width="10" height="10" rx="2"/><rect x="74" y="49" width="10" height="10" rx="2" fill="#4ade80"/><rect x="90" y="49" width="10" height="10" rx="2" fill="#fb923c"/><rect x="106" y="49" width="10" height="10" rx="2" fill="#fde047"/>
+        <rect x="58" y="64" width="10" height="10" rx="2" fill="#f87171"/><rect x="74" y="64" width="10" height="10" rx="2" fill="#a78bfa"/><rect x="90" y="64" width="10" height="10" rx="2" fill="#38bdf8"/><rect x="106" y="64" width="10" height="10" rx="2" fill="#e2e8f0"/></g>
+      <circle cx="60" cy="84" r="3" fill="#94a3b8"/><path d="M66 84h20" stroke="#94a3b8" stroke-width="1.5"/>
+      <!-- barra de tarefas -->
+      <rect x="6" y="100" width="158" height="14" fill="#0f172a" fill-opacity="0.95"/>
+      <g fill="#60a5fa"><rect x="58" y="103" width="8" height="8" rx="2"/><rect x="70" y="103" width="8" height="8" rx="2" fill="#94a3b8"/><rect x="82" y="103" width="8" height="8" rx="2" fill="#fde047"/><rect x="94" y="103" width="8" height="8" rx="2" fill="#38bdf8"/><rect x="106" y="103" width="8" height="8" rx="2" fill="#4ade80"/></g>
+      <text x="158" y="110" font-size="6" fill="#e2e8f0" text-anchor="end">10:30</text>
+    </g>
+
+    <!-- 3. Segurança Digital -->
+    <g transform="translate(600 40)">
+      <rect width="170" height="120" rx="8" fill="#0d1030" stroke="#f87171" stroke-opacity="0.7"/>
+      <path d="M8 0h154a8 8 0 0 1 8 8v8H0V8a8 8 0 0 1 8-8z" fill="#f87171" fill-opacity="0.28"/>
+      <circle cx="9" cy="8" r="2.2" fill="#f87171"/><circle cx="16" cy="8" r="2.2" fill="#facc15"/><circle cx="23" cy="8" r="2.2" fill="#4ade80"/>
+      <text x="31" y="11.5" fill="#fee2e2">Segurança Digital</text>
+      <path d="M44 26l30 11v24c0 20-14 34-30 42-16-8-30-22-30-42V37z" fill="#7f1d1d" stroke="#f87171" stroke-width="1.6"/>
+      <path d="M44 34l22 8v19c0 15-10 26-22 32" fill="#f87171" fill-opacity="0.18"/>
+      <rect x="32" y="58" width="24" height="20" rx="3" fill="#fecaca"/>
+      <path d="M37 58v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#fecaca" stroke-width="3"/>
+      <circle cx="44" cy="66" r="3" fill="#7f1d1d"/><rect x="43" y="67" width="2" height="6" fill="#7f1d1d"/>
+      <!-- login -->
+      <text x="88" y="32" font-size="6.5" fill="#fca5a5">Usuário</text>
+      <rect x="88" y="35" width="72" height="13" rx="3" fill="#1e293b" stroke="#475569"/><text x="92" y="44.5" font-size="7" fill="#e2e8f0">aluno@infoplay</text>
+      <text x="88" y="58" font-size="6.5" fill="#fca5a5">Senha</text>
+      <rect x="88" y="61" width="72" height="13" rx="3" fill="#1e293b" stroke="#f87171"/><text x="92" y="71" font-size="9" fill="#e2e8f0" letter-spacing="1">••••••••</text>
+      <rect x="88" y="80" width="40" height="13" rx="3" fill="#dc2626"/><text x="108" y="89.5" font-size="7" fill="#fff" text-anchor="middle">Entrar</text>
+      <!-- digital -->
+      <g fill="none" stroke="#fca5a5" stroke-width="1.2" stroke-linecap="round">
+        <path d="M140 108a8 8 0 0 1 16 0"/><path d="M136 108a12 12 0 0 1 24 0"/><path d="M132 108a16 16 0 0 1 32 0"/><path d="M148 108v-3"/>
+      </g>
+      <text x="18" y="114" font-size="6" fill="#fca5a5">HTTPS · 2FA · Antivírus</text>
+    </g>
+
+    <!-- 4. Word: faixa de opções e página de documento -->
+    <g transform="translate(30 310)">
+      <rect width="170" height="120" rx="8" fill="#0d1030" stroke="#3b82f6" stroke-opacity="0.7"/>
+      <path d="M8 0h154a8 8 0 0 1 8 8v8H0V8a8 8 0 0 1 8-8z" fill="#3b82f6" fill-opacity="0.3"/>
+      <circle cx="9" cy="8" r="2.2" fill="#f87171"/><circle cx="16" cy="8" r="2.2" fill="#facc15"/><circle cx="23" cy="8" r="2.2" fill="#4ade80"/>
+      <text x="31" y="11.5" fill="#dbeafe">Word · Documento1</text>
+      <rect x="0" y="16" width="170" height="16" fill="#1e3a8a" fill-opacity="0.6"/>
+      <g font-size="8" fill="#e0e7ff"><text x="8" y="27" font-weight="800">N</text><text x="18" y="27" font-style="italic" font-family="Georgia, serif">I</text><text x="26" y="27" text-decoration="underline">S</text></g>
+      <rect x="38" y="20" width="26" height="9" rx="2" fill="#0f172a"/><text x="41" y="27" font-size="6" fill="#cbd5e1">Calibri</text>
+      <g stroke="#e0e7ff" stroke-width="1"><path d="M72 21h10M72 24h7M72 27h10"/><path d="M88 21h10M89.5 24h7M88 27h10"/><path d="M104 21h10M107 24h7M104 27h10"/></g>
+      <rect x="122" y="20" width="9" height="9" fill="#fde047"/><text x="134" y="27" font-size="7" fill="#e0e7ff">A</text><rect x="134" y="28" width="6" height="2" fill="#ef4444"/>
+      <rect x="36" y="38" width="98" height="78" fill="#f8fafc"/>
+      <rect x="44" y="45" width="56" height="5" fill="#1d4ed8"/>
+      <g fill="#94a3b8"><rect x="44" y="55" width="82" height="2"/><rect x="44" y="60" width="78" height="2"/><rect x="44" y="65" width="80" height="2"/><rect x="44" y="70" width="50" height="2"/></g>
+      <rect x="44" y="76" width="34" height="24" fill="#bfdbfe"/><path d="M44 100l10-12 8 7 6-5 10 10z" fill="#1d4ed8"/><circle cx="70" cy="82" r="3" fill="#fde047"/>
+      <g fill="#94a3b8"><rect x="82" y="78" width="44" height="2"/><rect x="82" y="83" width="40" height="2"/><rect x="82" y="88" width="44" height="2"/><rect x="82" y="93" width="30" height="2"/><rect x="44" y="106" width="70" height="2"/></g>
+      <rect x="115" y="104" width="1.4" height="7" fill="#1d4ed8"/>
+      <g fill="#64748b"><rect x="8" y="40" width="20" height="2"/><rect x="8" y="46" width="16" height="2"/><rect x="8" y="52" width="18" height="2"/></g>
+      <text x="8" y="112" font-size="6" fill="#93c5fd">Pág. 1 de 3</text>
+    </g>
+
+    <!-- 5. Excel: barra de fórmulas, planilha e gráfico -->
+    <g transform="translate(315 310)">
+      <rect width="170" height="120" rx="8" fill="#0d1030" stroke="#4ade80" stroke-opacity="0.7"/>
+      <path d="M8 0h154a8 8 0 0 1 8 8v8H0V8a8 8 0 0 1 8-8z" fill="#22c55e" fill-opacity="0.3"/>
+      <circle cx="9" cy="8" r="2.2" fill="#f87171"/><circle cx="16" cy="8" r="2.2" fill="#facc15"/><circle cx="23" cy="8" r="2.2" fill="#4ade80"/>
+      <text x="31" y="11.5" fill="#dcfce7">Excel · Notas.xlsx</text>
+      <rect x="6" y="20" width="158" height="12" rx="2" fill="#0f172a" stroke="#166534"/>
+      <text x="10" y="29" font-size="7" font-style="italic" fill="#86efac">fx</text>
+      <text x="22" y="29" font-family="Consolas, monospace" font-size="7" fill="#e2e8f0">=MÉDIA(B2:B6)</text>
+      <g transform="translate(6 36)">
+        <rect width="104" height="78" fill="#f8fafc"/>
+        <rect width="104" height="11" fill="#dcfce7"/><rect width="12" height="78" fill="#dcfce7"/>
+        <g stroke="#bbf7d0" stroke-width="0.8"><path d="M12 0V78M42 0V78M72 0V78M0 11H104M0 22H104M0 33H104M0 44H104M0 55H104M0 66H104"/></g>
+        <g font-size="6.5" fill="#166534" text-anchor="middle"><text x="27" y="8">A</text><text x="57" y="8">B</text><text x="88" y="8">C</text>
+          <text x="6" y="19">1</text><text x="6" y="30">2</text><text x="6" y="41">3</text><text x="6" y="52">4</text><text x="6" y="63">5</text><text x="6" y="74">6</text></g>
+        <g font-size="6" fill="#334155"><text x="15" y="19">Aluno</text><text x="45" y="19">Nota</text><text x="75" y="19">Situação</text>
+          <text x="15" y="30">Ana</text><text x="58" y="30">9,5</text><text x="75" y="30" fill="#15803d">Aprov.</text>
+          <text x="15" y="41">Bruno</text><text x="58" y="41">7,0</text><text x="75" y="41" fill="#15803d">Aprov.</text>
+          <text x="15" y="52">Carla</text><text x="58" y="52">8,5</text><text x="75" y="52" fill="#15803d">Aprov.</text>
+          <text x="15" y="63">Davi</text><text x="58" y="63">5,5</text><text x="75" y="63" fill="#b91c1c">Recup.</text>
+          <text x="15" y="74" font-weight="700">Média</text><text x="58" y="74" font-weight="700">7,6</text></g>
+        <rect x="42" y="66" width="30" height="11" fill="none" stroke="#16a34a" stroke-width="1.6"/><rect x="70" y="75" width="3" height="3" fill="#16a34a"/>
+      </g>
+      <rect x="116" y="36" width="48" height="78" rx="2" fill="#0f172a" stroke="#166534"/>
+      <g fill="#4ade80"><rect x="122" y="70" width="7" height="34"/><rect x="132" y="84" width="7" height="20"/><rect x="142" y="76" width="7" height="28"/><rect x="152" y="94" width="7" height="10" fill="#f87171"/></g>
+      <path d="M120 104h42" stroke="#475569"/>
+      <path d="M124 62l10 8 10-12 12 4" fill="none" stroke="#fde047" stroke-width="1.4"/>
+      <text x="140" y="48" font-size="6" fill="#86efac" text-anchor="middle">Notas</text>
+    </g>
+
+    <!-- 6. PowerPoint: miniaturas e slide com gráfico de pizza -->
+    <g transform="translate(600 310)">
+      <rect width="170" height="120" rx="8" fill="#0d1030" stroke="#fb923c" stroke-opacity="0.7"/>
+      <path d="M8 0h154a8 8 0 0 1 8 8v8H0V8a8 8 0 0 1 8-8z" fill="#fb923c" fill-opacity="0.3"/>
+      <circle cx="9" cy="8" r="2.2" fill="#f87171"/><circle cx="16" cy="8" r="2.2" fill="#facc15"/><circle cx="23" cy="8" r="2.2" fill="#4ade80"/>
+      <text x="31" y="11.5" fill="#ffedd5">PowerPoint · Apresentação</text>
+      <g>
+        <text x="4" y="30" font-size="6" fill="#fdba74">1</text><rect x="10" y="22" width="26" height="18" rx="1" fill="#fff7ed" stroke="#fb923c" stroke-width="1.6"/>
+        <text x="4" y="52" font-size="6" fill="#fdba74">2</text><rect x="10" y="44" width="26" height="18" rx="1" fill="#fff7ed" opacity="0.7"/>
+        <text x="4" y="74" font-size="6" fill="#fdba74">3</text><rect x="10" y="66" width="26" height="18" rx="1" fill="#fff7ed" opacity="0.7"/>
+        <rect x="13" y="25" width="14" height="3" fill="#c2410c"/><circle cx="29" cy="34" r="4" fill="#fb923c"/>
+      </g>
+      <rect x="42" y="22" width="122" height="76" rx="2" fill="#fff7ed"/>
+      <rect x="50" y="29" width="70" height="7" fill="#c2410c"/>
+      <circle cx="136" cy="66" r="20" fill="#fdba74"/>
+      <path d="M136 66V46A20 20 0 0 1 155 72z" fill="#ea580c"/>
+      <path d="M136 66L155 72A20 20 0 0 1 128 84z" fill="#fde047"/>
+      <g fill="#9a3412"><circle cx="53" cy="47" r="1.8"/><circle cx="53" cy="57" r="1.8"/><circle cx="53" cy="67" r="1.8"/><circle cx="53" cy="77" r="1.8"/></g>
+      <g fill="#a8a29e"><rect x="58" y="46" width="44" height="2.4"/><rect x="58" y="56" width="38" height="2.4"/><rect x="58" y="66" width="46" height="2.4"/><rect x="58" y="76" width="30" height="2.4"/></g>
+      <rect x="42" y="102" width="122" height="12" rx="2" fill="#1c1917"/>
+      <path d="M48 104.5l6 3.5-6 3.5z" fill="#fb923c"/><text x="58" y="110.5" font-size="6" fill="#fdba74">Apresentar · Slide 1 de 3</text>
+    </g>
+
+    <!-- 7. Google Workspace: nuvem, pastas, e-mail e agenda -->
+    <g transform="translate(30 580)">
+      <rect width="170" height="120" rx="8" fill="#0d1030" stroke="#fde047" stroke-opacity="0.7"/>
+      <path d="M8 0h154a8 8 0 0 1 8 8v8H0V8a8 8 0 0 1 8-8z" fill="#facc15" fill-opacity="0.28"/>
+      <circle cx="9" cy="8" r="2.2" fill="#f87171"/><circle cx="16" cy="8" r="2.2" fill="#facc15"/><circle cx="23" cy="8" r="2.2" fill="#4ade80"/>
+      <text x="31" y="11.5" fill="#fef9c3">Google Workspace</text>
+      <path d="M30 60a16 16 0 0 1 30-8a12 12 0 0 1 18 14a10 10 0 0 1-4 18H28a12 12 0 0 1 2-24z" fill="#1e293b" stroke="#fde047" stroke-width="1.4"/>
+      <path d="M44 66a8 8 0 0 1 14-3M58 70a8 8 0 0 1-14 3" fill="none" stroke="#fde047" stroke-width="1.6"/>
+      <path d="M58 60v4h-4M44 76v-4h4" fill="none" stroke="#fde047" stroke-width="1.6"/>
+      <g transform="translate(92 24)">
+        <path d="M0 4h10l3 3h14v15H0z" fill="#facc15"/><path d="M0 9h27v13H0z" fill="#fde047"/>
+        <path d="M34 4h10l3 3h14v15H34z" fill="#38bdf8"/><path d="M34 9h27v13H34z" fill="#7dd3fc"/>
+      </g>
+      <g transform="translate(92 54)">
+        <rect width="30" height="22" rx="2" fill="#f8fafc"/><path d="M0 2l15 11L30 2" fill="none" stroke="#ef4444" stroke-width="1.6"/>
+        <circle cx="28" cy="2" r="5" fill="#ef4444"/><text x="28" y="4.5" font-size="6.5" fill="#fff" text-anchor="middle">3</text>
+      </g>
+      <g transform="translate(130 54)">
+        <rect width="32" height="30" rx="2" fill="#f8fafc"/><rect width="32" height="8" rx="2" fill="#4ade80"/>
+        <g fill="#cbd5e1"><rect x="3" y="11" width="5" height="5"/><rect x="10" y="11" width="5" height="5"/><rect x="17" y="11" width="5" height="5" fill="#fde047"/><rect x="24" y="11" width="5" height="5"/>
+          <rect x="3" y="19" width="5" height="5"/><rect x="10" y="19" width="5" height="5"/><rect x="17" y="19" width="5" height="5"/><rect x="24" y="19" width="5" height="5"/></g>
+      </g>
+      <g>
+        <circle cx="100" cy="100" r="6" fill="#f472b6" stroke="#0d1030" stroke-width="1.5"/>
+        <circle cx="110" cy="100" r="6" fill="#38bdf8" stroke="#0d1030" stroke-width="1.5"/>
+        <circle cx="120" cy="100" r="6" fill="#4ade80" stroke="#0d1030" stroke-width="1.5"/>
+        <text x="130" y="103" font-size="6.5" fill="#fef9c3">+5 editando</text>
+      </g>
+    </g>
+
+    <!-- 8. Informática Concurso: cartão-resposta, cronômetro e troféu -->
+    <g transform="translate(315 580)">
+      <rect width="170" height="120" rx="8" fill="#0d1030" stroke="#f97316" stroke-opacity="0.7"/>
+      <path d="M8 0h154a8 8 0 0 1 8 8v8H0V8a8 8 0 0 1 8-8z" fill="#f97316" fill-opacity="0.3"/>
+      <circle cx="9" cy="8" r="2.2" fill="#f87171"/><circle cx="16" cy="8" r="2.2" fill="#facc15"/><circle cx="23" cy="8" r="2.2" fill="#4ade80"/>
+      <text x="31" y="11.5" fill="#ffedd5">Informática Concurso</text>
+      <rect x="8" y="22" width="84" height="92" rx="2" fill="#f8fafc"/>
+      <text x="14" y="31" font-size="6" font-weight="700" fill="#7c2d12">CARTÃO-RESPOSTA</text>
+      <g font-size="5" fill="#9a3412" text-anchor="middle"><text x="34" y="39">A</text><text x="44" y="39">B</text><text x="54" y="39">C</text><text x="64" y="39">D</text><text x="74" y="39">E</text></g>
+      <g fill="none" stroke="#9a3412" stroke-width="0.8">
+        <circle cx="34" cy="46" r="3"/><circle cx="44" cy="46" r="3"/><circle cx="54" cy="46" r="3"/><circle cx="64" cy="46" r="3"/><circle cx="74" cy="46" r="3"/>
+        <circle cx="34" cy="56" r="3"/><circle cx="44" cy="56" r="3"/><circle cx="54" cy="56" r="3"/><circle cx="64" cy="56" r="3"/><circle cx="74" cy="56" r="3"/>
+        <circle cx="34" cy="66" r="3"/><circle cx="44" cy="66" r="3"/><circle cx="54" cy="66" r="3"/><circle cx="64" cy="66" r="3"/><circle cx="74" cy="66" r="3"/>
+        <circle cx="34" cy="76" r="3"/><circle cx="44" cy="76" r="3"/><circle cx="54" cy="76" r="3"/><circle cx="64" cy="76" r="3"/><circle cx="74" cy="76" r="3"/>
+        <circle cx="34" cy="86" r="3"/><circle cx="44" cy="86" r="3"/><circle cx="54" cy="86" r="3"/><circle cx="64" cy="86" r="3"/><circle cx="74" cy="86" r="3"/>
+        <circle cx="34" cy="96" r="3"/><circle cx="44" cy="96" r="3"/><circle cx="54" cy="96" r="3"/><circle cx="64" cy="96" r="3"/><circle cx="74" cy="96" r="3"/>
+      </g>
+      <g fill="#1e293b"><circle cx="44" cy="46" r="3"/><circle cx="64" cy="56" r="3"/><circle cx="34" cy="66" r="3"/><circle cx="74" cy="76" r="3"/><circle cx="54" cy="86" r="3"/><circle cx="44" cy="96" r="3"/></g>
+      <g font-size="5" fill="#9a3412"><text x="14" y="48">01</text><text x="14" y="58">02</text><text x="14" y="68">03</text><text x="14" y="78">04</text><text x="14" y="88">05</text><text x="14" y="98">06</text></g>
+      <path d="M80 102l3 3 6-7" fill="none" stroke="#16a34a" stroke-width="1.6"/>
+      <!-- cronômetro -->
+      <circle cx="128" cy="50" r="20" fill="#1e293b" stroke="#f97316" stroke-width="2"/>
+      <rect x="124" y="25" width="8" height="5" rx="1" fill="#f97316"/>
+      <path d="M128 50V36M128 50l9 6" stroke="#ffedd5" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M128 30a20 20 0 0 1 18 12" fill="none" stroke="#ef4444" stroke-width="3"/>
+      <text x="128" y="82" font-size="7" font-weight="700" fill="#fdba74" text-anchor="middle">Questão 12/40</text>
+      <!-- troféu -->
+      <path d="M118 90h20v6c0 6-4 10-10 10s-10-4-10-10z" fill="#facc15"/>
+      <path d="M118 92h-4c0 4 2 6 5 6M138 92h4c0 4-2 6-5 6" fill="none" stroke="#facc15" stroke-width="1.6"/>
+      <rect x="126" y="106" width="4" height="4" fill="#ca8a04"/><rect x="121" y="110" width="14" height="3" rx="1" fill="#ca8a04"/>
+    </g>
+
+    <!-- 9. Aprendendo PC: monitor, teclado e mouse -->
+    <g transform="translate(600 580)">
+      <rect width="170" height="120" rx="8" fill="#0d1030" stroke="#a78bfa" stroke-opacity="0.7"/>
+      <path d="M8 0h154a8 8 0 0 1 8 8v8H0V8a8 8 0 0 1 8-8z" fill="#a78bfa" fill-opacity="0.3"/>
+      <circle cx="9" cy="8" r="2.2" fill="#f87171"/><circle cx="16" cy="8" r="2.2" fill="#facc15"/><circle cx="23" cy="8" r="2.2" fill="#4ade80"/>
+      <text x="31" y="11.5" fill="#ede9fe">Aprendendo o PC</text>
+      <rect x="40" y="22" width="90" height="56" rx="4" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.6"/>
+      <rect x="45" y="27" width="80" height="44" rx="2" fill="#312e81"/>
+      <path d="M52 62l12-14 9 9 8-6 14 11z" fill="#7c3aed"/><circle cx="110" cy="38" r="5" fill="#fde047"/>
+      <path d="M100 52l0 14 4-4 3 6 2-1-3-6h6z" fill="#fff" stroke="#1e1b4b" stroke-width="0.8"/>
+      <rect x="78" y="78" width="14" height="6" fill="#4c1d95"/><rect x="68" y="84" width="34" height="3" rx="1.5" fill="#4c1d95"/>
+      <!-- teclado -->
+      <rect x="18" y="92" width="104" height="22" rx="3" fill="#1e1b4b" stroke="#a78bfa"/>
+      <g fill="#4c1d95">
+        <rect x="22" y="95" width="7" height="5" rx="1"/><rect x="31" y="95" width="7" height="5" rx="1"/><rect x="40" y="95" width="7" height="5" rx="1"/><rect x="49" y="95" width="7" height="5" rx="1"/><rect x="58" y="95" width="7" height="5" rx="1"/><rect x="67" y="95" width="7" height="5" rx="1"/><rect x="76" y="95" width="7" height="5" rx="1"/><rect x="85" y="95" width="7" height="5" rx="1"/><rect x="94" y="95" width="7" height="5" rx="1"/><rect x="103" y="95" width="15" height="5" rx="1"/>
+        <rect x="22" y="102" width="10" height="5" rx="1"/><rect x="34" y="102" width="7" height="5" rx="1"/><rect x="43" y="102" width="7" height="5" rx="1"/><rect x="52" y="102" width="7" height="5" rx="1"/><rect x="61" y="102" width="7" height="5" rx="1"/><rect x="70" y="102" width="7" height="5" rx="1"/><rect x="79" y="102" width="7" height="5" rx="1"/><rect x="88" y="102" width="7" height="5" rx="1"/><rect x="97" y="102" width="21" height="5" rx="1"/>
+        <rect x="40" y="109" width="54" height="3.5" rx="1"/>
+      </g>
+      <rect x="49" y="95" width="7" height="5" rx="1" fill="#a78bfa"/>
+      <!-- mouse -->
+      <path d="M142 86c0-8 5-12 10-12s10 4 10 12v14c0 8-5 12-10 12s-10-4-10-12z" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.4"/>
+      <path d="M152 74v14M142 88h20" stroke="#a78bfa" stroke-width="1"/>
+      <rect x="150.5" y="78" width="3" height="6" rx="1.5" fill="#a78bfa"/>
+      <path d="M152 74c0-8 6-10 10-16" fill="none" stroke="#a78bfa" stroke-width="1.2"/>
+    </g>
+  </g>
+</svg>
