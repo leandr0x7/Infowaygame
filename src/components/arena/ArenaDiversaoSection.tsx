@@ -105,7 +105,7 @@ function ArcadeEmbedPlayer({
 
   const ui = (
     <motion.div
-      className="fixed inset-0 z-[90] flex flex-col bg-black"
+      className="tema-escuro fixed inset-0 z-[90] flex flex-col bg-black"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -198,7 +198,7 @@ export function ArenaDiversaoSection() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.08 + i * 0.04, ...springBounce }}
               onClick={() => setEmbedGame(g)}
-              className="group overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.02] text-left shadow-sm transition hover:border-white/25 active:scale-[0.98]"
+              className="group overflow-hidden rounded-2xl border border-surface-border bg-gradient-to-b from-surface-elevated to-surface-elevated/60 text-left shadow-sm transition hover:border-white/25 active:scale-[0.98]"
               aria-label={`${g.nome} — jogar aqui`}
             >
               <ArcadeCardBody game={g} />
@@ -211,7 +211,7 @@ export function ArenaDiversaoSection() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.08 + i * 0.04, ...springBounce }}
               onClick={() => openArcadeExternal(g.url)}
-              className="group overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.02] text-left shadow-sm transition hover:border-white/25 active:scale-[0.98]"
+              className="group overflow-hidden rounded-2xl border border-surface-border bg-gradient-to-b from-surface-elevated to-surface-elevated/60 text-left shadow-sm transition hover:border-white/25 active:scale-[0.98]"
               aria-label={`${g.nome} — abrir em nova aba`}
             >
               <ArcadeCardBody game={g} />

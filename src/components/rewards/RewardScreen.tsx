@@ -257,7 +257,7 @@ export function RewardScreen({
       >
         <motion.div
           variants={bounceIn}
-          className="flex-1 rounded-2xl border border-white/10 border-t-[3px] border-t-amber-400 bg-[var(--fundo-card)] py-4"
+          className="flex-1 rounded-2xl border border-surface-border border-t-[3px] border-t-amber-400 bg-[var(--fundo-card)] py-4"
         >
           <Zap size={20} className="mx-auto mb-1 text-amber-300" />
           <div className="text-xl font-black text-accent">
@@ -275,7 +275,7 @@ export function RewardScreen({
         </motion.div>
         <motion.div
           variants={bounceIn}
-          className="flex-1 rounded-2xl border border-white/10 border-t-[3px] border-t-[var(--jogo)] bg-[var(--fundo-card)] py-4"
+          className="flex-1 rounded-2xl border border-surface-border border-t-[3px] border-t-[var(--jogo)] bg-[var(--fundo-card)] py-4"
         >
           <div className="text-xl font-black tabular-nums">{percent}%</div>
           <div className="text-[10px] uppercase text-muted">Acertos</div>
@@ -283,7 +283,7 @@ export function RewardScreen({
         {moedasGanhas > 0 ? (
           <motion.div
             variants={bounceIn}
-            className="flex-1 rounded-2xl border border-white/10 border-t-[3px] border-t-yellow-400 bg-[var(--fundo-card)] py-4"
+            className="flex-1 rounded-2xl border border-surface-border border-t-[3px] border-t-yellow-400 bg-[var(--fundo-card)] py-4"
           >
             <Coins size={20} className="mx-auto mb-1" />
             <div className="text-xl font-black tabular-nums text-yellow-300">+{moedasGanhas}</div>
@@ -293,7 +293,7 @@ export function RewardScreen({
         {tempo != null ? (
           <motion.div
             variants={bounceIn}
-            className="flex-1 rounded-2xl border border-white/10 border-t-[3px] border-t-sky-400 bg-[var(--fundo-card)] py-4"
+            className="flex-1 rounded-2xl border border-surface-border border-t-[3px] border-t-sky-400 bg-[var(--fundo-card)] py-4"
           >
             <Timer size={20} className="mx-auto mb-1 text-sky-300" />
             <div className="text-xl font-black tabular-nums">
@@ -305,7 +305,7 @@ export function RewardScreen({
         {celebrateStreak ? (
           <motion.div
             variants={bounceIn}
-            className="flex-1 rounded-2xl border border-white/10 border-t-[3px] border-t-orange-500 bg-[var(--fundo-card)] py-4"
+            className="flex-1 rounded-2xl border border-surface-border border-t-[3px] border-t-orange-500 bg-[var(--fundo-card)] py-4"
           >
             <div className="mb-1 flex justify-center">
               <StreakFlame streak={streak} size="sm" showMessage={false} />

@@ -10,7 +10,12 @@ export function AuthCursoTopo() {
 
   return (
     <div className="mb-6 text-center">
-      <img src="/logo-infoplay.png" alt="InfoPlay" className="mx-auto mb-3 h-16 w-16 object-contain" />
+      <img
+        src="/logo-infoplay.png"
+        alt="InfoPlay"
+        className="mx-auto mb-3 h-16 w-16 rounded-2xl object-contain"
+        style={{ background: "var(--fundo-logo, transparent)" }}
+      />
       <h1 className="mb-1 text-3xl font-black text-accent">InfoPlay</h1>
       <p className="text-sm text-muted">
         {curso.emoji} Aprenda {curso.slug === "informatica" ? "informática" : curso.nome} de forma divertida
@@ -28,7 +33,7 @@ export function AuthCursoTopo() {
               aria-checked={ativo}
               onClick={() => escolher(c.slug)}
               className={`flex flex-col items-center gap-1 rounded-2xl border-2 px-1.5 py-2 text-[11px] font-bold leading-tight transition ${
-                ativo ? "text-white shadow-lg" : "border-surface-border bg-surface-elevated text-muted hover:text-foreground"
+                ativo ? "text-foreground shadow-lg" : "border-surface-border bg-surface-elevated text-muted hover:text-foreground"
               }`}
               style={ativo ? { borderColor: c.cor, background: `${c.cor}26`, boxShadow: `0 6px 18px -8px ${c.cor}` } : undefined}
             >

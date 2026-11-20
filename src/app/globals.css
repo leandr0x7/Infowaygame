@@ -21,16 +21,17 @@
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* Paleta de cada curso (data-curso vem do useCurso). Acerto/erro continuam verde/vermelho em todos. */
+/* Paleta de cada curso (data-curso vem do useCurso). Acerto/erro continuam verde/vermelho em todos.
+   Fundo claro: farmacia, ingles, design, administrativo. Fundo escuro: informatica, manutencao. */
 :root[data-curso="farmacia"] {
-  --background: #071c17; --surface-elevated: #0d2b24; --surface-border: #17443a; --muted: #86b3a6;
-  --accent: #10b981; --accent-hover: #059669;
-  --jogo: #10b981; --jogo-claro: #6ee7b7; --jogo-escuro: #047857; --jogo-texto: #022c22; --fundo-card: #04201a; --curso-rgb: 16, 185, 129;
+  --background: #f1faf6; --foreground: #0f2a22; --surface-elevated: #ffffff; --surface-border: #cde8dd; --muted: #557a6e;
+  --accent: #059669; --accent-hover: #047857;
+  --jogo: #10b981; --jogo-claro: #6ee7b7; --jogo-escuro: #047857; --jogo-texto: #022c22; --fundo-card: #ffffff; --curso-rgb: 16, 185, 129;
 }
 :root[data-curso="ingles"] {
-  --background: #0a1530; --surface-elevated: #12214a; --surface-border: #1f366d; --muted: #8fa3cc;
-  --accent: #3b82f6; --accent-hover: #2563eb;
-  --jogo: #3b82f6; --jogo-claro: #93c5fd; --jogo-escuro: #1d4ed8; --jogo-texto: #fff; --fundo-card: #0b1a3a; --curso-rgb: 59, 130, 246;
+  --background: #f2f6fd; --foreground: #0f1d3a; --surface-elevated: #ffffff; --surface-border: #d3ddf2; --muted: #5a6b8f;
+  --accent: #2563eb; --accent-hover: #1d4ed8;
+  --jogo: #3b82f6; --jogo-claro: #93c5fd; --jogo-escuro: #1d4ed8; --jogo-texto: #fff; --fundo-card: #ffffff; --curso-rgb: 59, 130, 246;
 }
 :root[data-curso="manutencao"] {
   --background: #1a1206; --surface-elevated: #2a1d0b; --surface-border: #44301a; --muted: #b39b78;
@@ -38,15 +39,46 @@
   --jogo: #f59e0b; --jogo-claro: #fde68a; --jogo-escuro: #b45309; --jogo-texto: #1a1203; --fundo-card: #1c1204; --curso-rgb: 245, 158, 11;
 }
 :root[data-curso="design"] {
-  --background: #1d0b1c; --surface-elevated: #2e1230; --surface-border: #4d1f4e; --muted: #c29ac0;
-  --accent: #ec4899; --accent-hover: #db2777;
-  --jogo: #ec4899; --jogo-claro: #f9a8d4; --jogo-escuro: #be185d; --jogo-texto: #fff; --fundo-card: #2a0a24; --curso-rgb: 236, 72, 153;
+  --background: #fdf3f8; --foreground: #2e1029; --surface-elevated: #ffffff; --surface-border: #f0d0e3; --muted: #8a5b7d;
+  --accent: #db2777; --accent-hover: #be185d;
+  --jogo: #ec4899; --jogo-claro: #f9a8d4; --jogo-escuro: #be185d; --jogo-texto: #fff; --fundo-card: #ffffff; --curso-rgb: 236, 72, 153;
 }
 :root[data-curso="administrativo"] {
-  --background: #06172a; --surface-elevated: #0c2440; --surface-border: #16395f; --muted: #8aa9c7;
-  --accent: #0ea5e9; --accent-hover: #0284c7;
-  --jogo: #0ea5e9; --jogo-claro: #7dd3fc; --jogo-escuro: #0369a1; --jogo-texto: #fff; --fundo-card: #04172a; --curso-rgb: 14, 165, 233;
+  --background: #f1f7fc; --foreground: #0b2236; --surface-elevated: #ffffff; --surface-border: #cfe1ef; --muted: #56728a;
+  --accent: #0284c7; --accent-hover: #0369a1;
+  --jogo: #0ea5e9; --jogo-claro: #7dd3fc; --jogo-escuro: #0369a1; --jogo-texto: #fff; --fundo-card: #ffffff; --curso-rgb: 14, 165, 233;
 }
+:root:is([data-curso="farmacia"], [data-curso="ingles"], [data-curso="design"], [data-curso="administrativo"]) {
+  color-scheme: light;
+  --fundo-logo: var(--jogo-escuro); /* logo branca precisa de fundo colorido */
+}
+/* Fundo claro: tons claros (100–300), feitos para texto sobre fundo escuro, viram o tom 700 para dar leitura. */
+:root:is([data-curso="farmacia"], [data-curso="ingles"], [data-curso="design"], [data-curso="administrativo"]) {
+  --color-amber-100: #b45309; --color-amber-200: #b45309; --color-amber-300: #b45309;
+  --color-yellow-100: #a16207; --color-yellow-200: #a16207; --color-yellow-300: #a16207;
+  --color-orange-100: #c2410c; --color-orange-200: #c2410c; --color-orange-300: #c2410c;
+  --color-red-100: #b91c1c; --color-red-200: #b91c1c; --color-red-300: #b91c1c;
+  --color-rose-100: #be123c; --color-rose-200: #be123c; --color-rose-300: #be123c;
+  --color-pink-100: #be185d; --color-pink-200: #be185d; --color-pink-300: #be185d;
+  --color-fuchsia-100: #a21caf; --color-fuchsia-200: #a21caf; --color-fuchsia-300: #a21caf;
+  --color-purple-100: #7e22ce; --color-purple-200: #7e22ce; --color-purple-300: #7e22ce;
+  --color-violet-100: #6d28d9; --color-violet-200: #6d28d9; --color-violet-300: #6d28d9;
+  --color-indigo-100: #4338ca; --color-indigo-200: #4338ca; --color-indigo-300: #4338ca;
+  --color-blue-100: #1d4ed8; --color-blue-200: #1d4ed8; --color-blue-300: #1d4ed8;
+  --color-sky-100: #0369a1; --color-sky-200: #0369a1; --color-sky-300: #0369a1;
+  --color-cyan-100: #0e7490; --color-cyan-200: #0e7490; --color-cyan-300: #0e7490;
+  --color-teal-100: #0f766e; --color-teal-200: #0f766e; --color-teal-300: #0f766e;
+  --color-emerald-100: #047857; --color-emerald-200: #047857; --color-emerald-300: #047857;
+  --color-green-100: #15803d; --color-green-200: #15803d; --color-green-300: #15803d;
+  --color-lime-100: #4d7c0f; --color-lime-200: #4d7c0f; --color-lime-300: #4d7c0f;
+}
+/* Ilhas sempre escuras (arte do curso, banners): texto claro sobre a arte, em qualquer tema. */
+.tema-escuro {
+  --foreground: #fff; --muted: rgb(255 255 255 / 0.72); --surface-border: rgb(255 255 255 / 0.14);
+  --surface-elevated: rgb(0 0 0 / 0.35); --fundo-card: rgb(0 0 0 / 0.4);
+  color: var(--foreground);
+}
+
 /* Nos cursos novos, todos os botões de jogo seguem a cor do curso. */
 :root[data-curso]:not([data-curso="informatica"]) .botao-jogar:not(.botao-jogar--rosa) {
   color: var(--jogo-texto);
@@ -226,7 +258,7 @@ body.keyboard-open .app-main-with-nav {
 
 /* Dot grid background for learning path */
 .bg-dot-grid {
-  background-image: radial-gradient(circle, #2a2a52 1px, transparent 1px);
+  background-image: radial-gradient(circle, var(--surface-border) 1px, transparent 1px);
   background-size: 20px 20px;
 }
 

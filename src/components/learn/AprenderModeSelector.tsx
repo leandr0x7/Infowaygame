@@ -137,20 +137,20 @@ export function AprenderModeSelector() {
           <Link
             key={href}
             href={href}
-            className="relative flex flex-col gap-3 overflow-hidden rounded-2xl border border-white/10 bg-[var(--fundo-card)] p-4 transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
+            className="relative flex flex-col gap-3 overflow-hidden rounded-2xl border border-surface-border bg-[var(--fundo-card)] p-4 transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
             style={{ borderTopColor: cor, borderTopWidth: 3 }}
           >
             <div className="flex items-center justify-between">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl ring-1 ring-white/10" style={{ background: `${cor}1f` }}>
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl ring-1 ring-surface-border" style={{ background: `${cor}1f` }}>
                 <Icone size={20} style={{ color: cor }} />
               </div>
               <span className="text-[9px] font-black uppercase tracking-widest" style={{ color: cor }}>{tag}</span>
             </div>
             <div>
-              <p className="font-game text-base uppercase leading-tight text-white">{titulo}</p>
+              <p className="font-game text-base uppercase leading-tight text-foreground">{titulo}</p>
               <p className="mt-1 text-[11px] leading-snug text-muted">{sub}</p>
             </div>
-            <span className="text-xs font-bold text-white/70">Abrir →</span>
+            <span className="text-xs font-bold text-muted">Abrir →</span>
           </Link>
         ))}
       </motion.div>

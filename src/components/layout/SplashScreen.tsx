@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 const SPLASH_SESSION_KEY = "infoplay-entry-splash-seen";
-const APP_BG = "var(--background, #12122b)";
+/** Cursos de fundo claro pintam o splash com a cor do curso (logo é branca). */
+const APP_BG = "var(--fundo-logo, var(--background, #12122b))";
 
 interface SplashScreenProps {
   onAnimationComplete: () => void;
