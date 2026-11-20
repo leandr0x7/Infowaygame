@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Atividade, AtividadeComStatus } from "@/types/database";
 import { calcularDisponibilidadeAtividades } from "@/lib/gamification/atividade-progresso";
+import { meuCurso } from "@/lib/data/learn-core";
 
 const ATIVIDADE_SELECT = `
   *,
@@ -8,22 +9,26 @@ const ATIVIDADE_SELECT = `
   modulo:modulos(
     id,
     titulo,
-    trilha:trilhas(id, nome, ordem)
+    trilha:trilhas(id, nome, ordem, curso_slug)
   )
 `;
 
 export async function fetchAtividades(
   supabase: SupabaseClient
 ): Promise<Atividade[]> {
-  const { data, error } = await supabase
-    .from("atividades")
-    .select(ATIVIDADE_SELECT)
-    .eq("ativo", true)
-    .order("ordem_global", { ascending: true });
+  const [{ data, error }, curso] = await Promise.all([
+    supabase.from("atividades").select(ATIVIDADE_SELECT).eq("ativo", true).order("ordem_global", { ascending: true }),
+    meuCurso(supabase),
+  ]);
 
   if (error) throw error;
 
-  return ((data ?? []) as Atividade[]).map((a) => ({
+  // Aluno já vem filtrado pela RLS; professor/adm enxerga todas, então filtra pelo curso da conta.
+  const doCurso = ((data ?? []) as (Atividade & { modulo?: { trilha?: { curso_slug?: string } | null } | null })[]).filter(
+    (a) => (a.modulo?.trilha?.curso_slug ?? "informatica") === curso
+  );
+
+  return doCurso.map((a) => ({
     ...a,
     questoes: [...(a.questoes ?? [])].sort((x, y) => x.ordem - y.ordem),
   }));

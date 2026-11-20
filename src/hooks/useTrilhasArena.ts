@@ -10,7 +10,7 @@ const cache: Record<string, TrilhaDueloOption[]> = {};
 
 /**
  * Matérias da Arena (Duelo, Sala, Revanche) do curso do aluno.
- * Informática usa a lista fixa de sempre; os outros cursos usam as trilhas do banco (RLS já filtra pelo curso).
+ * Informática usa a lista fixa de sempre; os outros cursos usam as trilhas do banco daquele curso.
  */
 export function useTrilhasArena() {
   const { slug, curso, loading: cursoLoading } = useCurso();
@@ -35,6 +35,7 @@ export function useTrilhasArena() {
       .from("trilhas")
       .select("slug, nome")
       .eq("ativo", true)
+      .eq("curso_slug", slug) // professor/adm enxerga todas pela RLS
       .order("ordem")
       .then(({ data }) => {
         const lista = ((data as { slug: string; nome: string }[] | null) ?? []).map((t) => ({

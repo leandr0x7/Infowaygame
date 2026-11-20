@@ -56,6 +56,12 @@ export interface ModuloPath {
   status: "locked" | "in_progress" | "completed";
 }
 
+/** Curso da conta logada (professor/adm enxerga todas as trilhas pela RLS, então o app filtra). */
+export async function meuCurso(supabase: SupabaseClient): Promise<string> {
+  const { data } = await supabase.rpc("meu_curso");
+  return (data as string | null) ?? "informatica";
+}
+
 /** Resumos das trilhas ativas com progresso do aluno. */
 export async function fetchTrilhaResumos(
   supabase: SupabaseClient,
@@ -73,6 +79,7 @@ export async function fetchTrilhaResumos(
     .from("trilhas")
     .select("*")
     .or("ativo.eq.true,slug.eq.informatica_avancada")
+    .eq("curso_slug", await meuCurso(supabase))
     .order("ordem");
 
   if (trilhasError) {
@@ -156,6 +163,7 @@ export async function fetchLearnPathData(
         .from("trilhas")
         .select("*")
         .eq("ativo", true)
+        .eq("curso_slug", await meuCurso(supabase))
         .order("ordem")
         .limit(1)
         .single();
