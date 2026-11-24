@@ -208,10 +208,17 @@ function AppShellInner({ children, showStats = true }: AppShellProps) {
     pathname.startsWith("/quiz/");
   const hideChrome = arenaFocusActive || isGameRoute || isWordEditor;
   const isImmersive = isGameRoute || isWordEditor;
+  // Foto de fundo muda por área do app (globals.css: .fundo-curso[data-area]).
+  const areaFundo = pathname.startsWith("/pratica")
+    ? "arena"
+    : /^\/(perfil|amigos|cla|ranking|notificacoes|loja|suporte)/.test(pathname)
+      ? "social"
+      : "aprender";
 
   return (
     <>
       <div
+        data-area={areaFundo}
         className={`app-shell-viewport fundo-curso flex flex-col bg-background ${
           isImmersive ? "fixed inset-0 z-30 overflow-hidden" : ""
         }`}

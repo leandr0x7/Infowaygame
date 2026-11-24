@@ -55,6 +55,16 @@
   --fundo-foto: url("/cursos/fotos/manutencao-gabinete.webp");
   --fundo-veu: linear-gradient(180deg, rgb(11 11 12 / 0.5), rgb(11 11 12 / 0.84));
 }
+/* Cada área do app tem sua foto (data-area vem do AppShell): Aprender, Arena e Social (perfil, amigos, clã, ranking, loja). */
+:root:is(:not([data-curso]), [data-curso="informatica"]) .fundo-curso[data-area="arena"] {
+  --fundo-foto: url("/cursos/fotos/informatica-teclado.webp");
+}
+:root:is(:not([data-curso]), [data-curso="informatica"]) .fundo-curso[data-area="social"] {
+  --fundo-foto: url("/cursos/fotos/informatica-enter.webp");
+}
+:root[data-curso="manutencao"] .fundo-curso:is([data-area="arena"], [data-area="social"]) {
+  --fundo-foto: url("/cursos/fotos/manutencao-explodido.webp");
+}
 :root:is(:not([data-curso]), [data-curso="informatica"], [data-curso="manutencao"]) .fundo-curso {
   background-color: transparent;
 }
