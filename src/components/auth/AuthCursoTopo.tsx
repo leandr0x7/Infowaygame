@@ -1,16 +1,19 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { cursoConfig } from "@/lib/cursos";
 import { useCursoEscolhido } from "@/lib/curso-escolhido";
+import { CursoPicker } from "@/components/auth/CursoPicker";
 
 /**
- * Topo das telas de entrada/cadastro: logo e frase do curso.
- * O curso é o último usado neste aparelho (no login, o app depois segue o curso da conta;
- * no cadastro, o aluno escolhe no CursoPicker).
+ * Topo das telas de entrada/cadastro: logo, frase do curso e, no login, a escolha do curso.
+ * No login o aluno segue o curso da conta; a conta adm entra no curso escolhido (AuthForms).
+ * No cadastro a escolha fica dentro do StudentCadastroWizard.
  */
 export function AuthCursoTopo() {
-  const [slug] = useCursoEscolhido();
+  const [slug, escolher] = useCursoEscolhido();
   const curso = cursoConfig(slug);
+  const login = usePathname().startsWith("/login");
 
   return (
     <div className="mb-6 text-center">
@@ -24,6 +27,11 @@ export function AuthCursoTopo() {
       <p className="text-sm text-muted">
         Aprenda {curso.slug === "informatica" ? "informática" : curso.nome} de forma divertida
       </p>
+      {login && (
+        <div className="mt-5 text-left">
+          <CursoPicker valor={slug} onEscolher={escolher} />
+        </div>
+      )}
     </div>
   );
 }
