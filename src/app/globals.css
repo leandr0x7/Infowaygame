@@ -34,9 +34,10 @@
   --jogo: #3b82f6; --jogo-claro: #93c5fd; --jogo-escuro: #1d4ed8; --jogo-texto: #fff; --fundo-card: #ffffff; --curso-rgb: 59, 130, 246;
 }
 :root[data-curso="manutencao"] {
-  --background: #1a1206; --surface-elevated: #2a1d0b; --surface-border: #44301a; --muted: #b39b78;
-  --accent: #f59e0b; --accent-hover: #d97706;
-  --jogo: #f59e0b; --jogo-claro: #fde68a; --jogo-escuro: #b45309; --jogo-texto: #1a1203; --fundo-card: #1c1204; --curso-rgb: 245, 158, 11;
+  /* Preto e cinza-aço (bancada de técnico). */
+  --background: #0b0b0c; --surface-elevated: #18181b; --surface-border: #2f2f35; --muted: #a1a1aa;
+  --accent: #d4d4d8; --accent-hover: #a1a1aa;
+  --jogo: #e4e4e7; --jogo-claro: #fafafa; --jogo-escuro: #52525b; --jogo-texto: #09090b; --fundo-card: #111113; --curso-rgb: 161, 161, 170;
 }
 :root[data-curso="design"] {
   /* Muro de concreto com grafite: amarelo spray + respingos ciano/magenta (CMYK). */
@@ -52,7 +53,7 @@
 }
 :root[data-curso="manutencao"] {
   --fundo-foto: url("/cursos/fotos/manutencao-gabinete.webp");
-  --fundo-veu: linear-gradient(180deg, rgb(26 18 6 / 0.5), rgb(26 18 6 / 0.82));
+  --fundo-veu: linear-gradient(180deg, rgb(11 11 12 / 0.5), rgb(11 11 12 / 0.84));
 }
 :root:is(:not([data-curso]), [data-curso="informatica"], [data-curso="manutencao"]) .fundo-curso {
   background-color: transparent;
@@ -70,8 +71,8 @@
   background-size: 600px 600px;
   background-attachment: fixed;
 }
-/* Cor principal clara (amarelo/âmbar): texto escuro nos selos e botões de cor de destaque. */
-:root:is([data-curso="design"], [data-curso="manutencao"]) [class*="bg-accent"].text-white {
+/* Cor principal clara (amarelo, cinza): texto escuro nos selos e botões de cor de destaque. */
+:root:is([data-curso="design"], [data-curso="manutencao"]) :is([class*="bg-accent"], [class*="bg-[var(--jogo)]"]).text-white {
   color: var(--jogo-texto);
 }
 :root[data-curso="administrativo"] {

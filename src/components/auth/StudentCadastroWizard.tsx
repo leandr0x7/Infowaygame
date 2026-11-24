@@ -18,7 +18,8 @@ import {
   PROFESSORES_CADASTRO,
 } from "@/lib/data/signup-turma";
 import { formatSignupApiError } from "@/lib/supabase/http-error";
-import { CURSOS, cursoConfig } from "@/lib/cursos";
+import { cursoConfig } from "@/lib/cursos";
+import { CursoPicker } from "@/components/auth/CursoPicker";
 import { useCursoEscolhido } from "@/lib/curso-escolhido";
 import { SignupErrorBanner } from "@/components/auth/SignupErrorBanner";
 import { toUserTurmaSelectionError } from "@/lib/auth/signup-user-errors";
@@ -385,14 +386,7 @@ export function StudentCadastroWizard({
       <form onSubmit={handleSubmit} className="space-y-4">
         {step === 2 && (
           <>
-            <SelectField
-              label="Curso"
-              value={form.curso}
-              onChange={(curso) => escolherCurso(cursoConfig(curso).slug)}
-              placeholder="Selecione o curso"
-              options={Object.values(CURSOS).map((c) => ({ value: c.slug, label: `${c.emoji} ${c.nome}` }))}
-              required
-            />
+            <CursoPicker valor={cursoConfig(form.curso).slug} onEscolher={escolherCurso} />
             <p className="text-sm text-muted">
               Turma de {cursoNome} — escolha professor, dia e horário.
             </p>

@@ -35,7 +35,6 @@ import {
 import type { Turma } from "@/types/database";
 import type { AuthRole } from "@/components/auth/RolePicker";
 import { redirectAfterLogin } from "@/lib/auth/redirect-after-login";
-import { lerCursoEscolhido } from "@/lib/curso-escolhido";
 import { formatApiErrorMessage, formatSignupApiError } from "@/lib/supabase/http-error";
 import { SignupErrorBanner } from "@/components/auth/SignupErrorBanner";
 import { CADASTRE_SE_BTN_CLASS } from "@/lib/auth/primeira-visita";
@@ -183,8 +182,6 @@ export function LoginForm({
         return;
       }
 
-      // Conta adm entra no curso escolhido na tela (aluno comum: o banco recusa e segue o curso da turma).
-      await supabase.rpc("painel_definir_meu_curso", { p_curso: lerCursoEscolhido() });
       await redirectAfterLogin(supabase, router, role);
     } catch {
       setError("Falha de conexão. Tente novamente.");

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/Button";
 import { cursoConfig, type CursoSlug } from "@/lib/cursos";
+import { CursoSelo } from "@/components/cursos/CursoIcone";
 import { definirCursoLocal, useCurso } from "@/hooks/useCurso";
 
 type CursoRow = { slug: string; nome: string; emoji: string; ativo: boolean };
@@ -74,8 +75,8 @@ export function PainelCursosView() {
         return (
           <div key={c.slug} className="space-y-3 rounded-2xl border border-surface-border bg-surface-elevated p-4" style={{ borderLeft: `4px solid ${cfg.cor}` }}>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-lg font-black">
-                {c.emoji} {c.nome}
+              <p className="flex items-center gap-2.5 text-lg font-black">
+                <CursoSelo slug={cfg.slug} tamanho={32} /> {c.nome}
               </p>
               <span
                 className={`rounded-full px-2.5 py-1 text-xs font-bold ${

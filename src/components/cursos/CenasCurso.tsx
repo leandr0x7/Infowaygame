@@ -124,7 +124,7 @@ export function CenaManutencao() {
     <>
       <rect x="226" y="6" width="190" height="148" rx="10" fill="#14532d" opacity="0.35" />
       {trilhas.map((d, i) => (
-        <path key={i} d={d} fill="none" stroke="#fbbf24" strokeWidth="2" strokeOpacity="0.55" strokeDasharray="6 4">
+        <path key={i} d={d} fill="none" stroke="#d4d4d8" strokeWidth="2" strokeOpacity="0.55" strokeDasharray="6 4">
           <animate attributeName="stroke-dashoffset" values="20;0" dur={`${1.2 + i * 0.2}s`} repeatCount={INF} />
         </path>
       ))}
@@ -138,15 +138,15 @@ export function CenaManutencao() {
             <rect x="340" y={64 + i * 8} width="8" height="3" fill="#d6d3d1" />
           </g>
         ))}
-        <rect x="290" y="60" width="50" height="40" rx="4" fill="#1c1917" stroke="#f59e0b" strokeWidth="2" />
-        <text x="315" y="85" textAnchor="middle" fontSize="11" fontWeight="900" fill="#fbbf24" fontFamily="monospace">
+        <rect x="290" y="60" width="50" height="40" rx="4" fill="#1c1917" stroke="#a1a1aa" strokeWidth="2" />
+        <text x="315" y="85" textAnchor="middle" fontSize="11" fontWeight="900" fill="#d4d4d8" fontFamily="monospace">
           CPU
         </text>
       </g>
       {/* chave de fenda + chave inglesa cruzadas */}
       <Flutua dur={3.4} dy={4}>
         <g transform="rotate(40 378 110)">
-          <rect x="372" y="70" width="12" height="34" rx="3" fill="#f59e0b" />
+          <rect x="372" y="70" width="12" height="34" rx="3" fill="#a1a1aa" />
           <rect x="376" y="104" width="4" height="34" fill="#e7e5e4" />
         </g>
         <g transform="rotate(-40 378 110)">
@@ -156,7 +156,7 @@ export function CenaManutencao() {
       </Flutua>
       {/* faíscas */}
       {[[250, 60], [362, 40], [268, 118]].map(([x, y], i) => (
-        <path key={i} d={`M${x} ${y - 6}l2 4 5 2-5 2-2 4-2-4-5-2 5-2z`} fill="#fde68a">
+        <path key={i} d={`M${x} ${y - 6}l2 4 5 2-5 2-2 4-2-4-5-2 5-2z`} fill="#f4f4f5">
           <animate attributeName="opacity" values="0;1;0" dur="1.6s" begin={`${i * 0.5}s`} repeatCount={INF} />
         </path>
       ))}

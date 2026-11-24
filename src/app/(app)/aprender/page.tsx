@@ -52,7 +52,7 @@ function AprenderHubContent() {
         <p className="mt-1 text-sm text-muted">
           {curso.areasInformatica
             ? "Trilhas, computador, material digital e atividades"
-            : `${curso.emoji} ${curso.nome} · trilhas, material digital e atividades`}
+            : `${curso.nome} · trilhas, material digital e atividades`}
         </p>
       </div>
 
